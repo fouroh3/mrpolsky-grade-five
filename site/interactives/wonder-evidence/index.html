@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wonder: Claim and Evidence Builder</title>
+<style>
+:root{
+  --ink:#14284b;--muted:#586a85;--line:#d6e0ef;--soft:#eef4fc;--card:#fff;--page:#f6f9fe;
+  --accent:#1f63c4;--accent-ink:#fff;--accent-soft:#e3eefc;--gold:#b45309;--gold-soft:#fff4de;
+  --green:#15803d;--green-soft:#e8f6ee;--bad:#b91c1c;--bad-soft:#fdeceb;
+  --c1:#1f63c4;--c2:#d9486a;--c3:#0d9488;--c4:#b45309;--c5:#7c3aed;--c6:#4d7c0f;
+  --shadow:0 1px 2px rgba(20,40,75,.06),0 4px 14px rgba(20,40,75,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#e8eef8;--muted:#a9b8cd;--line:#2a3f5e;--soft:#102239;--card:#14253d;--page:#0b1a2e;
+  --accent:#7db0ff;--accent-ink:#0b1a2e;--accent-soft:#16304f;--gold:#fbbf24;--gold-soft:#2c2616;
+  --green:#4ade80;--green-soft:#11301f;--bad:#f87171;--bad-soft:#3a1717;
+  --c1:#7db0ff;--c2:#fb7a9a;--c3:#2dd4bf;--c4:#fbbf24;--c5:#b794f6;--c6:#a3e635;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.claim{border-left:6px solid var(--accent);padding:9px 12px}
+.claim p{margin:0;font-size:16px;font-weight:800;line-height:1.3}
+.stack{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.slotb{min-height:50px;border:2px dashed var(--line);border-radius:11px;padding:5px 8px;font-size:12px;line-height:1.25;display:flex;flex-direction:column;gap:2px}
+.slotb b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slotb.full{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ev .opt{align-items:flex-start;font-size:13px;min-height:58px}
+.ev .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.dots{display:flex;gap:5px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}.dots i.on{background:var(--accent);border-color:var(--accent)}.dots i.cur{border-color:var(--accent)}
+@media (max-width:520px){.stack,.ev{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top"><div class="t"><span class="kick">Wonder · Parts Six and Seven</span><h1>Build a claim with evidence</h1>
+  <p class="sub">A strong answer has three parts: claim, evidence, explanation. Pick the best pieces.</p></div><button class="ghost" id="reset" type="button">Restart</button></div>
+  <div class="row"><div class="dots" id="dots" aria-hidden="true"></div><div class="meter grow" aria-hidden="true"><i id="bar" style="width:0%"></i></div><b id="pts" style="font-size:12.5px">0 points</b></div>
+  <div class="main">
+    <div class="card claim"><p class="lab" id="lab">Claim 1 of 4</p><p id="claim"></p></div>
+    <div class="stack" aria-hidden="true"><div class="slotb" id="s1"><b>Claim</b><span id="s1t"></span></div><div class="slotb" id="s2"><b>Evidence</b><span id="s2t">Pick 2 cards</span></div><div class="slotb" id="s3"><b>Explain</b><span id="s3t">…</span></div></div>
+    <p class="lab" id="step">Step 1 · Pick the 2 pieces of evidence that really support the claim</p>
+    <div class="ev" id="ev" role="group" aria-label="Choose evidence"></div>
+    <div class="fb" id="fb" role="status" aria-live="polite">Evidence is something from the story that proves the claim. A true fact that does not prove the claim is not evidence.</div>
+    <div class="row"><button class="btn" id="check" type="button" disabled>Check my evidence</button><button class="btn alt" id="next" type="button" hidden>Next claim →</button><span class="grow"></span></div>
+  </div>
+</div>
+
+<script>
+
+(function(){
+"use strict";
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+})();
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+
+var C=[
+ {c:'Miranda makes a kind choice on opening night.',
+  e:[{t:'She pretends to be sick so Via can go on stage.',y:1,w:'Yes: this is exactly what she does, and it shows she puts Via first.'},
+     {t:'She sees Via’s family in the audience and decides Via should perform.',y:1,w:'Yes: this shows why she chose it. She noticed the people who came to see Via.'},
+     {t:'Miranda and Via used to be close friends.',y:0,w:'True, but it is background. It does not show a kind choice on opening night.'},
+     {t:'The play is performed at their school.',y:0,w:'This is a setting detail. It proves nothing about kindness.'}],
+  x:[{t:'Miranda is a character in the book.',y:0,w:'That repeats the obvious. An explanation must say how the evidence proves the claim.'},
+     {t:'She gives up her moment in the light so someone else can have it, which is a kind choice that costs her.',y:1,w:'Yes: it links the evidence to the idea of kindness and names the cost.'},
+     {t:'I like plays, so I think this is a good part.',y:0,w:'That is your opinion about plays, not an explanation of the evidence.'}]},
+ {c:'At camp, Miranda hid who she really was.',
+  e:[{t:'She told her camp friends made-up stories about her family and home.',y:1,w:'Yes: made-up stories hide the real Miranda.'},
+     {t:'She changed her hair and clothes to look different.',y:1,w:'Yes: changing how she looked is another way of hiding.'},
+     {t:'Camp is in the summer.',y:0,w:'A true fact, but it says nothing about hiding.'},
+     {t:'Via performs in the school play.',y:0,w:'That is about Via and a different event.'}],
+  x:[{t:'Both show Miranda pretending to be someone else, probably because she felt unsure about herself.',y:1,w:'Yes: it connects both pieces of evidence to the claim and gives a reason.'},
+     {t:'Camp sounds like fun.',y:0,w:'That is a comment about camp, not an explanation of the claim.'},
+     {t:'Miranda has long hair.',y:0,w:'That is a detail without an explanation.'}]},
+ {c:'Part Six shows August dealing with big changes.',
+  e:[{t:'August gets hearing aids.',y:1,w:'Yes: new hearing aids are a big change for him.'},
+     {t:'Daisy, August’s dog, has been sick for a while.',y:1,w:'Yes: a pet who is sick is another big change for the family.'},
+     {t:'Daisy is a dog.',y:0,w:'That is true but just a fact. It does not show a change.'},
+     {t:'August lives in New York City.',y:0,w:'That is the setting. It does not show a change in Part Six.'}],
+  x:[{t:'Both a new thing (hearing aids) and a worry (a sick pet) show a boy whose life is shifting, and he has to cope.',y:1,w:'Yes: it explains how both pieces of evidence prove “big changes”.'},
+     {t:'Hearing aids are small.',y:0,w:'This is about size, not about changes.'},
+     {t:'Dogs are great pets.',y:0,w:'That is an opinion that does not explain the evidence.'}]},
+ {c:'In Wonder, being kind takes courage.',
+  e:[{t:'Summer leaves a party so she can stay loyal to August.',y:1,w:'Yes: leaving something fun for a friend takes courage.'},
+     {t:'Justin scrunches his face and stands up to older boys to protect Jack.',y:1,w:'Yes: standing up for someone, even when you are nervous, shows courage.'},
+     {t:'Justin plays the violin.',y:0,w:'That is a fact about him, not about courage or kindness.'},
+     {t:'Summer’s name is the same as a season.',y:0,w:'This is a word-play detail, not evidence of courage.'}],
+  x:[{t:'In each case, a character risks being left out or hurt, but helps someone anyway.',y:1,w:'Yes: this says what the two examples have in common and links it to courage.'},
+     {t:'Courage is a word with seven letters.',y:0,w:'Not an explanation of the evidence at all.'},
+     {t:'These characters are my favourites.',y:0,w:'A feeling is not an explanation. Explain why the evidence proves the claim.'}]}
+];
+var ci,pts,phase,picked,order;
+function start(){ci=0;pts=0;show();}
+function dots(){var d=$('#dots');d.innerHTML='';for(var k=0;k<4;k++)d.appendChild(el('i',{class:k<ci?'on':k===ci?'cur':''}));}
+function show(){
+  var c=C[ci];phase=1;picked=[];$('#lab').textContent='Claim '+(ci+1)+' of 4';$('#claim').textContent=c.c;
+  $('#s1t').textContent=c.c;$('#s2t').textContent='Pick 2 cards';$('#s3t').textContent='…';
+  $('#s1').classList.add('full');$('#s2').classList.remove('full');$('#s3').classList.remove('full');
+  $('#step').textContent='Step 1 · Pick the 2 pieces of evidence that really support the claim';
+  list(c.e);$('#check').hidden=false;$('#check').disabled=true;$('#check').textContent='Check my evidence';$('#next').hidden=true;
+  setFb($('#fb'),'Evidence is something from the story that proves the claim. A true fact that does not prove the claim is not evidence.','');dots();$('#pts').textContent=pts+' points';$('#bar').style.width=(pts/16*100)+'%';
+}
+function list(arr){
+  var box=$('#ev');box.innerHTML='';order=shuffle(arr.map(function(_,k){return k;}));
+  order.forEach(function(k){var b=el('button',{class:'opt',type:'button','aria-pressed':'false',text:arr[k].t});b.dataset.k=k;b.addEventListener('click',function(){toggle(b,k);});box.appendChild(b);});
+}
+function toggle(b,k){
+  if(phase===1){var i=picked.indexOf(k);if(i>=0){picked.splice(i,1);b.classList.remove('picked');b.setAttribute('aria-pressed','false');}
+    else if(picked.length<2){picked.push(k);b.classList.add('picked');b.setAttribute('aria-pressed','true');}
+    $('#check').disabled=picked.length!==2;}
+  else{picked=[k];$$('#ev .opt').forEach(function(x){x.classList.toggle('picked',x===b);x.setAttribute('aria-pressed',x===b);});$('#check').disabled=false;}
+}
+$('#check').addEventListener('click',function(){
+  var c=C[ci];
+  if(phase===1){
+    var good=picked.filter(function(k){return c.e[k].y;}).length;var msg='';
+    picked.forEach(function(k){msg+='<br>• “'+esc(c.e[k].t)+'” '+esc(c.e[k].w);});
+    if(good===2){pts+=2;$('#s2t').textContent='Both cards fit';$('#s2').classList.add('full');
+      setFb($('#fb'),'<b>Both are strong evidence.</b>'+msg,'ok');phase=2;picked=[];
+      $('#step').textContent='Step 2 · Pick the sentence that best explains how the evidence proves the claim';list(c.x);$('#check').disabled=true;$('#check').textContent='Check my explanation';}
+    else{pts+=good?1:0;setFb($('#fb'),'<b>'+(good?'One is strong, one is not.':'Neither card proves the claim.')+'</b>'+msg+'<br>Choose again.','no');
+      picked=[];$$('#ev .opt').forEach(function(x){x.classList.remove('picked');x.setAttribute('aria-pressed','false');});$('#check').disabled=true;}
+  }else{
+    var k=picked[0];var x=c.x[k];
+    if(x.y){pts+=2;$('#s3t').textContent='Explained';$('#s3').classList.add('full');setFb($('#fb'),'<b>Strong explanation.</b> '+esc(x.w)+' Now you have a claim, evidence and an explanation.','ok');
+      $('#check').hidden=true;$$('#ev .opt').forEach(function(z){z.disabled=true;});
+      $('#pts').textContent=pts+' points';$('#bar').style.width=(pts/16*100)+'%';
+      ci++;dots();var nb=$('#next');nb.hidden=false;nb.textContent=ci<4?'Next claim →':'Finish';nb.focus();}
+    else{setFb($('#fb'),'<b>Not that one.</b> '+esc(x.w),'no');picked=[];$$('#ev .opt').forEach(function(z){z.classList.remove('picked');});$('#check').disabled=true;}
+  }
+});
+$('#next').addEventListener('click',function(){
+  if(ci<4)show();
+  else{$('#claim').textContent='All four claims built.';$('#step').textContent='';$('#ev').innerHTML='';$('#next').hidden=true;
+    setFb($('#fb'),'<b>You scored '+pts+' of 16.</b> '+(pts>=14?'You choose evidence like a real literary critic.':'Restart to try again and aim for evidence that proves, not just mentions.'),'ok');
+    store.set('wonder-evidence-best',Math.max(store.get('wonder-evidence-best',0),pts));}
+});
+$('#reset').addEventListener('click',start);start();
+
+</script>
+</body>
+</html>
