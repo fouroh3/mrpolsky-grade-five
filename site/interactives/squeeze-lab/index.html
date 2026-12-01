@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squeeze Test | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--stage:#eaf1f9;--good:#15803d;--warn:#b91c1c}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--stage:#0d1a2d;--good:#4ade80;--warn:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,36vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;background:var(--stage);border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+h2{font-size:16px;margin:0 0 6px}
+p{margin:0;font-size:14px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button,.row button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true]{color:#061428}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.big small{font-size:14px;font-weight:600;color:var(--muted)}
+.status{font-weight:600;color:var(--ink);font-size:14px;margin-top:6px}
+.row{display:flex;gap:6px;margin-top:6px}.row button{flex:1;font-weight:600}
+.compare{font-size:13px;color:var(--muted);margin-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:720px){.app{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:9px 11px}.hide-sm{display:none}.big{font-size:22px}.compare{display:none}}
+@media (max-width:720px) and (min-height:600px){.compare{display:block}}
+@media (min-width:721px) and (max-height:600px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage"><canvas id="c" aria-label="A sealed syringe, zoomed in so you can see the particles inside. Drag the plunger handle to push."></canvas></div>
+  <div class="side">
+    <div class="card"><h2 class="hide-sm">What's in the sealed syringe?</h2><div class="seg" role="group" aria-label="Fill the syringe with"><button type="button" id="air" aria-pressed="true">Air</button><button type="button" id="water" aria-pressed="false">Water</button></div></div>
+    <div class="card"><label for="push" style="font-weight:700;display:block">Push the plunger</label>
+      <input id="push" type="range" min="0" max="100" value="0"><div class="ends"><span>No push</span><span>Push very hard</span></div>
+      <div class="row"><button type="button" id="let">Let go</button></div></div>
+    <div class="card" aria-live="polite"><div class="big"><span id="vol">60</span> <small>mL inside</small></div><p class="status" id="msg"></p><p class="compare" id="cmp"></p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+// Air follows Boyle's law: squeeze it until it pushes back three times as hard and the volume drops to one third (60 mL -> 20 mL).
+// Water: even the hardest hand push shrinks 60 mL of water by less than 0.01 mL, far too little to see or measure here.
+const V0=60;let fill='air',push=0,vol=V0,shake=0;const memo={air:null,water:null};
+const volFor=p=>fill==='air'?V0/(1+p/50):V0*(1-.0000005*p);
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);
+// barrel geometry
+function geo(){const bx=Math.max(28,Wd*.06),bw=Wd-bx*2-24,unit=bw/110,bh=Math.min(Ht*.36,62*unit*.36),by=Ht*.46-bh/2;return{bx,bw,bh,by,unit}}
+// particles live in (0..1) of the gas space
+const P=[];function seed(){P.length=0;if(fill==='air'){for(let i=0;i<26;i++){const a=Math.random()*6.28,s=.006;P.push({x:Math.random(),y:Math.random(),vx:Math.cos(a)*s,vy:Math.sin(a)*s*2.2})}}else{const cols=26,rows=6;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)P.push({x:(c+.5+(r%2)*.5)/(cols+.5),y:(r+.5)/rows,ph:Math.random()*6.28})}}
+function draw(){ctx.clearRect(0,0,Wd,Ht);const g=geo(),dark=document.documentElement.classList.contains('dark');const L=vol*g.unit;const x0=g.bx+6*g.unit;
+ const sx=shake>0?Math.sin(shake*1.3)*3:0;shake=Math.max(0,shake-1);
+ ctx.save();ctx.translate(sx,0);
+ // tip + sealed cap
+ ctx.fillStyle=dark?'#3b4a63':'#cbd5e1';ctx.fillRect(g.bx,g.by+g.bh*.38,6*g.unit,g.bh*.24);ctx.fillStyle='#ef4444';ctx.beginPath();ctx.roundRect(g.bx-12,g.by+g.bh*.3,16,g.bh*.4,4);ctx.fill();
+ ctx.fillStyle=dark?'#e8eef8':'#0f1f33';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('sealed',g.bx-4,g.by+g.bh*.3-6);
+ // gas/water space
+ const inner={x:x0,y:g.by+4,w:L,h:g.bh-8};ctx.fillStyle=fill==='water'?'rgba(96,165,250,.45)':(dark?'rgba(148,180,220,.08)':'rgba(255,255,255,.75)');ctx.fillRect(inner.x,inner.y,inner.w,inner.h);
+ // particles: the gas fills whatever space it has, so its particles get closer as the space shrinks
+ const r=Math.max(4,Math.min(inner.h/14,9));const t=performance.now()/1000;
+ P.forEach((p,i)=>{let X,Y;if(fill==='air'){X=inner.x+r+p.x*(inner.w-2*r);Y=inner.y+r+p.y*(inner.h-2*r)}else{X=inner.x+r+p.x*(inner.w-2*r)+Math.sin(t*9+p.ph)*1.2;Y=inner.y+r+p.y*(inner.h-2*r)+Math.cos(t*8+p.ph)*1.2}
+  const gr=ctx.createRadialGradient(X-r*.3,Y-r*.3,r*.1,X,Y,r);gr.addColorStop(0,'#fff');gr.addColorStop(.4,fill==='air'?'#a5b4fc':'#7cc4ff');gr.addColorStop(1,fill==='air'?'#4f46e5':'#1d4ed8');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill()});
+ // barrel outline + scale
+ ctx.strokeStyle=dark?'#8fa1b8':'#64748b';ctx.lineWidth=3;ctx.strokeRect(x0,g.by,62*g.unit,g.bh);
+ ctx.lineWidth=1.5;ctx.fillStyle=dark?'#e8eef8':'#0f1f33';ctx.font='600 12px system-ui';for(let v=0;v<=60;v+=5){const X=x0+v*g.unit;ctx.beginPath();ctx.moveTo(X,g.by+g.bh);ctx.lineTo(X,g.by+g.bh+(v%10?6:12));ctx.stroke();if(v%10===0)ctx.fillText(v,X,g.by+g.bh+26)}
+ ctx.fillText('mL',x0+31*g.unit,g.by+g.bh+44);
+ // plunger
+ const px=x0+L;ctx.fillStyle=dark?'#475569':'#334155';ctx.fillRect(px,g.by+3,8,g.bh-6);const rodEnd=px+44*g.unit+10; // a rigid rod, long enough that the handle stays outside the barrel
+ ctx.fillStyle=dark?'#94a3b8':'#94a3b8';ctx.fillRect(px+8,g.by+g.bh*.42,rodEnd-px-8,g.bh*.16);
+ ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.roundRect(rodEnd,g.by-g.bh*.12,18,g.bh*1.24,6);ctx.fill();
+ // push arrow showing how hard
+ if(push>0){const len=10+push*.9;ctx.strokeStyle='#ef4444';ctx.fillStyle='#ef4444';ctx.lineWidth=6;const ay=g.by-g.bh*.35;ctx.beginPath();ctx.moveTo(rodEnd+9,ay);ctx.lineTo(rodEnd+9-len+12,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(rodEnd+9-len,ay);ctx.lineTo(rodEnd+9-len+14,ay-9);ctx.lineTo(rodEnd+9-len+14,ay+9);ctx.fill();ctx.font='700 13px system-ui';ctx.textAlign='center';ctx.fillText('push',rodEnd+9-len/2,ay-10)}
+ ctx.restore();handle={x:rodEnd,y:g.by-g.bh*.12,w:18,h:g.bh*1.24,x0,unit:g.unit}}
+let handle=null,drag=null;
+function step(){const target=volFor(push);vol+=(target-vol)*.15;if(fill==='air'){P.forEach(p=>{p.x+=p.vx*(60/Math.max(vol,8));p.y+=p.vy;if(p.x<0){p.x=-p.x;p.vx=Math.abs(p.vx)}if(p.x>1){p.x=2-p.x;p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=-p.y;p.vy=Math.abs(p.vy)}if(p.y>1){p.y=2-p.y;p.vy=-Math.abs(p.vy)}})}}
+function ui(){const v=volFor(push);$('vol').textContent=fill==='air'?Math.round(v):'60';const m=$('msg'),c=$('cmp');
+ if(fill==='air'){if(push===0){m.textContent='Try pushing the plunger.';c.textContent='The end is sealed, so no air can get out.'}else{m.textContent=`The air squished from 60 mL down to ${Math.round(v)} mL!`;c.textContent='Air is a gas. Its particles have lots of space between them, so pushing moves them closer together. The harder you push, the smaller the volume.'}
+  memo.air=Math.round(v)}
+ else{if(push===0){m.textContent='Try pushing the plunger.';c.textContent='The end is sealed, so no water can get out.'}else{m.textContent='It won’t budge! The water stays at 60 mL.';c.textContent='Water is a liquid. Its particles are already touching, so there is almost no space to squeeze out. Liquids are almost incompressible.'}}}
+function setPush(v){const old=push;push=+v;$('push').value=push;if(fill==='water'&&push>old)shake=16;ui()}
+$('push').addEventListener('input',e=>setPush(e.target.value));
+$('let').onclick=()=>setPush(0);
+function setFill(f){fill=f;$('air').setAttribute('aria-pressed',String(f==='air'));$('water').setAttribute('aria-pressed',String(f==='water'));vol=volFor(push);seed();ui()}
+$('air').onclick=()=>setFill('air');$('water').onclick=()=>setFill('water');
+cv.addEventListener('pointerdown',e=>{if(!handle)return;const r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;if(X>handle.x-20&&X<handle.x+handle.w+40&&Y>handle.y-20&&Y<handle.y+handle.h+20){drag={x:X,p:push};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect(),X=e.clientX-r.left;setPush(Math.max(0,Math.min(100,drag.p+(drag.x-X)/2.2)))});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function loop(){step();draw();requestAnimationFrame(loop)}
+size();seed();ui();loop();
+})();
+</script>
+</body>
+</html>

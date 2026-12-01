@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Particle Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--box:#0b1a2e;--box-line:#2b4a70;--chip:#eef3fa}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--box:#060d18;--box-line:#2b4a70;--chip:#18243a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,36vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;background:var(--box);border-radius:14px;border:1px solid var(--box-line);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage-tag{position:absolute;left:12px;top:10px;color:#cfe0ff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;pointer-events:none}
+.zoom{position:absolute;right:10px;top:10px;width:92px;height:92px;border-radius:12px;background:rgba(255,255,255,.92);border:1px solid #9fb6d6;display:grid;place-items:center;pointer-events:none}
+.zoom small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10px;color:#334;font-weight:600}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.state{display:flex;align-items:center;gap:12px}
+.state b{font-size:26px;line-height:1.1;display:block}
+.state span{color:var(--muted);font-size:13px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--accent)}
+label.row{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:6px}
+label.row small{font-weight:500;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-2px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.presets button,.tog button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font-weight:600}
+.presets button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .presets button[aria-pressed=true]{color:#061428}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tog button{font-weight:500;font-size:14px;padding:4px 8px}
+.tog button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.meter{margin:6px 0}
+.meter div{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:5px;transition:width .3s}
+.explain{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}
+ .card{padding:9px 11px}
+ .state b{font-size:21px}
+ .explain,.meters{display:none}
+ .zoom{width:70px;height:70px}
+}
+@media (max-width:520px) and (min-height:700px){.meters,.explain{display:block}}
+@media (min-width:521px) and (max-height:680px){.side{gap:8px}.card{padding:9px 12px}.explain{font-size:13px;margin-top:6px}.state b{font-size:22px}.meter{margin:3px 0}}
+@media (min-width:521px) and (max-height:540px){.meters{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" aria-label="A box of particles. Drag to push them around." role="img"></canvas>
+    <div class="stage-tag">Zoomed in: particles</div>
+    <div class="zoom" aria-hidden="true"><svg id="zoomArt" width="70" height="70" viewBox="0 0 70 70"></svg><small id="zoomLbl">Ice</small></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><div class="state"><span class="dot" id="dot"></span><div><b id="stateName">Solid</b><span id="stateSub">Particles vibrate in place</span></div></div><p class="explain" id="explain"></p></div>
+    <div class="card">
+      <label class="row" for="heat">Heat energy <small id="heatTxt">Low</small></label>
+      <input id="heat" type="range" min="0" max="100" value="12" aria-describedby="heatHelp">
+      <div class="ends"><span>Colder</span><span>Hotter</span></div>
+      <span id="heatHelp" class="sr">Slide right to add heat energy, left to take it away.</span>
+      <div class="presets" role="group" aria-label="Jump to a state">
+        <button type="button" data-t="12">Solid</button><button type="button" data-t="36">Liquid</button><button type="button" data-t="88">Gas</button>
+      </div>
+    </div>
+    <div class="card tog" role="group" aria-label="Viewing tools">
+      <button type="button" id="bonds" aria-pressed="false">Show attraction</button>
+      <button type="button" id="track" aria-pressed="false">Follow one</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="reset">Start over</button>
+    </div>
+    <div class="card meters">
+      <div class="meter"><div><span>How fast particles move</span><span id="spdTxt"></span></div><div class="bar"><i id="spd"></i></div></div>
+      <div class="meter"><div><span>Space between particles</span><span id="gapTxt"></span></div><div class="bar"><i id="gap"></i></div></div>
+      <div class="meter"><div><span>Pull between particles</span><span id="pullTxt"></span></div><div class="bar"><i id="pull"></i></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+// Theme: follow the parent page's .dark class (or the system setting when opened on its own).
+function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+
+// A real particle simulation: Lennard-Jones attraction/repulsion, gentle gravity, and a thermostat set by the heat slider.
+// Units are "particle widths"; states emerge from the physics, they are not animated by hand.
+const N=60,W=18,H=13,G=0.12,DT=0.005,RC2=6.25;
+const x=new Float64Array(N),y=new Float64Array(N),vx=new Float64Array(N),vy=new Float64Array(N),ax=new Float64Array(N),ay=new Float64Array(N);
+const trail=[];let tracked=17,T=0.1,paused=false,showBonds=false,follow=false,drag=null;
+function reset(){let k=0;const cols=10;for(let i=0;k<N;i++){const r=Math.floor(i/cols),c=i%cols;x[k]=W/2-cols*1.12/2+c*1.12+(r%2)*.56+.5;y[k]=.62+r*.97;vx[k]=(Math.random()-.5)*.3;vy[k]=(Math.random()-.5)*.3;k++}let mx=0,my=0;for(let i=0;i<N;i++){mx+=vx[i];my+=vy[i]}for(let i=0;i<N;i++){vx[i]-=mx/N;vy[i]-=my/N}trail.length=0;forces()}
+function forces(){ax.fill(0);ay.fill(-G);
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=x[i]-x[j],dy=y[i]-y[j],r2=dx*dx+dy*dy;if(r2>RC2)continue;const ir2=1/Math.max(r2,.64),ir6=ir2*ir2*ir2,f=24*ir2*ir6*(2*ir6-1);ax[i]+=f*dx;ay[i]+=f*dy;ax[j]-=f*dx;ay[j]-=f*dy}
+ for(let i=0;i<N;i++){if(x[i]<.5)ax[i]+=60*(.5-x[i]);if(x[i]>W-.5)ax[i]-=60*(x[i]-W+.5);if(y[i]<.5)ay[i]+=60*(.5-y[i]);if(y[i]>H-.5)ay[i]-=60*(y[i]-H+.5)}
+ if(drag){for(let i=0;i<N;i++){const dx=x[i]-drag.x,dy=y[i]-drag.y,r2=dx*dx+dy*dy;if(r2<4){const s=8*(1-r2/4)/Math.sqrt(r2+.05);ax[i]+=s*dx;ay[i]+=s*dy}}}}
+function step(){for(let i=0;i<N;i++){vx[i]+=.5*DT*ax[i];vy[i]+=.5*DT*ay[i];x[i]+=DT*vx[i];y[i]+=DT*vy[i]}forces();let ke=0;for(let i=0;i<N;i++){vx[i]+=.5*DT*ax[i];vy[i]+=.5*DT*ay[i];ke+=.5*(vx[i]*vx[i]+vy[i]*vy[i])}
+ const lam=Math.sqrt(1+.02*(T/Math.max(ke/N,1e-6)-1));for(let i=0;i<N;i++){vx[i]*=lam;vy[i]*=lam}}
+
+// Slider 0..100 maps to temperature 0.05..1.4 (reduced units). State bands come from testing this model.
+const tOf=v=>.05+Math.pow(v/100,1.25)*1.35;
+function stateOf(t){if(t<.32)return['Solid','Particles vibrate in place','solid'];if(t<.37)return['Melting','The pattern is breaking apart','melt'];if(t<.52)return['Liquid','Particles slide past each other','liquid'];if(t<.68)return['Boiling','Some particles escape into a gas','boil'];return['Gas','Particles fly in every direction','gas']}
+const EXPLAIN={solid:'In a solid, strong attraction holds the particles close together in a pattern. They still move: they vibrate (jiggle) in place. That is why a solid keeps its own shape.',
+melt:'Heat energy makes the particles vibrate harder. Some break out of their spots in the pattern. The solid is melting into a liquid.',
+liquid:'In a liquid, particles are still close, but they have enough energy to slide past each other. A liquid flows and takes the shape of its container, but it keeps the same volume.',
+boil:'The fastest particles break away from the liquid completely. They escape into the space above as a gas.',
+gas:'In a gas, particles move fast in every direction with big spaces between them. The attraction between them hardly matters, so a gas spreads out to fill its whole container.'};
+const COL={solid:'#7dd3fc',melt:'#93c5fd',liquid:'#60a5fa',boil:'#a5b4fc',gas:'#c4b5fd'};
+const ZOOM={solid:['Ice','<rect x="17" y="20" width="36" height="32" rx="4" fill="#bfe6ff" stroke="#5aa9d8" stroke-width="2"/><path d="M23 26h10M23 31h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'],
+melt:['Melting ice','<path d="M10 56h50" stroke="#8fb3d9" stroke-width="2"/><ellipse cx="35" cy="54" rx="24" ry="4" fill="#7cc0f2"/><rect x="22" y="28" width="26" height="24" rx="6" fill="#bfe6ff" stroke="#5aa9d8" stroke-width="2"/>'],
+liquid:['Water','<path d="M18 18h34l-4 38H22z" fill="#eef6ff" stroke="#7d93ad" stroke-width="2"/><path d="M20.4 34h29.2l-2.3 22H22.7z" fill="#4ea4ee"/>'],
+boil:['Boiling water','<path d="M18 26h34l-4 32H22z" fill="#eef6ff" stroke="#7d93ad" stroke-width="2"/><path d="M19.5 38h31l-2.6 20H22z" fill="#4ea4ee"/><circle cx="30" cy="48" r="2.5" fill="#fff"/><circle cx="40" cy="52" r="2" fill="#fff"/><circle cx="36" cy="44" r="1.6" fill="#fff"/><path d="M28 20c-3-4 3-6 0-10M40 20c-3-4 3-6 0-10" stroke="#9aa9bb" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+gas:['Water vapour','<path d="M18 50c-4-6 4-8 0-14s4-8 0-14M35 54c-4-6 4-8 0-14s4-8 0-14M52 50c-4-6 4-8 0-14s4-8 0-14" stroke="#9aa9bb" stroke-width="3" fill="none" stroke-linecap="round"/>']};
+
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let S=1,ox=0,oy=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);S=Math.min(r.width/W,r.height/H);ox=(r.width-W*S)/2;oy=(r.height-H*S)/2}
+addEventListener('resize',size);
+const px=i=>ox+x[i]*S,py=i=>oy+(H-y[i])*S;
+let cur='';
+function draw(){const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
+ ctx.strokeStyle='rgba(148,180,220,.35)';ctx.lineWidth=2;ctx.strokeRect(ox,oy,W*S,H*S);
+ if(showBonds){ctx.lineWidth=Math.max(1.5,S*.09);for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=x[i]-x[j],dy=y[i]-y[j],r2=dx*dx+dy*dy;if(r2<1.69){const a=Math.min(1,(1.69-r2)/.5);ctx.strokeStyle=`rgba(251,191,36,${.25+.55*a})`;ctx.beginPath();ctx.moveTo(px(i),py(i));ctx.lineTo(px(j),py(j));ctx.stroke()}}}
+ if(follow&&trail.length>1){ctx.strokeStyle='rgba(251,113,133,.75)';ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,k)=>{const X=ox+p[0]*S,Y=oy+(H-p[1])*S;k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke()}
+ const rad=S*.47,col=COL[cur]||'#60a5fa';
+ for(let i=0;i<N;i++){const X=px(i),Y=py(i),hot=follow&&i===tracked;const g=ctx.createRadialGradient(X-rad*.35,Y-rad*.35,rad*.1,X,Y,rad);g.addColorStop(0,'#fff');g.addColorStop(.35,hot?'#fda4af':col);g.addColorStop(1,hot?'#e11d48':'#1d4ed8');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,rad,0,7);ctx.fill()}
+ if(drag){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(ox+drag.x*S,oy+(H-drag.y)*S,S*1.6,0,7);ctx.stroke();ctx.setLineDash([])}}
+
+const $=id=>document.getElementById(id),heat=$('heat');
+function setHeat(v){heat.value=v;T=tOf(+v);ui()}
+function ui(){const [n,sub,k]=stateOf(T);const v=+heat.value;$('heatTxt').textContent=v<20?'Low':v<45?'Medium':v<70?'High':'Very high';
+ if(k!==cur){cur=k;$('stateName').textContent=n;$('stateSub').textContent=sub;$('dot').style.background=COL[k];$('explain').textContent=EXPLAIN[k];$('zoomLbl').textContent=ZOOM[k][0];$('zoomArt').innerHTML=ZOOM[k][1]}
+ document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(stateOf(tOf(+b.dataset.t))[2]===k)))}
+heat.addEventListener('input',()=>setHeat(heat.value));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>setHeat(b.dataset.t)));
+function toggle(btn,fn){btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));fn(on)})}
+toggle($('bonds'),on=>showBonds=on);toggle($('track'),on=>{follow=on;trail.length=0;tracked=Math.floor(Math.random()*N)});toggle($('pause'),on=>{paused=on;$('pause').textContent=on?'Play':'Pause'});
+$('reset').addEventListener('click',()=>{reset();setHeat(12)});
+// Drag to push particles (mouse, pen or touch).
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-ox)/S,y:H-(e.clientY-r.top-oy)/S}}
+cv.addEventListener('pointerdown',e=>{drag=pt(e);cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(drag)drag=pt(e)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drag=null;cv.style.cursor='grab'}));
+
+let frame=0;
+function meters(){let ke=0,nn=0,pull=0;for(let i=0;i<N;i++){ke+=.5*(vx[i]*vx[i]+vy[i]*vy[i]);let best=1e9,c=0;for(let j=0;j<N;j++){if(i===j)continue;const dx=x[i]-x[j],dy=y[i]-y[j],r2=dx*dx+dy*dy;if(r2<best)best=r2;if(r2<1.69)c++}nn+=Math.sqrt(best);pull+=c}
+ const sp=Math.sqrt(2*ke/N),gap=nn/N-1,pl=pull/N;
+ $('spd').style.width=Math.min(100,sp/1.7*100)+'%';$('gap').style.width=Math.min(100,Math.max(4,gap/1.4*100))+'%';$('pull').style.width=Math.min(100,pl/6*100)+'%';
+ $('spdTxt').textContent=sp<.6?'slow':sp<1.1?'medium':'fast';$('gapTxt').textContent=gap<.25?'tiny':gap<.6?'small':'large';$('pullTxt').textContent=pl>4?'strong':pl>2.5?'medium':'weak'}
+function loop(){if(!paused){for(let s=0;s<20;s++)step();if(follow){trail.push([x[tracked],y[tracked]]);if(trail.length>120)trail.shift()}}
+ draw();if(++frame%15===0)meters();requestAnimationFrame(loop)}
+const p=new URLSearchParams(location.search).get('start');
+size();reset();setHeat(p==='liquid'?36:p==='gas'?88:12);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){/* keep running: motion is the content, but slow it */}
+loop();
+})();
+</script>
+</body>
+</html>

@@ -95,7 +95,7 @@
 .think-callout{border-left-color:#7c3aed}
 
 /* Previous / next */
-.lesson-pager{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2.5rem 0 1rem}
+.lesson-pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem;margin:2.5rem 0 1rem}
 .lesson-pager a{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.2rem;border:1px solid var(--g5-line);border-radius:16px;text-decoration:none;color:inherit;background:var(--g5-card)}
 .lesson-pager a:hover{border-color:#2563c5}
 .lesson-pager small{color:var(--g5-muted);font-weight:600}
@@ -149,3 +149,4 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .flagship-frame iframe{display:block;width:100%;height:min(var(--frame-h,560px),82vh);border:0}
 .flagship-description{margin:.6rem 0 .4rem;font-size:.95rem}
 .flagship-open{display:inline-flex}
+.lesson-pager strong{overflow-wrap:anywhere}

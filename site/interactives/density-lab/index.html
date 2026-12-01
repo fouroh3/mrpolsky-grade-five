@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sink or Float Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--stage:#eaf1f9;--glass:#6b7f99;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--stage:#0d1a2d;--glass:#8fa1b8;--good:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,36vw,300px);grid-template-rows:auto minmax(0,1fr);gap:10px 12px;padding:12px}
+.tabs{grid-column:1/-1;display:flex;gap:6px}
+.tabs button{flex:1;max-width:240px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .tabs button[aria-selected=true]{color:#061428}
+.stage{min-height:0;border-radius:14px;background:var(--stage);border:1px solid var(--line);overflow:hidden}
+.stage svg{width:100%;height:100%;display:block}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+h2{font-size:16px;margin:0 0 6px}
+p{margin:0;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.grid button,.row button,select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 8px}
+.grid button{display:flex;align-items:center;gap:8px;text-align:left;font-size:14px}
+.grid button i{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.grid button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.grid button:disabled{opacity:.45;cursor:default}
+select{width:100%;font-weight:500}
+.row{display:flex;gap:6px;margin-top:8px}.row button{flex:1}
+.status{font-size:15px;color:var(--ink);font-weight:600}
+.status.good{color:var(--good)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+td{padding:3px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+[hidden]{display:none!important}
+.nums-sm{display:none;font-weight:700;color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (min-width:721px) and (max-height:680px){.hide-sm{display:none}}
+@media (max-width:720px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(180px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:9px 11px}.tabs button{max-width:none;min-height:38px;font-size:14px}.hide-sm{display:none}.grid{grid-template-columns:repeat(3,1fr)}.grid button{min-height:36px;font-size:13px;gap:5px;padding:2px 5px}.grid button i{width:12px;height:12px}table{display:none}.nums-sm{display:inline}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="tabs" role="tablist" aria-label="Activities">
+    <button role="tab" id="tabA" aria-selected="true" aria-controls="sideA">Same-size blocks</button>
+    <button role="tab" id="tabB" aria-selected="false" aria-controls="sideB">Layer liquids</button>
+  </div>
+  <div class="stage"><svg id="svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A tank of liquid"></svg></div>
+
+  <div class="side" id="sideA" role="tabpanel" aria-labelledby="tabA">
+    <div class="card"><h2 class="hide-sm">Every block has the same volume: 50 mL</h2><p class="hide-sm" style="margin-bottom:8px">Tap a block to drop it in. Tap it again to take it out.</p>
+      <div class="grid" id="blocks" role="group" aria-label="Blocks"></div></div>
+    <div class="card"><label for="liq" style="font-weight:700;font-size:14px;display:block;margin-bottom:4px">Liquid in the tank</label><select id="liq"></select></div>
+    <div class="card" aria-live="polite"><p class="status" id="aStatus">Pick a block.</p><p id="aSub" style="margin-top:4px"></p>
+      <table id="aTable" hidden><tr><td id="tBlock"></td><td id="tBm"></td></tr><tr><td id="tLiq"></td><td id="tLm"></td></tr></table></div>
+  </div>
+
+  <div class="side" id="sideB" role="tabpanel" aria-labelledby="tabB" hidden>
+    <div class="card"><h2 class="hide-sm">Pour in equal amounts</h2><p class="hide-sm" style="margin-bottom:8px">Pour the liquids in any order. Watch where each one ends up.</p>
+      <div class="grid" id="pours" role="group" aria-label="Liquids to pour"></div></div>
+    <div class="card"><h2 class="hide-sm">Drop in an object</h2><div class="grid" id="drops" role="group" aria-label="Objects to drop"></div>
+</div>
+    <div class="card" aria-live="polite"><p class="status" id="bStatus">Pour in a liquid.</p><p id="bSub" style="margin-top:4px"></p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id),svg=$('svg');
+
+// ---------- A: same-size (50 mL) blocks. Densities in g/mL are typical real values. ----------
+const BLOCKS=[{id:'cork',name:'Cork',d:.24,c:'#d6a46b',t:'#b07d45'},{id:'pine',name:'Pine wood',d:.5,c:'#f3cf8f',t:'#c99a4f'},{id:'wax',name:'Candle wax',d:.9,c:'#fdf6e3',t:'#d9c9a3'},
+ {id:'acrylic',name:'Hard plastic',d:1.18,c:'#7dd3fc',t:'#0284c7'},{id:'alu',name:'Aluminum',d:2.7,c:'#d1d5db',t:'#6b7280'},{id:'steel',name:'Steel',d:7.9,c:'#64748b',t:'#334155'}];
+const LIQS=[{id:'oil',name:'Vegetable oil',d:.92,c:'#facc15',a:.45},{id:'water',name:'Water',d:1,c:'#60a5fa',a:.45},{id:'salt',name:'Very salty water',d:1.2,c:'#93c5fd',a:.55},{id:'syrup',name:'Corn syrup',d:1.37,c:'#fbbf24',a:.6}];
+const V=50,massOf=d=>Math.round(d*V);
+let liq=LIQS[1],last=null;const state={};
+BLOCKS.forEach((b,k)=>{state[b.id]={in:false,y:0,v:0,x:0};const bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed','false');bt.innerHTML=`<i style="background:${b.c};border-color:${b.t}"></i>${b.name}`;
+ bt.onclick=()=>{const s=state[b.id];s.in=!s.in;bt.setAttribute('aria-pressed',String(s.in));if(s.in){s.y=-60;s.v=0;last=b}else if(last===b)last=null;aText()};$('blocks').appendChild(bt)});
+LIQS.forEach(l=>{const o=document.createElement('option');o.value=l.id;o.textContent=l.name;$('liq').appendChild(o)});$('liq').value='water';
+$('liq').onchange=e=>{liq=LIQS.find(l=>l.id===e.target.value);aText()};
+function aText(){const st=$('aStatus'),sb=$('aSub');st.className='status';if(!last){st.textContent='Pick a block.';sb.textContent='Which blocks do you think will float?';$('aTable').hidden=true;return}
+ const bm=massOf(last.d),lm=massOf(liq.d);const nums=`<span class="nums-sm">${last.name} block: ${bm} g. 50 mL of ${liq.name.toLowerCase()}: ${lm} g. </span>`;$('aTable').hidden=false;$('tBlock').textContent=`${last.name} block (50 mL)`;$('tBm').textContent=bm+' g';$('tLiq').textContent=`50 mL of ${liq.name.toLowerCase()}`;$('tLm').textContent=lm+' g';
+ if(bm<lm){st.className='status good';st.textContent=`${last.name} floats.`;sb.innerHTML=nums+`The block has less mass than the same volume of ${liq.name.toLowerCase()}. It is less dense, so it floats.`}
+ else if(bm>lm){st.textContent=`${last.name} sinks.`;sb.innerHTML=nums+`The block has more mass than the same volume of ${liq.name.toLowerCase()}. It is denser, so it sinks.`}
+ else{st.textContent=`${last.name} hovers.`;sb.innerHTML=nums+'Same density as the liquid, so it neither sinks nor floats.'}}
+// Tank geometry (svg units). Block = 50 px cube. Physics: weight vs buoyant force (liquid density × submerged volume).
+const TX=60,TW=480,TOP=110,SURF=150,BOT=390,S=50;
+function stepA(){const g=.5;BLOCKS.forEach((b,k)=>{const s=state[b.id];if(!s.in)return;s.x=TX+20+k*(TW-40)/6+((TW-40)/6-S)/2;
+ const bottom=s.y+S,sub=Math.max(0,Math.min(S,bottom-SURF))/S;let a=g*(1-(liq.d/b.d)*sub);a-=s.v*(sub>0?.05:.01)+(sub>0?.004*s.v*Math.abs(s.v):0);s.v+=a;s.y+=s.v;if(s.y+S>BOT){s.y=BOT-S;s.v=0}})}
+function arrow(x,y1,len,col,label,up){const cap=len>110;const L=Math.min(len,110);const y2=up?y1-L:y1+L;const hd=up?-1:1;
+ return `<path d="M${x} ${y1}V${y2-hd*8}" stroke="${col}" stroke-width="5" ${cap?'stroke-dasharray="10 5"':''}/><path d="M${x-8} ${y2-hd*10}L${x} ${y2}L${x+8} ${y2-hd*10}z" fill="${col}"/>`}
+function drawA(){const dark=document.documentElement.classList.contains('dark');let blocks='',arrows='';
+ BLOCKS.forEach(b=>{const s=state[b.id];if(!s.in)return;blocks+=`<rect x="${s.x}" y="${s.y}" width="${S}" height="${S}" rx="5" fill="${b.c}" stroke="${b.t}" stroke-width="2.5"/>`+(b.id==='pine'?`<path d="M${s.x+8} ${s.y+14}q20-6 34 0M${s.x+8} ${s.y+30}q20 6 34 0" stroke="${b.t}" stroke-width="1.6" fill="none"/>`:'')+(b.id==='cork'?`<circle cx="${s.x+15}" cy="${s.y+18}" r="2.5" fill="${b.t}"/><circle cx="${s.x+33}" cy="${s.y+32}" r="2" fill="${b.t}"/><circle cx="${s.x+30}" cy="${s.y+12}" r="1.6" fill="${b.t}"/>`:'');
+  if(last===b){const sub=Math.max(0,Math.min(S,s.y+S-SURF))/S,W=massOf(b.d)*.9,B=massOf(liq.d)*sub*.9,cx=s.x+S/2;
+   arrows+=arrow(cx+10,s.y+S/2,W*1.8,'#ef4444','w',false)+arrow(cx-10,s.y+S/2,B*1.8,'#22c55e','b',true)}});
+ const legend=last?`<g font-size="13" font-weight="700"><rect x="${TX}" y="12" width="12" height="12" fill="#22c55e"/><text x="${TX+18}" y="23" fill="var(--ink)">Push up from the liquid (buoyant force)</text><rect x="${TX}" y="32" width="12" height="12" fill="#ef4444"/><text x="${TX+18}" y="43" fill="var(--ink)">Pull down from gravity (weight)</text></g>`:'';
+ svg.innerHTML=`${legend}<rect x="${TX}" y="${SURF}" width="${TW}" height="${BOT-SURF}" fill="${liq.c}" fill-opacity="${liq.a}"/>${blocks}
+ <rect x="${TX}" y="${SURF}" width="${TW}" height="${BOT-SURF}" fill="${liq.c}" fill-opacity=".18"/><path d="M${TX} ${SURF}h${TW}" stroke="${liq.c}" stroke-width="3"/>
+ <path d="M${TX} ${TOP}V${BOT}H${TX+TW}V${TOP}" fill="none" stroke="var(--glass)" stroke-width="4"/>${arrows}<text x="${TX+TW/2}" y="${BOT+26}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--muted)">Every block has the same volume: 50 mL</text>`}
+
+// ---------- B: a density jar ----------
+const POURS=[{id:'honey',name:'Honey',d:1.42,c:'#d97706'},{id:'soap',name:'Dish soap',d:1.06,c:'#22c55e'},{id:'water',name:'Water (blue)',d:1,c:'#3b82f6',short:'Water'},{id:'oil',name:'Vegetable oil',d:.92,c:'#fde047',short:'Oil'}];
+const OBJS=[{id:'ball',short:'Ping-pong',name:'Ping-pong ball',d:.08,c:'#fff7ed',r:13},{id:'cap',name:'Bottle cap',d:.9,c:'#ef4444',r:10},{id:'lego',name:'Toy brick',d:1.05,c:'#f97316',r:9},{id:'bead',name:'Plastic bead',d:1.18,c:'#a855f7',r:8},{id:'nut',name:'Steel nut',d:7.9,c:'#94a3b8',r:9}];
+let layers=[],anim=[],objs=[];const JX=200,JW=200,JB=395,LH=62;
+POURS.forEach(p=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background:${p.c}"></i>${p.short||p.name}`;b.onclick=()=>pour(p,b);b.dataset.id=p.id;$('pours').appendChild(b)});
+OBJS.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background:${o.c};border-radius:50%"></i>${o.short||o.name}`;b.onclick=()=>dropObj(o,b);b.dataset.id=o.id;$('drops').appendChild(b)});
+// layers[] holds liquids in the order they sit, bottom first. Each has a drawn y position that eases to its target.
+function pour(p,btn){if(layers.find(l=>l.p===p))return;btn.disabled=true;const top=JB-layers.length*LH;layers.push({p,y:top-LH-60,from:layers.length});
+ const before=layers.map(l=>l.p.name);layers.sort((a,b)=>b.p.d-a.p.d);const idx=layers.findIndex(l=>l.p===p);
+ const above=layers.slice(idx+1).map(l=>l.p.name.toLowerCase().replace(' (blue)',''));
+ $('bStatus').className='status';$('bStatus').textContent=above.length?`The ${p.name.toLowerCase().replace(' (blue)','')} sinks below the ${above.join(' and the ')}.`:`The ${p.name.toLowerCase().replace(' (blue)','')} stays on top.`;
+ $('bSub').textContent=above.length?'It is denser, so it moves down under the less dense liquids.':layers.length>1?'It is the least dense liquid in the jar so far.':'Pour another liquid. Where will it go?';
+ objs.forEach(o=>o.settled=false);if(layers.length===4){$('bSub').textContent+=' All four layers are in. Densest at the bottom, least dense at the top!'}}
+function dropObj(o,btn){if(!layers.length){$('bStatus').textContent='Pour some liquids in first.';return}btn.disabled=true;objs.push({o,y:40,x:JX+30+objs.length*(JW-60)/4,settled:false});}
+function rest(ob){// Sink through each liquid that is less dense than the object; float on the first one that is denser.
+ const nm=l=>l.p.name.toLowerCase().replace(' (blue)','');const r=ob.o.r;
+ for(let i=layers.length-1;i>=0;i--){if(ob.o.d<layers[i].p.d){const top=JB-(i+1)*LH,f=Math.min(1,ob.o.d/layers[i].p.d),passed=layers.slice(i+1).map(nm);
+   return{y:top+r*(2*f-1),on:passed.length?`sinks through the ${passed.join(' and the ')}, then floats on the ${nm(layers[i])}`:`floats on the ${nm(layers[i])}`}}}
+ return{y:JB-r,on:'sinks all the way to the bottom'}}
+function stepB(){layers.forEach((l,i)=>{const ty=JB-(i+1)*LH;l.y+=(ty-l.y)*.06});
+ objs.forEach(ob=>{const r=rest(ob);ob.y+=(r.y-ob.y)*.05;if(!ob.settled&&Math.abs(r.y-ob.y)<1){ob.settled=true;$('bStatus').className='status good';$('bStatus').textContent=`The ${ob.o.name.toLowerCase()} ${r.on}.`;
+  $('bSub').textContent=ob.o.d>layers[0].p.d?'It is denser than every liquid in the jar.':'An object sinks through liquids that are less dense than it is, and floats on a liquid that is denser.'}})}
+function drawB(){let ls='';const order=layers.slice().sort((a,b)=>a.y-b.y);
+ layers.forEach(l=>{ls+=`<rect x="${JX}" y="${l.y}" width="${JW}" height="${LH}" fill="${l.p.c}" fill-opacity=".78"/><text x="${JX+JW+14}" y="${l.y+LH/2+5}" font-size="14" font-weight="600" fill="var(--ink)">${l.p.name.replace(' (blue)','')}</text>`});
+ const os=objs.map(ob=>ob.o.id==='nut'?`<g transform="translate(${ob.x} ${ob.y})"><path d="M-10 -6l10-6 10 6v12l-10 6-10-6z" fill="#94a3b8" stroke="#475569" stroke-width="2"/><circle r="4" fill="var(--stage)" stroke="#475569"/></g>`:ob.o.id==='lego'?`<g transform="translate(${ob.x} ${ob.y})"><rect x="-12" y="-7" width="24" height="14" rx="2" fill="#f97316" stroke="#c2410c" stroke-width="2"/><rect x="-9" y="-11" width="6" height="4" fill="#f97316" stroke="#c2410c"/><rect x="3" y="-11" width="6" height="4" fill="#f97316" stroke="#c2410c"/></g>`:ob.o.id==='cap'?`<rect x="${ob.x-11}" y="${ob.y-6}" width="22" height="12" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>`:`<circle cx="${ob.x}" cy="${ob.y}" r="${ob.o.r}" fill="${ob.o.c}" stroke="#334155" stroke-width="2"/>`).join('');
+ svg.innerHTML=`${ls}${os}<path d="M${JX-6} ${JB-4*LH-40}V${JB}q0 6 6 6h${JW}q6 0 6-6V${JB-4*LH-40}" fill="none" stroke="var(--glass)" stroke-width="4"/>`+(layers.length?'':`<text x="${JX+JW/2}" y="${JB-120}" text-anchor="middle" font-size="15" fill="var(--muted)">Empty jar</text>`)}
+{const e=document.createElement('button');e.type='button';e.id='emptyB';e.textContent='Empty jar';e.style.justifyContent='center';$('drops').appendChild(e)}
+$('emptyB').onclick=()=>{layers=[];objs=[];document.querySelectorAll('#pours button,#drops button').forEach(b=>b.disabled=false);$('bStatus').textContent='Pour in a liquid.';$('bSub').textContent=''};
+
+let tab='A';function setTab(t){tab=t;$('tabA').setAttribute('aria-selected',String(t==='A'));$('tabB').setAttribute('aria-selected',String(t==='B'));$('sideA').hidden=t!=='A';$('sideB').hidden=t!=='B';
+ svg.setAttribute('viewBox',t==='A'?'40 0 520 425':'150 60 360 350');svg.setAttribute('aria-label',t==='A'?'A tank of liquid with same-size blocks':'A tall jar for layering liquids')}
+$('tabA').onclick=()=>setTab('A');$('tabB').onclick=()=>setTab('B');
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=tab==='A'?'B':'A';setTab(t);$('tab'+t).focus()}});
+function loop(){if(tab==='A'){stepA();drawA()}else{stepB();drawB()}requestAnimationFrame(loop)}
+setTab(new URLSearchParams(location.search).get('tab')==='layers'?'B':'A');aText();loop();
+})();
+</script>
+</body>
+</html>
