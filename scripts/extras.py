@@ -10,16 +10,31 @@ import json, html
 
 e = lambda s: html.escape(str(s), quote=True)
 
+def pill(term, meaning, say=None, src=None):
+    """One word pill. The meaning lives in data-def; grade5.js shows it in the shared panel when the pill is tapped."""
+    sa = f' data-say="{e(say)}"' if say else ''
+    fr = f' data-from="{e(src[0])}" data-from-href="{e(src[1])}"' if src else ''
+    return f'<li><button type="button" class="word-pill" aria-expanded="false" data-term="{e(term)}" data-def="{e(meaning)}"{sa}{fr}>{e(term)}</button></li>'
+
+def pills(items, nojs):
+    return ('<div class="pill-box" data-pills><ul class="word-pills">' + ''.join(items) + '</ul>'
+            '<div class="word-panel" role="region" aria-label="Word meaning" aria-live="polite" hidden></div>'
+            f'<noscript><dl class="word-nojs">{nojs}</dl></noscript></div>')
+
 def vocab_list(vocab):
-    """Lesson vocab as tap-to-hear word cards (enhanced by grade5.js)."""
+    """Lesson vocab as word pills: tap a word to open its meaning (enhanced by grade5.js)."""
     if not vocab:
         return ''
-    cards = ''
-    for v in vocab:
-        term, meaning = v[0], v[1]
-        say = f' data-say="{e(v[2])}"' if len(v) > 2 and v[2] else ''
-        cards += f'<div class="word-card"{say}><dt>{e(term)}</dt><dd>{e(meaning)}</dd></div>'
-    return f'<details class="vocab" open><summary>Words worth knowing</summary><dl class="word-cards">{cards}</dl></details>'
+    items = [pill(v[0], v[1], v[2] if len(v) > 2 else None) for v in vocab]
+    nojs = ''.join(f'<dt>{e(v[0])}</dt><dd>{e(v[1])}</dd>' for v in vocab)
+    return f'<div class="vocab"><h3>Words worth knowing</h3><p class="vocab-tip">Tap a word to see what it means.</p>{pills(items, nojs)}</div>'
+
+def goals_box(goals, note='', n_label='I can…'):
+    """Learning goals, tucked into a small dropdown: important, but not worth the space on every visit."""
+    lis = ''.join(f'<li>{e(g)}</li>' for g in goals)
+    cn = f'<p class="curriculum-note">{e(note)}</p>' if note else ''
+    return (f'<details id="goals" class="hub-goals"><summary><span>Learning goals</span><small>{len(goals)} things you will be able to do</small></summary>'
+            f'<ul class="goal-list">{lis}</ul>{cn}</details>')
 
 def lexicon(unit):
     """Pronunciation help for the read-aloud voice, from unit 'pronounce' and every vocab 'say'."""
@@ -81,25 +96,23 @@ def lesson_sections(l):
             'challenge': 'Go further' if l.get('challenge') else None}
 
 def word_wall(unit, link_to):
-    """Every vocab term in the unit, with the lesson it comes from. link_to(path) -> relative href."""
-    seen, cards = set(), []
+    """Every vocab term in the unit as word pills, each knowing the lesson it comes from. link_to(path) -> relative href."""
+    seen, items, nojs = set(), [], []
     for l in unit.get('lessons', []):
         for v in l.get('vocab', []):
             key = v[0].strip().lower()
             if key in seen:
                 continue
             seen.add(key)
-            say = f' data-say="{e(v[2])}"' if len(v) > 2 and v[2] else ''
-            cards.append((v[0].lower(), f'<div class="word-card"{say}><dt>{e(v[0])}</dt><dd>{e(v[1])}</dd>'
-                          f'<a class="word-from" href="{e(link_to(l["path"]))}">{e(l.get("nav_title", l["title"]))}</a></div>'))
-    if len(cards) < 4:
+            items.append((key, pill(v[0], v[1], v[2] if len(v) > 2 else None, (l.get('nav_title', l['title']), link_to(l['path']))),
+                          f'<dt>{e(v[0])}</dt><dd>{e(v[1])}</dd>'))
+    if len(items) < 4:
         return ''
-    cards.sort()
+    items.sort()
     return ('<section id="words" class="topic-section word-wall" data-word-wall><div class="section-kicker">Word wall</div>'
-            f'<h2>{len(cards)} words to know</h2><p>Tap 🔊 to hear any word. Turn on Quiz me to hide the meanings and test yourself.</p>'
-            '<div class="word-wall-tools"><label class="word-filter"><input type="search" placeholder="Find a word…" aria-label="Find a word" data-word-filter></label>'
-            '<button type="button" class="secondary" data-word-quiz aria-pressed="false">Quiz me</button></div>'
-            f'<dl class="word-cards">{"".join(c for _, c in cards)}</dl></section>')
+            f'<h2>{len(items)} words to know</h2><p>Tap a word to see what it means and hear it.</p>'
+            '<div class="word-wall-tools"><label class="word-filter"><input type="search" placeholder="Find a word…" aria-label="Find a word" data-word-filter></label></div>'
+            + pills([i[1] for i in items], ''.join(i[2] for i in items)) + '<p class="muted word-empty" hidden>No word matches. Try fewer letters.</p></section>')
 
 def say_attr(x):
     """Learn It idea: optional 'say' (what the read-aloud voice reads) and 'audio' (a recorded MP3)."""

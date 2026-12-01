@@ -76,13 +76,13 @@ def centrepiece(b, frm, c):
             f'<div class="flagship-frame" style="--frame-h:{int(c.get("height", 600))}px"><iframe src="{e(src)}" title="{e(c["title"])}" loading="lazy"></iframe></div>'
             f'<a class="hub-centrepiece-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen ↗</a></section>')
 
-def worked(examples, e):
+def worked(examples, e, clue=False):
     cards = ''
     for n, ex in enumerate(examples, 1):
         steps = ''.join(f'<li>{e(s)}</li>' for s in ex['steps'])
-        cards += (f'<article class="worked-card"><span class="eyebrow">Example {n}</span><h3>{e(ex["title"])}</h3>'
+        cards += (f'<article class="worked-card"><span class="eyebrow">{"Look closer" if clue else "Example"} {n}</span><h3>{e(ex["title"])}</h3>'
                   f'<ol class="worked-steps" data-steps>{steps}</ol><div class="worked-actions">'
-                  '<button class="secondary" type="button" data-next-step>Show next step</button><button class="text-button" type="button" data-all-steps>Show all</button></div></article>')
+                  f'<button class="secondary" type="button" data-next-step>Show next {"clue" if clue else "step"}</button><button class="text-button" type="button" data-all-steps>Show all</button></div></article>')
     return f'<div class="worked-grid">{cards}</div>'
 
 def guided(g, e):
@@ -105,7 +105,7 @@ def build_lesson(b, subj, unit, i, l):
     if l.get('video'): secs.append(('video', 'Video'))
     if l.get('meet'): secs.append(('meet', 'Meet the people'))
     if l.get('explore'): secs.append(('explore', 'Explore'))
-    if l.get('examples'): secs.append(('examples', 'Examples'))
+    if l.get('examples'): secs.append(('examples', 'Look closer' if subj['id'] in ('social', 'la') else 'Examples'))
     if l.get('guided'): secs.append(('guided', 'Guided Practice'))
     if l.get('practice'): secs.append(('practice', 'Practice'))
     if l.get('connections'): secs.append(('connections', 'Connections'))
@@ -125,8 +125,11 @@ def build_lesson(b, subj, unit, i, l):
         x = l['explore']
         parts.append(f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>')
     if l.get('examples'):
-        parts.append(f'<section id="examples" class="topic-section example-section"><div class="section-kicker">See the thinking</div><h2>Worked examples</h2>'
-                     f'<p>Try to predict each step before you reveal it.</p>{worked(l["examples"], e)}</section>')
+        humanities = subj['id'] in ('social', 'la')
+        head, kick, tip = (('Look closer', 'Think like a detective', 'Reveal one clue at a time. Guess what comes next before you tap.') if humanities
+                           else ('Worked examples', 'See the thinking', 'Try to predict each step before you reveal it.'))
+        parts.append(f'<section id="examples" class="topic-section example-section"><div class="section-kicker">{kick}</div><h2>{head}</h2>'
+                     f'<p>{tip}</p>{worked(l["examples"], e, humanities)}</section>')
     if l.get('misconception'):
         m = l['misconception']
         parts.append(f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2><details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>')
@@ -202,13 +205,11 @@ def build_hub(b, subj, unit):
                           f'<span class="lesson-card-body"><b>{"Meet" if l.get("person") else "Lesson " + str(num[l["path"]])}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>')
         lesson_list = ''.join(f'<div class="lesson-group"><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p>'
                               f'<div class="lesson-card-grid">{"".join(card(by[x]) for x in g["lessons"])}</div></div>' for g in unit['lesson_groups'])
-    goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     notes = ''
     if unit.get('class_notes'):
-        notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
-            f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
-    cnote = f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p>' if unit.get('curriculum_note') else ''
-    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}{cnote}</section>',
+        notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
+            f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
+    parts = [extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
              f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
              extras.word_wall(unit, L)]
