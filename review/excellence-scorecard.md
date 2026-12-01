@@ -10,7 +10,7 @@ Last review: Dec 1 2026, 07:40 UTC (before the shared tools in PR #8 and each un
 | Matter & Particles | ✗ no audit | ✓ | ✓ Particle Lab | ✗ text rows | ✓ (PR #8) | ◐ 1 per lesson | ✓ (PR #8) | ✗ | ✗ | ✓ | ◐ | ✗ | ✓ |
 | Hatchet | ◐ PR #7 | ✓ | ✓ Brian's lake | ✓ | ✓ (PR #8) | ✗ text only | ✓ (PR #8) | ◐ PR #7 | ◐ PR #7 | ✗ hub map only | ◐ PR #7 | ◐ PR #7 | ✓ |
 | Story Writing | ✗ | ✓ | ✓ Story Spine | ✓ | ✓ (PR #8) | ◐ | ✓ (PR #8) | ✗ | ✗ | ◐ round 2 | ◐ | ✗ | ✓ |
-| Ancient Civilizations | ✓ review/parity doc (not yet audited by me) | ✓ river-valley scene | ✓ world explorer | ✓ 12 picture cards | ✓ | ✓ 2 visuals/lesson | ✓ | ✓ all 12 | ✓ all 12 | ◐ 6 interactives for 12 lessons (modes) | ✓ feedback on all | ✓ all 12 | ◐ dark-mode source heading dim |
+| Ancient Civilizations | ✓ parity + experience table | ✓ | ✓ Meet interactive | ✓ | ✓ | ✓ text cut to ~250 words/lesson, 3-4 visuals | ✓ | ✓ | ✓ | ✓ 12 people pages + 6 interactives | ✓ | ✓ | ✓ (375 checked) |
 
 ## New requirement (Daniel, Dec 1 2026)
 Immersive, creative and text-light (EXCELLENCE.md section 1b). People are one option, not a rule: each lesson uses the experience that best fits its topic. Ancient Civilizations and Regions of Canada start at ✗.
