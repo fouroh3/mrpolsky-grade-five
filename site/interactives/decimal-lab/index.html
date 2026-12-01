@@ -1,0 +1,84 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Decimal Add and Subtract</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.mono{font:700 21px/1.3 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums;white-space:pre}
+
+.lay{display:grid;gap:6px}.lay button{text-align:left;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}.lay button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.lay button.bad{border-color:var(--red)}
+</style></head><body><div class="app">
+<div class="top"><h1>Line up the points</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Add</button><button class="btn" id="m2" aria-pressed="false">Subtract</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,sub=false,A,B,stage;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function f(x,d){return x.toFixed(d)}
+function mk(){var da=rnd(1,3),db=rnd(1,3);if(da===db)db=da===3?1:da+1;A=+(rnd(10,900)/Math.pow(10,da)).toFixed(da);B=+(rnd(5,600)/Math.pow(10,db)).toFixed(db);if(sub&&A<=B){var t=A;A=B;B=t;da=String(A).split('.')[1]?String(A).split('.')[1].length:0}stage=1;draw()}
+function dp(x){var s=String(x);return s.indexOf('.')<0?0:s.length-s.indexOf('.')-1}
+function pad(s,w){while(s.length<w)s=' '+s;return s}
+function draw(){var sa=String(A),sb=String(B);var wa=sa.length,wb=sb.length;var da=dp(A),db=dp(B);
+ var good=pad(sa,Math.max(wa,wb))+'\n'+pad(sb,Math.max(wa,wb));var rightAlign=[sa,sb];var w=Math.max(wa,wb);
+ // choices: right-aligned (wrong), point-aligned (right), left-aligned (wrong)
+ var ia=sa.indexOf('.')<0?sa.length:sa.indexOf('.'),ib=sb.indexOf('.')<0?sb.length:sb.indexOf('.'),shift=Math.max(ia,ib);
+ function pt(s,i){var o='';for(var k=0;k<shift-i;k++)o+=' ';return o+s}
+ var opts=[{t:pad(sa,w)+'\n'+pad(sb,w),ok:da===db},{t:pt(sa,ia)+'\n'+pt(sb,ib),ok:true},{t:sa+'\n'+sb,ok:ia===ib}];
+ opts=opts.filter(function(o,i){return i<2||ia!==ib});if(ia===ib&&da!==db){opts[0].ok=false}
+ // dedupe identical layouts
+ var seen={},list=[];opts.forEach(function(o){if(!seen[o.t]){seen[o.t]=1;list.push(o)}else if(o.ok){list.forEach(function(x){if(x.t===o.t)x.ok=true})}});
+ list.sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<div class="q">'+sa+(sub?' − ':' + ')+sb+'</div><p style="margin:0">Step 1. Which layout lines up the decimal points?</p><div class="lay" id="lay">'+list.map(function(o,i){return '<button class="mono" data-i="'+i+'">'+o.t+'</button>'}).join('')+'</div><div id="s2"></div><p id="f" role="status"></p>';
+ $('lay').querySelectorAll('button').forEach(function(b){b.onclick=function(){var o=list[+b.dataset.i];if(!o.ok){b.classList.add('bad');$('f').textContent='The decimal points must sit in one straight line, so tenths are under tenths and hundredths under hundredths.';return}b.classList.add('good');$('lay').querySelectorAll('button').forEach(function(x){x.disabled=true});step2()}});
+ function step2(){var d=Math.max(da,db),ans=sub?A-B:A+B;$('f').innerHTML='Good. Fill in zeros so both numbers have '+d+' decimal place'+(d>1?'s':'')+': <b>'+f(A,d)+'</b> and <b>'+f(B,d)+'</b>. They are the same amounts.';
+  $('s2').innerHTML='<p style="margin:8px 0 4px">Step 2. Work from the right. What is the answer?</p><div class="row"><input class="in" id="a" inputmode="decimal" aria-label="answer"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div>';
+  $('ck').onclick=function(){var v=parseFloat($('a').value);$('f').innerHTML=Math.abs(v-ans)<1e-9?'<b>Yes!</b> '+f(A,d)+(sub?' − ':' + ')+f(B,d)+' = <b>'+f(ans,d)+'</b>. Check with an estimate: '+Math.round(A)+(sub?' − ':' + ')+Math.round(B)+' is about '+Math.round(ans)+'.':'Not yet. Add or subtract each place, starting at the right. '+(sub?'Regroup when you cannot subtract.':'Carry when a place adds to 10 or more.')};$('nx').onclick=mk}}
+function go(s){sub=s;$('m1').setAttribute('aria-pressed',!s);$('m2').setAttribute('aria-pressed',s);mk()}
+$('m1').onclick=function(){go(false)};$('m2').onclick=function(){go(true)};mk();
+})();
+</script></body></html>

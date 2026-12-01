@@ -1,0 +1,35 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Powers of Ten Shift</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.mono{font:800 22px/1.25 "DM Sans",monospace;font-variant-numeric:tabular-nums;white-space:pre}
+
+.pc{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;text-align:center;margin:8px 0}.pc div{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);min-height:44px;display:grid;place-items:center;font:800 20px "DM Sans"}.pc small{font:700 9.5px "DM Sans";color:var(--muted);align-self:end}.pc .pt{border:0;background:none;width:10px;margin:0 -2px;font-size:28px}.pc .h{border:0;background:none;min-height:0;font:700 10px "DM Sans";color:var(--muted)}
+.pcw{display:grid;grid-template-columns:repeat(4,1fr) 12px repeat(5,1fr);gap:3px;margin:8px 0}.pcw div{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);min-height:42px;display:grid;place-items:center;font:800 19px "DM Sans"}.pcw .h{border:0;background:none;min-height:0;font:700 9px "DM Sans";color:var(--muted)}.pcw .d{border:0;background:none;font-size:30px;line-height:1}
+</style></head><body><div class="app">
+<div class="top"><h1>Slide the digits</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Predict</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,H=['10 000','1000','100','10','','1/10','1/100','1/1000','1/10 000'],n=Math.round(3.45*1e4),Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function render(n){var s=String(n);while(s.length<8)s='0'+s;s=s.slice(-8);// 8 digits: 4 whole + 4 decimal
+ var lbl=['1000','100','10','1','1/10','1/100','1/1000','1/10000'],lead=true,h='<div class="pcw" style="grid-template-columns:repeat(4,1fr) 12px repeat(4,1fr)">';
+ lbl.forEach(function(l,i){if(i===4)h+='<div class="h"></div>';h+='<div class="h">'+l+'</div>'});
+ for(var i=0;i<8;i++){if(i===4)h+='<div class="d">.</div>';var show=!(lead&&s[i]==='0'&&i<3)||false;if(s[i]!=='0')lead=false;h+='<div>'+(lead&&i<3?'<span style="opacity:.25">0</span>':s[i])+'</div>'}
+ return h+'</div>'}
+function val(n){var v=n/1e4;return String(+v.toFixed(4))}
+function explore(){$('pane').innerHTML='<p style="margin:0">The decimal point stays. The digits slide.</p><div class="q" id="num">'+val(n)+'</div><div id="pc">'+render(n)+'</div><div class="row">'+[['× 10',1],['× 100',2],['× 1000',3],['÷ 10',-1],['÷ 100',-2],['÷ 1000',-3]].map(function(o){return '<button class="btn" data-s="'+o[1]+'">'+o[0]+'</button>'}).join('')+'<button class="btn" id="nw">New number</button></div><p class="note" id="nt">Multiplying by 10 slides every digit one place left. Dividing by 10 slides every digit one place right.</p>';
+ $('pane').querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var s=+b.dataset.s,m=Math.pow(10,Math.abs(s));var nn=s>0?n*m:n/m;if(nn!==Math.floor(nn)||nn>=1e8){$('nt').textContent=nn>=1e8?'That number is too big for this chart.':'The digits would slide past the last place on this chart. Try a different number.';return}$('nt').textContent=val(n)+(s>0?' × ':' ÷ ')+m+' = '+val(nn)+'. Every digit slid '+Math.abs(s)+' place'+(Math.abs(s)>1?'s':'')+(s>0?' left':' right')+'.';n=nn;$('num').textContent=val(n);$('pc').innerHTML=render(n)}});
+ $('nw').onclick=function(){n=rnd(1,999)*[1,10,100][rnd(0,2)]*[1,10][rnd(0,1)];n=Math.min(n*10,99999999);explore()}}
+function predict(){var base=[3.45,0.7,12.5,0.056,8.2,0.4][rnd(0,5)],s=[1,2,3,-1,-2][rnd(0,4)],m=Math.pow(10,Math.abs(s)),ans=s>0?base*m:base/m;ans=+ans.toFixed(6);
+ var wrong=[+(s>0?base/m:base*m).toFixed(6),+(ans*10).toFixed(6)],opts=[ans].concat(wrong).filter(function(v,i,a){return a.indexOf(v)===i});while(opts.length<3)opts.push(+(ans/10).toFixed(6)+opts.length);opts.sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<div class="q">'+base+(s>0?' × ':' ÷ ')+m+' = ?</div><div class="ch" id="ch">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.textContent===ans;b.classList.add(ok?'good':'bad');$('f').innerHTML=ok?'<b>Yes!</b> '+(s>0?'× ':'÷ ')+m+' slides the digits '+Math.abs(s)+' place'+(Math.abs(s)>1?'s':'')+(s>0?' to the left (bigger).':' to the right (smaller).'):'Think about which way the digits slide. Multiplying makes a number bigger.';if(ok)$('nx').hidden=false}});$('nx').onclick=predict}
+function go(m){$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?explore():predict()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};explore();
+})();
+</script></body></html>
