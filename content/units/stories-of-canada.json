@@ -7,17 +7,21 @@
  "mark": "amber",
  "accent": "#b45309",
  "art": "assets/units/stories-of-canada/hero.svg",
- "description": "Grade 5 hiStories of Canada: Confederation and the close calls, the Pig War, the Canadian Pacific Railway, the North-West Mounted Police, newcomers to the West, the Famous Five and the fight for the vote. Maps, games and the voices of the people.",
+ "description": "Grade 5 hiStories of Canada: Confederation and the close calls, the Pig War, the Canadian Pacific Railway, the North-West Mounted Police, newcomers to the West, the World Wars and Remembrance, the Famous Five and the fight for the vote. Maps, games and the voices of the people.",
  "intro": "Canada’s history is full of big dreams, close calls and strange stories: provinces that nearly said no, a war over a pig, and a railway that should have been impossible. Build a railway, march across the prairie, try to prove up a homestead and take on the law with the Famous Five.",
  "goals": [
   "I can explain how Canada grew from four provinces to ten provinces and three territories, and how close it came to not happening.",
   "I can describe why the Canadian Pacific Railway was built and who built it.",
   "I can tell the story of the North-West Mounted Police and the March West.",
   "I can explain why newcomers came to the West and what homesteading was like.",
+  "I can explain how the First and Second World Wars changed Canada, and why we remember.",
   "I can describe how the Famous Five changed the law.",
   "I can explain how the right to vote grew and who was left out."
  ],
  "keywords": [
+  "Remembrance Day",
+  "World Wars",
+  "Famous Five",
   "hiStories of Canada",
   "Stories of Canada",
   "Pig War",
@@ -53,10 +57,19 @@
    ]
   },
   {
+   "title": "War and remembrance",
+   "text": "How two world wars changed Canada, and why we pause every November 11.",
+   "lessons": [
+    "canada-in-the-world-wars",
+    "remembrance"
+   ]
+  },
+  {
    "title": "The fight for fairness",
-   "text": "Who counted as a person, and who could vote?",
+   "text": "Five Alberta women, the Persons Case, and who could vote.",
    "lessons": [
     "the-famous-five",
+    "the-persons-case",
     "votes-for-everyone"
    ]
   }
@@ -2249,6 +2262,604 @@
    "grownups": "This lesson follows the Mounties from 1873 to today, including Treaty 7, the 1885 Rebellion and the Klondike, and asks students to see more than one point of view. Ask your child: what is one thing the Mounties did well, and one thing that was hard for others?"
   },
   {
+   "slug": "canada-in-the-world-wars",
+   "path": "social/stories-of-canada/canada-in-the-world-wars.html",
+   "card": "assets/units/stories-of-canada/cards/canada-in-the-world-wars.svg",
+   "title": "Canada in the World Wars",
+   "seo_title": "Canada in the First and Second World Wars: How the Wars Changed Canada",
+   "intro": "Two huge wars changed what Canada was. A young country that followed Britain became a country that made its own decisions, built its own factories and found its own voice. Let’s see how, and what it cost.",
+   "description": "How the First and Second World Wars changed Canada politically, economically and socially: Vimy Ridge, conscription, women at work, the home front and the road to independence. Grade 5 Social Studies with an interactive.",
+   "teaches": "Describe how the First and Second World Wars changed Canada politically, economically and socially.",
+   "learn_heading": "Two wars that made a country",
+   "learn": [
+    {
+     "title": "In 1914 Canada was a young country",
+     "body": "Canada was 47 years old. When Britain went to war in August 1914, Canada was automatically at war too. Thousands of Canadians lined up to join. About 620,000 served in the First World War, and about 61,000 died.",
+     "visual": "<div role=\"img\" aria-label=\"Canadians who served\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#9a1b1b\">620,000</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">People who served in the First World War. About 61,000 of them died.</div></div>"
+    },
+    {
+     "title": "Vimy Ridge: Canada fights together",
+     "body": "In April 1917 the four Canadian divisions attacked together for the first time at Vimy Ridge in France. They took a ridge that others had failed to take. Many Canadians say the country grew up on that day. It also cost about 3,600 Canadian lives."
+    },
+    {
+     "title": "Politics: who decides, and who votes?",
+     "body": "The war split the country. In 1917 the government passed conscription (forced service). Many French Canadians were against it. The same year, women with soldiers in their families got the vote, and in 1918 most women could vote federally. Canada signed the peace treaty on its own, and by 1931 Canada was fully self-governing.",
+     "visual": "<ol aria-label=\"War and politics\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">1914</b>At war with Britain</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">1917</b>Conscription</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">1918</b>Women vote</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">1919</b>Signs the peace treaty</li></ol>"
+    },
+    {
+     "title": "Economy: from farms to factories",
+     "body": "Canada made shells, ships, uniforms and food. The government borrowed money from ordinary people through Victory Bonds, and brought in income tax in 1917 as a “temporary” tax. After the war, there were strikes, as soldiers came home to few jobs."
+    },
+    {
+     "title": "Society: women at work, and fear at home",
+     "body": "Women worked in factories and served as nurses. But there was also fear: about 8,500 people from countries at war with Canada, mostly Ukrainians, were held in camps, and thousands more had to report to police. In 1917 the Halifax Explosion killed about 2,000 people. In 1918 the Spanish flu spread."
+    },
+    {
+     "title": "The Second World War: a country on its own",
+     "body": "Canada declared war on its own, on September 10, 1939, a week after Britain. About 1.1 million Canadians served and about 45,000 died. Canadians fought at Dieppe, in Italy, at Juno Beach on D-Day (June 6, 1944), and helped free the Netherlands in 1945. Canada’s navy and air force grew huge.",
+     "visual": "<div role=\"group\" aria-label=\"Two wars, side by side\" style=\"display:flex;flex-wrap:wrap;gap:1rem\"><div style=\"flex:1 1 200px;border-top:5px solid #9a1b1b;padding:.5rem .1rem\"><b style=\"color:#9a1b1b\">First World War</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>1914–1918</li><li>About 620,000 served</li><li>Vimy Ridge, 1917</li></ul></div><div style=\"flex:1 1 200px;border-top:5px solid #1464ed;padding:.5rem .1rem\"><b style=\"color:#1464ed\">Second World War</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>1939–1945</li><li>About 1.1 million served</li><li>D-Day, 1944</li></ul></div></div>"
+    },
+    {
+     "title": "The Second World War at home",
+     "body": "Factories ran day and night. Women built planes and guns, and many joined the forces. Food and gas were rationed. People grew “victory gardens”. The government started family allowances in 1944. But about 22,000 Japanese Canadians were forced from the BC coast, and their homes and businesses were sold. Canada apologized in 1988."
+    },
+    {
+     "title": "Canada steps onto the world stage",
+     "body": "After 1945 Canada helped start the United Nations and NATO. It had one of the world’s biggest navies and air forces. Canadian soldiers later became peacekeepers. Canada was no longer a colony. It was a country, with a voice."
+    }
+   ],
+   "vocab": [
+    [
+     "Conscription",
+     "A law that forces people to serve in the military.",
+     "con-SCRIP-shun"
+    ],
+    [
+     "Home front",
+     "What people do at home to help in a war."
+    ],
+    [
+     "Ration",
+     "To limit how much of something each person can buy."
+    ],
+    [
+     "Internment",
+     "Holding people in a camp, without a trial, because of who they are or where they are from."
+    ],
+    [
+     "Armistice",
+     "An agreement to stop fighting.",
+     "AR-mis-tis"
+    ],
+    [
+     "Veteran",
+     "A person who served in the military."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "Where did the four Canadian divisions fight together for the first time in 1917?",
+     "choices": [
+      "Vimy Ridge",
+      "Dieppe",
+      "Juno Beach"
+     ],
+     "answer": 0,
+     "explain": "At Vimy Ridge in France.",
+     "feedback": [
+      "",
+      "Dieppe was in 1942.",
+      "Juno Beach was D-Day, 1944."
+     ]
+    },
+    {
+     "q": "What is conscription?",
+     "choices": [
+      "A law that forces people to serve",
+      "A kind of tax",
+      "A peace treaty"
+     ],
+     "answer": 0,
+     "explain": "It made some men serve, and it split the country.",
+     "feedback": [
+      "",
+      "That is income tax.",
+      "A treaty ends a war."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "See how the wars changed Canada",
+    "text": "Choose a war, then choose political, economic or social change.",
+    "type": "interactive",
+    "name": "war-lens",
+    "title": "How the wars changed Canada",
+    "height": 600,
+    "description": "Real facts from the First and Second World Wars, sorted three ways."
+   },
+   "examples": [
+    {
+     "title": "Look closer: why did the wars make Canada more independent?",
+     "steps": [
+      "In 1914 Canada joined the war because Britain did. It had no choice.",
+      "Canadians then fought, worked and paid more than anyone expected, and in 1919 Canada signed the peace treaty itself.",
+      "In 1939 Canada made its own decision to join. A country that decides for itself is independent."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“Wars only matter on the battlefield.”",
+    "why": "Wars changed votes, taxes, jobs, families and who counted as a Canadian. Many of the biggest changes happened at home."
+   },
+   "practice": [
+    {
+     "q": "Which tax started in 1917 as a “temporary” tax?",
+     "choices": [
+      "Income tax",
+      "Sales tax",
+      "Gas tax"
+     ],
+     "answer": 0,
+     "explain": "It never went away.",
+     "feedback": [
+      "",
+      "Check the date.",
+      "Income tax began in 1917."
+     ]
+    },
+    {
+     "q": "When did most Canadian women win the federal vote?",
+     "choices": [
+      "1918",
+      "1867",
+      "1960"
+     ],
+     "answer": 0,
+     "explain": "In 1918.",
+     "feedback": [
+      "",
+      "1867 was Confederation.",
+      "1960 is when status First Nations people got it."
+     ]
+    },
+    {
+     "q": "What happened to about 22,000 Japanese Canadians during the Second World War?",
+     "choices": [
+      "They were forced from the BC coast",
+      "They were given awards",
+      "They moved to Alberta by choice"
+     ],
+     "answer": 0,
+     "explain": "This was unfair. Canada apologized in 1988.",
+     "feedback": [
+      "",
+      "The opposite.",
+      "It was not a choice."
+     ]
+    },
+    {
+     "q": "Which war began with Canada declaring war on its own?",
+     "choices": [
+      "The Second World War",
+      "The First World War",
+      "The Pig War"
+     ],
+     "answer": 0,
+     "explain": "On September 10, 1939.",
+     "feedback": [
+      "",
+      "In 1914 Britain’s decision included Canada.",
+      "The Pig War was in 1859."
+     ]
+    },
+    {
+     "q": "What was a “victory garden”?",
+     "choices": [
+      "A garden where families grew food to help in the war",
+      "A war memorial",
+      "A military base"
+     ],
+     "answer": 0,
+     "explain": "People grew food at home.",
+     "feedback": [
+      "",
+      "It was a garden.",
+      "It was a garden."
+     ]
+    },
+    {
+     "q": "Think harder: how can a war make a country both stronger and sadder?",
+     "choices": [
+      "It builds pride and industry, and it costs lives and hurts some groups",
+      "It never does",
+      "It only makes it richer"
+     ],
+     "answer": 0,
+     "explain": "Both are true.",
+     "feedback": [
+      "",
+      "It can do both.",
+      "There was loss too."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Look for a war memorial in your town. Many have names of local people. The Calgary Highlanders and the King’s Own Calgary Regiment are part of this story.",
+    "think": "Which change from the wars do you see in your life today: women voting, income tax, or the idea that Canada decides for itself?"
+   },
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "Canada’s armed forces",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/history/canadian-armed-forces",
+     "desc": "The story of the forces."
+    },
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "The First World War",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/history/first-world-war",
+     "desc": "Canada and the First World War."
+    },
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "The Second World War",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/history/second-world-war",
+     "desc": "Canada and the Second World War."
+    },
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "Timeline of remembrance",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/history/timeline",
+     "desc": "Key dates."
+    },
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "War art and posters",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/history/artwork",
+     "desc": "Pictures from the wars."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian War Museum",
+     "title": "Canada and the First World War",
+     "url": "http://www.warmuseum.ca/firstworldwar/",
+     "desc": "An online exhibit."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian War Museum",
+     "title": "The Battle of Vimy Ridge",
+     "url": "http://www.warmuseum.ca/cwm/exhibitions/vimy/index_e.shtml",
+     "desc": "Vimy in detail."
+    },
+    {
+     "type": "interactive",
+     "provider": "Canadian War Museum",
+     "title": "Over the Top: life in the trenches",
+     "url": "http://www.warmuseum.ca/overthetop/",
+     "desc": "An interactive about the trenches."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian War Museum",
+     "title": "Canada’s naval history",
+     "url": "http://www.warmuseum.ca/cwm/exhibitions/navy/home-e.aspx",
+     "desc": "Canada’s navy."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian War Museum",
+     "title": "Democracy at war: Canada and the Second World War",
+     "url": "http://www.warmuseum.ca/cwm/exhibitions/newspapers/canadawar/canadawar_e.shtml",
+     "desc": "Newspapers from the war."
+    },
+    {
+     "type": "reference",
+     "provider": "BBC Bitesize",
+     "title": "World War I for kids",
+     "url": "https://www.bbc.co.uk/bitesize/topics/zqhyb9q",
+     "desc": "A kid-friendly explainer."
+    },
+    {
+     "type": "video",
+     "provider": "BBC Teach",
+     "title": "World War II for kids",
+     "url": "https://www.bbc.co.uk/teach/class-clips-video/history-ks2-world-war-two/zjnyscw",
+     "desc": "Short films for kids."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian Letters and Images Project",
+     "title": "Letters home from soldiers",
+     "url": "http://www.canadianletters.ca/collections-main",
+     "desc": "Real letters from Canadians at war."
+    }
+   ],
+   "challenge": {
+    "title": "Be a historian: three kinds of change",
+    "text": "Pick one war. Make a three-column chart: political, economic and social change. Find two facts for each column, then choose the change you think mattered most, and explain why."
+   },
+   "grownups": "This lesson is about how the two World Wars changed Canada’s government, economy and society, including hard parts like internment. Ask your child: which change from the wars do you still see today?"
+  },
+  {
+   "slug": "remembrance",
+   "path": "social/stories-of-canada/remembrance.html",
+   "card": "assets/units/stories-of-canada/cards/remembrance.svg",
+   "title": "Remembrance: Why We Pause",
+   "seo_title": "Remembrance Day in Canada: The Poppy, In Flanders Fields, Calgary Regiments and the Bugle and the Passing Bell",
+   "intro": "Every November 11 at 11 a.m., Canadians go quiet. Why? Learn the stories behind the poppy, the poem, the bugle call and the Calgary regiments, and hear the voices of the people who were there.",
+   "description": "Remembrance Day in Canada for Grade 5: why we pause at 11 a.m., the red poppy, In Flanders Fields, Calgary regiments, and the CBC series The Bugle and the Passing Bell. Interactive and podcast links.",
+   "teaches": "Explain why Canadians observe Remembrance Day, and describe how it honours people who served.",
+   "learn_heading": "Why we remember",
+   "learn": [
+    {
+     "title": "The 11th hour of the 11th day of the 11th month",
+     "body": "On November 11, 1918, at 11 in the morning, the guns of the First World War fell silent. That agreement was the Armistice. Since then, Canadians gather on November 11 for two minutes of silence at 11 a.m.",
+     "visual": "<ol aria-label=\"Remembrance Day\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">11 a.m.</b>Silence begins</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">2 min</b>We pause</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">Last Post</b>Bugle plays</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#9a1b1b\">Wreaths</b>Laid at the cenotaph</li></ol>"
+    },
+    {
+     "title": "In Flanders Fields",
+     "body": "In 1915, Canadian doctor and soldier Lieutenant-Colonel John McCrae wrote a poem after a friend was killed near Ypres, in Belgium. Red poppies were growing among the graves. The poem is “In Flanders Fields”. It is why we wear a red poppy."
+    },
+    {
+     "title": "The red poppy",
+     "body": "People wear a poppy from late October to November 11. The poppy campaign is run by the Royal Canadian Legion, and the money helps veterans and their families. The poppy also reminds us that new life grows after a war."
+    },
+    {
+     "title": "Calgary’s soldiers",
+     "body": "Calgary’s regiments carry stories. The Calgary Highlanders began as the 10th Battalion in 1914 and fought at Ypres and Vimy, and later at Normandy and the Netherlands. The King’s Own Calgary Regiment fought at Dieppe in 1942. Lord Strathcona’s Horse (Royal Canadians) was raised in the West in 1900 and is based in Edmonton today. Look for names on your local cenotaph.",
+     "visual": "<ul aria-label=\"Calgary regiments\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Calgary Highlanders</b><span style=\"color:var(--muted,#536481)\">Ypres, Vimy, Normandy</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">King’s Own Calgary Regiment</b><span style=\"color:var(--muted,#536481)\">Dieppe, 1942</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Strathcona’s Horse</b><span style=\"color:var(--muted,#536481)\">Raised in the West, 1900</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #9a1b1b;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Your town</b><span style=\"color:var(--muted,#536481)\">Look for names on the cenotaph</span></li></ul>"
+    },
+    {
+     "title": "The Bugle and the Passing Bell",
+     "body": "The Bugle and the Passing Bell is a CBC series about Canadians in the First World War, told with letters, diaries and the voices of those who were there. The bugle played Last Post, and the passing bell rang for those who died. Listening is one way to remember."
+    },
+    {
+     "title": "Remembering everyone",
+     "body": "Remembrance also includes people who are often left out of the story: Indigenous soldiers who served and came home to unfair rules; Black Canadians who served in a segregated unit; Chinese and Japanese Canadians who served even though they could not vote; and the nurses, families and workers at home. Remembrance asks: who else should we remember?"
+    }
+   ],
+   "vocab": [
+    [
+     "Remembrance",
+     "Remembering people and events from the past, especially people who died in war."
+    ],
+    [
+     "Cenotaph",
+     "A monument to people who are buried somewhere else.",
+     "SEN-uh-taf"
+    ],
+    [
+     "Veteran",
+     "A person who served in the military."
+    ],
+    [
+     "Last Post",
+     "A bugle call played at Remembrance Day ceremonies."
+    ],
+    [
+     "Poppy",
+     "A red flower that is a symbol of remembrance."
+    ],
+    [
+     "Armistice",
+     "An agreement to stop fighting."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "At what time do Canadians pause on Remembrance Day?",
+     "choices": [
+      "11 a.m.",
+      "Noon",
+      "9 a.m."
+     ],
+     "answer": 0,
+     "explain": "At 11 a.m. on November 11.",
+     "feedback": [
+      "",
+      "It is at 11.",
+      "It is at 11."
+     ]
+    },
+    {
+     "q": "Who wrote the poem “In Flanders Fields”?",
+     "choices": [
+      "John McCrae",
+      "Louis Riel",
+      "Emily Murphy"
+     ],
+     "answer": 0,
+     "explain": "A Canadian doctor and soldier.",
+     "feedback": [
+      "",
+      "Riel led the Métis.",
+      "Murphy was a judge."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Explore remembrance",
+    "text": "Go through four short stories: November 11, the poppy, Calgary’s regiments and the stories you can listen to. Answer one question for each.",
+    "type": "interactive",
+    "name": "remember-lab",
+    "title": "Remembrance",
+    "height": 600,
+    "description": "Facts about Remembrance Day, the poppy and Calgary regiments."
+   },
+   "examples": [
+    {
+     "title": "Look closer: why two minutes of silence?",
+     "steps": [
+      "Words can be too small for some losses, so we use silence.",
+      "Two minutes is long enough that you notice. For the first two minutes, you think about one person.",
+      "Many people choose one name to think about: a great-grandparent, a local soldier or a stranger from a cenotaph."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“Remembrance Day celebrates war.”",
+    "why": "Remembrance honours the people who served and the people who died, and reminds us how much war costs. Many veterans say, “Never again.”"
+   },
+   "practice": [
+    {
+     "q": "What does the red poppy remind us of?",
+     "choices": [
+      "People who served and died in war",
+      "A flower festival",
+      "The spring"
+     ],
+     "answer": 0,
+     "explain": "It is a symbol of remembrance.",
+     "feedback": [
+      "",
+      "It is about remembrance.",
+      "It is worn in the fall."
+     ]
+    },
+    {
+     "q": "What is a cenotaph?",
+     "choices": [
+      "A monument to those buried elsewhere",
+      "A kind of flag",
+      "A war game"
+     ],
+     "answer": 0,
+     "explain": "Many towns have one.",
+     "feedback": [
+      "",
+      "It is a monument.",
+      "It is a monument."
+     ]
+    },
+    {
+     "q": "Which Calgary regiment fought at Dieppe?",
+     "choices": [
+      "The King’s Own Calgary Regiment",
+      "The Calgary Stampeders",
+      "The Mounties"
+     ],
+     "answer": 0,
+     "explain": "Their tanks landed at Dieppe in 1942.",
+     "feedback": [
+      "",
+      "That is a football team.",
+      "The Mounties are police."
+     ]
+    },
+    {
+     "q": "What did the bugle call Last Post tell soldiers?",
+     "choices": [
+      "The day’s duty is done",
+      "Time to charge",
+      "Time for supper only"
+     ],
+     "answer": 0,
+     "explain": "It is also played at ceremonies.",
+     "feedback": [
+      "",
+      "That is a different call.",
+      "It is more than supper."
+     ]
+    },
+    {
+     "q": "Why do some people also wear a white or purple poppy?",
+     "choices": [
+      "To remember others, like animals or peace",
+      "To be silly",
+      "To hide the red one"
+     ],
+     "answer": 0,
+     "explain": "People wear different poppies for different reasons. Many choose red.",
+     "feedback": [
+      "",
+      "It is a choice to remember.",
+      "It is a choice to remember."
+     ]
+    },
+    {
+     "q": "Think harder: why is it important to remember people who were left out of the story?",
+     "choices": [
+      "Everyone who served and sacrificed deserves to be remembered",
+      "It is not important",
+      "It was a long time ago"
+     ],
+     "answer": 0,
+     "explain": "A fair story includes everyone.",
+     "feedback": [
+      "",
+      "It is important.",
+      "It still matters now."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Find your town’s cenotaph. Read three names. Look up one on the Canadian Virtual War Memorial, or ask a grown-up about a family member who served. At school, listen for the Last Post and stay quiet for two minutes.",
+    "think": "What would you like people to remember about the people who lived through hard times, in your family or your community?"
+   },
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "Profiles of courage",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/get-involved/remembrance-day/profiles-of-courage",
+     "desc": "Stories of people who served."
+    },
+    {
+     "type": "reference",
+     "provider": "Veterans Affairs Canada",
+     "title": "Canadian stories of service",
+     "url": "http://www.veterans.gc.ca/eng/remembrance/get-involved/remembrance-day/closer-look",
+     "desc": "A closer look at service."
+    },
+    {
+     "type": "video",
+     "provider": "CBC",
+     "title": "The Bugle and the Passing Bell: podcasts",
+     "url": "http://www.cbc.ca/bugleandthebell/podcasts/",
+     "desc": "CBC podcast series about the First World War (the CBC page may be blocked in some places; try the Apple Podcasts link)."
+    },
+    {
+     "type": "video",
+     "provider": "Apple Podcasts",
+     "title": "The Bugle and the Passing Bell (from CBC)",
+     "url": "https://itunes.apple.com/ca/podcast/bugle-passing-bell-from-cbc/id890065017?mt=2",
+     "desc": "Listen to the series."
+    },
+    {
+     "type": "reference",
+     "provider": "BBC Newsround",
+     "title": "What is Remembrance Day?",
+     "url": "http://www.bbc.co.uk/newsround/15492752",
+     "desc": "A short explainer for kids."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian War Museum",
+     "title": "Remembrance Day",
+     "url": "http://www.warmuseum.ca/cwm/exhibitions/remember/remembranceday_e.shtml",
+     "desc": "The War Museum’s page."
+    },
+    {
+     "type": "reference",
+     "provider": "Canadian Letters and Images Project",
+     "title": "Letters home from soldiers",
+     "url": "http://www.canadianletters.ca/collections-main",
+     "desc": "Real letters."
+    }
+   ],
+   "challenge": {
+    "title": "Remember one person",
+    "text": "Choose one person from a cenotaph, a family story or Profiles of Courage. Write what you learned, add a drawing of a poppy, and say why remembering matters."
+   },
+   "grownups": "This lesson is about Remembrance Day: the poppy, In Flanders Fields, the Calgary regiments and the CBC series The Bugle and the Passing Bell. Ask your child: whom would you like to remember, and how?"
+  },
+  {
    "slug": "settling-the-west",
    "path": "socialstudies-newcomerslinks.html",
    "card": "assets/units/stories-of-canada/cards/settling-the-west.svg",
@@ -2761,8 +3372,622 @@
    "slug": "the-famous-five",
    "path": "social-studies-famousfive.html",
    "card": "assets/units/stories-of-canada/cards/the-famous-five.svg",
-   "title": "The Famous Five and the Persons Case",
-   "seo_title": "The Famous Five and the Persons Case: Are Women Persons? (1929)",
+   "title": "The Famous Five: Meet the Five Women",
+   "seo_title": "The Famous Five: Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby",
+   "intro": "Five Alberta women. Different talents, different causes, one big fight. Meet Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby, and find out how they changed Canada.",
+   "description": "Meet the Famous Five: Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby. Their causes, their firsts and the Persons Case. Profiles, videos and a Who am I game. Grade 5 Social Studies.",
+   "teaches": "Describe the Famous Five, the causes they worked for and the firsts they achieved.",
+   "learn_heading": "Five women who changed the law",
+   "learn": [
+    {
+     "title": "Meet five Alberta women",
+     "body": "Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby were five women who changed Canadian history. They disagreed with how women were treated. They spoke up, argued and peacefully convinced the country that things were not fair.",
+     "visual": "<ul aria-label=\"The Famous Five\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Emily Murphy</b><span style=\"color:var(--muted,#536481)\">Judge and writer, 1868–1933</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Nellie McClung</b><span style=\"color:var(--muted,#536481)\">Writer and MLA, 1873–1951</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Louise McKinney</b><span style=\"color:var(--muted,#536481)\">MLA, 1868–1931</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Henrietta Muir Edwards</b><span style=\"color:var(--muted,#536481)\">Law reformer, 1849–1931</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Irene Parlby</b><span style=\"color:var(--muted,#536481)\">Cabinet minister, 1868–1965</span></li></ul>"
+    },
+    {
+     "title": "What was life like for women in 1900?",
+     "body": "In the early 1900s a woman could not vote, usually could not own property after she married, and often could not take certain jobs. On a homestead, a woman worked as hard as a man, but the farm was usually in her husband’s name. If a husband died, his farm could be sold out from under his widow and children. Many women thought: this is not fair."
+    },
+    {
+     "title": "The causes",
+     "body": "Each woman had causes. They worked to win the vote, to pass laws such as the Dower Act so widows could keep their family farm, for better health care and schools for farm families, for fair pay and work for women, and for laws that protected children. They wrote, spoke, organized and sometimes ran for office."
+    },
+    {
+     "title": "First women in the Empire",
+     "body": "Emily Murphy became the first woman judge in the British Empire in 1916. Louise McKinney was one of the first women elected to a legislature in the Empire in 1917. In 1921 Nellie McClung was elected in Alberta, and Irene Parlby became Alberta’s first woman cabinet minister. These “firsts” opened doors for others.",
+     "visual": "<ol aria-label=\"Firsts\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">1916</b>Emily Murphy, judge</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">1917</b>Louise McKinney, MLA</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">1921</b>McClung and Parlby</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">1929</b>Persons Case win</li></ol>"
+    },
+    {
+     "title": "Working as a team",
+     "body": "They did not agree about everything, and each had her own style. McClung used humour and plays. Murphy used the law. Parlby spoke for farm families. Edwards knew the law books better than most lawyers. Together they won in 1929. The lesson of the Famous Five is that changing something big often takes a team."
+    },
+    {
+     "title": "Honest history: their mistakes",
+     "body": "The Famous Five were not perfect. Some of them supported ideas we now know were unfair and harmful, like Alberta’s law that allowed some people with disabilities to be sterilized against their will. Many wanted votes for women like themselves but did not argue for Indigenous women, Asian Canadian women or poor women. We can respect their courage and still say those ideas were wrong."
+    }
+   ],
+   "vocab": [
+    [
+     "Suffrage",
+     "The right to vote.",
+     "SUF-rij"
+    ],
+    [
+     "Temperance",
+     "A movement that wanted less alcohol."
+    ],
+    [
+     "Legislature",
+     "The group of elected people who make a province’s laws."
+    ],
+    [
+     "Cabinet minister",
+     "A member of the government who is in charge of an area, like health."
+    ],
+    [
+     "Reform",
+     "To change something to make it better."
+    ],
+    [
+     "Pioneer",
+     "One of the first people to do something."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "Who became Alberta’s first woman cabinet minister in 1921?",
+     "choices": [
+      "Irene Parlby",
+      "Emily Murphy",
+      "Henrietta Muir Edwards"
+     ],
+     "answer": 0,
+     "explain": "Irene Parlby.",
+     "feedback": [
+      "",
+      "Murphy was a judge.",
+      "Edwards worked on laws."
+     ]
+    },
+    {
+     "q": "Who was the first woman judge in the British Empire?",
+     "choices": [
+      "Emily Murphy",
+      "Nellie McClung",
+      "Louise McKinney"
+     ],
+     "answer": 0,
+     "explain": "Emily Murphy, in 1916.",
+     "feedback": [
+      "",
+      "McClung was a writer and MLA.",
+      "McKinney was an MLA."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Meet them, then guess who",
+    "text": "Tap each woman to meet her. Then try Who am I?",
+    "type": "interactive",
+    "name": "five-women",
+    "title": "The Famous Five",
+    "height": 600,
+    "description": "Real facts about the five women. The quiz uses clues from their lives."
+   },
+   "meet": [
+    {
+     "name": "Louise McKinney",
+     "role": "Temperance leader and MLA, 1868–1931",
+     "where": "Claresholm, Alberta",
+     "when": "1917",
+     "accent": "#0f766e",
+     "intro": "I was elected to Alberta’s legislature in 1917.",
+     "mindset": "If a law hurts families, change the law.",
+     "world": [
+      "Speaks at temperance meetings",
+      "Sits in the legislature as one of the first women in the Empire",
+      "Works for fair laws for women"
+     ],
+     "qa": [
+      {
+       "q": "What is temperance?",
+       "a": "A movement that wanted less alcohol, because many families were hurt when parents spent wages on drink."
+      },
+      {
+       "q": "What did you work for?",
+       "a": "Votes for women, laws that protected women and children, and a fairer place for families."
+      },
+      {
+       "q": "Why is it hard to be one of the first?",
+       "a": "You are watched, and the doors stay closed unless you push. But you also open them for others."
+      }
+     ],
+     "source": "Based on The Canadian Encyclopedia and the National Council of Women of Canada. Imagined conversation; the facts are real."
+    },
+    {
+     "name": "Irene Parlby",
+     "role": "Rancher and cabinet minister, 1868–1965",
+     "where": "Alix, Alberta",
+     "when": "1921",
+     "accent": "#7c3aed",
+     "intro": "I came from England to a ranch in Alberta.",
+     "mindset": "Farm families need good schools, hospitals and a fair say.",
+     "world": [
+      "Leads the United Farm Women of Alberta",
+      "Becomes Alberta’s first woman cabinet minister in 1921",
+      "Called herself a “reluctant politician”"
+     ],
+     "qa": [
+      {
+       "q": "Why were you called the “reluctant politician”?",
+       "a": "I did not set out to be one. But farm women asked me to speak for them, so I did."
+      },
+      {
+       "q": "What did farm families need?",
+       "a": "Hospitals, nurses, schools and roads, because everything was far away."
+      },
+      {
+       "q": "What did the Persons Case mean to you?",
+       "a": "It proved that women belonged in public life, not only at home."
+      }
+     ],
+     "source": "Based on The Canadian Encyclopedia and the National Council of Women of Canada. Imagined conversation; the facts are real."
+    },
+    {
+     "name": "Henrietta Muir Edwards",
+     "role": "Law reformer, 1849–1931",
+     "where": "Fort Macleod and Edmonton",
+     "when": "1893–1929",
+     "accent": "#b45309",
+     "intro": "I read the law books, and I write down what they say about women.",
+     "mindset": "You cannot change a law until you know it.",
+     "world": [
+      "Helps start the National Council of Women of Canada in 1893",
+      "Writes a book about women and the law in Alberta",
+      "Joins the Persons Case at age 80"
+     ],
+     "qa": [
+      {
+       "q": "Why write a book about the law?",
+       "a": "Many women did not know what rights they did not have. A book let them see how unfair the law was."
+      },
+      {
+       "q": "How did you join the case?",
+       "a": "I was one of five people who signed the question that went to the Supreme Court."
+      },
+      {
+       "q": "You were almost 80. Why keep going?",
+       "a": "Because the work was not finished. Age is no reason to stop caring about fairness."
+      }
+     ],
+     "source": "Based on The Canadian Encyclopedia and the National Council of Women of Canada. Imagined conversation; the facts are real."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Look closer: why did they need a team?",
+     "steps": [
+      "Murphy knew the courts, McClung knew how to move a crowd, Parlby knew farm families, Edwards knew the law books, and McKinney knew the church groups.",
+      "Each had a different group of friends and followers. Together they reached the whole country.",
+      "Big changes happen when different people with different strengths work on one goal."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“The Famous Five fought for every woman.”",
+    "why": "They did a lot, but they mostly spoke for women like themselves. Indigenous, Asian Canadian and poor women were often left out, and some of the five held ideas we now see as wrong."
+   },
+   "practice": [
+    {
+     "q": "Which of the Famous Five used humour and a play to make her point?",
+     "choices": [
+      "Nellie McClung",
+      "Henrietta Muir Edwards",
+      "Irene Parlby"
+     ],
+     "answer": 0,
+     "explain": "In 1914 she led a mock parliament where women refused to give men the vote.",
+     "feedback": [
+      "",
+      "Edwards wrote about law.",
+      "Parlby worked for farm families."
+     ]
+    },
+    {
+     "q": "What does “suffrage” mean?",
+     "choices": [
+      "The right to vote",
+      "A kind of law book",
+      "A farm tool"
+     ],
+     "answer": 0,
+     "explain": "Women’s suffrage movement fought for the vote.",
+     "feedback": [
+      "",
+      "It is about voting.",
+      "It is about voting."
+     ]
+    },
+    {
+     "q": "Which woman helped start the National Council of Women of Canada?",
+     "choices": [
+      "Henrietta Muir Edwards",
+      "Louise McKinney",
+      "Emily Murphy"
+     ],
+     "answer": 0,
+     "explain": "She helped found it in 1893.",
+     "feedback": [
+      "",
+      "McKinney was elected in 1917.",
+      "Murphy was a judge."
+     ]
+    },
+    {
+     "q": "Why did farm women need hospitals and schools?",
+     "choices": [
+      "Everything was far away",
+      "They did not like towns",
+      "They had no children"
+     ],
+     "answer": 0,
+     "explain": "On the prairies, a hospital could be days away.",
+     "feedback": [
+      "",
+      "It was distance.",
+      "It was distance."
+     ]
+    },
+    {
+     "q": "Which cause did Louise McKinney work for?",
+     "choices": [
+      "Temperance and women’s rights",
+      "Railways",
+      "Gold mining"
+     ],
+     "answer": 0,
+     "explain": "She worked for less alcohol and fairer laws.",
+     "feedback": [
+      "",
+      "Not a railway person.",
+      "Not a miner."
+     ]
+    },
+    {
+     "q": "Think harder: why is it important to say that some of the Famous Five held unfair ideas?",
+     "choices": [
+      "Honest history includes mistakes as well as courage",
+      "To make them look bad",
+      "It is not important"
+     ],
+     "answer": 0,
+     "explain": "We can respect courage and still be honest.",
+     "feedback": [
+      "",
+      "The goal is honesty.",
+      "It is important."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "The Famous Five were on the back of an older $50 bill. There are statues of them in Calgary’s Olympic Plaza and on Parliament Hill. Persons Day is October 18 each year.",
+    "think": "Which of the five would you most like to talk to? What would you ask?"
+   },
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Female suffrage",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/female_suffrage.html",
+     "desc": "How women won the vote."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Other causes",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/other_causes.html",
+     "desc": "More causes the five worked for."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Leadership",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/leadership/index.html",
+     "desc": "How the five led."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Timeline",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/timeline.html",
+     "desc": "A timeline of the Famous Five."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Context: single women",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/context/single_women.html",
+     "desc": "Life as a single woman."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Context: the family",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/context/the_family.html",
+     "desc": "Family life then."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Context: women on homesteads",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/context/women_homesteads.html",
+     "desc": "Women on prairie farms."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Context: women in cities and towns",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/context/women_experiences.html",
+     "desc": "Life in towns."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Context: stereotypes and ideologies",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/context/stereotypes_ideologies.html",
+     "desc": "Ideas people had about women."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Emily Murphy: achievements",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/emily_murphy.html",
+     "desc": "Her page from the Famous Five site."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Emily Murphy: about her (printable)",
+     "url": "/ewExternalFiles/Emily%20Murphy.pdf",
+     "desc": "A printable biography."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Emily Murphy",
+     "url": "http://www.thecanadianencyclopedia.ca/en/article/emily-murphy/",
+     "desc": "A full article."
+    },
+    {
+     "type": "reference",
+     "provider": "National Council of Women of Canada",
+     "title": "Emily Murphy",
+     "url": "http://www.ncwcanada.com/about-us/our-history/the-famous-5/emily-murphy-1868-1933/",
+     "desc": "The council’s profile."
+    },
+    {
+     "type": "reference",
+     "provider": "Encyclopedia.com",
+     "title": "Emily Murphy",
+     "url": "http://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/murphy-emily-1868-1933",
+     "desc": "An encyclopedia entry."
+    },
+    {
+     "type": "video",
+     "provider": "Historica Canada",
+     "title": "Heritage Minute: Emily Murphy",
+     "url": "https://www.historicacanada.ca/productions/minutes",
+     "desc": "Find the Emily Murphy minute in this list."
+    },
+    {
+     "type": "video",
+     "provider": "YouTube",
+     "title": "The Canadians: Emily Murphy (documentary)",
+     "url": "https://www.youtube.com/watch?v=Njmx9M7r-Sg",
+     "desc": "A documentary."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Nellie McClung: achievements",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/nellie_mcclung.html",
+     "desc": "Her page from the Famous Five site."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Nellie McClung: about her (printable)",
+     "url": "/ewExternalFiles/Nellie%20McClung.pdf",
+     "desc": "A printable biography."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Nellie McClung",
+     "url": "http://www.thecanadianencyclopedia.ca/en/article/nellie-letitia-mcclung/",
+     "desc": "A full article."
+    },
+    {
+     "type": "reference",
+     "provider": "National Council of Women of Canada",
+     "title": "Nellie McClung",
+     "url": "http://www.ncwcanada.com/about-us/our-history/the-famous-5/nellie-letitia-mooney-mcclung-1873-1951/",
+     "desc": "The council’s profile."
+    },
+    {
+     "type": "reference",
+     "provider": "Encyclopedia.com",
+     "title": "Nellie McClung",
+     "url": "http://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/mcclung-nellie-l-1873-1951",
+     "desc": "An encyclopedia entry."
+    },
+    {
+     "type": "video",
+     "provider": "Historica Canada",
+     "title": "Heritage Minute: Nellie McClung",
+     "url": "https://www.historicacanada.ca/productions/minutes",
+     "desc": "Find the Nellie McClung minute in this list."
+    },
+    {
+     "type": "video",
+     "provider": "CBC",
+     "title": "CBC profile on Nellie McClung",
+     "url": "http://www.cbc.ca/player/play/2678421849",
+     "desc": "A short CBC profile."
+    },
+    {
+     "type": "video",
+     "provider": "YouTube",
+     "title": "No Votes for Men! History Bits: Nellie McClung",
+     "url": "https://www.youtube.com/watch?v=khXcaxIKWb8",
+     "desc": "A short film about her play."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Irene Parlby: achievements",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/irene_parlby.html",
+     "desc": "Her page from the Famous Five site."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Irene Parlby: about her (printable)",
+     "url": "/ewExternalFiles/Irene%20Parlby.pdf",
+     "desc": "A printable biography."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Irene Parlby",
+     "url": "http://www.thecanadianencyclopedia.ca/en/article/mary-irene-parlby/",
+     "desc": "A full article."
+    },
+    {
+     "type": "reference",
+     "provider": "National Council of Women of Canada",
+     "title": "Irene Parlby",
+     "url": "http://www.ncwcanada.com/about-us/our-history/the-famous-5/irene-parlby-1868-1965/",
+     "desc": "The council’s profile."
+    },
+    {
+     "type": "reference",
+     "provider": "Encyclopedia.com",
+     "title": "Irene Parlby",
+     "url": "http://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/parlby-irene-1868-1965",
+     "desc": "An encyclopedia entry."
+    },
+    {
+     "type": "video",
+     "provider": "YouTube",
+     "title": "Irene Parlby: the Reluctant Politician",
+     "url": "https://www.youtube.com/watch?v=QwPqcCAEyKM",
+     "desc": "A short film."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Louise McKinney: achievements",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/louise_mckinney.html",
+     "desc": "Her page from the Famous Five site."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Louise McKinney: about her (printable)",
+     "url": "/ewExternalFiles/Louise%20McKinney.pdf",
+     "desc": "A printable biography."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Louise McKinney",
+     "url": "http://www.thecanadianencyclopedia.ca/en/article/louise-mckinney/",
+     "desc": "A full article."
+    },
+    {
+     "type": "reference",
+     "provider": "National Council of Women of Canada",
+     "title": "Louise McKinney",
+     "url": "http://www.ncwcanada.com/about-us/our-history/the-famous-5/louise-crummy-mckinney-1868-1931/",
+     "desc": "The council’s profile."
+    },
+    {
+     "type": "reference",
+     "provider": "Encyclopedia.com",
+     "title": "Louise McKinney",
+     "url": "http://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/mckinney-louise-1868-1931",
+     "desc": "An encyclopedia entry."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Louise McKinney: more about her (printable)",
+     "url": "/ewExternalFiles/LouiseMcKinneyAbout.pdf",
+     "desc": "A printable."
+    },
+    {
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "Henrietta Muir Edwards: achievements",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/henrietta_edwards.html",
+     "desc": "Her page from the Famous Five site."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Henrietta Muir Edwards: about her (printable)",
+     "url": "/ewExternalFiles/Henrietta%20Muir%20Edwards.pdf",
+     "desc": "A printable biography."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Henrietta Muir Edwards",
+     "url": "http://www.thecanadianencyclopedia.ca/en/article/henrietta-louise-edwards/",
+     "desc": "A full article."
+    },
+    {
+     "type": "reference",
+     "provider": "National Council of Women of Canada",
+     "title": "Henrietta Muir Edwards",
+     "url": "http://www.ncwcanada.com/about-us/our-history/the-famous-5/henrietta-muir-edwards-1849-1931/",
+     "desc": "The council’s profile."
+    },
+    {
+     "type": "reference",
+     "provider": "Encyclopedia.com",
+     "title": "Henrietta Muir Edwards",
+     "url": "http://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/edwards-henrietta-muir-1849-1933",
+     "desc": "An encyclopedia entry."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Henrietta Edwards: more about her (printable)",
+     "url": "/ewExternalFiles/HenriettaEdwardsAbout.pdf",
+     "desc": "A printable."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Milestones for Canadian women",
+     "url": "/ewExternalFiles/Milestones%20For%20Canadian%20Women.pdf",
+     "desc": "A timeline of women’s firsts in Canada."
+    }
+   ],
+   "challenge": {
+    "title": "Make a Famous Five trading card",
+    "text": "Choose one of the five. On a card, put her name, dates, three facts, one quote from her life, and a drawing. On the back, say what she fought for and what you can learn from her."
+   },
+   "grownups": "This lesson introduces the Famous Five and the causes they worked for, including honest notes about their mistakes. Ask your child: which woman would you most like to meet?"
+  },
+  {
+   "slug": "the-persons-case",
+   "path": "social/stories-of-canada/the-persons-case.html",
+   "card": "assets/units/stories-of-canada/cards/the-persons-case.svg",
+   "title": "The Persons Case: Are Women Persons?",
+   "seo_title": "The Persons Case of 1929: How Five Alberta Women Won the Right to Be Called Persons",
    "intro": "In the 1920s the law said a woman was not a “person” when it came to the Senate. Five Alberta women took on the law, and they won. This is their story.",
    "description": "The Famous Five and the Persons Case: Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby, and the 1929 ruling that women are persons. Interactive court timeline. Grade 5 Social Studies.",
    "teaches": "Describe how the Famous Five worked for women’s rights, and explain the importance of the Persons Case.",
@@ -2772,6 +3997,22 @@
      "title": "Meet five Alberta women",
      "body": "Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby. Each worked for fairness: for the vote, for families, for women’s legal rights.",
      "visual": "<ul aria-label=\"The Famous Five\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Emily Murphy</b><span style=\"color:var(--muted,#536481)\">First woman judge in the British Empire</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Nellie McClung</b><span style=\"color:var(--muted,#536481)\">Writer and speaker, Alberta MLA</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Louise McKinney</b><span style=\"color:var(--muted,#536481)\">One of the first women elected to a legislature in the Empire</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Henrietta Muir Edwards</b><span style=\"color:var(--muted,#536481)\">Wrote about women’s rights in law</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Irene Parlby</b><span style=\"color:var(--muted,#536481)\">Alberta cabinet minister</span></li></ul>"
+    },
+    {
+     "title": "The cause: a question about the word “persons”",
+     "body": "The British North America Act (1867) said the Governor General could name “qualified persons” to the Senate. In 1927 the five women asked the Supreme Court a clear question: does “persons” include women? Murphy hoped to be named to the Senate. Five different governments had said women could not be, because they were not “persons”."
+    },
+    {
+     "title": "The disappointment: “No” in 1928",
+     "body": "On April 24, 1928, the Supreme Court of Canada said no. It said “persons” meant what people understood in 1867: men. The five women were disappointed, but not done. They could appeal to the highest court of the British Empire, the Judicial Committee of the Privy Council in London."
+    },
+    {
+     "title": "The victory: October 18, 1929",
+     "body": "On October 18, 1929, the Privy Council said yes. Lord Sankey wrote that the Constitution is a “living tree” that can grow. He said the exclusion of women from public life was “a relic of days more barbarous than ours”. Women were persons. Canada’s constitution could grow with the times."
+    },
+    {
+     "title": "Reactions and effects",
+     "body": "Newspapers and women’s groups cheered. The first woman senator, Cairine Wilson, was named in 1930. The living-tree idea became one of the most important ideas in Canadian law, used still in court cases. Alberta marks Persons Day each October 18. The ruling did not give everyone equal rights: many First Nations, Asian Canadian and other women still could not vote federally for years."
     },
     {
      "title": "The law said women were not “persons”",
@@ -3027,53 +4268,39 @@
    },
    "activities": [
     {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Emily Murphy",
-     "url": "/ewExternalFiles/Emily%20Murphy.pdf",
-     "desc": "A printable biography."
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "The Persons Case",
+     "url": "http://wayback.archive-it.org/2217/20101208160616/http://www.abheritage.ca/famous5/achievements/persons_case.html",
+     "desc": "The case in detail."
     },
     {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Nellie McClung",
-     "url": "/ewExternalFiles/Nellie%20McClung.pdf",
-     "desc": "A printable biography."
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "The cause",
+     "url": "http://wayback.archive-it.org/2217/20101208165123/http://www.abheritage.ca/famous5/achievements/the_cause.html",
+     "desc": "Why the five took the case."
     },
     {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Louise McKinney",
-     "url": "/ewExternalFiles/Louise%20McKinney.pdf",
-     "desc": "A printable biography."
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "The disappointment",
+     "url": "http://wayback.archive-it.org/2217/20101208165123/http://www.abheritage.ca/famous5/achievements/the_disappointment.html",
+     "desc": "The 1928 loss."
     },
     {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Louise McKinney: more about her",
-     "url": "/ewExternalFiles/LouiseMcKinneyAbout.pdf",
-     "desc": "More about Louise McKinney."
+     "type": "reference",
+     "provider": "Alberta Heritage (archive)",
+     "title": "The victory",
+     "url": "http://wayback.archive-it.org/2217/20101208165124/http://www.abheritage.ca/famous5/achievements/the_victory.html",
+     "desc": "The 1929 win."
     },
     {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Henrietta Muir Edwards",
-     "url": "/ewExternalFiles/Henrietta%20Muir%20Edwards.pdf",
-     "desc": "A printable biography."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Henrietta Edwards: more about her",
-     "url": "/ewExternalFiles/HenriettaEdwardsAbout.pdf",
-     "desc": "More about Henrietta Muir Edwards."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Irene Parlby",
-     "url": "/ewExternalFiles/Irene%20Parlby.pdf",
-     "desc": "A printable biography."
+     "type": "reference",
+     "provider": "Reactions and effects",
+     "title": "The reactions and effects",
+     "url": "http://www.everwebapp.com/",
+     "desc": "The old page’s link for what happened next. This link may no longer work."
     },
     {
      "type": "printable",
