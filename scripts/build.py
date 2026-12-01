@@ -285,9 +285,16 @@ def region_explorer(frm, unit):
             f'<h2>Six regions, one huge country</h2><p>A physical region is an area where the land, climate and plants are alike. Tap a region on the map, or pick one below.</p></div>'
             f'<div class="rx-stage"><div class="rx-map">{region_map(frm)}</div>'
             f'<div class="rx-panel" aria-live="polite">{cards}</div></div>'
-            f'<nav class="rx-chips" aria-label="The six regions" data-progress-list>{chips}</nav></section>')
+            f'<nav class="rx-chips" aria-label="The six regions" data-progress-list>{chips}</nav>{region_cards(frm, unit)}</section>')
 
 # ---------------------------------------------------------------- page types
+
+def region_cards(frm, unit):
+    if not all(l.get('card') for l in unit['lessons']):
+        return ''
+    cards = ''.join(f'<a class="lesson-card" href="{link(frm, l["path"])}"><span class="lesson-card-art"><img src="{link(frm, l["card"])}" alt="" loading="lazy" width="760" height="340"></span>'
+                    f'<span class="lesson-card-body"><b>Region {n + 1}</b><strong>{e(l["title"])}</strong><small>{e(l["tagline"])}</small></span></a>' for n, l in enumerate(unit['lessons']))
+    return f'<div class="lesson-card-grid rx-cards">{cards}</div>'
 
 def idea_big(x):
     b = x.get('big')
@@ -312,7 +319,7 @@ def build_region_lesson(unit, i, l):
     secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + [('map', 'Map'), ('practice', 'Practice'), ('connections', 'Connections')] \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
-    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}</div></article>' for n, x in enumerate(l['learn']))
+    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}{('<div class="idea-visual">'+x['visual']+'</div>') if x.get('visual') else ''}</div></article>' for n, x in enumerate(l['learn']))
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next region">'

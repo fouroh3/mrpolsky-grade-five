@@ -514,3 +514,7 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .word-card .word-from{display:inline-block;margin:.3rem 0 0!important;padding:.1rem .55rem;border-radius:999px;background:var(--g5-soft);font-size:.72rem!important;font-weight:650;text-decoration:none;line-height:1.5}
 .word-wall.show-all .word-card.is-extra,.word-wall.is-filtering .word-card.is-extra{display:flex!important}
 .vocab dl.word-cards,.word-wall .word-cards,.chapter-vocab.word-cards{column-gap:2rem}
+.rx-cards{margin-top:18px}.rx-cards .lesson-card{background:#fff}.rx-cards .lesson-card-art img{width:100%;height:auto;display:block}
+@media(max-width:640px){.rx-cards{grid-template-columns:1fr}}
+.rx-cards .lesson-card-body strong{color:#102345}.rx-cards .lesson-card-body small{color:#475569}.dark .rx-cards .lesson-card{background:#16233f}.dark .rx-cards .lesson-card-body strong{color:#f1f5f9}.dark .rx-cards .lesson-card-body small{color:#cbd5e1}
+.idea-visual figure svg{max-width:240px!important}
