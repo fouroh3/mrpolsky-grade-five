@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roads of Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--gold:#b45309;
+  --sea:#cfe2ec;--sea-deep:#bcd6e5;--land:#f1e4c6;--land-edge:#a3865a;--coast-glow:#e4f0f6;
+  --river:#3f84c0;--grat:rgba(16,35,69,.075);--lab-sea:#336685;--lab-land:#7c5b26;--halo:#fbf5e8;
+  --outside:#e9e1cf;
+  --c-silk:#be123c;--c-royal:#6d28d9;--c-sahara:#b45309;--c-sea:#0e7490;
+  --chip:#fbf7ee;--chip-line:#e6dcc6;
+  --shadow:0 10px 30px rgba(16,35,69,.10),0 2px 6px rgba(16,35,69,.06);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;
+  --teal:#5eead4;--gold:#fbbf24;
+  --sea:#0f2a44;--sea-deep:#0b223a;--land:#3a3427;--land-edge:#8d7550;--coast-glow:#16395a;
+  --river:#64aee6;--grat:rgba(237,244,255,.06);--lab-sea:#8ec0e3;--lab-land:#e2c993;--halo:#13243e;
+  --outside:#0b1626;
+  --c-silk:#fb7185;--c-royal:#b9a2fb;--c-sahara:#fbbf24;--c-sea:#5ee0f5;
+  --chip:#1a2e4b;--chip-line:#34496b;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px}
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+h1{font:800 clamp(18px,2.6vw,23px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.sub{color:var(--muted);font-size:13px;margin:0;white-space:nowrap}
+.routes{display:grid;grid-template-columns:repeat(4,auto);gap:4px;flex:1 1 300px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:620px;margin-left:auto}
+.rt{white-space:nowrap;position:relative;min-height:40px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;color:var(--muted);line-height:1.1}
+.rt svg{width:22px;height:18px;flex:none;fill:currentColor}
+.rt:hover{background:var(--soft);color:var(--ink)}
+.rt[aria-selected="true"]{background:var(--rc);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--rc) 35%,transparent)}
+html.dark .rt[aria-selected="true"]{color:#0d192b}
+.rt .long{display:inline}.rt .short{display:none}
+/* stage */
+.stage{display:grid;grid-template-rows:minmax(130px,1fr) var(--ph,272px);gap:8px;min-height:0}
+.mapwrap{position:relative;min-height:0;border-radius:16px;overflow:hidden;background:var(--sea);border:1px solid var(--line);box-shadow:var(--shadow)}
+.mapwrap::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;box-shadow:inset 0 0 60px rgba(90,60,20,.16),inset 0 0 0 1px rgba(255,255,255,.25)}
+html.dark .mapwrap::after{box-shadow:inset 0 0 70px rgba(0,0,0,.45)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.sea{fill:var(--sea)}
+.land{fill:var(--land);stroke:var(--land-edge);stroke-linejoin:round}
+.coast{fill:none;stroke:var(--coast-glow);stroke-linejoin:round}
+.lakes{fill:var(--sea);stroke:var(--land-edge)}
+.rivers path{fill:none;stroke:var(--river);stroke-linecap:round;stroke-linejoin:round}
+.grat{stroke:var(--grat);fill:none}
+.outside{fill:var(--outside)}
+.rlab{font-family:Georgia,"Times New Roman",serif;font-style:italic;text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-opacity:.6;stroke-linejoin:round}
+.rlab.sea{fill:var(--lab-sea);stroke:none;letter-spacing:.12em}
+.rlab.land{fill:var(--lab-land);font-style:normal;font-family:Manrope,"DM Sans",sans-serif;font-weight:700;letter-spacing:.2em;opacity:.75}
+.rlab.desert{fill:var(--lab-land);letter-spacing:.15em;opacity:.8}
+.quiet path{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.42}
+.route-glow{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.route-base{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.route-prog{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.branch{fill:none;stroke-linecap:round;opacity:.5}
+.stop{cursor:pointer}
+.stop .hit{fill:transparent}
+.stop .dot{fill:var(--paper);stroke-width:2.5}
+.stop.on .dot{fill:var(--rcol)}
+.stop text{font:700 12.5px "DM Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}
+.stop.cur text{font-size:14px}
+.stop.mk text[data-lab=e]{transform:translateX(13px)}.stop.mk text[data-lab=w]{transform:translateX(-13px)}
+.stop.mk text[data-lab=n]{transform:translateY(-12px)}.stop.mk text[data-lab=s]{transform:translateY(10px)}
+.stop.minor text{font-weight:600;font-size:11.5px;fill:var(--muted)}
+.stop .ring{fill:none;stroke-width:2;opacity:0}
+.stop.cur .ring{opacity:.9;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.idea-path{fill:none;stroke-linecap:round;stroke-dasharray:var(--dash);animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:var(--dashoff)}}
+.mk-badge{fill:var(--paper);stroke-width:2.5}
+.mk-glow{opacity:.25}
+.mk-icon{fill:var(--ink)}
+/* overlays */
+.mapcap{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px;line-height:1.25;max-width:60%;pointer-events:none}
+.mapcap b{font:800 13.5px Manrope,"DM Sans",sans-serif;display:block;color:var(--rcol)}
+.mapcap span{color:var(--muted)}
+.scalebar{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--ink);pointer-events:none;display:flex;flex-direction:column;gap:2px;font-weight:600;opacity:.85}
+.scalebar i{display:block;height:6px;border:2px solid var(--ink);border-top:0;width:80px}
+.compass{position:absolute;right:10px;top:10px;width:34px;height:42px;pointer-events:none;opacity:.85}
+.credit{position:absolute;right:8px;bottom:5px;font-size:10px;color:var(--muted);background:color-mix(in srgb,var(--paper) 70%,transparent);padding:1px 5px;border-radius:5px;pointer-events:none}
+.maperr{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+/* panel */
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);flex:none}
+.pt{min-height:40px;border:0;background:none;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);border-bottom:3px solid transparent;padding:4px 2px}
+.pt:hover{color:var(--ink);background:var(--soft)}
+.pt[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--rcol)}
+.pbody{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 12px 10px;gap:8px;overflow:auto}
+.view[hidden]{display:none!important}
+/* travel */
+.trip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.02em;text-transform:uppercase;flex:none}
+.pips{display:flex;gap:4px;flex:1}
+.pips i{flex:1;height:4px;border-radius:3px;background:var(--line);max-width:34px;transition:background .3s}
+.pips i.done{background:color-mix(in srgb,var(--rcol) 45%,var(--line))}
+.pips i.now{background:var(--rcol)}
+.card{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:6px}
+.card h2{font:800 clamp(17px,2.3vw,20px)/1.15 Manrope,"DM Sans",sans-serif;margin:0}
+.meta{font-size:12.5px;color:var(--muted);margin:-3px 0 0}
+.stopno{display:none;font-weight:700;color:var(--rcol)}
+@media (max-width:599.98px){.stopno{display:inline}}
+.card p{margin:0;font-size:14.5px}
+.card .fade{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.stats{display:flex;gap:6px;flex-wrap:wrap}
+.stat{background:var(--soft);border-radius:10px;padding:5px 9px;font-size:12.5px;line-height:1.25;flex:1 1 120px}
+.stat b{display:block;font:800 15px Manrope,"DM Sans",sans-serif;color:var(--ink)}
+.bars b{white-space:nowrap}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:12px;width:100%}
+.bar{height:12px;border-radius:6px;background:var(--rcol);transform-origin:left;animation:grow .9s ease both}
+.bar.slow{background:color-mix(in srgb,var(--rcol) 35%,var(--line))}
+@keyframes grow{from{transform:scaleX(0)}}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chips .lbl{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--chip-line);background:var(--chip);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;font-weight:600;min-height:30px;cursor:pointer;line-height:1.1}
+.chip svg{width:24px;height:24px;flex:none}
+.chip:hover{border-color:var(--rcol)}
+.chip[aria-pressed="true"]{border-color:var(--rcol);box-shadow:0 0 0 2px color-mix(in srgb,var(--rcol) 35%,transparent)}
+.chip small{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.chip.static{cursor:default}
+.stoplist{display:none;list-style:none;margin:0;padding:0;flex:none;border-top:1px solid var(--line);padding-top:8px}
+.stoplist button{width:100%;min-height:36px;display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:9px;padding:4px 8px;cursor:pointer;font-weight:600;font-size:14px;text-align:left;color:var(--muted)}
+.stoplist button:hover{background:var(--soft);color:var(--ink)}
+.stoplist .num{width:22px;height:22px;border-radius:50%;border:2px solid var(--rcol);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--rcol);flex:none;background:var(--paper)}
+.stoplist .done .num{background:color-mix(in srgb,var(--rcol) 20%,var(--paper))}
+.stoplist [aria-current="step"]{color:var(--ink);background:var(--soft)}
+.stoplist [aria-current="step"] .num{background:var(--rcol);color:var(--paper)}
+.stoplist small{margin-left:auto;font-weight:500;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%;padding-left:6px}
+@media (min-width:1000px) and (min-height:600px){.stoplist{display:block}}
+.controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;flex:none}
+.btn{min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.primary:hover:not(:disabled){background:var(--rcol);filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--rcol);border-color:var(--rcol);color:#fff}
+html.dark .btn.primary{color:#0d192b}
+.btn svg{width:16px;height:16px;fill:currentColor}
+/* goods / ideas */
+.dirhead{font:800 13px Manrope,"DM Sans",sans-serif;display:flex;align-items:center;gap:6px;margin:0 0 4px}
+.dirhead .arr{color:var(--rcol);font-size:15px}
+.detail{background:var(--soft);border-radius:11px;padding:8px 11px;font-size:13.5px;min-height:44px;margin-top:auto;flex:none}
+.detail b{font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+#v-ideas .detail{margin-top:2px}
+#marker{transition:opacity .3s}
+html.ideas #marker{opacity:.15}
+/* why trade */
+.why p{margin:0;font-size:14px}
+.scene{width:100%;flex:1;min-height:90px;max-height:170px}
+.scene text{font:700 11px "DM Sans",sans-serif;fill:#3b2a12}
+.scene .sm{font-weight:600;fill:var(--muted);font-size:10px}
+.mover{transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+.gain{opacity:0;transition:opacity .4s .9s}
+.traded .gain{opacity:1}
+.nog{transition:opacity .3s}.traded .nog{opacity:0}
+.whybtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
+.why .detail{margin-top:0}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* wide panel: side by side */
+@media (min-width:1000px) and (min-height:540px){
+  .stage{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr)}
+  .view{padding:14px 16px;gap:10px}
+  .card p{font-size:15px}
+}
+/* medium stacked: two-column travel card */
+@media (min-width:600px) and (max-width:999.98px){
+  .stage{--ph:clamp(236px,43vh,272px)}
+  #v-why{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px}
+  #v-why>p:first-child{grid-column:1;grid-row:1}
+  #v-why .whybtns{grid-column:1;grid-row:2;grid-template-columns:1fr}
+  #v-why .scene{grid-column:2;grid-row:1/3;max-height:120px}
+  #v-why .detail{grid-column:1/3;grid-row:3;align-self:start;font-size:13.5px;padding:7px 10px}
+  #v-why .whybtns .btn{min-height:40px}
+  #v-travel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:16px}
+  #v-travel .trip{grid-column:1/3}
+  #v-travel .card{grid-row:2/4}
+  #v-travel .side{grid-column:2;grid-row:2;align-self:start}
+  #v-travel .controls{grid-column:2;grid-row:3}
+  .goodsgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chip{min-height:28px;padding:2px 9px 2px 3px}
+  .chip svg{width:22px;height:22px}
+  .detail{font-size:13px;padding:7px 10px;min-height:0}
+}
+@media (max-width:999.98px) and (max-height:540px){ .stage{--ph:236px} }
+@media (max-width:1180px){ .sub{display:none} }
+@media (max-width:999.98px){ .mapcap{display:none} }
+@media (max-width:820px){ .rt .long{display:none}.rt .short{display:inline} }
+@media (max-width:599.98px) and (max-height:720px){
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (max-width:599.98px){
+  .sub{display:none}
+  .rt .long{display:none}.rt .short{display:inline}
+  .rt{font-size:12.5px;gap:4px;padding:4px 3px}
+  .rt svg{width:18px;height:15px}
+  .routes{flex-basis:100%;max-width:none}
+  .routes{grid-template-columns:repeat(4,1fr)}
+  .trip{display:none}
+  .stage{grid-template-rows:minmax(140px,32%) minmax(0,1fr)}
+  #ideasIntro,.arrowhint{display:none}
+  .why.answered>p:first-child{display:none}
+  .stat{padding:4px 8px;font-size:12px}.stat b{font-size:14px}
+  .detail{min-height:0}
+  .scene{min-height:56px}
+  .chip{min-height:28px;padding:2px 9px 2px 3px}
+  .chip svg{width:22px;height:22px}
+  .card{gap:4px}
+  .detail{font-size:13px;padding:7px 10px}
+  .view{padding:8px 10px;gap:6px}
+  .dirhead{margin:0 0 3px;font-size:12.5px}
+  .chips{gap:4px}
+  .card p{font-size:13.5px;line-height:1.4}
+  .mapcap{display:none}
+  .compass{width:26px;height:32px;top:6px;right:6px}
+}
+@media (max-width:380px){ .pt{font-size:12px} .chip{font-size:12px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- vehicles: 48 x 40 -->
+    <symbol id="v-camel1" viewBox="0 0 48 40"><path d="M4 20Q4 14 10 13Q14 4 22 5Q28 6 30 13Q33 14 34 17L37 9Q38 6 41 6L45 7Q46.5 8.5 45 9.5L42 10L39 20Q38 23 35 23L35 36L32 36L32 25L28 25L27 36L24 36L24 25L14 25L13 36L10 36L10 25L8 36L5 36L6 24Q4 23 4 20Z"/></symbol>
+    <symbol id="v-camel2" viewBox="0 0 48 40"><path d="M4 20Q4 14 9 13Q10 6 14.5 6.5Q18 7 19 12Q20 6 24.5 6.5Q28 7.5 29 13Q32 14 34 17L37 9Q38 6 41 6L45 7Q46.5 8.5 45 9.5L42 10L39 20Q38 23 35 23L35 36L32 36L32 25L28 25L27 36L24 36L24 25L14 25L13 36L10 36L10 25L8 36L5 36L6 24Q4 23 4 20Z"/></symbol>
+    <symbol id="v-horse" viewBox="0 0 48 40"><path d="M7 19Q8 14 14 14L28 14Q31 14 33 11L36 5Q37 3 39 4L44 8Q45.5 10 43 10L40 10L37 16Q36 19 33 20L34 35L31 35L30 23L17 23L15 35L12 35L12 23Q8 23 7 19ZM7 19Q2 21 3 29Q5 23 8 22Z"/><circle cx="22" cy="4" r="3"/><path d="M19 8L25 8L25 15L19 15Z"/></symbol>
+    <symbol id="v-ship" viewBox="0 0 48 40"><path d="M3 26L45 26L39 35L9 35Z"/><path d="M23 3L25 3L25 27L23 27Z"/><path d="M26 5Q38 14 26 24Z"/><path d="M22 6Q12 15 22 23Z" opacity=".75"/></symbol>
+    <!-- goods & ideas: 24 x 24 -->
+    <symbol id="i-silk" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="3.5" fill="#d9466a" stroke="#7a1430" stroke-width="1.2"/><ellipse cx="6.5" cy="7" rx="3.5" ry="2.6" fill="#f08aa3" stroke="#7a1430" stroke-width="1.2"/><path d="M8 18Q14 22 15 15Q16 9 21 11L21 17Q17 15 16.5 19Q15 23 8 20Z" fill="#f08aa3" stroke="#7a1430" stroke-width="1.2"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3H15L19 7V21H5Z" fill="#fffaf0" stroke="#6b5a3a" stroke-width="1.3"/><path d="M15 3V7H19" fill="#e9dfc8" stroke="#6b5a3a" stroke-width="1.3"/><path d="M8 11H16M8 14H16M8 17H13" stroke="#9a8761" stroke-width="1.2"/></symbol>
+    <symbol id="i-gold" viewBox="0 0 24 24"><path d="M3 18L6 13H13L15 18Z" fill="#f2c230" stroke="#8a5a00" stroke-width="1.2"/><path d="M10 18L13 13H20L22 18Z" fill="#e0aa16" stroke="#8a5a00" stroke-width="1.2"/><path d="M6.5 13L9 8.5H16L18 13Z" fill="#f7d659" stroke="#8a5a00" stroke-width="1.2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#f2c230" stroke="#8a5a00" stroke-width="1.3"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#a87100" stroke-width="1.1"/><path d="M10 10.5Q12 8 14 10.5Q12 15 10 13" fill="none" stroke="#8a5a00" stroke-width="1.1"/></symbol>
+    <symbol id="i-silver" viewBox="0 0 24 24"><circle cx="10" cy="13" r="7" fill="#d5dbe3" stroke="#59636f" stroke-width="1.3"/><circle cx="15" cy="10" r="7" fill="#eef1f5" stroke="#59636f" stroke-width="1.3"/><circle cx="15" cy="10" r="4" fill="none" stroke="#8b96a3" stroke-width="1"/></symbol>
+    <symbol id="i-salt" viewBox="0 0 24 24"><path d="M3 10L14 7L21 10L10 13Z" fill="#ffffff" stroke="#7d8794" stroke-width="1.2"/><path d="M3 10L10 13L10 19L3 16Z" fill="#e5e9ee" stroke="#7d8794" stroke-width="1.2"/><path d="M10 13L21 10L21 16L10 19Z" fill="#cfd6de" stroke="#7d8794" stroke-width="1.2"/><path d="M5 12.5L8 13.8M13 15L18 13.6" stroke="#a9b2bd" stroke-width=".9"/></symbol>
+    <symbol id="i-horse" viewBox="0 0 24 24"><path d="M6 21L7 13Q7 7 12 5L13 2L15 4.5Q18 5.5 20 10L20.5 12.5Q20.5 14 19 14L16.5 12.5Q14.5 13 14 16L13.5 21Z" fill="#a8693a" stroke="#4d2c12" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 5Q8 6.5 7.5 12L9 9Q10 7 12 6.5" fill="#4d2c12"/><circle cx="16" cy="8.3" r=".9" fill="#2a1606"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M10 3H14V7Q19 10 18 15Q17 20 12 21Q7 20 6 15Q5 10 10 7Z" fill="#7cc6e3" fill-opacity=".75" stroke="#1d5d79" stroke-width="1.2"/><path d="M8.5 13Q9 17 11 18.5" stroke="#fff" stroke-width="1.3" fill="none" opacity=".8"/></symbol>
+    <symbol id="i-spice" viewBox="0 0 24 24"><path d="M3 19Q12 9 21 19Z" fill="#c2561c" stroke="#6b2a07" stroke-width="1.2"/><circle cx="7" cy="9" r="2" fill="#3b2412"/><circle cx="11.5" cy="7.5" r="2" fill="#3b2412"/><circle cx="16" cy="9.5" r="2" fill="#3b2412"/><path d="M14 4L19 3L20 6" fill="none" stroke="#a0522d" stroke-width="1.6"/></symbol>
+    <symbol id="i-incense" viewBox="0 0 24 24"><path d="M5 15H19Q18 21 12 21Q6 21 5 15Z" fill="#b98a4a" stroke="#5c3b13" stroke-width="1.2"/><path d="M10 13Q8 10 10 8Q12 6 10 3M14 13Q12 10 14 8Q16 6 14 3" fill="none" stroke="#8a95a3" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-ivory" viewBox="0 0 24 24"><path d="M4 20Q4 9 14 5Q19 3 21 4Q16 6 13 10Q9 15 8 20Z" fill="#fbf3dc" stroke="#7d6a45" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 15L10 16M8.5 12L11.5 13" stroke="#c2b28c" stroke-width="1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 4 3 5V19Q8 18 12 20Z" fill="#b5473a" stroke="#561b13" stroke-width="1.2"/><path d="M12 6Q16 4 21 5V19Q16 18 12 20Z" fill="#c95b4c" stroke="#561b13" stroke-width="1.2"/><path d="M5 8Q8 7.5 10 8.5M5 11Q8 10.5 10 11.5M14 8.5Q16 7.5 19 8M14 11.5Q16 10.5 19 11" stroke="#f4d9c8" stroke-width="1"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4H18V18Q18 21 15 21H6Q3 21 3 18H15V6Q15 4 13 4" fill="#f5e7c4" stroke="#6b5a3a" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 8H13M8 11H13M8 14H12" stroke="#8a7550" stroke-width="1.1"/></symbol>
+    <symbol id="i-cloth" viewBox="0 0 24 24"><path d="M3 8H21V12H3Z" fill="#2f6fb3" stroke="#173a61" stroke-width="1.1"/><path d="M4 12H20V16H4Z" fill="#e0b03a" stroke="#6e5310" stroke-width="1.1"/><path d="M3 16H21V20H3Z" fill="#7f3f98" stroke="#3d1a4b" stroke-width="1.1"/><path d="M5 10H19M6 14H18M5 18H19" stroke="#fff" stroke-opacity=".4" stroke-dasharray="1.5 1.5"/></symbol>
+    <symbol id="i-copper" viewBox="0 0 24 24"><path d="M3 17L6 11H18L21 17Z" fill="#c8733d" stroke="#6a3110" stroke-width="1.2"/><path d="M6 11L8 8H16L18 11" fill="#dd8f58" stroke="#6a3110" stroke-width="1.2"/></symbol>
+    <symbol id="i-porcelain" viewBox="0 0 24 24"><path d="M3 9H21Q20 18 12 19Q4 18 3 9Z" fill="#fbfdff" stroke="#2a4f8f" stroke-width="1.2"/><path d="M9 19H15L14.5 21H9.5Z" fill="#fbfdff" stroke="#2a4f8f" stroke-width="1.1"/><path d="M6 12Q9 15 12 12Q15 9 18 12" fill="none" stroke="#2a4f8f" stroke-width="1.3"/></symbol>
+    <symbol id="i-tea" viewBox="0 0 24 24"><path d="M5 19Q4 8 18 4Q20 14 11 18Q8 19 5 19Z" fill="#4f9a45" stroke="#1f4d1a" stroke-width="1.2"/><path d="M5 19Q10 12 15 8" fill="none" stroke="#1f4d1a" stroke-width="1.1"/></symbol>
+    <symbol id="i-wool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#f0ece2" stroke="#6b6253" stroke-width="1.2"/><path d="M5 9Q12 7 19 12M5 14Q12 11 18 16M8 18Q11 13 17 6" fill="none" stroke="#a69c88" stroke-width="1"/><path d="M19 17Q22 19 21 22" fill="none" stroke="#6b6253" stroke-width="1.2"/></symbol>
+    <symbol id="i-grapes" viewBox="0 0 24 24"><g fill="#7d3c98" stroke="#3a1748" stroke-width="1"><circle cx="9" cy="9" r="2.6"/><circle cx="14.5" cy="9" r="2.6"/><circle cx="11.8" cy="13" r="2.6"/><circle cx="7" cy="13" r="2.4"/><circle cx="16.5" cy="13" r="2.4"/><circle cx="12" cy="17.5" r="2.4"/></g><path d="M12 6L13 2L17 4" fill="none" stroke="#3d6b22" stroke-width="1.5"/></symbol>
+    <symbol id="i-army" viewBox="0 0 24 24"><path d="M12 3L19 6V12Q19 18 12 21Q5 18 5 12V6Z" fill="#8f2d2d" stroke="#3f0f0f" stroke-width="1.2"/><path d="M12 6V18M8 10H16" stroke="#f3d38a" stroke-width="1.6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3" fill="#7a6a58"/><circle cx="16" cy="7" r="3" fill="#7a6a58"/><path d="M3 20Q3 11 8 11Q13 11 13 20ZM11 20Q11 11 16 11Q21 11 21 20Z" fill="#7a6a58"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#b7791f" stroke-width="1.8"/><circle cx="12" cy="12" r="2.3" fill="#b7791f"/><path d="M12 3.5V20.5M3.5 12H20.5M6 6L18 18M18 6L6 18" stroke="#b7791f" stroke-width="1.3"/></symbol>
+    <symbol id="i-dome" viewBox="0 0 24 24"><path d="M5 21V13Q5 7 12 5Q19 7 19 13V21Z" fill="#2f8f6f" stroke="#10473a" stroke-width="1.2"/><path d="M12 5V2" stroke="#10473a" stroke-width="1.3"/><path d="M9.5 21V16Q12 13 14.5 16V21" fill="#e8f5ef"/></symbol>
+    <symbol id="i-boom" viewBox="0 0 24 24"><path d="M12 2L14 8L20 5L16 11L22 13L15.5 14.5L18 21L12 16.5L6 21L8.5 14.5L2 13L8 11L4 5L10 8Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#fde68a"/></symbol>
+    <symbol id="i-herb" viewBox="0 0 24 24"><path d="M4 14H20L18 20H6Z" fill="#9b7653" stroke="#4a321b" stroke-width="1.2"/><path d="M12 14Q11 8 6 6Q7 12 12 14M12 14Q13 7 18 4Q18 11 12 14" fill="#5fa452" stroke="#24521c" stroke-width="1.1"/></symbol>
+    <symbol id="i-germ" viewBox="0 0 24 24"><g stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M19 5L17 7M5 19L7 17"/></g><circle cx="12" cy="12" r="6" fill="#fb7185" stroke="#9f1239" stroke-width="1.3"/><circle cx="10" cy="11" r="1.2" fill="#9f1239"/><circle cx="14" cy="13.5" r="1" fill="#9f1239"/></symbol>
+    <symbol id="i-alpha" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3" fill="#fff7e0" stroke="#7c5a1e" stroke-width="1.2"/><path d="M6 17L9 7L12 17M7 13.5H11" fill="none" stroke="#7c2d12" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 17V7H16.5Q19 7 19 9.5Q19 12 16.5 12H14M16.5 12Q19.5 12 19.5 14.5Q19.5 17 16.5 17H14" fill="none" stroke="#1e40af" stroke-width="1.6"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8H14Q17 8 17 5.5Q17 3.5 15 3.5M3 12H19Q22 12 22 15Q22 17.5 19.5 17.5M3 16H11Q13 16 13 18.5Q13 20.5 11 20.5" fill="none" stroke="#0e7490" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M10 3H14V8H19V12H14V21H10V12H5V8H10Z" fill="#a16207" stroke="#4a2c05" stroke-width="1.1"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M3 12H12M5 8H12M5 16H12" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round"/><path d="M13 5H21V19H13Z" fill="#f5e7c4" stroke="#6b5a3a" stroke-width="1.2"/><path d="M13 5L17 12L21 5" fill="none" stroke="#6b5a3a" stroke-width="1.2"/></symbol>
+    <symbol id="i-speech" viewBox="0 0 24 24"><path d="M3 5H21V16H11L6 20V16H3Z" fill="#e9e3ff" stroke="#4c1d95" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 9H17M7 12H14" stroke="#6d28d9" stroke-width="1.3"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2 9L12 4L22 9L12 14Z" fill="#334155" stroke="#0f172a" stroke-width="1.1"/><path d="M6 11V16Q12 20 18 16V11L12 14Z" fill="#475569" stroke="#0f172a" stroke-width="1.1"/><path d="M21 9.5V15" stroke="#b45309" stroke-width="1.4"/></symbol>
+    <!-- ui -->
+    <symbol id="u-prev" viewBox="0 0 16 16"><path d="M10.5 2.5L4.5 8L10.5 13.5L11.8 12.1L7.4 8L11.8 3.9Z"/></symbol>
+    <symbol id="u-next" viewBox="0 0 16 16"><path d="M5.5 2.5L11.5 8L5.5 13.5L4.2 12.1L8.6 8L4.2 3.9Z"/></symbol>
+    <symbol id="u-play" viewBox="0 0 16 16"><path d="M4 2.5L13.5 8L4 13.5Z"/></symbol>
+    <symbol id="u-pause" viewBox="0 0 16 16"><path d="M3.5 2.5H6.5V13.5H3.5ZM9.5 2.5H12.5V13.5H9.5Z"/></symbol>
+    <symbol id="u-reset" viewBox="0 0 16 16"><path d="M8 2.5A5.5 5.5 0 1 0 13.4 9H11.4A3.6 3.6 0 1 1 8 4.4V6.8L11.5 3.5L8 0.2Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Roads of Trade</h1><p class="sub">How goods and ideas crossed the ancient world</p></div>
+    <div class="routes" role="tablist" aria-label="Choose a trade route" id="routeTabs"></div>
+  </header>
+  <main class="stage">
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" viewBox="0 0 1160 480" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Map of the trade route</title>
+        <defs><path id="landPath" d=""/></defs>
+        <rect class="sea" x="-3000" y="-3000" width="7200" height="6500"/>
+        <g id="grat"></g>
+        <use href="#landPath" class="coast" id="coastUse"/>
+        <use href="#landPath" class="land" id="landUse"/>
+        <path class="lakes" id="lakes" d=""/>
+        <g class="rivers" id="rivers"></g>
+        <path class="outside" id="outside" fill-rule="evenodd" d=""/>
+        <g id="rlabels"></g>
+        <g class="quiet" id="quiet"></g>
+        <g id="ideaLayer"></g>
+        <g id="active"></g>
+        <g id="stops"></g>
+        <g id="marker"></g>
+      </svg>
+      <div class="mapcap" id="mapcap" aria-hidden="true"><b></b><span></span></div>
+      <svg class="compass" viewBox="0 0 34 42" aria-hidden="true"><text x="17" y="10" text-anchor="middle" font-family="Manrope,DM Sans,sans-serif" font-weight="800" font-size="10" fill="var(--ink)">N</text><path d="M17 13L22 29L17 26.5L12 29Z" fill="var(--ink)"/><path d="M17 26.5L22 29L17 41L12 29Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.1"/></svg>
+      <div class="scalebar" id="scalebar" aria-hidden="true"><span id="scaleTxt">500 km</span><i id="scaleBar"></i></div>
+      <div class="credit">Map data: Natural Earth</div>
+      <div class="maperr" id="maperr">The map could not load. The route stops and stories still work below.</div>
+    </div>
+
+    <section class="panel" aria-label="Route explorer">
+      <div class="ptabs" role="tablist" aria-label="What to explore" id="panelTabs">
+        <button class="pt" role="tab" id="t-travel" aria-controls="v-travel" data-view="travel">Travel</button>
+        <button class="pt" role="tab" id="t-goods" aria-controls="v-goods" data-view="goods">Goods</button>
+        <button class="pt" role="tab" id="t-ideas" aria-controls="v-ideas" data-view="ideas">Ideas</button>
+        <button class="pt" role="tab" id="t-why" aria-controls="v-why" data-view="why">Why trade?</button>
+      </div>
+      <div class="pbody">
+        <div class="view" id="v-travel" role="tabpanel" aria-labelledby="t-travel">
+          <div class="trip"><span id="tripTxt">Start</span><span class="pips" id="pips" aria-hidden="true"></span></div>
+          <div class="card" id="card" aria-live="polite"></div>
+          <div class="side" id="side"></div>
+          <ol class="stoplist" id="stoplist" aria-label="Stops on this route"></ol>
+          <div class="controls">
+            <button class="btn" id="prev" aria-label="Previous stop"><svg><use href="#u-prev"/></svg>Back</button>
+            <button class="btn primary" id="play"><svg><use href="#u-play"/></svg><span>Travel</span></button>
+            <button class="btn" id="next" aria-label="Next stop">Next<svg><use href="#u-next"/></svg></button>
+          </div>
+        </div>
+        <div class="view" id="v-goods" role="tabpanel" aria-labelledby="t-goods" hidden>
+          <div class="goodsgrid" id="goodsgrid"></div>
+          <p class="detail" id="goodsDetail" aria-live="polite">Tap a good to learn what it is and why people wanted it.</p>
+        </div>
+        <div class="view" id="v-ideas" role="tabpanel" aria-labelledby="t-ideas" hidden>
+          <p class="note" id="ideasIntro">Traders did not just carry things. Beliefs, inventions and even germs travelled with them. Tap one to see where it went.</p>
+          <div class="chips" id="ideaChips"></div>
+          <p class="detail" id="ideaDetail" aria-live="polite"></p>
+        </div>
+        <div class="view why" id="v-why" role="tabpanel" aria-labelledby="t-why" hidden>
+          <p><b>Timbuktu</b> has lots of gold but no salt. The <b>Taghaza</b> desert mines have lots of salt but no gold. What should they do?</p>
+          <svg class="scene" id="scene" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div class="whybtns">
+            <button class="btn" id="keepBtn">Keep what they have</button>
+            <button class="btn primary" id="tradeBtn">Trade with each other</button>
+          </div>
+          <p class="detail" id="whyDetail" aria-live="polite">Pick an answer. You can try both.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var W=1160,H=480,S=8,LON0=-20,LAT1=55;
+function P(lat,lon){return [(lon-LON0)*S,(LAT1-lat)*S];}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function $(id){return document.getElementById(id);}
+
+/* ---------------- theme ---------------- */
+function applyTheme(){
+  var dark=null;
+  try{ if(window.parent&&window.parent!==window){dark=window.parent.document.documentElement.classList.contains('dark');} }catch(e){dark=null;}
+  if(dark===null) dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.classList.toggle('dark',!!dark);
+}
+applyTheme();
+try{ if(window.parent&&window.parent!==window){ new MutationObserver(applyTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['class']}); } }catch(e){}
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);}catch(e){}
+
+/* ---------------- content ---------------- */
+var GOODS={
+  silk:['Silk','i-silk','Silk is shiny, strong cloth made from the cocoons of silkworms. For a long time, only China knew how to make it.'],
+  paper:['Paper','i-paper','China invented paper by about the 100s BCE. It was lighter and cheaper to write on than silk or bamboo.'],
+  porcelain:['Porcelain','i-porcelain','Porcelain is fine, hard pottery from China. It was traded west much later than silk.'],
+  tea:['Tea','i-tea','Tea leaves from China. Tea was traded west much later in history.'],
+  horse:['Horses','i-horse','Han China wanted strong, fast horses from Central Asia for its army.'],
+  glass:['Glass','i-glass','Glassmakers in the Roman world and the Middle East made beautiful glass that people farther east wanted.'],
+  gold:['Gold','i-gold','Gold was used to pay for goods and to make jewellery and coins.'],
+  silver:['Silver','i-silver','Silver was used to pay for goods, often as coins.'],
+  wool:['Wool','i-wool','Wool from sheep was made into warm cloth and carpets.'],
+  grapes:['Grapes','i-grapes','Grapevines came east into China from Central Asia.'],
+  spices:['Spices','i-spice','Pepper, cinnamon and other spices from India and nearby lands. Used to flavour food and as medicine.'],
+  salt:['Salt','i-salt','People need salt to stay healthy, especially in hot places where you sweat a lot. Salt also keeps food from spoiling.'],
+  cloth:['Cloth','i-cloth','Fine cloth came south from North Africa and lands around the Mediterranean.'],
+  copper:['Copper','i-copper','Copper is a metal used for tools, pots and jewellery.'],
+  books:['Books','i-book','Scholars in West African cities like Timbuktu bought and copied books, many written in Arabic.'],
+  incense:['Incense','i-incense','Sweet-smelling tree resin (frankincense and myrrh) from southern Arabia, burned in temples.'],
+  ivory:['Ivory','i-ivory','Ivory comes from elephant tusks. Artists carved it into beautiful objects. Axum traded a lot of it.'],
+  messages:['Messages','i-scroll',"The king's orders and news were carried by relay riders."],
+  taxes:['Taxes','i-coin','Lands all over the empire sent gold, silver and goods to the Persian king.'],
+  armies:['Armies','i-army','Soldiers could march quickly along the road to wherever the king needed them.'],
+  coins:['Coins','i-coin','Romans paid for Indian goods with gold and silver coins. Roman coins are still being dug up in India today.'],
+  people:['People','i-people','A sad and important part of the story: enslaved people were also forced to cross the desert and were sold, like goods.']
+};
+var ROUTES={
+ silk:{
+  name:'The Silk Road',tab:'Silk Road',short:'Silk',veh:'v-camel2',col:'--c-silk',
+  when:'From about 130 BCE',
+  overview:{
+   meta:'China to the Mediterranean · grew from about 130 BCE',
+   text:'Not one road, but a web of routes linking China to the Mediterranean Sea. Most traders went only part of the way, then passed goods on, like a relay race.',
+   stats:[['About 6,400 km','Chang’an to the sea'],['Part of the way','most traders did one section']]
+  },
+  stops:[
+   {n:'Chang’an',lat:34.26,lon:108.94,lab:'s',today:'Today: Xi’an, China',
+    t:'Capital of Han China. Around 130 BCE, the explorer Zhang Qian came back from journeys to the west with news of new lands and fine horses. Soon, trade grew and silk headed west from here.',g:['silk','paper']},
+   {n:'Dunhuang',lat:40.14,lon:94.66,lab:'n',today:'Today: Gansu, China',via:[[36.06,103.83],[38.93,100.45]],
+    t:'An oasis town at the edge of the desert. An <b>oasis</b> is a green place with water in a desert. Travellers rested, got fresh supplies and swapped goods. Later, Buddhists carved hundreds of cave temples here.',g:['silk','horse']},
+   {n:'Kashgar',lat:39.47,lon:75.99,lab:'s',today:'Today: Xinjiang, China',via:[[42.95,89.18],[41.72,82.96],[41.17,80.26]],
+    t:'Routes split to go around the huge Taklamakan Desert, one north and one south. They met again here, before climbing into the high Pamir Mountains.',g:['silk','horse']},
+   {n:'Samarkand',lat:39.65,lon:66.96,lab:'n',today:'Today: Uzbekistan',via:[[40.53,72.8]],
+    t:'A rich market city of the Sogdians, famous traders who carried goods between China and Persia. Around 751 CE, paper-making reached Samarkand, then spread west.',g:['paper','silk','glass']},
+   {n:'Merv',lat:37.66,lon:62.19,lab:'s',today:'Today: Turkmenistan',via:[[39.77,64.42]],
+    t:'A big oasis city in Central Asia. Caravans stopped here for water, food and fresh animals before the long trip across Persia.',g:['horse','silk']},
+   {n:'Ctesiphon',lat:33.09,lon:44.58,lab:'s',today:'Today: near Baghdad, Iraq',via:[[36.2,58.8],[35.6,51.4],[34.8,48.5]],
+    t:'A capital of Persian kings, on the Tigris River. Much later, nearby Baghdad (built 762 CE) became a great centre of learning, with the House of Wisdom.',g:['silk','spices','glass']},
+   {n:'Antioch',lat:36.20,lon:36.16,lab:'n',today:'Today: Antakya, Türkiye',via:[[34.55,38.27]],
+    t:'Near the Mediterranean Sea. From cities like Antioch and the port of Tyre, goods went on by ship to Rome. Romans loved Chinese silk, but almost none of them ever met anyone from China.',g:['silk','glass','gold']}
+  ],
+  goods:[['Going west','←',['silk','paper','porcelain*','tea*','spices']],['Going east','→',['horse','glass','gold','silver','wool','grapes']]],
+  ideas:[
+   {k:'buddhism',n:'Buddhism',i:'i-wheel',when:'by about the 1st century CE',path:[[25.38,83.02],[33.75,72.83],[39.47,75.99],[40.14,94.66],[34.26,108.94]],
+    t:'Buddhism began in India. Monks and merchants carried it along the Silk Road. It reached China by about the 1st century CE (the years 1 to 100 CE).'},
+   {k:'paper',n:'Paper-making',i:'i-paper',when:'about 751 CE',path:[[34.26,108.94],[40.14,94.66],[39.47,75.99],[39.65,66.96],[33.31,44.36]],
+    t:'China invented paper. Around 751 CE paper-making reached Samarkand. From there it spread to Baghdad, and much later to Europe.'},
+   {k:'gunpowder',n:'Gunpowder',i:'i-boom',when:'1200s CE',path:[[34.26,108.94],[39.47,75.99],[37.66,62.19],[33.31,44.36]],
+    t:'Gunpowder was invented in China around the 800s CE by people experimenting with medicines. It spread west much later, in the 1200s.'},
+   {k:'medicine',n:'Medicine',i:'i-herb',when:'shared over many centuries',path:[[33.75,72.83],[33.31,44.36]],path2:[[37.97,23.73],[36.2,36.16],[33.31,44.36]],
+    t:'Knowledge about healing plants and medicine was shared along the routes. Later, scholars in Baghdad translated Greek, Persian and Indian medicine books and made them better.'},
+   {k:'disease',n:'Disease',i:'i-germ',when:'and in the 1300s',path:[[34.26,108.94],[40.14,94.66],[39.47,75.99],[39.65,66.96],[37.66,62.19],[33.09,44.58],[36.2,36.16]],danger:true,
+    t:'Germs travelled with traders and their animals too. In the 1300s, a terrible plague called the Black Death spread along trade routes from Asia to Europe.'}
+  ]
+ },
+ royal:{
+  name:'The Royal Road',tab:'Royal Road',short:'Royal',veh:'v-horse',col:'--c-royal',
+  when:'About 500s–300s BCE',
+  overview:{
+   meta:'Persia · Darius I ruled 522–486 BCE',
+   text:'Darius I of Persia built and improved this road to help rule his huge empire. Royal stations along it had fresh horses, food and beds. Traders and armies used it too.',
+   stats:[['About 2,500 km','from Sardis to Susa']],bars:true
+  },
+  stops:[
+   {n:'Sardis',lat:38.49,lon:28.04,lab:'s',today:'Today: near Salihli, Türkiye',
+    t:'Capital of Lydia, a rich kingdom that Persia conquered. The Lydians made some of the world’s first coins, about 630–600 BCE. This is where the Royal Road began.',g:['taxes','messages']},
+   {n:'Gordion',lat:39.65,lon:31.98,lab:'n',today:'Today: near Ankara, Türkiye',
+    t:'The old capital of the Phrygian kingdom (where the legend of King Midas comes from). The road crossed the high, dry plains of Anatolia, the land that is Türkiye today.',g:['messages','armies']},
+   {n:'A royal station',lat:38.7,lon:35.5,lab:'s',minor:true,today:'Example: somewhere in Cappadocia',via:[[39.6,34.2]],
+    t:'About every day’s ride there was a royal station. A Greek writer named Herodotus counted 111 of them. A tired rider handed the message to a fresh rider on a fresh horse, like a relay race.',g:['horse','messages']},
+   {n:'Nineveh',lat:36.36,lon:43.15,lab:'n',today:'Today: Mosul, Iraq',via:[[38.35,38.3],[37.4,41.0]],
+    t:'The old Assyrian capital, already in ruins by this time (destroyed 612 BCE). Most maps show the road crossing the Tigris River near here, but historians are not sure of the exact path.',g:['armies','messages']},
+   {n:'Susa',lat:32.19,lon:48.25,lab:'w',today:'Today: Shush, Iran',via:[[36.19,44.01],[34.4,45.9]],
+    t:'One of the Persian capitals, with the king’s great palace. The end of the Royal Road. Other royal roads went on to Persepolis and farther east.',g:['taxes','messages']}
+  ],
+  branch:[[32.19,48.25],[31.0,50.6],[29.93,52.89]],branchName:'Persepolis',
+  goods:[['To the king (east)','→',['taxes']],['Both ways','↔',['messages','horse','armies']]],
+  goodsNote:'Traders used the road too, carrying goods between markets.',
+  ideas:[
+   {k:'coins',n:'Coins',i:'i-coin',when:'about 630–600 BCE',path:[[38.49,28.04],[39.65,31.98],[38.7,35.5],[36.36,43.15],[32.19,48.25]],
+    t:'Lydia, around Sardis, made some of the first coins (about 630–600 BCE). After Persia took over, Darius I made Persian gold coins too.'},
+   {k:'news',n:'Fast news',i:'i-news',when:'about 7–9 days',path:[[32.19,48.25],[36.36,43.15],[38.7,35.5],[39.65,31.98],[38.49,28.04]],
+    t:'Relay riders passed messages from station to station. News could cross the empire in about 7 to 9 days, instead of about 90 days on foot.'},
+   {k:'aramaic',n:'A shared language',i:'i-speech',when:'across the empire',path:[[32.19,48.25],[36.36,43.15],[38.49,28.04]],
+    t:'Persian officials often wrote in Aramaic, a language used across the empire, so orders could be understood in many lands.'}
+  ]
+ },
+ sahara:{
+  name:'Trans-Saharan routes',tab:'Across the Sahara',short:'Sahara',veh:'v-camel1',col:'--c-sahara',
+  when:'Busiest about 700s–1500s CE',
+  overview:{
+   meta:'North Africa to West Africa · busiest about 700s–1500s CE',
+   text:'Camel caravans crossed the Sahara, the biggest hot desert in the world. Camels can go for days without drinking. Gold went north and salt went south.',
+   stats:[['Camels','widely used here from about the 200s–300s CE'],['700s–1500s CE','the busiest years']]
+  },
+  stops:[
+   {n:'Sijilmasa',lat:31.28,lon:-4.27,lab:'e',today:'Today: near Rissani, Morocco',
+    t:'A busy market town at the north edge of the desert. Caravans loaded camels with cloth, copper, books and horses, then headed south into the sand.',g:['cloth','copper','books']},
+   {n:'Taghaza',lat:23.60,lon:-5.00,lab:'e',today:'Today: northern Mali',
+    t:'Salt mines in the middle of the desert. Workers cut salt into big slabs for camels to carry south. There was almost no food or water here. Even some buildings were made of salt blocks!',g:['salt']},
+   {n:'Koumbi Saleh',lat:15.77,lon:-7.97,lab:'s',today:'Today: southern Mauritania',
+    t:'Thought to be the capital of the Ghana Empire (not today’s country Ghana), about 300/700–1200 CE. Ghana grew rich by taxing the gold and salt that passed through.',g:['gold','salt']},
+   {n:'Timbuktu',lat:16.77,lon:-3.01,lab:'n',today:'Today: Mali',via:[[16.2,-5.6]],
+    t:'A great city of learning in the Mali Empire, with scholars at places like Sankore. In 1324, Mansa Musa of Mali travelled to Mecca carrying so much gold that people talked about it for years.',g:['gold','books','salt']},
+   {n:'Gao',lat:16.27,lon:-0.04,lab:'e',today:'Today: Mali',via:[[16.9,-1.6]],
+    t:'Capital of the Songhai Empire (about 1460s–1591 CE). It sits on the Niger River, so goods could also go by boat. Songhai ended after a Moroccan army won a battle in 1591.',g:['gold','salt']}
+  ],
+  goods:[['Going south','↓',['salt','cloth','copper','books','horse']],['Going north','↑',['gold','people']]],
+  ideas:[
+   {k:'islam',n:'Islam',i:'i-dome',when:'from the 700s CE on',path:[[31.28,-4.27],[23.6,-5.0],[16.77,-3.01],[16.27,-0.04]],
+    t:'Muslim traders and scholars crossed the desert. Over time, many West African rulers and townspeople became Muslim. Mansa Musa of Mali was one of them.'},
+   {k:'arabic',n:'Arabic writing',i:'i-scroll',when:'came with traders',path:[[31.28,-4.27],[23.6,-5.0],[16.77,-3.01]],
+    t:'Arabic writing came south with traders and scholars. People in Timbuktu wrote and copied books in Arabic. Many of these old books still exist.'},
+   {k:'learning',n:'Learning',i:'i-learn',when:'Timbuktu',path:[[31.28,-4.27],[23.6,-5.0],[16.77,-3.01]],
+    t:'Timbuktu grew into a centre of learning. Students came to study with scholars at places like Sankore.'}
+  ]
+ },
+ sea:{
+  name:'Sea routes',tab:'Sea routes',short:'Sea',veh:'v-ship',col:'--c-sea',
+  when:'Mediterranean, Red Sea and Indian Ocean',
+  overview:{
+   meta:'Mediterranean, Red Sea and Indian Ocean',
+   text:'Ships could carry much more than camels. Phoenicians, Greeks and Romans sailed the Mediterranean. Other sailors linked Egypt, Axum, Arabia and India.',
+   stats:[['Monsoon winds','change direction with the seasons'],['Sea, river, camel','goods often changed transport']]
+  },
+  stops:[
+   {n:'Rome and Ostia',lat:41.75,lon:12.29,lab:'n',today:'Today: Italy',
+    t:'Ostia was the port of Rome, where the Tiber River meets the sea. Ships brought grain and goods from all around the Mediterranean.',g:['coins','glass']},
+   {n:'Alexandria',lat:31.20,lon:29.92,lab:'n',today:'Today: Egypt',via:[[40.0,12.1],[37.35,12.0],[35.2,18.5],[33.6,25.5]],
+    t:'A huge port city founded by Alexander the Great (331 BCE), famous for its lighthouse and library. Rome ruled Egypt after 30 BCE.',g:['glass','coins']},
+   {n:'Berenice',lat:23.91,lon:35.47,lab:'w',today:'Today: Red Sea coast, Egypt',via:[[30.05,31.23],[28.1,30.8],[26.16,32.72]],land:true,
+    t:'Goods went up the Nile River by boat, then by camel across the desert to Red Sea ports like Berenice. Here they were loaded onto ships.',g:['coins','glass']},
+   {n:'Adulis',lat:15.26,lon:39.66,lab:'w',today:'Today: near Zula, Eritrea',via:[[21.0,37.9],[17.6,40.0]],
+    t:'The port of the Kingdom of Axum. Axum traded ivory and gold, and made its own coins. Its capital, Aksum, was inland in the hills.',g:['ivory','gold']},
+   {n:'Aden',lat:12.79,lon:45.03,lab:'n',today:'Today: Yemen',via:[[15.45,40.0],[15.1,40.9],[14.6,41.9],[13.4,42.9],[12.45,43.6],[12.5,44.4]],
+    t:'At the mouth of the Red Sea, near the incense lands of southern Arabia. Ships waited here for the right winds to cross the open ocean.',g:['incense','spices']},
+   {n:'Muziris',lat:10.15,lon:76.22,lab:'n',today:'Today: near Kochi, India (historians think)',via:[[12.6,46.4],[13.0,52.5],[12.0,64.0],[11.0,73.4]],
+    t:'A busy pepper port on India’s southwest coast. Sailors used the monsoon winds to cross the ocean. Romans paid with gold and silver coins, which are still found in India today.',g:['spices','coins']}
+  ],
+  goods:[['Going west (toward Rome)','←',['spices','incense','ivory','gold','silk*']],['Going east (toward India)','→',['coins','glass']]],
+  goodsNote:'Silk from China sometimes reached Rome by sea, passed along through Indian ports.',
+  ideas:[
+   {k:'alphabet',n:'The alphabet',i:'i-alpha',when:'about 1050 BCE',path:[[33.27,35.2],[34.6,29.0],[36.3,24.0],[37.97,23.73]],path2:[[37.97,23.73],[38.4,19.5],[40.85,14.05]],
+    t:'Phoenician sea traders spread their alphabet (about 1050 BCE). The Greeks changed it, then the Romans. English uses the Roman (Latin) alphabet today!'},
+   {k:'monsoon',n:'Monsoon know-how',i:'i-wind',when:'sailing skill',path:[[12.79,45.03],[13.0,52.5],[12.0,64.0],[10.15,76.22]],path2:[[9.0,75.5],[9.5,62.0],[11.5,50.5],[12.3,46.0]],
+    t:'Sailors learned that the monsoon winds blow one way in summer and the opposite way in winter. So they could sail to India, then ride the winds home again.'},
+   {k:'christianity',n:'Christianity',i:'i-cross',when:'about the 330s CE',path:[[31.2,29.92],[26.16,32.72],[23.91,35.47],[15.26,39.66],[14.13,38.72]],
+    t:'Christianity spread to Axum from the Mediterranean world. King Ezana of Axum became Christian about the 330s CE.'}
+  ]
+ }
+};
+var ORDER=['silk','royal','sahara','sea'];
+var REGIONS=[
+ ['MEDITERRANEAN SEA',35.2,18.6,'sea'],['RED SEA',20.2,38.6,'sea',-58],['ARABIAN SEA',15.5,63,'sea'],['INDIAN OCEAN',2,72,'sea'],
+ ['BLACK SEA',43.2,34.5,'sea'],['PERSIAN GULF',27.2,51,'sea',-35],['CASPIAN SEA',41.5,50.8,'sea',-70],['ATLANTIC OCEAN',27,-15,'sea',-90],
+ ['SAHARA DESERT',22.5,8,'desert'],['ARABIA',23.5,45.5,'land'],['ANATOLIA',39.2,33.4,'land'],['PERSIA',32.6,55.5,'land'],['INDIA',21,78.5,'land'],
+ ['CHINA',31.5,112,'land'],['EGYPT',26.5,29.5,'land'],['TAKLAMAKAN DESERT',38.9,83.4,'desert'],['TIBETAN PLATEAU',33,88,'land'],['GOBI DESERT',43,104,'desert']
+];
+
+/* ---------------- state ---------------- */
+var state={route:'silk',step:0,view:'travel',idea:null,good:null};
+var R=null;          // current route geometry
+var geom={};         // per-route geometry
+var vb={x:0,y:0,w:W,h:H}, vbAnim=null, scaled=[];
+var mapReady=false;
+var mk={L:0,anim:null};
+var playing=false,playTimer=null;
+
+var qs=new URLSearchParams(location.search);
+var qr=(qs.get('route')||'').toLowerCase();
+if(ROUTES[qr]) state.route=qr;
+var qv=(qs.get('view')||'').toLowerCase();
+if(['travel','goods','ideas','why'].indexOf(qv)>=0) state.view=qv;
+if(state.view==='why') state.route='sahara';
+
+/* ---------------- geometry ---------------- */
+function catmull(pts){
+  var segs=[];
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||pts[i+1];
+    var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6];
+    var c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    segs.push([p1,c1,c2,p2]);
+  }
+  return segs;
+}
+function segD(s){return 'M'+f(s[0])+'C'+f(s[1])+' '+f(s[2])+' '+f(s[3]);}
+function f(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}
+function pathD(segs){var d='M'+f(segs[0][0]);segs.forEach(function(s){d+='C'+f(s[1])+' '+f(s[2])+' '+f(s[3]);});return d;}
+function bez(s,t){var u=1-t;return [u*u*u*s[0][0]+3*u*u*t*s[1][0]+3*u*t*t*s[2][0]+t*t*t*s[3][0],u*u*u*s[0][1]+3*u*u*t*s[1][1]+3*u*t*t*s[2][1]+t*t*t*s[3][1]];}
+function buildGeom(key){
+  var r=ROUTES[key],pts=[],stopIdx=[],landFlags=[];
+  r.stops.forEach(function(s,i){
+    (s.via||[]).forEach(function(v){pts.push(P(v[0],v[1]));landFlags.push(!!s.land);});
+    stopIdx.push(pts.length);pts.push(P(s.lat,s.lon));landFlags.push(!!s.land);
+  });
+  var segs=catmull(pts);
+  // sample
+  var samples=[[pts[0][0],pts[0][1],0]],L=0,segStartL=[0];
+  segs.forEach(function(s,i){
+    var prev=s[0];
+    for(var k=1;k<=24;k++){var q=bez(s,k/24);L+=Math.hypot(q[0]-prev[0],q[1]-prev[1]);samples.push([q[0],q[1],L,landFlags[i+1]]);prev=q;}
+    segStartL.push(L);
+  });
+  var stopL=stopIdx.map(function(pi){return segStartL[pi];});
+  var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+  return {segs:segs,d:pathD(segs),samples:samples,total:L,stopL:stopL,pts:pts,
+    bbox:[Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)]};
+}
+ORDER.forEach(function(k){geom[k]=buildGeom(k);});
+function pointAt(g,L){
+  var s=g.samples;if(L<=0)return [s[0][0],s[0][1],1];if(L>=g.total){var a=s[s.length-2],b=s[s.length-1];return [b[0],b[1],b[0]>=a[0]?1:-1];}
+  var lo=0,hi=s.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(s[m][2]<L)lo=m;else hi=m;}
+  var A=s[lo],B=s[hi],t=(L-A[2])/((B[2]-A[2])||1);
+  return [A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,B[0]>=A[0]?1:-1];
+}
+function partialD(g,L){
+  var s=g.samples,d='M'+s[0][0].toFixed(1)+','+s[0][1].toFixed(1);
+  for(var i=1;i<s.length&&s[i][2]<=L;i++)d+='L'+s[i][0].toFixed(1)+','+s[i][1].toFixed(1);
+  var p=pointAt(g,L);d+='L'+p[0].toFixed(1)+','+p[1].toFixed(1);return d;
+}
+
+/* ---------------- scaling helpers ---------------- */
+function svgPx(){var m=$('map');return {w:m.clientWidth||1,h:m.clientHeight||1};}
+function unit(){return vb.w/svgPx().w;}
+function reg(e,attr,px){scaled.push([e,attr,px]);return e;}
+function applyScale(){
+  var u=unit();
+  scaled=scaled.filter(function(s){return s[0].isConnected;});
+  scaled.forEach(function(s){
+    if(s[1]==='tf'){s[0].setAttribute('transform','translate('+s[2][0].toFixed(2)+','+s[2][1].toFixed(2)+') scale('+u.toFixed(4)+')');}
+    else if(s[1]==='dash'){var a=s[2].map(function(v){return (v*u).toFixed(2);});s[0].style.setProperty('--dash',a.join(' '));s[0].style.setProperty('--dashoff',(-(s[2][0]+s[2][1])*u).toFixed(2));}
+    else s[0].setAttribute(s[1],(s[2]*u).toFixed(3));
+  });
+  // scale bar
+  var latC=LAT1-(vb.y+vb.h/2)/S;var kmPerUnit=111.32*Math.cos(latC*Math.PI/180)/S;var kmPerPx=kmPerUnit*u;
+  var cands=[50,100,200,250,500,1000,1500,2000];var best=cands[0];
+  cands.forEach(function(c){if(c/kmPerPx<=110)best=c;});
+  $('scaleBar').style.width=Math.round(best/kmPerPx)+'px';
+  $('scaleTxt').textContent=best.toLocaleString('en-CA')+' km';
+}
+function setVB(v){vb=v;$('map').setAttribute('viewBox',v.x.toFixed(2)+' '+v.y.toFixed(2)+' '+v.w.toFixed(2)+' '+v.h.toFixed(2));applyScale();}
+function fitBox(b,padPx){
+  var px=svgPx(),A=px.w/px.h;
+  var w=b[2]-b[0],h=b[3]-b[1];
+  // padding in user units: estimate
+  var guessU=Math.max(w/px.w,h/px.h)*1.25;
+  var pad=padPx*guessU+Math.max(w,h)*.06;
+  var topPx=svgPx().w>=600?40:0;
+  var x0=b[0]-pad,y0=b[1]-pad*1.1-topPx*guessU,ww=w+2*pad,hh=h+pad*2.2+topPx*guessU;
+  if(ww/hh<A){var nw=hh*A;x0-=(nw-ww)/2;ww=nw;}else{var nh=ww/A;y0-=(nh-hh)/2;hh=nh;}
+  var cy=(b[1]+b[3])/2,cx=(b[0]+b[2])/2;
+  if(ww>W&&W/A>=h+pad){ww=W;hh=W/A;x0=0;y0=cy-hh/2;}
+  if(hh>H&&H*A>=w+pad){hh=H;ww=H*A;y0=0;x0=cx-ww/2;}
+  if(ww<=W){x0=Math.max(0,Math.min(W-ww,x0));}
+  if(hh<=H){y0=Math.max(0,Math.min(H-hh,y0));}
+  else{y0=((b[1]+b[3])/2<H/2)?0:H-hh;}
+  if(ww>W){x0=((b[0]+b[2])/2<W/2)?0:W-ww;}
+  return {x:x0,y:y0,w:ww,h:hh};
+}
+function flyTo(target,dur){
+  if(vbAnim)cancelAnimationFrame(vbAnim);
+  if(reduce||!dur){setVB(target);return;}
+  var from={x:vb.x,y:vb.y,w:vb.w,h:vb.h},t0=performance.now();
+  (function step(now){
+    var t=Math.min(1,(now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    setVB({x:from.x+(target.x-from.x)*e,y:from.y+(target.y-from.y)*e,w:from.w+(target.w-from.w)*e,h:from.h+(target.h-from.h)*e});
+    if(t<1)vbAnim=requestAnimationFrame(step);else vbAnim=null;
+  })(t0);
+}
+function routeBox(){
+  var g=geom[state.route],b=g.bbox.slice();
+  function inc(lat,lon){var p=P(lat,lon);b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1]);}
+  var r=ROUTES[state.route];
+  if(r.branch)r.branch.forEach(function(p){inc(p[0],p[1]);});
+  if(state.view==='ideas'&&state.idea){var id=r.ideas.filter(function(x){return x.k===state.idea;})[0];if(id){id.path.forEach(function(p){inc(p[0],p[1]);});(id.path2||[]).forEach(function(p){inc(p[0],p[1]);});}}
+  return b;
+}
+function refit(dur){flyTo(fitBox(routeBox(),46),dur);}
+
+/* ---------------- map drawing ---------------- */
+function drawStatic(data){
+  var a=data.ancient;
+  $('landPath').setAttribute('d',a.land);
+  $('lakes').setAttribute('d',a.lakes||'');
+  var rv=$('rivers');
+  Object.keys(a.rivers).forEach(function(k){var p=el('path',{d:a.rivers[k]},rv);reg(p,'stroke-width',k==='Nile'||k==='Yangtze'||k==='Yellow River'?1.7:1.4);});
+  reg($('landUse'),'stroke-width',.8);reg($('coastUse'),'stroke-width',5);reg($('lakes'),'stroke-width',.6);
+  var gr=$('grat');
+  for(var lon=-20;lon<=120;lon+=10){var x=(lon-LON0)*S;reg(el('path',{d:'M'+x+',0V'+H},gr),'stroke-width',1);}
+  for(var lat=0;lat<=50;lat+=10){var y=(LAT1-lat)*S;reg(el('path',{d:'M0,'+y+'H'+W},gr),'stroke-width',1);}
+  // tropic of cancer & equator labels? keep clean
+  $('outside').setAttribute('d','M-3000,-3000H4200V3500H-3000Z M0,0V'+H+'H'+W+'V0Z');
+  var rl=$('rlabels');
+  REGIONS.forEach(function(r){
+    var p=P(r[1],r[2]);var g=el('g',{},rl);var t=el('text',{class:'rlab '+r[3],'font-size':r[3]==='land'?11:11.5,'stroke-width':3},g);
+    if(r[4])t.setAttribute('transform','rotate('+r[4]+')');t.textContent=r[0];reg(g,'tf',p);
+  });
+  // quiet layer
+  var q=$('quiet');
+  ORDER.forEach(function(k){var p=el('path',{d:geom[k].d,stroke:'var('+ROUTES[k].col+')','data-k':k},q);reg(p,'stroke-width',2);reg(p,'dash',[5,5]);p.classList.add('idea-path');p.style.animation='none';});
+}
+function renderRoute(animate){
+  var r=ROUTES[state.route],g=geom[state.route],act=$('active'),st=$('stops');
+  document.documentElement.style.setProperty('--rcol','var('+r.col+')');
+  act.innerHTML='';st.innerHTML='';
+  [].forEach.call($('quiet').children,function(p){p.style.display=p.getAttribute('data-k')===state.route?'none':'';});
+  var col='var('+r.col+')';
+  if(r.branch){var bs=catmull(r.branch.map(function(p){return P(p[0],p[1]);}));var bp=el('path',{class:'branch idea-path',d:pathD(bs),stroke:col},act);bp.style.animation='none';reg(bp,'stroke-width',2.4);reg(bp,'dash',[2,6]);}
+  var glow=el('path',{class:'route-glow',d:g.d,stroke:col},act);reg(glow,'stroke-width',12);
+  var base=el('path',{class:'route-base',d:g.d,stroke:col},act);reg(base,'stroke-width',3);
+  // land leg (sea route: river/camel section) drawn dotted on top
+  var landD='';g.samples.forEach(function(s,i){if(i&&s[3]){var p=g.samples[i-1];landD+='M'+p[0].toFixed(1)+','+p[1].toFixed(1)+'L'+s[0].toFixed(1)+','+s[1].toFixed(1);}});
+  if(landD){var lp=el('path',{d:landD,stroke:'var(--paper)',fill:'none','stroke-linecap':'butt'},act);reg(lp,'stroke-width',1.6);lp.classList.add('idea-path');lp.style.animation='none';reg(lp,'dash',[3,4]);}
+  var prog=el('path',{class:'route-prog',id:'prog',d:'M0,0',stroke:col},act);reg(prog,'stroke-width',4.5);
+  // stops
+  r.stops.forEach(function(s,i){
+    var p=P(s.lat,s.lon);var gg=el('g',{class:'stop'+(s.minor?' minor':''),'data-i':i+1},st);
+    el('circle',{class:'hit',r:20},gg);
+    el('circle',{class:'ring',r:9,stroke:col},gg);
+    el('circle',{class:'dot',r:s.minor?4:6,stroke:col},gg);
+    var t=el('text',{'data-lab':s.lab||'n'},gg);t.textContent=s.n;
+    var o={n:[0,-12,'middle'],s:[0,22,'middle'],e:[11,5,'start'],w:[-11,5,'end']}[s.lab||'n'];
+    t.setAttribute('x',o[0]);t.setAttribute('y',o[1]);t.setAttribute('text-anchor',o[2]);
+    reg(gg,'tf',p);
+    gg.addEventListener('click',function(){stopPlay();go(i+1);});
+  });
+  if(r.branch){var bpnt=P(r.branch[2][0],r.branch[2][1]);var gb=el('g',{class:'stop minor'},st);el('circle',{class:'dot',r:4,stroke:col,'stroke-dasharray':'2 2'},gb);var tb=el('text',{x:0,y:20,'text-anchor':'middle'},gb);tb.textContent=r.branchName;reg(gb,'tf',bpnt);gb.style.cursor='default';}
+  // marker
+  var m=$('marker');m.innerHTML='';
+  var mg=el('g',{},m);var inner=el('g',{id:'mkflip'},mg);
+  el('circle',{class:'mk-glow',r:22,fill:col},inner);
+  el('circle',{class:'mk-badge',r:16,stroke:col},inner);
+  el('use',{href:'#'+r.veh,class:'mk-icon',x:-12,y:-11,width:24,height:20},inner);
+  mk.g=mg;mk.reg=[mg,'tf',[0,0]];scaled.push(mk.reg);
+  // map caption
+  $('mapcap').querySelector('b').textContent=r.name;$('mapcap').querySelector('span').textContent=r.when;
+  $('mapTitle').textContent='Map of '+r.name+' with its stops';
+  drawIdea();
+  setMarker(state.step?g.stopL[state.step-1]:0);
+  if(animate&&!reduce){revealRoute();}else{updateProg();}
+  updateStopClasses();
+  applyScale();
+}
+function revealRoute(){
+  var g=geom[state.route],base=document.querySelector('#active .route-base'),glow=document.querySelector('#active .route-glow');
+  if(!base)return;var t0=performance.now(),dur=1100;
+  (function step(now){var t=Math.min(1,(now-t0)/dur);var e=1-Math.pow(1-t,3);var d=partialD(g,g.total*e);base.setAttribute('d',d);glow.setAttribute('d',d);if(t<1)requestAnimationFrame(step);else{base.setAttribute('d',g.d);glow.setAttribute('d',g.d);}})(t0);
+  updateProg();
+}
+function setMarker(L){
+  var g=geom[state.route];mk.L=L;var p=pointAt(g,L);
+  if(mk.reg){mk.reg[2]=[p[0],p[1]];var u=unit();mk.g.setAttribute('transform','translate('+p[0].toFixed(2)+','+p[1].toFixed(2)+') scale('+u.toFixed(4)+')');}
+  var fl=$('mkflip');if(fl){var dir=p[2];if(state.route==='sea'&&state.step===0)dir=1;fl.setAttribute('transform',dir<0?'scale(-1,1)':'');}
+  updateProg();
+}
+function updateProg(){var pr=$('prog');if(!pr)return;var g=geom[state.route];pr.setAttribute('d',mk.L>0.5?partialD(g,mk.L):'M0,0');}
+function moveMarkerTo(L,cb){
+  if(mk.anim)cancelAnimationFrame(mk.anim);
+  var from=mk.L,dist=Math.abs(L-from);
+  if(reduce||dist<1){setMarker(L);if(cb)cb();return;}
+  var dur=Math.max(700,Math.min(2400,dist*7)),t0=performance.now();
+  (function step(now){var t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;setMarker(from+(L-from)*e);if(t<1)mk.anim=requestAnimationFrame(step);else{mk.anim=null;if(cb)cb();}})(t0);
+}
+function updateStopClasses(){
+  var compact=svgPx().w<520,n=ROUTES[state.route].stops.length;
+  [].forEach.call(document.querySelectorAll('.rlab'),function(t){t.setAttribute('font-size',compact?9.5:(t.classList.contains('land')?11:11.5));});
+  [].forEach.call($('stops').querySelectorAll('.stop[data-i]'),function(gg){
+    var i=+gg.getAttribute('data-i');gg.classList.toggle('cur',i===state.step);gg.classList.toggle('mk',i===Math.max(1,state.step));gg.classList.toggle('on',i<=state.step&&state.step>0);
+    var show=!compact||i===state.step||i===1||i===n||state.step===0&&!compact;
+    gg.querySelector('text').style.display=show?'':'none';
+  });
+}
+function drawIdea(){
+  var lay=$('ideaLayer');lay.innerHTML='';
+  if(state.view!=='ideas'||!state.idea)return;
+  var r=ROUTES[state.route],id=r.ideas.filter(function(x){return x.k===state.idea;})[0];if(!id)return;
+  var col=id.danger?'#e11d48':'var(--ink)';
+  [id.path,id.path2].forEach(function(pp){
+    if(!pp)return;var pts=pp.map(function(p){return P(p[0],p[1]);});var segs=catmull(pts);
+    var halo=el('path',{d:pathD(segs),fill:'none',stroke:'var(--halo)','stroke-linecap':'round',opacity:.85},lay);reg(halo,'stroke-width',7);
+    var pa=el('path',{class:'idea-path',d:pathD(segs),stroke:col},lay);reg(pa,'stroke-width',2.6);reg(pa,'dash',[7,6]);
+    // arrowhead
+    var last=segs[segs.length-1],a=bez(last,.97),b=last[3];var ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+    var ah=el('g',{},lay);el('path',{d:'M3,0L-9,-6.5L-6,0L-9,6.5Z',fill:col,transform:'rotate('+ang.toFixed(1)+')'},ah);reg(ah,'tf',b);
+    var st=el('g',{},lay);el('circle',{r:4,fill:col},st);reg(st,'tf',pts[0]);
+  });
+  applyScale();
+}
+
+/* ---------------- UI: route tabs ---------------- */
+var rtabs=$('routeTabs');
+ORDER.forEach(function(k){
+  var r=ROUTES[k];var b=document.createElement('button');b.className='rt';b.setAttribute('role','tab');b.id='rt-'+k;b.dataset.k=k;
+  b.style.setProperty('--rc','var('+r.col+')');
+  b.innerHTML='<svg viewBox="0 0 48 40" aria-hidden="true"><use href="#'+r.veh+'"/></svg><span class="long">'+r.tab+'</span><span class="short">'+r.short+'</span>';
+  b.setAttribute('aria-label',r.tab);
+  b.addEventListener('click',function(){selectRoute(k,true);});
+  rtabs.appendChild(b);
+});
+function tabKeys(list,onPick){
+  list.addEventListener('keydown',function(e){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]')),i=tabs.indexOf(document.activeElement);if(i<0)return;
+    var j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+    if(j!==null){e.preventDefault();e.stopPropagation();tabs[j].focus();onPick(tabs[j]);}
+  });
+}
+tabKeys(rtabs,function(t){selectRoute(t.dataset.k,true);});
+tabKeys($('panelTabs'),function(t){setView(t.dataset.view);});
+[].forEach.call(document.querySelectorAll('.pt'),function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});
+
+function selectRoute(k,animate){
+  stopPlay();
+  var changed=k!==state.route;state.route=k;state.step=0;state.idea=null;state.good=null;
+  if(state.view==='why'&&k!=='sahara')state.view='travel';
+  [].forEach.call(rtabs.children,function(b){var on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  document.documentElement.style.setProperty('--rcol','var('+ROUTES[k].col+')');
+  if(mapReady){renderRoute(animate&&changed);refit(animate?900:0);}
+  renderPanel();
+}
+function setView(v){
+  state.view=v;
+  if(v==='why'&&state.route!=='sahara'){selectRoute('sahara',true);state.view='why';}
+  if(v!=='ideas')state.idea=null;
+  if(v==='ideas'&&!state.idea)state.idea=ROUTES[state.route].ideas[0].k;
+  [].forEach.call(document.querySelectorAll('.pt'),function(b){var on=b.dataset.view===v;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  ['travel','goods','ideas','why'].forEach(function(n){$('v-'+n).hidden=n!==v;});
+  if(v!=='travel')stopPlay();
+  document.documentElement.classList.toggle('ideas',v==='ideas');
+  if(mapReady){drawIdea();refit(600);}
+  renderPanel();
+}
+
+/* ---------------- panel rendering ---------------- */
+function goodChip(key,pressed){
+  var later=key.slice(-1)==='*';key=key.replace('*','');var g=GOODS[key];
+  return '<button class="chip" data-good="'+key+'" aria-pressed="'+(pressed===key)+'"><svg aria-hidden="true"><use href="#'+g[1]+'"/></svg>'+g[0]+(later?' <small>later</small>':'')+'</button>';
+}
+function renderTravel(){
+  var r=ROUTES[state.route],n=r.stops.length,s=state.step;
+  $('tripTxt').textContent=s===0?'Start':'Stop '+s+' of '+n;
+  var pips='';for(var i=1;i<=n;i++)pips+='<i class="'+(i<s?'done':i===s?'now':'')+'"></i>';$('pips').innerHTML=pips;
+  var h='',side='';
+  if(s===0){
+    var o=r.overview;
+    h='<div class="fade"><h2>'+r.name+'</h2><p class="meta">'+o.meta+'</p></div><p class="fade">'+o.text+'</p>';
+    side='<div class="stats">'+o.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b>'+x[1]+'</div>';}).join('')+'</div>';
+    if(o.bars)side+='<div class="bars" role="img" aria-label="Royal messengers: about 7 to 9 days. Walking: about 90 days."><span>Relay riders</span><span style="display:flex;align-items:center;gap:6px"><i class="bar" style="width:9%"></i><b>about 7–9 days</b></span><span>On foot</span><span style="display:flex;align-items:center;gap:6px"><i class="bar slow" style="width:58%"></i><b>about 90 days</b></span></div>';
+  }else{
+    var st=r.stops[s-1];
+    h='<div class="fade"><h2>'+st.n+'</h2><p class="meta"><span class="stopno">Stop '+s+' of '+n+' \u00b7 </span>'+st.today+'</p></div><p class="fade">'+st.t+'</p>';
+    side='<div class="chips"><span class="lbl">Traded here:</span>'+st.g.map(function(k){var g=GOODS[k];return '<span class="chip static" title="'+g[0]+'"><svg aria-hidden="true"><use href="#'+g[1]+'"/></svg>'+g[0]+'</span>';}).join('')+'</div>';
+  }
+  var wide=matchMedia('(min-width:600px) and (max-width:999.98px)').matches;
+  if(wide){$('card').innerHTML=h;$('side').innerHTML=side;$('side').hidden=false;}
+  else{$('card').innerHTML=h+side;$('side').innerHTML='';$('side').hidden=true;}
+  var sl='<li><button data-step="0"'+(s===0?' aria-current="step"':'')+'><span class="num">\u2605</span>Overview</button></li>';
+  r.stops.forEach(function(st,i){var k=i+1;sl+='<li><button data-step="'+k+'" class="'+(k<s?'done':'')+'"'+(k===s?' aria-current="step"':'')+'><span class="num">'+k+'</span>'+st.n+'<small>'+st.today.replace(/^Today: |^Example: /,'')+'</small></button></li>';});
+  $('stoplist').innerHTML=sl;
+  $('prev').disabled=s===0;$('next').disabled=s===n;
+  var pl=$('play');
+  if(playing){pl.querySelector('use').setAttribute('href','#u-pause');pl.querySelector('span').textContent='Pause';pl.setAttribute('aria-label','Pause the journey');}
+  else if(s===n){pl.querySelector('use').setAttribute('href','#u-reset');pl.querySelector('span').textContent='Again';pl.setAttribute('aria-label','Travel the route again from the start');}
+  else{pl.querySelector('use').setAttribute('href','#u-play');pl.querySelector('span').textContent=s===0?'Travel':'Play';pl.setAttribute('aria-label','Travel the route automatically');}
+}
+function renderGoods(){
+  var r=ROUTES[state.route];
+  $('goodsgrid').innerHTML=r.goods.map(function(d){return '<div><p class="dirhead"><span class="arr" aria-hidden="true">'+d[1]+'</span>'+d[0]+'</p><div class="chips">'+d[2].map(function(k){return goodChip(k,state.good);}).join('')+'</div></div>';}).join('');
+  var gd=$('goodsDetail');
+  if(state.good){var g=GOODS[state.good];gd.innerHTML='<b>'+g[0]+':</b> '+g[2];}
+  else gd.textContent=(r.goodsNote?r.goodsNote+' ':'')+'Tap a good to learn more.';
+}
+function renderIdeas(){
+  var r=ROUTES[state.route];
+  $('ideaChips').innerHTML=r.ideas.map(function(x){return '<button class="chip" data-idea="'+x.k+'" aria-pressed="'+(state.idea===x.k)+'"><svg aria-hidden="true"><use href="#'+x.i+'"/></svg>'+x.n+'</button>';}).join('');
+  var id=r.ideas.filter(function(x){return x.k===state.idea;})[0];
+  $('ideaDetail').innerHTML=id?'<b>'+id.n+'</b> <span style="color:var(--muted)">('+id.when+')</span>: '+id.t+' <span class="arrowhint" style="color:var(--muted)">The arrow on the map shows how it spread.</span>':'Tap an idea to see where it spread.';
+}
+function renderPanel(){
+  [].forEach.call(document.querySelectorAll('.pt'),function(b){var on=b.dataset.view===state.view;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  ['travel','goods','ideas','why'].forEach(function(n){$('v-'+n).hidden=n!==state.view;});
+  renderTravel();renderGoods();renderIdeas();
+}
+$('goodsgrid').addEventListener('click',function(e){var b=e.target.closest('[data-good]');if(!b)return;state.good=state.good===b.dataset.good?null:b.dataset.good;renderGoods();var nb=$('goodsgrid').querySelector('[data-good="'+b.dataset.good+'"]');if(nb)nb.focus();});
+$('ideaChips').addEventListener('click',function(e){var b=e.target.closest('[data-idea]');if(!b)return;state.idea=b.dataset.idea;renderIdeas();drawIdea();refit(700);var nb=$('ideaChips').querySelector('[data-idea="'+state.idea+'"]');if(nb)nb.focus();});
+
+/* ---------------- travel ---------------- */
+function go(s,cb){
+  var r=ROUTES[state.route];s=Math.max(0,Math.min(r.stops.length,s));
+  state.step=s;if(state.view!=='travel')setView('travel');
+  renderTravel();updateStopClasses();
+  if(mapReady)moveMarkerTo(s?geom[state.route].stopL[s-1]:0,cb);else if(cb)cb();
+}
+$('prev').addEventListener('click',function(){stopPlay();go(state.step-1);});
+$('stoplist').addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b)return;stopPlay();go(+b.dataset.step);var nb=$('stoplist').querySelector('[data-step="'+b.dataset.step+'"]');if(nb)nb.focus();});
+$('next').addEventListener('click',function(){stopPlay();go(state.step+1);});
+$('play').addEventListener('click',function(){
+  if(playing){stopPlay();return;}
+  var n=ROUTES[state.route].stops.length;
+  playing=true;
+  if(state.step>=n){setMarker(0);state.step=0;}
+  advance();
+});
+function advance(){
+  if(!playing)return;var n=ROUTES[state.route].stops.length;
+  if(state.step>=n){stopPlay();return;}
+  go(state.step+1,function(){
+    if(!playing)return;
+    if(state.step>=n){stopPlay();return;}
+    playTimer=setTimeout(advance,reduce?6000:4200);
+  });
+  renderTravel();
+}
+function stopPlay(){playing=false;clearTimeout(playTimer);renderTravel&&$('play')&&renderTravel();}
+document.addEventListener('keydown',function(e){
+  if(e.target.closest&&e.target.closest('[role=tab]'))return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(state.view!=='travel')return;
+  if(e.key==='ArrowRight'){e.preventDefault();stopPlay();go(state.step+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();go(state.step-1);}
+});
+
+/* ---------------- why trade scene ---------------- */
+function buildScene(){
+  var sc=$('scene');
+  sc.innerHTML=''+
+  '<defs><linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd29b"/><stop offset="1" stop-color="#d9b56e"/></linearGradient></defs>'+
+  '<path d="M0 98Q40 84 80 94T160 92T240 90T320 96V130H0Z" fill="url(#dune)"/>'+
+  '<path d="M0 108Q60 100 120 108T240 106T320 110V130H0Z" fill="#c99a52" opacity=".55"/>'+
+  // Taghaza: salt slabs + simple tent
+  '<g transform="translate(18 52)"><path d="M0 44L18 18L36 44Z" fill="#a0784a"/><path d="M18 18L26 44H10Z" fill="#7a5530"/>'+
+  '<g transform="translate(40 28)"><rect width="22" height="8" fill="#fff" stroke="#8b95a3"/><rect y="8" width="22" height="8" fill="#eef1f4" stroke="#8b95a3"/></g></g>'+
+  '<text x="48" y="122" text-anchor="middle">Taghaza</text><text x="48" y="22" text-anchor="middle" class="sm nog">salt mines</text>'+
+  // Timbuktu: mud-brick tower with wooden sticks
+  '<g transform="translate(244 30)"><path d="M14 66L18 10L30 4L42 10L46 66Z" fill="#b9814a" stroke="#7a4f24"/>'+
+  '<path d="M0 66V40H60V66Z" fill="#c8915a" stroke="#7a4f24"/>'+
+  '<g stroke="#5b3a1a" stroke-width="2"><path d="M12 22H16M44 22H48M12 34H16M44 34H48M10 50H14M46 50H50"/></g>'+
+  '<rect x="26" y="50" width="8" height="16" rx="4" fill="#5b3a1a"/></g>'+
+  '<text x="274" y="122" text-anchor="middle">Timbuktu</text><text x="274" y="22" text-anchor="middle" class="sm nog">gold</text>'+
+  // camel in middle
+  '<use href="#v-camel1" x="140" y="62" width="40" height="34" fill="#7c5a2e"/>'+
+  // movers
+  '<g class="mover" id="mvSalt"><g transform="translate(86 64)"><rect width="24" height="9" fill="#fff" stroke="#8b95a3"/><path d="M3 4H21" stroke="#c7cdd5"/></g></g>'+
+  '<g class="mover" id="mvGold"><g transform="translate(212 64)"><path d="M0 10L4 2H18L22 10Z" fill="#f2c230" stroke="#8a5a00"/></g></g>'+
+  '<g class="gain"><rect x="6" y="8" width="84" height="18" rx="9" fill="#0f766e"/><text x="48" y="21" text-anchor="middle" style="fill:#fff">+ gold to spend</text>'+
+  '<rect x="226" y="8" width="92" height="18" rx="9" fill="#0f766e"/><text x="272" y="21" text-anchor="middle" style="fill:#fff">+ salt to live on</text></g>';
+}
+buildScene();
+function resetScene(){var sc=$('scene');sc.classList.remove('traded');$('mvSalt').style.transform='';$('mvGold').style.transform='';}
+$('tradeBtn').addEventListener('click',function(){
+  $('v-why').classList.add('answered');
+  var sc=$('scene');
+  if(sc.classList.contains('traded')){resetScene();void sc.getBoundingClientRect();}
+  setTimeout(function(){
+    sc.classList.add('traded');$('mvSalt').style.transform='translate(160px,0)';$('mvGold').style.transform='translate(-160px,0)';
+  },reduce?0:30);
+  $('whyDetail').innerHTML='<b>Both sides win!</b> Timbuktu gets salt to stay healthy in the heat and keep food from spoiling. The miners get gold to buy food and tools. Traders also brought new ideas, like Islam and Arabic writing.';
+});
+$('keepBtn').addEventListener('click',function(){
+  $('v-why').classList.add('answered');
+  resetScene();
+  $('whyDetail').innerHTML='<b>Nobody gains.</b> Timbuktu still has no salt, and the miners cannot eat gold or salt. Each side has what the other needs. Try trading!';
+});
+
+/* ---------------- boot ---------------- */
+selectRoute(state.route,false);
+setView(state.view);
+var ro=new ResizeObserver(function(){if(!mapReady)return;refit(0);updateStopClasses();renderTravel();});
+ro.observe($('map'));
+fetch('../../assets/units/ancient-civilizations/map-data.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+  drawStatic(data);mapReady=true;renderRoute(!reduce);refit(0);
+}).catch(function(){
+  $('maperr').style.display='grid';
+  // still draw routes on a plain background
+  try{mapReady=true;renderRoute(false);refit(0);}catch(e){}
+});
+window.__tr={state:state,go:go,selectRoute:selectRoute,setView:setView,geom:geom,P:P};
+})();
+</script>
+</body>
+</html>

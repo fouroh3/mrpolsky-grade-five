@@ -210,6 +210,9 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 @media (max-width:860px){.rx-stage{grid-template-columns:1fr}.rx{padding:1.1rem}}
 @media (max-width:560px){.rx-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1.1rem;padding-inline:1.1rem;scroll-snap-type:x mandatory}.rx-chip{flex:none;scroll-snap-align:start}.rx-facts div{grid-template-columns:1fr;gap:.1rem}}
 @media (prefers-reduced-motion:no-preference){.rx .region-shape{transition:opacity .2s,filter .2s}}
+/* Grouped lesson cards (opt-in with "lesson_groups") */
+.lesson-group{margin:1.4rem 0 0}.lesson-group h3{font-size:1.15rem;margin:0 0 .2rem}.lesson-group>p{margin:0 0 .2rem;color:var(--g5-muted);font-size:.95rem}
+.lesson-card-art img[width="480"]{aspect-ratio:16/9;object-fit:cover}
 
 /* Place Value: small teaching visuals built in HTML (so they can be read aloud) */
 .pv-vis{background:#f2f6fd;border:1px solid #d9e4f3;border-radius:14px;padding:16px;margin-top:4px}
@@ -426,3 +429,4 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .chapter-questions:has(.write-q){padding-left:0;list-style:none;counter-reset:cq}
 .chapter-questions .write-q{counter-increment:cq}
 .chapter-questions .write-q label::before{content:counter(cq) ". ";color:#c2410c;font-weight:800}
+
