@@ -1,0 +1,30 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Area Model</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr) auto}
+.stage{overflow:auto;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+.grid{display:grid;gap:4px;width:min(100%,420px)}
+.cell{border-radius:10px;display:grid;place-items:center;padding:6px;min-height:70px;text-align:center;font-size:13px;color:#fff;font-weight:700}
+.cell input{width:90%;max-width:110px;min-height:40px;margin-top:4px;font:800 17px "DM Sans";text-align:center;border-radius:8px;border:2px solid #fff;background:rgba(255,255,255,.95);color:#102345}
+.cell.ok input{border-color:#22c55e;background:#dcfce7}.cell.bad input{border-color:#ef4444}
+.hdr{font-weight:800;text-align:center;color:var(--muted);font-size:14px;align-self:end}
+.fb{font-size:14px;min-height:20px}
+</style></head><body><div class="app">
+<div class="top"><h1>Area model: multiply by parts</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">2-digit × 1-digit</button><button class="btn" id="m2" aria-pressed="false">2-digit × 2-digit</button><button class="btn" id="nw">New problem</button></div></div>
+<div class="stage"><div id="gr" class="grid"></div></div>
+<div class="panel"><div id="eq" style="font:800 18px Manrope"></div><div class="row"><button class="btn pri" id="ck">Check</button></div><p class="fb" id="fb" role="status"></p></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,two=false,A,B,P;
+var COL=['#1464ed','#b45309','#0f766e','#7c3aed'];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function parts(n){var s=String(n),o=[];for(var i=0;i<s.length;i++)if(s[i]!=='0')o.push(+s[i]*Math.pow(10,s.length-1-i));return o}
+function newP(){do{A=rnd(12,98);B=two?rnd(12,98):rnd(3,9)}while(A%10===0||(two&&B%10===0));P=[parts(A),parts(B)];draw()}
+function draw(){var cols=P[0].length,rows=P[1].length;var g=$('gr');g.style.gridTemplateColumns='auto repeat('+cols+',1fr)';var h='<div></div>'+P[0].map(function(v){return '<div class="hdr">'+v+'</div>'}).join('');
+ P[1].forEach(function(r,ri){h+='<div class="hdr" style="align-self:center">'+r+'</div>';P[0].forEach(function(c,ci){h+='<div class="cell" style="background:'+COL[(ri*cols+ci)%4]+'">'+c+' × '+r+'<input inputmode="numeric" data-a="'+(c*r)+'" aria-label="'+c+' times '+r+'"></div>'})});
+ g.innerHTML=h;$('eq').textContent=A+' × '+B+' = ?';$('fb').textContent='Fill each box. Then press Check.';g.querySelectorAll('input').forEach(function(i){i.oninput=function(){i.parentNode.className='cell'}})}
+$('ck').onclick=function(){var ins=$('gr').querySelectorAll('input'),all=true,sum=0;ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.parentNode.className='cell '+(ok?'ok':'bad');if(!ok)all=false;sum+=+i.dataset.a});
+ $('fb').innerHTML=all?'All boxes right! Add them: <b>'+ins.length+' parts → '+Array.prototype.map.call(ins,function(i){return i.dataset.a}).join(' + ')+' = '+sum+'</b>. So '+A+' × '+B+' = '+sum+'.':'Some boxes need another look. Multiply the two numbers on the edges of each box.'};
+$('nw').onclick=newP;$('m1').onclick=function(){two=false;$('m1').setAttribute('aria-pressed',true);$('m2').setAttribute('aria-pressed',false);newP()};$('m2').onclick=function(){two=true;$('m2').setAttribute('aria-pressed',true);$('m1').setAttribute('aria-pressed',false);newP()};newP();
+})();
+</script></body></html>

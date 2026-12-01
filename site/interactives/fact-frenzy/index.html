@@ -1,0 +1,74 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fact Frenzy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto;text-align:center}
+.q{font:800 clamp(40px,14vw,72px)/1.1 Manrope,sans-serif;margin:10px 0}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s linear}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:6px auto}.pad button{min-height:50px;font:800 22px "DM Sans";border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+#ans{font:800 32px "DM Sans";min-height:44px;color:var(--blue)}
+.st{display:flex;justify-content:center;gap:12px;font-weight:700;margin:4px 0}
+.miss{text-align:left;font-size:14px}
+</style></head><body><div class="app">
+<div class="top"><h1>Fact frenzy</h1><div class="row"><button class="btn" data-m="a" aria-pressed="true">× 2–5</button><button class="btn" data-m="b" aria-pressed="false">× 6–9</button><button class="btn" data-m="c" aria-pressed="false">÷ facts</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,mode='a',T=60,t,score,streak,best,miss,f,typed,timer;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function mk(){var a,b;if(mode==='a'){a=rnd(2,5);b=rnd(2,9)}else if(mode==='b'){a=rnd(6,9);b=rnd(2,9)}else{b=rnd(2,9);a=rnd(2,9)}
+ return mode==='c'?{t:(a*b)+' ÷ '+b,v:a,fam:a+' × '+b+' = '+(a*b)+' and '+(a*b)+' ÷ '+b+' = '+a}:{t:a+' × '+b,v:a*b,fam:a+' × '+b+' = '+(a*b)+' and '+(a*b)+' ÷ '+a+' = '+b}}
+function start(){score=0;streak=0;best=0;miss=[];t=T;typed='';f=mk();draw();clearInterval(timer);timer=setInterval(function(){t--;if(t<=0){clearInterval(timer);end();return}$('bar').style.width=(t/T*100)+'%';$('tm').textContent=t+' s'},1000)}
+function draw(){$('pane').innerHTML='<div class="bar"><i id="bar" style="width:'+(t/T*100)+'%"></i></div><div class="st"><span id="tm">'+t+' s</span><span>Score '+score+'</span><span>Streak '+streak+'</span></div><div class="q">'+f.t+' = ?</div><div id="ans" aria-live="polite">'+(typed||'&nbsp;')+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(function(k){return '<button data-k="'+k+'">'+k+'</button>'}).join('')+'</div>';
+ $('pane').querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){key(b.dataset.k)}})}
+function key(k){if(k==='⌫')typed=typed.slice(0,-1);else if(k==='OK')submit();else if(typed.length<3){typed+=k;if(+typed===f.v){submit()}else if(typed.length>=String(f.v).length)submit()}$('ans').innerHTML=typed||'&nbsp;'}
+function submit(){if(!typed)return;if(+typed===f.v){score++;streak++;best=Math.max(best,streak)}else{streak=0;miss.push(f)}typed='';f=mk();draw()}
+function end(){var u={};var ms=miss.filter(function(m){if(u[m.t])return 0;u[m.t]=1;return 1});$('pane').innerHTML='<div class="q">'+score+' correct</div><p>Best streak: <b>'+best+'</b></p>'+(ms.length?'<div class="miss"><b>Practise these:</b><ul>'+ms.map(function(m){return '<li>'+m.fam+'</li>'}).join('')+'</ul><p class="note">Tip: every multiplication fact has a division partner. Learn them as a family.</p></div>':'<p>No misses! Try the next set.</p>')+'<button class="btn pri" id="re">Play again</button>';$('re').onclick=start}
+document.addEventListener('keydown',function(e){if(!f||t<=0)return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫');else if(e.key==='Enter')key('OK')});
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});start()}});
+$('pane').innerHTML='<div class="q">60 seconds</div><p>How many facts can you answer?</p><button class="btn pri" id="go">Start</button>';$('go').onclick=start;
+})();
+</script></body></html>

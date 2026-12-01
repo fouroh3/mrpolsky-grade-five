@@ -1,0 +1,45 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Column Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr) auto}
+.work{display:grid;place-items:center;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+table{border-collapse:collapse;font:800 clamp(26px,8vw,40px) "DM Mono",ui-monospace,monospace}td{width:1.5em;height:1.4em;text-align:center;position:relative}
+td.small{font-size:.5em;color:var(--gold);height:1em}td.cur{background:color-mix(in srgb,var(--blue) 16%,transparent);border-radius:6px}td.ans{color:var(--teal)}
+hr{border:0;border-top:3px solid var(--ink);margin:0}
+.ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ask input{width:70px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--blue);background:var(--paper);color:var(--ink)}
+.fb{font-size:14px;min-height:20px;margin:4px 0 0}.fb.no{color:var(--red)}.fb.ok{color:var(--teal)}
+</style></head><body><div class="app">
+<div class="top"><h1>Column lab: regroup</h1><div class="row"><button class="btn" id="mA" aria-pressed="true">Add</button><button class="btn" id="mS" aria-pressed="false">Subtract</button><button class="btn" id="nw">New problem</button></div></div>
+<div class="work"><table id="tb" aria-live="polite"></table></div>
+<div class="panel"><div class="ask"><label id="qq" for="in" style="font-weight:700"></label><input id="in" inputmode="numeric" autocomplete="off"><button class="btn pri" id="ok">Check</button><button class="btn" id="rg" hidden>Regroup</button></div><p class="fb" id="fb" role="status"></p></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,sub=false,S;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function newP(){var a,b;if(sub){a=rnd(3000,9999);b=rnd(1200,a-500)}else{a=rnd(1200,6999);b=rnd(1200,6999)}
+ S={a:String(a).split('').map(Number),b:String(b).split('').map(Number),col:0,carry:0,ans:[],top:null,regrouped:false,done:false};
+ while(S.b.length<S.a.length)S.b.unshift(0);S.top=S.a.slice();S.bb=S.b;render()}
+var NAMES=['ones','tens','hundreds','thousands','ten-thousands'];
+function render(){var n=S.a.length,i=n-1-S.col;var h='';
+ h+='<tr><td></td>'+S.top.map(function(_,k){return '<td class="small">'+(sub?(S.top[k]!==S.a[k]?S.top[k]:''):(S.carries&&S.carries[k]?S.carries[k]:''))+'</td>'}).join('')+'</tr>';
+ h+='<tr><td></td>'+S.top.map(function(v,k){return '<td'+(k===i&&!S.done?' class="cur"':'')+'>'+S.a[k]+'</td>'}).join('')+'</tr>';
+ h+='<tr><td>'+(sub?'−':'+')+'</td>'+S.b.map(function(v,k){return '<td'+(k===i&&!S.done?' class="cur"':'')+'>'+v+'</td>'}).join('')+'</tr><tr><td colspan="'+(n+1)+'"><hr></td></tr>';
+ var cells=[];for(var k=0;k<n;k++){var idx=n-1-k;cells[k]=S.ans[idx]!==undefined?S.ans[idx]:''}
+ var lead=(!sub&&S.ans.length>n)?S.ans[n]:'';h+='<tr><td class="ans">'+lead+'</td>'+Array.from({length:n},function(_,k){var v=S.ans[n-1-k];return '<td class="ans'+(k===i&&!S.done?' cur':'')+'">'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>';
+ $('tb').innerHTML=h;ask()}
+function ask(){if(S.done){$('qq').textContent='Done! Check: '+(sub?'add the answer and the bottom number to get the top number.':'estimate to see it makes sense.');$('in').hidden=true;$('ok').hidden=true;$('rg').hidden=true;return}
+ var n=S.a.length,i=n-1-S.col,top=S.top[i],bot=S.b[i];$('in').hidden=false;$('ok').hidden=false;
+ if(sub){var need=top<bot;$('rg').hidden=!need;$('qq').textContent=need?top+' is less than '+bot+'. You must regroup from the '+(NAMES[S.col+1]||'next')+' place.':NAMES[S.col]+': '+top+' − '+bot+' = ?'}
+ else{$('rg').hidden=true;$('qq').textContent=NAMES[S.col]+': '+top+' + '+bot+(S.carry?' + '+S.carry+' (carried)':'')+' = ?'}
+ $('in').value='';if(!$('rg').hidden)$('in').hidden=true;else $('in').focus()}
+function fb(m,ok){$('fb').textContent=m;$('fb').className='fb '+(ok?'ok':'no')}
+$('ok').onclick=function(){var v=parseInt($('in').value,10);if(isNaN(v)){fb('Type a number.',0);return}var n=S.a.length,i=n-1-S.col,top=S.top[i],bot=S.b[i];
+ if(sub){var r=top-bot;if(v!==r){fb('Not quite. '+top+' − '+bot+' is '+r+'.',0);return}S.ans[S.col]=r;fb('Yes!',1)}
+ else{var t=top+bot+S.carry;if(v!==t){fb('Not quite. Add '+top+' + '+bot+(S.carry?' + '+S.carry:'')+' = '+t+'.',0);return}S.ans[S.col]=t%10;S.carry=t>=10?1:0;fb(t>=10?'Yes. Write '+(t%10)+' and carry 1 to the next place.':'Yes!',1);if(t>=10){S.carries=S.carries||{};S.carries[i-1]=1}}
+ S.col++;if(S.col>=n){S.done=true;if(!sub&&S.carry){S.ans[n]=1}}render()};
+$('rg').onclick=function(){var n=S.a.length,i=n-1-S.col;var j=i-1;if(S.top[j]===0){fb('The next place is 0. Regroup from the next place that has something to give.',0);var k=j;while(k>=0&&S.top[k]===0)k--;if(k<0)return;for(var q=k;q<i;q++){}S.top[k]-=1;for(var q=k+1;q<i;q++)S.top[q]=9;S.top[i]+=10;S.lent=S.lent||{};S.lent[k]=1;render();return}
+ S.top[j]-=1;S.top[i]+=10;S.lent=S.lent||{};S.lent[j]=1;fb('Regrouped: 1 of the '+NAMES[S.col+1]+' became 10 '+NAMES[S.col]+'.',1);render()};
+$('in').addEventListener('keydown',function(e){if(e.key==='Enter')$('ok').click()});
+$('nw').onclick=newP;$('mA').onclick=function(){sub=false;$('mA').setAttribute('aria-pressed',true);$('mS').setAttribute('aria-pressed',false);newP()};$('mS').onclick=function(){sub=true;$('mS').setAttribute('aria-pressed',true);$('mA').setAttribute('aria-pressed',false);newP()};newP();
+})();
+</script></body></html>
