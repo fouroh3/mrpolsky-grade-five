@@ -1,0 +1,52 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The March West</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.dt{font:800 20px/1 Manrope,sans-serif;color:#9a1b1b}html.dark .dt{color:#fb7185}
+.stop circle:not(.hit){fill:var(--paper);stroke:var(--edge);stroke-width:2.5}.stop.on circle:not(.hit){fill:#9a1b1b;stroke:#9a1b1b}.stop.cur circle:not(.hit){stroke:var(--blue);stroke-width:4}
+.stop circle.hit{fill:transparent;stroke:none}.stop{cursor:pointer}.stop text{display:none}.stop.cur text,.stop.lab text{display:block}
+.ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:14px}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.fb{font-size:14px;margin-top:4px}
+</style></head><body><div class="app">
+<div class="top"><h1>The March West, 1874</h1><p class="hint">About 275 North-West Mounted Police marched 1,300 km. Tap a stop.</p></div>
+<div class="mapwrap"><svg id="map" role="img" aria-label="Map of the 1874 route of the North-West Mounted Police from Dufferin, Manitoba to Fort Macleod, Alberta."></svg></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><div><span class="tag" id="where"></span> <span class="dt" id="dt"></span></div><div class="row"><button class="btn" id="prev" aria-label="Previous stop">◀</button><button class="btn pri" id="next">Next stop ▶</button></div></div>
+<div id="info"></div></div></div>
+<script>/*MAP*/</script><script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var W=[
+{n:'Dufferin',lon:-97.2,lat:49.0,d:'July 8',h:'Setting out',b:'Settlers and the government wanted peace on the prairies. Some traders were selling whisky and weapons. In 1873 at least 20 Nakoda (Assiniboine) people were killed in the Cypress Hills. Canada created the North-West Mounted Police.',
+ q:'The prairie ahead has few trees and the maps are poor. What is your best plan?',c:[['Trust the maps. They look detailed.',0,'The maps were poor. The force really did get lost for days.'],['Find guides who know the land.',1,'Yes. Later the Mounties hired Jerry Potts, a Métis guide who knew the plains well.'],['March as fast as possible.',0,'Speed does not help if you are going the wrong way, and the horses were already tired.']]},
+ {n:'Roche Percée',lon:-102.8,lat:49.05,d:'July',h:'Heavy wagons, slow going',b:'Wagons, oxen, cows, horses and field guns moved slowly. Mosquitoes, heat and little water made the trip hard.'},
+ {n:'Wood Mountain',lon:-106.2,lat:49.4,d:'August',h:'Hot, dry, and thirsty',b:'Grass was short and water was scarce. Horses grew weak, and some died.',
+ q:'The horses are weak. What do you do?',c:[['Push on. Stopping wastes time.',0,'Pushing weak animals made things worse. Many died.'],['Rest, find water and graze them, then go on.',1,'Yes. Caring for the animals kept the march alive.'],['Leave the supplies and ride ahead.',0,'Without supplies, the force would have run out of food.']]},
+ {n:'Cypress Hills',lon:-109.5,lat:49.65,d:'September',h:'Cold, grasshoppers and snow',b:'Swarms of grasshoppers ate the grass. Cold rain and snow came early. The tired animals struggled. Some men were ready to give up.',
+ q:'Winter is coming. What helps the force most?',c:[['A guide who knows where water and shelter are.',1,'Yes. Jerry Potts knew the land, the rivers and the people. He led them to Fort Whoop-Up.'],['A bigger cannon.',0,'Cannons were heavy. They did not help with water, food or direction.'],['Turn back to Manitoba.',0,'It was too far, and the work still had to be done.']]},
+ {n:'Fort Whoop-Up',lon:-112.84,lat:49.69,d:'October 9',h:'The whisky fort is quiet',b:'The force reached Fort Whoop-Up, a trading post known for the whisky trade. The traders had mostly left. The Mounties had come without a fight.'},
+ {n:'Fort Macleod',lon:-113.4,lat:49.72,d:'October',h:'A new fort on the Oldman River',b:'Colonel James Macleod chose a spot on an island in the Oldman River. The force built Fort Macleod before winter. In 1877 the Blackfoot Confederacy and other nations signed Treaty 7 here in southern Alberta. Treaties are still promises that matter today.'}];
+var map=$('map');G5.drawMap(map);
+var P=W.map(function(w){return G5.px(w.lon,w.lat)});
+var xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
+var x0=Math.min.apply(0,xs)-60,x1=Math.max.apply(0,xs)+60,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,h=(x1-x0)*0.55;
+map.setAttribute('viewBox',x0+' '+(cy-h/2)+' '+(x1-x0)+' '+h);
+G5.el('path',{d:'M'+P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L'),fill:'none',stroke:'#8a7556','stroke-width':3,'stroke-dasharray':'2 7','stroke-linecap':'round'},map);
+var prog=G5.el('path',{fill:'none',stroke:'#9a1b1b','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},map);
+var cg=G5.el('g',{class:'city'},map),stops=[];
+W.forEach(function(w,k){var g=G5.el('g',{class:'stop',tabindex:0,role:'button','aria-label':w.n},cg);G5.el('circle',{cx:P[k][0],cy:P[k][1],r:6},g);G5.el('circle',{cx:P[k][0],cy:P[k][1],r:18,class:'hit'},g);
+ var t=G5.el('text',{x:P[k][0],y:P[k][1]+(k%2?22:-12),'text-anchor':'middle'},g);t.textContent=w.n;g.onclick=function(){set(k)};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(k)}};stops.push(g)});
+var rider=G5.el('g',{},map);G5.el('circle',{r:9,fill:'#9a1b1b',stroke:'#fff','stroke-width':2.5},rider);G5.el('path',{d:'M-5,-1h10M0,-6v10',stroke:'#fff','stroke-width':2},rider);
+var cur=0;
+function set(k){cur=k;var w=W[k];prog.setAttribute('d',k?'M'+P.slice(0,k+1).map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L'):'');
+ rider.setAttribute('transform','translate('+P[k][0]+' '+P[k][1]+')');
+ stops.forEach(function(g,i){g.setAttribute('class','stop'+(i<=k?' on':'')+(i===k?' cur':''))});
+ $('where').textContent=w.n;$('dt').textContent=w.d+(k<5?', 1874':', 1874');$('prev').disabled=k===0;$('next').disabled=k===W.length-1;
+ var html='<h2>'+w.h+'</h2><p>'+w.b+'</p>';
+ if(w.q){html+='<p><b>'+w.q+'</b></p><div class="ch">'+w.c.map(function(c,i){return '<button data-i="'+i+'">'+c[0]+'</button>'}).join('')+'</div><p class="fb" role="status"></p>'}
+ $('info').innerHTML=html;
+ if(w.q)$('info').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var c=w.c[+b.dataset.i];b.classList.add(c[1]?'good':'bad');$('info').querySelector('.fb').textContent=c[2]}})}
+$('next').onclick=function(){set(Math.min(W.length-1,cur+1))};$('prev').onclick=function(){set(Math.max(0,cur-1))};
+var m=location.search.match(/step=(\d+)/);set(m?Math.min(5,+m[1]):0);
+})();
+</script></body></html>

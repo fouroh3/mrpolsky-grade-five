@@ -1,0 +1,101 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who Counted as a Person?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
+.pane{min-height:0;overflow-y:auto}
+.yr{font:800 32px/1 Manrope,sans-serif;color:var(--blue)}
+.grp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;margin:5px 0;background:var(--paper);border:1.5px solid var(--line)}
+.grp .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.grp.yes{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--paper))}
+.grp .s{font-weight:800;font-size:13px}.grp small{display:block;color:var(--muted);font-size:12px}
+.steps{display:flex;gap:4px;margin:4px 0}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
+.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
+.big{font:800 20px/1.2 Manrope,sans-serif}
+.verdict{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;color:#fff}
+.ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.five{display:flex;gap:4px;margin:6px 0}.five span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+</style></head><body><div class="app">
+<div class="top"><h1>Who counted as a person?</h1></div>
+<div class="tabs" role="tablist"><button class="btn" role="tab" id="t-case" aria-pressed="true">The Persons Case</button><button class="btn" role="tab" id="t-vote" aria-pressed="false">Who could vote?</button></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var STEPS=[
+{y:'1916',h:'A judge is told she is not “a person”',b:'Emily Murphy became a judge (a magistrate) in Edmonton, the first woman in the British Empire. Lawyers kept saying her court was not legal, because under old law women were not “persons”.'},
+{y:'1927',h:'Five Alberta women ask the question',b:'Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby asked the Supreme Court of Canada: does “persons” in the law include women? This is the question that mattered: could a woman be named to the Senate?'},
+{y:'1928',h:'The Supreme Court says no',b:'Five judges looked at the old words from 1867 and decided “persons” meant men only, because that is what people thought in 1867.'},
+{y:'1929',h:'The final court says yes',b:'The women appealed to the highest court of the British Empire in London. On October 18, 1929 it ruled women are persons. Its judge, Lord Sankey, said the Constitution is like “a living tree” that can grow.'},
+{y:'1930',h:'Canada’s first woman senator',b:'Cairine Wilson was named to the Senate. Alberta celebrates Persons Day every October 18.'}];
+var GROUPS=[
+['Men who owned property',1867,'#1464ed','M','Could vote from 1867, if they owned enough property.'],
+['Most women',1918,'#be123c','W','Won the federal vote in 1918 after a long fight. Some provinces gave it earlier: Alberta in 1916.'],
+['Chinese and Indian Canadians',1947,'#b45309','C','Kept out by laws until 1947.'],
+['Japanese Canadians',1948,'#0f766e','J','Not allowed to vote until 1948, after the war.'],
+['Inuit',1950,'#7c3aed','I','Could vote from 1950 in federal elections.'],
+['First Nations people on reserves',1960,'#0e7490','F','Could not vote federally until 1960, unless they gave up their status.']];
+var tab='case',step=0,yr=1900;
+function drawCase(){var s=STEPS[step],h='<div class="steps" role="tablist">'+STEPS.map(function(x,i){return '<button role="tab" aria-selected="'+(i===step)+'" data-i="'+i+'">'+x.y+'</button>'}).join('')+'</div>';
+ h+='<div class="big">'+s.h+'</div><p>'+s.b+'</p>';
+ if(step===1)h+='<div class="five" aria-label="The Famous Five">'+[['E','#be123c'],['N','#1464ed'],['L','#0f766e'],['H','#b45309'],['I','#7c3aed']].map(function(p){return '<span style="background:'+p[1]+'">'+p[0]+'</span>'}).join('')+'</div>';
+ if(step===2||step===3)h+='<p><span class="verdict" style="background:'+(step===2?'#be123c':'#0f766e')+'">'+(step===2?'NO':'YES')+'</span></p>';
+ if(step===2){h+='<p><b>You be the judge:</b> should a law be read with its 1867 meaning, or the meaning for today?</p><div class="ch"><button data-a="0">1867 meaning only</button><button data-a="1">Meaning for today</button></div><p class="fb note" role="status"></p>'}
+ $('pane').innerHTML=h;
+ $('pane').querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){step=+b.dataset.i;drawCase()}});
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.a==='1'?'good':'bad');$('pane').querySelector('.fb').textContent=b.dataset.a==='1'?'That is what the final court decided in 1929: the law can grow with the times.':'That is what the Supreme Court of Canada decided in 1928. The final court later disagreed.'}})}
+function drawVote(){var n=GROUPS.filter(function(g){return yr>=g[1]}).length;
+ var h='<div class="row" style="justify-content:space-between"><div class="yr">'+yr+'</div><div><b>'+n+' of 6</b> groups can vote in federal elections</div></div><input type="range" id="sl" min="1867" max="1965" step="1" value="'+yr+'" aria-label="Year">';
+ GROUPS.forEach(function(g){var y=yr>=g[1];h+='<div class="grp'+(y?' yes':'')+'"><div class="dot" style="background:'+g[2]+'">'+g[3]+'</div><div><b>'+g[0]+'</b><small>'+(y?g[4]:'Not yet. Voting rights arrive in '+g[1]+'.')+'</small></div><div class="s">'+(y?'✔ can vote':'✘ no vote')+'</div></div>'});
+ h+='<p class="note">Simplified. Rules differed by province and changed over time. Everyone in this list was a person, and everyone was part of Canada.</p>';
+ $('pane').innerHTML=h;$('sl').oninput=function(){yr=+this.value;var f=document.activeElement===this;drawVote();$('sl').focus()}}
+function show(t){tab=t;$('t-case').setAttribute('aria-pressed',t==='case');$('t-vote').setAttribute('aria-pressed',t==='vote');t==='case'?drawCase():drawVote()}
+$('t-case').onclick=function(){show('case')};$('t-vote').onclick=function(){show('vote')};
+var m=location.search.match(/mode=(\w+)/);var st=location.search.match(/step=(\d+)/);if(st)step=Math.min(4,+st[1]);var yy=location.search.match(/year=(\d+)/);if(yy)yr=+yy[1];show(m&&m[1]==='vote'?'vote':'case');
+})();
+</script></body></html>

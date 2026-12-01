@@ -1,0 +1,55 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Build the Railway</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.yr{font:800 26px/1 Manrope,sans-serif;color:var(--gold)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.stop circle{fill:var(--paper);stroke:var(--edge);stroke-width:2.5}.stop.on circle{fill:var(--gold);stroke:var(--gold)}.stop.cur circle{stroke:var(--blue);stroke-width:4}.stop circle.hit,.stop.on circle.hit,.stop.cur circle.hit{fill:transparent;stroke:none}.stop text{display:none}.stop.lab text,.stop.cur text{display:block}
+.stop{cursor:pointer}
+.hard{font-size:12.5px;margin-top:4px;padding:4px 8px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 9%,var(--paper));border-radius:6px}
+.prov{fill:var(--land)}
+</style></head><body><div class="app">
+<div class="top"><h1>Build the railway, 1881–1885</h1><p class="hint">Slide the train west. Tap a town to jump.</p></div>
+<div class="mapwrap"><svg id="map" role="img" aria-label="Map of the Canadian Pacific Railway route from Montreal to the Pacific coast, built from 1881 to 1885."></svg></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><div><span class="tag" id="where"></span> <span class="yr" id="yr"></span></div><div class="row"><button class="btn pri" id="go">▶ Ride west</button></div></div>
+<input type="range" id="sl" min="0" max="11" step="1" value="0" aria-label="Place along the railway">
+<div id="info"></div></div></div>
+<script>/*MAP*/</script><script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var W=[
+['Montreal',-73.57,45.5,'Where it starts','Eastern Canada already had railways. The big job was a line all the way to the Pacific Ocean.','',1881],
+['Sudbury',-80.99,46.49,'Rock and lakes','The line crossed the Canadian Shield: very old rock, thousands of lakes and swampy muskeg. Crews blasted through with dynamite.','Dynamite was new and dangerous. Many workers were hurt.',1883],
+['Thunder Bay',-89.25,48.38,'The hardest, most expensive part','The line north of Lake Superior cost a fortune. In places, track sank into muskeg and had to be rebuilt. The last gap closed in 1885.','',1885],
+['Winnipeg',-97.14,49.9,'The gateway to the West','In 1881 the Canadian Pacific Railway company began building west across the prairies from Winnipeg.','',1881],
+['Brandon',-99.95,49.85,'Track-laying speed','In 1882 crews laid about 670 km of track in a single season, a record. The flat prairie made it fast.','',1882],
+['Regina',-104.61,50.45,'The railway makes towns','Towns grew where the track went, every 15 km or so, for steam engines to refill water. Regina became the capital of the North-West Territories in 1883.','',1883],
+['Medicine Hat',-110.68,50.04,'Bridges and coal','Crews built a big bridge over the South Saskatchewan River. Coal nearby fed the steam engines.','',1883],
+['Calgary',-114.07,51.05,'August 1883','The railway reached the old Mounted Police fort. Calgary quickly became a railway town. The mountains were next.','',1883],
+['Kicking Horse Pass',-116.3,51.45,'Over the Rockies','The line climbed over the Continental Divide. The slope down the other side, nicknamed the “Big Hill”, was so steep that runaway trains were a danger. Special tunnels fixed it in 1909.','Steep slopes, rushing rivers and deep canyons made this the most dangerous work.',1884],
+['Rogers Pass',-117.52,51.3,'Avalanche country','Surveyor A. B. Rogers found this pass through the Selkirk Mountains in 1881. Winter snow slides forced crews to build long snow sheds.','',1885],
+['Craigellachie',-118.7,50.97,'November 7, 1885','Workers from the west and the east met here. Donald Smith hammered in the last spike. It was a plain iron spike, not a gold one.','',1885],
+['Vancouver',-122.95,49.28,'Sea to sea','The first train from Montreal arrived in 1886. The trip across the country took about a week, instead of months by sea or wagon. About 15,000 Chinese workers had done much of the hardest work in the BC mountains, for less pay. Hundreds died.','Soon after, Canada made Chinese newcomers pay a head tax. In 2006 the government apologized.',1886]];
+var map=$('map');G5.drawMap(map);
+var P=W.map(function(w){return G5.px(w[1],w[2])});
+var xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
+var x0=Math.min.apply(0,xs)-45,x1=Math.max.apply(0,xs)+45,y0=Math.min.apply(0,ys)-70,y1=Math.max.apply(0,ys)+60;
+map.setAttribute('viewBox',x0+' '+y0+' '+(x1-x0)+' '+(y1-y0));
+var line=G5.el('path',{d:'M'+P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L'),fill:'none',stroke:'#7f6a4a','stroke-width':3,'stroke-dasharray':'2 7','stroke-linecap':'round'},map);
+var prog=G5.el('path',{fill:'none',stroke:'#b45309','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},map);
+var stops=[];var cg=G5.el('g',{class:'city'},map);
+W.forEach(function(w,k){var g=G5.el('g',{class:'stop',tabindex:0,role:'button','aria-label':w[0]},cg);G5.el('circle',{cx:P[k][0],cy:P[k][1],r:6},g);G5.el('circle',{cx:P[k][0],cy:P[k][1],r:20,class:'hit'},g);
+ var t=G5.el('text',{x:P[k][0],y:P[k][1]+(k%2?22:-14),'text-anchor':'middle'},g);t.textContent=w[0];
+ g.onclick=function(){stop();set(k)};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();set(k)}};stops.push(g)});
+var train=G5.el('g',{},map);G5.el('rect',{x:-11,y:-6,width:22,height:12,rx:3,fill:'#be123c',stroke:'#fff','stroke-width':2},train);G5.el('rect',{x:-3,y:-11,width:7,height:6,rx:1,fill:'#102345'},train);
+var cur=0,timer=null;
+function set(k){cur=k;$('sl').value=k;var d='M'+P.slice(0,k+1).map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L');prog.setAttribute('d',k?d:'');
+ train.setAttribute('transform','translate('+P[k][0]+' '+P[k][1]+')');
+ stops.forEach(function(g,i){g.setAttribute('class','stop'+(i<=k?' on':'')+(i===k?' cur':'')+([0,3,11].indexOf(i)>-1?' lab':''))});
+ var w=W[k];$('where').textContent=w[0];$('yr').textContent=w[6];
+ $('info').innerHTML='<h2>'+w[3]+'</h2><p>'+w[4]+'</p>'+(w[5]?'<div class="hard">'+w[5]+'</div>':'')}
+function stop(){if(timer){clearInterval(timer);timer=null;$('go').textContent='▶ Ride west'}}
+$('sl').oninput=function(){stop();set(+this.value)};
+$('go').onclick=function(){if(timer){stop();return}if(cur>=W.length-1)set(0);$('go').textContent='❚❚ Pause';timer=setInterval(function(){if(cur>=W.length-1){stop();return}set(cur+1)},3200)};
+var m=location.search.match(/step=(\d+)/);set(m?Math.min(11,+m[1]):0);
+})();
+</script></body></html>
