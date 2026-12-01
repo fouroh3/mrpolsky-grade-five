@@ -1,0 +1,24 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bracket Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tm button{min-height:46px;font-size:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:2px;font-weight:700}.tm button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,var(--paper))}
+.tm small{display:block;font-weight:400;color:var(--muted)}
+.rd{font-size:13px;line-height:1.5;margin:6px 0}.rd b{color:var(--blue)}
+.bar2{display:grid;grid-template-columns:70px 1fr 40px;gap:6px;align-items:center;font-size:12.5px;margin:2px 0}.bar2 i{display:block;height:14px;border-radius:5px;background:var(--blue)}
+</style></head><body><div class="app">
+<div class="top"><h1>Mini tournament</h1></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,T=[['Falcons',9],['Otters',7],['Bears',6],['Wolves',8],['Lynx',5],['Moose',4],['Hawks',6],['Foxes',3]],pick=0,wins=null,runs=0,log='';
+function game(a,b){var pa=T[a][1]/(T[a][1]+T[b][1]);return Math.random()<pa?a:b}
+function once(){var r=[0,1,2,3,4,5,6,7],txt=[];['Quarter-finals','Semi-finals','Final'].forEach(function(n){var nx=[],s=[];for(var i=0;i<r.length;i+=2){var w=game(r[i],r[i+1]);nx.push(w);s.push(T[r[i]][0]+' v '+T[r[i+1]][0]+' → <b>'+T[w][0]+'</b>')}txt.push('<b style="color:var(--ink)">'+n+':</b> '+s.join('; '));r=nx});return {champ:r[0],txt:txt.join('<br>')}}
+function sim(n){if(!wins){wins=T.map(function(){return 0});runs=0}for(var i=0;i<n;i++){var o=once();wins[o.champ]++;runs++;if(i===n-1)log=o.txt}render()}
+function render(){var h='<p style="margin:0">Each team has a strength. A game win chance is a team’s strength ÷ both strengths added. 1. Pick your champion.</p><div class="tm">'+T.map(function(t,i){return '<button data-i="'+i+'" aria-pressed="'+(i===pick)+'">'+t[0]+'<small>strength '+t[1]+'</small></button>'}).join('')+'</div>';
+ h+='<p style="margin:8px 0 4px">2. Play it. <b>'+T[pick][0]+'</b> vs <b>'+T[(pick+1)%8][0]+'</b>: win chance = '+T[pick][1]+'/'+(T[pick][1]+T[(pick+1)%8][1])+'.</p><div class="row"><button class="btn pri" data-n="1">Play once</button><button class="btn" data-n="100">× 100</button><button class="btn" data-n="1000">× 1000</button></div>';
+ if(wins){h+='<div class="rd">'+log+'</div><p style="margin:4px 0"><b>Championships in '+runs+' tournaments</b></p>'+T.map(function(t,i){return '<div class="bar2"><span>'+t[0]+'</span><div><i style="width:'+(wins[i]/Math.max.apply(null,wins)*100)+'%"></i></div><span>'+Math.round(wins[i]/runs*100)+'%</span></div>'}).join('')+'<p class="note">'+(runs<30?'One tournament proves little. Even weak teams sometimes win. Try ×1000.':'The strongest team wins most often, but not always. That is probability: likely is not certain.')+'</p>'}
+ $('pane').innerHTML=h;$('pane').querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){pick=+b.dataset.i;render()}});$('pane').querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){sim(+b.dataset.n)}})}
+render();
+})();
+</script></body></html>

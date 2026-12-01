@@ -1,0 +1,37 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chance Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.bars{display:grid;gap:5px;margin:8px 0}.br{display:grid;grid-template-columns:62px 1fr 74px;gap:6px;align-items:center;font-size:13px}
+.tr{position:relative;height:20px;border-radius:6px;background:var(--line)}.tr i{position:absolute;left:0;top:0;height:10px;border-radius:6px 6px 0 0}.tr b{position:absolute;left:0;bottom:0;height:10px;border-radius:0 0 6px 6px}
+.lg{font-size:12px;color:var(--muted)}.lg span{display:inline-block;width:12px;height:8px;border-radius:3px;margin:0 3px 0 8px}
+.mb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.mb .c{display:flex;align-items:center;gap:4px;font-weight:700}.mb .c button{min-width:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800}
+.dot{width:20px;height:20px;border-radius:50%;display:inline-block}
+</style></head><body><div class="app">
+<div class="top"><h1>Chance lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Marble bag</button><button class="btn" id="m2" aria-pressed="false">Two dice (sum)</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,mode=1,cnt={Red:3,Blue:2,Green:1},obs,N,cols={Red:'#dc2626',Blue:'#1464ed',Green:'#16a34a'};
+function reset(){obs={};N=0}
+function outcomes(){if(mode===1){var o=[],t=0;for(var k in cnt)t+=cnt[k];for(var k in cnt)o.push({k:k,p:t?cnt[k]/t:0,c:cols[k],th:cnt[k]+'/'+t});return o}
+ var o=[];for(var s=2;s<=12;s++){var w=6-Math.abs(7-s);o.push({k:String(s),p:w/36,c:'#7c3aed',th:w+'/36'})}return o}
+function draw1(){var t=cnt.Red+cnt.Blue+cnt.Green;if(t===0){cnt.Red=1;t=1}var o=outcomes();return mode===1?(function(){var r=Math.random()*t,a=0;for(var i=0;i<o.length;i++){a+=cnt[o[i].k];if(r<a)return o[i].k}return o[0].k})():String(1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6))}
+function run(n){for(var i=0;i<n;i++){var k=draw1();obs[k]=(obs[k]||0)+1;N++}render()}
+function render(){var o=outcomes(),h='';
+ if(mode===1){h+='<p style="margin:0">Set the bag. A marble is drawn, then put back.</p><div class="mb">'+Object.keys(cnt).map(function(k){return '<div class="c"><span class="dot" style="background:'+cols[k]+'"></span>'+k+' <button data-k="'+k+'" data-d="-1" aria-label="Fewer '+k+'">−</button><span>'+cnt[k]+'</span><button data-k="'+k+'" data-d="1" aria-label="More '+k+'">+</button></div>'}).join('')+'</div>'}
+ else h+='<p style="margin:0">Roll two dice and add them. Which sums are most likely? Why?</p>';
+ h+='<div class="row"><button class="btn pri" data-n="1">Draw 1</button><button class="btn" data-n="10">× 10</button><button class="btn" data-n="100">× 100</button><button class="btn" data-n="1000">× 1000</button><button class="btn" id="rs">Reset</button></div>';
+ h+='<div class="lg">Trials: <b>'+N+'</b><span style="background:#94a3b8"></span>expected<span style="background:#0f172a"></span>actual</div><div class="bars">';
+ var mx=Math.max.apply(null,o.map(function(x){return x.p}));
+ o.forEach(function(x){var f=N?(obs[x.k]||0)/N:0;h+='<div class="br"><span>'+x.k+'</span><div class="tr"><i style="width:'+(x.p/mx*100)+'%;background:#94a3b8"></i><b style="width:'+(f/mx*100)+'%;background:'+x.c+'"></b></div><span>'+x.th+' · '+(N?Math.round(f*100)+'%':'–')+'</span></div>'});
+ h+='</div><p class="note" id="nt">'+(N<30?'Draw more times. With few trials, results bounce around.':N<300?'Getting closer. More trials means the actual bars get closer to the expected bars.':'Many trials: the actual results are close to the expected chances. That is the idea of probability.')+'</p>';
+ $('pane').innerHTML=h;
+ $('pane').querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){run(+b.dataset.n)}});
+ $('rs').onclick=function(){reset();render()};
+ $('pane').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var t=cnt.Red+cnt.Blue+cnt.Green,v=cnt[b.dataset.k]+ +b.dataset.d;if(v<0||(+b.dataset.d>0&&t>=10))return;cnt[b.dataset.k]=v;if(cnt.Red+cnt.Blue+cnt.Green===0)cnt.Red=1;reset();render()}})}
+$('m1').onclick=function(){mode=1;$('m1').setAttribute('aria-pressed',true);$('m2').setAttribute('aria-pressed',false);reset();render()};
+$('m2').onclick=function(){mode=2;$('m2').setAttribute('aria-pressed',true);$('m1').setAttribute('aria-pressed',false);reset();render()};
+reset();render();
+})();
+</script></body></html>
