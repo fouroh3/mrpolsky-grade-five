@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Likelihood Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.ev{font:700 18px/1.3 Manrope,sans-serif;margin:8px 0}.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.sc button{min-height:56px;font-size:12.5px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:2px;font-weight:700}
+.sc button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.sc button.bad{border-color:var(--red)}
+.ln{height:10px;border-radius:99px;background:linear-gradient(90deg,#94a3b8,#f59e0b,#16a34a);margin:8px 0 2px}.ll{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style></head><body><div class="app">
+<div class="top"><h1>How likely is it?</h1></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,L=['Impossible','Unlikely','Equally likely','Likely','Certain'];
+var E=[['A bag holds only red marbles. You pick a red one.',4,'Every marble is red, so red must happen (probability 1).'],
+['You roll a regular die and get a 7.',0,'A die only has 1 to 6, so 7 cannot happen (probability 0).'],
+['You flip a fair coin and get heads.',2,'Heads and tails each have 1 out of 2 chances.'],
+['A bag has 9 blue marbles and 1 red. You pick red.',1,'Only 1 of 10 marbles is red. It can happen, but it is unlikely.'],
+['A bag has 9 blue marbles and 1 red. You pick blue.',3,'9 of 10 are blue. It is likely, but not certain.'],
+['A spinner has 4 equal parts: 2 green and 2 yellow. You land on green.',2,'2 out of 4 is the same as 1 out of 2: equally likely.'],
+['It will be Tuesday the day after Monday.',4,'This always happens, so it is certain.'],
+['You roll a die and get a number less than 6.',3,'5 of 6 outcomes work. Likely, but 6 can still happen.'],
+['A fair coin lands heads 3 times in a row.',1,'1 out of 8 chances (1/2 × 1/2 × 1/2). Unlikely, but not impossible.']];
+var i=0,sc=0,done=false,order=E.map(function(_,k){return k}).sort(function(){return Math.random()-.5});
+function show(){if(i>=order.length){$('pane').innerHTML='<div class="ev">Score: '+sc+' out of '+order.length+'</div><p>Likelihood words are a start. Next, learn to put a number on chance: a fraction from 0 to 1.</p><button class="btn pri" id="ag">Play again</button>';$('ag').onclick=function(){i=0;sc=0;order.sort(function(){return Math.random()-.5});show()};return}
+ var e=E[order[i]];done=false;
+ $('pane').innerHTML='<div class="lg" style="font-size:13px;color:var(--muted)">Question '+(i+1)+' of '+order.length+'</div><div class="ev">'+e[0]+'</div><div class="sc">'+L.map(function(l,k){return '<button data-k="'+k+'">'+l+'</button>'}).join('')+'</div><div class="ln"></div><div class="ll"><span>0 (never)</span><span>1/2</span><span>1 (always)</span></div><p id="fb" role="status" style="min-height:44px"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('pane').querySelectorAll('.sc button').forEach(function(b){b.onclick=function(){if(done&&+b.dataset.k!==e[1])return;var ok=+b.dataset.k===e[1];if(!done){done=true;if(ok)sc++}b.classList.add(ok?'good':'bad');$('fb').innerHTML=ok?'<b>Yes.</b> '+e[2]:'Not quite. Think about how many outcomes work out of all outcomes.';if(ok){$('nx').hidden=false;$('pane').querySelectorAll('.sc button').forEach(function(x){x.disabled=true})}else done=true}});
+ $('nx').onclick=function(){i++;show()}}
+show();
+})();
+</script></body></html>
