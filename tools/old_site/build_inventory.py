@@ -323,8 +323,20 @@ LEGACY = [
     ('the-case-that-made-him-a-sergeant-2.jpg', EW + 'the-case-that-made-him-a-sergeant.jpg'),
 ]
 
-# Private material once linked from news posts. All already 404: keep them gone, never redirect.
-GONE = [
+# Private or copyrighted files. The first group was still LIVE on Dec 1 2026 (found via Search Console)
+# under News/ewExternalFiles/ and must be deleted from GoDaddy; .htaccess also answers 404 for every path here.
+# Never restore, link or redirect them.
+GONE_LIVE = [
+    'News/ewExternalFiles/Student Names.pdf',
+    'News/ewExternalFiles/Room 17 Class List.pdf',
+    'News/ewExternalFiles/HS Consent 2021.pdf',
+    'News/ewExternalFiles/OnlineGuide_HowtoOrder_Final.pdf',
+    'News/ewExternalFiles/Terry Fox Notice 2018.pdf',
+    'News/ewExternalFiles/Wonder - Book.pdf',
+    'News/ewExternalFiles/Tuck Everlasting.pdf',
+    'News/ewExternalFiles/Book - Full Text.pdf',
+]
+GONE = GONE_LIVE + [
     'News/Entries/2018/1/ewExternalFiles/Room 17 Class List.pdf',
     'News/Entries/2019/1/ewExternalFiles/Student Names.pdf',
     'News/Entries/2021/9/ewExternalFiles/HS Consent 2021.pdf',
@@ -338,6 +350,81 @@ GONE = [
     'News/Entries/2022/4/ewExternalFiles/Book - Full Text.pdf',
 ]
 
+# Live files NOT in sitemap.xml, found through Search Console and checked (HTTP 200) on Dec 1 2026.
+# path, subject, unit, action, new_home, note
+EXTRA_LIVE = [
+    ('regionsofcanada/ewExternalFiles/Ch 5 Interior Plains Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 6 Cordillera Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 4 Canada Shield Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes St Lawrence Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Arctic Region Review Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Review questions.'),
+    ('regionsofcanada/ewExternalFiles/Atlantic Region Qs.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Review questions.'),
+    ('regionsofcanada/ewExternalFiles/Interior Plains Roadblock & Detour.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Older copy of the game.'),
+    ('regionsofcanada/ewExternalFiles/RBlock & Detour.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Older copy of a region game.'),
+    ('regionsofcanada/ewExternalFiles/CanadaPipelineMap.png', 'social', 'regions-of-canada', 'keep-file', '', 'Map image (1.7 MB).'),
+    ('ewExternalFiles/World - StudyGuide.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Older world study guide.'),
+    ('ewExternalFiles/Electricity Project.pdf', 'science', 'electricity', 'keep-file', '', '37 clicks. Project.'),
+    ('ewExternalFiles/Electricity Project Rubric.pdf', 'science', 'electricity', 'keep-file', '', 'Rubric.'),
+    ('ewExternalFiles/Series Parallel Explained.pdf', 'science', 'electricity', 'keep-file', '', 'Series vs parallel circuits.'),
+    ('News/ewExternalFiles/Series Parallel Explained-2.pdf', 'science', 'electricity', 'keep-file', '', '59K impressions: "series and parallel circuits" is a lesson to build.'),
+    ('ewExternalFiles/Batteries in Series & Parallel.pdf', 'science', 'electricity', 'keep-file', '', ''),
+    ('ewExternalFiles/Mixtures Notes.pdf', 'science', 'matter', 'keep-file', '', 'Older copy.'),
+    ('News/ewExternalFiles/Mixtures Notes.pdf', 'science', 'matter', 'keep-file', '', 'Older copy.'),
+    ('ewExternalFiles/Separating Mixtures.pdf', 'science', 'matter', 'keep-file', '', 'Older copy.'),
+    ('News/ewExternalFiles/Separating Mixtures.pdf', 'science', 'matter', 'keep-file', '', 'Older copy.'),
+    ('News/ewExternalFiles/Scientific Method.pdf', 'science', 'matter', 'keep-file', '', 'Older copy.'),
+    ('ewExternalFiles/WetlandEcosystemsStudyGuide.pdf', 'science', 'wetlands', 'keep-file', '', 'Older study guide.'),
+    ('ewExternalFiles/Study Guide & Unit Review.pdf', 'science', 'matter', 'keep-file', '', 'Unit review (subject unverified).'),
+    ('News/ewExternalFiles/Adaptations Project 2022.pdf', 'science', 'wetlands', 'keep-file', '', 'Project.'),
+    ('News/ewExternalFiles/Transformations Notes 2017.pdf', 'math', 'geometry-measurement', 'keep-file', '', 'Older copy.'),
+    ('News/ewExternalFiles/2. DMSB Danger Zones.pdf', 'math', 'whole-number-operations', 'keep-file', '', 'Long division common mistakes. Worth an HTML section.'),
+    ('News/ewExternalFiles/Fact Frenzy.pdf', 'math', 'whole-number-operations', 'keep-file', '', 'Fact fluency.'),
+    ('News/ewExternalFiles/Fact Fluency Explained.pdf', 'math', 'whole-number-operations', 'keep-file', '', 'Fact fluency (parent letter?).'),
+    ('News/ewExternalFiles/Parts of a Graph to Label.pdf', 'math', 'data-probability', 'keep-file', '', ''),
+    ('News/ewExternalFiles/Lesson 2 - Line Vocabulary.pdf', 'math', 'geometry-measurement', 'keep-file', '', ''),
+    ('News/ewExternalFiles/Skip Counting.docx', 'math', 'whole-number-operations', 'keep-file', '', 'Word file.'),
+    ('ewExternalFiles/Take Your Chances.pdf', 'math', 'data-probability', 'keep-file', '', 'Older copy.'),
+    ('ewExternalFiles/The Elimination-1.pdf', 'math', 'data-probability', 'keep-file', '', ''),
+    ('ewExternalFiles/2021 March Madness Bracket.pdf', 'math', 'data-probability', 'keep-file', '', ''),
+    ('News/ewExternalFiles/Study Guide 2019.pdf', 'science', '', 'keep-file', '', 'Subject unverified.'),
+    ('News/ewExternalFiles/Lesson 1 Intro Notes.pdf', 'social', '', 'keep-file', '', 'Subject unverified.'),
+    ('News/ewExternalFiles/Where in the World does my Family come from.pdf', 'social', 'stories-of-canada', 'keep-file', '', 'Family heritage assignment.'),
+    ('ewExternalFiles/1. Sept 12 - Regular.pdf', 'class', '', 'review', '', 'Dated class handout (spelling list?). Daniel to check.'),
+    ('ewExternalFiles/2. Sept 26.pdf', 'class', '', 'review', '', 'Dated class handout. Daniel to check.'),
+    ('pictures/nwmptroops.html', 'class', '', 'retire', 'socialstudies-nwmp-links.html', 'Class photo page.'),
+    ('pictures/innovationweek.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
+    ('pictures/photoresidencytrip.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
+    ('pictures/wetlandsfieldtrip.html', 'class', '', 'retire', 'science-wetlandslinks.html', 'Class photo page.'),
+    ('pictures/outdoored.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
+    ('pictures/fishcreekpark.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
+    ('News/Entries/2014/11/13_Its_C..._C..._Cold_-_November_Update.html', 'class', '', 'retire', 'index.html', '2014 newsletter still on server.'),
+    ('News/Entries/2015/9/yall-ready-for-this---september-update.html', 'class', '', 'retire', 'index.html', '2015 newsletter still on server.'),
+]
+
+# Mistyped or extensionless URLs Google has seen (404 today, Search Console impressions).
+TYPOS = [
+    ('regionsofcanada/appalachian-region.html', 'regionsofcanada/atlantic-region.html'),
+    ('regionsofcanada/great-lakes-st-lawrence-region.html', 'regionsofcanada/great-lakes-and-st-lawrence-region.html'),
+    ('regionsofcanada/cordillera-region', 'regionsofcanada/cordillera-region.html'),
+    ('regionsofcanada/interior-plains-regions', 'regionsofcanada/interior-plains-regions.html'),
+    ('regionsofcanada/arctic-region', 'regionsofcanada/arctic-region.html'),
+    ('regionsofcanada/arctic-region/', 'regionsofcanada/arctic-region.html'),
+    ('regionsofcanada/atlantic-region', 'regionsofcanada/atlantic-region.html'),
+    ('regionsofcanada/Atlantic-Region', 'regionsofcanada/atlantic-region.html'),
+    ('regionsofcanada/interior-plain-regions.html', 'regionsofcanada/interior-plains-regions.html'),
+    ('regionsofcanada/interior-pains-regions.html', 'regionsofcanada/interior-plains-regions.html'),
+    ('regionsofcanada/interior_plains-regions.html', 'regionsofcanada/interior-plains-regions.html'),
+    ('regionsofcanada/great-lakes-and-st-lawrenceregion.html', 'regionsofcanada/great-lakes-and-st-lawrence-region.html'),
+    ('regionsofcanada/great-lawrence-region.html', 'regionsofcanada/great-lakes-and-st-lawrence-region.html'),
+    ('regionsofcanada/regionsofcanada/cordillera-region.html', 'regionsofcanada/cordillera-region.html'),
+    ('regionsofcan/cordillera-region.html', 'regionsofcanada/cordillera-region.html'),
+    ('regionsofcan/interior-plains-regions.html', 'regionsofcanada/interior-plains-regions.html'),
+    ('regionsofcan/canadian-shield-region.html', 'regionsofcanada/canadian-shield-region.html'),
+    ('regionsofcan/great-lakes-and-st-lawrence-region.html', 'regionsofcanada/great-lakes-and-st-lawrence-region.html'),
+    ('pictures/', 'index.html'),
+]
+
 # Root pages that EverWeb mis-linked from inside News posts (News/Entries/<year>/<page>), all 404.
 TOP_LEVEL = {'polsky.html', 'stem.html', 'math.html', 'science.html', 'social-studies.html', 'languagearts.html',
              'math-marchmadness.html', 'science-chemistrylinks.html', 'science-weathertypesofclouds.html',
@@ -346,6 +433,15 @@ TOP_LEVEL = {'polsky.html', 'stem.html', 'math.html', 'science.html', 'social-st
              'social-studies-famousfive.html', 'socialstudies-cpr.html', 'socialstudies-newcomerslinks.html',
              'pictures/carkits.html', 'pictures/firstday.html', 'pictures/index.html'}
 REGION_PAGES = [p[0].split('/')[1] for p in PAGES if p[0].startswith('regionsofcanada/')]
+
+
+def load_gsc():
+    gsc = {}
+    for line in (Path(__file__).parent / 'gsc_pages.tsv').read_text().splitlines():
+        if line and not line.startswith('#'):
+            path, c, i = line.split('\t')
+            gsc[path] = (int(c), int(i))
+    return gsc
 
 
 def enc(path):
@@ -408,6 +504,32 @@ def main():
     }
     for frm, to in ROOT_COPIES.items():
         redirects.append({'from': enc(frm), 'to': enc(EW + to), 'reason': 'news-attachment-copy'})
+
+    for path, subj, unit, action, home, note in EXTRA_LIVE:
+        kind = 'page' if path.endswith('.html') else ('image' if path.endswith('.png') else 'file')
+        if action == 'retire':
+            redirects.append({'from': enc(path), 'to': home, 'reason': 'retire'})
+        rows.append([enc(path), kind, subj, unit, path.split('/')[-1].rsplit('.', 1)[0], '', '', action,
+                     home or (f'keep (link from {unit})' if action == 'keep-file' else 'Daniel to decide'), 3, '', 'no',
+                     'Live, not in sitemap (found via Search Console). ' + note])
+    for old, new in TYPOS:
+        rows.append([enc(old), 'typo-url', '', '', '', '', '', 'redirect', new, 2, '', 'no', 'Seen by Google; 404 today.'])
+        redirects.append({'from': enc(old), 'to': new, 'reason': 'typo'})
+    for r in rows:
+        if r[7] == 'gone' and r[0] in {enc(g) for g in GONE_LIVE}:
+            r[12] = 'STILL LIVE on Dec 1 2026 and indexed by Google: Daniel must delete it on GoDaddy. ' + r[12]
+    gsc = load_gsc()
+    from urllib.parse import unquote
+    seen_paths = set()
+    for r in rows:
+        key = unquote(r[0])
+        c, i = gsc.get(key, ('', ''))
+        r[11:11] = [c, i]
+        seen_paths.add(key)
+    head[11:11] = ['gsc_clicks_16mo', 'gsc_impressions_16mo']
+    missing = [p for p in gsc if p not in seen_paths]
+    if missing:
+        print('Search Console paths not in inventory:', missing)
 
     out = ROOT / 'content' / 'old-site'
     out.mkdir(parents=True, exist_ok=True)

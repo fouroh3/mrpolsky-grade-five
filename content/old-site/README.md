@@ -2,7 +2,7 @@
 
 Everything gradefive.mrpolsky.com exposes today, where each URL goes in the rebuild, and the search plan that protects and regrows its traffic.
 
-Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plus pages and files found by following links).
+Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plus pages and files found by following links and in Search Console). `inventory.csv` includes Google clicks and impressions for the last 16 months (Search Console, `tools/old_site/gsc_pages.tsv`).
 
 | File | What |
 |---|---|
@@ -14,7 +14,7 @@ Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plu
 
 - Filter `inventory.csv` by your `unit`. Every `keep` page is yours to rebuild **at that exact path**. Every `keep-file` PDF/image stays at its exact path on the server; link it from your lesson's **Activities & extra help** using the old URL.
 - `review` rows (scanned textbook chapters, Apple/LEGO/Alberta Education documents) are **not** to be linked until Daniel decides.
-- `gone` rows (class lists, student names, consent forms, full-text novels) are already 404. Never restore, link or redirect them.
+- `gone` rows (class lists, student names, consent forms, full-text novels) must never be restored, linked or redirected.
 - If you retire or rename something, add it in `build_inventory.py`, not by hand.
 
 ## What the crawl found
@@ -31,7 +31,9 @@ Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plu
 | Resource images | 16 | Kept at old URL |
 | Old iWeb-era URLs (404 today) | 8 | 301 to the current page |
 | EverWeb broken links inside news posts (`News/Entries/<year>/math.html` etc.) | ~220 | 301 to the real page |
-| Private files | 11 | Already 404, stay gone |
+| Private / copyrighted files | 19 | 8 are **still live** under `News/ewExternalFiles/` (student names, class list, consent form, full-text novels): Daniel must delete them on GoDaddy. `.htaccess` answers 404 for all 19 |
+| Live files missing from the sitemap (found via Search Console) | 47 | Old copies, photo pages, 2014/2015 newsletters, chapter-question PDFs |
+| Mistyped URLs Google has seen | 19 | 301 to the right page |
 
 ### Problems on the live site today (why traffic is sliding)
 
@@ -66,7 +68,7 @@ Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plu
 - Practice quizzes: `Quiz` with `hasPart` questions where the quiz is on the page.
 - Videos: `VideoObject` only for videos we host; for YouTube embeds use the embed's own markup (no fake VideoObject).
 - Glossary pages: `DefinedTermSet` / `DefinedTerm` (math dictionary, vocabulary lists).
-- `Person` for Mr. Polsky on `polsky.html`, linked as `author` from lessons (real teacher, ten years in Grade 5: a trust signal).
+- `Person` for Mr. Polsky on `polsky.html`, linked as `author` from lessons (real teacher, ten years teaching Grade 5, mrpolsky.com running since about 2013: strong trust and authority signals worth stating on the About page).
 
 ### 4. Sharing previews
 
@@ -92,26 +94,31 @@ These are proven Mr. Polsky resources that only exist as PDFs. Each becomes an H
 7. Roadblock & Detour region games → interactive on each region page.
 8. Wetland types (swamp, fen, bog, marsh), cloud types, weather instruments → science lessons.
 
-### 7. Priority topics and keywords
+### 7. Priority topics and keywords (from Search Console)
 
-Ranked by historic importance (Daniel: Social Studies was always the main draw) until Search Console data confirms. Update this list once real clicks are pulled.
+Ordered by real Google clicks (16 months to Nov 29 2026) and by impressions we are failing to turn into clicks.
 
-| Priority | Topic | Page | Search phrases to target |
-|---|---|---|---|
-| 1 | Regions of Canada (6 regions) | `regionsofcanada/*` | regions of canada grade 5, physical regions of canada, cordillera region facts, canadian shield for kids, interior plains region, arctic region canada, atlantic region, great lakes st lawrence lowlands |
-| 1 | Famous Five | `social-studies-famousfive.html` | famous five canada for kids, persons case, nellie mcclung, emily murphy |
-| 1 | CPR | `socialstudies-cpr.html` | canadian pacific railway for kids, last spike, a mari usque ad mare |
-| 1 | NWMP / March West | `socialstudies-nwmp-links.html` | north-west mounted police for kids, march west, fort macleod |
-| 1 | Newcomers / settling the West | `socialstudies-newcomerslinks.html` | settlers in alberta, john ware, chinese railway workers |
-| 1 | Long division (DMSB) | Whole-number operations | long division steps, DMSB, divide multiply subtract bring down |
-| 1 | Place value | Place Value unit | grade 5 place value chart, expanded form, standard form |
-| 1 | Math dictionary | glossary | grade 5 math vocabulary, math dictionary for kids |
-| 2 | Fractions | Fractions unit | equivalent fractions grade 5, improper fractions to mixed numbers |
-| 2 | Weather | `science-weather*` | types of clouds for kids, weather instruments, weather symbols |
-| 2 | Wetlands | `science-wetlandslinks.html` | types of wetlands bog fen marsh swamp, wetland food web |
-| 2 | Pixar story rules | `languagearts-pixarstoryrules.html` | pixar story spine, pixar rules of storytelling for kids |
-| 2 | March Madness math | `math-marchmadness.html` | march madness math project (seasonal, every March) |
-| 3 | New curriculum gaps | Ancient Civilizations etc. | ancient civilizations grade 5 alberta (no kid-level competitor in Alberta) |
+| Priority | Topic | Page(s) | 16-mo clicks | What the data says | Phrases to target |
+|---|---|---|---|---|---|
+| 1 | Regions of Canada | `regionsofcanada/*` (7 pages) | 18,515 | 2.08M impressions, under 1% CTR. "interior plains" alone: 48K impressions, 370 clicks; "western cordillera" 39K / 69; "cordillera" 25K / 65 | interior plains, western cordillera, cordillera region canada, physical regions of canada (map), st lawrence lowlands, arctic lowlands, canadian shield map, regions of canada for kids, X natural resources, X landforms |
+| 1 | Social Studies hub | `social-studies.html` | 4,014 | Brand + "grade 5 social studies alberta" | grade 5 social studies alberta, mr polsky grade 5 social |
+| 1 | Canada maps | `Maps & Atlas.pdf`, map images | 1,277 | "map of canada pdf", "canada map pdf", "map of canada with provinces and capitals pdf" (≈370 clicks) | printable map of canada pdf, provinces and capitals |
+| 1 | Hatchet novel study | 4 chapter-question PDFs + final project | 3,661 | Biggest non-Canada draw. Queries: hatchet chapter questions, hatchet questions and answers pdf, hatchet final project | Build an HTML Hatchet novel-study page linking the PDFs |
+| 1 | Brand | home, hubs | 2,564 home | "mr polsky grade 5" 1,031 clicks, "mr polsky" 527 | Keep "Mr. Polsky" in every title |
+| 2 | Voices of Canada chapter PDFs | `Ch 1`–`Ch 12` | 3,297 | "voices of canada", "grade 5 social studies textbook pdf alberta". Copyright question: Daniel decides | Do not link until cleared |
+| 2 | Division practice | `Division2x1/2x2.pdf`, long division | 1,153 | "4-digit by 2-digit division worksheets with answers" | long division worksheets, DMSB |
+| 2 | Math hub | `math.html` | 1,083 | "grade 5 math alberta", "alberta grade 5 math worksheets" | grade 5 math alberta worksheets |
+| 2 | Language Arts hub | `languagearts.html`, story rubric | 1,051 | | |
+| 2 | Weather | clouds, instruments, links, symbols | 391 | "weather instruments grade 5"; instruments page has 34K impressions | types of clouds for kids, weather instruments |
+| 2 | Electricity | study guide, project, Series Parallel Explained, links | 571 | Series/parallel PDF: 59K impressions, 107 clicks | series and parallel circuits for kids |
+| 2 | CPR, Famous Five, current events, newcomers, NWMP | | 432 | Small today; evergreen topics worth growing | canadian pacific railway for kids, famous five canada |
+| 3 | Science hub, wetlands, chemistry, STEM, March Madness | | <600 | | |
+
+Takeaways:
+- Traffic fell 61% (Sep–Nov 2025: 13,789 clicks; Sep–Nov 2026: 5,309). Impressions fell 59%, so Google is showing the pages less (mobile-unfriendly, stale), not just fewer people clicking.
+- The Regions pages rank for huge queries at low positions. Mobile-friendly rebuilt pages with the region name first in the title ("The Interior Plains of Canada: Landforms, Climate and Resources | Mr. Polsky") are the single biggest opportunity.
+- Year-round PDFs (Hatchet questions, maps, division worksheets) earn ~20% of clicks. Give each an HTML landing page so the page, not the bare PDF, ranks (and can carry the site's navigation and ads).
+- School-year seasonality: Sep–Nov and Jan peak, Jul–Aug trough. Launching before late August 2027 catches the next peak; earlier is better.
 
 ### 8. Keep it alive
 
