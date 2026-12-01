@@ -1,0 +1,47 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Pig War</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.steps{display:flex;gap:4px}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:12.5px;padding:2px}
+.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
+.pane{min-height:0;overflow-y:auto}
+.big{font:800 19px/1.2 Manrope,sans-serif;margin:0 0 4px}
+.meter{height:18px;border-radius:99px;background:var(--off);overflow:hidden;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#b45309,#be123c);transition:width .5s}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.mini div{padding:6px 8px;border-radius:10px;background:var(--soft);font-size:13px}.mini b{display:block;font:800 18px Manrope,sans-serif}
+</style></head><body><div class="app">
+<div class="top"><h1>The Pig War, 1859</h1><p class="hint">Step through. Watch the danger meter. Make the call.</p></div>
+<div class="steps" id="steps" role="tablist"></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var S=[
+{y:'1846',d:10,h:'A border with a gap',b:'Britain and the US agreed the border would follow the 49th parallel, then go “through the middle of the channel” to the Pacific. But there were two channels. The islands in between (the San Juans) belonged to nobody for sure.'},
+{y:'June 1859',d:30,h:'A pig in a potato patch',b:'An American farmer, Lyman Cutlar, found a big black pig eating his potatoes. He shot it. The pig belonged to the Hudson’s Bay Company, a British company. Cutlar offered $10. The owner wanted $100. The British threatened to arrest him.'},
+{y:'July 1859',d:55,h:'Soldiers arrive',b:'Settlers asked the US Army for help. General Harney sent Captain George Pickett (later a famous Confederate general) with dozens of soldiers. British Columbia’s governor sent warships. Both sides said, “This island is ours.”'},
+{y:'August 1859',d:90,h:'The standoff',dec:1,b:'By August about 460 Americans with cannons faced five British warships carrying more than 2,000 sailors and marines. Each side was ready to fire. The British admiral, Robert Baynes, was ordered to land and fight.'},
+{y:'Oct 1859',d:35,h:'Both sides blink',b:'The US President sent an old general, Winfield Scott, to talk. Both sides agreed to share the island: 100 soldiers each, a British camp in the north and an American camp in the south. Nobody fired a shot at a person.'},
+{y:'1859 to 1872',d:15,h:'Twelve years of sharing',b:'British and American soldiers lived on the same island for 12 years. They visited each other for parties and sports days on holidays like July 4 and the Queen’s birthday.'},
+{y:'1872',d:0,h:'A German emperor decides',b:'Britain and the US asked Kaiser Wilhelm I of Germany to decide. A team of experts picked the channel (Haro Strait) that gave all the San Juan Islands to the US. The British soldiers left. The pig was the only casualty of the Pig War.'}];
+var st=0,answered=false;
+$('steps').innerHTML=S.map(function(s,i){return '<button role="tab" data-i="'+i+'" aria-label="'+s.y+'">'+(i+1)+'</button>'}).join('');
+function draw(){var s=S[st];
+ var h='<span class="note">'+s.y+'</span><div class="big">'+s.h+'</div><div class="meter"><i style="width:'+s.d+'%"></i></div><div class="lab"><span>Calm</span><span>Danger of war</span></div><p>'+s.b+'</p>';
+ if(st===3)h+='<div class="mini"><div><b>~460</b>American soldiers</div><div><b>2,000+</b>British sailors and marines</div></div>';
+ if(s.dec){h+='<p><b>You are Admiral Baynes. What do you do?</b></p><div class="ch"><button data-a="0">Land troops and fight</button><button data-a="1">Wait and ask for talks</button></div><p class="out" role="status"></p>'}
+ else h+='<div class="row" style="margin-top:6px">'+(st>0?'<button class="btn" id="pv">← Back</button>':'')+(st<S.length-1?'<button class="btn pri" id="nx">Next →</button>':'')+'</div>';
+ if(st===S.length-1)h+='<p class="note">Today the islands are in Washington State. The Coast Salish peoples, including the Lummi and Songhees, lived there long before either country argued over it. They were not asked.</p>';
+ $('pane').innerHTML=h;
+ document.querySelectorAll('#steps button').forEach(function(b,i){b.setAttribute('aria-selected',i===st)});
+ var nx=$('nx');if(nx)nx.onclick=function(){st++;draw()};var pv=$('pv');if(pv)pv.onclick=function(){st--;draw()};
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var ok=b.dataset.a==='1';b.classList.add(ok?'good':'bad');
+  $('pane').querySelector('.out').innerHTML=ok?'<b>That is what Baynes did.</b> He said he would not “involve two great nations in a war over a squabble about a pig.” He refused to attack.<div class="row" style="margin-top:6px"><button class="btn pri" id="nx2">Next →</button></div>':'<b>Not this time.</b> Baynes refused the order to land. One man’s choice to wait may have stopped a war.<div class="row" style="margin-top:6px"><button class="btn pri" id="nx2">Next →</button></div>';
+  $('nx2').onclick=function(){st++;draw()}}})}
+$('steps').onclick=function(e){var b=e.target.closest('button');if(!b)return;st=+b.dataset.i;draw()};
+var q=location.search.match(/step=(\d+)/);if(q)st=Math.min(S.length-1,+q[1]);draw();
+})();
+</script></body></html>

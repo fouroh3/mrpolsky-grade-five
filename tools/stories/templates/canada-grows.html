@@ -13,7 +13,7 @@
 <div class="mapwrap"><svg id="map" viewBox="0 190 1000 690" role="img" aria-label="Map of Canada. Provinces and territories light up in the year they joined."></svg></div>
 <div class="panel" id="panel">
  <div class="row" style="justify-content:space-between"><div class="yr" id="yr">1867</div><div class="row"><button class="btn pri" id="play">▶ Play</button><button class="btn" id="quizb" aria-pressed="false">Quiz me</button></div></div>
- <input type="range" id="sl" min="0" max="7" step="1" value="0" aria-label="Year">
+ <input type="range" id="sl" min="0" max="8" step="1" value="0" aria-label="Year">
  <div id="info"></div>
 </div></div>
 <script>/*MAP*/</script><script>/*KIT_JS*/</script>
@@ -21,24 +21,28 @@
 (function(){var $=G5.$;
 var NAMES={ON:'Ontario',QC:'Quebec',NS:'Nova Scotia',NB:'New Brunswick',MB:'Manitoba',BC:'British Columbia',PE:'Prince Edward Island',YT:'Yukon',AB:'Alberta',SK:'Saskatchewan',NL:'Newfoundland and Labrador',NU:'Nunavut',NT:'Northwest Territories'};
 var COL={ON:'#1464ed',QC:'#3b82f6',NS:'#0f766e',NB:'#14b8a6',MB:'#b45309',BC:'#15803d',PE:'#be123c',YT:'#db2777',AB:'#c2410c',SK:'#ca8a04',NL:'#0e7490',NU:'#4f46e5',NT:'#9333ea'};
+var NWTC='#9333ea';
 var STEPS=[
-{y:1867,j:['ON','QC','NS','NB'],t:'Canada is born',b:'On July 1, 1867, four colonies joined to make one country. Ottawa became the capital.'},
-{y:1870,j:['MB','NT'],t:'The tiny first prairie province',b:'Manitoba joined as a small “postage stamp” province. The Red River Métis, led by Louis Riel, had asked for a say. Canada also took over a huge area called the North-West Territories.'},
-{y:1871,j:['BC'],t:'British Columbia says yes, for a railway',b:'BC joined because Canada promised a railway to the Pacific within ten years.'},
-{y:1873,j:['PE'],t:'Prince Edward Island joins',b:'Charlottetown had hosted the 1864 meeting where Confederation began. PEI joined nine years later.'},
-{y:1898,j:['YT'],t:'Gold makes a territory',b:'The Klondike Gold Rush brought thousands of people north. Yukon became its own territory.'},
-{y:1905,j:['AB','SK'],t:'Alberta and Saskatchewan',b:'Both became provinces on the same year. Edmonton and Regina became their capitals.'},
-{y:1949,j:['NL'],t:'Newfoundland joins',b:'Newfoundland had been its own country. A close vote in 1948 decided to join Canada in 1949.'},
-{y:1999,j:['NU'],t:'Nunavut: the Inuit homeland',b:'After years of talks, the Inuit won their own territory. Nunavut means “our land” in Inuktitut.'}];
+{y:1867,j:['ON','QC','NS','NB'],n:[],t:'Canada is born',b:'On July 1, 1867, four colonies joined to make one country: Ontario, Quebec, Nova Scotia and New Brunswick. Almost all the rest of this map was not part of Canada yet. It was home to many First Nations, Métis and Inuit peoples, and parts of it were run by a fur-trading company.'},
+{y:1870,j:['MB'],n:['AB','SK','YT','NT','NU'],t:'The giant: the North-West Territories',b:'Canada bought the lands of the Hudson’s Bay Company for £300,000 and called them the North-West Territories. They covered everything in purple: what is now most of Alberta, Saskatchewan, Yukon, the Northwest Territories and Nunavut, plus the north of Manitoba, Ontario and Quebec. The same year, tiny Manitoba (the “postage stamp province”) was carved out after the Red River Métis, led by Louis Riel, demanded a say. The people living there were not asked about the sale.'},
+{y:1871,j:['BC'],n:['AB','SK','YT','NT','NU'],t:'British Columbia says yes, for a railway',b:'BC had thought about joining the United States. It joined Canada on one big condition: a railway to the Pacific within ten years. The railway took fourteen.'},
+{y:1873,j:['PE'],n:['AB','SK','YT','NT','NU'],t:'Prince Edward Island joins',b:'Charlottetown hosted the 1864 meeting where Confederation began, but PEI said no at first. Money problems from building its own railway changed its mind in 1873.'},
+{y:1880,j:[],n:['AB','SK','YT','NT','NU'],t:'The Arctic islands come home',b:'Britain handed Canada all of its Arctic islands. That is why Canada’s northern edge reaches the top of the world. The North-West Territories now stretched to the Arctic Ocean. Canada had grown to cover half a continent, but only a few thousand settlers lived in all that space.'},
+{y:1898,j:['YT'],n:['AB','SK','NT','NU'],t:'Gold makes a territory',b:'The Klondike Gold Rush in 1896 brought about 30,000 people north in two years. Canada split the Yukon off from the North-West Territories to keep order, and to make it clear to the United States whose land it was.'},
+{y:1905,j:['AB','SK'],n:['NT','NU'],t:'Alberta and Saskatchewan',b:'Thousands of newcomers had settled the prairies. Two new provinces were cut out of the North-West Territories on the same year. Edmonton and Regina became their capitals.'},
+{y:1912,j:[],p:['MB','ON','QC'],n:['NT','NU'],t:'Three provinces grow north',b:'Manitoba, Ontario and Quebec all stretched north to the shore of Hudson Bay by taking big pieces of the North-West Territories. This map draws them at today’s size for every year, so their northern parts look older than they are.'},
+{y:1949,j:['NL'],n:['NT','NU'],t:'Newfoundland joins',b:'Newfoundland had been its own country. Two votes in 1948 were needed. In the second vote, 52% said yes to joining Canada. A tiny margin decided it.'},
+{y:1999,j:['NU','NT'],n:[],t:'Nunavut: the Inuit homeland',b:'After years of talks, the Inuit won their own territory. Nunavut means “our land” in Inuktitut. The old North-West Territories shrank to the western part.'}];
 var map=$('map'),g=G5.drawMap(map);
 function opt(k){return NAMES[k]}
 var i=0,timer=null,quiz=false;
 function joined(upTo){var s={};for(var a=0;a<=upTo;a++)STEPS[a].j.forEach(function(k){s[k]=a});return s}
-function render(newOnes){var s=joined(i);
- for(var k in NAMES){var p=$('p-'+k);if(!p)continue;var on=k in s;p.setAttribute('class','prov'+(on?'':' off')+(on&&s[k]===i&&newOnes?' new':''));
-  if(on)p.style.fill=COL[k];else p.style.fill=''}
+function nwtAt(upTo){var n=[];for(var a=0;a<=upTo;a++)if(a===0||STEPS[a].n.length||STEPS[a].j.length)n=STEPS[a].n;return n}
+function render(newOnes){var s=joined(i),nw=nwtAt(i),pu=STEPS[i].p||[];
+ for(var k in NAMES){var p=$('p-'+k);if(!p)continue;var on=k in s,inN=nw.indexOf(k)>-1;p.setAttribute('class','prov'+(on||inN?'':' off')+((on&&s[k]===i&&newOnes)||(pu.indexOf(k)>-1&&newOnes)?' new':''));
+  p.style.fill=on?COL[k]:(inN?NWTC:'')}
  var st=STEPS[i];$('yr').textContent=st.y;
- if(!quiz){$('info').innerHTML='<h2>'+st.t+'</h2><p>'+st.b+'</p><div class="chips">'+st.j.map(function(k){return '<span class="chip" style="background:'+COL[k]+'">'+NAMES[k]+'</span>'}).join('')+'</div>'+(i===0?'<p class="note" style="margin-top:6px">Every place on this map was already home to First Nations, Métis and Inuit peoples. Today’s province shapes are drawn for the early years too.</p>':'')}
+ if(!quiz){$('info').innerHTML='<h2>'+st.t+'</h2><p>'+st.b+'</p><div class="chips">'+st.j.map(function(k){return '<span class="chip" style="background:'+COL[k]+'">'+NAMES[k]+'</span>'}).join('')+(nw.length?'<span class="chip" style="background:'+NWTC+'">North-West Territories (purple)</span>':'')+'</div>'+(i===0?'<p class="note" style="margin-top:6px">Grey means not part of Canada yet. Every place on this map was already home to First Nations, Métis and Inuit peoples. Today’s province shapes are drawn for the early years too.</p>':'')}
  $('sl').value=i}
 $('sl').addEventListener('input',function(){stop();quiz=false;$('quizb').setAttribute('aria-pressed','false');i=+this.value;render(true)});
 function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}}
@@ -54,6 +58,6 @@ function ask(){var ks=[];STEPS.forEach(function(s,a){if(a>0)s.j.forEach(function
  $('info').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.y===years[correct];b.classList.add(ok?'ok':'bad');
   $('fb').textContent=ok?'Yes! '+STEPS[correct].t+'.':'Not quite. '+NAMES[qk]+' joined in '+years[correct]+'. '+STEPS[correct].t+'.';if(ok)setTimeout(ask,1800)}})}
 $('quizb').onclick=function(){stop();quiz=!quiz;this.setAttribute('aria-pressed',quiz);if(quiz)ask();else{render(false)}};
-var qs=location.search.match(/step=(\d)/);if(qs)i=Math.min(7,+qs[1]);render(false);
+var qs=location.search.match(/step=(\d)/);if(qs)i=Math.min(8,+qs[1]);render(false);
 })();
 </script></body></html>

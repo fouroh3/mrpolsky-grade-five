@@ -18,3 +18,10 @@ Old pages (content/old-site/inventory.csv, unit = stories-of-canada): socialstud
 Count: old pages had about 30 PDFs/links; the unit links 31 printables and links, so M >= N.
 
 Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with real map), March West (decision stops), homestead game (3-year sim), Persons Case court walk-through and voting timeline. Three things the old site could not do: real-map interactives, a playable homestead, imagined voices with sources. Gaps: no verified embeddable video yet (Heritage Minutes linked in Activities); old page text audit still to do.
+
+## Round 1 (hiStories of Canada, Dec 2026)
+- Unit renamed "hiStories of Canada" (same URLs).
+- Growth map rebuilt on the Atlas of Canada Territorial Evolution layers: the North-West Territories now appears as a purple layer that shrinks (1870, 1898, 1905, 1999). Known limit: Ontario, Quebec and Manitoba are drawn at today's size.
+- New lessons: Almost Not Canada (close calls: BC, Nova Scotia, PEI, Red River, Newfoundland) and The Pig War, each with a new interactive. Confederation and CPR lessons enriched (three reasons to join, conferences, Fathers of Confederation; CPR scandal, Van Horne, 1885 rebellion, time zones).
+- Links added: Canadian Encyclopedia (Charlottetown, Cartier, Pacific Scandal, CPR, Pig War), Canada's History Pig War, Atlas of Canada, Heritage Minutes. All checked to load.
+- Not source-verified (from general knowledge): BC terms, Nova Scotia 1867 seat counts, Newfoundland 1948 percentages, CPR track-laying figures. Still open: old-page link floor items (Canada Time Series maps, John A. Macdonald video, Historica Minutes for Macdonald/Cartier/Responsible Government, CBC Kids, John A: Birth of a Country) need exact URLs from Daniel's old page; shared-template items (lesson selector position, banner text legibility) are with the other thread.

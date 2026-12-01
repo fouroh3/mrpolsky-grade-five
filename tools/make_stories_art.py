@@ -70,4 +70,13 @@ def cards():
     # votes: ballot box with a rising set of hands/steps
     card('votes-for-everyone.svg', '<rect x="150" y="100" width="180" height="90" rx="8" fill="#1d4f8a"/><rect x="150" y="100" width="180" height="16" fill="#163e6e"/><rect x="215" y="106" width="50" height="6" rx="3" fill="#0b1a2e"/><path d="M240 20v70M214 64l26 26l26 -26" stroke="#fde68a" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
          + ''.join(f'<rect x="{40 + i * 14}" y="{190 - (i + 1) * 18}" width="12" height="{(i + 1) * 18}" fill="{c}"/>' for i, c in enumerate(['#1464ed', '#be123c', '#b45309', '#0f766e', '#7c3aed', '#0e7490'])), sky=('#0f2a44', '#2f6fb0'))
+    # almost not Canada: a ballot box tipping on a narrow ridge, two dials
+    card('almost-not-canada.svg', sun(400, 56, 18, '#fde68a') + '<path d="M0 190Q120 150 240 176T480 160V220H0z" fill="#1d4f8a"/><path d="M180 176L240 120L300 176z" fill="#475569"/>'
+         '<g transform="rotate(-12 240 108)"><rect x="196" y="64" width="88" height="48" rx="6" fill="#be123c"/><rect x="196" y="64" width="88" height="10" fill="#9f1239"/><rect x="226" y="68" width="28" height="4" rx="2" fill="#0b1a2e"/></g>'
+         '<path d="M104 70l18 18M122 70l-18 18" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/><path d="M356 80l10 10l20 -22" stroke="#86efac" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', sky=('#241a46', '#c2410c'))
+    # pig war: a pig on a small island between two ships
+    ship = lambda x, y, c: (f'<g transform="translate({x} {y})"><path d="M-46 0h92l-14 20h-64z" fill="#3b2a1a"/><path d="M0 -4V-62" stroke="#3b2a1a" stroke-width="4"/><path d="M4 -58l34 40h-34z" fill="{c}"/><path d="M-4 -52l-26 34h26z" fill="{c}" fill-opacity=".85"/></g>')
+    card('the-pig-war.svg', sun(240, 50, 16, '#fde68a') + '<rect y="150" width="480" height="70" fill="#1d6fa8"/><path d="M0 160q60 -6 120 0t120 0t120 0t120 0" stroke="#ffffff" stroke-opacity=".4" stroke-width="3" fill="none"/>'
+         + ship(90, 150, '#f8fafc') + ship(390, 150, '#fee2e2') + '<path d="M170 166Q240 120 310 166z" fill="#4d7c3a"/>'
+         '<g transform="translate(240 136)"><ellipse cx="0" cy="0" rx="22" ry="13" fill="#f4a8b8"/><circle cx="22" cy="-4" r="9" fill="#f4a8b8"/><ellipse cx="30" cy="-2" rx="4" ry="3.5" fill="#e07a93"/><path d="M18 -12l4 -9l7 6z" fill="#e07a93"/><rect x="-14" y="8" width="5" height="10" fill="#e07a93"/><rect x="10" y="8" width="5" height="10" fill="#e07a93"/><circle cx="23" cy="-7" r="1.6" fill="#1f2937"/></g>', sky=('#4b8bd6', '#fde7c3'))
 hero(); cards(); print('ok')
