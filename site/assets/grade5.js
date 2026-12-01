@@ -85,7 +85,7 @@ $$('.video-frame').forEach(f => {
 $$('.worked-card').forEach(card => {
   const steps = $$('li', card); steps.forEach((li, n) => { if (n) li.hidden = true; });
   const next = $('[data-next-step]', card), all = $('[data-all-steps]', card);
-  const done = () => { next.disabled = true; next.textContent = 'All steps shown'; };
+  const done = () => { next.disabled = true; next.textContent = /clue/.test(next.textContent) ? 'All clues shown' : 'All steps shown'; };
   next?.addEventListener('click', () => { const h = steps.find(li => li.hidden); if (h) h.hidden = false; if (!steps.some(li => li.hidden)) done(); });
   all?.addEventListener('click', () => { steps.forEach(li => li.hidden = false); done(); });
 });
@@ -245,7 +245,7 @@ const synth = window.speechSynthesis;
 const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
 let LEX = {};
 try { LEX = JSON.parse($('#g5-lexicon')?.textContent || '{}'); } catch { /* none */ }
-$$('.word-card[data-say]').forEach(c => { const t = $('dt', c)?.textContent.trim(); if (t && !LEX[t]) LEX[t] = c.dataset.say; });
+$$('.word-pill[data-say]').forEach(c => { const t = c.dataset.term; if (t && !LEX[t]) LEX[t] = c.dataset.say; });
 const lexKeys = Object.keys(LEX).sort((a, b) => b.length - a.length);
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Spaced thousands (4 075 235) would be read as three numbers, so they are joined for the voice.
@@ -412,36 +412,35 @@ if (hasAudio) {
   });
 }
 
-/* ---------------- Word cards and word wall ---------------- */
-$$('.word-card').forEach(c => {
-  const term = $('dt', c)?.textContent.trim() || '', meaning = $('dd', c)?.textContent.trim() || '';
-  if (hasAudio) {
-    const b = readBtn('', () => { c.dataset.speak = `${c.dataset.say || term}. ${meaning}`; return [c]; }, 'read-btn-mini word-say');
-    b.setAttribute('aria-label', `Hear “${term}”`); ($('dt', c) || c).append(b);
-  }
+/* ---------------- Word pills (lessons and word walls) ---------------- */
+// Tap a pill to open its meaning in the panel below the pills; tap it again to close. One word is open at a time.
+$$('[data-pills]').forEach(box => {
+  const panel = $('.word-panel', box), pills = $$('.word-pill', box); const slot = mk('li', 'word-slot'); slot.hidden = true; $('.word-pills', box).append(slot);
+  const close = () => { pills.forEach(p => { p.classList.remove('is-open'); p.setAttribute('aria-expanded', 'false'); }); panel.hidden = true; panel.replaceChildren(); slot.hidden = true; box.append(panel); };
+  pills.forEach(p => p.addEventListener('click', () => {
+    if (p.classList.contains('is-open')) return close();
+    pills.forEach(o => { o.classList.remove('is-open'); o.setAttribute('aria-expanded', 'false'); });
+    p.classList.add('is-open'); p.setAttribute('aria-expanded', 'true');
+    panel.replaceChildren();
+    const head = mk('div', 'word-panel-head'); head.append(mk('strong', '', p.dataset.term));
+    panel.dataset.speak = `${p.dataset.say || p.dataset.term}. ${p.dataset.def}`;
+    if (hasAudio) { const b = readBtn('', () => [panel], 'read-btn-mini word-say'); b.setAttribute('aria-label', `Hear “${p.dataset.term}”`); head.append(b); }
+    const x = mk('button', 'word-panel-close', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close meaning'); x.addEventListener('click', () => { close(); p.focus(); }); head.append(x);
+    panel.append(head, mk('p', 'word-panel-def', p.dataset.def));
+    if (p.dataset.from) { const a = mk('a', 'word-from', `From the lesson: ${p.dataset.from}`); a.href = p.dataset.fromHref; panel.append(a); }
+    panel.hidden = false;
+    // Open the meaning right under the tapped word's row, so it is always on screen, even in a long word wall.
+    const row = p.parentElement.offsetTop; let last = p.parentElement;
+    while (last.nextElementSibling && last.nextElementSibling.offsetTop === row && last.nextElementSibling !== slot) last = last.nextElementSibling;
+    slot.hidden = false; last.after(slot); slot.append(panel);
+  }));
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { const o = $('.word-pill.is-open', box); close(); o?.focus(); } });
 });
 $$('[data-word-wall]').forEach(wall => {
-  const cards = $$('.word-card', wall), input = $('[data-word-filter]', wall), quiz = $('[data-word-quiz]', wall);
-  // Long walls show 12 words first, so the page stays calm.
-  if (cards.length > 12) {
-    cards.slice(12).forEach(c => c.classList.add('is-extra'));
-    const more = mk('button', 'secondary word-more', `Show all ${cards.length} words`); more.type = 'button';
-    more.addEventListener('click', () => { const on = !wall.classList.contains('show-all'); wall.classList.toggle('show-all', on); more.textContent = on ? 'Show fewer words' : `Show all ${cards.length} words`; });
-    $('.word-cards', wall).after(more);
-  }
-  const empty = mk('p', 'muted word-empty', 'No word matches. Try fewer letters.'); empty.hidden = true; $('.word-cards', wall).after(empty);
+  const pills = $$('.word-pill', wall), input = $('[data-word-filter]', wall), empty = $('.word-empty', wall);
   input?.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); let n = 0;
-    wall.classList.toggle('is-filtering', !!q);
-    cards.forEach(c => { const hit = !q || c.textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); empty.hidden = n > 0; });
-  quiz?.addEventListener('click', () => {
-    const on = !wall.classList.contains('is-quiz'); wall.classList.toggle('is-quiz', on); quiz.setAttribute('aria-pressed', String(on));
-    quiz.textContent = on ? 'Show all meanings' : 'Quiz me';
-    cards.forEach(c => { c.classList.remove('is-flipped'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', `${$('dt', c).textContent}: tap to show the meaning`); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
-  });
-  cards.forEach(c => {
-    const flip = ev => { if (!wall.classList.contains('is-quiz') || ev.target.closest('a,button')) return; c.classList.toggle('is-flipped'); c.removeAttribute('aria-label'); };
-    c.addEventListener('click', flip); c.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(ev); } });
-  });
+    pills.forEach(p => { const hit = !q || (p.dataset.term + ' ' + p.dataset.def).toLowerCase().includes(q); p.parentElement.hidden = !hit; n += hit; });
+    if (empty) empty.hidden = n > 0; });
 });
 
 /* ---------------- Progress and badges ---------------- */
