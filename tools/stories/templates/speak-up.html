@@ -1,0 +1,32 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Speak Up Letter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}
+.pane{overflow-y:auto;display:grid;gap:8px}
+.wide{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.wide{grid-template-columns:1fr}}
+label{font-weight:700;font-size:13px;display:block;margin:6px 0 2px}
+select,textarea,input[type=text]{width:100%;font:inherit;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{min-height:56px;resize:vertical}
+.letter{background:#fffdf6;color:#2a2418;border:1.5px solid var(--edge);border-radius:10px;padding:12px 14px;font:15px/1.5 Georgia,serif;white-space:pre-wrap}
+html.dark .letter{background:#2a2418;color:#f3ead6}
+</style></head><body><div class="app">
+<div class="top"><h1>Write a letter to speak up</h1><p class="hint">Pick an issue. Build a clear, polite letter.</p></div>
+<div class="pane panel"><div class="wide"><div>
+<label for="iss">Issue</label><select id="iss"><option value="0">A safer crosswalk near our school</option><option value="1">More trees in our park</option><option value="2">A longer library schedule</option><option value="3">Recycling bins in every classroom</option></select>
+<label for="who">Who will read it?</label><select id="who"><option>Mayor and Council</option><option>My MLA</option><option>My school principal</option></select>
+<label for="nm">Your first name</label><input type="text" id="nm" value="" maxlength="30" placeholder="Your name">
+<label for="why">Why it matters (a fact you can check)</label><textarea id="why"></textarea>
+<label for="ask">What should they do?</label><textarea id="ask"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="fill">Show me an example</button><button class="btn pri" id="print">Print</button></div></div>
+<div><label>Your letter</label><div class="letter" id="out" aria-live="polite"></div></div></div></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var EX=[['Cars drive fast past our school, and 200 students cross the street every morning.','Please add a crosswalk with a flashing light and a crossing guard.'],['Our park has only a few trees. Trees give shade, clean the air and help birds.','Please plant more trees along the path.'],['The library closes at 5 pm, so many students cannot use it after school.','Please keep the library open until 7 pm on weekdays.'],['Our school throws out lots of paper. Recycling keeps paper out of the landfill.','Please give every classroom a recycling bin.']];
+function out(){var n=$('nm').value||'[your name]',w=$('who').value;var s=$('iss').selectedOptions[0].text.toLowerCase();
+ $('out').textContent='Dear '+w+',\n\nMy name is '+n+' and I am a Grade 5 student. I am writing about '+s+'.\n\n'+($('why').value||'[Why does it matter? Use a fact.]')+'\n\n'+($('ask').value||'[What should they do?]')+'\n\nThank you for reading my letter and for your time.\n\nSincerely,\n'+n}
+['iss','who','nm','why','ask'].forEach(function(i){$(i).addEventListener('input',out);$(i).addEventListener('change',out)});
+$('fill').onclick=function(){var e=EX[+$('iss').value];$('why').value=e[0];$('ask').value=e[1];out()};
+$('print').onclick=function(){window.print()};out();
+})();
+</script></body></html>

@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Build content/units/informed-citizenship.json. Run: python3 tools/stories/make_citizenship.py"""
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from content_lib import *
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+U = 'social/informed-citizenship/'; A = 'assets/units/informed-citizenship/'
+PDF = lambda f: f if f.startswith('/') else '/ewExternalFiles/' + f
+def pdf(title, file, desc): return {'type': 'printable', 'provider': 'Mr. Polsky', 'title': title, 'url': PDF(file), 'desc': desc}
+def ref(provider, title, url, desc, t='reference'): return {'type': t, 'provider': provider, 'title': title, 'url': url, 'desc': desc}
+KIDNEWS = [ref('CBC Kids News', 'CBC Kids News', 'https://www.cbc.ca/kidsnews', 'Real news for kids, from Canada’s public broadcaster.'),
+           ref('Teaching Kids News', 'Teaching Kids News', 'https://teachingkidsnews.com', 'News stories written for kids, with questions for the classroom.'),
+           ref('TIME for Kids', 'TIME for Kids', 'https://www.timeforkids.com', 'Kid-friendly news and science stories.')]
+L = []
+L.append({'slug': 'facts-and-opinions', 'path': U + 'facts-and-opinions.html', 'card': A + 'cards/facts-and-opinions.svg',
+ 'title': 'Fact or Opinion?', 'seo_title': 'Fact or Opinion? How to Tell the Difference (Grade 5)',
+ 'intro': 'Some things can be checked. Some things are just what someone thinks. Learn to tell the difference, because it helps you make smart choices.',
+ 'description': 'Learn the difference between fact and opinion with a sorting game, clue words and examples. Grade 5 Social Studies: Informed Citizenship.',
+ 'teaches': 'Distinguish facts from opinions in everyday and news examples.',
+ 'learn_heading': 'Checkable or not?',
+ 'learn': [
+  {'title': 'A fact can be checked', 'body': 'You can measure it, count it, look it up or see it. “Edmonton is the capital of Alberta” is a fact.', 'visual': cards_vis('Fact clues', [('Numbers', 'Counts and measurements'), ('Places and dates', 'Names you can look up'), ('Real sources', 'A named person or group')], '#0f766e')},
+  {'title': 'An opinion is what someone thinks', 'body': 'Different people can feel differently. “Hockey is the best sport” is an opinion.'},
+  {'title': 'Clue words give opinions away', 'body': 'Words like best, worst, boring, beautiful, should and too are often opinions.', 'visual': steps_vis('Clue words', [('Opinion clue', 'best, worst, boring'), ('Opinion clue', 'should, must, too'), ('Fact clue', 'numbers, dates, names')], '#c2410c')},
+  {'title': 'Opinions can be useful, if they have reasons', 'body': 'A good opinion comes with facts that support it. “We need more trees because trees give shade” is stronger than “Trees are cool”.'}],
+ 'vocab': [['Fact', 'Something that can be checked and proven.'], ['Opinion', 'What a person thinks or feels.'], ['Evidence', 'Facts that show something is true.'], ['Bias', 'Leaning toward one side without being fair.', 'BY-us'], ['Claim', 'A statement that something is true.'], ['Source', 'Where information comes from.']],
+ 'quick_check': [mc('Which is a fact?', ['Winter is the best season', 'Edmonton is the capital of Alberta', 'Skating is boring'], 1, 'You can look it up in an atlas.', {0: '“Best” is an opinion.', 2: '“Boring” is an opinion.'})],
+ 'explore': {'heading': 'Fact or opinion sort', 'text': 'Ten statements. Decide fact or opinion, and see why.', 'type': 'interactive', 'name': 'news-lab', 'title': 'Fact or opinion?', 'height': 560, 'description': 'A sorting game with a reason for every answer.'},
+ 'examples': [{'title': 'Look closer: turn an opinion into a claim with evidence', 'steps': ['Opinion: “Our park is awesome.”', 'Add facts: “Our park has two playgrounds and 40 trees, and 300 people use it every weekend.”', 'Now readers can check and decide for themselves.']}],
+ 'misconception': {'claim': '“If lots of people say it, it must be a fact.”', 'why': 'Lots of people can share an opinion, but it is still an opinion. A fact can be checked no matter how many people believe it.'},
+ 'practice': [
+  mc('“Math is the most fun subject.” What is it?', ['Fact', 'Opinion', 'A date'], 1, '“Most fun” is a feeling.', {0: 'You cannot measure “fun” the same way for everyone.', 2: 'It has no date.'}),
+  mc('Which is a fact?', ['The Rocky Mountains are in western Canada.', 'Mountains are scary.', 'Everyone loves hiking.'], 0, 'You can find mountains on a map.', {1: '“Scary” is a feeling.', 2: '“Everyone loves” is a claim no one can prove.'}),
+  mc('Which word is a clue that something is an opinion?', ['Best', 'Kilometres', 'Tuesday'], 0, '“Best” compares by feeling.', {1: 'A unit of measure points to a fact.', 2: 'Days are facts.'}),
+  mc('How can you make an opinion stronger?', ['Add facts as reasons', 'Say it louder', 'Say it again'], 0, 'Reasons and evidence make it believable.', {1: 'Loud does not mean true.', 2: 'Repeating adds nothing new.'}),
+  mc('“Edmonton gets 2,300 hours of sunshine a year,” says Environment Canada. Fact or opinion?', ['Fact: it has numbers and a named source', 'Opinion', 'Neither'], 0, 'It can be checked.', {1: 'It is a measured number with a source.', 2: 'It is a claim that can be checked, so it is a fact.'}),
+  mc('Think harder: can a statement be both a fact and unkind?', ['Yes, so think before you share it', 'No, facts are always kind', 'No, unkind things are always opinions'], 0, 'Facts can hurt feelings, so choose your words with care.', {1: 'A true thing can still be unkind.', 2: 'Some unkind things are true.'})],
+ 'connections': {'real_world': 'You meet facts and opinions every day: ads, videos, social media and news. Asking “Can I check that?” is a power skill for life.', 'think': 'Find one fact and one opinion in a favourite video or ad. How could you tell?'},
+ 'activities': KIDNEWS[:2] + [ref('Media Smarts', 'MediaSmarts: Authentication tools', 'https://mediasmarts.ca/', 'Canada’s centre for digital and media literacy.')],
+ 'challenge': {'title': 'Fact-or-opinion hunt', 'text': 'Look at the front page of a kids’ news site. List 3 facts and 3 opinions. Explain how you know.'},
+ 'grownups': 'This lesson teaches fact versus opinion. Ask your child: how would you check this claim?'})
+L.append({'slug': 'current-events', 'path': 'socialstudies-currenteventssources.html', 'card': A + 'cards/current-events.svg',
+ 'title': 'Current Events: Finding Trustworthy News', 'seo_title': 'Current Events for Kids: Where to Find Trustworthy News (Grade 5)',
+ 'intro': 'News is happening right now. How can you tell which stories to trust? Learn four questions and find news sites made for kids.',
+ 'description': 'Where to find kid-safe current events news, and four questions to check whether a source is trustworthy. Includes a source-checking game. Grade 5 Social Studies.',
+ 'teaches': 'Evaluate the reliability of a news source and explore current events.',
+ 'learn_heading': 'Check before you believe',
+ 'learn': [
+  {'title': 'Current events are things happening now', 'body': 'News can be about your city, Canada or the world. Following it helps you understand your community.'},
+  {'title': 'Ask four questions about any source', 'body': 'Who wrote it? When? What is the evidence? What does the writer want from me?', 'visual': cards_vis('Four questions', [('Who?', 'A named author or group'), ('When?', 'A date you can see'), ('Evidence?', 'Facts, quotes, sources'), ('Why?', 'To inform, to sell, or to persuade')], '#1464ed')},
+  {'title': 'Use sources made for kids', 'body': 'Sites like CBC Kids News and Teaching Kids News are written for students, and report real news with care.'},
+  {'title': 'Check a second source', 'body': 'If only one site says it, be careful. If several trusted sources agree, it is more likely true.'}],
+ 'vocab': [['Current event', 'Something that is happening now and is in the news.'], ['Reliable', 'Can be trusted.'], ['Reporter', 'A person whose job is to find out and tell the news.'], ['Headline', 'The title of a news story.'], ['Misinformation', 'Wrong information that spreads.'], ['Source', 'Where information comes from.']],
+ 'quick_check': [mc('Which is a good sign that a story is reliable?', ['It names the writer and shows evidence', 'It has no date', 'It uses lots of exclamation marks'], 0, 'Named authors and evidence are good signs.', {1: 'No date is a warning sign.', 2: 'Shouting is not evidence.'})],
+ 'explore': {'heading': 'Would you trust it?', 'text': 'Look at four pretend stories. Decide: trust it, check more, or don’t trust it.', 'type': 'interactive', 'name': 'news-lab', 'title': 'Check the source', 'height': 560, 'query': 'mode=source', 'description': 'The stories are pretend. The checking skills are real.'},
+ 'examples': [{'title': 'Look closer: a headline that shouts', 'steps': ['“You will NOT BELIEVE this!” is made to make you click.', 'Look for the author, date and evidence. If you cannot find them, be careful.', 'Search the topic on a kids’ news site and compare.']}],
+ 'misconception': {'claim': '“If it is online, it must be true.”', 'why': 'Anyone can post anything online. Check who made it and whether trusted sources agree.'},
+ 'practice': [
+  mc('What does “reliable” mean?', ['Can be trusted', 'Very long', 'Very new'], 0, 'A reliable source usually gets facts right.', {1: 'Length does not matter.', 2: 'New is not the same as true.'}),
+  mc('Why check a second source?', ['To see whether others report the same facts', 'To find a longer story', 'Because it is a rule'], 0, 'Agreement from trusted sources is a good sign.', {1: 'Length is not the point.', 2: 'It is a skill, not just a rule.'}),
+  mc('An ad says its juice cures everything. What is the writer’s goal?', ['To sell the juice', 'To teach', 'To report news'], 0, 'Companies want you to buy.', {1: 'Ads rarely teach neutrally.', 2: 'It is not news.'}),
+  mc('Which is made for kids?', ['CBC Kids News', 'A random post', 'A stranger’s video'], 0, 'CBC Kids News is written for students.', {1: 'You cannot be sure who wrote it.', 2: 'Check who made it first.'}),
+  mc('A photo has no credit and no date. What should you do?', ['Be careful and look for other sources', 'Share it quickly', 'Believe it'], 0, 'Missing information is a warning sign.', {1: 'Sharing spreads mistakes.', 2: 'Check first.'}),
+  mc('Think harder: why might a story leave out one side?', ['The writer may be biased or may not know it', 'Stories always show both sides', 'It never matters'], 0, 'Bias can leave out views. That is why we read more than one source.', {1: 'Not always.', 2: 'It can change how we see things.'})],
+ 'connections': {'real_world': 'Adults check news too. Grown-ups use the same questions: who, when, evidence and goal.', 'think': 'What is one news story about your town or Alberta that you could follow this week?'},
+ 'activities': [pdf('Current events assignment', 'Current%20Events%20Assignment.pdf', 'Follow one news story and report on it.')] + KIDNEWS,
+ 'challenge': {'title': 'Be a news reporter', 'text': 'Choose a story from a kids’ news site. Write the who, what, where, when and why in five sentences. Name the source.'},
+ 'grownups': 'This lesson teaches how to check news sources. Read a kids’ news story together and ask: who wrote this, and how do we know it is true?'})
+L.append({'slug': 'who-is-in-charge', 'path': U + 'who-is-in-charge.html', 'card': A + 'cards/who-is-in-charge.svg',
+ 'title': 'Who Is in Charge? Levels of Government', 'seo_title': 'Levels of Government in Canada: Federal, Provincial and Municipal (Grade 5)',
+ 'intro': 'Who plows your street? Who runs your school? Who prints Canadian money? Different governments handle different jobs.',
+ 'description': 'Learn the federal, Alberta and municipal levels of government in Canada and what each does, with a sorting game. Grade 5 Social Studies: Informed Citizenship.',
+ 'teaches': 'Describe the roles of federal, provincial and municipal governments and Indigenous governments.',
+ 'learn_heading': 'Governments share the work',
+ 'learn': [
+  {'title': 'Three levels of government work together', 'body': 'Federal for the whole country, provincial for each province, and municipal for a city or town.', 'visual': steps_vis('Levels', [('Federal', 'Ottawa: the whole country'), ('Provincial', 'Edmonton: Alberta'), ('Municipal', 'Your city or town')], '#1464ed')},
+  {'title': 'Federal: jobs for the whole country', 'body': 'Money, defence, passports, citizenship and mail.'},
+  {'title': 'Alberta and your community', 'body': 'Alberta runs schools, hospitals and highways. Your city or town takes care of garbage, local roads, parks and libraries.'},
+  {'title': 'Indigenous peoples have governments too', 'body': 'First Nations, Métis and Inuit communities have their own leaders and governments, with their own laws and ways of deciding.'}],
+ 'vocab': [['Government', 'The people and groups that make rules and decisions for a community.'], ['Federal', 'About the whole country.'], ['Provincial', 'About one province.'], ['Municipal', 'About a city, town or county.', 'myoo-NIS-ih-pul'], ['Mayor', 'The leader of a city or town council.'], ['MLA', 'Member of the Legislative Assembly: a person elected to represent you in Alberta’s government.']],
+ 'quick_check': [mc('Who runs schools in Alberta?', ['The province', 'The federal government', 'Nobody'], 0, 'Education is a provincial job.', {1: 'Ottawa does not run Alberta’s schools.', 2: 'Someone does the job.'})],
+ 'explore': {'heading': 'Who decides?', 'text': 'Ten jobs. Sort each into federal, Alberta or your city or town.', 'type': 'interactive', 'name': 'who-decides', 'title': 'Who decides?', 'height': 560, 'description': 'A sorting game with a reason for every answer.'},
+ 'examples': [{'title': 'Look closer: a broken swing at the park', 'steps': ['Parks are local, so the city or town fixes the swing.', 'You can call the city or tell your councillor.', 'If it was a highway pothole, you would tell Alberta. For a passport, Ottawa.']}],
+ 'misconception': {'claim': '“One government does everything.”', 'why': 'Jobs are shared. Knowing who is responsible helps you ask the right people for change.'},
+ 'practice': [
+  mc('Who is in charge of passports?', ['Federal government', 'Your city', 'Your school'], 0, 'Passports are federal.', {1: 'Cities do not issue passports.', 2: 'Schools do not issue passports.'}),
+  mc('Who plows your street?', ['City or town', 'Federal', 'None'], 0, 'Local streets are a city job.', {1: 'Ottawa does not plow your street.', 2: 'Someone plows them.'}),
+  mc('Who runs hospitals?', ['The province', 'Your town', 'The mail'], 0, 'Health care is provincial.', {1: 'Towns do not run hospitals.', 2: 'The mail is separate.'}),
+  mc('What is an MLA?', ['A person elected to speak for you in Alberta’s government', 'A kind of mail', 'The Prime Minister'], 0, 'MLA means Member of the Legislative Assembly.', {1: 'It is not mail.', 2: 'The Prime Minister leads the federal government.'}),
+  mc('Which government looks after the library?', ['City or town', 'Federal', 'Provincial highways'], 0, 'Libraries are usually municipal.', {1: 'Libraries are local.', 2: 'Highways are not libraries.'}),
+  mc('Think harder: why share jobs among governments?', ['People closer to a problem can understand it best', 'To make it harder', 'Because Ottawa is far away'], 0, 'Local people know local needs.', {1: 'The goal is better decisions.', 2: 'Distance is only part of it.'})],
+ 'connections': {'real_world': 'The next time you see a pothole, a park sign or a school bus, ask: which government is responsible?', 'think': 'Who is your MLA? Who is your mayor? Find out.'},
+ 'activities': [ref('Parliament of Canada', 'Parliament of Canada: For kids', 'https://learn.parl.ca/', 'How Parliament works, for students.'), ref('Legislative Assembly of Alberta', 'Alberta Legislature for students', 'https://www.assembly.ab.ca/visit-learn/education', 'Learn about Alberta’s legislature.')],
+ 'challenge': {'title': 'Find your leaders', 'text': 'Find the names of your mayor, MLA and Member of Parliament. Draw a poster showing who does what.'},
+ 'grownups': 'This lesson explains the levels of government. Try looking up your MLA and mayor together.'})
+L.append({'slug': 'speaking-up', 'path': U + 'speaking-up.html', 'card': A + 'cards/speaking-up.svg',
+ 'title': 'Speaking Up: How Citizens Make a Difference', 'seo_title': 'How Can Students Speak Up? Write a Letter to Make a Difference (Grade 5)',
+ 'intro': 'You do not have to wait until you are 18 to make a difference. Learn ways citizens speak up, and write a clear, polite letter.',
+ 'description': 'How can students speak up about issues? Learn ways citizens take part and build a letter to a leader. Grade 5 Social Studies: Informed Citizenship.',
+ 'teaches': 'Describe ways citizens take part and write a persuasive letter about a community issue.',
+ 'learn_heading': 'Making a difference',
+ 'learn': [
+  {'title': 'Citizens take part in many ways', 'body': 'They vote, volunteer, write letters, sign petitions, join groups and talk to leaders.', 'visual': cards_vis('Ways to take part', [('Vote', 'Adults choose leaders'), ('Write', 'A letter to a leader'), ('Volunteer', 'Help in your community'), ('Petition', 'Many names, one request')], '#7c3aed')},
+  {'title': 'Pick one clear issue', 'body': 'A small, clear problem is easier to fix: “a crosswalk near our school” is better than “make everything safe”.'},
+  {'title': 'Use a fact, make an ask', 'body': 'Say what the problem is with one fact. Then ask for one clear thing. Be polite.'},
+  {'title': 'Send it to the right government', 'body': 'Use what you learned about levels of government to pick who to write to.'}],
+ 'vocab': [['Citizen', 'A person who belongs to a community or country.'], ['Petition', 'A list of names asking for a change.', 'puh-TISH-un'], ['Volunteer', 'To help without being paid.'], ['Persuade', 'To help someone agree with you.'], ['Councillor', 'A person elected to a city or town council.'], ['Issue', 'A problem or topic people care about.']],
+ 'quick_check': [mc('What makes a letter strong?', ['A clear fact and a clear ask', 'Being rude', 'A very long story'], 0, 'Facts plus a polite, clear request.', {1: 'Rudeness gets ignored.', 2: 'Short and clear works better.'})],
+ 'explore': {'heading': 'Build your letter', 'text': 'Pick an issue, add a fact and an ask, and watch your letter appear. You can print it.', 'type': 'interactive', 'name': 'speak-up', 'title': 'Letter builder', 'height': 560, 'description': 'Nothing is sent anywhere. Your letter stays on your screen.'},
+ 'examples': [{'title': 'Look closer: a good ask', 'steps': ['Weak: “Do something about the street.”', 'Strong: “Please add a crosswalk with a flashing light near our school.”', 'The strong one says exactly what you want.']}],
+ 'misconception': {'claim': '“Kids cannot change anything.”', 'why': 'Children have helped change playgrounds, school rules and bike paths by speaking up politely with facts.'},
+ 'practice': [
+  mc('What is a petition?', ['A list of names asking for a change', 'A kind of tax', 'A song'], 0, 'Many people sign to show support.', {1: 'A tax is money for government.', 2: 'A petition is not music.'}),
+  mc('Which is a clear ask?', ['Please plant five trees along the path.', 'Fix everything.', 'You are bad at this.'], 0, 'Specific and polite.', {1: 'Too vague.', 2: 'Rude.'}),
+  mc('Who fixes a local park?', ['The city or town', 'Ottawa', 'Nobody'], 0, 'Parks are municipal.', {1: 'Parks are local.', 2: 'Someone is responsible.'}),
+  mc('Why include a fact?', ['It shows the problem is real', 'To make it longer', 'To impress'], 0, 'Facts persuade.', {1: 'Short and clear is better.', 2: 'Facts are for proof.'}),
+  mc('How should you end a letter?', ['Thank the reader and sign your name', 'With a threat', 'No ending'], 0, 'Polite and clear.', {1: 'Threats do not help.', 2: 'A good ending is polite.'}),
+  mc('Think harder: when might speaking up take time?', ['Governments make decisions slowly and need many voices', 'It always works at once', 'It never works'], 0, 'Change often takes time and many people.', {1: 'Change often takes time.', 2: 'People have changed rules this way.'})],
+ 'connections': {'real_world': 'Cities invite residents to speak at council meetings. Students in Alberta have helped decide playgrounds, bike paths and school rules.', 'think': 'What issue in your community matters to you? Who could help fix it?'},
+ 'activities': [ref('Parliament of Canada', 'Contact an MP or MLA', 'https://learn.parl.ca/', 'Find out how citizens contact their representatives.'), ref('Elections Canada', 'Elections Canada for youth', 'https://www.elections.ca/content.aspx?section=ed&document=index&lang=e', 'How elections work.')],
+ 'challenge': {'title': 'Send it (with a grown-up)', 'text': 'With a parent or teacher, send your letter to a real leader. Keep a note of the date and watch for a reply.'},
+ 'grownups': 'This lesson helps your child write a polite, clear letter. Offer to help send it to a real leader.'})
+hub_review = [mc('Which is an opinion?', ['Skating is fun', 'Alberta has a capital', 'There are 12 months'], 0, '“Fun” is a feeling.', {1: 'It can be checked.', 2: 'It can be counted.'}),
+ mc('Which question helps check a source?', ['Who wrote it?', 'What colour is it?', 'How long is it?'], 0, 'Author, date, evidence, goal.', {1: 'Colour is not a check.', 2: 'Length is not a check.'}),
+ mc('Who prints money and issues passports?', ['Federal government', 'City', 'School'], 0, 'Those are federal jobs.', {1: 'Not a city job.', 2: 'Schools do not.'}),
+ mc('Who plows local streets?', ['City or town', 'Federal', 'Nobody'], 0, 'A municipal job.', {1: 'Ottawa does not.', 2: 'Someone does.'}),
+ mc('What is a petition?', ['A list of names asking for a change', 'A fact', 'A tax'], 0, 'A way to show support.', {1: 'Not a fact.', 2: 'Not a tax.'}),
+ mc('What is a good sign a story is reliable?', ['Named author, date and evidence', 'Shouting headline', 'No sources'], 0, 'Those show care.', {1: 'Shouting is a warning.', 2: 'No sources is a warning.'}),
+ mc('What does an MLA do?', ['Speaks for you in Alberta’s government', 'Plows streets', 'Prints money'], 0, 'MLAs sit in Alberta’s Legislature.', {1: 'City job.', 2: 'Federal job.'}),
+ mc('Which is a clear ask?', ['Please add a crosswalk near our school.', 'Do something.', 'Fix it all.'], 0, 'Clear and specific.', {1: 'Too vague.', 2: 'Too vague.'})]
+unit = {'id': 'informed-citizenship', 'subject': 'social', 'title': 'Informed Citizenship', 'path': U + 'index.html', 'symbol': '✓', 'mark': 'blue', 'accent': '#1464ed', 'art': A + 'hero.svg',
+ 'description': 'Grade 5 Informed Citizenship: fact and opinion, trustworthy news and current events, levels of government, and how students can speak up. Games and a letter builder.',
+ 'intro': 'Citizens ask questions, check facts and speak up. Learn how to tell fact from opinion, find trustworthy news, know who is in charge of what, and write a letter that gets noticed.',
+ 'goals': ['I can tell a fact from an opinion.', 'I can check whether a news source is reliable.', 'I can name what the federal, Alberta and local governments do.', 'I can explain ways citizens take part.', 'I can write a clear, polite letter about an issue.'],
+ 'keywords': ['informed citizenship', 'current events', 'fact or opinion', 'levels of government', 'Alberta Grade 5 Social Studies'],
+ 'lesson_groups': [{'title': 'Think like a citizen', 'text': 'Facts, opinions and news.', 'lessons': ['facts-and-opinions', 'current-events']}, {'title': 'Take part', 'text': 'Who is in charge, and how to speak up.', 'lessons': ['who-is-in-charge', 'speaking-up']}],
+ 'centrepiece': {'kicker': 'Try it', 'nav': 'News lab', 'heading': 'The News Lab', 'text': 'Sort facts from opinions, then play detective and check whether a story can be trusted.', 'name': 'news-lab', 'title': 'News lab', 'height': 560},
+ 'hub_review': hub_review,
+ 'challenge': {'title': 'Class news report', 'text': 'Make a short news report for your class on a story from a kids’ news site.', 'steps': ['Pick a story from a kids’ news site.', 'Find the facts and mark any opinions.', 'Check the source with the four questions.', 'Decide which level of government it is about.', 'Present it in under two minutes.']},
+ 'activities': [pdf('Current events assignment', 'Current%20Events%20Assignment.pdf', 'Follow one news story and report on it.')] + KIDNEWS,
+ 'helping': {'parents': 'Read a kids’ news story together. Ask: Who wrote it? Can we check it? Dinner-table question: what is one thing you would ask our mayor to change?', 'teachers': 'Builds media and civic literacy. The old Current Events page is kept (adult news sites replaced with kid-safe ones). Classroom idea: a weekly current events circle.'},
+ 'curriculum_note': 'Built from the old Current Events page and aligned with informed citizenship goals in Alberta’s Social Studies.', 'lessons': L}
+(ROOT / 'content/units/informed-citizenship.json').write_text(json.dumps(unit, ensure_ascii=False, indent=1)); print(len(L))

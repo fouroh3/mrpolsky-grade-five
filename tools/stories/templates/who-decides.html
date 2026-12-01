@@ -1,0 +1,36 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who Decides?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}
+.pane{overflow-y:auto}
+.card{font:800 clamp(17px,4.2vw,22px)/1.25 Manrope,sans-serif;padding:16px;border-radius:14px;background:var(--soft);margin:6px 0;min-height:76px;display:grid;align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three .btn{min-height:64px;line-height:1.15;padding:6px}.three small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tally{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.tally span{padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;background:var(--soft)}
+@media(max-width:420px){.three{grid-template-columns:1fr}.three .btn{min-height:50px}}
+</style></head><body><div class="app">
+<div class="top"><h1>Who decides?</h1><p class="hint">Federal, Alberta or your town or city?</p></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var L=['Federal','Alberta','City or town'];
+var Q=[
+['Making passports and deciding who can become a citizen',0,'Passports and citizenship are for the whole country, so Parliament in Ottawa decides.'],
+['Running your school system and what is taught',1,'In Canada, each province decides about schools.'],
+['Picking up garbage and recycling on your street',2,'Local services like garbage pickup are run by your city or town.'],
+['Printing money and defending the country',0,'The money (the Bank of Canada) and the Canadian Armed Forces are federal.'],
+['Building and fixing the big highways',1,'Provinces look after highways. Cities fix local streets.'],
+['Running your public library and local parks',2,'Libraries and parks are usually run by cities and towns.'],
+['Running hospitals and the health system',1,'Provinces run health care, with money support from the federal government.'],
+['Delivering mail across the country',0,'Canada Post is a federal service.'],
+['Snow clearing on your street',2,'Your city or town plows local streets.'],
+['Making laws about the environment in Alberta’s parks',1,'Provincial parks belong to the province.']];
+var i=0,sc=0,t=[0,0,0];
+function go(){if(i>=Q.length){$('pane').innerHTML='<div class="card">You sorted '+sc+' of '+Q.length+' correctly</div><div class="tally">'+L.map(function(l,k){return '<span>'+l+': '+t[k]+'</span>'}).join('')+'</div><p>Governments share the work. <b>Federal</b>: the whole country. <b>Alberta</b>: schools, health, highways. <b>City or town</b>: local streets, parks, libraries. First Nations, Métis and Inuit communities have their own governments too.</p><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;sc=0;t=[0,0,0];go()};return}
+ var q=Q[i];$('pane').innerHTML='<div class="meter"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="card">'+q[0]+'</div><div class="three">'+L.map(function(l,k){return '<button class="btn" data-a="'+k+'">'+l+'<small>'+['Ottawa','Edmonton','Your community'][k]+'</small></button>'}).join('')+'</div><div id="fb" role="status"></div>';
+ $('pane').querySelectorAll('.three button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.a===q[1];if(ok){sc++;t[q[1]]++}$('pane').querySelectorAll('.three button').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'It is '+L[q[1]]+'.')+'</b> '+q[2]+'</div><button class="btn pri" style="margin-top:8px" id="nx">Next</button>';$('nx').onclick=function(){i++;go()};$('nx').focus()}})}
+go();
+})();
+</script></body></html>
