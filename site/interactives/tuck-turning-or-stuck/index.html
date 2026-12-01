@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Turning or stuck</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.scene{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px;align-items:center}
+.pic{background:linear-gradient(180deg,#8ec5ea,#cfe9f7);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
+html.dark .pic{background:linear-gradient(180deg,#27406a,#3a5a86)}
+svg#pic{display:block;width:100%;height:auto}
+#rot{transform-origin:100px 80px}
+#rot.go{animation:spin 3s linear infinite}
+#rot.wob{animation:wob .5s 2}
+@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.item{font-size:19px;font-weight:800;line-height:1.3;padding:14px;min-height:90px;display:flex;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .btn{min-height:56px;font-size:16px}
+.two .btn.t{background:var(--accent)}
+.two .btn.s{background:var(--c2);border-color:var(--c2);color:#fff}
+html.dark .two .btn.s{color:#2a1210}
+.two .btn:disabled{opacity:.5}
+@media (max-width:520px){.scene{grid-template-columns:1fr}.pic{max-width:240px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · the wheel</span><h1>Turning or stuck?</h1><p class="sub">Sort what keeps going around from what is stuck in the mud.</p></div><button class="ghost" id="reset" type="button">Play again</button></div>
+
+<div class="row"><div class="meter grow" aria-hidden="true"><i id="bar" style="width:0%"></i></div><b id="count" style="font-size:12.5px">1 of 10</b></div>
+<div class="main">
+ <div class="scene">
+  <div class="pic" aria-hidden="true"><svg id="pic" viewBox="0 0 200 160"><rect y="104" width="200" height="56" fill="#2b6ca3" opacity=".55"/><g id="rot"><circle cx="100" cy="80" r="52" fill="none" stroke="#fff" stroke-width="5"/><line x1="100" y1="28" x2="100" y2="132" stroke="#fff" stroke-width="3"/><line x1="48" y1="80" x2="152" y2="80" stroke="#fff" stroke-width="3"/><line x1="63" y1="43" x2="137" y2="117" stroke="#fff" stroke-width="2"/><line x1="137" y1="43" x2="63" y2="117" stroke="#fff" stroke-width="2"/><circle cx="100" cy="80" r="8" fill="#ffd166"/><circle cx="100" cy="28" r="7" fill="#c2492f"/><circle cx="152" cy="80" r="7" fill="#1f7a55"/><circle cx="100" cy="132" r="7" fill="#c2492f"/><circle cx="48" cy="80" r="7" fill="#1f7a55"/></g></svg></div>
+  <div class="card item" id="item" aria-live="polite"></div>
+ </div>
+ <div class="two"><button class="btn t" id="bt" type="button">Turning ↻</button><button class="btn s" id="bs" type="button">Stuck ✕</button></div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Does it keep turning like a wheel, or is it stuck? Tap a button (or press T or S).</div>
+ <div class="row"><button class="btn" id="next" type="button" hidden>Next card</button></div>
+</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var D=[
+ {t:'The water in a pond',turn:1,why:'Water rises, forms clouds, falls as rain and returns. The pond looks the same, but the water keeps moving.'},
+ {t:'A rowboat stuck in thick mud',turn:0,why:'The water around it moves on, but the boat does not. It cannot go with the flow.'},
+ {t:'The four seasons',turn:1,why:'Spring, summer, autumn and winter follow each other, and then it starts again.'},
+ {t:'A photograph of a pond',turn:0,why:'A photo freezes one moment. The real pond changes, but the picture stays exactly the same.'},
+ {t:'A tree dropping seeds that become new trees',turn:1,why:'Seeds grow into trees that make more seeds. Endings feed beginnings.'},
+ {t:'A clock with a dead battery',turn:0,why:'Time keeps going, but the clock stays stuck at one moment.'},
+ {t:'Day turning into night and back into day',turn:1,why:'Earth keeps spinning, so day follows night follows day.'},
+ {t:'A Ferris wheel with a broken motor',turn:0,why:'It cannot turn until the motor is fixed. It is stuck.'},
+ {t:'A baby growing into an adult, then a parent',turn:1,why:'Each generation grows up and the next one begins. This is a life cycle.'},
+ {t:'A toy robot with no power',turn:0,why:'Without power it cannot move. It is stuck until it has a new battery.'}
+];
+var order,i,score,busy;
+function start(){order=shuffle(D);i=0;score=0;load();}
+function load(){
+  var d=order[i];busy=false;$('#count').textContent=(i+1)+' of 10';$('#bar').style.width=(i/10*100)+'%';
+  $('#item').textContent=d.t;$('#bt').disabled=false;$('#bs').disabled=false;$('#next').hidden=true;
+  $('#rot').setAttribute('class','');
+  setFb($('#fb'),'Does it keep turning like a wheel, or is it stuck? Tap a button (or press T or S).');
+}
+function answer(turn){
+  if(busy)return;busy=true;var d=order[i],right=(turn===d.turn);
+  $('#bt').disabled=true;$('#bs').disabled=true;
+  if(right)score++;
+  $('#rot').setAttribute('class',d.turn?'go':'wob');
+  setFb($('#fb'),'<b>'+(right?'Yes!':'Look again.')+' '+(d.turn?'Turning.':'Stuck.')+'</b> '+esc(d.why),right?'ok':'no');say((right?'Correct. ':'Not quite. ')+(d.turn?'Turning.':'Stuck.'));
+  var nx=$('#next');nx.hidden=false;nx.textContent=i<9?'Next card':'See my score';nx.focus();
+}
+$('#bt').addEventListener('click',function(){answer(1);});$('#bs').addEventListener('click',function(){answer(0);});
+document.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='BUTTON'&&e.key!=='t'&&e.key!=='s')return;if(e.key==='t'||e.key==='T')answer(1);if(e.key==='s'||e.key==='S')answer(0);});
+$('#next').addEventListener('click',function(){
+  if(i<9){i++;load();return;}
+  $('#bar').style.width='100%';$('#count').textContent='Done';
+  var best=Math.max(store.get('tuck-stuck-best',0),score);store.set('tuck-stuck-best',best);
+  $('#item').innerHTML='<div style="width:100%;text-align:center"><div style="font-size:34px;font-weight:800">'+score+' of 10</div><div style="font-size:14px;font-weight:600">Best: '+best+'.</div></div>';
+  $('#bt').disabled=true;$('#bs').disabled=true;$('#next').hidden=true;$('#rot').setAttribute('class','go');
+  setFb($('#fb'),'A wheel that keeps turning is how nature works. Things that are stuck stay the same while the world moves on. Play again for a new order.','ok');
+});
+$('#reset').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>

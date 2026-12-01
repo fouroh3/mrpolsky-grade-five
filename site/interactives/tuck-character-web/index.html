@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Character web</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.tabs{max-width:360px}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tok{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tok .opt{flex-direction:column;justify-content:center;text-align:center;min-height:56px;gap:2px;padding:6px}
+.dot{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px}
+.clue{font-size:17px;font-weight:650;padding:12px 14px;min-height:76px}
+svg#web{width:100%;height:auto;max-height:300px;display:block}
+.nd{cursor:pointer}
+.nd circle{stroke:var(--card);stroke-width:3}
+.nd text{font-family:inherit;font-weight:800;font-size:12px;fill:var(--ink);pointer-events:none}
+.nd:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.ed{stroke:var(--line);stroke-width:3}
+.ed.on{stroke:var(--accent);stroke-width:5}
+.edl{paint-order:stroke;stroke:var(--page);stroke-width:4px;font-size:10px;font-weight:700;fill:var(--muted);text-anchor:middle;opacity:0}
+.edl.on{opacity:1;fill:var(--ink)}
+.profile{padding:9px 12px;font-size:14px}
+.profile b.n{font-size:16px}
+@media (max-width:520px){.tok{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · characters</span><h1>Character web</h1><p class="sub">Match each clue to a character, then explore how they connect.</p></div><button class="ghost" id="reset" type="button">Play again</button></div>
+
+<div class="tabs" role="tablist" aria-label="Choose a game"><button class="tab" id="tA" role="tab" type="button" aria-selected="true">Who am I?</button><button class="tab" id="tB" role="tab" type="button" aria-selected="false">The web</button></div>
+<div class="pane" id="pA">
+ <div class="row"><div class="meter grow" aria-hidden="true"><i id="bar" style="width:0%"></i></div><b id="count" style="font-size:12.5px">Clue 1 of 8</b></div>
+ <div class="card clue" id="clue"></div>
+ <div class="tok" id="tok" role="group" aria-label="Pick the character"></div>
+ <div class="fb" id="fbA" role="status" aria-live="polite">Read the clue, then tap the character it describes.</div>
+ <div class="row"><button class="btn" id="next" type="button" hidden>Next clue</button></div>
+</div>
+<div class="pane" id="pB" hidden>
+ <svg id="web" viewBox="0 0 520 300" role="group" aria-label="A web of six characters. Tap a character to see how they connect."></svg>
+ <div class="card profile" id="prof" aria-live="polite">Tap a character to light up their connections.</div>
+</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var CH=[
+ {k:'winnie',n:'Winnie',c:'#1f7a55',x:260,y:44,bio:'Winnie Foster is ten and lives in a cottage next to the wood. She feels shut in and wants a real adventure.'},
+ {k:'mae',n:'Mae',c:'#c2492f',x:60,y:120,bio:'Mae Tuck is a mother who rides to the wood every ten years to meet her sons. She is warm, practical and brave.'},
+ {k:'angus',n:'Angus',c:'#2563c5',x:60,y:250,bio:'Angus Tuck is Mae\'s husband. He is gentle and thoughtful, and he takes Winnie out in a rowboat to explain a big idea.'},
+ {k:'miles',n:'Miles',c:'#b7791f',x:460,y:250,bio:'Miles is the older Tuck son. He is quiet and steady, and he once had a wife and two children.'},
+ {k:'jesse',n:'Jesse',c:'#7c4dbd',x:460,y:120,bio:'Jesse is the younger Tuck son. He looks seventeen, and he is the boy Winnie meets by the tree in the wood.'},
+ {k:'stranger',n:'Stranger',c:'#b59a10',x:260,y:262,bio:'The man in the yellow suit has no name. He follows a clue about the Tucks and wants something from the wood.'}
+];
+var ED=[
+ ['mae','angus','married'],['mae','miles','mother and son'],['mae','jesse','mother and son'],['angus','miles','father and son'],['angus','jesse','father and son'],['miles','jesse','brothers'],
+ ['winnie','jesse','meet in the wood'],['winnie','angus','talk in the rowboat'],['stranger','winnie','wants her family\'s wood'],['stranger','mae','follows her tune']
+];
+var CL=[
+ {a:'winnie',t:'I am ten, and I feel shut in. I want a real adventure.',w:'Winnie wants freedom and adventure. She is the girl we follow through the book.'},
+ {a:'angus',t:'I take a girl out in a rowboat to explain that life is like a wheel.',w:'Angus Tuck explains the wheel to Winnie in the rowboat.'},
+ {a:'stranger',t:'I wear a bright yellow suit, and nobody ever tells you my name.',w:'The man in the yellow suit is never named.'},
+ {a:'jesse',t:'I look seventeen. I was sitting against a tree in the wood when a girl walked in.',w:'Jesse is the boy by the tree who first meets Winnie.'},
+ {a:'miles',t:'I once had a wife and two children.',w:'Miles had a family of his own before.'},
+ {a:'mae',t:'Every ten years I ride to the wood to meet my two sons.',w:'Mae sets out for the wood to meet Miles and Jesse.'},
+ {a:'stranger',t:'I will tell the Fosters where their daughter is, but only if they give me their wood.',w:'The stranger bargains with the Fosters. He wants the wood.'},
+ {a:'angus',t:'I am Mae\'s husband, and Miles and Jesse are my sons.',w:'Angus is the father of the Tuck family.'}
+];
+var by={};CH.forEach(function(c){by[c.k]=c;});
+var order,i,score;
+function startA(){order=shuffle(CL);i=0;score=0;loadA();}
+function loadA(){
+  var c=order[i];$('#count').textContent='Clue '+(i+1)+' of 8';$('#bar').style.width=(i/8*100)+'%';
+  $('#clue').textContent='“'+c.t+'”';
+  var t=$('#tok');t.innerHTML='';
+  CH.forEach(function(ch){
+    var b=el('button',{type:'button',class:'opt'},[el('span',{class:'dot',text:ch.n[0],style:'background:'+ch.c}),el('span',{text:ch.n})]);
+    b.addEventListener('click',function(){
+      $$('#tok .opt').forEach(function(x){x.disabled=true;});
+      var right=ch.k===c.a;b.classList.add(right?'ok':'no');if(right)score++;else $$('#tok .opt')[CH.findIndex(function(z){return z.k===c.a;})].classList.add('ok');
+      setFb($('#fbA'),'<b>'+(right?'Yes, '+esc(by[c.a].n)+'.':'This one is '+esc(by[c.a].n)+'.')+'</b> '+esc(c.w),right?'ok':'no');say(right?'Correct.':'Not quite.');
+      var nx=$('#next');nx.hidden=false;nx.textContent=i<7?'Next clue':'See my score';nx.focus();
+    });
+    t.appendChild(b);
+  });
+  $('#next').hidden=true;setFb($('#fbA'),'Read the clue, then tap the character it describes.');
+}
+$('#next').addEventListener('click',function(){
+  if(i<7){i++;loadA();return;}
+  $('#bar').style.width='100%';$('#count').textContent='Done';
+  var best=Math.max(store.get('tuck-web-best',0),score);store.set('tuck-web-best',best);
+  $('#clue').innerHTML='<div style="text-align:center"><div style="font-size:32px;font-weight:800">'+score+' of 8</div><div style="font-size:14px;font-weight:600">Best: '+best+'. Try the web to see how they connect.</div></div>';
+  $('#tok').innerHTML='';$('#next').hidden=true;setFb($('#fbA'),'Characters are shown by what they say and do. Play again for a new order.','ok');
+});
+function drawWeb(){
+  var s=$('#web'),h='';
+  ED.forEach(function(e,k){var a=by[e[0]],b=by[e[1]];h+='<line class="ed" data-e="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>';});
+  ED.forEach(function(e,k){var a=by[e[0]],b=by[e[1]];h+='<text class="edl" data-l="'+k+'" x="'+((a.x+b.x)/2)+'" y="'+((a.y+b.y)/2-4)+'">'+esc(e[2])+'</text>';});
+  CH.forEach(function(c){h+='<g class="nd" tabindex="0" role="button" aria-label="'+esc(c.n)+'" data-k="'+c.k+'"><circle cx="'+c.x+'" cy="'+c.y+'" r="30" fill="'+c.c+'" fill-opacity=".9"/><text x="'+c.x+'" y="'+(c.y+4)+'" text-anchor="middle" style="fill:#fff">'+esc(c.n)+'</text></g>';});
+  s.innerHTML=h;
+  $$('#web .nd').forEach(function(g){var act=function(ev){if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();pick(g.getAttribute('data-k'));};g.addEventListener('click',act);g.addEventListener('keydown',act);});
+}
+function pick(k){
+  $$('#web .ed').forEach(function(l){l.classList.remove('on');});$$('#web .edl').forEach(function(l){l.classList.remove('on');});
+  var c=by[k],list=[];
+  ED.forEach(function(e,n){if(e[0]===k||e[1]===k){$('#web .ed[data-e="'+n+'"]').classList.add('on');$('#web .edl[data-l="'+n+'"]').classList.add('on');list.push(by[e[0]===k?e[1]:e[0]].n+' ('+e[2]+')');}});
+  $('#prof').innerHTML='<b class="n">'+esc(c.n)+'</b><br>'+esc(c.bio)+'<br><b>Connected to:</b> '+esc(list.join(', '));
+  say(c.n+'. '+c.bio);
+}
+function tab(a){$('#tA').setAttribute('aria-selected',a?'true':'false');$('#tB').setAttribute('aria-selected',a?'false':'true');$('#pA').hidden=!a;$('#pB').hidden=a;$('#reset').hidden=!a;}
+$('#tA').addEventListener('click',function(){tab(true);});$('#tB').addEventListener('click',function(){tab(false);});
+$('#reset').addEventListener('click',startA);
+drawWeb();startA();
+
+})();
+</script>
+</body>
+</html>
