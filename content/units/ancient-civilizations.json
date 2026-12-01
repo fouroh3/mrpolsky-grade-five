@@ -412,7 +412,7 @@
     "text": "Drag along the timeline and tap a civilization to learn about it. Then use the \"How many years between?\" tool to compare two dates.",
     "type": "interactive",
     "name": "civilization-timeline",
-    "title": "Timeline of ancient civilizations",
+    "title": "BCE and CE timeline",
     "height": 560,
     "description": "Zoom and drag to explore. Civilizations and empires are shown in different colours.",
     "query": "focus=bce"
@@ -902,7 +902,11 @@
     "title": "Your own time capsule",
     "text": "Choose five objects from your home that would teach someone in 3000 CE about your life. For each, write a museum label: what it is, and what it shows. Which of your objects are primary sources?"
    },
-   "grownups": "This lesson is about how we know the past: primary vs. secondary sources and the experts who study them. Look at an old family photo together and ask: \"What does this tell us? What doesn't it tell us?\""
+   "grownups": "This lesson is about how we know the past: primary vs. secondary sources and the experts who study them. Look at an old family photo together and ask: \"What does this tell us? What doesn't it tell us?\"",
+   "write_prompt": {
+    "q": "Why do historians like to use more than one source?",
+    "strong": "one source shows only one point of view; a primary source (made at the time) plus a secondary source (made later) can be compared; the sources may agree or disagree, which helps find what is most likely true."
+   }
   },
   {
    "slug": "rivers-and-coasts",
@@ -1832,7 +1836,7 @@
     "text": "Add irrigation, a shaduf and an ox-drawn plough to the farm. Watch the food surplus grow and see which new jobs and buildings appear.",
     "type": "interactive",
     "name": "market-day",
-    "title": "From Farm to Market simulation",
+    "title": "Farm to town simulation",
     "height": 580,
     "description": "A hands-on simulation. The numbers are pretend, but the steps really happened.",
     "query": "step=farm"
@@ -2090,7 +2094,7 @@
     "text": "Try to get what you need by bartering, then try again with money. Finally, become the tax collector and decide how much tax to collect.",
     "type": "interactive",
     "name": "market-day",
-    "title": "From Farm to Market simulation",
+    "title": "Market day, money and taxes simulation",
     "height": 580,
     "description": "Choose a step at the top: barter, money or taxes.",
     "query": "step=barter"
@@ -2628,7 +2632,7 @@
     "text": "Sort real rulers by how they claimed power, and discover why people followed them.",
     "type": "interactive",
     "name": "power-pyramid",
-    "title": "Who Had the Power?",
+    "title": "Rulers and power pyramid",
     "height": 600,
     "description": "Tap a card to flip it. Drag or tap to sort.",
     "query": "mode=rulers"
@@ -2804,7 +2808,11 @@
     "title": "A ruler's report card",
     "text": "Choose one ruler from this unit (a pharaoh, Qin Shi Huang, Augustus or Mansa Musa). Give them a grade for keeping people safe, being fair and helping trade. Use evidence for each grade."
    },
-   "grownups": "This lesson explains authoritarian rule: how ancient rulers claimed power (gods, family, force) and why people followed. Compare it with how Canada chooses leaders by voting."
+   "grownups": "This lesson explains authoritarian rule: how ancient rulers claimed power (gods, family, force) and why people followed. Compare it with how Canada chooses leaders by voting.",
+   "write_prompt": {
+    "q": "Why did people follow ancient rulers? Give two reasons and an example.",
+    "strong": "two of tradition, stability and fear (or the belief that the gods chose the ruler); an example such as the pharaoh as a living god, the Mandate of Heaven or Qin Shi Huang."
+   }
   },
   {
    "slug": "social-classes",
@@ -2896,7 +2904,7 @@
     "text": "Place each group in Egypt's social pyramid. Then tap each level to see what life was like, and compare who had a say in Egypt, Athens and Rome.",
     "type": "interactive",
     "name": "power-pyramid",
-    "title": "Who Had the Power?",
+    "title": "Social class pyramid",
     "height": 600,
     "description": "Drag or tap to place each group. Hints help if you get stuck.",
     "query": "mode=classes"
@@ -3177,7 +3185,7 @@
     "text": "Empires are highlighted. Notice how one empire often rises as another falls. Tap any bar to see why.",
     "type": "interactive",
     "name": "civilization-timeline",
-    "title": "Timeline of ancient civilizations",
+    "title": "Empires timeline",
     "height": 560,
     "description": "Zoom and drag. Tap a bar to learn more.",
     "query": "focus=empires"
