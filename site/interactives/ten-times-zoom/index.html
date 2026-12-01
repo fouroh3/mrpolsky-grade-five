@@ -43,12 +43,14 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 .col[aria-current=true]{opacity:1;background:#1f3c63;transform:translateY(-3px)}
 .col:hover{opacity:1}
 .dot{display:flex;align-items:flex-end;justify-content:center;font:800 26px/1 Manrope,Arial,sans-serif;padding-bottom:6px;color:#fff}
+.col em{display:none;font:700 10px/1 'DM Sans',Arial,sans-serif;font-style:normal;color:var(--muted);min-height:12px}
 .hint{font-size:12px;color:var(--muted);margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){
   .wrap{grid-template-columns:1fr}
   .stage,#scene{min-height:250px}
 }
+@media(max-width:420px){.col span{display:none}.col em{display:block}}
 @media(max-width:520px){
   .col span{font-size:8px;min-height:20px}
   .col b{font-size:17px}
@@ -90,16 +92,16 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 'use strict';
 // Each place: exponent e (value = 10^e). Values are written out as text so nothing is rounded.
 const P = [
-  {e:6, v:'1 000 000', n:'one million', short:'Millions', per:'m', fact:['A cube 1 metre on every side.','Line up a million 1 cm cubes and you get this giant cube. It would hold 1000 litres of water, and a few Grade 5 students could squeeze inside it.']},
-  {e:5, v:'100 000', n:'one hundred thousand', short:'Hundred thou­sands', per:'th', fact:['A slab 1 metre wide, 1 metre long and 10 cm thick.','That is ten of the metre-long rods side by side. Two students could sit on it.']},
-  {e:4, v:'10 000', n:'ten thousand', short:'Ten thou­sands', per:'th', fact:['A rod 1 metre long.','Ten of the litre cubes in a row, as long as a metre stick. Compare it with the student standing beside it.']},
-  {e:3, v:'1000', n:'one thousand', short:'Thou­sands', per:'th', fact:['A cube 10 cm on every side.','It would hold exactly 1 litre of water, the same as a 1 L milk carton.']},
-  {e:2, v:'100', n:'one hundred', short:'Hun­dreds', per:'o', fact:['A flat 10 cm by 10 cm.','About the size of a drink coaster. Ten of the 10 cm rods side by side.']},
-  {e:1, v:'10', n:'ten', short:'Tens', per:'o', fact:['A rod 10 cm long.','About the length of a new crayon. Ten 1 cm cubes in a row.']},
-  {e:0, v:'1', n:'one', short:'Ones', per:'o', fact:['A cube 1 cm on every side.','About as wide as your fingernail. This is the cube we start counting with.']},
-  {e:-1, v:'0.1', n:'one tenth', short:'Tenths', per:'d', fact:['A thin slice: 1 cm by 1 cm, but only 1 mm thick.','Cut the 1 cm cube into 10 equal slices. Each slice is one tenth.']},
-  {e:-2, v:'0.01', n:'one hundredth', short:'Hun­dredths', per:'d', fact:['A thin stick: 1 cm long, 1 mm wide, 1 mm thick.','Cut a tenth slice into 10 sticks. Each stick is one hundredth of the cube.']},
-  {e:-3, v:'0.001', n:'one thousandth', short:'Thou­sandths', per:'d', fact:['A speck 1 mm on every side.','On a ruler, 1 mm is the gap between two of the tiniest marks. It takes a thousand of these to build one 1 cm cube!']},
+  {e:6, ab:'M', v:'1 000 000', n:'one million', short:'Millions', per:'m', fact:['A cube 1 metre on every side.','Line up a million 1 cm cubes and you get this giant cube. It would hold 1000 litres of water, and a few Grade 5 students could squeeze inside it.']},
+  {e:5, ab:'HTh', v:'100 000', n:'one hundred thousand', short:'Hundred thou­sands', per:'th', fact:['A slab 1 metre wide, 1 metre long and 10 cm thick.','That is ten of the metre-long rods side by side. Two students could sit on it.']},
+  {e:4, ab:'TTh', v:'10 000', n:'ten thousand', short:'Ten thou­sands', per:'th', fact:['A rod 1 metre long.','Ten of the litre cubes in a row, as long as a metre stick. Compare it with the student standing beside it.']},
+  {e:3, ab:'Th', v:'1000', n:'one thousand', short:'Thou­sands', per:'th', fact:['A cube 10 cm on every side.','It would hold exactly 1 litre of water, the same as a 1 L milk carton.']},
+  {e:2, ab:'H', v:'100', n:'one hundred', short:'Hun­dreds', per:'o', fact:['A flat 10 cm by 10 cm.','About the size of a drink coaster. Ten of the 10 cm rods side by side.']},
+  {e:1, ab:'T', v:'10', n:'ten', short:'Tens', per:'o', fact:['A rod 10 cm long.','About the length of a new crayon. Ten 1 cm cubes in a row.']},
+  {e:0, ab:'O', v:'1', n:'one', short:'Ones', per:'o', fact:['A cube 1 cm on every side.','About as wide as your fingernail. This is the cube we start counting with.']},
+  {e:-1, ab:'t', v:'0.1', n:'one tenth', short:'Tenths', per:'d', fact:['A thin slice: 1 cm by 1 cm, but only 1 mm thick.','Cut the 1 cm cube into 10 equal slices. Each slice is one tenth.']},
+  {e:-2, ab:'h', v:'0.01', n:'one hundredth', short:'Hun­dredths', per:'d', fact:['A thin stick: 1 cm long, 1 mm wide, 1 mm thick.','Cut a tenth slice into 10 sticks. Each stick is one hundredth of the cube.']},
+  {e:-3, ab:'th', v:'0.001', n:'one thousandth', short:'Thou­sandths', per:'d', fact:['A speck 1 mm on every side.','On a ruler, 1 mm is the gap between two of the tiniest marks. It takes a thousand of these to build one 1 cm cube!']},
 ];
 const COL = {m:['#ddd6fe','#8b5cf6','#6d28d9','#a78bfa'], th:['#bbf7d0','#22c55e','#15803d','#34d399'], o:['#bfdbfe','#3b82f6','#1d4ed8','#60a5fa'], d:['#fbcfe8','#ec4899','#be185d','#f472b6']};
 const byE = e => P.find(p => p.e === e);
@@ -225,7 +227,7 @@ P.forEach((p, i) => {
   if (p.e === -1) { const dt = document.createElement('div'); dt.className = 'dot'; dt.textContent = '.'; dt.setAttribute('aria-hidden', 'true'); chart.appendChild(dt); }
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'col'; b.style.setProperty('--pc', COL[p.per][3]);
-  b.innerHTML = `<span>${p.short}</span><b></b>`;
+  b.innerHTML = `<span>${p.short}</span><em aria-hidden="true">${p.ab}</em><b></b>`;
   b.setAttribute('aria-label', p.short.replace(/­/g, '') + ': ' + p.n);
   b.onclick = () => { stopTour(); go(p.e); };
   b.dataset.e = p.e; chart.appendChild(b);
