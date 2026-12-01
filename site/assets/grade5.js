@@ -103,7 +103,8 @@ $$('[data-quiz]').forEach(sec => {
       fb.textContent = '✓ Correct! ' + item.explain;
       sc.textContent = `Score: ${score}`;
       if (n + 1 < qs.length) { next.hidden = false; next.focus(); }
-      else { fb.textContent += ` You finished with ${score} out of ${qs.length} on the first try.`; again.hidden = false; }
+      else { fb.textContent += ` You finished with ${score} out of ${qs.length} on the first try.`; again.hidden = false;
+        sec.dispatchEvent(new CustomEvent('g5:quiz-done', {bubbles: true, detail: {score, total: qs.length, kind: sec.dataset.quizKind || sec.id}})); }
       delete box.dataset.missed;
     } else {
       btn.classList.add('is-wrong'); btn.disabled = true; box.dataset.missed = '1';
@@ -195,5 +196,277 @@ $$('[data-region-explorer]').forEach(rx => {
   }));
   $$('.region-link', rx).forEach(a => a.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) show(a.dataset.region); }));
   show($('[data-card]:not([hidden])', rx)?.dataset.card);
+});
+})();
+
+/* =====================================================================
+   Learning tools (EXCELLENCE.md): read-aloud, word cards and word wall,
+   progress and badges. Everything stays on this device; nothing is sent.
+   ===================================================================== */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ROOT = document.querySelector('meta[name="site-root"]')?.content || '';
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+               set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } }};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+/* ---------------- Read-aloud ---------------- */
+const synth = window.speechSynthesis;
+const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
+let LEX = {};
+try { LEX = JSON.parse($('#g5-lexicon')?.textContent || '{}'); } catch { /* none */ }
+$$('.word-card[data-say]').forEach(c => { const t = $('dt', c)?.textContent.trim(); if (t && !LEX[t]) LEX[t] = c.dataset.say; });
+const lexKeys = Object.keys(LEX).sort((a, b) => b.length - a.length);
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Spaced thousands (4 075 235) would be read as three numbers, so they are joined for the voice.
+const SPEAK_RE = new RegExp([String.raw`\d{1,3}(?:[   ]\d{3})+`, ...lexKeys.map(k => String.raw`\b${esc(k)}\b`)].join('|'), 'gi');
+function forVoice(str) {   // returns {out, map}: map[i] = index in str for out[i]
+  let out = '', map = [], last = 0;
+  str.replace(SPEAK_RE, (m, ...rest) => {
+    const at = rest[rest.length - 2];
+    for (let i = last; i < at; i++) { out += str[i]; map.push(i); }
+    const key = lexKeys.find(k => k.toLowerCase() === m.toLowerCase());
+    const rep = key ? LEX[key] : m.replace(/[   ]/g, '');
+    for (let i = 0; i < rep.length; i++) { out += rep[i]; map.push(at + Math.min(i, m.length - 1)); }
+    last = at + m.length; return m;
+  });
+  for (let i = last; i < str.length; i++) { out += str[i]; map.push(i); }
+  return {out, map};
+}
+let voice = null;
+function pickVoice() {
+  const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
+  const score = v => (/en[-_]CA/i.test(v.lang) ? 4 : 0) + (/natural|neural|enhanced|premium/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 3 : 0)
+    + (/samantha|ava|allison|jenny|aria|serena|karen|moira|tessa/i.test(v.name) ? 2 : 0) + (/en[-_](US|GB)/i.test(v.lang) ? 1 : 0) - (/novelty|whisper|zarvox|bells|bad news|jester|cellos|organ|bubbles|boing|trinoids|albert|fred|junior|ralph/i.test(v.name) ? 20 : 0);
+  voice = vs.sort((a, b) => score(b) - score(a))[0] || null;
+}
+window.G5Learn = {forVoice, sentences};   // for automated checks
+if (canSpeak) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
+
+const SKIP = 'svg,button,script,style,input,select,.idea-visual,.read-btn,[aria-hidden="true"],.visually-hidden,noscript,.word-from,.done-badge';
+function collect(el) {
+  const map = []; let text = '', prevBlock = null;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+  for (let n; (n = w.nextNode());) {
+    const block = n.parentElement.closest('h1,h2,h3,h4,p,li,dt,dd,figcaption,td,th,summary,strong,div');
+    if (text && block !== prevBlock && !/\s$/.test(text)) text += /[.!?:;,]$/.test(text.trim()) ? ' ' : '. ';
+    prevBlock = block;
+    map.push({node: n, start: text.length}); text += n.nodeValue;
+  }
+  return {text, map};
+}
+function rangeAt(map, a, b) {
+  const find = i => { let s = map[0]; for (const m of map) { if (m.start <= i) s = m; else break; } return s; };
+  const s = find(a), t = find(Math.max(a, b - 1));
+  if (!s || !t) return null;
+  const r = document.createRange();
+  try { r.setStart(s.node, Math.min(a - s.start, s.node.length)); r.setEnd(t.node, Math.min(b - t.start, t.node.length)); } catch { return null; }
+  return r;
+}
+function sentences(text) {
+  const out = []; let start = 0; const re = /[.!?]["'”’)\]]*\s+/g; let m;
+  while ((m = re.exec(text))) {
+    const end = m.index + m[0].length;
+    if (end - start > 12 || !out.length) { out.push([start, end]); start = end; }
+  }
+  if (start < text.length) out.push([start, text.length]);
+  return out.filter(([a, b]) => text.slice(a, b).trim());
+}
+const HL = window.CSS && CSS.highlights && window.Highlight;
+function mark(kind, range) { if (!HL) return; if (range) CSS.highlights.set(kind, new Highlight(range)); else CSS.highlights.delete(kind); }
+
+let gen = 0, queue = [], current = null, audio = null, paused = false;
+let rate = store.get('g5-read-rate', 0.95);
+const bar = mk('div', 'g5-reader'); bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Read aloud controls');
+bar.innerHTML = '<span class="g5-reader-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="g5-reader-status">Reading aloud</span>'
+  + '<button type="button" data-r="pause">Pause</button><button type="button" data-r="speed" aria-pressed="false">Slower</button><button type="button" data-r="stop">Stop</button>';
+document.body.append(bar);
+const speedBtn = $('[data-r="speed"]', bar), pauseBtn = $('[data-r="pause"]', bar);
+const syncSpeed = () => { const slow = rate < 0.9; speedBtn.setAttribute('aria-pressed', String(slow)); speedBtn.textContent = slow ? 'Normal speed' : 'Slower'; };
+syncSpeed();
+speedBtn.addEventListener('click', () => { rate = rate < 0.9 ? 0.95 : 0.75; store.set('g5-read-rate', rate); syncSpeed(); if (current) { const q = [current.el, ...queue]; stop(); play(q, current.btn); } });
+pauseBtn.addEventListener('click', () => {
+  paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+  if (audio) paused ? audio.pause() : audio.play(); else paused ? synth.pause() : synth.resume();
+  bar.classList.toggle('is-paused', paused);
+});
+$('[data-r="stop"]', bar).addEventListener('click', () => stop());
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !bar.hidden) stop(); });
+
+function clearMarks() { mark('g5-sentence'); mark('g5-word'); $$('.is-reading').forEach(n => n.classList.remove('is-reading')); $$('.read-btn.is-on').forEach(b => { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); }); }
+function stop() { gen++; queue = []; current = null; paused = false; pauseBtn.textContent = 'Pause'; bar.classList.remove('is-paused');
+  if (canSpeak) synth.cancel(); if (audio) { audio.pause(); audio = null; } clearMarks(); bar.hidden = true; }
+function play(blocks, btn) {
+  stop(); const g = gen; queue = blocks.slice(); bar.hidden = false;
+  if (btn) { btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); }
+  setTimeout(() => next(g, btn), 60);   // Chrome drops speech queued right after cancel()
+}
+function next(g, btn) {
+  if (g !== gen) return;
+  $$('.is-reading').forEach(n => n.classList.remove('is-reading'));
+  const el = queue.shift();
+  if (!el) { stop(); return; }
+  current = {el, btn};
+  el.classList.add('is-reading');
+  const r = el.getBoundingClientRect();
+  if (r.top < 70 || r.top > innerHeight * 0.7) el.scrollIntoView({block: 'center', behavior: reduceMotion ? 'auto' : 'smooth'});
+  const done = () => next(g, btn);
+  if (el.dataset.audio) {
+    audio = new Audio(/^https?:|^\//.test(el.dataset.audio) ? el.dataset.audio : ROOT + el.dataset.audio);
+    audio.playbackRate = rate < 0.9 ? 0.85 : 1;
+    audio.onended = () => { audio = null; done(); }; audio.onerror = () => { audio = null; speakEl(el, g, done); };
+    audio.play().catch(() => { audio = null; speakEl(el, g, done); });
+    return;
+  }
+  speakEl(el, g, done);
+}
+function speakEl(el, g, done) {
+  if (!canSpeak) { done(); return; }
+  if (el.dataset.say && !el.classList.contains('word-card')) return speakChunks([{say: el.dataset.say}], g, done);
+  if (el.dataset.speak) return speakChunks([{say: el.dataset.speak}], g, done);
+  const {text, map} = collect(el);
+  speakChunks(sentences(text).map(([a, b]) => ({a, b, text, map})), g, done);
+}
+function speakChunks(chunks, g, done) {
+  const c = chunks.shift();
+  if (!c || g !== gen) { if (g === gen) done(); return; }
+  let say, idx = null;
+  if (c.say) say = c.say;
+  else { const v = forVoice(c.text.slice(c.a, c.b)); say = v.out; idx = v.map; mark('g5-sentence', rangeAt(c.map, c.a, c.b)); }
+  const u = new SpeechSynthesisUtterance(say);
+  if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-CA';
+  u.rate = rate; u.pitch = 1;
+  if (idx) u.onboundary = ev => {
+    if (ev.name && ev.name !== 'word') return;
+    const i = ev.charIndex, len = ev.charLength || (say.slice(i).match(/^\S+/) || [''])[0].length;
+    if (!len || g !== gen) return;
+    const a = c.a + idx[Math.min(i, idx.length - 1)], b = c.a + idx[Math.min(i + len - 1, idx.length - 1)] + 1;
+    mark('g5-word', rangeAt(c.map, a, b));
+  };
+  u.onend = () => { mark('g5-word'); speakChunks(chunks, g, done); };
+  u.onerror = ev => { if (ev.error !== 'interrupted' && ev.error !== 'canceled') speakChunks(chunks, g, done); };
+  synth.speak(u);
+}
+function readBtn(label, blocksFn, cls = '') {
+  const b = mk('button', 'read-btn ' + cls); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (label) b.append(mk('span', 'read-label', label));
+  b.setAttribute('aria-label', label ? label : 'Listen');
+  b.addEventListener('click', ev => { ev.stopPropagation(); if (b.classList.contains('is-on')) { stop(); return; } play(blocksFn(), b); });
+  return b;
+}
+const hasAudio = canSpeak || $('[data-audio]');
+if (hasAudio) {
+  // Hero: title and intro
+  $$('.topic-heading').forEach(h => { const p = $(':scope > p', h); if (p) { const wrap = mk('div', 'read-hero'); wrap.append(readBtn('Listen', () => [p], 'read-btn-hero')); p.after(wrap); } });
+  // Learn It: read the whole section, or one idea at a time
+  $$('#learn').forEach(sec => {
+    const h = $(':scope > h2', sec);
+    const blocks = () => { const ideas = $$('.idea', sec); return ideas.length ? ideas : [sec]; };
+    if (h) { const wrap = mk('div', 'read-row'); wrap.append(readBtn('Read Learn It to me', blocks, 'read-btn-wide')); h.after(wrap); }
+    $$('.idea', sec).forEach(idea => { const t = $('h3', idea); (t || idea).append(readBtn('', () => [idea], 'read-btn-mini')); $('h3 .read-btn', idea)?.setAttribute('aria-label', 'Listen to “' + (t?.firstChild?.textContent || 'this idea') + '”'); });
+  });
+  // Callouts, misconceptions, region snapshots, challenges, video jobs
+  $$('.context-callout, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
+    el.classList.add('has-read'); el.prepend(readBtn('', () => [el], 'read-btn-mini read-btn-corner'));
+  });
+  // Quizzes: read the question and the choices
+  $$('.quiz-card').forEach(card => {
+    const top = $('.quiz-top', card); if (!top) return;
+    top.append(readBtn('Read it to me', () => {
+      const q = $('.quiz-question', card), choices = $$('.quiz-choices button', card).map((b, i) => `${'ABCDEFG'[i]}: ${b.textContent}.`).join(' ');
+      const fb = $('.quiz-feedback', card).textContent.trim();
+      const n = mk('div'); n.dataset.speak = `${q.textContent} ${choices} ${fb}`.replace(/(\d)[  ](?=\d{3}\b)/g, '$1');
+      card.dataset.speak = n.dataset.speak; return [card];
+    }, 'read-btn-small'));
+  });
+}
+
+/* ---------------- Word cards and word wall ---------------- */
+$$('.word-card').forEach(c => {
+  const term = $('dt', c)?.textContent.trim() || '', meaning = $('dd', c)?.textContent.trim() || '';
+  if (hasAudio) {
+    const b = readBtn('', () => { c.dataset.speak = `${c.dataset.say || term}. ${meaning}`; return [c]; }, 'read-btn-mini word-say');
+    b.setAttribute('aria-label', `Hear “${term}”`); ($('dt', c) || c).append(b);
+  }
+});
+$$('[data-word-wall]').forEach(wall => {
+  const cards = $$('.word-card', wall), input = $('[data-word-filter]', wall), quiz = $('[data-word-quiz]', wall);
+  // Long walls show 12 words first, so the page stays calm.
+  if (cards.length > 12) {
+    cards.slice(12).forEach(c => c.classList.add('is-extra'));
+    const more = mk('button', 'secondary word-more', `Show all ${cards.length} words`); more.type = 'button';
+    more.addEventListener('click', () => { const on = !wall.classList.contains('show-all'); wall.classList.toggle('show-all', on); more.textContent = on ? 'Show fewer words' : `Show all ${cards.length} words`; });
+    $('.word-cards', wall).after(more);
+  }
+  const empty = mk('p', 'muted word-empty', 'No word matches. Try fewer letters.'); empty.hidden = true; $('.word-cards', wall).after(empty);
+  input?.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); let n = 0;
+    wall.classList.toggle('is-filtering', !!q);
+    cards.forEach(c => { const hit = !q || c.textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); empty.hidden = n > 0; });
+  quiz?.addEventListener('click', () => {
+    const on = !wall.classList.contains('is-quiz'); wall.classList.toggle('is-quiz', on); quiz.setAttribute('aria-pressed', String(on));
+    quiz.textContent = on ? 'Show all meanings' : 'Quiz me';
+    cards.forEach(c => { c.classList.remove('is-flipped'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', `${$('dt', c).textContent}: tap to show the meaning`); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+  });
+  cards.forEach(c => {
+    const flip = ev => { if (!wall.classList.contains('is-quiz') || ev.target.closest('a,button')) return; c.classList.toggle('is-flipped'); c.removeAttribute('aria-label'); };
+    c.addEventListener('click', flip); c.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(ev); } });
+  });
+});
+
+/* ---------------- Progress and badges ---------------- */
+const PKEY = 'g5-progress';
+const keyOf = path => path.replace(/index\.html$/, '').replace(/\.html$/, '');
+const here = keyOf(location.pathname);
+const stars = (s, t) => (s / t >= 0.9 ? 3 : s / t >= 0.7 ? 2 : 1);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function burst(at) {
+  if (reduceMotion) return;
+  const box = mk('div', 'g5-burst'); box.setAttribute('aria-hidden', 'true');
+  const colours = ['#f59e0b', '#2563eb', '#16a34a', '#e11d48', '#7c3aed', '#0ea5e9'];
+  for (let i = 0; i < 28; i++) { const s = mk('i'); s.style.setProperty('--x', `${(Math.random() - 0.5) * 320}px`); s.style.setProperty('--y', `${-80 - Math.random() * 180}px`);
+    s.style.setProperty('--r', `${Math.random() * 720 - 360}deg`); s.style.background = colours[i % colours.length]; s.style.animationDelay = `${Math.random() * 120}ms`; box.append(s); }
+  at.append(box); setTimeout(() => box.remove(), 1600);
+}
+document.addEventListener('g5:quiz-done', ev => {
+  const {score, total, kind} = ev.detail, card = $('.quiz-card', ev.target) || ev.target;
+  const n = stars(score, total);
+  $('.quiz-finish', card)?.remove();
+  const fin = mk('div', 'quiz-finish');
+  fin.innerHTML = `<span class="quiz-stars" aria-label="${n} out of 3 stars">${starStr(n)}</span>`;
+  const msg = n === 3 ? 'Amazing! You really know this.' : n === 2 ? 'Nice work! Look back at the ones you missed, then try again.' : 'Good start. Read Learn It again, then have another go.';
+  fin.append(mk('strong', '', msg));
+  if (kind === 'practice' || kind === 'review') {
+    const p = store.get(PKEY, {}), key = here + (kind === 'review' ? '#review' : ''), prev = p[key];
+    if (!prev || score / total >= prev.score / prev.total) p[key] = {score, total, at: Date.now()};
+    store.set(PKEY, p);
+    fin.append(mk('small', '', kind === 'review' ? 'Unit review saved on this device.' : 'Lesson complete! Your progress is saved on this device. Check the unit page to see your badge grow.'));
+  }
+  card.append(fin); burst(fin);
+});
+// Lesson page: show a finished chip in the hero
+(() => { const p = store.get(PKEY, {})[here]; const h = $('.topic-heading');
+  if (p && h) { const chip = mk('span', 'done-chip', `✓ Practice done · best ${p.score}/${p.total} ${starStr(stars(p.score, p.total))}`); $('h1', h)?.after(chip); } })();
+// Hub: ticks on finished lessons, a progress bar and the unit badge
+$$('[data-progress-list]').forEach(list => {
+  const p = store.get(PKEY, {}), seen = new Map();
+  $$('a[href]', list).forEach(a => {
+    let u; try { u = new URL(a.href, location.href); } catch { return; }
+    if (u.origin !== location.origin || u.hash) return;
+    const k = keyOf(u.pathname); if (k === here) return;
+    if (!seen.has(k)) seen.set(k, p[k]);
+    if (p[k]) { a.classList.add('is-done'); if (!$('.done-badge', a)) { const b = mk('span', 'done-badge', '✓'); b.title = `Practice done: ${p[k].score}/${p[k].total}`; a.append(b); } }
+  });
+  const total = seen.size; if (!total) return;
+  const done = [...seen.values()].filter(Boolean).length;
+  const unit = $('h1')?.textContent.trim() || 'this unit';
+  const panel = mk('div', 'progress-panel' + (done === total ? ' is-complete' : ''));
+  panel.innerHTML = `<div class="progress-medal" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M20 4h10l6 18-8 4zM44 4H34l-6 18 8 4z" fill="#60a5fa"/><circle cx="32" cy="40" r="18" fill="${done === total ? '#f59e0b' : '#cbd5e1'}"/><circle cx="32" cy="40" r="13" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M32 31l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#fff"/></svg></div>`
+    + `<div><strong>${done === total ? `Badge earned: ${unit}!` : done ? `You've finished ${done} of ${total} lessons` : `Finish each lesson's practice to earn the ${unit} badge`}</strong>`
+    + `<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Lessons finished"><span style="width:${(done / total) * 100}%"></span></div>`
+    + `<small>Saved on this device only. No login needed.</small></div>`;
+  const h2 = $(':scope > h2', list) || $('h2', list);
+  if (list.matches('nav')) list.before(panel); else if (h2) h2.after(panel); else list.prepend(panel);
 });
 })();

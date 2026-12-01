@@ -2,6 +2,7 @@
 Learn It, Video, Explore, Examples, Guided Practice, Practice, Connections,
 Activities & extra help (only sections with real content are shown)."""
 import json
+import extras
 
 def build(b):
     e, link = b.e, b.link
@@ -40,13 +41,13 @@ def chapter_guide(b, frm, chapters):
     e = b.e
     cards = ''
     for i, c in enumerate(chapters):
-        words = ''.join(f'<div><dt>{e(w)}</dt><dd>{e(m)}</dd></div>' for w, m in c['vocab'])
+        words = ''.join(f'<div class="word-card"><dt>{e(v[0])}</dt><dd>{e(v[1])}</dd></div>' for v in c['vocab'])
         qs = ''.join(f'<li>{e(q)}</li>' for q in c['questions'])
         cards += (f'<details class="chapter-card" id="chapter-{c["n"]}"{" open" if i == 0 else ""}>'
                   f'<summary><b>Chapter {c["n"]}</b><span>{e(c["title"])}</span><small>{len(c["vocab"])} words · {len(c["questions"])} questions</small></summary>'
                   '<div class="chapter-body">'
                   f'<details class="chapter-recap"><summary>Read the chapter first? Then show a short recap</summary><p>{e(c["recap"])}</p></details>'
-                  f'<h4>Words to know</h4><dl class="chapter-vocab">{words}</dl>'
+                  f'<h4>Words to know</h4><dl class="chapter-vocab word-cards">{words}</dl>'
                   f'<h4>Chapter questions</h4><ol class="chapter-questions">{qs}</ol>'
                   '<p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words.</p>'
                   '</div></details>')
@@ -88,20 +89,21 @@ def build_lesson(b, subj, unit, i, l):
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
     secs = [('learn', 'Learn It')]
+    if l.get('quick_check'): secs.append(('check', 'Quick check'))
     if l.get('video'): secs.append(('video', 'Video'))
     if l.get('explore'): secs.append(('explore', 'Explore'))
     if l.get('examples'): secs.append(('examples', 'Examples'))
     if l.get('guided'): secs.append(('guided', 'Guided Practice'))
     if l.get('practice'): secs.append(('practice', 'Practice'))
     if l.get('connections'): secs.append(('connections', 'Connections'))
+    if l.get('challenge'): secs.append(('challenge', 'Go further'))
     if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
-    ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
+    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
-    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd, *_ in l.get("vocab", []))
     parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
-             + (f'<details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details>' if vocab else '')
-             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>']
+             + extras.vocab_list(l.get('vocab'))
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
     parts.append(b.ad(frm, 'early'))
@@ -126,8 +128,10 @@ def build_lesson(b, subj, unit, i, l):
         parts.append(f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                      f'<div class="context-callout"><strong>Where you see it</strong><p>{e(c["real_world"])}</p></div>'
                      + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>')
+    parts.append(extras.challenge(l))
     if l.get('activities'):
         parts.append(b.activities_section(frm, l['activities']))
+    parts.append(extras.grownups(l) + extras.lexicon(unit))
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next lesson">'
@@ -153,6 +157,7 @@ def build_hub(b, subj, unit):
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
     secs.append(('lessons', 'Lessons'))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
+    if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
@@ -175,13 +180,15 @@ def build_hub(b, subj, unit):
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
     parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
              centrepiece(b, frm, unit.get('centrepiece')),
-             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>']
+             f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+             extras.word_wall(unit, L)]
     if unit.get('hub_explore'):
         x = unit['hub_explore']
         parts.append(f'<section id="explore" class="topic-section"><div class="section-kicker">Try it</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>')
     if unit.get('hub_video'):
         parts.append(b.video_section(unit['hub_video']))
     parts.append(b.ad(frm, 'early'))
+    parts.append(extras.lexicon(unit))
     parts.append(b.quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Put the ideas together', 'These questions mix ideas from every lesson in the unit.'))
     if unit.get('challenge'):
         ch = unit['challenge']
