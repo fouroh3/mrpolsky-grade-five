@@ -319,7 +319,7 @@ def build_region_lesson(unit, i, l):
             f'{activities_section(frm, l["activities"])}{pager}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
-    page(frm, l['title'], f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
+    page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
          crumbs=[(c[0], c[1]) for c in crumbs], kind='LearningResource', teaches=l['teaches'])
 
 def build_regions_hub(unit):
@@ -344,7 +344,7 @@ def build_regions_hub(unit):
             f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>'
             f'</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    page(frm, unit['title'], unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
+    page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
 
 def build_subject(subj):
     frm = subj['path']

@@ -63,7 +63,7 @@ Lesson fields (every section except Learn It is optional and appears only if pre
 7. `connections{real_world, think?}`: **Connections**
 8. `activities[{type, provider, title, url, desc}]`: **Activities & extra help** (all non-video resources go here)
 
-Also: `path, title, intro, description, teaches`.
+Also: `path, title, intro, description, teaches`, and optional `seo_title` (hub or lesson) for the browser/search title. Lead it with the topic name searchers type, for example "The Interior Plains of Canada: Land, Climate and Resources".
 
 ## House rules
 
