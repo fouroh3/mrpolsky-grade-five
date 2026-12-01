@@ -507,3 +507,10 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .word-wall.show-all .word-card.is-extra,.word-wall.is-filtering .word-card.is-extra{display:block!important}
 .word-card[hidden]{display:none!important}
 .word-card dt,.word-card dd{line-height:1.35!important}
+/* Word entries, clear structure: word + speaker, definition beneath, lesson as a small tag. */
+.word-card{display:flex!important;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.65rem 0 .7rem!important;border-bottom:1px solid var(--g5-line)!important}
+.word-card dt{display:flex!important;margin:0!important;font-size:1.02rem!important;font-weight:750}
+.word-card dd{display:block!important;margin:0!important;font-size:.9rem!important}
+.word-card .word-from{display:inline-block;margin:.3rem 0 0!important;padding:.1rem .55rem;border-radius:999px;background:var(--g5-soft);font-size:.72rem!important;font-weight:650;text-decoration:none;line-height:1.5}
+.word-wall.show-all .word-card.is-extra,.word-wall.is-filtering .word-card.is-extra{display:flex!important}
+.vocab dl.word-cards,.word-wall .word-cards,.chapter-vocab.word-cards{column-gap:2rem}
