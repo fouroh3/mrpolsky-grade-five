@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plot Mountain: Sort the Story</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#6d28d9;--accent-soft:#ede9fe;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;
+ --sky1:#e0e7ff;--sky2:#f5f3ff;--hill:#c4b5fd;--hill2:#a78bfa;--snow:#fff;
+ --p0:#0369a1;--p1:#b45309;--p2:#c2410c;--p3:#be123c;--p4:#6d28d9;--p5:#15803d}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#a78bfa;--accent-soft:#2a1f4d;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--bad:#f87171;--bad-soft:#3a1717;
+ --sky1:#1e1b4b;--sky2:#0b1a2e;--hill:#3b2f6b;--hill2:#4c3d8a;--snow:#c7d2fe;
+ --p0:#38bdf8;--p1:#facc15;--p2:#fb923c;--p3:#fb7185;--p4:#c4b5fd;--p5:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 auto 0 0}
+.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.btn{min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 11px;font-size:13px;font-weight:650}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#1a1033}
+.stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none;background:linear-gradient(var(--sky1),var(--sky2) 78%,var(--hill) 78%)}
+.stage svg{display:block;width:100%;height:auto;max-height:190px}
+.dot{transition:fill .3s}
+.climber{transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.app.finished .storyname{display:none}
+.storyname{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.deal{display:flex;gap:10px;align-items:stretch;flex:none}
+.card{flex:1;border:2px solid var(--accent);border-radius:14px;background:var(--card);padding:10px 12px;font-size:15px;line-height:1.4;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:64px;box-shadow:0 4px 0 var(--accent-soft)}
+.card small{display:block;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.card.dragging{opacity:.4}
+.ghost{position:fixed;pointer-events:none;z-index:50;max-width:280px;opacity:.95;box-shadow:0 10px 24px rgb(0 0 0 / .25)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:none}
+.part{display:flex;align-items:center;gap:8px;text-align:left;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 9px;font-weight:750;font-size:14px;line-height:1.15}
+.part i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.dark .part i{color:#0b1a2e}
+.part small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.part.over{border-color:var(--accent);background:var(--accent-soft)}
+.part.filled{border-color:var(--c);border-style:solid}
+.part.filled i::after{content:"✓"}
+.part.filled i b{display:none}
+.part.flash-bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{min-height:46px;border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);flex:none}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.done{display:none;flex-direction:column;gap:6px;min-height:0;flex:1;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;overflow:hidden}
+.done.on{display:flex}
+.done h2{font-size:15px;margin:0}
+.done ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0}
+.done li{display:flex;gap:8px;font-size:13px;line-height:1.35}
+.done li i{flex:none;width:10px;border-radius:4px;background:var(--c)}
+.done li b{white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hide{display:none!important}
+@media (max-width:640px){.app.finished .stage{display:none}.done li{font-size:12.5px}.parts{grid-template-columns:1fr 1fr}.part{font-size:13px;min-height:46px}.part small{display:none}.card{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.climber,.dot{transition:none}.part.flash-bad{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><h1>Plot Mountain</h1><span class="pill" id="round">Story 1 of 3</span><span class="pill" id="score">0 of 6 placed</span><button class="btn" id="restart" type="button">Start over</button></div>
+ <div class="stage" aria-hidden="true">
+  <svg viewBox="0 0 600 190" id="mtn">
+   <path d="M0 190 L0 150 C60 140 110 120 150 112 L250 70 L330 34 L360 22 L400 40 L470 100 L540 140 L600 150 L600 190 Z" fill="var(--hill)"/>
+   <path d="M60 190 L180 120 L260 150 L340 100 L460 150 L600 170 L600 190 Z" fill="var(--hill2)" opacity=".55"/>
+   <path d="M330 34 L360 22 L400 40 L385 48 L370 38 L352 50 L340 42 Z" fill="var(--snow)"/>
+   <path id="trail" d="M40 150 C80 146 110 132 150 118 S230 84 270 66 S340 30 360 26 S420 70 460 98 S530 140 570 146" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 6" opacity=".45"/>
+   <g id="dots"></g>
+   <g class="climber" id="climber"><circle cx="0" cy="-16" r="6" fill="var(--ink)"/><path d="M-6 -9 h12 l2 12 h-16 z" fill="var(--accent)"/><path d="M0 -22 v-14 l12 4 -12 4" fill="var(--p3)" stroke="var(--ink)" stroke-width="1.5"/></g>
+  </svg>
+  <span class="storyname" id="storyname"></span>
+ </div>
+ <div class="deal" id="deal"><div class="card" id="card" tabindex="-1"></div></div>
+ <div class="parts" id="parts" role="group" aria-label="Parts of the story mountain"></div>
+ <div class="done" id="done"><h2 id="donetitle">Your story, in order</h2><ol id="order"></ol><div class="row"><button class="btn primary" id="next" type="button">Next story →</button></div></div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Where does this event go? Drag the card onto a part of the mountain, or tap the part.</div>
+</div>
+<script>
+(function(){
+ function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches);m.addEventListener&&m.addEventListener('change',x=>apply(x.matches))}
+})();
+const PARTS=[
+ {n:'Exposition',s:'meet everyone',pt:[40,150],is:'The exposition is normal life before anything goes wrong.',hint:'introduces who, where and what normal life is like. Nothing has gone wrong yet.'},
+ {n:'Inciting incident',s:'the problem starts',pt:[150,118],is:'The inciting incident is the one moment that starts the problem.',hint:'is the spark: the moment something changes and the problem begins.'},
+ {n:'Rising action',s:'it gets harder',pt:[270,66],is:'Rising action is the trouble that keeps getting worse before the big moment.',hint:'makes things harder, but the character has not faced the problem head on yet.'},
+ {n:'Climax',s:'the big moment',pt:[360,26],is:'The climax is the most exciting moment, when the character faces the problem head on.',hint:'is the most exciting, turning-point moment. Will it work?'},
+ {n:'Falling action',s:'catch your breath',pt:[460,98],is:'Falling action comes right after the climax, when things start to calm down.',hint:'happens right after the big moment, as things calm down.'},
+ {n:'Resolution',s:'the new normal',pt:[570,146],is:'The resolution is the very end: the new normal after the problem is over.',hint:'shows the new normal and how the character has changed.'}
+];
+const STORIES=[
+ {t:'The Lost Canoe',e:[
+  'Nia spends every summer at her family’s cabin on a quiet lake in northern Alberta, paddling the old red canoe with Grandpa.',
+  'One morning, the red canoe is gone from the dock.',
+  'Nia follows scrape marks along the shore, but a storm rolls in and the rain washes the trail away.',
+  'Nia spots the canoe snagged on a rock as the waves grow bigger, and she wades out to pull it free before it smashes.',
+  'Soaked and shivering, Nia paddles the canoe home as the storm clouds drift away.',
+  'Now Nia ties the canoe with two knots every night, and Grandpa calls her the captain of the lake.']},
+ {t:'The Talent Show',e:[
+  'Omar loves magic tricks, but he only shows them to his little sister at home.',
+  'His teacher signs him up for the school talent show, and Omar’s stomach drops.',
+  'At practice, his cards spill across the gym floor and a few kids laugh. Then his magic hat goes missing.',
+  'On stage, his big trick starts to go wrong, so Omar makes a joke and turns the mistake into a brand-new trick.',
+  'The crowd claps and cheers, and his friends crowd around him backstage.',
+  'Now Omar shows his class a new trick every Friday, and he isn’t scared of a crowd anymore.']},
+ {t:'The Great Hamster Escape',e:[
+  'Room 12 has a class hamster named Peanut who naps in a cardboard castle all day.',
+  'On Friday afternoon, Leo forgets to latch Peanut’s cage.',
+  'On Monday the cage is empty. Chewed paper shows up in the library, then sunflower seeds turn up in the gym.',
+  'Leo hears scratching inside the music room piano and gently lifts the lid just as Peanut tries to squeeze out.',
+  'Leo carries Peanut back to Room 12 while the whole class cheers.',
+  'From then on, Leo is the class cage checker, and he never forgets the latch again.']}
+];
+const $=s=>document.querySelector(s);
+let si=0,queue=[],cur=-1,placed=[],tries=0,miss=0;
+const say=(t,cls)=>{const f=$('#fb');f.className='fb'+(cls?' '+cls:'');f.innerHTML=t};
+function drawParts(){
+ $('#parts').innerHTML=PARTS.map((p,i)=>`<button type="button" class="part" data-p="${i}" style="--c:var(--p${i})"><i><b>${i+1}</b></i><span>${p.n}<small>${p.s}</small></span></button>`).join('');
+ document.querySelectorAll('.part').forEach(b=>b.addEventListener('click',()=>place(+b.dataset.p,b)));
+ $('#dots').innerHTML=PARTS.map((p,i)=>`<circle class="dot" id="dot${i}" cx="${p.pt[0]}" cy="${p.pt[1]}" r="9" style="fill:var(--page);stroke:var(--p${i})" stroke-width="4"/>`).join('');
+}
+function moveClimber(i){const p=i<0?[14,150]:PARTS[i].pt;$('#climber').style.transform=`translate(${p[0]}px,${p[1]}px)`}
+function load(){
+ const s=STORIES[si];placed=[];tries=0;miss=0;
+ $('#round').textContent=`Story ${si+1} of ${STORIES.length}`;$('#storyname').textContent=s.t;
+ queue=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
+ drawParts();moveClimber(-1);
+ $('#done').classList.remove('on');document.querySelector('.app').classList.remove('finished');$('#deal').classList.remove('hide');$('#parts').classList.remove('hide');
+ deal();
+ say('Where does this event go? Drag the card onto a part of the mountain, or tap the part.');
+}
+function deal(){
+ cur=queue.shift();
+ $('#score').textContent=`${placed.length} of 6 placed`;
+ $('#card').innerHTML=`<small>Event ${placed.length+1} of 6 · ${STORIES[si].t}</small>${STORIES[si].e[cur]}`;
+}
+function place(p,btn){
+ if(cur<0||cur===undefined)return;
+ tries++;
+ if(placed.includes(p)){say(`<b>${PARTS[p].n}</b> already has its event. Try another part.`,'bad');return}
+ if(p===cur){
+  placed.push(p);btn.classList.add('filled');btn.setAttribute('aria-label',`${PARTS[p].n}: placed`);
+  $('#dot'+p).style.fill=`var(--p${p})`;
+  moveClimber(Math.max(...placed));
+  say(`<b>Yes, ${PARTS[p].n}.</b> This event ${PARTS[p].hint}`,'ok');
+  if(placed.length===6){finish();return}
+  deal();
+ }else{
+  miss++;btn.classList.remove('flash-bad');void btn.offsetWidth;btn.classList.add('flash-bad');
+  const dir=p<cur?'Too early on the mountain.':'Too far along the mountain.';
+  say(`<b>Not ${PARTS[p].n}.</b> ${PARTS[p].is} ${dir} Look again: does this event start the trouble, add to it, face it, or settle it?`,'bad');
+ }
+}
+function finish(){
+ const s=STORIES[si];
+ $('#deal').classList.add('hide');$('#parts').classList.add('hide');
+ $('#score').textContent='6 of 6 placed';
+ $('#donetitle').textContent=`${s.t}, in order`;
+ $('#order').innerHTML=PARTS.map((p,i)=>`<li style="--c:var(--p${i})"><i></i><span><b>${p.n}:</b> ${s.e[i]}</span></li>`).join('');
+ $('#next').textContent=si<STORIES.length-1?'Next story →':'Play again ↺';
+ $('#done').classList.add('on');document.querySelector('.app').classList.add('finished');
+ say(miss===0?`<b>Perfect climb!</b> Every event on the first try. Read the story top to bottom: see how it rises to the climax and then settles down?`:`<b>Story sorted!</b> You fixed ${miss} wrong turn${miss===1?'':'s'} on the way up. Read the whole story in order: does it rise, peak and settle?`,'ok');
+ $('#next').focus();
+}
+$('#next').addEventListener('click',()=>{si=(si+1)%STORIES.length;load()});
+$('#restart').addEventListener('click',()=>{si=0;load()});
+// drag the card onto a part
+let drag=null;
+$('#card').addEventListener('pointerdown',e=>{
+ if(e.button>0)return;const el=e.currentTarget;
+ drag={x:e.clientX,y:e.clientY,moved:false,ghost:null};el.setPointerCapture(e.pointerId);
+ const move=ev=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)<6)return;
+  if(!drag.moved){drag.moved=true;el.classList.add('dragging');drag.ghost=el.cloneNode(true);drag.ghost.classList.add('ghost');drag.ghost.style.width=Math.min(el.offsetWidth,280)+'px';document.body.appendChild(drag.ghost)}
+  drag.ghost.style.left=(ev.clientX-30)+'px';drag.ghost.style.top=(ev.clientY-24)+'px';
+  document.querySelectorAll('.part').forEach(b=>b.classList.remove('over'));
+  const t=document.elementFromPoint(ev.clientX,ev.clientY);const b=t&&t.closest('.part');if(b)b.classList.add('over');
+ };
+ const up=ev=>{
+  el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+  if(drag&&drag.moved){el.classList.remove('dragging');drag.ghost.remove();
+   document.querySelectorAll('.part').forEach(b=>b.classList.remove('over'));
+   const t=document.elementFromPoint(ev.clientX,ev.clientY);const b=t&&t.closest('.part');if(b)place(+b.dataset.p,b)}
+  drag=null;
+ };
+ el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+});
+// keyboard: number keys 1-6 place the card
+document.addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=6&&!$('#parts').classList.contains('hide')){const b=document.querySelector(`.part[data-p="${n-1}"]`);b.focus();place(n-1,b)}});
+window.__plot={get state(){return{si,cur,placed:[...placed],miss}},place:p=>place(p,document.querySelector(`.part[data-p="${p}"]`))};
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Theme evidence builder</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.cl{font-size:16px;font-weight:800;padding:10px 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cards .opt{font-size:13px;min-height:58px;align-items:flex-start}
+.cards .opt.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--accent-soft)}
+.exp{display:flex;flex-direction:column;gap:6px}
+.exp .opt{font-size:13px}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · theme</span><h1>Theme evidence builder</h1><p class="sub">Pick the proof, then explain how it fits the theme.</p></div><button class="ghost" id="reset" type="button">Play again</button></div><p class="spoil">Spoiler alert: these cards talk about the whole book. Play after you have finished reading.</p>
+
+<div class="tabs" id="tabs" role="tablist" aria-label="Choose a theme"></div>
+<div class="main">
+ <div class="card cl" id="claim"></div>
+ <p class="lab" id="step">Step 1: pick exactly 2 pieces of evidence that prove it</p>
+ <div class="cards" id="cards" role="group" aria-label="Evidence cards. Pick two."></div>
+ <div class="exp" id="exp" hidden role="group" aria-label="Choose the best explanation"></div>
+ <div class="row"><button class="btn" id="check" type="button" disabled>Check my evidence</button><span class="sub" id="hint">Pick 2 cards.</span></div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Some cards are true but do not prove the theme. Choose the two that do.</div>
+</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var T=[
+ {id:'choices',claim:'Choices have consequences.',cards:[
+  {t:"The stranger offers to tell the Fosters where Winnie is if they give him their wood, and they agree.",ok:1,w:"A choice (the bargain), and a result (the Fosters give up their land)."},
+  {t:"Mae stops the man in the yellow suit, and she ends up in jail.",ok:1,w:"A choice (Mae acts), and a result (she is arrested)."},
+  {t:"Winnie goes into the wood alone, and her life changes.",ok:1,w:"A choice (going in alone), and a big result (she meets the Tucks)."},
+  {t:"There is a toad in Winnie's yard.",ok:0,w:"True, but no choice or result is shown here."},
+  {t:"The first week of August is hot and still.",ok:0,w:"This sets the mood, but it does not show a choice."},
+  {t:"Miles and Jesse are brothers.",ok:0,w:"True, but it is a fact about family, not a choice and its result."}],
+  ex:["Each choice caused something big to happen afterward, so the choices mattered.","The characters all like to make bargains.","Choices only matter to the people who make them."],ew:["Yes. Proof of a theme explains how the evidence shows the idea.","That does not explain the theme. It only repeats part of one event.","The events show the opposite. Choices touched many people."]},
+ {id:'secret',claim:'A secret can be a heavy thing to carry.',cards:[
+  {t:"The Tucks cannot stay long in one place because people would notice they do not change.",ok:1,w:"Keeping the secret means they must keep moving."},
+  {t:"Angus tells Winnie why no one should know about the spring.",ok:1,w:"He worries about what would happen if the secret got out, so the secret weighs on him."},
+  {t:"Mae is unsure whether the spring is a blessing or a curse.",ok:1,w:"The secret brings both good and bad, and she is not sure which."},
+  {t:"Winnie's grandmother talks with the stranger at the gate.",ok:0,w:"This is an event, but no secret is shown here."},
+  {t:"The Fosters' cottage has an iron fence.",ok:0,w:"This is a setting detail."},
+  {t:"Winnie likes to sit at the gate.",ok:0,w:"This is a habit, not about a secret."}],
+  ex:["The Tucks' secret limits where they can live and worries them, so it is a heavy thing.","Secrets are always bad.","The Tucks do not care about their secret."],ew:["Yes. The evidence shows what the secret costs them.","The evidence does not say that every secret is bad.","The evidence shows how much they care."]},
+ {id:'wheel',claim:'Every living thing is part of a wheel that keeps turning.',cards:[
+  {t:"Angus compares the water in the pond to a wheel that keeps turning.",ok:1,w:"He uses the pond to explain the idea of a wheel."},
+  {t:"The Prologue calls the wood the hub of a wheel.",ok:1,w:"The book's first pages already use the wheel as a picture of how things connect."},
+  {t:"A seed grows into a tree, and the tree drops seeds.",ok:1,w:"This is a cycle: endings feed new beginnings."},
+  {t:"Winnie wants an adventure.",ok:0,w:"This is true, but it is about a character, not the wheel."},
+  {t:"The stranger wears a yellow suit.",ok:0,w:"A detail about how a character looks."},
+  {t:"Mae has a horse.",ok:0,w:"A fact about a character that does not prove the theme."}],
+  ex:["Water, seasons and life all go around and around, so living things are part of the same wheel.","Wheels are important machines.","Nature never changes."],ew:["Yes. It links the evidence back to the claim.","The book uses the wheel as a picture, not as a machine.","The evidence shows constant change."]}
+];
+var cur=0,pick=[],done=store.get('tuck-theme-done',{});
+function tabs(){var t=$('#tabs');t.innerHTML='';T.forEach(function(x,i){var b=el('button',{type:'button',class:'tab',role:'tab','aria-selected':i===cur?'true':'false',text:'Theme '+(i+1)+(done[x.id]?' ✓':'')});b.addEventListener('click',function(){cur=i;load();});t.appendChild(b);});}
+function load(){
+  var th=T[cur];pick=[];tabs();
+  $('#claim').textContent='Theme: '+th.claim;
+  $('#step').textContent='Step 1: pick exactly 2 pieces of evidence that prove it';
+  $('#exp').hidden=true;$('#cards').hidden=false;$('#check').hidden=false;$('#check').disabled=true;$('#hint').hidden=false;$('#hint').textContent='Pick 2 cards.';
+  var c=$('#cards');c.innerHTML='';
+  shuffle(th.cards.map(function(x,i){return i;})).forEach(function(i){
+    var b=el('button',{type:'button',class:'opt','aria-pressed':'false',text:th.cards[i].t});
+    b.dataset.i=i;
+    b.addEventListener('click',function(){
+      var k=pick.indexOf(i);if(k>=0){pick.splice(k,1);}else{if(pick.length>=2)return;pick.push(i);}
+      b.classList.toggle('pick',k<0);b.setAttribute('aria-pressed',k<0?'true':'false');
+      $('#check').disabled=pick.length!==2;$('#hint').textContent=pick.length===2?'Ready to check.':'Pick '+(2-pick.length)+' more.';
+    });
+    c.appendChild(b);
+  });
+  setFb($('#fb'),'Some cards are true but do not prove the theme. Choose the two that do.');
+}
+$('#check').addEventListener('click',function(){
+  var th=T[cur],good=pick.filter(function(i){return th.cards[i].ok;}).length,msg='';
+  $$('#cards .opt').forEach(function(b){var i=+b.dataset.i;b.disabled=true;b.classList.remove('pick');if(th.cards[i].ok)b.classList.add('ok');else if(pick.indexOf(i)>=0)b.classList.add('no');});
+  pick.forEach(function(i){msg+='<b>'+(th.cards[i].ok?'Proof:':'Not proof:')+'</b> '+esc(th.cards[i].w)+' ';});
+  var miss=th.cards.filter(function(x,i){return x.ok&&pick.indexOf(i)<0;});
+  if(miss.length)msg+='<b>Also proof:</b> '+esc(miss[0].w);
+  setFb($('#fb'),msg,good===2?'ok':'no');say(good===2?'Both cards are proof.':'Check the cards again.');
+  $('#check').hidden=true;$('#hint').hidden=true;
+  $('#step').textContent='Step 2: which sentence best explains how the evidence proves the theme?';
+  var ex=$('#exp');ex.innerHTML='';ex.hidden=false;
+  shuffle([0,1,2]).forEach(function(k){
+    var b=el('button',{type:'button',class:'opt',text:th.ex[k]});
+    b.addEventListener('click',function(){
+      $$('#exp .opt').forEach(function(x){x.disabled=true;});
+      var right=k===0;b.classList.add(right?'ok':'no');if(!right)$$('#exp .opt').forEach(function(x){if(x.textContent===th.ex[0])x.classList.add('ok');});
+      setFb($('#fb'),'<b>'+(right?'Yes.':'Better:')+'</b> '+esc(th.ew[k])+' '+(good===2&&right?'You proved the theme!':''),right?'ok':'no');
+      if(good===2&&right){done[th.id]=true;store.set('tuck-theme-done',done);tabs();}
+    });
+    ex.appendChild(b);
+  });
+});
+$('#reset').addEventListener('click',load);
+load();
+
+})();
+</script>
+</body>
+</html>

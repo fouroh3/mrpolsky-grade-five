@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wing Lift Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0f1f3a}
+canvas{display:block;width:100%;height:100%}
+.legend{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#0b1a2e;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:8px;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row,.lbl{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:600;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button,.tog{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;line-height:1.15;padding:3px 4px}
+.seg button small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.seg button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true],html.dark .tog[aria-pressed=true]{color:#061428}
+.tog{width:100%;font-size:14px}
+.opts{display:grid;grid-template-columns:2fr 1fr;gap:8px}.opts .seg{margin-bottom:6px}
+#plane button{font-size:13px}
+.sm-only{display:none}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.nums{margin:3px 0 0;font-size:13px;font-weight:700;color:var(--ink);display:flex;gap:10px;flex-wrap:wrap}
+.nums i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}.sm-only{display:inline}input[type=range]{margin:0 0 2px;height:24px}.seg{margin:2px 0 6px}.seg button{font-size:13px}.status{font-size:14px}p{font-size:13px;margin-top:2px}.opts{display:grid;grid-template-columns:2fr 1fr;gap:6px}.opts .seg{margin:0 0 6px}.opts .tog{min-height:38px}}
+@media (min-width:440px) and (max-width:620px){.sliders{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.tall{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="A wind tunnel. Air dots stream from left to right around a wing that can be tilted. Arrows show lift, weight and drag."></canvas>
+    <div class="legend" aria-hidden="true"><span><i style="background:#16a34a"></i>Lift</span><span><i style="background:#dc2626"></i>Weight</span><span><i style="background:#8b5cf6"></i>Drag</span><span class="hide-sm"><i style="background:linear-gradient(90deg,#2f5d93,#e8f6ff)"></i>Brighter = faster air</span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">…</p><div class="nums" id="nums"></div><p id="sub"></p></div>
+    <div class="card sliders">
+      <div><label class="row" for="ang">Wing tilt <small id="angT">5°</small></label>
+      <input id="ang" type="range" min="-5" max="20" step="1" value="5"></div><div>
+      <label class="row" for="wind">Wind speed <small id="windT">20 km/h</small></label>
+      <input id="wind" type="range" min="0" max="100" step="1" value="20"></div>
+    </div>
+    <div class="card">
+      <div class="opts">
+        <div><div class="lbl hide-sm">Wing shape</div>
+        <div class="seg two" role="group" aria-label="Wing shape" id="shape"><button type="button" data-v="1" aria-pressed="true">Curved</button><button type="button" data-v="0" aria-pressed="false">Flat</button></div></div>
+        <div><div class="lbl hide-sm" aria-hidden="true" style="visibility:hidden">.</div><button type="button" class="tog" id="pres" aria-pressed="false" title="Show air pressure">Pressure</button></div>
+      </div>
+      <div class="lbl hide-sm" style="margin-top:6px">What the wing must hold up</div>
+      <div class="seg" role="group" aria-label="What the wing must hold up" id="plane" style="margin-bottom:0"><button type="button" data-v="0" aria-pressed="false">Paper glider<small>5 g</small></button><button type="button" data-v="1" aria-pressed="true">Toy plane<small>150 g</small></button><button type="button" data-v="2" aria-pressed="false">Heavy toy<small>400 g</small></button></div>
+    </div>
+    <div class="card hide-sm tall"><p style="margin:0">Our test wing is 60 cm long and 10 cm wide. Tilt it a little into the wind and watch the air dots get turned downward behind it.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+/* MODEL (stated for teachers)
+   Lift  L = 1/2 * rho * v^2 * S * CL    rho = 1.2 kg/m^3 (air), S = 0.06 m^2 (60 cm x 10 cm wing), v in m/s.
+   CL = 2*pi*alpha(rad)  (+0.4 for a curved/cambered wing), capped at 1.5 (thin-airfoil theory).
+   Above 15 degrees the wing stalls: the flow separates from the top and CL drops to 60% of its 15-degree value.
+   Drag  D = 1/2 * rho * v^2 * S * CD,  CD = CD0 + CL^2/(pi*e*AR) (+ extra pressure drag when stalled), AR = 6, e = 0.8.
+   Weight W = m * g, g = 9.81 N/kg.
+   Air dots move in a 2-D potential flow around a Joukowski airfoil: uniform flow + doublet (the wing body)
+   + a bound vortex whose circulation Gamma = CL * U * chord / 2 matches the lift above (Kutta-Joukowski).
+   Speed from this flow sets dot brightness; pressure shading uses Bernoulli: Cp = 1 - (speed/U)^2.
+   When stalled, a separated wake with shed vortices replaces the smooth flow above the rear of the wing. */
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+const RHO=1.2,S=0.06,G=9.81,AR=6,E=0.8,CLMAX=1.5;
+const PLANES=[{name:'paper glider',m:0.005},{name:'toy plane',m:0.15},{name:'heavy toy',m:0.4}];
+let alphaDeg=5,kmh=20,curved=1,plane=1,showP=false;
+
+function aero(){const a=alphaDeg*Math.PI/180,stall=alphaDeg>15;
+ const clLin=x=>Math.max(-CLMAX,Math.min(CLMAX,2*Math.PI*x+(curved?0.4:0)));
+ const CL=stall?0.6*clLin(15*Math.PI/180):clLin(a);
+ const CD0=curved?0.02:0.025,CD=CD0+CL*CL/(Math.PI*E*AR)+(stall?0.15+Math.sin(a)**2:0);
+ const v=kmh/3.6,q=0.5*RHO*v*v,W=PLANES[plane].m*G;return{CL,CD,stall,v,q,L:q*S*CL,D:q*S*CD,W}}
+
+// ---------- Joukowski airfoil geometry (c = 1) ----------
+let EPS,DEL,MUX,MUY,RAD,BETA,ZC,LC; // circle centre (MUX,MUY), radius RAD; chord midpoint ZC, chord length LC
+function geom(){EPS=curved?0.09:0.035;DEL=curved?0.075:0;MUX=-EPS;MUY=DEL;RAD=Math.hypot(1+EPS,DEL);
+ let mn=1e9,mx=-1e9;for(let k=0;k<360;k++){const t=k/360*2*Math.PI,zx=MUX+RAD*Math.cos(t),zy=MUY+RAD*Math.sin(t),r2=zx*zx+zy*zy,x=zx+zx/r2;if(x<mn)mn=x;if(x>mx)mx=x}
+ ZC=(mn+mx)/2;LC=mx-mn}
+geom();
+let GAM=0,CA=1,SA=0; // circulation (U=1), cos/sin of tilt
+// velocity (U=1) at a point given in wing-centred world model units (y up). Returns [vx,vy,inside]
+function flow(x,y){
+ const xa=x*CA-y*SA+ZC,ya=x*SA+y*CA; // into the airfoil frame (rotate by +alpha), shift to Joukowski plane
+ // zeta = (z +/- sqrt(z^2-4))/2, keep the root outside the circle
+ const rx=xa*xa-ya*ya-4,ry=2*xa*ya,m=Math.hypot(rx,ry);let sx=Math.sqrt((m+rx)/2),sy=Math.sqrt(Math.max(0,(m-rx)/2));if(ry<0)sy=-sy;
+ let z1x=(xa+sx)/2,z1y=(ya+sy)/2,z2x=(xa-sx)/2,z2y=(ya-sy)/2;
+ const d1=(z1x-MUX)**2+(z1y-MUY)**2,d2=(z2x-MUX)**2+(z2y-MUY)**2;
+ let zx,zy,dd;if(d1>=d2){zx=z1x;zy=z1y;dd=d1}else{zx=z2x;zy=z2y;dd=d2}
+ if(dd<RAD*RAD*1.0005)return[0,0,1];
+ const dx=zx-MUX,dy=zy-MUY;
+ // dF/dzeta = e^{-ia} - R^2 e^{ia}/d^2 + i*Gam/(2*pi*d)
+ const d2x=dx*dx-dy*dy,d2y=2*dx*dy,d2m=d2x*d2x+d2y*d2y;
+ const ix=d2x/d2m,iy=-d2y/d2m; // 1/d^2
+ const ex=CA,ey=SA; // e^{ia}
+ let fx=ex-RAD*RAD*(ex*ix-ey*iy),fy=-ey-RAD*RAD*(ex*iy+ey*ix);
+ const dm=dx*dx+dy*dy,k=GAM/(2*Math.PI);fx+=k*dy/dm;fy+=k*dx/dm; // i*k/d = i*k*conj(d)/|d|^2
+ // dz/dzeta = 1 - 1/zeta^2
+ const q2x=zx*zx-zy*zy,q2y=2*zx*zy,q2m=q2x*q2x+q2y*q2y;let jx=1-q2x/q2m,jy=q2y/q2m;
+ let jm=jx*jx+jy*jy;if(jm<0.02){const s=Math.sqrt(0.02/jm);jx*=s;jy*=s;jm=0.02} // soften the trailing-edge cusp
+ const wx=(fx*jx+fy*jy)/jm,wy=(fy*jx-fx*jy)/jm; // w = u - i v
+ let u=wx,v=-wy;const sp=Math.hypot(u,v);if(sp>2.6){u*=2.6/sp;v*=2.6/sp}
+ return[u*CA+v*SA,-u*SA+v*CA,0]} // back to world (rotate by -alpha)
+
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,cx=0,cy=0,chordPx=100,ppu=25;
+const tc=document.createElement('canvas'),tctx=tc.getContext('2d');
+const off=document.createElement('canvas'),octx=off.getContext('2d');const GX=72,GY=42;off.width=GX;off.height=GY;
+let parts=[],vort=[],shape=[],LE=[0,0],TE=[0,0],pDirty=true,ac;
+function layout(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;ctx.setTransform(d,0,0,d,0,0);tc.width=Wd*d;tc.height=Ht*d;tctx.setTransform(d,0,0,d,0,0);
+ chordPx=Math.max(80,Math.min(Wd*0.36,Ht*0.72,340));ppu=chordPx/LC;cx=Wd*0.42;cy=Ht*0.47;
+ const N=Math.round(Math.max(260,Math.min(480,Wd*Ht/520)));parts=[];for(let i=0;i<N;i++)parts.push(spawn(Math.random()*Wd));update()}
+function spawn(x){const y=6+Math.random()*(Ht-12);return{x,y,px:x,py:y,vx:0,vy:0,r:1}}
+function toW(px,py){return[(px-cx)/ppu,-(py-cy)/ppu]}
+function update(){ac=aero();const a=alphaDeg*Math.PI/180;CA=Math.cos(a);SA=Math.sin(a);GAM=ac.CL*LC/2;
+ // wing outline in screen pixels
+ shape=[];let mnx=1e9;for(let k=0;k<=120;k++){const t=k/120*2*Math.PI,zx=MUX+RAD*Math.cos(t),zy=MUY+RAD*Math.sin(t),r2=zx*zx+zy*zy,x=zx+zx/r2-ZC,y=zy-zy/r2;
+  const wx=x*CA+y*SA,wy=-x*SA+y*CA,p=[cx+wx*ppu,cy-wy*ppu];shape.push(p);if(p[0]<mnx){mnx=p[0];LE=p}}
+ const tx=2-ZC;TE=[cx+tx*CA*ppu,cy+tx*SA*ppu];pDirty=true}
+
+// separated (stalled) wake: weight 0..1 at a screen point
+const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function wakeTop(x){return LE[1]-0.05*chordPx-(x-LE[0])*0.2}
+function wakeBot(x){return x<TE[0]?LE[1]+(TE[1]-LE[1])*(x-LE[0])/(TE[0]-LE[0]):TE[1]}
+function wakeW(x,y){if(!ac.stall)return 0;const xe=TE[0]+1.4*chordPx;if(x<LE[0]||x>xe)return 0;
+ const yt=wakeTop(x),yb=wakeBot(x),f=0.09*chordPx;
+ return ss(LE[0]+0.1*chordPx,LE[0]+0.35*chordPx,x)*(1-ss(xe-0.6*chordPx,xe,x))*ss(yt-f,yt+f,y)*(1-ss(yb,yb+f,y))}
+
+function pressureField(){const img=octx.createImageData(GX,GY),D=img.data;
+ for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const px=(i+.5)/GX*Wd,py=(j+.5)/GY*Ht,[x,y]=toW(px,py),f=flow(x,y),o=(j*GX+i)*4;
+  if(f[2]){D[o+3]=0;continue}let cp=1-(f[0]*f[0]+f[1]*f[1]);const w=wakeW(px,py);cp=cp*(1-w)+w*(-0.55);
+  if(cp<0){const a=Math.min(1,-cp/1.6);D[o]=60;D[o+1]=140;D[o+2]=255;D[o+3]=Math.round(a*150)}else{const a=Math.min(1,cp/0.8);D[o]=255;D[o+1]=90;D[o+2]=90;D[o+3]=Math.round(a*130)}}
+ octx.putImageData(img,0,0);pDirty=false}
+
+// particle colours: slow = dim blue, fast = bright white-cyan
+const NB=10,COLS=[...Array(NB)].map((_,i)=>{const t=i/(NB-1);return`hsla(${212-22*t},${80-20*t}%,${30+66*t}%,${0.45+0.55*t})`});
+let shedT=0;
+function vel(p,x,y,Spx){const [mx,my]=toW(x,y),f=flow(mx,my);let vx=f[0]*Spx,vy=-f[1]*Spx,r=Math.hypot(f[0],f[1]);
+ if(f[2])return[0,0,1,0];
+ const w=wakeW(x,y);if(w>0){let wx=0.22*Spx,wy=0;for(const v of vort){const dx=x-v.x,dy=y-v.y,d=Math.hypot(dx,dy)+1e-6;if(d>3.2*v.r)continue;const vt=v.s*(d<v.r?d/v.r:v.r/d);wx+=-dy/d*vt;wy+=dx/d*vt}
+  wx+=(Math.random()-.5)*0.4*Spx;wy+=(Math.random()-.5)*0.4*Spx;vx=vx*(1-w)+wx*w;vy=vy*(1-w)+wy*w;r=r*(1-w)+w*Math.hypot(wx,wy)/Math.max(1e-6,Spx)}
+ return[vx,vy,0,r]}
+function step(dt){const Spx=kmh*4.2*Math.max(.7,Wd/800);for(const p of parts){p.px=p.x;p.py=p.y}
+ // shed vortices from the top of a stalled wing
+ if(ac.stall&&Spx>0){shedT-=dt;if(shedT<=0){shedT=0.42*chordPx/(0.45*Spx);const sx=LE[0]+0.22*(TE[0]-LE[0]),sy=LE[1]+0.22*(TE[1]-LE[1])-0.1*chordPx;vort.push({x:sx,y:sy,s:0.8*Spx,r:0.14*chordPx,age:0})}}
+ for(const v of vort){v.age+=dt;v.x+=0.45*Spx*dt;const mid=(wakeTop(v.x)+wakeBot(v.x))/2;v.y+=(mid-v.y)*Math.min(1,1.5*dt)+0.04*Spx*dt;v.r=Math.min(0.3*chordPx,v.r+0.08*chordPx*dt*(Spx/100))}
+ vort=vort.filter(v=>ac.stall&&v.x<TE[0]+1.5*chordPx).slice(-12);
+ const n=Math.max(1,Math.min(4,Math.ceil(Spx*dt/5))),h=dt/n;
+ for(const p of parts){for(let s=0;s<n;s++){const a=vel(p,p.x,p.y,Spx);if(a[2]){Object.assign(p,spawn(-Math.random()*20));break}
+   const b=vel(p,p.x+a[0]*h/2,p.y+a[1]*h/2,Spx);if(b[2]){p.y-=1.5;p.x+=a[0]*h*0.3;continue}
+   p.x+=b[0]*h;p.y+=b[1]*h;p.vx=b[0];p.vy=b[1];p.r=b[3]}
+  if(p.x>Wd+6||p.y<-20||p.y>Ht+20||p.x<-40){Object.assign(p,spawn(-Math.random()*20));if(ac.stall&&Math.random()<0.45)wakeSpawn(p)}}}
+function wakeSpawn(p){for(let k=0;k<12;k++){const x=LE[0]+(TE[0]+1.2*chordPx-LE[0])*Math.random()**1.6,y=wakeTop(x)+(wakeBot(x)-wakeTop(x))*Math.random();if(wakeW(x,y)>0.6&&!flow(...toW(x,y))[2]){p.x=p.px=x;p.y=p.py=y;return}}}
+
+function arrow(x,y,dx,dy,col,lbl,lx,ly,align,lc){const len=Math.hypot(dx,dy);ctx.font='700 13px system-ui,sans-serif';
+ if(len>=2){const ux=dx/len,uy=dy/len,hd=Math.min(14,len*0.6);
+  ctx.lineCap='round';for(const [c,w] of [['rgba(0,0,0,.55)',8],[col,5]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*hd*.7,y+dy-uy*hd*.7);ctx.stroke()}
+  ctx.fillStyle=col;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-ux*hd-uy*hd*.6,y+dy-uy*hd+ux*hd*.6);ctx.lineTo(x+dx-ux*hd+uy*hd*.6,y+dy-uy*hd-ux*hd*.6);ctx.closePath();ctx.stroke();ctx.fill()}
+ pill(lbl,lx,ly,lc||col,align)}
+function pill(t,x,y,col,align){ctx.font='700 13px system-ui,sans-serif';const w=ctx.measureText(t).width+12;let x0=align==='right'?x-w:align==='center'?x-w/2:x;x0=Math.max(4,Math.min(Wd-w-4,x0));const y0=Math.max(4,Math.min(Ht-24,y-10));
+ ctx.fillStyle='rgba(8,16,32,.78)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,y0,w,20,6):ctx.rect(x0,y0,w,20);ctx.fill();ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,x0+6,y0+10.5)}
+const fmtN=n=>{const a=Math.abs(n);return(a<1?n.toFixed(2):a<10?n.toFixed(1):n.toFixed(0))+' N'};
+let K=null;
+function draw(){const dark=document.documentElement.classList.contains('dark');
+ const g=ctx.createLinearGradient(0,0,0,Ht);g.addColorStop(0,dark?'#081224':'#12284a');g.addColorStop(1,dark?'#050b17':'#0c1d38');ctx.fillStyle=g;ctx.fillRect(0,0,Wd,Ht);
+ // tunnel walls
+ ctx.fillStyle='rgba(148,163,184,.25)';ctx.fillRect(0,0,Wd,4);ctx.fillRect(0,Ht-4,Wd,4);
+ if(showP&&kmh>0){if(pDirty)pressureField();ctx.save();ctx.globalAlpha=Math.min(1,0.35+kmh/40);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,Wd,Ht);ctx.restore()}
+ // air dots leave fading trails (drawn on their own layer), batched by brightness
+ tctx.globalCompositeOperation='destination-out';tctx.fillStyle='rgba(0,0,0,'+(kmh>0?0.2:0.08)+')';tctx.fillRect(0,0,Wd,Ht);tctx.globalCompositeOperation='source-over';
+ const buckets=[...Array(NB)].map(()=>[]);for(const p of parts){const b=Math.max(0,Math.min(NB-1,Math.floor((p.r-0.6)/0.9*NB)));buckets[b].push(p)}
+ tctx.lineCap='round';tctx.lineWidth=2;for(let b=0;b<NB;b++){tctx.strokeStyle=COLS[b];tctx.beginPath();for(const p of buckets[b]){const jump=Math.abs(p.x-p.px)>40||Math.abs(p.y-p.py)>40;tctx.moveTo(jump?p.x-0.6:p.px-0.01,jump?p.y:p.py);tctx.lineTo(p.x,p.y)}tctx.stroke()}
+ ctx.drawImage(tc,0,0,Wd,Ht);
+ // wind label
+ ctx.font='700 12px system-ui,sans-serif';ctx.fillStyle='rgba(226,232,240,.75)';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(kmh>0?'wind  →':'no wind',10,10);
+ // wind direction reference + chord line + angle arc
+ ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(226,232,240,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-chordPx*0.85,cy);ctx.lineTo(cx-chordPx*0.5,cy);ctx.stroke();ctx.setLineDash([]);
+ const a=alphaDeg*Math.PI/180;ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(250,204,21,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-chordPx*0.5*Math.cos(a),cy-chordPx*0.5*Math.sin(a));ctx.lineTo(cx-chordPx*0.85*Math.cos(a),cy-chordPx*0.85*Math.sin(a));ctx.stroke();ctx.setLineDash([]);if(alphaDeg!==0){ctx.strokeStyle='rgba(250,204,21,.85)';ctx.lineWidth=2;const R=chordPx*0.72;ctx.beginPath();ctx.arc(cx,cy,R,Math.PI,Math.PI+a,a<0);ctx.stroke()}
+ ctx.fillStyle='#facc15';ctx.font='800 13px system-ui,sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(alphaDeg+'°',cx-chordPx*0.76,cy-chordPx*0.72*Math.sin(a/2)-2);
+ // downwash hint (air turned down / up)
+ if(kmh>0&&Math.abs(ac.CL)>0.15){const dir=ac.CL>0?1:-1,x0=TE[0]+chordPx*0.18,y0=TE[1]+dir*(0.08*chordPx+12),ang=Math.atan(0.35*ac.CL),L2=chordPx*0.5;
+  ctx.strokeStyle='rgba(253,224,71,.8)';ctx.fillStyle='rgba(253,224,71,.9)';ctx.lineWidth=2.5;ctx.setLineDash([6,5]);const ex=x0+L2*Math.cos(ang),ey=y0+L2*Math.sin(ang);
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(ex+6*Math.cos(ang),ey+6*Math.sin(ang));ctx.lineTo(ex-8*Math.cos(ang)-6*Math.sin(ang),ey-8*Math.sin(ang)+6*Math.cos(ang));ctx.lineTo(ex-8*Math.cos(ang)+6*Math.sin(ang),ey-8*Math.sin(ang)-6*Math.cos(ang));ctx.fill();
+  if(Ht>=280||!showP){ctx.font='700 12px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline=dir>0?'top':'bottom';ctx.fillText(dir>0?'air turned down':'air turned up',Math.min(x0,Wd-100),ey+dir*8)}}
+ // wing
+ ctx.beginPath();shape.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();const wg=ctx.createLinearGradient(0,cy-chordPx*.2,0,cy+chordPx*.2);wg.addColorStop(0,'#f1f5f9');wg.addColorStop(1,'#94a3b8');ctx.fillStyle=wg;ctx.fill();ctx.strokeStyle='#334155';ctx.lineWidth=1.5;ctx.stroke();
+ if(ac.stall){pill('STALL!',LE[0]-6,LE[1]-34,'#f87171','right')}
+ // pressure labels
+ if(showP){const s=Math.max(0,Math.sin(a))*chordPx*0.5;if(kmh>0){pill('lower pressure',cx-12,cy-s-chordPx*0.14-18,'#93c5fd','right');pill('higher pressure',cx+12,cy+s+chordPx*0.12+22,'#fca5a5','left')}else pill('same pressure all around',cx,cy+chordPx*0.3+20,'#e2e8f0','center')}
+ // forces: same scale for all three arrows (length proportional to force)
+ const maxL=Math.max(30,Math.min(cy-34,Ht-cy-34)),big=Math.max(Math.abs(ac.L),ac.W,ac.D,1e-9),Kt=Math.min(maxL*0.6/ac.W,maxL/big);K=K==null?Kt:K+(Kt-K)*0.15;
+ const lx=ac.L<0?cx+16:cx,ly=ac.L<0?cy+4:cy-4,ll=ac.L*K;arrow(lx,ly,0,-ll,'#16a34a','Lift '+fmtN(ac.L),lx+10,ly-ll+(ll>=0?6:-6),'left','#4ade80');
+ const wl=ac.W*K;arrow(cx,cy+4,0,wl,'#dc2626','Weight '+fmtN(ac.W),cx-10,cy+4+wl-4,'right','#fca5a5');
+ let rx=-1e9;for(const p of shape)if(p[0]>rx)rx=p[0];const dl=ac.D*K;arrow(rx+3,cy,dl,0,'#8b5cf6','Drag '+fmtN(ac.D),rx+3+dl+6,cy-14,'left','#c4b5fd')}
+
+function ui(){const a=ac,st=$('st'),sb=$('sub'),pl=PLANES[plane];st.className='status';
+ const r=a.L/a.W;let verdict,why;
+ if(kmh===0||a.L<=0&&a.CL<=0&&kmh===0){verdict='No wind, no lift: it would sink.';st.className='status bad'}
+ else if(a.L<0){verdict='Lift is pushing down: it would sink.';st.className='status bad'}
+ else if(r>1.05){verdict='Lift is bigger than weight: it would rise.';st.className='status good'}
+ else if(r<0.95){verdict='Lift is less than weight: it would sink.';st.className='status bad'}
+ else{verdict='Lift and weight are balanced: it would fly level.';st.className='status good'}
+ if(kmh===0)why='The air is not moving, so the wing has no air to push down. No moving air means no lift.';
+ else if(a.stall)why='Too much tilt! The air cannot follow the top of the wing. It breaks into swirls, so lift drops and drag grows.';
+ else if(a.CL<-0.05)why='The wing is tilted down, so it turns the air upward. Pushing air up pushes the wing down.';
+ else if(a.CL<=0.05)why='The air goes straight past without being turned, so there is almost no lift.';
+ else if(showP)why='Air pressure is lower above the wing and higher below it, so the air pushes the wing up.';
+ else why='The wing turns the air downward. Pushing air down pushes the wing up. That push is lift.';
+ if(kmh>0&&!a.stall&&a.L>=0&&r<0.95)why+=a.CL<=0.05?' Tilt the wing up a little.':alphaDeg>=12?' Try more wind.':' Try more wind or a little more tilt.';
+ st.textContent=verdict;sb.textContent=why;
+ $('nums').innerHTML=`<span><i style="background:#16a34a"></i>Lift ${fmtN(a.L)}</span><span><i style="background:#dc2626"></i>Weight ${fmtN(a.W)}</span><span class="hide-sm"><i style="background:#8b5cf6"></i>Drag ${fmtN(a.D)}</span>`;
+ $('angT').textContent=alphaDeg+'°'+(alphaDeg>15?' (stall!)':'');$('windT').textContent=kmh+' km/h'}
+function changed(){update();ui()}
+$('ang').oninput=e=>{alphaDeg=+e.target.value;changed()};$('wind').oninput=e=>{kmh=+e.target.value;changed()};
+function seg(id,fn){const bs=document.querySelectorAll('#'+id+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));fn(+b.dataset.v)})}
+seg('shape',v=>{curved=v;geom();layout();ui()});seg('plane',v=>{plane=v;K=null;changed()});
+$('pres').onclick=()=>{showP=!showP;$('pres').setAttribute('aria-pressed',String(showP));ui()};
+addEventListener('resize',layout);
+window.wingLab={state:()=>({alphaDeg,kmh,curved,plane,showP,...ac,status:$('st').textContent,sub:$('sub').textContent})};
+let last=performance.now();
+function loop(t){const dt=Math.min(.04,(t-last)/1000);last=t;if(!document.hidden){step(dt);draw()}requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+layout();ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

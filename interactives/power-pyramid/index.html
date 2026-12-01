@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who Had the Power?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345; --muted:#536481; --blue:#1464ed; --line:#e3eaf4; --paper:#fff; --bg:#f4f7fc; --soft:#edf4ff;
+  --teal:#0f766e; --teal-soft:#e3f4f1; --gold:#b45309; --gold-soft:#fbf1e0;
+  --sand1:#f3e7cc; --sand2:#e9d8b4; --sand3:#dcc392; --sand4:#c9a86a; --stone-ink:#3b2a10; --mortar:rgba(120,86,30,.18);
+  --sky1:#fdf8ee; --sky2:#f6ead2; --ground:#ecdcb8;
+  --ok:#0f766e; --warn:#9a4a07; --none:#8a98ae;
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 18px rgba(16,35,69,.08);
+  --r:14px;
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff; --muted:#b3c0d4; --line:#30415e; --paper:#13243e; --bg:#0d192b; --soft:#223957;
+  --teal:#5eead4; --teal-soft:#123a3a; --gold:#f2b866; --gold-soft:#3a2c17;
+  --sand1:#e6d3aa; --sand2:#d8c191; --sand3:#c8aa72; --sand4:#a9874b; --stone-ink:#2b1e08; --mortar:rgba(70,48,14,.25);
+  --sky1:#0f1d33; --sky2:#1b2b44; --ground:#4a3f2a;
+  --ok:#5eead4; --warn:#f6b56b; --none:#7d8ba3;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:clamp(13px,1.1vw + 9px,15px);line-height:1.4;display:flex;flex-direction:column;height:100vh;height:100dvh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Manrope,"DM Sans",system-ui,sans-serif;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html.dark :focus-visible{outline-color:#7fb0ff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.ic{width:1.25em;height:1.25em;flex:none;fill:currentColor}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:10px 16px;padding:8px 12px 0;flex-wrap:wrap;flex:none}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto}
+.brand h1{margin:0;font-size:clamp(17px,1.4vw + 12px,23px);font-weight:800;white-space:nowrap}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px;flex:0 1 auto}
+.tab{border:0;background:transparent;border-radius:9px;padding:0 12px;min-height:40px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--teal);color:#fff}
+html.dark .tab[aria-selected=true]{color:#06201d}
+.tab .short{display:none}
+@media (max-width:620px){
+  .top{padding:6px 8px 0;gap:6px}
+  .brand .eyebrow{display:none}
+  .tabs{flex:1 1 100%}
+  .tab{flex:1;justify-content:center;padding:0 6px}
+  .tab .long{display:none}.tab .short{display:inline}
+}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;padding:8px 12px 10px}
+.view.on{display:flex;flex-direction:column;gap:8px}
+@media (max-width:620px){.view{padding:6px 8px 8px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+html.dark .btn.pri{color:#06201d}
+.btn[aria-pressed=true]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+.seg{display:flex;gap:4px;flex:none;overflow:hidden}
+.seg .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:13px}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg .btn span{overflow:hidden;text-overflow:ellipsis}
+
+.msg{font-size:13.5px;color:var(--ink);min-height:1.4em}
+.msg b{color:var(--teal)}
+.msg.hint{color:var(--warn)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- CLASSES ---------- */
+#v-classes{display:none}
+#v-classes.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}
+.stage{grid-area:1/1/2/2;position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) calc(100% - 12px),var(--ground) calc(100% - 12px));border:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.sun{position:absolute;right:9%;top:8%;width:clamp(26px,9%,56px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f8c76b 0 55%,rgba(248,199,107,.0) 72%);opacity:.75;pointer-events:none}
+html.dark .sun{background:radial-gradient(circle,#e9eef7 0 45%,rgba(233,238,247,0) 70%);opacity:.5}
+.pyr-wrap{flex:1;min-height:0;display:flex;padding:10px 10px 12px 34px;position:relative}
+.axis{position:absolute;left:8px;top:12px;bottom:10px;width:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--muted);pointer-events:none}
+.axis .bar{flex:1;width:6px;margin:4px 0;border-radius:3px;background:linear-gradient(180deg,var(--gold),rgba(180,83,9,.08))}
+.axis span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.pyr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:0}
+.tier{position:relative;flex:1 1 0;min-height:0;max-height:64px;border-radius:3px 3px 0 0;border:2px dashed color-mix(in srgb,var(--sand4) 70%,transparent);background:color-mix(in srgb,var(--sand1) 55%,transparent);color:var(--stone-ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;cursor:pointer;font-weight:700;font-size:clamp(11px,.5vw + 1.1vh + 3px,15px);line-height:1.1;text-align:center;transition:background .25s,border-color .25s,transform .2s}
+html.dark .tier{background:rgba(230,211,170,.12);color:var(--muted)}
+.tier .num{font-weight:600;opacity:.75;font-size:.9em}
+.tier.target{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,transparent)}
+.tier.filled{border:0;border-top:3px solid rgba(255,255,255,.55);color:var(--stone-ink);background:
+  repeating-linear-gradient(90deg,transparent 0 46px,var(--mortar) 46px 47px),
+  linear-gradient(180deg,var(--sand2),var(--sand3));box-shadow:inset 0 -3px 0 rgba(120,86,30,.18)}
+html.dark .tier.filled{color:var(--stone-ink);border-top-color:rgba(255,255,255,.35)}
+.tier.filled:nth-child(odd){background:repeating-linear-gradient(90deg,transparent 0 23px,var(--mortar) 23px 24px,transparent 24px 46px),linear-gradient(180deg,var(--sand2),var(--sand3))}
+.tier.filled.sel{box-shadow:inset 0 0 0 3px var(--gold),inset 0 -3px 0 rgba(120,86,30,.18)}
+html.dark .tier.filled.sel{box-shadow:inset 0 0 0 3px #7a3e05}
+.tier .lab{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tier svg{width:1.6em;height:1.6em;flex:none;fill:currentColor}
+.tier.pop{animation:pop .45s ease}
+.tier.nudge{animation:nudge .4s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ground-note{position:absolute;right:8px;bottom:3px;font-size:10px;color:var(--muted);opacity:.8}
+
+.side{grid-area:1/2/2/3;display:flex;flex-direction:column;gap:8px;min-height:0}
+.tray{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px 4px 6px;border-radius:10px;border:1px solid var(--sand4);background:linear-gradient(180deg,var(--sand1),var(--sand2));color:var(--stone-ink);font-weight:700;font-size:13px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;line-height:1.15}
+.chip svg{width:24px;height:24px;fill:currentColor;flex:none}
+.chip[aria-pressed=true]{outline:3px solid var(--teal);outline-offset:1px;background:var(--paper);color:var(--ink)}
+.chip.miss{animation:nudge .4s ease}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:.95}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions .btn{flex:1 1 auto}
+.sn{display:none}
+.done-note{font-size:13.5px;color:var(--muted)}
+.panel{grid-area:1/2/2/3;display:none;flex-direction:column;min-height:0;overflow:hidden;z-index:5}
+.panel.on{display:flex}
+.panel .ph{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.panel .ph h2{margin:0;font-size:17px;flex:1;line-height:1.15}
+.panel .ph .badge{width:40px;height:40px;border-radius:10px;background:linear-gradient(180deg,var(--sand1),var(--sand3));color:var(--stone-ink);display:grid;place-items:center;flex:none}
+.panel .ph .badge svg{width:28px;height:28px;fill:currentColor}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px;line-height:1;flex:none}
+.pb{padding:8px 12px 10px;overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:7px}
+.pb p{margin:0}
+.pb dl{margin:0;display:grid;gap:6px}
+.pb dt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal)}
+.pb dd{margin:0}
+.meter{margin-top:2px}
+.meter .row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.meter .track{flex:1;height:12px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.meter .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--teal);transition:width .6s ease}
+.meter .fill.unsure{background:repeating-linear-gradient(45deg,var(--teal) 0 5px,transparent 5px 9px);border:1.5px solid var(--teal)}
+.meter .ghostbar{position:absolute;inset:0 auto 0 0;width:100%;background:transparent}
+.meter b{color:var(--ink)}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;align-items:center;font-size:12px}
+.chart .hd{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.chart .hd.l{text-align:right;color:var(--gold)}.chart .hd.r{color:var(--teal)}
+.chart .nm{text-align:center;font-weight:700;font-size:11.5px;line-height:1.05;padding:0 2px;max-width:100px}
+.chart .pw,.chart .pp{height:14px;display:flex}
+.chart .pw{justify-content:flex-end}
+.chart .pw i,.chart .pp i{display:block;height:100%;border-radius:3px;transition:width .7s cubic-bezier(.2,.8,.2,1);width:0}
+.chart .pw i{background:var(--gold)}
+.chart .pp i{background:var(--teal)}
+.chart .pp i.unsure{background:repeating-linear-gradient(45deg,var(--teal) 0 4px,transparent 4px 7px);border:1.5px solid var(--teal)}
+.small{font-size:12px;color:var(--muted)}
+.callout{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:8px;padding:7px 10px}
+
+@media (max-width:620px){
+  #v-classes.on{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+  .stage{grid-area:1/1/2/2}
+  .side{grid-area:2/1/3/2}
+  .panel{grid-area:1/1/3/2}
+  .chip{font-size:12px;min-height:40px;padding:3px 8px 3px 4px;gap:4px}
+  .chip .ln{display:none}.chip .sn{display:inline}
+  .actions{flex-wrap:nowrap;gap:4px}
+  .actions .ln{display:none}.actions .sn{display:inline}
+  .side{gap:6px}
+  .msg{font-size:13px}
+  .chip svg{width:20px;height:20px}
+  .actions .btn{font-size:12.5px;padding:0 6px;flex:1 1 auto;min-width:0}
+  .pyr-wrap{padding:6px 6px 12px 28px}
+  .axis{left:5px}
+}
+
+/* ---------- RULERS ---------- */
+.rwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.rcol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.deck{flex:1;min-height:0;position:relative;perspective:1200px}
+.case{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);touch-action:none}
+.case.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r)}
+.face.front{background:linear-gradient(160deg,var(--paper) 0%,var(--paper) 55%,var(--gold-soft) 100%);border:1px solid var(--line);box-shadow:var(--shadow);cursor:grab}
+.face.back{transform:rotateY(180deg);background:var(--paper);border:2px solid var(--teal);box-shadow:var(--shadow)}
+.face .art{flex:1 1 40%;min-height:44px;display:grid;place-items:center;background:linear-gradient(180deg,var(--sand1),var(--sand2));color:var(--stone-ink);border-bottom:1px solid var(--line)}
+.face .art svg{height:78%;max-height:130px;width:auto;max-width:70%}
+.face .art.sm{flex:0 0 26%}
+@media (min-width:701px){.face p{font-size:15.5px}.face .txt{padding:14px 18px}}
+.face .txt{padding:10px 14px 12px;display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:0}
+.face h3{margin:0;font-size:clamp(16px,1vw + 12px,20px);line-height:1.15}
+.place{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.face p{margin:0}
+.face .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--teal-soft);color:var(--teal)}
+.deckbar{display:flex;align-items:center;gap:6px;flex:none}
+.dots{flex:1;display:flex;justify-content:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);border:0;padding:0}
+.count{display:none;flex:1;text-align:center;font-weight:700;font-size:13px;color:var(--muted)}
+@media (max-width:380px){.dots{display:none}.count{display:block}}
+.dot.on{background:var(--ink)}
+.dot.done{background:var(--teal)}
+.navb{width:40px;height:40px;padding:0}
+.bins{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:8px;flex:1;min-height:0}
+.bin{flex-direction:row!important;align-items:center!important;text-align:left!important;padding:10px 14px!important;gap:12px!important}
+.bin svg.bi{width:40px!important;height:40px!important;flex:none}
+.bw{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bin .bt{font-size:15px!important}
+.bd{font-size:13px;color:var(--muted)}
+.bin .pills{justify-content:flex-start!important;margin-top:2px}
+.bin{min-height:96px;border-radius:12px;border:2px dashed var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;text-align:center;transition:border-color .2s,background .2s}
+.bin .bt{font-weight:800;font-size:13px;line-height:1.15;font-family:Manrope,"DM Sans",sans-serif}
+.bin svg.bi{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bin.target,.bin:hover{border-color:var(--teal);background:var(--teal-soft)}
+.bin .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.pill{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:99px;background:var(--teal);color:#fff;border:0;cursor:pointer;min-height:22px}
+html.dark .pill{color:#06201d}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.reason{display:flex;flex-direction:column;gap:6px;padding:12px;text-align:left;cursor:pointer;min-height:0;overflow:auto}
+.reason h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.reason h3 svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.reason p{margin:0}
+.reason .ex{display:none;border-top:1px solid var(--line);padding-top:6px;font-size:13px}
+.reason[aria-expanded=true] .ex{display:block}
+.reason .more{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:'DM Sans',sans-serif}
+.words{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:auto;align-content:start;overflow:auto}
+.word{padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.word.wide{grid-column:1/-1;background:var(--teal-soft);border-color:transparent}
+.word.alt{background:var(--gold-soft)}
+@media (min-width:621px){.words{align-content:center}.word{padding:14px 16px}.word h3{font-size:17px}.word p{font-size:14.5px}}
+.word svg{width:40px;height:40px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.word h3{margin:0 0 2px;font-size:15px}
+.word p{margin:0;font-size:13.5px}
+.rview{flex:1;min-height:0;display:none}
+.rview.on{display:flex;flex-direction:column;gap:8px}
+@media (max-width:700px){
+  .rwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+  .rcol{gap:6px}
+  .bins{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;flex:none}
+  .bin{min-height:70px;padding:6px 4px!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:3px!important}
+  .bin svg.bi{width:24px!important;height:24px!important}
+  .bin .bt{font-size:12px!important}
+  .bd{display:none}
+  .bin .pills{justify-content:center!important}
+  .face .art{flex:0 0 64px}
+  .face.back .art{display:none}
+  .face .txt{padding:8px 12px 10px;gap:4px}
+  .face p{font-size:13.5px}
+  #rmsg{font-size:13px}
+}
+@media (max-width:620px){
+  .reasons{grid-template-columns:minmax(0,1fr);gap:6px}
+  .reason{padding:8px 10px;gap:3px}
+  .reason h3{font-size:15px}
+  .reason h3 svg{width:24px;height:24px}
+  .reason p{font-size:13px}
+  .words{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .word{padding:7px 9px}
+  .word:not(.wide) svg{display:none}
+  .word h3{font-size:14px}
+  .reasons{display:flex;flex-direction:column}
+  .reason{flex:none;overflow:visible}
+  .reasons.has-open .reason[aria-expanded=false] p{display:none}
+  .word svg{width:30px;height:30px}
+  .word p{font-size:12.5px}
+}
+
+/* ---------- COMPARE ---------- */
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.col .ch{padding:8px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--sand1),var(--sand2));color:var(--stone-ink);border-radius:var(--r) var(--r) 0 0}
+.col .ch h3{margin:0;font-size:16px}
+.col .ch div{font-size:11.5px;font-weight:600;opacity:.85}
+.col .gl{display:flex;flex-direction:column;gap:4px;padding:6px;overflow:auto;min-height:0;flex:1}
+.grp{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:4px 8px;cursor:pointer;text-align:left;font-weight:600;font-size:13px;line-height:1.15}
+.grp svg{width:26px;height:26px;flex:none}
+@media (min-width:701px){.grp{flex:1 1 0;max-height:96px;font-size:15px;gap:12px;padding:6px 12px}.grp svg{width:40px;height:40px}.grp .say{width:16px;height:16px}.explain{font-size:14.5px}}
+.grp .nm{flex:1;min-width:0}
+.grp .say{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid currentColor}
+.grp.full svg{fill:var(--teal)} .grp.full .say{background:var(--teal);color:var(--teal)}
+.grp.some svg{fill:var(--gold)} .grp.some .say{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);color:var(--gold)}
+.grp.none svg{fill:var(--none)} .grp.none .say{color:var(--none)}
+.grp.none{color:var(--muted)}
+.grp[aria-pressed=true]{border-color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center;flex:none}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;border:2px solid;display:inline-block}
+.explain{flex:none;padding:9px 12px;min-height:64px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.explain b{color:var(--teal)}
+.gview{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px}
+.gchart{display:flex;flex-direction:column;padding:10px;min-height:0}
+.gbars{flex:1;min-height:60px;display:flex;align-items:stretch;justify-content:center;gap:clamp(14px,6vw,48px);padding-top:6px}
+.gbar{width:clamp(48px,14vw,96px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.gbar .col2{width:100%;border-radius:8px 8px 0 0;transition:height .7s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,var(--sand3),var(--sand4))}
+.gl2{display:block;width:100%;text-align:center;font-size:12.5px;font-weight:800;border-top:2px solid var(--line);padding-top:3px}
+.gtop{display:flex;justify-content:center}
+#gcap{font-size:14px}
+.gbar.w .col2{background:linear-gradient(180deg,#5fb3aa,var(--teal))}
+html.dark .gbar.w .col2{background:linear-gradient(180deg,#5eead4,#2a9d8f)}
+.gbar svg{width:28px;height:28px;fill:var(--ink);flex:none}
+.gdefs{display:flex;flex-direction:column;gap:6px;min-height:0}
+.gdef{text-align:left;padding:8px 12px;cursor:pointer;display:block;width:100%}
+.gdef h3{margin:0;font-size:15px}
+.gdef p{margin:2px 0 0;font-size:13px}
+.gdef[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.gfound{font-size:13px;padding:8px 12px;overflow:auto;min-height:0}
+.gfound h3{margin:0 0 3px;font-size:14px}
+.gfound ul{margin:0;padding-left:18px}
+.gfound li{margin:2px 0}
+@media (max-width:700px){
+  .cols{gap:5px}
+  .col .ch{padding:6px}
+  .col .ch h3{font-size:14px}
+  .col .ch div{font-size:10.5px}
+  .col .gl{padding:4px;gap:3px}
+  .grp{flex-direction:column;gap:2px;padding:4px 3px;text-align:center;font-size:11.5px;min-height:40px}
+  .grp svg{width:22px;height:22px}
+  .grp .say{position:absolute;top:4px;right:4px;width:10px;height:10px}
+  .grp{position:relative}
+  .explain{font-size:12.5px;padding:7px 10px;min-height:58px}
+  .gview{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .gview{gap:6px}
+  .gchart{padding:6px 10px;flex-direction:row;align-items:stretch;gap:12px}
+  .gbars{min-height:0;height:84px;flex:none;gap:10px;padding-top:0}
+  .gbar{width:46px;gap:2px}
+  .gbar svg{width:20px;height:20px}
+  .gl2{font-size:11px}
+  .gside{flex:1;display:flex;flex-direction:column;justify-content:center}
+  #gcap{font-size:13px}
+  .gdefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:5px}
+  .gdef{padding:6px 7px}
+  .gdef h3{font-size:12.5px}
+  .gdef p{font-size:11.5px;line-height:1.25}
+  .gfound{grid-column:1/-1;font-size:12px!important;line-height:1.3}
+  .gfound li{margin:1px 0}
+  .gbars{height:78px}
+  .gfound{font-size:12.5px;padding:6px 10px}
+}
+@media (min-width:701px){.gbars{max-height:340px;margin:auto 0 0}.gchart{justify-content:center}.gbar svg{width:40px;height:40px}.gdefs{justify-content:center}.gside{text-align:center;padding-top:8px}.gdef h3{font-size:16px}.gdef p{font-size:14px}.gfound{font-size:14px}.gfound h3{font-size:15px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="body" d="M6.6 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="6.2" r="3.3"/><use href="#body"/></symbol>
+    <symbol id="i-pharaoh" viewBox="0 0 24 24"><path d="M7.4 10.6 8.6 3.4Q12 1.6 15.4 3.4l1.2 7.2-2.1-.9a3.4 3.4 0 0 1-5 0z"/><use href="#body"/><path d="M18.4 9.5c1.6 0 2 1.6 1.1 2.4l-.6-.5c.3-.4.1-.9-.4-.9-.4 0-.6.3-.6.7V20h-1.1v-8.8c0-1 .6-1.7 1.6-1.7z"/></symbol>
+    <symbol id="i-official" viewBox="0 0 24 24"><circle cx="11" cy="6.2" r="3.3"/><path d="M5.6 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/><rect x="18.6" y="3" width="1.4" height="19" rx=".7"/><circle cx="19.3" cy="3.2" r="1.6"/></symbol>
+    <symbol id="i-scribe" viewBox="0 0 24 24"><circle cx="10.5" cy="6.2" r="3.3"/><path d="M5 22v-6.2c0-3.2 2.4-5.4 5.4-5.4 2.4 0 4.4 1.3 5.1 3.4H13V22z"/><rect x="14.2" y="14.2" width="7.6" height="7.6" rx="1"/><path d="M15.6 16.4h4.8M15.6 18.2h4.8M15.6 20h3" stroke="var(--paper,#fff)" stroke-width=".9"/></symbol>
+    <symbol id="i-soldier" viewBox="0 0 24 24"><circle cx="10.5" cy="6.2" r="3.3"/><path d="M5 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/><path d="M19.6 1.5l1.3 3h-.8V22h-1.1V4.5h-.8z"/><ellipse cx="15.6" cy="16.6" rx="3.2" ry="4.6"/></symbol>
+    <symbol id="i-craft" viewBox="0 0 24 24"><circle cx="10" cy="6.2" r="3.3"/><path d="M4.6 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/><path d="M16.4 12.6h5v1.2c-.3 0-.6.3-.4.7.9 1 1.4 2.4 1.4 3.9 0 2-1.1 3.6-2 3.6h-3c-.9 0-2-1.6-2-3.6 0-1.5.5-2.9 1.4-3.9.2-.4-.1-.7-.4-.7z"/></symbol>
+    <symbol id="i-farmer" viewBox="0 0 24 24"><circle cx="10" cy="6.4" r="3.2"/><path d="M5 5.3h10l-1.3-1.2C12.6 3 11.3 2.6 10 2.6s-2.6.4-3.7 1.5z"/><path d="M4.6 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/><path d="M17.2 22V13h1.1v9z"/><path d="M18.3 13c2.5-.1 4.3 1.6 4.1 4-.9-1.6-2.3-2.4-4.1-2.5z"/></symbol>
+    <symbol id="i-servant" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.2"/><path d="M6.8 3.4h10.4l-1 -2H7.8z"/><use href="#body" transform="translate(0 .6)"/></symbol>
+    <symbol id="i-woman" viewBox="0 0 24 24"><circle cx="12" cy="6.2" r="3.3"/><path d="M8.6 5.2c0-3 1.6-4 3.4-4s3.4 1 3.4 4v5h-1.4V6.6h-4v3.6H8.6z"/><path d="M12 10.4c2.8 0 4.6 2 5 4.6L19 22H5l2-7c.4-2.6 2.2-4.6 5-4.6z"/></symbol>
+    <symbol id="i-metic" viewBox="0 0 24 24"><circle cx="10" cy="6.2" r="3.3"/><path d="M4.6 22v-6.2c0-3.2 2.4-5.4 5.4-5.4s5.4 2.2 5.4 5.4V22z"/><path d="M16 15h6v6.6h-6z"/><path d="M17.6 15v-1.6h2.8V15" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-patrician" viewBox="0 0 24 24"><circle cx="12" cy="6.2" r="3.3"/><use href="#body"/><path d="M8 11.4 16.6 21H14L7.2 13.2z" fill="var(--paper,#fff)" opacity=".7"/></symbol>
+    <symbol id="i-many" viewBox="0 0 24 24"><circle cx="6" cy="8" r="2.4"/><path d="M2 20v-4.4c0-2.3 1.8-3.9 4-3.9s4 1.6 4 3.9V20z"/><circle cx="18" cy="8" r="2.4"/><path d="M14 20v-4.4c0-2.3 1.8-3.9 4-3.9s4 1.6 4 3.9V20z"/><circle cx="12" cy="6.6" r="2.8"/><path d="M7.4 22v-5c0-2.7 2-4.6 4.6-4.6s4.6 1.9 4.6 4.6v5z"/></symbol>
+    <symbol id="i-maple" viewBox="0 0 24 24"><path d="M12 1.5l1.7 3.4 1.8-.9-.6 4.6 2.6-2.6.6 1.5 2.8-.5-.8 2.9 1.4.7-4.6 3.8.6 1.6-4.5-.6.1 5.5h-2.2l.1-5.5-4.5.6.6-1.6-4.6-3.8 1.4-.7-.8-2.9 2.8.5.6-1.5 2.6 2.6-.6-4.6 1.8.9z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand"><h1>Who Had the Power?</h1><span class="eyebrow">Ancient Civilizations</span></div>
+  <div class="tabs" role="tablist" aria-label="Choose an activity">
+    <button class="tab" role="tab" id="t-classes" aria-controls="v-classes" data-mode="classes"><span class="long">Social pyramid</span><span class="short">Pyramid</span></button>
+    <button class="tab" role="tab" id="t-rulers" aria-controls="v-rulers" data-mode="rulers"><span class="long">Rulers &amp; power</span><span class="short">Rulers</span></button>
+    <button class="tab" role="tab" id="t-compare" aria-controls="v-compare" data-mode="compare"><span class="long">Who had a say?</span><span class="short">Who had a say?</span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ CLASSES ============ -->
+  <section class="view" id="v-classes" role="tabpanel" aria-labelledby="t-classes">
+    <div class="stage">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="pyr-wrap">
+        <div class="axis" aria-hidden="true"><span>More power</span><div class="bar"></div><span>Less</span></div>
+        <div class="pyr" id="pyr" role="group" aria-label="Egypt's social pyramid, top to bottom"></div>
+      </div>
+    </div>
+    <div class="side" id="side">
+      <p class="msg" id="cmsg" aria-live="polite">Build Egypt's social pyramid. <b>Drag</b> each group to its level, or <b>tap</b> a group, then tap a level.</p>
+      <div class="tray" id="tray" aria-label="Groups to place"></div>
+      <div class="actions">
+        <button class="btn" id="showme" type="button">Show me</button>
+        <button class="btn" id="creset" type="button">Reset</button>
+        <button class="btn" id="powtog" type="button" aria-pressed="false"><span class="ln">Power vs. people</span><span class="sn">Power/people</span></button>
+        <button class="btn" id="womenbtn" type="button"><span class="ln">Women &amp; power</span><span class="sn">Women</span></button>
+      </div>
+    </div>
+    <div class="panel card" id="panel" role="region" aria-labelledby="ptitle">
+      <div class="ph"><div class="badge" id="pbadge" aria-hidden="true"></div><h2 id="ptitle"></h2><button class="x" id="pclose" type="button" aria-label="Close">&times;</button></div>
+      <div class="pb" id="pbody"></div>
+    </div>
+  </section>
+
+  <!-- ============ RULERS ============ -->
+  <section class="view" id="v-rulers" role="tabpanel" aria-labelledby="t-rulers">
+    <div class="seg" role="group" aria-label="Part">
+      <button class="btn" data-r="sort" aria-pressed="true"><span>Get power</span></button>
+      <button class="btn" data-r="keep" aria-pressed="false"><span>Keep power</span></button>
+      <button class="btn" data-r="words" aria-pressed="false"><span>Words</span></button>
+    </div>
+    <div class="rview on" id="r-sort">
+      <div class="rwrap">
+        <div class="rcol">
+          <div class="deck" id="deck"></div>
+          <div class="deckbar">
+            <button class="btn navb" id="prev" type="button" aria-label="Previous case">&#8249;</button>
+            <div class="dots" id="dots"></div><span class="count" id="count" aria-hidden="true"></span>
+            <button class="btn" id="flipb" type="button">Show answer</button>
+            <button class="btn navb" id="next" type="button" aria-label="Next case">&#8250;</button>
+            <button class="btn navb" id="rreset" type="button" aria-label="Start over" title="Start over">&#8634;</button>
+          </div>
+        </div>
+        <div class="rcol">
+          <p class="msg" id="rmsg" aria-live="polite">How did this ruler <b>get</b> power? Drag the case card to a box, or tap a box.</p>
+          <div class="bins" id="bins"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rview" id="r-keep">
+      <p class="msg" style="flex:none">Why did people <b>go along</b> with their rulers? Tap a reason for a real example.</p>
+      <div class="reasons" id="reasons"></div>
+    </div>
+    <div class="rview" id="r-words">
+      <div class="words" id="words"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="view" id="v-compare" role="tabpanel" aria-labelledby="t-compare">
+    <div class="seg" role="group" aria-label="Part">
+      <button class="btn" data-c="say" aria-pressed="true"><span>Who decided?</span></button>
+      <button class="btn" data-c="gender" aria-pressed="false"><span>Men &amp; women</span></button>
+    </div>
+    <div class="rview on" id="c-say">
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--teal);border-color:var(--teal)"></i>Big say</span>
+        <span><i style="background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);border-color:var(--gold)"></i>Some say</span>
+        <span><i style="border-color:var(--none)"></i>No say</span>
+      </div>
+      <div class="cols" id="cols"></div>
+      <div class="explain card" id="cexplain" aria-live="polite"></div>
+    </div>
+    <div class="rview" id="c-gender">
+      <div class="gview">
+        <div class="gchart card">
+          <div class="gbars" aria-hidden="true">
+            <div class="gbar m"><div class="gtop"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg></div><div class="col2" id="gm"></div><span class="gl2">Men</span></div>
+            <div class="gbar w"><div class="gtop"><svg viewBox="0 0 24 24"><use href="#i-woman"/></svg></div><div class="col2" id="gw"></div><span class="gl2">Women</span></div>
+          </div>
+          <div class="gside"><div class="small" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:11px">Share of power</div><div id="gcap" aria-live="polite">Who holds the power?</div></div>
+        </div>
+        <div class="gdefs">
+          <button class="card gdef" data-g="pat" aria-pressed="true"><h3>Patriarchal</h3><p>Men hold most of the power.</p></button>
+          <button class="card gdef" data-g="mat" aria-pressed="false"><h3>Matriarchal</h3><p>Women hold most of the power.</p></button>
+          <button class="card gdef" data-g="ega" aria-pressed="false"><h3>Egalitarian</h3><p>Power is not based on gender. More equal.</p></button>
+          <div class="card gfound">
+            <h3>What have historians found?</h3>
+            <ul>
+              <li><b>Most</b> ancient civilizations (Egypt, Mesopotamia, China, Greece, Rome) were patriarchal.</li>
+              <li>In <b>Kush</b>, queens called Kandakes held great power. Still, historians find very few societies that were fully matriarchal.</li>
+              <li><b>Indus Valley:</b> few palaces or grand tombs have been found, so some historians think power may have been more shared. This is still debated.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="sr" id="live" aria-live="assertive"></p>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ic(id,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function say(t){var l=$('#live');l.textContent='';setTimeout(function(){l.textContent=t},30)}
+
+/* ---------- theme ---------- */
+(function(){
+  var root=document.documentElement, pdoc=null;
+  try{ if(window.parent&&window.parent!==window&&window.parent.document) pdoc=window.parent.document; }catch(e){pdoc=null}
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function apply(){
+    var dark=false;
+    if(pdoc){ try{dark=pdoc.documentElement.classList.contains('dark')}catch(e){dark=mq&&mq.matches} }
+    else dark=!!(mq&&mq.matches);
+    root.classList.toggle('dark',dark);
+  }
+  apply();
+  if(pdoc){ try{ new MutationObserver(apply).observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']}); }catch(e){} }
+  else if(mq){ if(mq.addEventListener) mq.addEventListener('change',apply); else if(mq.addListener) mq.addListener(apply); }
+})();
+
+/* ---------- generic pointer drag ---------- */
+function draggable(el,opts){
+  var start=null,ghost=null,over=null;
+  el.addEventListener('pointerdown',function(e){
+    if(e.button>0) return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!start||e.pointerId!==start.id) return;
+    if(!ghost){
+      if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<8) return;
+      try{el.setPointerCapture(e.pointerId)}catch(_){}
+      ghost=opts.ghost?opts.ghost():el.cloneNode(true);
+      ghost.classList.add('ghost'); ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden','true');
+      document.body.appendChild(ghost);
+      if(opts.onStart) opts.onStart();
+    }
+    ghost.style.left=e.clientX+'px'; ghost.style.top=e.clientY+'px';
+    var t=document.elementFromPoint(e.clientX,e.clientY);
+    t=t&&t.closest(opts.target);
+    if(t!==over){ if(over) over.classList.remove('target'); over=t; if(over) over.classList.add('target'); }
+  });
+  function end(e){
+    if(!start) return;
+    var wasDrag=!!ghost;
+    if(ghost){ghost.remove();ghost=null}
+    if(over){over.classList.remove('target')}
+    var t=over; over=null; start=null;
+    if(wasDrag){ el._dragged=true; setTimeout(function(){el._dragged=false},60); if(t) opts.onDrop(t); else if(opts.onCancel) opts.onCancel(); }
+  }
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',function(){ if(ghost){ghost.remove();ghost=null} if(over){over.classList.remove('target');over=null} start=null; });
+}
+
+/* =====================================================
+   MODE 1: SOCIAL PYRAMID
+   ===================================================== */
+var GROUPS=[
+ {id:'pharaoh',name:'Pharaoh',icon:'i-pharaoh',people:1,pw:7,pplWord:'Just one at a time',
+  who:'The king (or, a few times, the queen) of all Egypt. Egyptians believed the pharaoh was a <b>living god</b>.',
+  life:'Lived in palaces. Made laws, led the army, led religious ceremonies and ordered temples and tombs to be built.',
+  power:'The most power of anyone. The pharaoh owned much of the land and had the final say.',
+  hint:'Clue: this person was believed to be a god on Earth.'},
+ {id:'officials',name:'Officials, nobles & priests',short:'Officials & priests',icon:'i-official',people:4,pw:6,pplWord:'Very few',
+  who:'The <b>vizier</b> (the pharaoh\'s top helper) and other officials ran the government. Nobles were rich families who owned land. Priests ran the temples.',
+  life:'Collected taxes, kept order, ran ceremonies in the temples. Many lived in large homes with servants.',
+  power:'A lot of power and wealth, but they answered to the pharaoh.',
+  hint:'Clue: these people helped the pharaoh run the country and the temples.'},
+ {id:'scribes',name:'Scribes',icon:'i-scribe',people:6,pw:5,pplWord:'Few',
+  who:'People who trained for years to read and write <b>hieroglyphs</b> (Egyptian picture-writing). Very few Egyptians could read.',
+  life:'Kept records of harvests, taxes, laws and trade. Wrote letters and counted goods. Most scribes were men.',
+  power:'Respected and well paid. Being able to write could lead to an important job.',
+  hint:'Clue: reading and writing were rare and respected skills.'},
+ {id:'soldiers',name:'Soldiers',icon:'i-soldier',people:10,pw:4,pplWord:'Some',
+  who:'Fighters who protected Egypt and fought in the pharaoh\'s wars.',
+  life:'Trained, guarded the borders and went on campaigns to other lands.',
+  power:'Some respect. Brave soldiers could be rewarded, for example with land.',
+  hint:'Clue: they protected the country, but did not run it.'},
+ {id:'crafts',name:'Craftspeople & merchants',short:'Craftspeople',icon:'i-craft',people:18,pw:3,pplWord:'Many',
+  who:'Skilled workers like potters, carpenters, jewellers, weavers and painters. Merchants traded goods.',
+  life:'Worked in workshops making things for homes, temples and tombs. Merchants traded along the Nile and with other lands.',
+  power:'Little power, but their skills were valued.',
+  hint:'Clue: skilled makers and traders, just above the farmers.'},
+ {id:'farmers',name:'Farmers',icon:'i-farmer',people:100,pw:2,pplWord:'The largest group by far',
+  who:'Most Egyptians were farmers. They grew wheat, barley and vegetables in the rich soil the Nile flood left behind.',
+  life:'Planted and harvested crops and lifted water with a <b>shaduf</b> (a bucket on a pole). They paid part of the harvest as taxes. Many also worked on the pharaoh\'s building projects.',
+  power:'Very little. Much of the land they worked belonged to the pharaoh, nobles or temples.',
+  hint:'Clue: this was the biggest group. Most people did this job.'},
+ {id:'enslaved',name:'Enslaved people & servants',short:'Enslaved & servants',icon:'i-servant',people:14,pw:1,unsure:true,pplWord:'Historians are not sure how many. Fewer than farmers.',
+  who:'Servants worked in the homes of rich families. Many enslaved people were prisoners captured in wars.',
+  life:'Did hard work in homes, fields, mines and on building projects. Historians now think the Great Pyramid was built mainly by paid Egyptian workers, not enslaved people.',
+  power:'The least power and freedom of anyone.',
+  hint:'Clue: they had the least freedom of all.'}
+];
+var TRAY_ORDER=[5,2,0,6,3,1,4];
+var placed=[false,false,false,false,false,false,false], selected=null, miss={}, openLevel=null, panelMode=null;
+var pyr=$('#pyr'), tray=$('#tray'), cmsg=$('#cmsg');
+var WIDTHS=[30,41,52,63,74,86,98];
+
+function buildPyramid(){
+  pyr.innerHTML='';
+  GROUPS.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='tier'; b.dataset.level=i;
+    b.style.width=WIDTHS[i]+'%';
+    pyr.appendChild(b);
+    b.addEventListener('click',function(){ if(b._dragged) return; tierClick(i) });
+    b.addEventListener('keydown',function(e){
+      var tiers=$$('.tier',pyr), k=e.key, j=i;
+      if(k==='ArrowUp') j=Math.max(0,i-1); else if(k==='ArrowDown') j=Math.min(6,i+1); else if(k==='Home') j=0; else if(k==='End') j=6;
+      else if(k==='Escape'){ deselect(); return } else return;
+      e.preventDefault(); tiers[j].focus();
+    });
+  });
+  renderTiers();
+}
+function renderTiers(){
+  $$('.tier',pyr).forEach(function(b,i){
+    var g=GROUPS[i];
+    b.classList.toggle('filled',placed[i]);
+    b.classList.toggle('sel',openLevel===i&&panelMode==='level');
+    if(placed[i]){
+      b.innerHTML=ic(g.icon)+'<span class="lab">'+g.name.replace('&','&amp;')+'</span>';
+      b.setAttribute('aria-label','Level '+(i+1)+': '+g.name+'. Open details.');
+    }else{
+      b.innerHTML='<span class="num">'+(i===0?'Top':i===6?'Bottom':'Level '+(i+1))+'</span>';
+      b.setAttribute('aria-label','Level '+(i+1)+' of 7, empty'+(i===0?', top of the pyramid':i===6?', bottom of the pyramid':''));
+    }
+  });
+}
+function buildTray(){
+  tray.innerHTML='';
+  TRAY_ORDER.forEach(function(i){
+    if(placed[i]) return;
+    var g=GROUPS[i], c=document.createElement('button');
+    c.type='button'; c.className='chip'; c.dataset.g=i; c.setAttribute('aria-pressed',selected===i?'true':'false');
+    c.innerHTML=ic(g.icon)+'<span class="ln">'+esc(g.name)+'</span><span class="sn">'+esc(g.short||g.name)+'</span>';c.setAttribute('aria-label',g.name);
+    c.addEventListener('click',function(){
+      if(c._dragged) return;
+      if(selected===i){deselect();return}
+      selected=i; $$('.chip',tray).forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+      setMsg('Now tap the level where <b>'+esc(g.name)+'</b> belong.');
+      if(c._kbd){ var first=$$('.tier',pyr).filter(function(t,k){return !placed[k]})[0]; if(first) first.focus(); say('Selected '+g.name+'. Use the up and down arrow keys to choose a level, then press Enter.'); }
+    });
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ c._kbd=true; setTimeout(function(){c._kbd=false},50) } });
+    draggable(c,{target:'.tier',onStart:function(){selected=i},onDrop:function(t){ tryPlace(i,+t.dataset.level) }});
+    tray.appendChild(c);
+  });
+  var left=placed.filter(function(p){return !p}).length;
+  if(!left){
+    tray.innerHTML='<p class="done-note">Every group is in place. <b style="color:var(--teal)">Tap any level</b> to learn about it, or try <b style="color:var(--teal)">Power vs. people</b>.</p>';
+  }
+  $('#showme').disabled=!left; $('#showme').style.opacity=left?1:.5;
+}
+function esc(s){return s.replace(/&/g,'&amp;')}
+function setMsg(h,hint){cmsg.innerHTML=h;cmsg.classList.toggle('hint',!!hint)}
+function deselect(){selected=null;$$('.chip',tray).forEach(function(x){x.setAttribute('aria-pressed','false')})}
+function tierClick(i){
+  if(selected!==null){ tryPlace(selected,i); return }
+  if(placed[i]){ openPanel('level',i); return }
+  setMsg('This level is still empty. Pick a group first, then tap here.');
+}
+function tryPlace(g,lvl){
+  var tier=$$('.tier',pyr)[lvl];
+  if(placed[lvl]&&g!==lvl){ setMsg('That level is already built. Try an empty one.',true); return }
+  if(g===lvl){
+    placed[lvl]=true; selected=null;
+    renderTiers(); buildTray();
+    tier=$$('.tier',pyr)[lvl]; tier.classList.add('pop');
+    var left=placed.filter(function(p){return !p}).length;
+    var G=GROUPS[g];
+    setMsg(left?'<b>Yes!</b> '+esc(G.name)+' go on level '+(lvl+1)+'. '+left+' to go. Tap a placed level to learn more.':'<b>You built the whole pyramid!</b> Tap any level to explore it.');
+    say(G.name+' placed on level '+(lvl+1)+'.'+(left?' '+left+' groups left.':' Pyramid complete.'));
+    if(!left) openPanel('chart');
+    var nc=$('.chip',tray); if(nc&&document.activeElement===tier) nc.focus(); else if(!nc) tier.focus();
+    return;
+  }
+  miss[g]=(miss[g]||0)+1;
+  var G2=GROUPS[g], dir=g>lvl?'less power than that, so try <b>lower</b>.':'more power than that, so try <b>higher</b>.';
+  var extra=miss[g]>=2?' '+G2.hint:'';
+  setMsg('Not quite. '+esc(G2.name)+' had '+dir+extra,true);
+  say('Not quite. Try '+(g>lvl?'lower.':'higher.'));
+  if(tier){tier.classList.remove('nudge');void tier.offsetWidth;tier.classList.add('nudge')}
+  var chip=$('.chip[data-g="'+g+'"]',tray); if(chip){chip.classList.remove('miss');void chip.offsetWidth;chip.classList.add('miss')}
+}
+function showMe(){
+  var todo=[];placed.forEach(function(p,i){if(!p)todo.push(i)});
+  selected=null;
+  todo.forEach(function(i,k){
+    setTimeout(function(){
+      placed[i]=true; renderTiers(); buildTray(); $$('.tier',pyr)[i].classList.add('pop');
+      if(k===todo.length-1){ setMsg('Here is the whole pyramid. <b>Tap any level</b> to learn about that group.'); say('All groups placed.'); }
+    }, reduce?0:k*160);
+  });
+}
+function resetClasses(){placed=[false,false,false,false,false,false,false];selected=null;miss={};closePanel();renderTiers();buildTray();setMsg('Build Egypt\'s social pyramid. <b>Drag</b> each group to its level, or <b>tap</b> a group, then tap a level.')}
+
+var panel=$('#panel'), pbody=$('#pbody'), ptitle=$('#ptitle'), pbadge=$('#pbadge');
+function openPanel(mode,i){
+  panelMode=mode; openLevel=(mode==='level')?i:null;
+  $('#powtog').setAttribute('aria-pressed',mode==='chart'?'true':'false');
+  if(mode==='level'){
+    var g=GROUPS[i];
+    ptitle.textContent=g.name; pbadge.innerHTML=ic(g.icon);
+    pbody.innerHTML='<dl><div><dt>Who were they?</dt><dd>'+g.who+'</dd></div><div><dt>Daily life</dt><dd>'+g.life+'</dd></div><div><dt>Power and rights</dt><dd>'+g.power+'</dd></div></dl>'+
+      '<div class="meter"><dt style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal)">How many people?</dt>'+
+      '<div class="row"><div class="track" role="img" aria-label="'+g.pplWord+'"><div class="fill'+(g.unsure?' unsure':'')+'" style="width:0"></div></div></div>'+
+      '<div class="small"><b>'+g.pplWord+'.</b> '+(i===5?'Farmers were the biggest group.':'')+' Bar shows a rough idea, not an exact count.</div></div>'+
+      '<div style="display:flex;gap:6px;margin-top:2px"><button class="btn" type="button" id="pup" '+(i===0?'disabled style="opacity:.45"':'')+'>&#8593; Level above</button><button class="btn" type="button" id="pdn" '+(i===6?'disabled style="opacity:.45"':'')+'>Level below &#8595;</button></div>';
+    var f=$('.fill',pbody); requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width=Math.max(2,g.people)+'%'})});
+    var up=$('#pup'),dn=$('#pdn');
+    up.onclick=function(){stepLevel(i,-1)}; dn.onclick=function(){stepLevel(i,1)};
+  }else if(mode==='chart'){
+    ptitle.textContent='Power vs. number of people'; pbadge.innerHTML=ic('i-many');
+    var h='<p class="small" style="margin:0">Each row is one level of the pyramid. Bars show a rough idea, not exact numbers.</p><div class="chart" role="img" aria-label="Chart: the pharaoh had the most power but was just one person. Farmers had little power but were the largest group."><div class="hd l">Power</div><div></div><div class="hd r">People</div>';
+    GROUPS.forEach(function(g){
+      h+='<div class="pw"><i style="--w:'+(g.pw/7*100)+'%"></i></div><div class="nm" title="'+g.name+'">'+(g.id==='officials'?'Officials &amp; priests':g.id==='crafts'?'Craftspeople':g.id==='enslaved'?'Enslaved &amp; servants':g.name)+'</div><div class="pp"><i class="'+(g.unsure?'unsure':'')+'" style="--w:'+Math.max(3,g.people)+'%"></i></div>';
+    });
+    h+='</div><div class="callout"><b>See the pattern?</b> The higher the level, the <b>more power</b> but the <b>fewer people</b>. A few people at the top ruled over many people below.</div><p class="small" style="margin:0">Striped bar: historians are not sure how many enslaved people there were. Moving up to a higher level was usually very hard.</p>';
+    pbody.innerHTML=h;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.chart i',pbody).forEach(function(x,k){setTimeout(function(){x.style.width=x.style.getPropertyValue('--w')},reduce?0:k*40)})})});
+  }else if(mode==='women'){
+    ptitle.textContent='Women and power in Egypt'; pbadge.innerHTML=ic('i-woman');
+    pbody.innerHTML='<p>Egyptian women could <b>own property</b>, <b>run businesses</b> and <b>go to court</b>. That was more rights than women had in many other ancient places.</p>'+
+      '<p>But <b>men held most jobs with power</b>, like officials, priests and scribes. So Egypt was still <b>patriarchal</b> (men held most of the power).</p>'+
+      '<div class="callout"><b>Women who ruled as pharaoh</b><br><b>Hatshepsut</b> ruled about 1479 to 1458 BCE. She built great temples and sent trading trips to faraway lands.<br><b>Cleopatra VII</b> was the last pharaoh. After she died in 30 BCE, Rome took over Egypt.</div>'+
+      '<p class="small">A few other women also ruled, but almost all pharaohs were men.</p>';
+  }
+  panel.classList.add('on'); renderTiers();
+  if(mode!=='level'||!panel.contains(document.activeElement)){}
+}
+function stepLevel(i,d){
+  var j=i+d; if(j<0||j>6) return;
+  if(!placed[j]){ setMsg('That level is still empty. Place its group first, or use <b>Show me</b>.'); closePanel(); return }
+  openPanel('level',j); var b=$(d<0?'#pup':'#pdn'); if(b&&!b.disabled) b.focus(); else $('#pclose').focus();
+}
+function closePanel(){panel.classList.remove('on');panelMode=null;openLevel=null;$('#powtog').setAttribute('aria-pressed','false');renderTiers()}
+$('#pclose').addEventListener('click',function(){var lv=openLevel;closePanel(); var t=lv!=null?$$('.tier',pyr)[lv]:$('#powtog'); if(t) t.focus()});
+$('#showme').addEventListener('click',showMe);
+$('#creset').addEventListener('click',resetClasses);
+$('#powtog').addEventListener('click',function(){ if(panelMode==='chart') closePanel(); else {openPanel('chart'); $('#pclose').focus()} });
+$('#womenbtn').addEventListener('click',function(){ openPanel('women'); $('#pclose').focus() });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&panel.classList.contains('on')&&curMode==='classes'){ $('#pclose').click() } });
+buildPyramid(); buildTray();
+
+/* =====================================================
+   MODE 2: RULERS
+   ===================================================== */
+var BINS=[
+ {id:'gods',name:'Chosen by the gods',desc:'The ruler said the gods chose them, or that they were a god.',svg:'<circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/>'},
+ {id:'born',name:'Born into the ruling family',desc:'Power passed down from parent to child.',svg:'<path d="M6 13l3.5 4L13 9l3 6 3-6 3.5 8L26 13l-2 9H8z"/><path d="M8 26h16"/>'},
+ {id:'force',name:'Took it by force',desc:'The ruler won power with armies and war.',svg:'<path d="M16 4l9 3.5v7c0 6-4 10-9 12.5C11 24.5 7 20.5 7 14.5v-7z"/><path d="M12 13l8 8M20 13l-8 8"/>'}
+];
+var CASES=[
+ {id:'god',short:'Living god',title:'The pharaoh as a living god',place:'Egypt · about 3100 to 30 BCE',
+  front:'Egyptians believed their pharaoh was a god living on Earth, the son of the sun god Ra.',
+  ans:'gods',also:{born:'Partly true! Most pharaohs did inherit the throne. But the big idea here is that people believed the pharaoh <b>was a god</b>.'},
+  back:'If the pharaoh was a god, then disobeying the pharaoh meant disobeying the gods. That made the pharaoh\'s power very hard to question.',
+  art:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="30" r="13" fill="#c9862a" stroke="none"/><path d="M60 8v-5M60 52v5M38 30h-6M82 30h6M44 14l-4-4M76 14l4-4M44 46l-4 4M76 46l4 4" opacity=".7"/><path d="M38 76l22-22 22 22z" fill="currentColor" opacity=".18" stroke="none"/><path d="M18 76h84"/></svg>'},
+ {id:'mandate',short:'Mandate of Heaven',title:'The Mandate of Heaven',place:'China · Zhou dynasty, from about 1046 BCE',
+  front:'The Zhou kings said that <b>heaven</b> gives a good ruler the right to rule. This idea is called the Mandate of Heaven.',
+  ans:'gods',
+  back:'Heaven could also <b>take the right away</b> if a ruler ruled badly. People saw floods, famine (not enough food) and revolts as signs. The Zhou used this idea to explain why they replaced the Shang kings. Much later, European kings had a similar idea, the "divine right of kings".',
+  art:'<svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="32" fill="currentColor" opacity=".12"/><text x="60" y="56" text-anchor="middle" font-size="46" font-family="serif" fill="currentColor">天</text></svg>',
+  artLabel:'The Chinese character for heaven'},
+ {id:'qin',short:'Qin Shi Huang',title:'Qin Shi Huang, the first emperor',place:'China · 221 BCE',
+  front:'The king of Qin fought and conquered all the other warring states. In 221 BCE he united China and called himself the First Emperor.',
+  ans:'force',also:{born:'Partly true! He was born into Qin\'s royal family and became king of Qin. But he took control of <b>all of China</b> by war.'},
+  back:'He won by war, then kept power with <b>strict laws and harsh punishments</b>. He also made coins, writing and weights the same everywhere. His tomb is guarded by the Terracotta Army, found by farmers digging a well in 1974.',
+  art:'<svg viewBox="0 0 120 80" fill="currentColor"><g opacity=".85"><circle cx="34" cy="26" r="7"/><path d="M24 76V44c0-7 4-11 10-11s10 4 10 11v32z"/><circle cx="60" cy="22" r="8"/><path d="M48 76V42c0-8 5-12 12-12s12 4 12 12v34z"/><circle cx="86" cy="26" r="7"/><path d="M76 76V44c0-7 4-11 10-11s10 4 10 11v32z"/></g></svg>',
+  artLabel:'Terracotta warriors'},
+ {id:'son',short:'Son of a pharaoh',title:'A son becomes pharaoh',place:'Egypt',
+  front:'When a pharaoh died, usually his son became the next pharaoh. The crown stayed in the family.',
+  ans:'born',also:{gods:'Partly true! The new pharaoh was also seen as a god. But here, he got the throne because of <b>who his father was</b>.'},
+  back:'Passing power down in a family is called <b>heredity</b>. A family of rulers, one after another, is a <b>dynasty</b>. Historians count about 30 dynasties in ancient Egypt.',
+  art:'<svg viewBox="0 0 120 80" fill="currentColor"><circle cx="42" cy="22" r="9"/><path d="M28 78V46c0-9 6-14 14-14s14 5 14 14v32z"/><circle cx="80" cy="34" r="7"/><path d="M69 78V54c0-7 5-11 11-11s11 4 11 11v24z"/><path d="M57 18c8-8 18-8 24 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M78 15l4 6-7 1z"/></svg>',
+  artLabel:'A father and son'},
+ {id:'augustus',short:'Augustus',title:'Augustus, Rome\'s first emperor',place:'Rome · 27 BCE',
+  front:'After years of <b>civil war</b> (war between groups in the same country), Octavian defeated his rivals with his armies.',
+  ans:'force',also:{born:'Partly true! Octavian was Julius Caesar\'s adopted son and heir, and that helped him. But he won control by <b>defeating his rivals in war</b>.'},
+  back:'In 27 BCE the Senate gave him the name <b>Augustus</b>. Rome still had a Senate, but Augustus held the real power. The Roman Republic had become an empire. Real rulers often used <b>more than one</b> way to get power!',
+  art:'<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M60 70C34 66 26 44 32 22M60 70c26-4 34-26 28-48"/><g fill="currentColor" stroke="none" opacity=".85"><ellipse cx="33" cy="30" rx="3" ry="7" transform="rotate(-20 33 30)"/><ellipse cx="35" cy="44" rx="3" ry="7" transform="rotate(-40 35 44)"/><ellipse cx="44" cy="57" rx="3" ry="7" transform="rotate(-60 44 57)"/><ellipse cx="87" cy="30" rx="3" ry="7" transform="rotate(20 87 30)"/><ellipse cx="85" cy="44" rx="3" ry="7" transform="rotate(40 85 44)"/><ellipse cx="76" cy="57" rx="3" ry="7" transform="rotate(60 76 57)"/></g></svg>',
+  artLabel:'A laurel wreath'},
+ {id:'kandake',short:'Kandakes of Kush',title:'The Kandakes of Kush',place:'Kush (Nubia) · south of Egypt',
+  front:'In the kingdom of Kush, powerful queens called <b>Kandakes</b> came from the royal family and sometimes ruled.',
+  ans:'born',
+  back:'Kandake was a royal title for these queens. One of them, <b>Amanirenas</b>, led her armies against Rome in about 25 BCE. Kush shows that in some places women held great power.',
+  art:'<svg viewBox="0 0 120 80" fill="currentColor"><path d="M48 20l4-10 8 7 8-7 4 10z"/><circle cx="60" cy="30" r="9"/><path d="M44 78l4-26c1-9 6-13 12-13s11 4 12 13l4 26z"/><path d="M14 78l12-30 12 30zM82 78l12-30 12 30z" opacity=".25"/></svg>',
+  artLabel:'A queen and pyramids of Kush'}
+];
+var sorted={}, cur=0, rtries={};
+var deck=$('#deck'), rmsg=$('#rmsg');
+function binById(id){for(var i=0;i<BINS.length;i++) if(BINS[i].id===id) return BINS[i]}
+function buildBins(){
+  var bw=$('#bins'); bw.innerHTML='';
+  BINS.forEach(function(b){
+    var el=document.createElement('div');
+    el.className='bin'; el.dataset.bin=b.id; el.setAttribute('role','button'); el.tabIndex=0;
+    el.setAttribute('aria-label','Put the case in: '+b.name);
+    el.innerHTML='<svg class="bi" viewBox="0 0 32 32" aria-hidden="true">'+b.svg+'</svg><span class="bw"><span class="bt">'+b.name+'</span><span class="bd">'+b.desc+'</span><span class="pills"></span></span>';
+    el.addEventListener('click',function(e){ if(e.target.closest('.pill')) return; sortInto(b.id) });
+    el.addEventListener('keydown',function(e){ if(e.target!==el) return; if(e.key==='Enter'||e.key===' '){e.preventDefault();sortInto(b.id)} });
+    bw.appendChild(el);
+  });
+  renderBins();
+}
+function renderBins(){
+  $$('.bin').forEach(function(el){
+    var p=$('.pills',el); p.innerHTML='';
+    CASES.forEach(function(c,k){
+      if(sorted[c.id]===el.dataset.bin){
+        var b=document.createElement('button'); b.type='button'; b.className='pill'; b.textContent=c.short;
+        b.setAttribute('aria-label','Open case: '+c.title);
+        b.addEventListener('click',function(e){e.stopPropagation();go(k)});
+        p.appendChild(b);
+      }
+    });
+  });
+}
+function renderCase(anim){
+  var c=CASES[cur], done=!!sorted[c.id];
+  deck.innerHTML='';
+  var el=document.createElement('div'); el.className='case'+(done?' flip':'');
+  el.innerHTML='<div class="face front" '+(done?'aria-hidden="true"':'')+'><div class="art" role="img" aria-label="'+(c.artLabel||'Picture')+'">'+c.art+'</div><div class="txt"><span class="place">'+c.place+'</span><h3>'+c.title+'</h3><p>'+c.front+'</p></div></div>'+
+    '<div class="face back" '+(done?'':'aria-hidden="true"')+'><div class="art sm" aria-hidden="true">'+c.art+'</div><div class="txt"><span class="place">'+c.place+'</span><h3>'+c.title+'</h3><span class="tag">'+binById(c.ans).name+'</span><p>'+c.back+'</p></div></div>';
+  deck.appendChild(el);
+  draggable(el,{target:'.bin',ghost:function(){var g=document.createElement('div');g.className='chip';g.style.background='var(--paper)';g.style.color='var(--ink)';g.textContent=c.title;return g},onDrop:function(t){sortInto(t.dataset.bin)}});
+  $('#count').textContent=(cur+1)+' / '+CASES.length;
+  $$('.dot').forEach(function(d,k){d.classList.toggle('on',k===cur);d.classList.toggle('done',!!sorted[CASES[k].id]&&k!==cur);});
+  $('#flipb').textContent=done?'Card front':'Show answer';
+  $('#flipb').dataset.state=done?'back':'front';
+}
+function buildDots(){
+  var d=$('#dots'); d.innerHTML='';
+  d.setAttribute('aria-hidden','true');
+  CASES.forEach(function(c,k){var b=document.createElement('span');b.className='dot';d.appendChild(b)});
+}
+function go(k){ cur=(k+CASES.length)%CASES.length; renderCase(); var c=CASES[cur]; setR(sorted[c.id]?'Case '+(cur+1)+' of 6 (sorted). <b>'+esc(c.title)+'</b>.':'Case '+(cur+1)+' of 6. How did this ruler <b>get</b> power? Drag the card to a box, or tap a box.') }
+function setR(h,hint){rmsg.innerHTML=h;rmsg.classList.toggle('hint',!!hint)}
+function sortInto(bin){
+  var c=CASES[cur];
+  if(sorted[c.id]){ setR('This case is already sorted. Use the arrow to go to the next case.'); return }
+  if(bin===c.ans){
+    sorted[c.id]=bin; renderBins(); renderCase();
+    var left=CASES.filter(function(x){return !sorted[x.id]}).length;
+    setR('<b>Yes!</b> '+binById(bin).name+'. Read the back of the card.'+(left?' Then try the next case.':' <b>All 6 cases sorted!</b>'));
+    say('Correct. '+binById(bin).name+'. '+c.back.replace(/<[^>]+>/g,''));
+    return;
+  }
+  if(c.also&&c.also[bin]){
+    sorted[c.id]=c.ans; renderBins(); renderCase();
+    setR(c.also[bin]+' So it goes in <b>'+binById(c.ans).name+'</b>.');
+    say(c.also[bin].replace(/<[^>]+>/g,'')+' It goes in '+binById(c.ans).name+'.');
+    return;
+  }
+  rtries[c.id]=(rtries[c.id]||0)+1;
+  var hint={gods:'Clue: look for words about gods or heaven.',born:'Clue: look for a family, a parent or a royal family.',force:'Clue: look for words about war, armies or conquering.'}[c.ans];
+  setR('Not quite. Read the card again. '+(rtries[c.id]>=2?hint+' Or tap <b>Show answer</b>.':hint),true);
+  say('Not quite. '+hint);
+  var el=$('.case',deck); if(el){el.classList.remove('nudge');void el.offsetWidth;el.style.animation='nudge .4s ease';setTimeout(function(){el.style.animation=''},420)}
+}
+$('#prev').addEventListener('click',function(){go(cur-1)});
+$('#next').addEventListener('click',function(){go(cur+1)});
+$('#flipb').addEventListener('click',function(){
+  var c=CASES[cur], el=$('.case',deck), f=$('.front',el), b=$('.back',el);
+  var toBack=!el.classList.contains('flip');
+  el.classList.toggle('flip',toBack); f.setAttribute('aria-hidden',toBack?'true':'false'); b.setAttribute('aria-hidden',toBack?'false':'true');
+  $('#flipb').textContent=toBack?'Card front':'Show answer';
+  if(toBack&&!sorted[c.id]){ sorted[c.id]=c.ans; renderBins(); setR('The answer is <b>'+binById(c.ans).name+'</b>. Read why on the card.'); say('Answer: '+binById(c.ans).name+'. '+c.back.replace(/<[^>]+>/g,'')); $$('.dot')[cur].classList.remove('done') }
+});
+$('#rreset').addEventListener('click',function(){sorted={};rtries={};renderBins();go(0)});
+deck.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){go(cur-1)} else if(e.key==='ArrowRight'){go(cur+1)} });
+deck.tabIndex=0; deck.setAttribute('aria-label','Case cards. Use left and right arrow keys to change case.');
+buildBins(); buildDots(); renderCase();
+
+var REASONS=[
+ {t:'Tradition',svg:'<path d="M8 26V12l8-6 8 6v14"/><path d="M12 26v-8h8v8"/><path d="M4 26h24"/>',
+  p:'"It has always been this way." People grew up with a ruler and learned to respect them.',
+  ex:'Egypt had pharaohs for about 3,000 years. Children learned that the pharaoh kept the world in order, so following the pharaoh felt normal.'},
+ {t:'Stability & safety',svg:'<path d="M16 4l10 4v7c0 6.5-4.3 11-10 13C10.3 26 6 21.5 6 15V8z"/><path d="M11.5 16l3 3 6-6"/>',
+  p:'Many people wanted peace, food and protection. A strong ruler could give them that.',
+  ex:'After years of civil war, Augustus brought Rome about 200 years of peace, called the <b>Pax Romana</b> ("Roman Peace"). In Egypt, the pharaoh\'s officials stored grain for years with bad harvests.'},
+ {t:'Fear',svg:'<path d="M16 5v14"/><circle cx="16" cy="25" r="1.6" fill="var(--gold)"/><path d="M5 28L16 3l11 25z"/>',
+  p:'Rulers had armies and could punish anyone who disobeyed. Many people followed so they would not get in trouble.',
+  ex:'Qin Shi Huang used <b>strict laws and harsh punishments</b>. People who broke the rules could be punished very badly.'}
+];
+(function(){
+  var w=$('#reasons');
+  REASONS.forEach(function(r){
+    var b=document.createElement('button'); b.type='button'; b.className='card reason'; b.setAttribute('aria-expanded','false');
+    b.innerHTML='<h3><svg viewBox="0 0 32 32" aria-hidden="true">'+r.svg+'</svg><span style="flex:1">'+r.t+'</span><span class="more">Example +</span></h3><p>'+r.p+'</p><div class="ex"><b style="color:var(--teal)">Example:</b> '+r.ex+'</div>';
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';$$('.reason').forEach(function(x){x.setAttribute('aria-expanded','false');$('.more',x).textContent='Example +'});b.setAttribute('aria-expanded',o?'true':'false');$('.more',b).textContent=o?'Hide':'Example +';w.classList.toggle('has-open',o)});
+    w.appendChild(b);
+  });
+  var WORDS=[
+   {t:'Authoritarian government',wide:1,p:'One ruler or a small group holds the power. Ordinary people do not choose their leaders or the laws.',svg:'<circle cx="20" cy="8" r="4"/><path d="M14 20c0-4 2.5-6 6-6s6 2 6 6"/><circle cx="8" cy="28" r="2.5"/><circle cx="16" cy="28" r="2.5"/><circle cx="24" cy="28" r="2.5"/><circle cx="32" cy="28" r="2.5"/><path d="M5 37c0-2.5 1.3-4 3-4s3 1.5 3 4M13 37c0-2.5 1.3-4 3-4s3 1.5 3 4M21 37c0-2.5 1.3-4 3-4s3 1.5 3 4M29 37c0-2.5 1.3-4 3-4s3 1.5 3 4"/>'},
+   {t:'Monarchy',p:'A king, queen, pharaoh or emperor rules. Power is passed down in the family.',svg:'<path d="M6 16l6 6 8-12 8 12 6-6-3 16H9z"/><path d="M9 36h22"/>'},
+   {t:'Dictatorship',p:'One leader holds all the power, often after taking it by force.',svg:'<path d="M20 4l12 5v9c0 8.5-5.5 14-12 17C13.5 32 8 26.5 8 18V9z"/><path d="M14 15l12 12M26 15L14 27"/>'},
+   {t:'Dynasty',p:'A family of rulers, one after another, like China\'s Han dynasty.',svg:'<circle cx="20" cy="7" r="3.5"/><circle cx="11" cy="20" r="3.5"/><circle cx="29" cy="20" r="3.5"/><circle cx="20" cy="33" r="3.5"/><path d="M18 10l-5 7M22 10l5 7M13 23l5 7M27 23l-5 7"/>'},
+   {t:'Emperor / empire',p:'An emperor rules an empire: many peoples and lands, usually won by conquest.',svg:'<circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c-5 4-5 24 0 28M20 6c5 4 5 24 0 28"/>'},
+   {t:'Monarchy or dictatorship?',wide:2,p:'Sometimes both! Qin Shi Huang and Augustus took power by force. Then each passed it on to a family member.',svg:'<path d="M6 16l4 4 5-8 5 8 4-4-2 10H8z"/><path d="M26 10l9 3.5v6c0 5-3.5 8.5-9 10.5"/><path d="M22 34h-14"/>'}
+  ];
+  var ww=$('#words');
+  WORDS.forEach(function(x){var d=document.createElement('div');d.className='card word'+(x.wide===1?' wide':x.wide===2?' wide alt':'');d.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true">'+x.svg+'</svg><div><h3>'+x.t+'</h3><p>'+x.p+'</p></div>';ww.appendChild(d)});
+})();
+$$('[data-r]').forEach(function(b){b.addEventListener('click',function(){
+  $$('[data-r]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  ['sort','keep','words'].forEach(function(k){$('#r-'+k).classList.toggle('on',k===b.dataset.r)});
+})});
+
+/* =====================================================
+   MODE 3: COMPARE
+   ===================================================== */
+var CIVS=[
+ {n:'Egypt',d:'about 3100 to 30 BCE',g:[
+   {n:'Pharaoh',i:'i-pharaoh',s:'full',x:'The <b>pharaoh</b> made the final decisions. Nobody voted. People believed the pharaoh was a god, so the pharaoh\'s word was law.'},
+   {n:'Officials & priests',i:'i-official',s:'some',x:'<b>Officials and priests</b> advised the pharaoh and carried out orders, like collecting taxes. They had power only because the pharaoh gave it to them.'},
+   {n:'Everyone else',i:'i-many',s:'none',x:'<b>Farmers, workers, soldiers, women and enslaved people</b> had no say in how Egypt was run. They were expected to obey.'}]},
+ {n:'Athens',d:'democracy from about 508 BCE',g:[
+   {n:'Male citizens',i:'i-person',s:'full',x:'<b>Citizens</b> were free adult men born to Athenian parents. They could speak and vote in the Assembly. This was an early <b>democracy</b> (rule by the people).'},
+   {n:'Women',i:'i-woman',s:'none',x:'<b>Women</b> in Athens could not vote or speak in the Assembly, even if they were born in Athens.'},
+   {n:'Metics',i:'i-metic',s:'none',x:'<b>Metics</b> were foreigners who lived and worked in Athens. They paid taxes and could serve in the army, but they could not vote.'},
+   {n:'Enslaved people',i:'i-servant',s:'none',x:'<b>Enslaved people</b> had no rights to take part. Only a small part of the people living in Athens could actually vote.'}]},
+ {n:'Rome',d:'Republic, 509 to 27 BCE',g:[
+   {n:'Patricians',i:'i-patrician',s:'full',x:'<b>Patricians</b> were rich, old families. At first they held the top government jobs and filled the <b>Senate</b> (a group of leaders who gave advice and made decisions).'},
+   {n:'Plebeians',i:'i-person',s:'some',x:'<b>Plebeians</b> were ordinary citizens. Men could vote in assemblies and chose leaders called <b>tribunes</b> to protect them. Over time, plebeians could hold top jobs too.'},
+   {n:'Women',i:'i-woman',s:'none',x:'Roman <b>women</b> could not vote or hold office. The father, called the <b>paterfamilias</b>, was in charge of the family.'},
+   {n:'Enslaved people',i:'i-servant',s:'none',x:'<b>Enslaved people</b> had no say at all. They were at the bottom of Roman society.'}]}
+];
+var DEF_EXPLAIN=ic('i-maple')+'<div>Tap a group to see what say they had. <b>Compare:</b> in Canada today, every citizen 18 or older can vote, no matter their gender or job.</div>';
+(function(){
+  var w=$('#cols'), ex=$('#cexplain');
+  ex.innerHTML=DEF_EXPLAIN; $('svg',ex).style.cssText='width:26px;height:26px;fill:#c8102e;flex:none';
+  CIVS.forEach(function(c){
+    var col=document.createElement('div'); col.className='card col';
+    col.innerHTML='<div class="ch"><h3>'+c.n+'</h3><div>'+c.d+'</div></div><div class="gl" role="group" aria-label="'+c.n+'"></div>';
+    var gl=$('.gl',col);
+    c.g.forEach(function(g){
+      var b=document.createElement('button'); b.type='button'; b.className='grp '+g.s; b.setAttribute('aria-pressed','false');
+      var sw={full:'big say',some:'some say',none:'no say'}[g.s];
+      b.setAttribute('aria-label',c.n+': '+g.n+', '+sw);
+      b.innerHTML=ic(g.i)+'<span class="nm">'+g.n.replace('&','&amp;')+'</span><span class="say" aria-hidden="true"></span>';
+      b.addEventListener('click',function(){
+        var on=b.getAttribute('aria-pressed')!=='true';
+        $$('.grp').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        if(on){ b.setAttribute('aria-pressed','true'); ex.innerHTML='<div><span class="place" style="display:block">'+c.n+' · '+sw+'</span>'+g.x+'</div>'; }
+        else { ex.innerHTML=DEF_EXPLAIN; $('svg',ex).style.cssText='width:26px;height:26px;fill:#c8102e;flex:none'; }
+      });
+      gl.appendChild(b);
+    });
+    w.appendChild(col);
+  });
+})();
+var GD={pat:[82,18,'<b>Patriarchal:</b> men hold most of the power.'],mat:[18,82,'<b>Matriarchal:</b> women hold most of the power.'],ega:[50,50,'<b>Egalitarian:</b> power is shared more equally.']};
+function setG(k){
+  $$('.gdef').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===k?'true':'false')});
+  $('#gm').style.height=GD[k][0]+'%'; $('#gw').style.height=GD[k][1]+'%'; $('#gcap').innerHTML=GD[k][2];
+}
+$$('.gdef').forEach(function(b){b.addEventListener('click',function(){setG(b.dataset.g)})});
+setG('pat');
+$$('[data-c]').forEach(function(b){b.addEventListener('click',function(){
+  $$('[data-c]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  $('#c-say').classList.toggle('on',b.dataset.c==='say'); $('#c-gender').classList.toggle('on',b.dataset.c==='gender');
+})});
+
+/* ---------- tabs / mode ---------- */
+var curMode='classes';
+function setMode(m,focus){
+  if(['classes','rulers','compare'].indexOf(m)<0) m='classes';
+  curMode=m;
+  $$('.tab').forEach(function(t){var on=t.dataset.mode===m;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+m)});
+}
+$$('.tab').forEach(function(t,i,all){
+  t.addEventListener('click',function(){setMode(t.dataset.mode)});
+  t.addEventListener('keydown',function(e){
+    var j=null; if(e.key==='ArrowRight') j=(i+1)%all.length; else if(e.key==='ArrowLeft') j=(i+all.length-1)%all.length; else if(e.key==='Home') j=0; else if(e.key==='End') j=all.length-1;
+    if(j!==null){e.preventDefault();setMode(all[j].dataset.mode,true)}
+  });
+});
+var q=new URLSearchParams(location.search);
+setMode(q.get('mode')||'classes');
+})();
+</script>
+</body>
+</html>

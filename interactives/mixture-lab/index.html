@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mixture Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--warn:#b45309}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(11,26,46,.72);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.hud span.done{background:rgba(21,128,61,.9)}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.hdr{font-weight:700;font-size:14px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.grid button,.row2 button,.tools button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 6px}
+.grid button{display:flex;align-items:center;gap:7px;text-align:left;font-size:14px;line-height:1.15}
+.grid button i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.3)}
+.grid button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.grid button.done{opacity:.6}
+.grid button.done::after{content:"\2713";margin-left:auto;color:var(--good);font-weight:800}
+.grid button.locked{opacity:.55}
+.row2{display:flex;gap:6px;margin-top:8px}.row2 button{flex:1;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:15px}
+.tools button small{font-weight:500;font-size:12px;color:var(--muted)}
+.tools button:last-child{grid-column:1/-1}
+.tools button:disabled,.grid button:disabled,.row2 button:disabled{cursor:default;opacity:.5}
+.status{font-weight:700;font-size:15px;margin:0;color:var(--ink)}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}
+#stCard{transition:box-shadow .3s}
+#stCard.flash{box-shadow:0 0 0 3px var(--warn)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}
+ .grid{grid-template-columns:repeat(3,1fr);gap:5px}
+ .grid button{font-size:13px;gap:5px;padding:2px 5px}
+ .row2{margin-top:5px;gap:5px}
+ .tools{grid-template-columns:repeat(5,1fr);gap:5px}
+ .tools button:last-child{grid-column:auto}
+ .status{font-size:14px}p{font-size:13px;margin-top:2px}
+}
+@media (max-width:440px){
+ .tools button{font-size:13px;padding:2px}
+ .tools button small{display:none}
+}
+@media (max-width:350px){
+ .tools{grid-template-columns:repeat(6,1fr)}
+ .tools button{grid-column:span 2;font-size:14px}
+ .tools button:nth-child(4),.tools button:last-child{grid-column:span 3}
+}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="A beaker holding a mixture, with trays below for each separated material"></canvas>
+    <div class="hud" id="hud" aria-hidden="true"><span id="hClass">Mixture</span><span id="hProg">Separated 0 of 0</span></div>
+  </div>
+  <div class="side">
+    <div class="card" id="stCard" aria-live="polite"><p class="status" id="st">Loading</p><p id="sub"></p></div>
+    <div class="card">
+      <p class="hdr hide-sm">1. Build a mixture</p>
+      <div class="grid" id="ings" role="group" aria-label="Ingredients"></div>
+      <div class="row2"><button type="button" id="new">New mixture</button><button type="button" id="mys">Mystery mixture</button></div>
+    </div>
+    <div class="card">
+      <p class="hdr hide-sm">2. Separate it</p>
+      <div class="tools" id="tools" role="group" aria-label="Separation tools"></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+/* MODEL (real materials, real numbers)
+ - A 250 mL beaker. Amounts: pebbles 40 g, sand 30 g, iron filings 15 g, salt 10 g, cork bits 2 g, water 200 mL.
+ - Densities (g/mL): water 1.00, cork 0.24 (floats), sand and pebbles 2.6, iron 7.9, salt crystals 2.16 (these sink).
+ - Salt dissolves: about 36 g fits in 100 mL of water at 20 °C, so 10 g dissolves completely in 200 mL. The result is a
+   solution (a kind of mixture where the salt particles spread evenly between the water particles). Nothing else dissolves.
+ - Water level = (200 mL + volume of sunken solids (mass / density) + 2 mL pushed aside by floating cork + about 3 mL for
+   dissolved salt) / 250 mL. A dry pile is drawn about 1.7 times its solid volume (air gaps between grains).
+ - Sieve holes are 5 mm: pebbles (10 to 30 mm) are caught; sand (under 2 mm), filings, salt and cork crumbs (2 to 3 mm) pass.
+ - A magnet attracts iron only. Skimming takes what floats (less dense than water).
+ - Filter paper holes are about 0.01 mm: sand grains (0.1 to 2 mm) are caught; water and dissolved salt particles
+   (far smaller than 0.000001 mm) pass through.
+ - Evaporating: water boils at 100 °C, salt at about 1465 °C, so the water leaves as vapour and salt crystals stay.
+*/
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+const ING={
+ pebbles:{name:'Pebbles',low:'pebbles',amt:'40 g',sw:'#9ca3af',bulk:.105,vol:15.4,pl:true},
+ sand:{name:'Sand',low:'sand',amt:'30 g',sw:'#d8b47a',bulk:.08,vol:11.5},
+ iron:{name:'Iron filings',low:'iron filings',amt:'15 g',sw:'#3f4752',bulk:.03,vol:1.9,pl:true},
+ salt:{name:'Salt',low:'salt',amt:'10 g',sw:'#ffffff',bulk:.035,vol:3},
+ water:{name:'Water',low:'water',amt:'200 mL',sw:'#60a5fa'},
+ cork:{name:'Cork bits',low:'cork bits',amt:'2 g',sw:'#c08a52',bulk:.06,vol:2,pl:true}};
+const BTN=['pebbles','sand','iron','salt','water','cork'];
+const TRAY=['pebbles','iron','cork','sand','salt','water'];
+const TOOLS=[{id:'sieve',name:'Sieve',prop:'size'},{id:'magnet',name:'Magnet',prop:'magnetism'},{id:'skim',name:'Skim',prop:'floating'},{id:'filter',name:'Filter',prop:'particle size'},{id:'evap',name:'Evaporate',prop:'boiling point'}];
+const PROP={sieve:'size',magnet:'magnetism',skim:'density',filter:'particle size',evap:'boiling point'};
+
+let st={},how={},started=false,mystery=false,used=[],dp=0,anim=null,msg=null,wl=0,Hs=0,G={},T=0,lastDp=0;
+const R=Math.random;
+function makeGrains(){const mk=(n,f)=>[...Array(n)].map((_,i)=>Object.assign({i,u:R(),f:R(),r:R(),r2:R(),r3:R(),cu:0,cv:1.2},f()));
+ G={pebbles:mk(8,()=>({s:.75+R()*.5,sh:R()})),sand:mk(150,()=>({s:.8+R()*.6,sh:(R()*3)|0})),iron:mk(60,()=>({a:R()*3.14,l:.7+R()*.6})),
+  salt:mk(24,()=>({a:R()*.7,d:R()})),cork:mk(16,()=>({w:.8+R()*.5,h:.55+R()*.35,a:R()*6.28,ph:R()*6.28}))};
+ for(const k in G)G[k].forEach(g=>{g.cu=g.u;g.cv=1.1+g.r*.4})}
+function dropIn(k){if(G[k])G[k].forEach(g=>{g.cu=g.u;g.cv=1.1+g.r*.5})}
+const has=k=>st[k]===1;
+const inList=()=>TRAY.filter(has);
+const total=()=>TRAY.filter(k=>st[k]).length,doneN=()=>TRAY.filter(k=>st[k]===2).length;
+function setMix(keys,isMys){st={};how={};BTN.forEach(k=>st[k]=keys.includes(k)?1:0);started=false;mystery=!!isMys;used=[];dp=0;msg=null;anim=null;makeGrains();ui()}
+
+// ---------- canvas & layout ----------
+const cv=$('c'),ctx=cv.getContext('2d');let W=0,H=0,L={};
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+ const trayH=Math.round(Math.max(60,Math.min(92,H*.25))),sceneH=H-trayH;
+ const bh=sceneH*.66,bw=Math.min(bh*.9,W*.4),cx=W*(W<440?.38:.4),by=sceneH-12;
+ let zr=Math.max(28,Math.min(74,W*.14,sceneH*.27));const room=W-(cx+bw/2)-24;if(2*zr>room)zr=Math.max(24,room/2);
+ L={trayH,sceneH,bh,bw,cx,by,bx:cx-bw/2,top:by-bh,zr,zx:W-zr-12,zy:Math.max(zr+34,sceneH*.42)}}
+try{new ResizeObserver(size).observe(cv)}catch(e){addEventListener('resize',size)}
+const X=u=>L.bx+L.bw*(.07+.86*u),Y=v=>L.by-3-v*(L.bh-6);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const hash=i=>{const s=Math.sin(i*12.9898)*43758.5453;return s-Math.floor(s)};
+
+// ---------- physical targets ----------
+function targets(){let hs=0;['pebbles','sand','iron'].forEach(k=>{if(has(k))hs+=ING[k].bulk});
+ if(has('salt'))hs+=ING.salt.bulk*(has('water')?1-dp:1);if(has('cork')&&!has('water'))hs+=ING.cork.bulk;
+ let w=0;if(has('water')){w=200;['pebbles','sand','iron'].forEach(k=>{if(has(k))w+=ING[k].vol});if(has('salt'))w+=3*dp+4.6*(1-dp);if(has('cork'))w+=2;w/=250}
+ return{hs,w}}
+function grainV(k,g){if(k==='cork'&&has('water'))return wl-.006+Math.sin(T*1.6+g.ph)*.006;
+ if(k==='pebbles'){const rv=L.bw*.05*g.s/(L.bh-6);return rv+g.f*Math.max(0,Hs-2*rv)}return .008+g.f*Hs}
+
+// ---------- drawing helpers ----------
+const SAND=['#d9b77e','#c49b5e','#ead1a0'];
+function peb(x,y,g,sc){const r=Math.max(4,L.bw*.05*g.s)*(sc||1);const gr=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,g.sh>.5?'#d1d5db':'#c7c2b8');gr.addColorStop(1,g.sh>.5?'#6b7280':'#78716c');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(x,y,r*1.12,r*.9,g.sh*2,0,7);ctx.fill();ctx.strokeStyle='rgba(40,40,40,.45)';ctx.lineWidth=1;ctx.stroke()}
+function sand(x,y,g,sc){const z=Math.max(1.7,L.bw*.011)*g.s*(sc||1);ctx.fillStyle=SAND[g.sh];ctx.fillRect(x-z/2,y-z/2,z,z)}
+function iron(x,y,g,a,dark){const l=Math.max(4,L.bw*.03)*g.l;ctx.strokeStyle=dark?'#a3aab5':'#363c45';ctx.lineWidth=Math.max(1.4,L.bw*.007);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-Math.cos(a)*l/2,y-Math.sin(a)*l/2);ctx.lineTo(x+Math.cos(a)*l/2,y+Math.sin(a)*l/2);ctx.stroke()}
+function salt(x,y,g,al,sc){if(al<=0)return;const z=Math.max(3,L.bw*.027)*(sc||1)*(.4+.6*al);ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(g.a);ctx.fillStyle='#fff';ctx.fillRect(-z/2,-z/2,z,z);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;ctx.strokeRect(-z/2,-z/2,z,z);ctx.restore()}
+function cork(x,y,g,sc){const w=Math.max(5,L.bw*.042)*g.w*(sc||1),h=w*g.h;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(g.a)*.4);ctx.fillStyle='#c08a52';ctx.beginPath();ctx.ellipse(0,0,w/2,h/2,0,0,7);ctx.fill();ctx.strokeStyle='#8a5a2b';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#8a5a2b';ctx.fillRect(-w*.15,-h*.1,1.6,1.6);ctx.fillRect(w*.15,h*.05,1.4,1.4);ctx.restore()}
+function grain(k,x,y,g,dark,al){if(k==='pebbles')peb(x,y,g);else if(k==='sand')sand(x,y,g);else if(k==='iron')iron(x,y,g,g.a,dark);else if(k==='salt')salt(x,y,g,al==null?1:al);else cork(x,y,g)}
+function txt(s,x,y,sz,col,al,wt){ctx.font=`${wt||700} ${sz}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.fillText(s,x,y)}
+
+function beaker(alpha,dark){if(alpha<=0)return;const{bx,by,bw,bh,top}=L;ctx.save();ctx.globalAlpha=alpha;
+ ctx.fillStyle=dark?'rgba(148,180,220,.07)':'rgba(255,255,255,.55)';ctx.fillRect(bx,top,bw,bh);
+ ctx.strokeStyle=dark?'#8fa1b8':'#6b7f99';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(bx-6,top-4);ctx.lineTo(bx,top+2);ctx.lineTo(bx,by-6);ctx.quadraticCurveTo(bx,by,bx+6,by);ctx.lineTo(bx+bw-6,by);ctx.quadraticCurveTo(bx+bw,by,bx+bw,by-6);ctx.lineTo(bx+bw,top);ctx.stroke();
+ ctx.lineWidth=1.2;const big=bh>110;for(let m=50;m<=250;m+=50){const y=Y(m/250);ctx.beginPath();ctx.moveTo(bx+bw-(m%100===0?14:9),y);ctx.lineTo(bx+bw-2,y);ctx.stroke();if(big&&m%100!==50||big&&m===250)txt(m+' mL',bx+bw-17,y+4,11,dark?'#a6b4c8':'#4b5d73','right',600)}
+ ctx.restore()}
+function waterRect(level,dark,alpha){if(level<=0)return;const{bx,bw}=L;const yt=Y(level);ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=dark?'rgba(96,165,250,.32)':'rgba(78,164,238,.34)';ctx.fillRect(bx+1.5,yt,bw-3,L.by-1.5-yt);ctx.fillStyle=dark?'rgba(147,197,253,.6)':'rgba(37,99,197,.45)';ctx.fillRect(bx+1.5,yt,bw-3,2);ctx.restore()}
+
+// ---------- tools (drawn) ----------
+function magnetShape(x,y,s){const w=s,h=s*.95,t=s*.27;ctx.save();ctx.translate(x,y);ctx.lineCap='butt';
+ ctx.strokeStyle='#dc2626';ctx.lineWidth=t;ctx.beginPath();ctx.moveTo(-w/2+t/2,0);ctx.lineTo(-w/2+t/2,-h+w/2);ctx.arc(0,-h+w/2,w/2-t/2,Math.PI,0);ctx.lineTo(w/2-t/2,0);ctx.stroke();
+ ctx.fillStyle='#cbd5e1';ctx.fillRect(-w/2,-t*.9,t,t*.9);ctx.fillRect(w/2-t,-t*.9,t,t*.9);ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(9,t*.6)}px system-ui`;ctx.textAlign='center';ctx.fillText('N',-w/2+t/2,-t*1.15);ctx.fillText('S',w/2-t/2,-t*1.15);ctx.restore()}
+function sieveShape(x,y,w,dark){const h=w*.28;ctx.save();ctx.beginPath();ctx.ellipse(x,y,w/2,h/2,0,0,7);ctx.fillStyle=dark?'rgba(203,213,225,.15)':'rgba(203,213,225,.45)';ctx.fill();ctx.clip();
+ ctx.strokeStyle=dark?'#94a3b8':'#64748b';ctx.lineWidth=1;const st=Math.max(5,w/14);for(let i=-w;i<w;i+=st){ctx.beginPath();ctx.moveTo(x+i,y-h);ctx.lineTo(x+i+h,y+h);ctx.stroke();ctx.beginPath();ctx.moveTo(x+i,y+h);ctx.lineTo(x+i+h,y-h);ctx.stroke()}ctx.restore();
+ ctx.strokeStyle='#a16207';ctx.lineWidth=3.5;ctx.beginPath();ctx.ellipse(x,y,w/2,h/2,0,0,7);ctx.stroke();ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w/2+w*.22,y-h*.4);ctx.stroke()}
+function funnelShape(x,coneTop,fw,ch,sl,dark,paper){const cb=coneTop+ch;ctx.save();
+ ctx.fillStyle=dark?'rgba(148,180,220,.12)':'rgba(255,255,255,.6)';ctx.strokeStyle=dark?'#8fa1b8':'#6b7f99';ctx.lineWidth=2.2;
+ ctx.beginPath();ctx.moveTo(x-fw/2,coneTop);ctx.lineTo(x-4,cb);ctx.lineTo(x-4,cb+sl);ctx.lineTo(x+4,cb+sl);ctx.lineTo(x+4,cb);ctx.lineTo(x+fw/2,coneTop);ctx.fill();ctx.stroke();
+ if(paper){ctx.fillStyle='#fbfbf7';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-fw/2+5,coneTop+2);ctx.lineTo(x,cb-2);ctx.lineTo(x+fw/2-5,coneTop+2);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-fw*.12,coneTop+2);ctx.lineTo(x,cb-2);ctx.stroke()}
+ ctx.restore()}
+function spoonShape(x,y,w,dark){ctx.save();ctx.strokeStyle=dark?'#cbd5e1':'#64748b';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+w*.45,y-2);ctx.lineTo(x+w*1.3,y-w*.9);ctx.stroke();
+ ctx.fillStyle=dark?'#94a3b8':'#cbd5e1';ctx.beginPath();ctx.ellipse(x,y,w/2,w*.2,0,0,Math.PI);ctx.fill();ctx.stroke();ctx.restore()}
+function flame(x,y,s){const f=1+Math.sin(T*22)*.08+Math.sin(T*13)*.06;ctx.save();ctx.fillStyle='#f97316';ctx.beginPath();ctx.moveTo(x-s*.35,y);ctx.quadraticCurveTo(x-s*.45,y-s*.7*f,x,y-s*1.25*f);ctx.quadraticCurveTo(x+s*.45,y-s*.7*f,x+s*.35,y);ctx.fill();
+ ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.moveTo(x-s*.18,y);ctx.quadraticCurveTo(x-s*.2,y-s*.4,x,y-s*.65*f);ctx.quadraticCurveTo(x+s*.2,y-s*.4,x+s*.18,y);ctx.fill();ctx.restore()}
+function dishGeo(){const w=Math.min(L.bw*1.35,W*.5),d=Math.max(10,L.bh*.17);return{w,d,rim:L.by-L.bh*.46}}
+function drawDish(alpha,level,cryst,dark,heat){if(alpha<=0)return;const{w,d,rim}=dishGeo(),x=L.cx;ctx.save();ctx.globalAlpha=alpha;
+ // stand + burner
+ ctx.strokeStyle=dark?'#94a3b8':'#475569';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-w*.42,rim+2);ctx.lineTo(x-w*.5,L.by);ctx.moveTo(x+w*.42,rim+2);ctx.lineTo(x+w*.5,L.by);ctx.moveTo(x-w*.48,rim+3);ctx.lineTo(x+w*.48,rim+3);ctx.stroke();
+ const bt=L.by,bH=Math.max(10,(L.by-rim-d)*.45);ctx.fillStyle=dark?'#64748b':'#334155';ctx.fillRect(x-6,bt-bH,12,bH);ctx.fillRect(x-14,bt-4,28,4);
+ if(heat)flame(x,bt-bH,Math.min(L.by-rim-d-bH-2,Math.max(10,bH*1.3)));
+ ctx.beginPath();ctx.ellipse(x,rim,w/2,d,0,0,Math.PI);ctx.closePath();ctx.fillStyle=dark?'#cbd5e1':'#f1f5f9';ctx.fill();ctx.save();ctx.clip();
+ if(level>0){const ly=rim+d*(1-level)*.95;ctx.fillStyle=dark?'rgba(96,165,250,.65)':'rgba(78,164,238,.55)';ctx.fillRect(x-w/2,ly,w,d*2)}
+ for(let i=0;i<16&&cryst>0;i++){const fx=(hash(i+3)-.5)*.75,yy=rim+d*Math.sqrt(1-fx*fx*4)*.86;salt(x+fx*w,yy-2,{a:hash(i)*.8},cryst,1)}
+ ctx.restore();ctx.strokeStyle=dark?'#e2e8f0':'#64748b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,rim,w/2,d,0,0,Math.PI);ctx.stroke();ctx.beginPath();ctx.moveTo(x-w/2-3,rim);ctx.lineTo(x+w/2+3,rim);ctx.stroke();ctx.restore()}
+
+// ---------- trays (progress row) ----------
+function slots(){const ks=TRAY.filter(k=>st[k]),n=ks.length||1,sw=Math.min(118,(W-16)/n),x0=(W-sw*ks.length)/2;return ks.map((k,i)=>({k,x:x0+i*sw,w:sw}))}
+function slotPos(k){const s=slots().find(o=>o.k===k);return s?{x:s.x+s.w/2,y:L.sceneH+L.trayH*.36}:{x:W/2,y:H}}
+function trayPile(k,x,y,w,dark){const dw=Math.min(w*.74,72),dh=Math.max(6,dw*.2);
+ ctx.fillStyle=dark?'#334155':'#e2e8f0';ctx.strokeStyle=dark?'#64748b':'#94a3b8';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y+dh*.6,dw/2,dh,0,0,7);ctx.fill();ctx.stroke();
+ const sc=Math.max(.55,Math.min(1.1,dw/60)),n=k==='sand'?40:k==='iron'?18:k==='salt'?8:k==='cork'?6:5;
+ if(k==='sand'){ctx.fillStyle='#fbfbf7';ctx.beginPath();ctx.ellipse(x,y+dh*.4,dw*.36,dh*.75,0,0,7);ctx.fill()}
+ if(k==='water'){if(how.water==='vapour'){ctx.strokeStyle=dark?'#cbd5e1':'#94a3b8';ctx.lineWidth=2;for(let i=-1;i<=1;i++){ctx.beginPath();for(let j=0;j<=8;j++){const yy=y+dh*.3-j*dh*.45,xx=x+i*dw*.22+Math.sin(j*.9+T*3+i)*3;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke()}}
+  else{ctx.fillStyle=dark?'rgba(96,165,250,.7)':'rgba(78,164,238,.65)';ctx.beginPath();ctx.ellipse(x,y+dh*.55,dw*.4,dh*.7,0,0,7);ctx.fill()}return}
+ for(let i=0;i<n;i++){const a=hash(i*7+k.length)*6.28,rr=Math.sqrt(hash(i*3+1))*dw*.3,px=x+Math.cos(a)*rr,py=y+dh*.4+Math.sin(a)*rr*.3-(k==='sand'?(1-rr/(dw*.3))*dh*.8:0),g={s:.9,sh:i%3,l:1,a:hash(i)*3,w:1,h:.7,i};
+  if(k==='pebbles')peb(px,py-2,{s:.8,sh:hash(i)},.75*sc);else if(k==='sand')sand(px,py,g,1);else if(k==='iron')iron(px,py,g,g.a,dark);else if(k==='salt')salt(px,py-1,g,1,sc);else cork(px,py-1,g,sc)}}
+function drawTrays(dark){const y0=L.sceneH;ctx.fillStyle=dark?'rgba(15,23,42,.6)':'rgba(255,255,255,.7)';ctx.fillRect(0,y0,W,L.trayH);ctx.strokeStyle=dark?'#23324a':'#d6dfeb';ctx.beginPath();ctx.moveTo(0,y0+.5);ctx.lineTo(W,y0+.5);ctx.stroke();
+ const ss=slots(),ink=dark?'#e8eef8':'#0f1f33',mut=dark?'#a6b4c8':'#4b5d73',fs=W<400?11:12;
+ if(!ss.length||!total()){txt('Separated materials will go here',W/2,y0+L.trayH/2+4,fs,mut,'center',600);return}
+ ss.forEach(s=>{const done=st[s.k]===2,x=s.x+s.w/2,r=[s.x+4,y0+5,s.w-8,L.trayH-10];ctx.save();ctx.lineWidth=1.5;
+  if(done){ctx.strokeStyle=dark?'#4ade80':'#15803d';ctx.fillStyle=dark?'rgba(74,222,128,.08)':'rgba(21,128,61,.06)'}else{ctx.setLineDash([4,4]);ctx.strokeStyle=mut;ctx.fillStyle='transparent'}
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(...r,9):ctx.rect(...r);ctx.fill();ctx.stroke();ctx.restore();
+  const cmp=L.trayH<72,ny=y0+L.trayH*(cmp?.84:.74),ay=ny+fs+1;
+  if(done){trayPile(s.k,x,y0+L.trayH*(cmp?.34:.3),s.w,dark);txt(s.k==='iron'?'Iron':s.k==='cork'?'Cork':ING[s.k].name,x,ny,fs,ink);if(!cmp)txt(s.k==='water'?(how.water==='vapour'?'as vapour':'200 mL'):ING[s.k].amt,x,ay,fs-1,mut,'center',500);txt('✓',s.x+s.w-12,y0+19,13,dark?'#4ade80':'#15803d','center',800)}
+  else if(mystery){txt('?',x,y0+L.trayH*.5,Math.min(26,L.trayH*.4),mut);if(!cmp)txt('not yet',x,ay,fs-1,mut,'center',500)}
+  else{txt(s.k==='iron'?'Iron':s.k==='cork'?'Cork':ING[s.k].name,x,y0+L.trayH*(cmp?.56:.45),fs,mut,'center',600);if(!cmp)txt('not yet',x,ay,fs-1,mut,'center',500)}})}
+
+// ---------- zoom bubble (particle model) ----------
+const ZP=[];(function(){for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++){const x=(c+(r&1)*.5)*.31,y=r*.27;if(x*x+y*y<.72)ZP.push({x,y,p:R()*6.28,q:R()*6.28,o:R()})}
+ const s=[2,7,11,15,20,24].filter(i=>i<ZP.length);ZP.forEach((p,i)=>p.salt=s.includes(i));})();
+function bubble(dark,ev){if(!has('water')&&!ev)return;const{zx,zy,zr}=L,showSalt=(has('salt')&&has('water'))||ev;
+ const pxl=L.cx+L.bw*.2,pyl=ev?dishGeo().rim+4:Y(Math.max(.05,wl*.55));
+ ctx.save();ctx.strokeStyle=dark?'rgba(203,213,225,.55)':'rgba(71,85,105,.5)';ctx.setLineDash([3,4]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pxl,pyl);ctx.lineTo(zx-zr*.92,zy+zr*.25);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(pxl,pyl,4,0,7);ctx.stroke();
+ ctx.beginPath();ctx.arc(zx,zy,zr,0,7);ctx.fillStyle=dark?'#0b1626':'#ffffff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=dark?'#7cb1ff':'#2563c5';ctx.stroke();ctx.clip();
+ const pe=ev||0,rw=zr*.135,rs=zr*.085;
+ ZP.forEach((p,i)=>{let x=p.x+Math.sin(T*3+p.p)*.03,y=p.y+Math.cos(T*2.6+p.q)*.03,a=1;
+  if(p.salt){if(!showSalt)return;a=ev?1:dp;if(pe>.6){const j=ZP.filter(o=>o.salt).indexOf(p),tx=((j%3)-1)*.2,ty=.5+Math.floor(j/3)*.18,m=ease(seg(pe,.6,.95));x=lerp(x,tx,m);y=lerp(y,ty,m)}
+   ctx.globalAlpha=a;ctx.fillStyle='#fff';ctx.strokeStyle='#64748b';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(zx+x*zr,zy+y*zr,rs,0,7);ctx.fill();ctx.stroke();ctx.globalAlpha=1;return}
+  if(ev){const lt=.1+p.o*.7,m=seg(pe,lt,lt+.18);if(m>=1)return;y-=m*1.3;x+=Math.sin(m*9+i)*.08*m;a=1-m}
+  ctx.globalAlpha=a;const gr=ctx.createRadialGradient(zx+x*zr-rw*.3,zy+y*zr-rw*.3,rw*.1,zx+x*zr,zy+y*zr,rw);gr.addColorStop(0,'#bfdbfe');gr.addColorStop(1,'#2563eb');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(zx+x*zr,zy+y*zr,rw,0,7);ctx.fill();ctx.globalAlpha=1});
+ ctx.restore();
+ const ink=dark?'#e8eef8':'#0f1f33',fs=zr<40?10:12;let cap=ev?'Water leaves, salt stays':showSalt?(dp>=1?'Zoom: salt water':'Zoom: dissolving'):'Zoom: water';
+ txt(cap,zx,zy+zr+fs+5,fs,ink);
+ if(zr>=36){const ly=zy+zr+fs*2+9;ctx.font=`600 ${fs-1}px system-ui`;const w1=ctx.measureText('water').width,w2=showSalt?ctx.measureText('salt').width:0,tot=14+w1+(showSalt?22+w2:0);let lx=zx-tot/2;
+  ctx.fillStyle='#2563eb';ctx.beginPath();ctx.arc(lx+5,ly-4,5,0,7);ctx.fill();txt('water',lx+13,ly,fs-1,ink,'left',600);
+  if(showSalt){lx+=14+w1+12;ctx.fillStyle='#fff';ctx.strokeStyle='#64748b';ctx.beginPath();ctx.arc(lx+4,ly-4,3.5,0,7);ctx.fill();ctx.stroke();txt('salt',lx+11,ly,fs-1,ink,'left',600)}}}
+
+// ---------- animations ----------
+const DUR={sieve:2.4,magnet:2.8,skim:2.4,filter:3.4,evap:5};
+function toolLabel(s,x,y,dark){if(W<330||L.sceneH<150)return;txt(s,x,y,12,dark?'#e8eef8':'#0f1f33','center',700)}
+function drawAnim(dark){const a=anim,t=a.t,{cx,bw,bh,top}=L;
+ if(a.id==='sieve'){const rest={x:cx,y:Math.max(16,top-Math.max(10,top*.45))},sp=slotPos('pebbles');let p;
+  if(t<.2)p={x:cx,y:lerp(-30,rest.y,ease(t/.2))};else if(t<.66)p={x:rest.x+(t>.55?Math.sin(t*90)*3:0),y:rest.y};else{const m=ease(seg(t,.66,1));p={x:lerp(rest.x,sp.x,m),y:lerp(rest.y,sp.y,m)}}
+  const sw=bw*.8*(1-.3*seg(t,.66,1));sieveShape(p.x,p.y,sw,dark);
+  if(has('sand')&&t>.4&&t<.66)for(let i=0;i<14;i++){const ph=(t*4+hash(i))%1;sand(rest.x+(hash(i+9)-.5)*sw*.6,rest.y+ph*(L.by-rest.y-10),{s:1,sh:i%3})}
+  G.pebbles.forEach(g=>{const s0=.2+g.i*.025,m=ease(seg(t,s0,s0+.22)),bx=X(g.cu),byy=Y(g.cv),ox=(g.u-.5)*sw*.6,oy=-3-(g.r)*4;const tx=p.x+ox*(sw/(bw*.8)),ty=p.y+oy;
+   const x=lerp(bx,tx,m),y=lerp(byy,ty,m)-Math.sin(m*Math.PI)*bh*.25;peb(x,y,g,t>.66?1-.3*seg(t,.66,1):1)});
+  if(t<.66)toolLabel('Sieve: 5 mm holes',rest.x,rest.y-sw*.2-8,dark)}
+ else if(a.id==='magnet'){const ms=Math.max(28,bw*.42),tipY=top+bh*.12,sp=slotPos('iron');let p;
+  if(t<.2)p={x:cx,y:lerp(-10,tipY,ease(t/.2))};else if(t<.64)p={x:cx,y:tipY};else{const m=ease(seg(t,.64,1));p={x:lerp(cx,sp.x,m),y:lerp(tipY,sp.y-6,m)}}
+  const sc=1-.4*seg(t,.64,1),s=ms*sc;
+  G.iron.forEach(g=>{const s0=.22+(1-g.f)*.16+g.r*.12,m=Math.pow(seg(t,s0,s0+.16),2),side=g.i%2?1:-1,tx=p.x+side*(s/2-s*.135)+(g.r2-.5)*s*.22,ty=p.y+2+g.r3*s*.2;
+   const x=lerp(X(g.cu),tx,m),y=lerp(Y(g.cv),ty,m),ang=lerp(g.a,Math.PI/2+(g.r2-.5),m);iron(x,y,g,ang,dark)});
+  magnetShape(p.x,p.y,s);if(t<.64)toolLabel('Magnet',p.x,p.y-s*1.05,dark)}
+ else if(a.id==='skim'){const sy=Y(wl),sw=Math.max(18,bw*.24),sp=slotPos('cork');let p,sweep=seg(t,.15,.6);
+  if(t<.15)p={x:L.bx+sw*.4,y:lerp(sy-40,sy,t/.15)};else if(t<.6)p={x:lerp(L.bx+sw*.5,L.bx+bw-sw*.5,sweep),y:sy};else{const m=ease(seg(t,.6,1));p={x:lerp(L.bx+bw-sw*.5,sp.x,m),y:lerp(sy,sp.y,m)-Math.sin(m*Math.PI)*30}}
+  G.cork.forEach(g=>{const gx=X(g.cu);const caught=t>=.6||(p.x+sw*.4>gx&&t>.15);if(!caught){cork(gx,Y(g.cv),g);return}if(g.cap==null)g.cap=1;cork(p.x+(g.r2-.5)*sw*.7,p.y+1+g.r3*sw*.12-sw*.08,g,t>.6?.8:1)});
+  spoonShape(p.x,p.y,sw,dark);if(t<.6)toolLabel('Spoon',p.x+sw,p.y-sw-6,dark)}
+ else if(a.id==='filter'){const fw=bw*.78,sl=Math.max(8,bh*.16),ch=Math.max(18,Math.min(bh*.42,top-sl*.45-26)),restTop=top+sl*.55-sl-ch,sp=slotPos('sand');let ctop,fx=cx,sc=1;
+  if(t<.18)ctop=lerp(-ch-sl,restTop,ease(t/.18));else if(t<.72)ctop=restTop;else{const m=ease(seg(t,.72,1));fx=lerp(cx,sp.x,m);ctop=lerp(restTop,sp.y-ch*.6,m);sc=1-.45*m}
+  const FW=fw*sc,CH=ch*sc,cb=ctop+CH;funnelShape(fx,ctop,FW,CH,sl*sc,dark,true);
+  G.sand.forEach(g=>{const s0=.2+g.r*.25,m=ease(seg(t,s0,s0+.18)),b=.08+g.r2*.5,tx=fx+(g.r3*2-1)*FW/2*b*.8,ty=cb-3-b*CH*.85;
+   const x=lerp(X(g.cu),tx,m),y=lerp(Y(g.cv),ty,m)-Math.sin(m*Math.PI)*bh*.3;sand(x,y,g,1)});
+  if(t>.3&&t<.78)for(let i=0;i<3;i++){const ph=(t*3.2+i/3)%1,dy=cb+sl+ph*(L.by-(cb+sl)-wl*(bh-6)-4);ctx.fillStyle=dark?'#93c5fd':'#3b82f6';ctx.beginPath();ctx.ellipse(fx,dy,2,3,0,0,7);ctx.fill()}
+  if(t<.72)toolLabel('Filter paper',fx+FW/2+(W>500?40:0),ctop-6,dark)}
+ else if(a.id==='evap'){const m=ease(seg(t,0,.16)),pe=seg(t,.18,.8),heat=t>.14&&t<.86,{w,d,rim}=dishGeo();
+  beaker(1-m,dark);waterRect(wl*(1-m),dark,1);drawDish(m,(1-pe)*m,t>.82?0:seg(pe,.35,1),dark,heat);
+  if(pe>0&&pe<1){ctx.strokeStyle=dark?'rgba(226,232,240,.55)':'rgba(100,116,139,.5)';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<6;i++){const ph=(T*.7+i/6)%1,x0=L.cx+(hash(i+2)-.5)*w*.6,y0=rim-ph*Math.min(rim-8,bh*.9);ctx.globalAlpha=(1-ph)*.9;ctx.beginPath();for(let j=0;j<6;j++){const yy=y0-j*5,xx=x0+Math.sin(j*.9+T*4+i)*3;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke()}ctx.globalAlpha=1;
+   toolLabel('Water vapour',L.cx,Math.max(14,rim-Math.min(rim-8,bh*.9)-4),dark)}
+  if(t>.82){const sp=slotPos('salt'),mm=ease(seg(t,.82,1));for(let i=0;i<10;i++){const fx=(hash(i+3)-.5)*.75,x=L.cx+fx*w,y=rim+d*.8;salt(lerp(x,sp.x+(hash(i)-.5)*20,mm),lerp(y,sp.y,mm)-Math.sin(mm*Math.PI)*30,{a:hash(i)},1,1)}}
+  bubble(dark,Math.max(.001,pe))}}
+
+const MSG={sieve:['Pouring the mixture through a sieve...','Watch what gets caught.'],magnet:['Bringing a magnet close...','Watch which bits jump to it.'],skim:['Skimming the top of the water with a spoon...','Floating bits are easy to scoop.'],
+ filter:['Pouring through filter paper in a funnel...','Watch what stays on the paper.'],evap:['Pouring the salt water into a dish and heating it...','The water is turning into vapour (a gas).']};
+function finish(id){const a=anim;anim=null;started=true;if(!used.includes(PROP[id]))used.push(PROP[id]);let m,s;
+ if(id==='sieve'){st.pebbles=2;m='The pebbles got caught in the sieve. Everything else fell through the holes.';s='Property used: size. The holes are 5 mm wide, and pebbles are 10 to 30 mm across, so they can’t fit.'}
+ if(id==='magnet'){st.iron=2;const o=nameList(inList());m='The magnet pulled out the iron filings. The rest stayed behind.';s=`Property used: magnetism. Iron is attracted to magnets. ${o?cap(o)+' '+(isPl(inList())?'are':'is')+' not.':''}`}
+ if(id==='skim'){st.cork=2;m='You skimmed the cork bits off the top of the water.';s='Property used: density. Cork (0.24 g/mL) is less dense than water (1 g/mL), so it floats.'}
+ if(id==='filter'){st.sand=2;const sl=has('salt');m=sl?'The sand stayed on the filter paper. The salt water went right through it.':'The sand stayed on the filter paper. Clean water went right through it.';s='Property used: particle size. Sand doesn’t dissolve, and its grains are too big for the paper’s tiny holes.'+(sl?' Dissolved salt particles are much smaller, so they pass through.':'')}
+ if(id==='evap'){st.salt=2;st.water=2;how.water='vapour';wl=0;m='The water boiled away as vapour. Salt crystals were left behind in the dish.';s='Property used: boiling point. Water boils at 100 °C, but salt would need about 1465 °C, so only the water leaves.'}
+ const left=inList();if(left.length===1){const k=left[0];st[k]=2;how[k]='left';m+=` Only ${k==='water'?'clean water':ING[k].low} ${k==='water'||!ING[k].pl?'is':'are'} left in the beaker, so ${k==='water'||!ING[k].pl?'it is':'they are'} separated too.`}
+ msg={m,s};ui()}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const isPl=ks=>ks.length>1||ks.length===1&&!!ING[ks[0]].pl&&!(ks[0]==='salt');
+function nameList(ks){let names=ks.map(k=>ING[k].low);if(ks.includes('salt')&&ks.includes('water')&&dp>=1){names=names.filter(n=>n!=='salt'&&n!=='water');names.push('salt water')}
+ return names.length<2?(names[0]||''):names.slice(0,-1).join(', ')+' and '+names[names.length-1]}
+
+// ---------- tool checks (why a tool can't work yet) ----------
+function check(id){const n=inList().length;
+ if(!n)return started?['Everything is already separated!','Tap New mixture or Mystery mixture to try again.']:['The beaker is empty.','Add some ingredients first, or try a Mystery mixture.'];
+ if(n===1)return['There is only one material here, so there is nothing to separate.','Add another ingredient to make a mixture.'];
+ const wet=has('water'),dissolving=has('salt')&&wet&&dp<1;
+ if(id==='sieve'){if(!has('pebbles'))return['There are no pebbles for the sieve to catch.','The holes are 5 mm wide. Everything in here is smaller, so it would all fall through.']}
+ if(id==='magnet'){if(!has('iron')){const ks=inList(),o=nameList(ks);return[`The magnet only picks up iron. ${cap(o)} ${ks.length>1&&!(ks.length===2&&ks.includes('salt')&&ks.includes('water')&&dp>=1)||ING[ks[0]].pl?'are':'is'} not magnetic.`,'There is no iron in this mixture.']}}
+ if(id==='skim'){if(!has('cork'))return['Nothing is floating on top, so there is nothing to skim.','Skimming only works for things that float, like cork.'];
+  if(!wet)return['The cork bits are mixed in with the dry stuff. They only float when there is water.','Add water, and the cork will rise to the top.']}
+ if(id==='filter'){if(!wet)return['Filter paper separates solid bits from a liquid, but there is no liquid here.',has('salt')&&has('sand')?'Add water first. The salt will dissolve, but the sand won’t.':'Add water first.'];
+  if(has('pebbles'))return['Use the sieve first. The big pebbles would block the funnel.','Big pieces first, then small ones.'];
+  if(has('iron'))return['Use the magnet first. The iron filings would get stuck on the paper with the sand.','Filter paper catches every undissolved solid, not just sand.'];
+  if(has('cork'))return['Skim off the cork first. It would get stuck on the paper with the sand.','Filter paper catches every undissolved solid, not just sand.'];
+  if(!has('sand'))return has('salt')?['You can’t filter out salt: it is dissolved, so its particles are small enough to pass through the paper.','Try evaporating.']:['There are no solid bits in the water for the paper to catch.','Water goes straight through filter paper.'];
+  if(dissolving)return['Wait a moment: the salt is still dissolving.','']}
+ if(id==='evap'){if(!wet)return['There is no water to evaporate.',has('salt')?(has('sand')?'Salt and sand grains are about the same size, so a sieve won’t work. Add water to dissolve the salt first.':'Add water to dissolve the salt first.'):'Evaporating gets a dissolved solid back out of a liquid.'];
+  const solid=['pebbles','iron','cork','sand'].filter(has);if(solid.length)return[`Take out the ${nameList(solid)} first. If you heat it now, ${isPl(solid)||solid.length>1?'they':'it'} would be left in the dish with the salt.`,'Undissolved bits can be sieved, pulled out, skimmed or filtered.'];
+  if(dissolving)return['Wait a moment: the salt is still dissolving.','']}
+ return null}
+function useTool(id){if(anim)return;const r=check(id);if(r){msg={m:r[0],s:r[1],warn:true};ui();const c=$('stCard');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),700);return}
+ G.cork.forEach(g=>g.cap=null);anim={id,t:0};msg={m:MSG[id][0],s:MSG[id][1]};ui()}
+
+// ---------- status text ----------
+function describe(){const ks=inList(),n=ks.length;
+ if(!n){if(started&&total())return{m:'All separated! Every material is back on its own.',s:'Properties you used: '+used.join(', ')+'.',good:true};return{m:'The beaker is empty. Tap ingredients to build a mixture.',s:'Or try a Mystery mixture.'}}
+ if(has('salt')&&has('water')&&dp<1)return{m:'The salt is dissolving in the water...',s:'Its particles are spreading out evenly between the water particles.'};
+ if(mystery&&!started)return{m:'Mystery mixture! Look closely at the beaker.',s:'Which tools will you need, and in what order?'};
+ if(n===1){const k=ks[0];return{m:k==='water'?'This is just pure water, one substance.':k==='salt'?'This is just salt, one substance.':`This is just ${ING[k].low}, one material.`,s:'It is not a mixture yet. Add another ingredient.'}}
+ if(n===2&&has('salt')&&has('water'))return{m:'The salt dissolved! Its particles spread out evenly between the water particles.',s:'Salt water is a solution: a kind of mixture where you can’t see the separate parts. The salt is still there.'};
+ const sol=has('salt')&&has('water');
+ return{m:`This is a mixture of ${n} materials.${sol?' The salt water part of it is a solution.':''}`,s:started?'Pick the next tool.':'Each material keeps its own properties. Pick a tool to start separating.'}}
+const allDone=()=>started&&total()&&!inList().length;
+function ui(){const d=anim?{m:msg.m,s:msg.s}:Object.assign({},msg||describe());if(!anim&&allDone())d.good=true;
+ $('hud').style.visibility=anim&&L.sceneH<300?'hidden':'';const s=$('st');s.textContent=d.m;s.className='status'+(d.good?' good':d.warn?' warn':'');$('sub').textContent=d.s||'';$('sub').hidden=!d.s;
+ const ks=inList();let cls;if(!ks.length)cls=total()?'All separated':'Empty';else if(ks.length===1)cls=ks[0]==='water'?'Pure water':ks[0]==='salt'?'Pure salt':'One material';else if(ks.length===2&&has('salt')&&has('water'))cls=dp>=1?'Solution':'Dissolving';else cls='Mixture';
+ $('hClass').textContent=cls;$('hProg').textContent=`Separated ${doneN()} of ${total()}`;$('hProg').className=total()&&doneN()===total()?'done':'';$('hProg').hidden=!total();
+ document.querySelectorAll('#ings button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',String(!mystery&&st[k]===1));b.classList.toggle('done',!mystery&&st[k]===2);b.classList.toggle('locked',mystery&&k!=='water');b.disabled=!!anim});
+ document.querySelectorAll('#tools button,.row2 button').forEach(b=>b.disabled=!!anim)}
+function clickIng(k){if(anim)return;
+ if(mystery&&!(k==='water'&&!st.water)){msg={m:'The ingredients in a mystery mixture are a secret. Use the tools to find out what is inside!',s:st.water?'':'You can still add water if you need it.'};ui();return}
+ if(st[k]===2){msg={m:`You already separated the ${ING[k].low}.`,s:'Tap New mixture to start again.'};ui();return}
+ if(st[k]===1){if(started){msg={m:`The ${ING[k].low} ${ING[k].pl?'are':'is'} mixed in now. Use the tools to get ${ING[k].pl?'them':'it'} out!`,s:'Or tap New mixture to start again.'};ui();return}
+  st[k]=0;if(k==='water'||k==='salt')dp=0;msg=null;ui();return}
+ st[k]=1;dropIn(k);if(k==='salt')dp=0;msg=null;ui()}
+BTN.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=`<i style="background:${ING[k].sw}"></i>${ING[k].name}`;b.onclick=()=>clickIng(k);$('ings').appendChild(b)});
+TOOLS.forEach(t=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${t.name}</span><small>${t.prop}</small>`;b.setAttribute('aria-label',`${t.name} (uses ${t.prop})`);b.onclick=()=>useTool(t.id);$('tools').appendChild(b)});
+$('new').onclick=()=>{setMix([]);};
+$('mys').onclick=()=>{let ks=[];for(let i=0;i<20&&ks.length<3;i++)ks=BTN.filter(()=>R()<.6);if(ks.length<3)ks=['sand','salt','water'];setMix(ks,true)};
+
+// ---------- main loop ----------
+function draw(){const dark=document.documentElement.classList.contains('dark');
+ const bg=ctx.createLinearGradient(0,0,0,L.sceneH);bg.addColorStop(0,dark?'#0f1d31':'#f3f7fc');bg.addColorStop(1,dark?'#0b1626':'#dfe8f3');ctx.fillStyle=bg;ctx.fillRect(0,0,W,L.sceneH);
+ ctx.fillStyle=dark?'#1a2a42':'#cbd8e8';ctx.fillRect(0,L.by,W,L.sceneH-L.by);
+ const ev=anim&&anim.id==='evap';
+ if(!ev){beaker(1,dark)}
+ const moving=anim?{sieve:'pebbles',magnet:'iron',skim:'cork',filter:'sand'}[anim.id]:null;
+ const sunk=['pebbles','sand','iron','salt'];
+ if(!ev){waterRect(wl,dark,1);sunk.forEach(k=>{if(!has(k)||k===moving)return;G[k].forEach(g=>{const x=X(g.cu),y=Y(g.cv);if(k==='salt'){const al=has('water')?clamp(1-(dp*1.5-g.d*.5),0,1):1;salt(x,y,g,al)}else grain(k,x,y,g,dark)})});
+  if(has('cork')&&!has('water')&&moving!=='cork')G.cork.forEach(g=>cork(X(g.cu),Y(g.cv),g));
+  if(has('cork')&&has('water')&&moving!=='cork')G.cork.forEach(g=>cork(X(g.cu),Y(g.cv),g));}
+ if(anim)drawAnim(dark);
+ if(!ev)bubble(dark,0);
+ drawTrays(dark);
+ if(!anim&&allDone()){const fs=W<400?12:14;ctx.font=`600 ${fs-1}px system-ui`;let lines=['You used: '+used.join(', ')];if(ctx.measureText(lines[0]).width>W-48){const h=Math.ceil(used.length/2);lines=['You used: '+used.slice(0,h).join(', ')+',',used.slice(h).join(', ')]}
+  const tw=Math.max(...lines.map(l=>ctx.measureText(l).width),110)+28,bh2=fs*1.5*(lines.length+1)+10,y=Math.max(42,L.top+L.bh*.5-bh2/2);ctx.fillStyle=dark?'rgba(20,83,45,.94)':'rgba(21,128,61,.94)';ctx.beginPath();ctx.roundRect?ctx.roundRect(W/2-tw/2,y,tw,bh2,10):ctx.rect(W/2-tw/2,y,tw,bh2);ctx.fill();
+  txt('All separated!',W/2,y+fs*1.5,fs+1,'#fff');lines.forEach((l,i)=>txt(l,W/2,y+fs*1.5*(i+2),fs-1,'#e7f9ee','center',600))}}
+function step(dt){T+=dt;const tg=targets();Hs+=(tg.hs-Hs)*Math.min(1,dt*4);wl+=(tg.w-wl)*Math.min(1,dt*(tg.w>wl?2.2:5));
+ if(has('salt')&&has('water')&&dp<1){dp=Math.min(1,dp+dt/2.4);if(dp>=1&&!anim){msg=null;ui()}}
+ const kk=Math.min(1,dt*6);for(const k in G){if(!has(k))continue;G[k].forEach(g=>{const tv=grainV(k,g);g.cu+=(g.u-g.cu)*kk;const sp=g.cv>tv?Math.min(1,dt*(3+g.r*2)):kk;g.cv+=(tv-g.cv)*sp})}
+ if(anim){anim.t+=dt/DUR[anim.id];if(anim.t>=1)finish(anim.id)}
+ if(lastDp!==(dp>=1)){lastDp=dp>=1;ui()}}
+let last=performance.now(),running=true;
+function loop(t){if(document.hidden){running=false;return}const dt=Math.min(.05,(t-last)/1000);last=t;step(dt);draw();requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!running){running=true;last=performance.now();requestAnimationFrame(loop)}});
+size();setMix(['pebbles','sand','iron','salt','water']);msg={m:'Here is a mixture to start. Change the ingredients, or pick a tool.',s:'Tip: big pieces first, then small ones, then the dissolved salt.'};ui();
+window.__lab={get st(){return st},get dp(){return dp},get wl(){return wl},get anim(){return anim},useTool,clickIng,setMix,text:()=>$('st').textContent+' | '+$('sub').textContent,hud:()=>$('hClass').textContent+' | '+$('hProg').textContent};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

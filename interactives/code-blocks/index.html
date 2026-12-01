@@ -1,0 +1,94 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Robot Coding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(100px,1fr) minmax(0,max-content)}
+.stage{min-height:0;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px}
+.stage svg{max-width:100%;max-height:100%}
+.prog{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;padding:4px;border:2px dashed var(--line);border-radius:10px;margin:4px 0}
+.blk{min-height:40px;min-width:40px;padding:4px 10px;border-radius:10px;border:0;font-weight:800;color:#fff;font-size:15px}
+.blk.f{background:#1464ed}.blk.l{background:#b45309}.blk.r{background:#0f766e}.blk.rep{background:#7c3aed}
+html.dark .blk{color:#0d192b}html.dark .blk.f{background:#7fb0ff}html.dark .blk.l{background:#fbbf24}html.dark .blk.r{background:#5eead4}html.dark .blk.rep{background:#c4b5fd}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.cell{fill:var(--soft);stroke:var(--line)}.wall{fill:var(--ink);opacity:.8}
+.sel{display:flex;gap:6px;flex-wrap:wrap}.sel .btn{min-height:40px;padding:4px 10px}
+</style></head><body><div class="app">
+<div class="top"><h1>Program the robot</h1><p class="hint" id="goal"></p></div>
+<div class="stage"><svg id="g" viewBox="0 0 300 300" role="img" aria-label="Grid with a robot and a star"></svg></div>
+<div class="panel"><div class="sel" id="lv"></div>
+<div class="prog" id="prog" aria-label="Your program"></div>
+<div class="pal"><button class="blk f" data-b="F">▲ Forward</button><button class="blk l" data-b="L">↶ Turn left</button><button class="blk r" data-b="R">↷ Turn right</button><button class="blk rep" data-b="X">Repeat ×3 ↓</button></div>
+<div class="row" style="margin-top:6px"><button class="btn pri" id="run">▶ Run</button><button class="btn" id="undo">Undo</button><button class="btn" id="clr">Clear</button></div><p id="msg" class="note" role="status"></p></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;var N=5;
+// level: start {x,y,d}, star, walls, par, hint, preset (for debug)
+var LV=[
+{n:'1',goal:'Reach the star.',s:[0,4,1],t:[3,4],w:[],tip:'Forward moves one square.',p:[]},
+{n:'2',goal:'Turn the corner to the star.',s:[0,4,1],t:[3,1],w:[],tip:'Go forward, turn left, go forward.',p:[]},
+{n:'3',goal:'Use Repeat to move 3 squares.',s:[0,4,1],t:[3,4],w:[],tip:'Repeat ×3 repeats the NEXT block three times.',p:[]},
+{n:'4',goal:'Walk around the wall.',s:[0,4,1],t:[4,4],w:[[2,4]],tip:'Go up, across, and back down.',p:[]},
+{n:'Fix it',goal:'This program has a bug. Fix it so the robot reaches the star.',s:[0,4,1],t:[3,1],w:[],tip:'The robot turned the wrong way. Find the bug.',p:['F','F','F','R','F','F','F'],dbg:1}];
+var cur=0,prog=[],run=null,DX=[0,1,0,-1],DY=[-1,0,1,0]; // d: 0 up,1 right,2 down,3 left
+function lv(){return LV[cur]}
+function reset(){prog=(lv().p||[]).slice();draw(lv().s);list();$('goal').textContent=lv().goal;$('msg').textContent=lv().tip}
+function list(){$('prog').innerHTML=prog.map(function(b,i){return '<button class="blk '+({F:'f',L:'l',R:'r',X:'rep'}[b])+'" data-i="'+i+'" aria-label="Remove block">'+({F:'▲',L:'↶',R:'↷',X:'×3'}[b])+'</button>'}).join('')||'<span class="note">Tap blocks below to build your program.</span>';
+ $('prog').querySelectorAll('button').forEach(function(b){b.onclick=function(){prog.splice(+b.dataset.i,1);list()}})}
+function draw(st){var c=300/N,h='';for(var y=0;y<N;y++)for(var x=0;x<N;x++)h+='<rect class="cell" x="'+x*c+'" y="'+y*c+'" width="'+c+'" height="'+c+'" rx="6"/>';
+ lv().w.forEach(function(w){h+='<rect class="wall" x="'+(w[0]*c+4)+'" y="'+(w[1]*c+4)+'" width="'+(c-8)+'" height="'+(c-8)+'" rx="8"/>'});
+ var t=lv().t;h+='<text x="'+(t[0]*c+c/2)+'" y="'+(t[1]*c+c/2+12)+'" font-size="38" text-anchor="middle" fill="#f59e0b">★</text>';
+ h+='<g transform="translate('+(st[0]*c+c/2)+' '+(st[1]*c+c/2)+') rotate('+(st[2]*90)+')"><rect x="-17" y="-17" width="34" height="34" rx="8" fill="#1464ed"/><path d="M0 -14l9 11h-18z" fill="#fff"/><circle cx="-7" cy="5" r="3" fill="#fff"/><circle cx="7" cy="5" r="3" fill="#fff"/></g>';$('g').innerHTML=h}
+function expand(){var o=[];for(var i=0;i<prog.length;i++){if(prog[i]==='X'){var nx=prog[i+1];if(nx&&nx!=='X'){o.push(nx,nx,nx);i++}}else o.push(prog[i])}return o}
+$('run').onclick=function(){if(run)return;var steps=expand(),s=lv().s.slice(),i=0,L=lv();draw(s);$('msg').textContent='';
+ run=setInterval(function(){if(i>=steps.length){clearInterval(run);run=null;var win=s[0]===L.t[0]&&s[1]===L.t[1];$('msg').textContent=win?'You did it! '+steps.length+' steps run.'+(prog.length<steps.length?' Repeat saved you '+(steps.length-prog.length)+' blocks.':''):'Not at the star yet. The robot ended at square '+(s[0]+1)+', '+(s[1]+1)+'. Look at your program and try again.';return}
+  var b=steps[i++];if(b==='L')s[2]=(s[2]+3)%4;else if(b==='R')s[2]=(s[2]+1)%4;else{var nx=s[0]+DX[s[2]],ny=s[1]+DY[s[2]];var wall=L.w.some(function(w){return w[0]===nx&&w[1]===ny});if(nx<0||ny<0||nx>=N||ny>=N||wall){clearInterval(run);run=null;$('msg').textContent='Bump! The robot hit a wall or the edge. Change your program.';return}s[0]=nx;s[1]=ny}draw(s)},450)};
+document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){if(prog.length<20){prog.push(b.dataset.b);list()}}});
+$('undo').onclick=function(){prog.pop();list()};$('clr').onclick=function(){prog=[];list()};
+$('lv').innerHTML=LV.map(function(l,i){return '<button class="btn" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+(l.dbg?'🐞 '+l.n:'Level '+l.n)+'</button>'}).join('');
+$('lv').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(run){clearInterval(run);run=null}cur=+b.dataset.l;$('lv').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});reset()}});
+var m=location.search.match(/level=(\d)/);cur=m?Math.min(4,+m[1]):0;$('lv').querySelectorAll('button').forEach(function(x,i){x.setAttribute('aria-pressed',i===cur)});reset();
+})();
+</script></body></html>

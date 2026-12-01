@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plant Parts and Transport Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#bfe3fb}
+canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;max-width:calc(100% - 20px)}
+.hud span{background:rgba(11,26,46,.74);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
+.legend{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#0b1a2e;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:8px;pointer-events:none}
+.legend:empty{display:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sls{display:flex;flex-direction:column}
+label.row{white-space:nowrap;display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:6px}
+label.row small{font-weight:600;color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.seg{display:grid;gap:6px}
+.seg.m4{grid-template-columns:1fr 1fr}
+.seg.p3{grid-template-columns:repeat(3,1fr)}
+.seg button,.btns button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 6px;font-size:14px}
+.btns{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:6px;margin-top:6px}
+.seg+.btns,.seg+.seg{margin-top:6px}
+.sls+.seg,.sls+.btns{margin-top:4px}
+#sugar{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px;margin-top:4px}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#061428!important}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f59e0b;margin-right:6px;vertical-align:-1px}
+.status{font-weight:800;font-size:15px;margin:0}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.long{display:inline}.short{display:none}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:6px}.card{padding:7px 10px}.hide-sm{display:none}
+ .sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 10px;align-items:end}
+ .sls button{margin-bottom:5px}
+ input[type=range]{margin:0 0 2px}
+ .seg.m4{grid-template-columns:repeat(4,1fr);gap:5px}
+ .seg button,.btns button{font-size:12.5px;padding:0 1px;min-height:38px;letter-spacing:-.2px}
+ .seg.p3{gap:5px}.btns{gap:5px;margin-top:5px}
+ .status{font-size:14px;line-height:1.3}p{font-size:13px;margin-top:2px;line-height:1.3}
+ .hud span{font-size:12px;padding:1px 7px}
+ .long{display:none}.short{display:inline}
+ .legend{font-size:11px}
+}
+@media (min-width:621px) and (max-height:600px){.hide-sm{display:none}.card{padding:8px 12px}.side{gap:7px}}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="A plant in soil with roots, stem, leaves, a flower with a bee, and a fruit."></canvas>
+    <div class="hud" id="hud" aria-hidden="true"></div>
+    <div class="legend hide-sm" id="leg" aria-hidden="true"></div>
+  </div>
+  <div class="side">
+    <div class="card"><div class="seg m4" role="group" aria-label="Choose an activity" id="modes">
+      <button type="button" data-m="parts" aria-pressed="true" aria-label="Parts and jobs"><span class="long">Parts and jobs</span><span class="short">Parts</span></button>
+      <button type="button" data-m="water" aria-pressed="false" aria-label="Water journey"><span class="long">Water journey</span><span class="short">Water</span></button>
+      <button type="button" data-m="celery" aria-pressed="false" aria-label="Celery in coloured water"><span class="long">Celery lab</span><span class="short">Celery</span></button>
+      <button type="button" data-m="pollen" aria-pressed="false" aria-label="Pollination"><span class="long">Pollination</span><span class="short">Bees</span></button>
+    </div></div>
+    <div class="card" aria-live="polite"><p class="status" id="st"></p><p id="sub" class="hide-sm"></p></div>
+    <div class="card" id="ctl">
+      <div id="p-parts"><div class="seg p3" role="group" aria-label="Pick a plant part">
+        <button type="button" data-part="roots" aria-pressed="false">Roots</button><button type="button" data-part="stem" aria-pressed="false">Stem</button><button type="button" data-part="leaves" aria-pressed="false">Leaves</button>
+        <button type="button" data-part="flower" aria-pressed="false">Flower</button><button type="button" data-part="fruit" aria-pressed="false">Fruit</button><button type="button" data-part="seeds" aria-pressed="false">Seeds</button></div></div>
+      <div id="p-water" hidden><div class="sls">
+        <div><label class="row" for="soil"><span>Soil water</span> <small id="soilT"></small></label><input id="soil" type="range" min="0" max="100" value="70"></div>
+        <div><label class="row" for="air"><span>Air</span> <small id="airT"></small></label><input id="air" type="range" min="0" max="100" value="40"></div>
+        <div><label class="row" for="wind"><span>Wind</span> <small id="windT"></small></label><input id="wind" type="range" min="0" max="100" value="20"></div>
+        <button type="button" id="sugar" aria-pressed="false"><i class="dot"></i>Show sugar</button>
+      </div></div>
+      <div id="p-celery" hidden><div class="sls">
+        <div><label class="row" for="ctime"><span>Time</span> <small id="ctimeT"></small></label><input id="ctime" type="range" min="0" max="24" step="0.1" value="0"></div>
+        <div><label class="row" for="ccut"><span>Cut at</span> <small id="ccutT"></small></label><input id="ccut" type="range" min="0" max="20" step="0.5" value="10"></div></div>
+        <div class="seg p3" role="group" aria-label="View"><button type="button" data-view="whole" aria-pressed="true">Whole</button><button type="button" data-view="cross" aria-pressed="false">Cross-section</button><button type="button" data-view="open" aria-pressed="false">Cut open</button></div>
+        <div class="btns"><button type="button" id="cplay">Play</button><button type="button" id="creset">Start again</button></div></div>
+      <div id="p-pollen" hidden><div class="sls"><div><label class="row" for="ptime"><span>Time</span> <small id="ptimeT"></small></label><input id="ptime" type="range" min="0" max="22" step="0.1" value="0"></div></div>
+        <div class="btns" style="--n:3"><button type="button" id="pplay">Play</button><button type="button" id="preplay">Replay</button><button type="button" id="nobee" aria-pressed="false">Without bees</button></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+let rs=7;function rnd(){rs=(rs*16807)%2147483647;return (rs-1)/2147483646}
+/* MODEL (teaching values, metric units)
+ Transpiration: air slider a (0..1) maps to temperature T=12+23a C and relative humidity RH=85-65a %.
+  Saturation vapour pressure es=0.611*exp(17.27T/(T+237.3)) kPa, drying power VPD=es*(1-RH).
+  Demand (mL/day for a small plant) = 111 * VPD/(VPD+1.5) * (1+0.8*wind). Range about 15 to 150 mL/day.
+ Supply from soil = 150*min(1, soil/0.4) mL/day. Water moved = min(demand, supply), a bit less once stomata close.
+ Turgor (leaf firmness) target = clamp((supply/demand-0.55)/0.35, 0, 1). Leaves droop as turgor falls, and perk up when it rises.
+ Root hairs take water in because root cell sap is saltier (osmosis, simplified). Xylem carries water up. Phloem carries sugar from leaves.
+ Sugar flow rises with turgor and with water flow (open stomata let CO2 in for photosynthesis).
+ Celery: dye front height f(t)=24*(1-exp(-t/5))/(1-exp(-24/5)) cm from the stalk bottom (4 cm is under water, 20 cm above). */
+const st={mode:'parts',sel:null,soil:.7,air:.4,wind:.2,sugar:false,tg:1,t:0,cel:{h:0,play:false,view:'whole',cut:10},pol:{t:0,play:false,nobee:false}};
+const dark=()=>document.documentElement.classList.contains('dark');
+const cv=$('c'),ctx=cv.getContext('2d'),hud=$('hud'),leg=$('leg');
+let Wd=0,Ht=0,S=1,ox=0,oy=0,H=320,G=200,TB=300;const WW=400,SX=170;
+const X=x=>ox+x*S,Y=y=>oy+y*S;
+function layout(){const hmin={parts:355,water:355,celery:330,pollen:300}[st.mode];H=clamp(WW*Ht/Math.max(Wd,1),hmin,400);S=Math.min(Wd/WW,Ht/H);ox=(Wd-WW*S)/2;oy=(Ht-H*S)/2;G=Math.max(212,H*.6);if(st.mode==='pollen')G=H-52;TB=H-16}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0)}
+try{new ResizeObserver(size).observe($('stage'))}catch(e){addEventListener('resize',size)}
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`;
+/* ---------- roots (relative to stem base) ---------- */
+const BR=[{pts:[[0,0],[1,20],[-2,40],[2,62],[0,85],[2,108]],w:6.5,parent:-1,pi:0}];
+[[1,[[1,20],[-22,29],[-45,37],[-68,51],[-90,71]]],[2,[[-2,40],[-25,52],[-48,70],[-62,92],[-58,108]]],[3,[[2,62],[-20,76],[-36,96],[-30,112]]],
+ [1,[[1,20],[24,28],[48,34],[72,46],[92,64]]],[2,[[-2,40],[24,50],[46,66],[66,80],[86,100]]],[3,[[2,62],[24,78],[40,96],[34,114]]]].forEach(([pi,pts])=>BR.push({pts,w:4,parent:0,pi}));
+for(let i=1;i<=6;i++){const b=BR[i],sg=b.pts[b.pts.length-1][0]<0?-1:1;[2,3].forEach((j,n)=>{const p=b.pts[j];BR.push({pts:[p,[p[0]+sg*(n?-3:7),p[1]+15],[p[0]+sg*(n?-6:11),p[1]+28]],w:2.3,parent:i,pi:j})})}
+function cumOf(p){const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return c}
+function along(p,c,d){const n=p.length;if(d<=0)return p[0];for(let i=1;i<n;i++){if(d<=c[i]){const t=(d-c[i-1])/((c[i]-c[i-1])||1);return [lerp(p[i-1][0],p[i][0],t),lerp(p[i-1][1],p[i][1],t)]}}return p[n-1]}
+function toTop(bi,k){const b=BR[bi],own=b.pts.slice(0,k+1).reverse();return b.parent<0?own:own.concat(toTop(b.parent,b.pi))}
+const HR=[];
+BR.forEach((b,bi)=>{if(!bi)return;for(let k=(bi<=6?2:1);k<b.pts.length;k++){const a=b.pts[k-1],c=b.pts[k],dx=c[0]-a[0],dy=c[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+ for(const j of [.3,.68])for(const sd of [-1,1]){const bx=a[0]+dx*j,by=a[1]+dy*j,ln=6+rnd()*4,ex=bx+nx*sd*ln+dx/L*ln*.4,ey=by+ny*sd*ln+dy/L*ln*.4,ux=(ex-bx)/ln,uy=(ey-by)/ln;
+  const path=[[ex+ux*10,ey+uy*10],[ex,ey],[bx,by]].concat(toTop(bi,k-1));HR.push({bi,x1:bx,y1:by,x2:ex,y2:ey,path,cum:cumOf(path)})}}});
+HR.forEach(h=>{h.len=h.cum[h.cum.length-1]});
+const DOWN=BR.map((b,bi)=>{if(!bi)return null;const p=toTop(bi,b.pts.length-1).reverse();return {p,c:cumOf(p)}});
+/* ---------- plant geometry ---------- */
+const LV=[{y:52,side:-1,len:58,up:22,w:13},{y:78,side:1,len:60,up:30,w:13},{y:102,side:-1,len:50,up:35,w:11},{y:120,side:1,len:42,up:40,w:10}];
+let wEff=.2;
+function stx(y){const h=clamp((G-y)/150,0,1.2);return SX+(wEff*7+Math.sin(st.t*1.6)*(.5+wEff*3)+(1-st.tg)*6)*h*h}
+let LG=[];
+function leafGeom(i){const L=LV[i],ay=G-L.y,ax=stx(ay),d=Math.min(1,(1-st.tg)*1.3),a=(L.side>0?-L.up:180+L.up)*Math.PI/180+(L.up+52)*Math.PI/180*d*L.side+Math.sin(st.t*3+i*1.7)*wEff*.07,dx=Math.cos(a),dy=Math.sin(a),sag=L.len*(.14+d*.3);
+ return {ax,ay,p1x:ax+dx*L.len*.55,p1y:ay+dy*L.len*.55,p2x:ax+dx*L.len,p2y:ay+dy*L.len+sag,L}}
+function lp(g,q){const u=1-q;return [u*u*g.ax+2*u*q*g.p1x+q*q*g.p2x,u*u*g.ay+2*u*q*g.p1y+q*q*g.p2y]}
+function lnorm(g,q){const tx=2*(1-q)*(g.p1x-g.ax)+2*q*(g.p2x-g.p1x),ty=2*(1-q)*(g.p1y-g.ay)+2*q*(g.p2y-g.p1y),l=Math.hypot(tx,ty)||1;return [-ty/l,tx/l]}
+const fruitPos=()=>[stx(G-40)+46,G-27],flowerPos=()=>[stx(G-148)+Math.sin(st.t*1.6)*.6,G-158+(1-st.tg)*12],sproutPos=()=>[SX+118,G];
+/* ---------- drawing helpers ---------- */
+function pill(txt,x,y,o){o=o||{};ctx.font='700 12px system-ui,sans-serif';const w=ctx.measureText(txt).width+14,h=20;let rx=o.al==='r'?x-w:o.al==='c'?x-w/2:x;rx=clamp(rx,3,Wd-w-3);const ry=clamp(y-h/2,3,Ht-h-3);
+ ctx.beginPath();ctx.roundRect(rx,ry,w,h,10);ctx.fillStyle='rgba(11,26,46,.78)';ctx.fill();if(o.sel){ctx.lineWidth=2.5;ctx.strokeStyle='#f59e0b';ctx.stroke()}
+ ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(txt,rx+7,ry+h/2+.5);return {x:rx,y:ry,w,h}}
+function circ(x,y,r,f,s,lw){ctx.beginPath();ctx.arc(x,y,r,0,TAU);if(f){ctx.fillStyle=f;ctx.fill()}if(s){ctx.lineWidth=lw||1;ctx.strokeStyle=s;ctx.stroke()}}
+function bee(x,y,sc,fx,ph,gr){ctx.save();ctx.translate(x,y);ctx.scale(sc*fx,sc);const f=.6+.4*Math.abs(Math.cos(ph));
+ ctx.fillStyle='rgba(255,255,255,.8)';ctx.strokeStyle='rgba(71,85,105,.8)';ctx.lineWidth=.8;for(const r of [-.7,-.2]){ctx.beginPath();ctx.ellipse(-1,-7,4.2,9*f,r,0,TAU);ctx.fill();ctx.stroke()}
+ ctx.save();ctx.beginPath();ctx.ellipse(0,0,10.5,6.8,0,0,TAU);ctx.fillStyle='#facc15';ctx.fill();ctx.clip();ctx.fillStyle='#1f2937';ctx.fillRect(-6,-8,3.4,16);ctx.fillRect(.5,-8,3.4,16);ctx.restore();
+ ctx.beginPath();ctx.ellipse(0,0,10.5,6.8,0,0,TAU);ctx.strokeStyle='#1f2937';ctx.lineWidth=1;ctx.stroke();circ(10.5,-1,4.4,'#1f2937');circ(12,-2.4,1.2,'#fff');
+ ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-14,1.2);ctx.lineTo(-10,2.4);ctx.fillStyle='#1f2937';ctx.fill();
+ for(let i=0;i<gr;i++)circ(-5+i*1.8,7.4+(i%2)*1.6,1.7,'#fde047','#a16207',.4);ctx.restore()}
+function leafPath(g,w,n){const a=[],b=[];for(let i=0;i<=n;i++){const q=i/n,p=lp(g,q),nm=lnorm(g,q),ww=w*Math.sin(Math.PI*Math.pow(q,.72));a.push([p[0]+nm[0]*ww,p[1]+nm[1]*ww]);b.push([p[0]-nm[0]*ww,p[1]-nm[1]*ww])}
+ ctx.beginPath();a.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)ctx.lineTo(b[i][0],b[i][1]);ctx.closePath()}
+function bg(sky0,sky1,gy,soil){const g=ctx.createLinearGradient(0,0,0,gy);g.addColorStop(0,sky0);g.addColorStop(1,sky1);ctx.fillStyle=g;ctx.fillRect(0,0,Wd,gy);ctx.fillStyle=soil;ctx.fillRect(0,gy,Wd,Ht-gy)}
+function grass(gy){ctx.fillStyle=dark()?'#2f8a3e':'#43a047';ctx.fillRect(0,gy-3,Wd,6);for(let x=4;x<Wd;x+=13){ctx.beginPath();ctx.moveTo(x,gy-3);ctx.lineTo(x+3,gy-9-(x*7%5));ctx.lineTo(x+6,gy-3);ctx.fill()}}
+const SPK=[...Array(150)].map(()=>({u:rnd(),v:rnd(),r:1+rnd()*1.8,w:rnd()}));
+/* ---------- the plant scene (parts + water modes) ---------- */
+let hits=[],F={flow:60,dem:60,sup:150,target:1,T:20,rh:60};
+function calc(){const T=12+23*st.air,rh=.85-.65*st.air,es=.611*Math.exp(17.27*T/(T+237.3)),vpd=es*(1-rh),g=vpd/(vpd+1.5),dem=111*g*(1+.8*st.wind),sup=150*Math.min(1,st.soil/.4);
+ const target=clamp((sup/Math.max(dem,1)-.55)/.35,0,1);return {T,rh:rh*100,vpd,dem,sup,target,flow:Math.min(dem,sup)*(.55+.45*st.tg)}}
+const wp=[],vp=[],sp=[];let accW=0,accS=0;
+const PART_TIPS={roots:["Roots","Roots soak up water and minerals from the soil and hold the plant in place.","Words: root hairs, minerals, anchor"],
+ stem:["Stem","The stem holds the plant up. It carries water up and sugar all around.","Words: xylem (water goes up), phloem (sugar goes around), support"],
+ leaves:["Leaves","Leaves make food for the plant from sunlight, air and water. This is photosynthesis.","Words: photosynthesis, stomata (tiny holes), chlorophyll"],
+ flower:["Flower","Flowers make seeds. A bee carries pollen from flower to flower to help.","Words: pollen, pollination, petals"],
+ fruit:["Fruit","A fruit grows from the flower. It protects the seeds inside.","Words: fruit, ovary, seeds"],
+ seeds:["Seeds","Seeds can grow into new plants. Wind, water and animals spread them far away.","Words: seed, germinate, seed dispersal"]};
+function stepWater(dt){F=calc();st.tg+=(F.target-st.tg)*(1-Math.exp(-dt/(F.target>st.tg?1.1:1.5)));if(F.target<.02&&st.tg<.03)st.tg=Math.max(0,st.tg);
+ const frac=F.flow/150,v=34+80*frac;accW+=dt*frac*13;let n=0;while(accW>=1&&n<4){accW--;n++;if(wp.length<110)wp.push({hi:(rnd()*HR.length)|0,li:(rnd()*4)|0,q:.5+rnd()*.45,s:0,sp:.85+rnd()*.3})}if(accW>2)accW=0;
+ for(let i=wp.length-1;i>=0;i--){const p=wp[i];p.s+=v*p.sp*dt;const A=HR[p.hi].len,tot=A+LV[p.li].y+LV[p.li].len*p.q;if(p.s>=tot){const g=LG[p.li],q=lp(g,p.q),nm=lnorm(g,p.q);if(vp.length<150)vp.push({x:q[0]+nm[0]*3,y:q[1]+nm[1]*3+2,a:0,l:2.2+rnd()*1.4,vx:(rnd()-.5)*10});wp.splice(i,1)}}
+ for(let i=vp.length-1;i>=0;i--){const p=vp[i];p.a+=dt;p.x+=(p.vx+st.wind*45)*dt;p.y-=(12+6*(1-st.wind))*dt;if(p.a>p.l)vp.splice(i,1)}
+ const sr=st.tg*(.35+.65*Math.min(1,F.flow/90));accS+=st.sugar?dt*sr*3.5:0;n=0;while(accS>=1&&n<3){accS--;n++;if(sp.length<60)sp.push({bi:1+((rnd()*(BR.length-1))|0),li:(rnd()*4)|0,s:0,sp:.85+rnd()*.3,q:.35+rnd()*.3})}if(accS>2)accS=0;
+ for(let i=sp.length-1;i>=0;i--){const p=sp[i];p.s+=(26+30*sr)*p.sp*dt;if(p.s>=LV[p.li].len*p.q+LV[p.li].y+DOWN[p.bi].c[DOWN[p.bi].c.length-1])sp.splice(i,1)}
+ if(!st.sugar)sp.length=0}
+function wpos(p){const A=HR[p.hi].len,d=p.s-A;if(d<0){const r=along(HR[p.hi].path,HR[p.hi].cum,p.s);return [r[0]+SX,r[1]+G]}
+ const sl=LV[p.li].y;if(d<sl){const y=G-d;return [stx(y)-3.5,y]}const q=clamp((d-sl)/LV[p.li].len,0,p.q);return lp(LG[p.li],q)}
+function spos(p){const ll=LV[p.li].len*p.q,sl=LV[p.li].y;if(p.s<ll)return lp(LG[p.li],p.q*(1-p.s/ll));const d=p.s-ll;if(d<sl){const y=G-sl+d;return [stx(y)+3.5,y]}const r=along(DOWN[p.bi].p,DOWN[p.bi].c,d-sl);return [r[0]+SX,r[1]+G]}
+function drawPlant(){const D=dark(),water=st.mode==='water',pulse=.55+.35*Math.sin(st.t*5);hits=[];
+ const sw=water?st.soil:.62,dry=D?[112,84,54]:[140,108,70],wet=D?[44,27,13]:[66,40,19],soil=mix(dry,wet,sw);
+ const sky0=D?'#13243f':'#8fcdf3',sky1=D?'#243b63':'#e4f4ff';bg(sky0,sky1,Y(G),soil);
+ for(const s of SPK){const y=Y(G)+s.v*(Ht-Y(G));if(y>Y(G)+3){circ(s.u*Wd,y,s.r,s.w<.5?(D?'rgba(255,255,255,.1)':'rgba(255,230,190,.16)'):'rgba(0,0,0,.2)')}}
+ if(water)for(const s of SPK){const y=Y(G)+s.v*(Ht-Y(G));if(s.w<st.soil*.55&&y>Y(G)+6)circ(s.u*Wd,y,s.r*.8+.6,'rgba(56,189,248,.65)')}
+ grass(Y(G));
+ ctx.save();ctx.translate(ox,oy);ctx.scale(S,S);
+ // sun, clouds, wind
+ const hot=water?st.air:.45;circ(345,40,15+6*hot,'#f59e0b');ctx.strokeStyle='rgba(245,158,11,.75)';ctx.lineWidth=2.2;for(let i=0;i<12;i++){const a=i*TAU/12+st.t*.15,r0=21+6*hot,r1=r0+5+7*hot;ctx.beginPath();ctx.moveTo(345+Math.cos(a)*r0,40+Math.sin(a)*r0);ctx.lineTo(345+Math.cos(a)*r1,40+Math.sin(a)*r1);ctx.stroke()}
+ const ca=water?clamp(1-st.air*1.7,0,1):.7;if(ca>.02){ctx.fillStyle=D?`rgba(203,213,225,${.5*ca})`:`rgba(255,255,255,${.9*ca})`;for(const [cx,cy,r] of [[270,62,13],[286,56,17],[304,64,12],[255,66,9]])circ(cx,cy,r,ctx.fillStyle)}
+ if(water&&st.wind>.03){ctx.strokeStyle=D?`rgba(226,232,240,${.5*st.wind+.15})`:`rgba(71,85,105,${.45*st.wind+.12})`;ctx.lineWidth=1.8;ctx.lineCap='round';for(let i=0;i<5;i++){const x=((st.t*(50+st.wind*150)+i*113)%520)-60,y=60+i*34+Math.sin(i*2)*10;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+16,y-5,x+34+st.wind*20,y);ctx.stroke()}}
+ // soil cutaway panel
+ ctx.fillStyle='rgba(0,0,0,.16)';ctx.strokeStyle='rgba(255,255,255,.32)';ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.roundRect(SX-122,G+4,244,134,10);ctx.fill();ctx.stroke();ctx.setLineDash([]);
+ // roots
+ ctx.save();ctx.translate(SX,G);ctx.lineCap='round';ctx.lineJoin='round';
+ const rootSel=st.mode==='parts'&&st.sel==='roots';
+ for(const pass of [0,1]){BR.forEach(b=>{ctx.beginPath();b.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.lineWidth=pass?b.w:b.w+2;ctx.strokeStyle=pass?'#c8935a':'#6b3f17';ctx.stroke()})}
+ ctx.strokeStyle='#ecd5ae';ctx.lineWidth=.9;ctx.beginPath();HR.forEach(h=>{ctx.moveTo(h.x1,h.y1);ctx.lineTo(h.x2,h.y2)});ctx.stroke();
+ if(rootSel){ctx.strokeStyle=`rgba(245,158,11,${pulse})`;BR.forEach(b=>{ctx.beginPath();b.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.lineWidth=b.w+6;ctx.stroke()})}
+ ctx.restore();
+ // stem
+ const steps=14,wd=y=>lerp(8.5,5.3,(G-y)/150);const L=[],R=[];for(let i=0;i<=steps;i++){const y=G-150*i/steps,x=stx(y),w=wd(y);L.push([x-w,y]);R.push([x+w,y])}
+ ctx.beginPath();L.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));for(let i=steps;i>=0;i--)ctx.lineTo(R[i][0],R[i][1]);ctx.closePath();ctx.fillStyle=D?'#3fae52':'#2f9e44';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=D?'#8fe0a0':'#14532d';ctx.stroke();
+ for(const [off,col] of [[-3.5,'rgba(2,132,199,.9)'],[3.5,'rgba(245,158,11,.95)']]){ctx.beginPath();for(let i=0;i<=steps;i++){const y=G-146*i/steps,x=stx(y)+off*wd(y)/7;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.stroke()}
+ if(st.mode==='parts'&&st.sel==='stem'){ctx.strokeStyle=`rgba(245,158,11,${pulse})`;ctx.lineWidth=5;ctx.beginPath();L.forEach((p,i)=>i?ctx.lineTo(p[0]-3,p[1]):ctx.moveTo(p[0]-3,p[1]));ctx.stroke();ctx.beginPath();R.forEach((p,i)=>i?ctx.lineTo(p[0]+3,p[1]):ctx.moveTo(p[0]+3,p[1]));ctx.stroke()}
+ // leaves
+ LG=LV.map((_,i)=>leafGeom(i));const open=water?(.25+.75*st.tg):.9;
+ LG.forEach((g,i)=>{leafPath(g,g.L.w,14);ctx.fillStyle=D?'#4cc260':'#3fae52';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=D?'#a6f0b4':'#14532d';ctx.stroke();
+  ctx.beginPath();for(let k=0;k<=10;k++){const p=lp(g,k/10);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.strokeStyle='rgba(220,252,231,.8)';ctx.lineWidth=1.2;ctx.stroke();
+  for(let k=1;k<=4;k++){const q=k/5,p=lp(g,q),nm=lnorm(g,q),ww=g.L.w*Math.sin(Math.PI*Math.pow(q,.72))*.55;circ(p[0]+nm[0]*ww,p[1]+nm[1]*ww,1.5*open,'#14532d');circ(p[0]-nm[0]*ww,p[1]-nm[1]*ww,1.5*open,'#14532d')}
+  if(st.mode==='parts'&&st.sel==='leaves'){leafPath(g,g.L.w+2.5,14);ctx.strokeStyle=`rgba(245,158,11,${pulse})`;ctx.lineWidth=4;ctx.stroke()}});
+ // fruit
+ const fp=fruitPos(),sx0=stx(G-40);ctx.beginPath();ctx.moveTo(sx0,G-40);ctx.quadraticCurveTo(sx0+26,G-60,fp[0],fp[1]-12);ctx.strokeStyle=D?'#3fae52':'#2f9e44';ctx.lineWidth=2.6;ctx.stroke();
+ circ(fp[0],fp[1],13,'#e5483c','#7f1d1d',1.2);circ(fp[0],fp[1],9.6,'#f9a89c');for(let i=0;i<4;i++){const a=i*TAU/4+.5;ctx.save();ctx.translate(fp[0]+Math.cos(a)*5.2,fp[1]+Math.sin(a)*5.2);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,0,2.5,1.5,0,0,TAU);ctx.fillStyle='#fde68a';ctx.fill();ctx.strokeStyle='#a16207';ctx.lineWidth=.5;ctx.stroke();ctx.restore()}
+ if(st.mode==='parts'&&st.sel==='fruit')circ(fp[0],fp[1],17,null,`rgba(245,158,11,${pulse})`,4);
+ if(st.mode==='parts'&&st.sel==='seeds')circ(fp[0],fp[1],10,null,`rgba(245,158,11,${pulse})`,3.5);
+ // sprout (a seed that grew)
+ const sp0=sproutPos();ctx.strokeStyle=D?'#3fae52':'#2f9e44';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(sp0[0],sp0[1]);ctx.lineTo(sp0[0]+Math.sin(st.t*1.6)*wEff*2,sp0[1]-14);ctx.stroke();
+ for(const sd of [-1,1]){ctx.beginPath();ctx.ellipse(sp0[0]+sd*6,sp0[1]-14,6,3,sd*-.5,0,TAU);ctx.fillStyle=D?'#4cc260':'#3fae52';ctx.fill();ctx.strokeStyle='#14532d';ctx.lineWidth=.8;ctx.stroke()}
+ if(st.mode==='parts'&&st.sel==='seeds')circ(sp0[0],sp0[1]-12,14,null,`rgba(245,158,11,${pulse})`,3.5);
+ // flower + bee
+ const fl=flowerPos(),dr=1-st.tg;for(let i=0;i<6;i++){const a=i*TAU/6+.3;ctx.save();ctx.translate(fl[0],fl[1]);ctx.rotate(a);ctx.beginPath();ctx.ellipse(12,0,10.5*(1-.25*dr),6.2,0,0,TAU);ctx.fillStyle='#f472b6';ctx.fill();ctx.strokeStyle='#be185d';ctx.lineWidth=.9;ctx.stroke();ctx.restore()}
+ circ(fl[0],fl[1],6.4,'#facc15','#a16207',1);circ(fl[0]-1.5,fl[1]-1.5,2,'#fde68a');
+ if(st.mode==='parts'&&(st.sel==='flower'))circ(fl[0],fl[1],27,null,`rgba(245,158,11,${pulse})`,4);
+ const bt=st.t*1.2,bx=fl[0]+Math.cos(bt)*36,by=fl[1]-2+Math.sin(bt*1.7)*11;bee(bx,by,.85,Math.sin(bt)>0?-1:1,st.t*40,0);
+ // water mode particles
+ if(water){const wc=D?'#38bdf8':'#0ea5e9',rr=Math.max(3.2,2.6/S);
+  for(const p of wp){const q=wpos(p);circ(q[0],q[1],rr,wc,'rgba(255,255,255,.85)',.8)}
+  ctx.fillStyle=D?'rgba(226,232,240,.55)':'rgba(100,116,139,.5)';for(const p of vp){const k=p.a/p.l;ctx.globalAlpha=(1-k)*.95;circ(p.x,p.y,4+9*k,ctx.fillStyle);}ctx.globalAlpha=1;
+  for(const p of sp){const q=spos(p);circ(q[0],q[1],rr,'#f59e0b','#78350f',.8)}}
+ ctx.restore();
+ // screen-space: labels and insets
+ if(st.mode==='parts'){const sel=st.sel;
+  const put=(k,t,wx,wy,al)=>{const r=pill(t,X(wx),Y(wy),{al,sel:sel===k});hits.push({k,r})};
+  put('flower','Flower',fl[0]-24,fl[1]-40,'r');put('stem','Stem',SX-12,G-20,'r');put('leaves','Leaves',LG[0].p2x-6,LG[0].p2y-16,'r');put('fruit','Fruit',fp[0]+14,fp[1]-30,'l');put('seeds','Seeds',sp0[0]+8,sp0[1]-34,'l');put('roots','Roots',SX+112,G+88,'l')}
+ if(water)drawInsets();
+}
+function drawInsets(){const D=dark(),r=clamp(Wd*.13,34,64),cx=Wd-r-8;if(Ht<330||cx-r<X(SX+86))return;
+ const cy1=Y(G-70)+0,cy2=Y(G)+Math.max(r+8,(Ht-Y(G))*.45);const frac=F.flow/150;
+ // stomata inset
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy1,r,0,TAU);ctx.clip();ctx.fillStyle=D?'#1b2a45':'#e4f4ff';ctx.fillRect(cx-r,cy1-r,2*r,2*r);
+ const ly=cy1+r*.12;ctx.fillStyle=D?'#2c8f43':'#4cc260';ctx.fillRect(cx-r,ly,2*r,r);ctx.strokeStyle='rgba(20,83,45,.55)';ctx.lineWidth=1;for(let i=0;i<4;i++)for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(cx-r*.75+i*r*.5+(j%2)*r*.25,ly+r*.25+j*r*.3,r*.2,r*.12,0,0,TAU);ctx.stroke()}
+ const pw=2+8*st.tg*(.4+.6*Math.min(1,F.flow/60))*(r/46);for(const sd of [-1,1]){ctx.beginPath();ctx.ellipse(cx+sd*(pw/2+r*.1),ly,r*.12,r*.24,sd*.25,0,TAU);ctx.fillStyle='#14532d';ctx.fill();ctx.strokeStyle='#bbf7d0';ctx.lineWidth=.8;ctx.stroke()}
+ for(let i=0;i<7;i++){const u=((st.t*(.25+frac*.7)+i/7)%1);circ(cx+Math.sin(i*2+st.t)*5+st.wind*u*r*.8,ly-u*r*.9,2.2+u*4,D?`rgba(226,232,240,${.85*(1-u)})`:`rgba(100,116,139,${.8*(1-u)})`)}
+ if(pw>3)for(let i=0;i<3;i++){const u=((st.t*.3+i/3)%1);circ(cx+(i-1)*r*.2*(1-u),ly-r*.5*(1-u)+u*r*.5,1.8,D?'#cbd5e1':'#334155')}
+ ctx.restore();circ(cx,cy1,r,null,D?'#cbd5e1':'#0f1f33',2);pill('Stomata',cx,cy1-r-1,{al:'c'});
+ // root hair inset
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy2,r,0,TAU);ctx.clip();ctx.fillStyle=D?'#33200f':'#5b3a22';ctx.fillRect(cx-r,cy2-r,2*r,2*r);
+ ctx.fillStyle='#ecd5ae';ctx.strokeStyle='#8a5a2b';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(cx-r*.1,cy2-r*.62,r*1.1,r*1.24,r*.2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.roundRect(cx-r*1.1,cy2-r*.17,r*1.2,r*.34,r*.15);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#ecd5ae';ctx.fillRect(cx-r*.12,cy2-r*.15,r*.1,r*.3);
+ for(let i=0;i<9;i++){const sx=cx+r*.05+((i*37)%7)*r*.1,sy=cy2-r*.5+((i*53)%10)*r*.1;ctx.fillStyle='#fff';ctx.fillRect(sx,sy,3,3);ctx.strokeStyle='rgba(15,31,51,.5)';ctx.lineWidth=.6;ctx.strokeRect(sx,sy,3,3)}
+ for(let i=0;i<7;i++){const u=((st.t*(.12+frac*.35)+i/7)%1),x=cx-r+u*r*1.9,tx=cx-r*.5,y0=cy2+(((i*5)%7)-3)*r*.2,y=x<tx?lerp(y0,cy2,sm(cx-r,tx,x)):cy2;circ(x,y,3.2,D?'#38bdf8':'#0ea5e9','#fff',.8)}
+ ctx.restore();circ(cx,cy2,r,null,D?'#cbd5e1':'#0f1f33',2);pill('Root hair',cx,cy2-r-1,{al:'c'})}
+/* ---------- celery ---------- */
+const CU=7.8,Hs=24,fT=t=>Hs*(1-Math.exp(-t/5))/(1-Math.exp(-24/5)),tPass=c=>{const v=1-(c+4)/Hs*(1-Math.exp(-24/5));return v<=.0001?24:Math.min(24,-5*Math.log(v))};
+function drawCelery(){const D=dark(),t=st.cel.h,f=fT(t),above=Math.max(0,f-4),view=st.cel.view;hits=[];
+ bg(D?'#1a2842':'#f1f5fb',D?'#142038':'#e1e9f4',Y(TB),D?'#5a3d26':'#a9794b');ctx.fillStyle=D?'#7a5636':'#c99768';ctx.fillRect(0,Y(TB),Wd,4);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(S,S);
+ const cx=view==='whole'?200:78,wl=TB-44,top=wl-20*CU,bot=TB-4;
+ const stalk=(x,showWater)=>{ctx.beginPath();ctx.roundRect(x-16,top,32,bot-top,7);ctx.fillStyle=D?'#a9d98a':'#b9e08f';ctx.fill();ctx.strokeStyle=D?'#d8f3c4':'#5d8f3a';ctx.lineWidth=1.4;ctx.stroke();ctx.strokeStyle='rgba(93,143,58,.5)';ctx.lineWidth=1;for(const o of [-9,0,9]){ctx.beginPath();ctx.moveTo(x+o,top+3);ctx.lineTo(x+o,bot-2);ctx.stroke()}
+  const yF=bot-f*CU;ctx.lineCap='round';for(let i=0;i<6;i++){const o=-11+i*4.4,ex=Math.sin(i*1.9)*1.2;ctx.strokeStyle='rgba(2,132,199,.9)';ctx.lineWidth=1.9;ctx.beginPath();ctx.moveTo(x+o,bot-1);ctx.lineTo(x+o+ex,Math.min(bot-1,yF));ctx.stroke()}
+  if(f>0&&f<Hs-.1)circ(x,yF,3,'#38bdf8')};
+ const leaves=(x)=>{const tint=sm(16,20,above);for(const [a,l,w] of [[-1.75,46,12],[-1.35,50,12],[-1.55,52,13],[-2.05,36,10],[-1.05,36,10]]){ctx.save();ctx.translate(x,top+2);ctx.rotate(a+Math.PI/2);ctx.scale(1.4,1.4);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-w,-l*.3,-w,-l*.8,0,-l);ctx.bezierCurveTo(w,-l*.8,w,-l*.3,0,0);ctx.fillStyle=D?'#4cc260':'#3fae52';ctx.fill();ctx.strokeStyle=D?'#a6f0b4':'#14532d';ctx.lineWidth=1;ctx.stroke();
+   ctx.strokeStyle=`rgba(2,132,199,${.15+.8*tint})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-l*.92);ctx.moveTo(0,-l*.4);ctx.lineTo(-w*.6,-l*.6);ctx.moveTo(0,-l*.4);ctx.lineTo(w*.6,-l*.6);ctx.stroke();ctx.restore()}};
+ const beaker=(x)=>{ctx.fillStyle=D?'rgba(2,132,199,.55)':'rgba(14,165,233,.55)';ctx.fillRect(x-40,wl,80,TB-wl-2);ctx.strokeStyle=D?'#cbd5e1':'#475569';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x-42,TB-60);ctx.lineTo(x-42,TB-2);ctx.lineTo(x+42,TB-2);ctx.lineTo(x+42,TB-60);ctx.stroke();ctx.strokeStyle='#0369a1';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x-40,wl);ctx.lineTo(x+40,wl);ctx.stroke()};
+ leaves(cx);stalk(cx);beaker(cx);
+ // ruler
+ ctx.strokeStyle=D?'#cbd5e1':'#334155';ctx.lineWidth=1.2;const rx=cx+26;ctx.beginPath();ctx.moveTo(rx,wl);ctx.lineTo(rx,top);ctx.stroke();for(let c=0;c<=20;c+=5){ctx.beginPath();ctx.moveTo(rx,wl-c*CU);ctx.lineTo(rx+5,wl-c*CU);ctx.stroke()}
+ // blue front marker
+ if(above>0.2&&above<19.8){ctx.setLineDash([3,3]);ctx.strokeStyle='#0284c7';ctx.beginPath();ctx.moveTo(cx-18,wl-above*CU);ctx.lineTo(rx+5,wl-above*CU);ctx.stroke();ctx.setLineDash([])}
+ const cut=st.cel.cut,yc=wl-cut*CU;
+ if(view==='cross'){ctx.setLineDash([4,3]);ctx.strokeStyle=D?'#fde68a':'#7c2d12';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx-18,yc);ctx.lineTo(cx+18,yc);ctx.stroke();ctx.setLineDash([]);
+  const mx=272,my=TB-148,rxx=72,ryy=48;ctx.beginPath();ctx.ellipse(mx,my,rxx,ryy,0,0,TAU);ctx.moveTo(mx+30,my-ryy*.62);ctx.arc(mx,my-ryy*.62,30,0,TAU,true);ctx.fillStyle=D?'#a9d98a':'#c9e8a2';ctx.fill('evenodd');ctx.strokeStyle=D?'#d8f3c4':'#5d8f3a';ctx.lineWidth=2;ctx.stroke();
+  const inten=clamp((t-tPass(cut))/2.5,0,1);const dots=[];for(let i=0;i<9;i++){const a=lerp(.35,TAU/2-.35,i/8);dots.push([mx+Math.cos(a)*rxx*.78,my+Math.sin(a)*ryy*.74,7.5])}for(let i=0;i<4;i++)dots.push([mx+(i-1.5)*18,my-ryy*.12+(i%2?4:0),4.5]);
+  dots.forEach(d=>{circ(d[0],d[1],d[2],'#f1f5c8','#5d8f3a',1.2);if(inten>0)circ(d[0],d[1],d[2]*(.55+.45*inten),`rgba(2,132,199,${.35+.65*inten})`)});ctx.restore();pill('Cut at '+cut+' cm',X(272),Y(my-ryy-14),{al:'c'});return afterCel()}
+ if(view==='open'){const ox2=268,w=78;ctx.beginPath();ctx.roundRect(ox2-w/2,top,w,bot-top,8);ctx.fillStyle=D?'#cfeab3':'#e6f4cf';ctx.fill();ctx.strokeStyle=D?'#d8f3c4':'#5d8f3a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=D?'#a9d98a':'#9fcd72';ctx.fillRect(ox2-w/2+1,top+2,5,bot-top-4);ctx.fillRect(ox2+w/2-6,top+2,5,bot-top-4);
+  const yF=bot-f*CU;for(let i=0;i<8;i++){const x=ox2-30+i*60/7;ctx.lineCap='round';ctx.strokeStyle='#d9e6b8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,bot-3);ctx.lineTo(x,top+4);ctx.stroke();if(f>0){ctx.strokeStyle='#0284c7';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,bot-3);ctx.lineTo(x,Math.min(bot-3,Math.max(yF,top+4)));ctx.stroke()}}
+  ctx.setLineDash([3,3]);ctx.strokeStyle='#0369a1';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(ox2-w/2-6,wl);ctx.lineTo(ox2+w/2+6,wl);ctx.stroke();ctx.setLineDash([]);ctx.restore();pill('Cut open lengthwise',X(268),Y(top-14),{al:'c'});pill('Xylem tubes',X(268+w/2)+4,Y(top+(bot-top)*.45),{al:'l'});return afterCel()}
+ ctx.restore();if(view==='whole'){pill('Blue water',X(cx+42)+2,Y(TB-22),{al:'l'});pill('Leaves',X(cx)+34,Y(top-40),{al:'l'})}afterCel()}
+function afterCel(){}
+/* ---------- pollination ---------- */
+const AX=140,BX=285;let FY=190;
+const fruitCol=(r,w)=>w>0?mix([101,163,13],[120,53,15],w):mix([101,163,13],[229,72,60],r);
+function cutFlower(cx,cy,k,o){ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);ctx.globalAlpha=1-o.gone;const D=dark(),fade=1-sm(0,1,o.petalF),wl=o.wilt;
+ const pcol=mix([244,114,182],[161,98,7],wl);
+ for(const sd of [-1,1]){ctx.save();ctx.translate(sd*3,-6);ctx.rotate(sd*(o.petalF*1.2+wl*.45));ctx.translate(0,o.petalF*70);ctx.globalAlpha=(1-o.gone)*fade;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(sd*27,-4,sd*47,-30,sd*37,-66);ctx.bezierCurveTo(sd*23,-58,sd*5,-38,0,-12);ctx.closePath();ctx.fillStyle=pcol;ctx.fill();ctx.strokeStyle=wl>.3?'#78350f':'#be185d';ctx.lineWidth=1.3;ctx.stroke();
+  if(wl<.6){ctx.beginPath();ctx.ellipse(sd*8,-14,7,4,sd*-.3,0,TAU);ctx.fillStyle='rgba(253,224,71,.85)';ctx.fill()}ctx.restore()}
+ ctx.globalAlpha=(1-o.gone)*(1-sm(.2,1,o.petalF));const body=mix([101,163,13],[120,53,15],wl*.8);
+ for(const sd of [-1,1])for(const j of [0,1]){const ex=sd*(13+j*8),ey=-44+j*7;ctx.beginPath();ctx.moveTo(sd*3,-12);ctx.quadraticCurveTo(sd*(6+j*4),-30,ex,ey);ctx.strokeStyle='#65a30d';ctx.lineWidth=1.6;ctx.stroke();ctx.save();ctx.translate(ex,ey);ctx.rotate(sd*.5);ctx.beginPath();ctx.ellipse(0,-2,3.6,5.2,0,0,TAU);ctx.fillStyle=wl>.3?'#a16207':'#eab308';ctx.fill();ctx.strokeStyle='#854d0e';ctx.lineWidth=.8;ctx.stroke();ctx.restore();
+  const np=Math.round(3*o.pollen);for(let i=0;i<np;i++)circ(ex+sd*(3+i*1.8)*1.0,ey-6-i*2.2+(i%2)*2,1.7,'#fde047','#a16207',.4)}
+ ctx.beginPath();ctx.rect(-2.6,-58,5.2,40);ctx.fillStyle=body;ctx.fill();ctx.strokeStyle='#4d7c0f';ctx.lineWidth=.9;ctx.stroke();
+ if(o.tube>0){ctx.beginPath();ctx.moveTo(0,-59);ctx.lineTo(0,-59+o.tube*38);ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.lineCap='round';ctx.stroke();if(o.tube<1)circ(0,-59+o.tube*38,1.8,'#fde047')}
+ circ(0,-60,5.4,mix([217,249,157],[161,98,7],wl),'#4d7c0f',1);for(let i=0;i<Math.round(o.grains);i++)circ(-3+((i*5)%7)*1,-65+Math.floor(i/2)*-1.2+(i%2)*1.6,1.6,'#fde047','#a16207',.4);
+ ctx.globalAlpha=1-o.gone;const rx=10+15*o.swell,ry=12+17*o.swell,oy2=2-ry;ctx.beginPath();ctx.ellipse(0,oy2,rx,ry,0,0,TAU);ctx.fillStyle=fruitCol(o.ripe,wl);ctx.fill();ctx.strokeStyle=wl?'#78350f':'#3f6212';ctx.lineWidth=1.4;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(0,oy2,rx*.74,ry*.74,0,0,TAU);ctx.fillStyle=wl?'#a8885a':mix([217,249,157],[249,168,156],o.ripe);ctx.fill();
+ const pos=[[-.35,-.2],[.3,-.35],[-.2,.35],[.35,.2],[0,0],[-.45,.1]];pos.forEach((p,i)=>{if(i>=(o.swell>0||o.seedF>0?6:4))return;const px=p[0]*rx,py=oy2+p[1]*ry;if(o.seedF>0){ctx.save();ctx.translate(px,py);ctx.rotate(i);ctx.beginPath();ctx.ellipse(0,0,2+2.6*o.seedF,1.4+1.6*o.seedF,0,0,TAU);ctx.fillStyle=mix([254,243,199],[212,163,115],o.seedF);ctx.fill();ctx.strokeStyle='#78350f';ctx.lineWidth=.7;ctx.stroke();ctx.restore()}else circ(px,py,2.1,wl?'#8b6b3c':'#fef3c7','#a16207',.5)});
+ ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(-8,3);ctx.quadraticCurveTo(-18,2,-20,-7);ctx.quadraticCurveTo(-10,-3,-2,0);ctx.fillStyle='#4d7c0f';ctx.fill();ctx.beginPath();ctx.moveTo(8,3);ctx.quadraticCurveTo(18,2,20,-7);ctx.quadraticCurveTo(10,-3,2,0);ctx.fill();ctx.restore()}
+function pollenState(t){const nb=st.pol.nobee,c=nb?0:sm(1.7,3.2,t),d=nb?0:sm(5.2,6.6,t),tube=nb?0:sm(7.5,11,t);
+ return {c,d,A:{pollen:1-c,grains:0,tube:0,seedF:0,petalF:0,swell:0,ripe:0,wilt:0,gone:0},
+  B:nb?{pollen:1,grains:0,tube:0,seedF:0,petalF:0,swell:0,ripe:0,wilt:sm(8,13,t),gone:sm(14.5,17.5,t)}:{pollen:1,grains:8*d,tube,seedF:sm(10.5,13.5,t),petalF:sm(11.5,14.5,t),swell:sm(12.5,19,t),ripe:sm(18,21.5,t),wilt:0,gone:0}}}
+function beePos(t){const K=[[0,440,30],[1.6,AX+22,FY-86],[3.2,AX+22,FY-86],[5,BX,FY-98],[6.8,BX,FY-98],[8.6,440,24]];let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=sm(a[0],b[0],0)*0+sm(0,1,clamp((t-a[0])/(b[0]-a[0]),0,1)),still=a[1]===b[1]&&a[2]===b[2];
+ let x=lerp(a[1],b[1],u),y=lerp(a[2],b[2],u)-(still?0:Math.sin(Math.PI*u)*16);const bob=Math.sin(t*5)*(still?1:2.5);return {x,y:y+bob,fx:b[1]===a[1]?(t<4?-1:1):(b[1]>a[1]?1:-1),still}}
+function drawPollen(){const D=dark(),t=st.pol.t,ps=pollenState(t);hits=[];FY=G-64;
+ bg(D?'#13243f':'#8fcdf3',D?'#243b63':'#e4f4ff',Y(G),D?'#3b2615':'#6b4423');grass(Y(G));
+ ctx.save();ctx.translate(ox,oy);ctx.scale(S,S);circ(350,38,16,'#f59e0b');
+ for(const x of [AX,BX]){ctx.beginPath();ctx.moveTo(x,FY);ctx.lineTo(x,G);ctx.strokeStyle=D?'#3fae52':'#2f9e44';ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.ellipse(x+(x<200?-20:20),G-26,16,6,x<200?-.5:.5,0,TAU);ctx.fillStyle=D?'#4cc260':'#3fae52';ctx.fill();ctx.strokeStyle='#14532d';ctx.lineWidth=.9;ctx.stroke()}
+ cutFlower(AX,FY,1.4,ps.A);cutFlower(BX,FY,1.4,ps.B);
+ if(!st.pol.nobee&&t<9){const b=beePos(t),nb=Math.round(10*ps.c*(1-ps.d));bee(b.x,b.y,1.15,b.fx,t*40,nb)}
+ ctx.restore();
+ if(X(AX-62)>96){const tg=[['Stigma',0,-60],['Anther',-13,-44],['Petal',-34,-44],['Ovary',0,-12]];tg.forEach((a,i)=>{const px=X(AX+a[1]*1.4),py=Y(FY+a[2]*1.4),ly=Y(FY-95)+i*25;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(8+54,ly);ctx.lineTo(px,py);ctx.stroke();pill(a[0],8,ly,{})});}
+ pill('Flower 1',X(AX),Y(G+22),{al:'c'});pill('Flower 2',X(BX),Y(G+22),{al:'c'})}
+/* ---------- state, status, hud ---------- */
+let lastSt='',lastHud='';
+function setStatus(a,b){const k=a+'|'+b;if(k===lastSt)return;lastSt=k;$('st').textContent=a;$('sub').textContent=b||''}
+function setHud(arr){const k=arr.join('|');if(k===lastHud)return;lastHud=k;hud.innerHTML=arr.map(s=>`<span>${s}</span>`).join('')}
+function setLeg(h){if(leg.dataset.k===h)return;leg.dataset.k=h;leg.innerHTML=h}
+const soilWord=v=>v<.2?'Dry':v<.5?'Damp':v<.8?'Moist':'Wet',airWord=a=>a<.3?'Cool, humid':a<.7?'Mild':'Hot, dry';
+function update(){const m=st.mode;
+ if(m==='parts'){const p=st.sel&&PART_TIPS[st.sel];setStatus(p?p[0]+': '+p[1]:'Tap a part of the plant to learn its job.',p?p[2]:'Tap the words on the plant or use the buttons.');setHud([]);setLeg('<span><i style="background:#0284c7"></i>Xylem</span><span><i style="background:#f59e0b"></i>Phloem</span>')}
+ else if(m==='water'){const R=Math.round(F.flow/5)*5;setHud(['Water moved: '+R+' mL per day',Math.round(F.T)+' °C, '+Math.round(F.rh/5)*5+'% humid']);
+  let a,b;const hotAir=st.air>.65,windy=st.wind>.6;
+  if(F.target<.5){a=st.soil<.2?'The soil is too dry. Roots cannot find enough water, so the leaves droop.':'The air pulls water out faster than the roots can bring it. The leaves droop to save water.';b='Stomata close when the plant wilts, so it makes less sugar.'}
+  else if(F.target<.85&&st.tg>=F.target-.05){a='The air pulls water out faster than the roots can bring it, so the leaves droop a little.';b='Add soil water or cool the air to help.'}
+  else if(st.tg<.88){a='Water is back. The xylem fills up and the leaves perk up again.';b='Firm leaves open their stomata and make food again.'}
+  else if(F.flow>=100){a='Hot, dry, windy air pulls lots of water out through the stomata, so water climbs the xylem fast.';b='This pulling is called transpiration.'}
+  else if(F.flow<=30){a='Cool, humid air already holds a lot of water, so only a little leaves the plant.';b='Slow flow means few drops in the xylem.'}
+  else{a='Water enters the root hairs, climbs the xylem and leaves as vapour through the stomata.';b='Water moves into the root because root cells are saltier than the soil water.'}
+  if(st.sugar&&F.target>=.5)b='Sugar made in the leaves flows down the phloem to feed the roots and fruit.';setStatus(a,b);
+  setLeg('<span><i style="background:#0ea5e9"></i>Water (xylem)</span>'+(st.sugar?'<span><i style="background:#f59e0b"></i>Sugar (phloem)</span>':'')+'<span><i style="background:#94a3b8"></i>Vapour</span>');
+  $('soilT').textContent=soilWord(st.soil);$('airT').textContent=airWord(st.air);$('windT').textContent=Math.round(st.wind*30)+' km/h'}
+ else if(m==='celery'){const c=st.cel,f=fT(c.h),ab=Math.max(0,f-4),tp=tPass(c.cut),inten=clamp((c.h-tp)/2.5,0,1);setHud(['Time: '+Math.round(c.h*10)/10+' h','Blue climbed '+Math.round(ab*10)/10+' cm']);setLeg('<span><i style="background:#0284c7"></i>Blue water in xylem</span>');
+  let a,b='';if(c.h<.2){a='The celery stands in blue water. Move the time slider to see what happens.';b='Leaves lose water vapour, which pulls water up the stalk.'}
+  else if(c.view==='cross'){a=inten>.5?'At '+c.cut+' cm the dots are blue. Each dot is a bundle of xylem tubes.':'The blue has not reached '+c.cut+' cm yet. Move the time forward.';b='Only the tubes carry the blue, so only the dots turn blue.'}
+  else if(c.view==='open'){a='Cut open, the blue strings are xylem tubes. They carry water up the stalk.';b='Higher up, the strings are still clear because the blue is still climbing.'}
+  else if(ab>=19.5){a='After a day the blue has reached the leaves. The xylem carried it all the way up.';b='Water leaves through the stomata and pulls more water up.'}
+  else{a='Blue water is climbing the xylem tubes. It has climbed '+Math.round(ab)+' cm.';b='The leaves lose water vapour, which pulls the water up like a straw.'}
+  setStatus(a,b);$('ctimeT').textContent=(Math.round(c.h*10)/10)+' h';$('ccutT').textContent=c.cut+' cm'}
+ else{const p=st.pol,t=p.t,nb=p.nobee;let a,b='',ch;
+  if(nb){if(t<9){a='No bee comes, so no pollen moves between the flowers.';ch='No bee';b='Without a pollinator, pollen stays on the anthers.'}else if(t<14.5){a='Without pollination the flower cannot make seeds.';ch='No pollination';b='The ovules never turn into seeds.'}else{a='The flower dries up and falls off. No fruit and no seeds.';ch='No fruit, no seeds';b='Many foods need bees to carry pollen.'}}
+  else if(t<1.7){a='A bee flies to the first flower to drink nectar.';ch='1 Bee arrives'}
+  else if(t<3.4){a='Pollen sticks to the fuzzy bee as it drinks.';ch='1 Bee picks up pollen';b='Pollen is made on the anthers.'}
+  else if(t<5.1){a='The bee carries the pollen to a second flower.';ch='2 Pollen travels'}
+  else if(t<7){a='Pollen rubs off onto the sticky stigma. This is pollination.';ch='3 Pollination';b='The stigma is the top of the pistil.'}
+  else if(t<11){a='A tube grows down to the ovary. Now seeds can form.';ch='4 Pollen tube grows';b='The pollen joins with an ovule.'}
+  else if(t<18){a='The petals fall. The ovary swells into a fruit with seeds inside.';ch='5 Fruit grows'}
+  else{a='The fruit is ripe. Its seeds can grow into new plants.';ch='6 Ripe fruit with seeds'}
+  setStatus(a,b);setHud([ch]);setLeg('');$('ptimeT').textContent=(Math.round(t*10)/10)+' s'}}
+/* ---------- loop ---------- */
+let last=0;
+function frame(now){requestAnimationFrame(frame);if(document.hidden){last=0;return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;st.t+=dt;
+ if(Wd<2)size();layout();const m=st.mode;
+ if(m==='celery'&&st.cel.play){st.cel.h=Math.min(24,st.cel.h+dt*2);$('ctime').value=st.cel.h;if(st.cel.h>=24){st.cel.play=false;$('cplay').textContent='Play'}}
+ if(m==='pollen'&&st.pol.play){st.pol.t=Math.min(22,st.pol.t+dt);$('ptime').value=st.pol.t;if(st.pol.t>=22){st.pol.play=false;$('pplay').textContent='Play'}}
+ wEff=m==='water'?st.wind:.15;if(m==='parts'){st.tg=1}
+ if(m==='water')stepWater(dt);else F=calc();
+ ctx.clearRect(0,0,Wd,Ht);ctx.lineCap='butt';
+ if(m==='parts'||m==='water')drawPlant();else if(m==='celery')drawCelery();else drawPollen();
+ update()}
+/* ---------- controls ---------- */
+const modeLabels={parts:'A plant with roots, stem, leaves, a flower with a bee, and a fruit. Tap a part to learn its job.',water:'A plant showing water climbing from the root hairs up the xylem and leaving the leaves as vapour.',celery:'A celery stalk standing in blue water. The blue climbs the xylem tubes over time.',pollen:'A bee carries pollen from one flower to another. A fruit with seeds grows.'};
+function setMode(m){st.mode=m;lastSt='';lastHud='';document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));for(const k of ['parts','water','celery','pollen'])$('p-'+k).hidden=k!==m;cv.setAttribute('aria-label',modeLabels[m]);cv.style.cursor=m==='parts'?'pointer':'default';if(m==='water'){wp.length=vp.length=sp.length=0;st.tg=1}if(m==='parts')st.tg=1}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function selPart(k){st.sel=k;document.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part===k))}
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>selPart(b.dataset.part));
+function nearLeaf(wx,wy){for(let i=0;i<LG.length;i++)for(let q=.1;q<=1;q+=.15){const p=lp(LG[i],q);if(Math.hypot(p[0]-wx,p[1]-wy)<LV[i].w+3)return true}return false}
+cv.addEventListener('click',e=>{if(st.mode!=='parts')return;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;for(const h of hits)if(px>=h.r.x&&px<=h.r.x+h.r.w&&py>=h.r.y&&py<=h.r.y+h.r.h)return selPart(h.k);
+ const wx=(px-ox)/S,wy=(py-oy)/S,fl=flowerPos(),fp=fruitPos(),sp0=sproutPos();
+ if(Math.hypot(wx-fp[0],wy-fp[1])<8)return selPart('seeds');if(Math.hypot(wx-sp0[0],wy-sp0[1]+10)<14)return selPart('seeds');if(Math.hypot(wx-fp[0],wy-fp[1])<18)return selPart('fruit');
+ if(Math.hypot(wx-fl[0],wy-fl[1])<30||Math.hypot(wx-fl[0],wy-fl[1]+10)<50&&wy<fl[1]-8)return selPart('flower');if(wy<G&&wy>G-150&&Math.abs(wx-stx(wy))<7)return selPart('stem');if(nearLeaf(wx,wy))return selPart('leaves');
+ if(wy<G&&wy>G-150&&Math.abs(wx-stx(wy))<12)return selPart('stem');if(wy>=G&&wy<G+130&&Math.abs(wx-SX)<125)return selPart('roots')});
+const sl=(id,key,sc)=>$(id).addEventListener('input',e=>{st[key]=e.target.value/sc});sl('soil','soil',100);sl('air','air',100);sl('wind','wind',100);
+$('sugar').onclick=function(){st.sugar=!st.sugar;this.setAttribute('aria-pressed',st.sugar)};
+$('ctime').addEventListener('input',e=>{st.cel.h=+e.target.value;st.cel.play=false;$('cplay').textContent='Play'});
+$('ccut').addEventListener('input',e=>{st.cel.cut=+e.target.value});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{st.cel.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('cplay').onclick=function(){if(st.cel.h>=24)st.cel.h=0;st.cel.play=!st.cel.play;this.textContent=st.cel.play?'Pause':'Play'};
+$('creset').onclick=()=>{st.cel.h=0;st.cel.play=false;$('ctime').value=0;$('cplay').textContent='Play'};
+$('ptime').addEventListener('input',e=>{st.pol.t=+e.target.value;st.pol.play=false;$('pplay').textContent='Play'});
+$('pplay').onclick=function(){if(st.pol.t>=22)st.pol.t=0;st.pol.play=!st.pol.play;this.textContent=st.pol.play?'Pause':'Play'};
+$('preplay').onclick=()=>{st.pol.t=0;st.pol.play=true;$('pplay').textContent='Pause'};
+$('nobee').onclick=function(){st.pol.nobee=!st.pol.nobee;this.setAttribute('aria-pressed',st.pol.nobee)};
+window.__lab={st,calc,setMode,fT,tPass,get wp(){return wp.length},get vp(){return vp.length},get sp(){return sp.length},get F(){return F}};
+size();setMode('parts');requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

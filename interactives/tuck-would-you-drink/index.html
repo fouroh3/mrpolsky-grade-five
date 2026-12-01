@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Would you drink?</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.moment{padding:10px 12px;font-size:15px;font-weight:650}
+.moment .age{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch .opt{justify-content:center;text-align:center;min-height:52px;font-weight:800}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side{font-size:13px;padding:8px 10px}
+.side h3{margin:0 0 3px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.side.you{border:2px solid var(--accent)}
+.side ul{margin:0;padding-left:16px}
+.evid{font-size:13px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:7px 10px}
+.why{display:flex;flex-wrap:wrap;gap:6px}
+.why .opt{width:auto;min-height:44px}
+.path{display:flex;gap:4px;align-items:center}
+.path i{width:22px;height:22px;border-radius:50%;display:inline-block;background:var(--line)}
+.path i.d{background:var(--c3)}.path i.n{background:var(--c1)}
+@media (max-width:520px){.sides{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · choices</span><h1>Would you drink?</h1><p class="sub">Five moments. Choose, then see both sides.</p></div><button class="ghost" id="reset" type="button">Play again</button></div>
+
+<div class="row"><div class="path" id="path" aria-hidden="true"></div><b id="count" style="font-size:12.5px;margin-left:auto">Moment 1 of 5</b></div>
+<div class="main">
+ <div class="card moment" id="moment"></div>
+ <div class="ch" id="ch" role="group" aria-label="Your choice"></div>
+ <div id="after" hidden>
+  <div class="sides" id="sides"></div>
+  <p class="evid" id="evid" style="margin:8px 0 0"></p>
+  <p class="lab" style="margin:8px 0 4px">What was your biggest reason?</p>
+  <div class="why" id="why"></div>
+ </div>
+ <div class="fb" id="fb" role="status" aria-live="polite">There is no right answer here. Make the choice you really would, then look at both sides.</div>
+ <div class="row"><button class="btn" id="next" type="button" hidden>Next moment</button></div>
+</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var M=[
+ {age:'You are 10',q:'You love being a kid. A spring in a quiet wood could keep you exactly this age, forever. Would you drink?',
+  yes:['You would always have time to play','You would never face being grown up'],yc:['You would never grow taller or older','You would miss everything that comes next'],
+  no:['You would grow up and try new things','You would keep learning and changing'],nc:['You would get older, one year at a time','Some things about growing up are hard'],
+  ev:'From the story: Angus Tuck says his family is like a boat stuck in the mud while the pond keeps flowing past.'},
+ {age:'You are 17',q:'You are about to leave home for the first time. The spring could keep you this age forever. Would you drink?',
+  yes:['You would always be young and ready','You would never run out of time to try things'],yc:['Your life would stay the same while others move on','You could not choose a different path later'],
+  no:['You could build a different life, with new jobs and homes','Each year would bring something new'],nc:['You would get older and have to say goodbye to some things','Time would keep passing, for better and worse'],
+  ev:'From the story: Mae and her sons meet only once every ten years, and the Tucks cannot stay long in one place.'},
+ {age:'You are 35 with a family',q:'You have children who are growing up. The spring could keep you the same age while they change. Would you drink?',
+  yes:['You would never have to leave them','You would stay young and strong'],yc:['They would grow old, and you would not','You might have to hide from neighbours who notice'],
+  no:['You would grow and change alongside your family','Your story would have a shape, with a beginning and an end'],nc:['You would grow older and must say goodbye one day','Time with your children is limited'],
+  ev:'From the story: Miles once had a wife and two children, but they could not understand what had happened to him.'},
+ {age:'You are 80',q:'You feel tired, and your body is slowing down. The spring could keep you exactly this age forever. Would you drink?',
+  yes:['You would keep your memories and wisdom','You would never leave the people you love'],yc:['Your body would stay old and tired','You would stay stuck at the end of your life, with no more change'],
+  no:['You could rest when your time comes','You would be part of the wheel, as every living thing is'],nc:['Your time would be shorter','Goodbyes are sad'],
+  ev:'From the story: Mae is not sure whether the spring is a blessing or a curse.'},
+ {age:'A stranger wants the spring',c:['Yes, sell it','No, keep it secret'],yl:'If it is sold',nl:'If it stays secret',q:'A stranger offers to buy the spring so he can sell the water. Should the spring be sold to anyone who can pay?',
+  yes:['People who are sick might get help','Anyone could have a choice'],yc:['The world would fill up with people who never change','Some people would have no choice, and some would pay for it'],
+  no:['The spring stays a secret and the world keeps its wheel','Nobody can use it to make money'],nc:['People who might be helped would not get the chance','Keeping a secret can be heavy'],
+  ev:'From the story: the man in the yellow suit tells the Tucks he plans to do something with the spring.'}
+];
+var WHY=['Family','Time','Fear','Curiosity','Nature'];
+var cur,picks;
+function start(){cur=0;picks=[];load();}
+function dots(){var p=$('#path');p.innerHTML='';for(var k=0;k<5;k++){var d=picks[k];p.appendChild(el('i',{class:d===undefined?'':d?'d':'n'}));}}
+function load(){
+  var m=M[cur];$('#count').textContent='Moment '+(cur+1)+' of 5';dots();
+  $('#moment').innerHTML='<div class="age">'+esc(m.age)+'</div>'+esc(m.q);
+  var ch=$('#ch');ch.hidden=false;ch.innerHTML='';
+  [[m.c?m.c[0]:'I would drink',true],[m.c?m.c[1]:'I would not drink',false]].forEach(function(o){
+    var b=el('button',{type:'button',class:'opt',text:o[0]});
+    b.addEventListener('click',function(){choose(o[1]);});ch.appendChild(b);
+  });
+  $('#after').hidden=true;$('#next').hidden=true;
+  setFb($('#fb'),'There is no right answer here. Make the choice you really would, then look at both sides.');
+}
+function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+function choose(yes){
+  var m=M[cur];picks[cur]=yes;dots();
+  $('#ch').hidden=true;
+  $('#sides').innerHTML=
+   '<div class="card side '+(yes?'you':'')+'"><h3>'+(m.yl||'If you drink')+'</h3><b>You gain</b>'+ul(m.yes)+'<b>You lose</b>'+ul(m.yc)+'</div>'+
+   '<div class="card side '+(yes?'':'you')+'"><h3>'+(m.nl||'If you do not')+'</h3><b>You gain</b>'+ul(m.no)+'<b>You lose</b>'+ul(m.nc)+'</div>';
+  $('#evid').textContent=m.ev;
+  var w=$('#why');w.innerHTML='';
+  WHY.forEach(function(t){var b=el('button',{type:'button',class:'opt',text:t});b.addEventListener('click',function(){
+    $$('#why .opt').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');
+    setFb($('#fb'),'<b>Your reason: '+esc(t.toLowerCase())+'.</b> Every choice has a reason behind it. Someone else may choose differently and still be thinking well.','ok');
+    var nx=$('#next');nx.hidden=false;nx.textContent=cur<4?'Next moment':'See my path';
+  });w.appendChild(b);});
+  $('#after').hidden=false;
+  setFb($('#fb'),'<b>You chose: '+esc(yes?(m.c?m.c[0]:'I would drink'):(m.c?m.c[1]:'I would not drink'))+'.</b> The yellow outline shows your side. Look at what the other side has too. Then tell us your biggest reason.');
+  say('Both sides are shown.');
+}
+$('#next').addEventListener('click',function(){
+  if(cur<4){cur++;load();return;}
+  var d=picks.filter(Boolean).length;
+  $('#count').textContent='Your path';
+  $('#moment').innerHTML='<div class="age">Your path</div>You said yes to the spring in <b>'+d+'</b> of 5 moments and no in <b>'+(5-d)+'</b>. '+(d===0?'You chose to keep turning with the wheel every time.':d===5?'You said yes every time.':'Your answer changed with the moment, as it does for most people.');
+  $('#after').hidden=true;$('#next').hidden=true;
+  setFb($('#fb'),'Smart readers can disagree about this. The book does not tell you what to choose. It asks you to think. Play again to try the other side.','ok');
+});
+$('#reset').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>

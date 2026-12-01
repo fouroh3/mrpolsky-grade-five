@@ -1,0 +1,81 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fair Test Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(60px,.55fr) minmax(0,1fr)}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:linear-gradient(#cfe6f7,#f1f7fb)}html.dark .stage{background:linear-gradient(#10294a,#0c1b30)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:560px){.ctl{grid-template-columns:1fr 1fr}}
+.ctl label{font-weight:700;font-size:12.5px;display:block}.ctl select{width:100%;min-height:40px;font:inherit;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th,td{padding:3px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.flag{font-weight:700;color:var(--red)}.ok{font-weight:700;color:var(--teal)}
+.scroll{max-height:110px;overflow-y:auto}
+</style></head><body><div class="app">
+<div class="top"><h1>Fair test: paper helicopters</h1><p class="hint">Which wings make it fall slowest? Change ONE thing at a time. (A simulation: times are modelled.)</p></div>
+<div class="stage"><svg id="sv" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A paper helicopter falling"></svg></div>
+<div class="panel"><div class="ctl">
+<div><label for="wing">Wing length</label><select id="wing"><option value="5">5 cm</option><option value="8" selected>8 cm</option><option value="11">11 cm</option></select></div>
+<div><label for="paper">Paper</label><select id="paper"><option value="1" selected>Printer paper</option><option value="2">Thick card</option></select></div>
+<div><label for="clip">Paper clips</label><select id="clip"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></div></div>
+<div class="row" style="margin-top:6px"><button class="btn pri" id="drop">Drop it!</button><button class="btn" id="clear">Clear table</button><span id="msg" role="status" class="note"></span></div>
+<div class="scroll"><table><thead><tr><th>#</th><th>Wing</th><th>Paper</th><th>Clips</th><th>Fall time</th><th>Fair?</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,rows=[],base={w:'8',p:'1',c:'1'},seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function time(w,p,c){var t=1.1+0.14*(+w-5)-0.08*(+c)*1.2-0.18*(+p-1)*0.9+0.0;return Math.max(0.5,t+ (rnd()-.5)*0.08)}
+var sv=$('sv');function draw(y,spin){sv.innerHTML='<rect x="0" y="140" width="300" height="20" fill="#9bb77a"/><g transform="translate(150 '+y+')"><rect x="-2" y="-4" width="4" height="26" fill="#b45309"/><g transform="rotate('+spin+')"><rect x="'+(-8-$('wing').value*3)+'" y="-8" width="'+($('wing').value*3)+'" height="7" fill="#f1f5f9" stroke="#64748b"/></g><rect x="8" y="-8" width="'+($('wing').value*3)+'" height="7" fill="#e2e8f0" stroke="#64748b"/>'+'<rect x="-6" y="22" width="12" height="'+(+$('clip').value*5)+'" fill="#475569"/></g>'}
+draw(20,0);var anim=null;
+$('drop').onclick=function(){var w=$('wing').value,p=$('paper').value,c=$('clip').value,t=time(w,p,c);var diffs=0;var ref=rows.length?rows[0]:null;
+ var fair='first test';if(ref){diffs=(w!==ref.w)+(p!==ref.p)+(c!==ref.c);fair=diffs===0?'repeat':(diffs===1?'fair':'changed '+diffs+' things')}
+ rows.push({w:w,p:p,c:c,t:t});var tb=$('tb');var cls=fair==='fair'||fair==='repeat'||fair==='first test'?'ok':'flag';
+ var tr=document.createElement('tr');tr.innerHTML='<td>'+rows.length+'</td><td>'+w+' cm</td><td>'+(p==='1'?'Printer':'Card')+'</td><td>'+c+'</td><td>'+t.toFixed(2)+' s</td><td class="'+cls+'">'+fair+'</td>';tb.appendChild(tr);
+ $('msg').textContent=diffs>1?'You changed '+diffs+' things at once. You cannot tell which one caused the difference. Go back to the first row and change just one thing.':(rows.length===1?'Great. This is your starting test. Now change ONE thing.':'');
+ if(anim)cancelAnimationFrame(anim);var st=performance.now();(function f(n){var k=Math.min(1,(n-st)/(t*900));draw(20+k*110,k*720);if(k<1)anim=requestAnimationFrame(f)})(st)};
+$('clear').onclick=function(){rows=[];$('tb').innerHTML='';$('msg').textContent='';draw(20,0)};
+['wing','paper','clip'].forEach(function(i){$(i).onchange=function(){draw(20,0)}});
+})();
+</script></body></html>

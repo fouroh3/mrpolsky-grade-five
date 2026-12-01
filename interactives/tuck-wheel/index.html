@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Wheel of life</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:10px;flex:1;min-height:0;align-items:start}
+.wheelbox{background:linear-gradient(180deg,#4b2a63,#d9566f 60%,#f6a54a);border-radius:16px;padding:4px;box-shadow:var(--shadow)}
+svg#wh{display:block;width:100%;height:auto;max-height:330px}
+.node{cursor:pointer}
+.node circle.b{fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:2.5;stroke-dasharray:5 4}
+.node.ok circle.b{fill:#fff7e0;stroke:#ffd166;stroke-dasharray:none}
+.node.armed circle.b{stroke:#fff;stroke-width:4;fill:rgba(255,255,255,.35)}
+.node.start circle.b{fill:#fff7e0;stroke:#ffd166;stroke-dasharray:none}
+.node.frozen circle.b{fill:#cfe8ff;stroke:#2563c5;stroke-width:4}
+.node text{font-family:inherit;font-weight:800;font-size:11px;fill:#fff;pointer-events:none}
+.node.ok text,.node.start text,.node.frozen text{fill:#3a1f2e}
+.node:focus-visible circle.b{stroke:#fff;stroke-width:5}
+.node.shake{animation:sh .35s}
+#rot{transform-origin:160px 160px}
+
+.node.lit circle.b{stroke:#ffd166;stroke-width:6;fill:#fff7e0}
+.node.dim{opacity:.55}
+.tray{display:flex;flex-direction:column;gap:6px}
+.tray .opt{min-height:44px;font-size:13.5px}
+.tray .opt.used{opacity:.35}
+.picks{display:flex;gap:6px}
+@media (max-width:520px){.stage{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · the wheel</span><h1>Build the wheel of life</h1><p class="sub">Put each stage in its place. Then spin the wheel, and try to stop it.</p></div><button class="ghost" id="reset" type="button">Play again</button></div>
+
+<div class="tabs" role="tablist" id="tabs" aria-label="Choose a cycle"></div>
+<div class="row"><div class="meter grow" aria-hidden="true"><i id="bar" style="width:0%"></i></div><b id="count" style="font-size:12.5px">0 of 5</b></div>
+<div class="stage main">
+  <div class="wheelbox"><svg id="wh" viewBox="0 0 320 320" role="group" aria-label="The wheel. Six places, starting at the top and going clockwise."><g id="rot"></g></svg></div>
+  <div>
+    <p class="lab" id="trayLab">Cards to place</p>
+    <div class="tray" id="tray" role="group" aria-label="Cards to place. Pick one, then pick its place on the wheel."></div>
+    <div class="picks" style="margin-top:8px"><button class="btn alt" id="freeze" type="button" hidden>Freeze a piece</button></div>
+  </div>
+</div>
+<div class="fb" id="fb" role="status" aria-live="polite">Pick a card, then tap the place on the wheel where it comes next. The top place is already filled.</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var CY=[
+ {id:'tree',name:'Tree',intro:'A tree begins as a seed. Put the stages in order, going clockwise.',stages:[
+  {t:'Seed',stuck:'If it stays a seed, nothing grows at all.'},
+  {t:'Sprout',stuck:'If it never gets past a sprout, there is no tree. It is stuck small.'},
+  {t:'Young tree',stuck:'If it stays a young tree, it never makes seeds, so there are no new trees.'},
+  {t:'Tall tree',stuck:'If it stays a tall tree forever, there is never room or food for new seedlings.'},
+  {t:'Seeds fall',stuck:'If seeds never fall, the forest cannot start again.'},
+  {t:'Old tree feeds soil',stuck:'If old trees never return to the soil, the new seeds have no food.'}]},
+ {id:'year',name:'Year',intro:'A year turns like a wheel. Put six parts of the year in order, going clockwise.',stages:[
+  {t:'Snow melts',stuck:'If the melt never comes, spring never starts.'},
+  {t:'Buds open',stuck:'If buds never open, there are no leaves to feed the plants.'},
+  {t:'Hot and green',stuck:'If summer never ends, plants never rest and the soil wears out.'},
+  {t:'Harvest',stuck:'If the harvest never comes, there is no food to store.'},
+  {t:'Leaves fall',stuck:'If leaves never fall, trees cannot rest or feed the soil.'},
+  {t:'Snow and rest',stuck:'If winter never ends, nothing can grow again.'}]},
+ {id:'water',name:'Water',intro:'Water goes around too. Put the water cycle in order, going clockwise.',stages:[
+  {t:'Pond warms',stuck:'If the pond never warms, no water rises into the air.'},
+  {t:'Mist rises',stuck:'If water never rises, clouds cannot form.'},
+  {t:'Cloud forms',stuck:'If clouds never form, rain never falls.'},
+  {t:'Rain falls',stuck:'If rain never falls, rivers and ponds dry up.'},
+  {t:'Streams run',stuck:'If water stops flowing, it cannot reach the pond again.'},
+  {t:'Back to the pond',stuck:'If the water never gets back, the pond empties and the cycle ends.'}]}
+];
+var cur=0,placed=[],sel=null,frozen=-1,done=store.get('tuck-wheel-done',{});
+var cx=160,cy=160,R=112,NR=34,spinning=false,lit=0,timer=null;
+function go(on){spinning=on;clearInterval(timer);if(on){timer=setInterval(function(){lit=(lit+1)%6;if(frozen>=0){lit=frozen;}paintLit();},750);}drawWheel();}
+function paintLit(){$$('#rot .node').forEach(function(g,k){g.classList.toggle('lit',spinning&&lit===k);});}
+function pos(i){var a=-Math.PI/2+i*Math.PI/3;return [cx+R*Math.cos(a),cy+R*Math.sin(a)];}
+function tabs(){
+  var t=$('#tabs');t.innerHTML='';
+  CY.forEach(function(c,i){var b=el('button',{type:'button',class:'tab',role:'tab','aria-selected':i===cur?'true':'false',text:c.name+(done[c.id]?' ✓':'')});b.addEventListener('click',function(){cur=i;start();});t.appendChild(b);});
+}
+function lines(t){var w=t.split(' ');if(w.length<=1)return [t];var m=Math.ceil(w.length/2);var a=w.slice(0,m).join(' '),b=w.slice(m).join(' ');return [a,b];}
+function nodeSvg(i){
+  var c=CY[cur],p=pos(i),g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  var isStart=i===0,ok=isStart||placed[i];
+  g.setAttribute('class','node'+(ok?(isStart?' start':' ok'):'')+(frozen===i?' frozen':'')+(sel!==null&&!ok?' armed':'')+(spinning&&lit===i?' lit':'')+(frozen>=0&&frozen!==i?' dim':''));
+  g.setAttribute('tabindex','0');g.setAttribute('role','button');
+  var label=ok?c.stages[i].t:'Empty place '+(i+1);
+  g.setAttribute('aria-label',label+(i===0?' (start)':''));
+  g.setAttribute('data-i',i);
+  var h='<circle class="b" cx="'+p[0]+'" cy="'+p[1]+'" r="'+NR+'"/>';
+  if(ok){var L=lines(c.stages[i].t);L.forEach(function(s,k){h+='<text x="'+p[0]+'" y="'+(p[1]+(L.length===1?4:(k===0?-2:11)))+'" text-anchor="middle">'+esc(s)+'</text>';});}
+  else h+='<text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" style="font-size:18px">'+(i+1)+'</text>';
+  g.innerHTML=h;
+  var act=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();clickNode(i);};
+  g.addEventListener('click',act);g.addEventListener('keydown',act);
+  return g;
+}
+function drawWheel(){
+  var r=$('#rot');r.innerHTML='';
+  r.innerHTML='<circle cx="160" cy="160" r="'+R+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="160" cy="160" r="14" fill="#ffd166"/>';
+  for(var i=0;i<6;i++){var p=pos(i);r.insertAdjacentHTML('beforeend','<line x1="160" y1="160" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>');}
+  for(var j=0;j<6;j++) r.appendChild(nodeSvg(j));
+  var n=placed.filter(Boolean).length; // placed[1..5]
+  $('#bar').style.width=(n/5*100)+'%';$('#count').textContent=n+' of 5';
+}
+function drawTray(){
+  var tr=$('#tray');tr.innerHTML='';
+  order.forEach(function(i){
+    var used=!!placed[i];
+    var b=el('button',{type:'button',class:'opt'+(sel===i?' sel':'')+(used?' used':''),text:CY[cur].stages[i].t});
+    b.disabled=used;
+    b.addEventListener('click',function(){sel=sel===i?null:i;drawTray();drawWheel();say(sel===null?'Card put down.':CY[cur].stages[i].t+' picked. Now choose a place on the wheel.');});
+    tr.appendChild(b);
+  });
+}
+var order=[];
+function start(){
+  placed=[];sel=null;frozen=-1;
+  order=shuffle([1,2,3,4,5]);
+  go(false);$('#freeze').hidden=true;
+  $('#trayLab').textContent='Cards to place';
+  tabs();drawWheel();drawTray();
+  setFb($('#fb'),CY[cur].intro+' Pick a card, then tap its place. The top place is already filled.');
+}
+function clickNode(i){
+  var fb=$('#fb'),c=CY[cur];
+  if(allDone()){ // freeze mode
+    frozen=frozen===i?-1:i;
+    if(frozen>=0){lit=frozen;setFb(fb,'<b>Frozen: '+esc(c.stages[i].t)+'.</b> '+esc(c.stages[i].stuck)+' Tap it again to let the wheel turn.','no');say('Wheel stopped.');}
+    else{setFb(fb,'<b>It turns again.</b> Every ending feeds a beginning.','ok');say('Wheel turning.');}
+    drawWheel();return;
+  }
+  if(i===0||placed[i]){setFb(fb,'That place is already full. Pick an empty place.');return;}
+  if(sel===null){setFb(fb,'Pick a card first, then tap the place where it goes.');return;}
+  var g=$('#rot').querySelector('[data-i="'+i+'"]');
+  if(sel===i){
+    placed[i]=true;var s=sel;sel=null;
+    var n=placed.filter(Boolean).length;
+    if(n===5){
+      done[c.id]=true;store.set('tuck-wheel-done',done);
+      drawWheel();drawTray();tabs();
+      go(true);$('#freeze').hidden=false;$('#freeze').textContent='Freeze a piece';
+      $('#trayLab').textContent='The wheel is turning';
+      setFb(fb,'<b>The wheel turns!</b> The last step feeds the first step, so it never has to end. Now tap any piece on the wheel to freeze it and see what would happen.','ok');say('Wheel complete and turning.');
+    }else{
+      drawWheel();drawTray();
+      setFb(fb,'<b>Yes!</b> '+esc(c.stages[s].t)+' comes at place '+(i+1)+'. '+(n)+' of 5 placed.','ok');say('Correct.');
+    }
+  }else{
+    var want=sel-1;
+    if(g){g.classList.add('shake');setTimeout(function(){g.classList.remove('shake');},400);}
+    var before=c.stages[i-1].t;
+    setFb(fb,'<b>Not there.</b> Think about what comes just after '+esc(before)+'. Try another place.','no');say('Not there. Try another place.');
+  }
+}
+function allDone(){return placed.filter(Boolean).length===5;}
+$('#freeze').addEventListener('click',function(){
+  if(frozen<0){var k=1+Math.floor(Math.random()*5);clickNode(k);}else{frozen=-1;drawWheel();setFb($('#fb'),'<b>It turns again.</b> Tap any piece to freeze it.','ok');}
+});
+$('#reset').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>
