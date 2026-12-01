@@ -1,4 +1,4 @@
-"""Math unit hubs and lessons, using the shared lesson structure:
+"""Unit hubs and lessons for every subject (Regions of Canada has its own builder in build.py), using the shared lesson structure:
 Learn It, Video, Explore, Examples, Guided Practice, Practice, Connections,
 Activities & extra help (only sections with real content are shown)."""
 import json
@@ -6,18 +6,16 @@ import json
 def build(b):
     e, link = b.e, b.link
     for subj in b.SITE['subjects']:
-        if subj['id'] != 'math':
-            continue
         for u in subj['units']:
             unit = b.UNITS.get(u['id'])
-            if not unit:
+            if not unit or u['id'] in b.CUSTOM_UNITS:
                 continue
             build_hub(b, subj, unit)
             for i, lesson in enumerate(unit['lessons']):
                 build_lesson(b, subj, unit, i, lesson)
 
 def explore_block(b, frm, x):
-    e = b.e
+    e, link = b.e, b.link
     if x['type'] == 'place-value-chart':
         cfg = json.dumps(x.get('config', {}))
         return (f'<div class="pv-explorer" data-pv-explorer=\'{e(cfg)}\'>'
@@ -28,6 +26,13 @@ def explore_block(b, frm, x):
                 '<div class="pv-controls"><button type="button" class="secondary" data-pv-random>New number</button>'
                 '<button type="button" class="text-button" data-pv-clear>Clear</button></div>'
                 '<noscript><p>This model needs JavaScript. Use the place value chart in the Learn It section instead.</p></noscript></div>')
+    if x['type'] == 'interactive':
+        # A self-contained interactive at site/interactives/<name>/index.html, shown in a lazy frame.
+        src = link(frm, f"interactives/{x['name']}/index.html")
+        return (f'<article class="cells-live-model flagship-model"><div class="flagship-frame" style="--frame-h:{int(x.get("height", 560))}px">'
+                f'<iframe src="{e(src)}" title="{e(x["title"])}" loading="lazy"></iframe></div>'
+                f'<p class="flagship-description">{e(x["description"])}</p>'
+                f'<a class="secondary flagship-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen workspace ↗</a></article>')
     return ''
 
 def worked(examples, e):
@@ -107,7 +112,7 @@ def build_lesson(b, subj, unit, i, l):
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, l['title'], l['description'], body, active='math', crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
+    b.page(frm, l['title'], l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
            publish=unit.get('publish', True))
 
 def build_hub(b, subj, unit):
@@ -146,6 +151,6 @@ def build_hub(b, subj, unit):
     body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
-            f'{b.companion(frm, secs, [("Math home", subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
+            f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, unit['title'], unit['description'], body, active='math', crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
+    b.page(frm, unit['title'], unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))

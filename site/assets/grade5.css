@@ -142,3 +142,10 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 /* Guided step reveal */
 .guided-step.is-done input{border-color:#16a34a}
 .worked-steps li[hidden]{display:none}
+
+/* Flagship interactive frame (interactives/<name>/index.html) */
+.flagship-model{margin-top:1rem}
+.flagship-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line,#d9dee7);background:#0f172a}
+.flagship-frame iframe{display:block;width:100%;height:min(var(--frame-h,560px),82vh);border:0}
+.flagship-description{margin:.6rem 0 .4rem;font-size:.95rem}
+.flagship-open{display:inline-flex}

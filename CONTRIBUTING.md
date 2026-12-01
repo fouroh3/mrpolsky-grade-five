@@ -1,0 +1,77 @@
+# Building on the Grade 5 site
+
+Several build threads work on this repo at once. This page is the shared contract.
+
+## Branches
+
+- `claude/grade5-base` is the integration branch. It holds the shell, design system, shared components and the Regions of Canada unit.
+- Branch from it, work on your own branch, and open your PR **into `claude/grade5-base`**, not `main`.
+- Nobody merges into `main`. Merging to `main` is reserved for Mr. Polsky's explicit approval, and nothing reaches the live GoDaddy site without it.
+
+## Build
+
+```
+python3 scripts/build.py              # private review build -> dist/ (noindex, ad placeholders, no analytics)
+python3 scripts/build.py --production # live tags (GA G-479K2VMMQ0, AdSense) -- only for an approved launch
+python3 -m http.server -d dist 8000   # look at it
+```
+
+`dist/` is build output and is not committed.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Site settings, subjects, unit list, publish flags | `content/site.json` (edit only your own unit entries) |
+| One unit (hub + all its lessons) | `content/units/<unit-id>.json` (`<unit-id>` matches `site.json`) |
+| Page shell, header, rails, video, quiz, activities | `scripts/build.py` |
+| Generic unit hub + lesson builder (any subject) | `scripts/unit_pages.py` |
+| Code-drawn hero art | `scripts/art.py` |
+| Shared CSS / JS | `site/assets/grade5.css`, `site/assets/grade5.js` (Grade 8 design system in `site.css`, `design-system.css`) |
+| Flagship interactives | `site/interactives/<name>/index.html` (one self-contained file each, `noindex`) |
+| Unit-only images, PDFs, SVGs | `site/assets/units/<unit-id>/` |
+
+Anything in `site/` is copied to `dist/` as-is. Keep your own files inside your own unit folders so threads do not collide. If you must change a shared file (`build.py`, `unit_pages.py`, `grade5.css/js`), keep the change small and say so in your PR.
+
+## URLs
+
+- An old page that already exists on gradefive.mrpolsky.com keeps its exact old URL (the old-URL inventory thread owns that map).
+- New pages: `<subject>/<unit-id>/index.html` for the hub and `<subject>/<unit-id>/<lesson-slug>.html` for lessons, where `<subject>` is `math`, `social`, `science` or `la`.
+- Each `path` in the JSON is relative to the site root. All links are built relative, so any depth works.
+
+## Unit JSON
+
+Copy the shape from `content/units/regions-of-canada.json` for videos, quizzes and activities.
+
+Hub fields: `path, title, description, intro, goals[], hub_video, hub_review[quiz], challenge{title,text,steps[]}, activities[], helping{parents,teachers}, lessons[], art, accent, class_notes[]?`
+
+Lesson fields (every section except Learn It is optional and appears only if present, always in this order):
+
+1. `learn_heading`, `learn[{title, body, visual?}]`, `vocab[[term, meaning]]`: **Learn It**
+2. `video{provider:"youtube", id, title, channel, minutes, notice, note?}`: **Video** (directly below Learn It)
+3. `explore{heading, text, type, ...}`: **Explore**. Use `type:"interactive"` with `name, title, height, description` to embed `site/interactives/<name>/index.html`.
+4. `examples[{title, steps[]}]`, `misconception{claim, why}`: **Examples**
+5. `guided{problem, steps[{q, answers[], hint, explain}]}`: **Guided Practice**
+6. `practice[{q, choices[], answer, explain}]`: **Practice**
+7. `connections{real_world, think?}`: **Connections**
+8. `activities[{type, provider, title, url, desc}]`: **Activities & extra help** (all non-video resources go here)
+
+Also: `path, title, intro, description, teaches`.
+
+## House rules
+
+- Student-friendly Grade 5 language everywhere.
+- Page titles read "Lesson | Mr. Polsky" (the builder adds the suffix).
+- Real curriculum outcomes only. Do not invent outcomes, sources or test claims. No AI-generated diagrams that teach math or science; draw accurate ones in code.
+- Videos: check each one is real and embeddable before using it.
+- Links: only Mr. Polsky's own material, the permitted sources (Black Gold Grade 5 sites, alexmunro.cbe.ab.ca) and well-known free sites. Never import dead old links.
+- Flagship interactives follow the Grade 8 quality bar:
+  - hands-on, and shows what paper cannot
+  - never blocked
+  - works with touch, mouse and keyboard
+  - honest numbers, accessible
+  - fits the screen with no scroll
+  - visually rich craft on the real content, no mascots
+  - follows the parent page's `.dark` class
+- Verify in a real browser (Playwright) at 320, 375, 768 and 1366px before opening a PR.
+- Never change or remove the analytics or AdSense IDs.

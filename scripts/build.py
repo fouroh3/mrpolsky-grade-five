@@ -23,6 +23,7 @@ HOST = SITE['host']
 BASE = f'https://{HOST}/'
 REGIONS_MAP = json.loads((ROOT / 'content/canada-regions-map.json').read_text())
 
+CUSTOM_UNITS = {'regions-of-canada'}   # units with their own builder in this file
 PAGES = []   # every page written: {path,title,description,publish,index}
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -407,8 +408,8 @@ def main():
     build_regions_hub(reg)
     for i, l in enumerate(reg['lessons']):
         build_region_lesson(reg, i, l)
-    import math_pages
-    math_pages.build(sys.modules[__name__])
+    import unit_pages
+    unit_pages.build(sys.modules[__name__])
     write_support_files()
     print(f'Built {len(PAGES)} pages ({sum(p["publish"] for p in PAGES)} for publishing); mode={"production" if PROD else "private review"}')
 
