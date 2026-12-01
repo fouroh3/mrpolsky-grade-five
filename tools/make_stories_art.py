@@ -79,4 +79,7 @@ def cards():
     card('the-pig-war.svg', sun(240, 50, 16, '#fde68a') + '<rect y="150" width="480" height="70" fill="#1d6fa8"/><path d="M0 160q60 -6 120 0t120 0t120 0t120 0" stroke="#ffffff" stroke-opacity=".4" stroke-width="3" fill="none"/>'
          + ship(90, 150, '#f8fafc') + ship(390, 150, '#fee2e2') + '<path d="M170 166Q240 120 310 166z" fill="#4d7c3a"/>'
          '<g transform="translate(240 136)"><ellipse cx="0" cy="0" rx="22" ry="13" fill="#f4a8b8"/><circle cx="22" cy="-4" r="9" fill="#f4a8b8"/><ellipse cx="30" cy="-2" rx="4" ry="3.5" fill="#e07a93"/><path d="M18 -12l4 -9l7 6z" fill="#e07a93"/><rect x="-14" y="8" width="5" height="10" fill="#e07a93"/><rect x="10" y="8" width="5" height="10" fill="#e07a93"/><circle cx="23" cy="-7" r="1.6" fill="#1f2937"/></g>', sky=('#4b8bd6', '#fde7c3'))
+    # mounties then and now: red-coated rider in front of a fort and a modern town skyline
+    card('mounties-then-and-now.svg', sun(90, 60, 18, '#fcd34d') + '<rect y="150" width="480" height="70" fill="#b08d3c"/><rect x="250" y="96" width="120" height="54" fill="#7a5a34"/><path d="M250 96h12v-14h12v14h12v-14h12v14h12v-14h12v14h12v-14h12v14h12v-14h12v14" fill="#7a5a34"/>'
+         + ''.join(f'<rect x="{390 + i * 18}" y="{110 - h}" width="14" height="{40 + h}" fill="#334155"/>' for i, h in enumerate([10, 38, 22, 50])) + rid(150, 176, 1.3) + rid(70, 190, .9), sky=('#3a5a8c', '#f5c47a'))
 hero(); cards(); print('ok')
