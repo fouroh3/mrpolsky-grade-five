@@ -1,0 +1,60 @@
+<title>Grade 5 Review Site</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, a teacher's review desk
+   IDEA the cover of a class atlas: the six region colours as a band
+   PICTURE the region colour band leading into the page list
+   COLOUR deep navy ground for the band, white page, region colours as accents
+   TYPE Manrope display + DM Sans text
+   LAYOUT title and band on top, then the pages to click through, then what to look for */
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--bg:#fff;--card:#f5f8fc;--navy:#0b1a2e;--link:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--bg:#0d1828;--card:#13233a;--link:#93c5fd}}
+:root[data-theme="dark"]{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--bg:#0d1828;--card:#13233a;--link:#93c5fd}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;margin:0}
+.top{background:radial-gradient(120% 90% at 15% 0%,#1d3557,#0b1a2e 70%);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 2.6rem) max(5vw,16px) 2rem}
+.wrap{max-width:1000px;margin:0 auto}
+.top .k{font:700 .78rem/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fc3ea}
+h1{font:800 clamp(2rem,5vw,3rem)/1.05 Manrope,sans-serif;letter-spacing:-.02em;margin:.5rem 0 .6rem}
+.top p{color:#c4d2e4;max-width:62ch;margin:0}
+.band{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:1.6rem}
+.band i{flex:1}
+main{padding:2rem max(5vw,16px) 3rem}
+h2{font:700 1.35rem/1.2 Manrope,sans-serif;margin:0 0 .8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;margin-bottom:2.2rem}
+.grid a{display:block;min-width:0;padding:1rem 1.1rem;border:1px solid var(--line);border-left:6px solid var(--c,#1d4ed8);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.grid a:hover{border-color:var(--c)}
+.grid strong{display:block;font:700 1.05rem/1.25 Manrope,sans-serif}
+.grid small{color:var(--muted);font-size:.9rem}
+ul{padding-left:1.2rem;margin:0 0 1.5rem}li{margin:.35rem 0}
+.note{color:var(--muted);font-size:.92rem}
+</style>
+<header class="top"><div class="wrap">
+<div class="k">Private review copy · not live</div>
+<h1>Grade 5 site, first batch</h1>
+<p>Regions of Canada is rebuilt: a hub with a big tap-to-explore map, and a full lesson page for each of the six regions at its old address. Click through as a student would.</p>
+<div class="band" aria-hidden="true"><i style="background:#c2410c"></i><i style="background:#b88207"></i><i style="background:#be123c"></i><i style="background:#15803d"></i><i style="background:#6d28d9"></i><i style="background:#0284c7"></i></div>
+</div></header>
+<main><div class="wrap">
+<h2>Start here</h2>
+<div class="grid">
+<a href="regionsofcanada/regions-index.html" style="--c:#c2410c"><strong>Regions of Canada hub</strong><small>Tap the map, try the mixed review and the road-trip challenge</small></a>
+<a href="regionsofcanada/cordillera-region.html" style="--c:#c2410c"><strong>The Cordillera</strong><small>A full region lesson</small></a>
+<a href="regionsofcanada/interior-plains-regions.html" style="--c:#b88207"><strong>The Interior Plains</strong><small>A full region lesson</small></a>
+<a href="regionsofcanada/canadian-shield-region.html" style="--c:#be123c"><strong>The Canadian Shield</strong><small>A full region lesson</small></a>
+<a href="regionsofcanada/great-lakes-and-st-lawrence-region.html" style="--c:#15803d"><strong>Great Lakes–St. Lawrence</strong><small>A full region lesson</small></a>
+<a href="regionsofcanada/atlantic-region.html" style="--c:#6d28d9"><strong>The Atlantic Region</strong><small>A full region lesson</small></a>
+<a href="regionsofcanada/arctic-region.html" style="--c:#0284c7"><strong>The Arctic</strong><small>A full region lesson</small></a>
+<a href="social-studies.html" style="--c:#1d4ed8"><strong>Social Studies page</strong><small>Draft, not going live yet</small></a>
+<a href="home.html" style="--c:#1d4ed8"><strong>Grade 5 home</strong><small>Draft, not going live yet</small></a>
+</div>
+<h2>Good to know</h2>
+<ul>
+<li>Videos can't play inside this private preview. Use “Watch on YouTube” under each one. On the real site they play right in the page.</li>
+<li>Your printable PDFs (Roadblock &amp; Detour, Voices of Canada, the study guide) link to where they already live on your site, so they only open on the live site.</li>
+<li>In this preview, the Mr. Polsky logo brings you back to this page.</li>
+<li>Ad boxes are grey placeholders here. Analytics and AdSense are switched off in this copy.</li>
+<li>Math, Science, Ancient Civilizations and the old-page map are being built at the same time and will show up here as they land.</li>
+</ul>
+<p class="note">Nothing here has touched gradefive.mrpolsky.com.</p>
+</div></main>
