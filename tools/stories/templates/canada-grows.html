@@ -1,0 +1,59 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Canada Grows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.prov.new{animation:pop .9s ease}
+@keyframes pop{0%{filter:brightness(1.6)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.prov.new{animation:none}}
+.yr{font:800 34px/1 Manrope,sans-serif;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chip{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff}
+.q button{text-align:left}
+.q .ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.q .bad{border-color:var(--red)}
+</style></head><body><div class="app">
+<div class="top"><h1>Canada grows</h1><p class="hint" id="hint">Drag the year. Watch provinces and territories join.</p></div>
+<div class="mapwrap"><svg id="map" viewBox="0 190 1000 690" role="img" aria-label="Map of Canada. Provinces and territories light up in the year they joined."></svg></div>
+<div class="panel" id="panel">
+ <div class="row" style="justify-content:space-between"><div class="yr" id="yr">1867</div><div class="row"><button class="btn pri" id="play">▶ Play</button><button class="btn" id="quizb" aria-pressed="false">Quiz me</button></div></div>
+ <input type="range" id="sl" min="0" max="7" step="1" value="0" aria-label="Year">
+ <div id="info"></div>
+</div></div>
+<script>/*MAP*/</script><script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var NAMES={ON:'Ontario',QC:'Quebec',NS:'Nova Scotia',NB:'New Brunswick',MB:'Manitoba',BC:'British Columbia',PE:'Prince Edward Island',YT:'Yukon',AB:'Alberta',SK:'Saskatchewan',NL:'Newfoundland and Labrador',NU:'Nunavut',NT:'Northwest Territories'};
+var COL={ON:'#1464ed',QC:'#3b82f6',NS:'#0f766e',NB:'#14b8a6',MB:'#b45309',BC:'#15803d',PE:'#be123c',YT:'#db2777',AB:'#c2410c',SK:'#ca8a04',NL:'#0e7490',NU:'#4f46e5',NT:'#9333ea'};
+var STEPS=[
+{y:1867,j:['ON','QC','NS','NB'],t:'Canada is born',b:'On July 1, 1867, four colonies joined to make one country. Ottawa became the capital.'},
+{y:1870,j:['MB','NT'],t:'The tiny first prairie province',b:'Manitoba joined as a small “postage stamp” province. The Red River Métis, led by Louis Riel, had asked for a say. Canada also took over a huge area called the North-West Territories.'},
+{y:1871,j:['BC'],t:'British Columbia says yes, for a railway',b:'BC joined because Canada promised a railway to the Pacific within ten years.'},
+{y:1873,j:['PE'],t:'Prince Edward Island joins',b:'Charlottetown had hosted the 1864 meeting where Confederation began. PEI joined nine years later.'},
+{y:1898,j:['YT'],t:'Gold makes a territory',b:'The Klondike Gold Rush brought thousands of people north. Yukon became its own territory.'},
+{y:1905,j:['AB','SK'],t:'Alberta and Saskatchewan',b:'Both became provinces on the same year. Edmonton and Regina became their capitals.'},
+{y:1949,j:['NL'],t:'Newfoundland joins',b:'Newfoundland had been its own country. A close vote in 1948 decided to join Canada in 1949.'},
+{y:1999,j:['NU'],t:'Nunavut: the Inuit homeland',b:'After years of talks, the Inuit won their own territory. Nunavut means “our land” in Inuktitut.'}];
+var map=$('map'),g=G5.drawMap(map);
+function opt(k){return NAMES[k]}
+var i=0,timer=null,quiz=false;
+function joined(upTo){var s={};for(var a=0;a<=upTo;a++)STEPS[a].j.forEach(function(k){s[k]=a});return s}
+function render(newOnes){var s=joined(i);
+ for(var k in NAMES){var p=$('p-'+k);if(!p)continue;var on=k in s;p.setAttribute('class','prov'+(on?'':' off')+(on&&s[k]===i&&newOnes?' new':''));
+  if(on)p.style.fill=COL[k];else p.style.fill=''}
+ var st=STEPS[i];$('yr').textContent=st.y;
+ if(!quiz){$('info').innerHTML='<h2>'+st.t+'</h2><p>'+st.b+'</p><div class="chips">'+st.j.map(function(k){return '<span class="chip" style="background:'+COL[k]+'">'+NAMES[k]+'</span>'}).join('')+'</div>'+(i===0?'<p class="note" style="margin-top:6px">Every place on this map was already home to First Nations, Métis and Inuit peoples. Today’s province shapes are drawn for the early years too.</p>':'')}
+ $('sl').value=i}
+$('sl').addEventListener('input',function(){stop();quiz=false;$('quizb').setAttribute('aria-pressed','false');i=+this.value;render(true)});
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}}
+$('play').onclick=function(){if(timer){stop();return}quiz=false;$('quizb').setAttribute('aria-pressed','false');if(i>=STEPS.length-1)i=0;$('play').textContent='❚❚ Pause';render(true);timer=setInterval(function(){if(i>=STEPS.length-1){stop();return}i++;render(true)},2600)};
+var qk=null;
+function ask(){var ks=[];STEPS.forEach(function(s,a){if(a>0)s.j.forEach(function(k){if(k!=='NT')ks.push(k)})});
+ qk=ks[Math.floor(Math.random()*ks.length)];i=STEPS.length-1;render(false);
+ for(var k in NAMES){var p=$('p-'+k);if(p){p.style.fill=k===qk?'#f59e0b':'#9aa8bd'}}
+ var correct=STEPS.findIndex(function(s){return s.j.indexOf(qk)>-1}),years=STEPS.map(function(s){return s.y});
+ var pool=years.filter(function(y){return y!==years[correct]}).sort(function(){return Math.random()-.5}).slice(0,2);pool.push(years[correct]);pool.sort(function(){return Math.random()-.5});
+ var h='<h2>When did '+NAMES[qk]+' join? (the glowing one)</h2><div class="row q">';
+ pool.forEach(function(y){h+='<button class="btn" data-y="'+y+'">'+y+'</button>'});h+='</div><p id="fb" class="note" role="status"></p>';$('info').innerHTML=h;
+ $('info').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.y===years[correct];b.classList.add(ok?'ok':'bad');
+  $('fb').textContent=ok?'Yes! '+STEPS[correct].t+'.':'Not quite. '+NAMES[qk]+' joined in '+years[correct]+'. '+STEPS[correct].t+'.';if(ok)setTimeout(ask,1800)}})}
+$('quizb').onclick=function(){stop();quiz=!quiz;this.setAttribute('aria-pressed',quiz);if(quiz)ask();else{render(false)}};
+var qs=location.search.match(/step=(\d)/);if(qs)i=Math.min(7,+qs[1]);render(false);
+})();
+</script></body></html>

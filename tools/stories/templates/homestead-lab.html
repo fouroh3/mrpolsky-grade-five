@@ -1,0 +1,76 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prove Up Your Homestead</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(90px,1fr) minmax(0,max-content)}
+.scene{position:relative;min-height:0;border-radius:14px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:flex;flex-wrap:wrap;gap:6px}.st{font-weight:700;font-size:13px;padding:3px 9px;border-radius:99px;background:var(--soft)}
+.st.low{background:color-mix(in srgb,var(--red) 18%,var(--paper));color:var(--red)}
+.ev{font-size:14px;margin:4px 0;padding:4px 8px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--paper));border-radius:6px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:6px}
+.acts button{text-align:left;min-height:44px;padding:5px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:13.5px;line-height:1.25}
+.acts button b{display:block}.acts button:hover{border-color:var(--blue)}.acts button:disabled{opacity:.45;cursor:not-allowed}
+.res li{margin:2px 0}
+</style></head><body><div class="app">
+<div class="top"><h1>Prove up your homestead</h1><div class="stats" id="stats" role="status"></div></div>
+<div class="scene"><svg id="sc" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your homestead on the prairie"></svg></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><h2 id="when" style="margin:0"></h2><button class="btn" id="again">Start over</button></div><div id="info"></div></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var SEAS=['Spring','Summer','Fall','Winter'];
+var EV=[ // fixed so the lesson can talk about them
+['The ground is hard. The sod is thick with grass roots. Your 160 acres cost $10, but now the work begins.',{}],
+['A hot, dry summer. The well water is low.',{}],
+['Neighbours help you raise a roof. Everyone helped each other on the prairie.',{shelter:1}],
+['The first blizzard blows in. Winter is the real test.',{}],
+['A late frost nips the garden.',{food:-1}],
+['Good rain! The prairie grass is green.',{}],
+['A prairie fire threatens. You plough a fire guard and save the farm.',{}],
+['A long cold snap. The wind finds every crack.',{}],
+['Spring thaw. Mud everywhere. A neighbour shares seed potatoes.',{food:1}],
+['Grasshoppers! They eat part of your garden.',{food:-1}],
+['A good harvest year across the district.',{food:1}],
+['Your last winter on the claim. You are nearly there.',{}]];
+var ACTS=[
+['Break the sod','Plough 8 acres of prairie with oxen.','acres',8,'Winter'],
+['Build or mend your home','Tent → sod hut → sod house → log house.','shelter',1,''],
+['Cut firewood','Wood and dried dung for winter.','wood',2,'Winter'],
+['Garden and hunt','Vegetables, ducks and prairie chickens.','food',3,'']];
+var s;
+function init(){s={t:0,acres:0,shelter:0,food:6,wood:0,over:false};render()}
+var HOME=['a canvas tent','a sod hut','a sod house with a wood roof','a log house'];
+function scene(){var se=SEAS[s.t%4],sky={Spring:['#9fd3f2','#e6f4fb'],Summer:['#63b3ed','#d4ecfb'],Fall:['#e9b872','#f7e2bd'],Winter:['#b9c7da','#eef2f8']}[se],gr={Spring:'#8fc06b',Summer:'#c2b45e',Fall:'#c9a14f',Winter:'#f2f5f9'}[se];
+ var h='<rect width="400" height="190" fill="'+sky[0]+'"/><rect y="80" width="400" height="20" fill="'+sky[1]+'"/><rect y="95" width="400" height="100" fill="'+gr+'"/>';
+ h+='<circle cx="'+(40+(s.t%4)*10)+'" cy="34" r="16" fill="'+(se==='Winter'?'#fff':'#fde68a')+'"/>';
+ var f=Math.min(s.acres,40)/40;for(var i=0;i<Math.ceil(s.acres/8);i++)h+='<rect x="'+(20+i*34)+'" y="'+(150+(i%2)*6)+'" width="30" height="26" fill="#6b4b2a" opacity=".85"/><path d="M'+(22+i*34)+' '+(158+(i%2)*6)+'h26M'+(22+i*34)+' '+(166+(i%2)*6)+'h26" stroke="#8a6a3f" stroke-width="2"/>';
+ var x=260,y=118;
+ if(s.shelter===0)h+='<path d="M'+x+' '+(y+30)+'l30 -30l30 30z" fill="#e8dfc8" stroke="#a39776" stroke-width="2"/>';
+ else if(s.shelter===1)h+='<path d="M'+x+' '+(y+30)+'q30 -46 60 0z" fill="#7a5c34"/><rect x="'+(x+24)+'" y="'+(y+12)+'" width="12" height="18" fill="#3b2a15"/>';
+ else if(s.shelter===2)h+='<rect x="'+x+'" y="'+(y+6)+'" width="70" height="24" fill="#8a6a3f"/><path d="M'+(x-6)+' '+(y+6)+'l41 -22l41 22z" fill="#5b4527"/><rect x="'+(x+28)+'" y="'+(y+12)+'" width="14" height="18" fill="#3b2a15"/>';
+ else h+='<rect x="'+x+'" y="'+(y-4)+'" width="76" height="34" fill="#a87b45"/><path d="M'+(x-6)+' '+(y-4)+'l44 -26l44 26z" fill="#6b3f1d"/><rect x="'+(x+30)+'" y="'+(y+8)+'" width="16" height="22" fill="#3b2a15"/><rect x="'+(x+8)+'" y="'+(y+6)+'" width="12" height="10" fill="#fde68a"/><rect x="'+(x+56)+'" y="'+(y-34)+'" width="8" height="18" fill="#6b3f1d"/>';
+ for(var w=0;w<Math.min(s.wood,6);w++)h+='<rect x="'+(350+(w%3)*12)+'" y="'+(150-Math.floor(w/3)*9)+'" width="14" height="8" rx="3" fill="#7a4e24" stroke="#4a2f14"/>';
+ $('sc').innerHTML=h}
+function stats(){var need=Math.max(1,3-s.shelter);function st(l,v,low){return '<span class="st'+(low?' low':'')+'">'+l+' '+v+'</span>'}
+ $('stats').innerHTML=st('🌾 acres broken',s.acres+' / 30',false)+st('🏠',['Tent','Sod hut','Sod house','Log house'][s.shelter],false)+st('🍞 food',s.food,s.food<2)+st('🪵 wood',s.wood+' (winter needs '+need+')',s.wood<need&&s.t%4>=1)}
+function render(){scene();stats();var y=Math.floor(s.t/4)+1;
+ if(s.over){return}
+ $('when').textContent='Year '+y+' of 3 · '+SEAS[s.t%4];
+ var e=EV[s.t];var se=SEAS[s.t%4];
+ var h='<p class="ev">'+e[0]+'</p><div class="acts">';
+ ACTS.forEach(function(a,i){var dis=a[4]===se;h+='<button data-i="'+i+'"'+(dis?' disabled':'')+'><b>'+a[0]+'</b>'+(dis?'Too frozen in winter.':a[1])+'</button>'});
+ h+='</div>';$('info').innerHTML=h;
+ $('info').querySelectorAll('.acts button').forEach(function(b){b.onclick=function(){act(+b.dataset.i)}})}
+function act(i){var a=ACTS[i];if(a[2]==='acres')s.acres+=8;if(a[2]==='shelter')s.shelter=Math.min(3,s.shelter+1);if(a[2]==='wood')s.wood+=2;if(a[2]==='food')s.food=Math.min(10,s.food+3);
+ var e=EV[s.t][1];if(e.shelter)s.shelter=Math.min(3,s.shelter+e.shelter);if(e.food)s.food=Math.max(0,Math.min(10,s.food+e.food));
+ s.food-=1;var msg='';
+ if(s.t%4===3){var need=Math.max(1,3-s.shelter);if(s.wood<need){return end(false,'The winter was too cold. You needed '+need+' wood for a '+HOME[s.shelter]+' and had '+s.wood+'. A better home needs less wood, and extra firewood keeps the stove going.')}s.wood-=need}
+ if(s.food<0){return end(false,'You ran out of food. Settlers who could not feed their families often had to leave the homestead. A garden, hunting and good timing all help.')}
+ s.t++;if(s.t>=12){var ok=s.acres>=30&&s.shelter>=2;return end(ok,ok?'You “proved up”!':'You survived three years, but the government needs more.')}
+ render()}
+function end(ok,msg){var res='<ul class="res"><li>'+(s.acres>=30?'✅':'❌')+' 30 acres broken ('+s.acres+')</li><li>'+(s.shelter>=2?'✅':'❌')+' A real house ('+HOME[s.shelter]+')</li><li>'+(s.t>=12?'✅':'❌')+' Lived there for three years ('+Math.min(3,Math.floor(s.t/4))+' of 3 winters survived)</li></ul>';
+ s.over=true;scene();stats();$('when').textContent=ok?'You earned your land!':'The homestead did not work out';
+ $('info').innerHTML='<p><b>'+msg+'</b></p>'+res+(ok?'<p>In real life, the government gave you the title to your 160 acres. Many families stayed for generations. Remember: this land was also the home of First Nations and Métis peoples, who were never asked.</p>':'<p>In real life, many people failed to “prove up”. Try again with a different plan.</p>')+'<p class="note">A simplified game. The rules (160 acres, $10, three years, 30 acres broken, a house) are real. The other numbers are pretend.</p>'}
+$('again').onclick=init;init();
+})();
+</script></body></html>

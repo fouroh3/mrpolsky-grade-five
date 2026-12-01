@@ -1,0 +1,57 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who Counted as a Person?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
+.pane{min-height:0;overflow-y:auto}
+.yr{font:800 32px/1 Manrope,sans-serif;color:var(--blue)}
+.grp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;margin:5px 0;background:var(--paper);border:1.5px solid var(--line)}
+.grp .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.grp.yes{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--paper))}
+.grp .s{font-weight:800;font-size:13px}.grp small{display:block;color:var(--muted);font-size:12px}
+.steps{display:flex;gap:4px;margin:4px 0}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
+.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
+.big{font:800 20px/1.2 Manrope,sans-serif}
+.verdict{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;color:#fff}
+.ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.five{display:flex;gap:4px;margin:6px 0}.five span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+</style></head><body><div class="app">
+<div class="top"><h1>Who counted as a person?</h1></div>
+<div class="tabs" role="tablist"><button class="btn" role="tab" id="t-case" aria-pressed="true">The Persons Case</button><button class="btn" role="tab" id="t-vote" aria-pressed="false">Who could vote?</button></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var STEPS=[
+{y:'1916',h:'A judge is told she is not “a person”',b:'Emily Murphy became a judge (a magistrate) in Edmonton, the first woman in the British Empire. Lawyers kept saying her court was not legal, because under old law women were not “persons”.'},
+{y:'1927',h:'Five Alberta women ask the question',b:'Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby asked the Supreme Court of Canada: does “persons” in the law include women? This is the question that mattered: could a woman be named to the Senate?'},
+{y:'1928',h:'The Supreme Court says no',b:'Five judges looked at the old words from 1867 and decided “persons” meant men only, because that is what people thought in 1867.'},
+{y:'1929',h:'The final court says yes',b:'The women appealed to the highest court of the British Empire in London. On October 18, 1929 it ruled women are persons. Its judge, Lord Sankey, said the Constitution is like “a living tree” that can grow.'},
+{y:'1930',h:'Canada’s first woman senator',b:'Cairine Wilson was named to the Senate. Alberta celebrates Persons Day every October 18.'}];
+var GROUPS=[
+['Men who owned property',1867,'#1464ed','M','Could vote from 1867, if they owned enough property.'],
+['Most women',1918,'#be123c','W','Won the federal vote in 1918 after a long fight. Some provinces gave it earlier: Alberta in 1916.'],
+['Chinese and Indian Canadians',1947,'#b45309','C','Kept out by laws until 1947.'],
+['Japanese Canadians',1948,'#0f766e','J','Not allowed to vote until 1948, after the war.'],
+['Inuit',1950,'#7c3aed','I','Could vote from 1950 in federal elections.'],
+['First Nations people on reserves',1960,'#0e7490','F','Could not vote federally until 1960, unless they gave up their status.']];
+var tab='case',step=0,yr=1900;
+function drawCase(){var s=STEPS[step],h='<div class="steps" role="tablist">'+STEPS.map(function(x,i){return '<button role="tab" aria-selected="'+(i===step)+'" data-i="'+i+'">'+x.y+'</button>'}).join('')+'</div>';
+ h+='<div class="big">'+s.h+'</div><p>'+s.b+'</p>';
+ if(step===1)h+='<div class="five" aria-label="The Famous Five">'+[['E','#be123c'],['N','#1464ed'],['L','#0f766e'],['H','#b45309'],['I','#7c3aed']].map(function(p){return '<span style="background:'+p[1]+'">'+p[0]+'</span>'}).join('')+'</div>';
+ if(step===2||step===3)h+='<p><span class="verdict" style="background:'+(step===2?'#be123c':'#0f766e')+'">'+(step===2?'NO':'YES')+'</span></p>';
+ if(step===2){h+='<p><b>You be the judge:</b> should a law be read with its 1867 meaning, or the meaning for today?</p><div class="ch"><button data-a="0">1867 meaning only</button><button data-a="1">Meaning for today</button></div><p class="fb note" role="status"></p>'}
+ $('pane').innerHTML=h;
+ $('pane').querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){step=+b.dataset.i;drawCase()}});
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.a==='1'?'good':'bad');$('pane').querySelector('.fb').textContent=b.dataset.a==='1'?'That is what the final court decided in 1929: the law can grow with the times.':'That is what the Supreme Court of Canada decided in 1928. The final court later disagreed.'}})}
+function drawVote(){var n=GROUPS.filter(function(g){return yr>=g[1]}).length;
+ var h='<div class="row" style="justify-content:space-between"><div class="yr">'+yr+'</div><div><b>'+n+' of 6</b> groups can vote in federal elections</div></div><input type="range" id="sl" min="1867" max="1965" step="1" value="'+yr+'" aria-label="Year">';
+ GROUPS.forEach(function(g){var y=yr>=g[1];h+='<div class="grp'+(y?' yes':'')+'"><div class="dot" style="background:'+g[2]+'">'+g[3]+'</div><div><b>'+g[0]+'</b><small>'+(y?g[4]:'Not yet. Voting rights arrive in '+g[1]+'.')+'</small></div><div class="s">'+(y?'✔ can vote':'✘ no vote')+'</div></div>'});
+ h+='<p class="note">Simplified. Rules differed by province and changed over time. Everyone in this list was a person, and everyone was part of Canada.</p>';
+ $('pane').innerHTML=h;$('sl').oninput=function(){yr=+this.value;var f=document.activeElement===this;drawVote();$('sl').focus()}}
+function show(t){tab=t;$('t-case').setAttribute('aria-pressed',t==='case');$('t-vote').setAttribute('aria-pressed',t==='vote');t==='case'?drawCase():drawVote()}
+$('t-case').onclick=function(){show('case')};$('t-vote').onclick=function(){show('vote')};
+var m=location.search.match(/mode=(\w+)/);var st=location.search.match(/step=(\d+)/);if(st)step=Math.min(4,+st[1]);var yy=location.search.match(/year=(\d+)/);if(yy)yr=+yy[1];show(m&&m[1]==='vote'?'vote':'case');
+})();
+</script></body></html>
