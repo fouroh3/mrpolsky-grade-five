@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Circuit Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c;--stage:#e8f0fa;--hudbg:rgba(255,255,255,.82);--hudink:#0f1f33}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171;--stage:#0e1a2c;--hudbg:rgba(8,14,32,.72);--hudink:#e8f0ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--stage)}
+canvas{display:block;width:100%;flex:1;min-height:0;cursor:pointer;touch-action:manipulation}
+.hud{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;pointer-events:none}
+.hud span{background:var(--hudbg);color:var(--hudink);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.hud span.bad{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.bar{margin:0 8px 8px;display:flex;align-items:center;gap:8px;background:var(--hudbg);border:1px solid var(--line);border-radius:10px;padding:3px 6px 3px 10px;color:var(--hudink)}
+.bar .lab{font-size:12.5px;font-weight:700;white-space:nowrap}
+.track{flex:1;height:12px;border-radius:7px;background:var(--chip);border:1px solid var(--line);overflow:hidden;min-width:40px}
+.fill{height:100%;width:100%;background:#16a34a;transition:background .3s}
+.bar button{min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer;padding:0 10px;font-size:13px;white-space:nowrap}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row{white-space:nowrap;display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:6px}
+label.row small{font-weight:600;color:var(--muted);white-space:nowrap;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.seg{display:grid;gap:6px;margin-top:6px}
+.seg.modes{grid-template-columns:repeat(2,1fr);margin-top:0}
+.seg.tog{grid-template-columns:repeat(2,1fr)}
+.seg.objs{grid-template-columns:repeat(2,1fr)}
+.seg button,.wide{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 6px;font-size:14px;line-height:1.15}
+.wide{width:100%;font-weight:700;grid-column:1/-1}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#061428!important}
+.wide.danger{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+html.dark .wide.danger{background:#3a1416;border-color:#7f1d1d;color:#fecaca}
+.wide.danger[aria-pressed=true]{background:#b91c1c!important;border-color:#b91c1c!important;color:#fff!important}
+.seg.objs button .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.35)}
+.status{font-weight:800;font-size:15px;margin:0}
+.warn{margin:6px 0 0;font-weight:800;font-size:14px;color:var(--bad)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.show-sm{display:none}
+#objCard[hidden]{display:none}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}.show-sm{display:inline}
+ .seg.modes{grid-template-columns:repeat(4,1fr);gap:5px}
+ .seg.tog{grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none;gap:5px}
+ .seg.objs{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:0}
+ .seg button{font-size:12.5px;padding:0 2px;white-space:nowrap}.wide{white-space:normal!important}
+ .seg.objs button .sw{display:none}
+ .seg.objs button{white-space:normal}
+ .seg{margin-top:5px}
+ .wide{grid-column:auto;font-size:12.5px}
+ .status{font-size:13.5px;line-height:1.3}.warn{font-size:13px;margin-top:3px}
+ input[type=range]{margin:0 0 1px}
+ .hud span{font-size:12px;padding:1px 6px}
+ .bar{padding:2px 4px 2px 8px;gap:6px}.bar .lab{font-size:12px}
+ .bar button{font-size:12px;padding:0 7px}
+}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Circuit board with a battery, wires, a switch and bulbs. Click the switch or a bulb to change it, or use the buttons."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hV">1.5 V</span><span id="hI">0.15 A</span><span id="hB">100%</span><span id="hD">Drain 1x</span></div>
+    <div class="bar"><span class="lab">Battery life</span><div class="track" role="progressbar" aria-label="Battery life" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="track"><div class="fill" id="fill"></div></div><button type="button" id="fresh">New battery</button></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">The loop is closed.</p><p class="warn" id="warn" hidden>Never do this with a real battery: the wire gets hot.</p><p class="sub hide-sm" id="sub"></p></div>
+    <div class="card">
+      <div class="seg modes" role="group" aria-label="Circuit type">
+        <button type="button" data-mode="one" aria-pressed="true">One bulb</button>
+        <button type="button" data-mode="series" aria-pressed="false">Series</button>
+        <button type="button" data-mode="parallel" aria-pressed="false">Parallel</button>
+        <button type="button" data-mode="test" aria-pressed="false">Test an object</button>
+      </div>
+      <div class="sl" style="margin-top:8px"><label class="row" for="cells"><span>Cells<span class="hide-sm"> (1.5 V each)</span></span> <small id="cellsT">1 cell = 1.5 V</small></label>
+      <input id="cells" type="range" min="1" max="3" step="1" value="1"></div>
+      <div class="seg tog" role="group" aria-label="Switch and bulbs">
+        <button type="button" id="bSw" aria-pressed="true">Switch on</button>
+        <button type="button" id="bB1" aria-pressed="true">Bulb 1 in</button>
+        <button type="button" id="bB2" aria-pressed="true">Bulb 2 in</button>
+        <button type="button" class="wide danger" id="bShort" aria-pressed="false" aria-label="Wire straight across the battery" title="Wire straight across the battery"><span class="hide-sm">Wire straight across the battery</span><span class="show-sm">Wire across battery</span></button>
+      </div>
+    </div>
+    <div class="card" id="objCard" hidden>
+      <div class="seg objs" id="objs" role="group" aria-label="Objects to test"></div>
+    </div>
+    <div class="card hide-sm" id="info"><p style="margin:0">Each bulb is <b>10 ohms</b> (&Omega;). Dots show the current going from the + end, around the loop, to the &minus; end.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (ideal cells, fixed bulb resistance)
+ - Each cell is 1.5 V. Cells in series add: V = n x 1.5 V (n = 1 to 3).
+ - Every bulb has a fixed resistance R = 10 ohms. Ohm's law: I = V / R_total.
+ - One bulb: I = V/R.  Series: R_total = 2R, so I = V/(2R), the same I in both bulbs.
+   Parallel: each branch sees the full V, so each branch has V/R and the battery supplies 2V/R in total.
+ - Bulb power P = I^2 R. Brightness percent is P relative to ONE bulb on the same battery (V^2/R).
+   Series: each bulb gets (1/2)^2 = 25 percent. Parallel: each bulb gets 100 percent.
+ - Battery life drains in proportion to the total current drawn (charge = current x time), so parallel drains 2x
+   as fast as one bulb and series drains half as fast. The bar is sped up so students can watch it.
+ - Test an object: metals (copper, iron, aluminium, coin) have almost no resistance, so the loop is complete and the bulb
+   gets the full I = V/R. Rubber, plastic, wood and glass have huge resistance (practically open), so I = 0.
+ - Short circuit: a bare wire across the battery. A real cell has a small internal resistance, taken as 0.1 ohm per cell,
+   so I = V/(0.1 n) = 15 A (the same for any n). We show that as a capped value. The wire heats up (P = I^2 r).
+ - Charge dots move in the conventional current direction (+ terminal, around, to the - terminal). Speed is proportional to I (capped). */
+const R=10,CELL=1.5,RINT=0.1,PMAX=(3*CELL)*(3*CELL)/R;
+const OBJS=[
+ {id:'copper',name:'Copper wire',c:true,col:'#c2410c',why:'Copper is a metal. Metals have electrons that are free to move, so charge can flow through it.'},
+ {id:'nail',name:'Iron nail',c:true,col:'#64748b',why:'Iron is a metal. Its electrons are free to move, so charge can flow through the nail.'},
+ {id:'foil',name:'Aluminium foil',c:true,col:'#cbd5e1',why:'Aluminium is a metal. Its electrons are free to move, so charge flows through the foil.'},
+ {id:'coin',name:'Coin',c:true,col:'#d4a017',why:'Coins are made of metal. Metals let electrons move, so charge flows through the coin.'},
+ {id:'eraser',name:'Rubber eraser',c:false,col:'#f9a8d4',why:'Rubber holds on to its electrons. They cannot move along, so no charge flows.'},
+ {id:'spoon',name:'Plastic spoon',c:false,col:'#e2e8f0',why:'Plastic holds on to its electrons. They cannot move along, so no charge flows.'},
+ {id:'stick',name:'Wood stick',c:false,col:'#a16207',why:'Dry wood is not a metal. Its electrons stay put, so no charge flows.'},
+ {id:'glass',name:'Glass',c:false,col:'#7dd3fc',why:'Glass holds on to its electrons. They cannot move along, so no charge flows.'}
+];
+const st={mode:'one',prev:'one',n:1,sw:true,b:[true,true],obj:-1,objT:1,life:100,heat:0,gl:[0,0],lastSig:''};
+const cv=$('c'),ctx=cv.getContext('2d'),stage=$('stage');
+let cw=300,ch=300,dpr=1,u=1,L=null;
+const dark=()=>document.documentElement.classList.contains('dark');
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`;
+/* ---------- physics ---------- */
+function solve(){
+ const V=st.n*CELL,flat=st.life<=0,m=st.mode,sw=st.sw&&!flat;
+ const r={V,loops:[],bulbs:[{on:false,pct:0,P:0},{on:false,pct:0,P:0}],I:0,short:false,state:'',drain:0};
+ const single=V*V/R;
+ const setB=(i,I)=>{const P=I*I*R;r.bulbs[i]={on:I>0,pct:Math.round(P/single*100),P}};
+ if(m==='one'){const a=sw&&st.b[0];const I=a?V/R:0;r.loops=[{I}];if(a)setB(0,I);r.I=I}
+ else if(m==='series'){const a=sw&&st.b[0]&&st.b[1];const I=a?V/(2*R):0;r.loops=[{I}];if(a){setB(0,I);setB(1,I)}r.I=I}
+ else if(m==='parallel'){const a0=sw&&st.b[0],a1=sw&&st.b[1];const I0=a0?V/R:0,I1=a1?V/R:0;r.loops=[{I:I0},{I:I1}];if(a0)setB(0,I0);if(a1)setB(1,I1);r.I=I0+I1}
+ else if(m==='test'){const o=st.obj>=0&&st.objT>=1?OBJS[st.obj]:null;const a=sw&&o&&o.c&&st.b[0];const I=a?V/R:0;r.loops=[{I}];if(a)setB(0,I);r.I=I}
+ else{r.short=true;const I=sw?V/(RINT*st.n):0;r.loops=[{I}];r.I=I}
+ r.drain=r.I/(V/R);
+ return r;
+}
+/* ---------- layout ---------- */
+function layout(){
+ const hudH=$('stage').querySelector('.hud').offsetHeight;
+ const top=8+hudH+6,bottom=6;
+ u=Math.max(.55,Math.min(1.25,Math.min(cw/400,ch/330)));
+ const x0=Math.max(46*u+4,cw*.15),x1=cw*.8,W=x1-x0;
+ const above=60*u;
+ const avail=ch-top-bottom;
+ let loopH=Math.max(76,Math.min(avail-above-18,Math.max(150,W*.85),330));
+ const y0=top+above+Math.max(0,(avail-above-18-loopH)/2),y1=y0+loopH,ym=(y0+y1)/2;
+ const bh=st.n*26*u,Pt={x:x0,y:ym-bh/2},Pb={x:x0,y:ym+bh/2};
+ const TL={x:x0,y:y0},TR={x:x1,y:y0},BR={x:x1,y:y1},BL={x:x0,y:y1};
+ L={x0,x1,y0,y1,ym,W,bh,Pt,Pb,TL,TR,BR,BL,xsw:x0+W*.2,xs:x0+W*.52,xa:x0+W*.45,xg:x0+W*.45,bulbs:[],loops:[],wires:[]};
+ const m=st.mode;
+ const rect=[Pt,TL,TR,BR,BL,Pb];
+ L.wires=[[Pt,TL,TR,BR,BL,Pb]];
+ if(m==='one'||m==='test'){L.bulbs=[{x:x1,y:ym,dir:'v',off:[36*u,0]}];L.loops=[rect]}
+ else if(m==='series'){L.bulbs=[{x:x0+W*.7,y:y0,dir:'h',off:[0,-38*u]},{x:x1,y:ym,dir:'v',off:[36*u,0]}];L.loops=[rect]}
+ else if(m==='parallel'){L.bulbs=[{x:L.xa,y:ym,dir:'v',off:[-36*u,0]},{x:x1,y:ym,dir:'v',off:[36*u,0]}];
+  L.loops=[[Pt,TL,{x:L.xa,y:y0},{x:L.xa,y:y1},BL,Pb],[Pt,TL,TR,BR,BL,Pb]];L.wires.push([{x:L.xa,y:y0},{x:L.xa,y:y1}])}
+ else{L.bulbs=[{x:x1,y:ym,dir:'v',off:[36*u,0]}];
+  L.loops=[[Pt,TL,{x:L.xs,y:y0},{x:L.xs,y:y1},BL,Pb]];L.wires.push([{x:L.xs,y:y0},{x:L.xs,y:y1}])}
+ L.lp=L.loops.map((pts,i)=>{let len=0;const cum=[0];for(let k=1;k<pts.length;k++){len+=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);cum.push(len)}return{pts,cum,len,phase:(L.lp&&L.lp[i]?L.lp[i].phase:0)}});
+}
+function resize(){const r=stage.getBoundingClientRect();cw=Math.max(100,r.width);ch=Math.max(100,r.height);dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);layout()}
+/* ---------- drawing ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function poly(pts){ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y)}
+function pill(txt,x,y,bg,fg){ctx.font='700 '+Math.round(12*Math.max(.9,u))+'px system-ui,sans-serif';const w=ctx.measureText(txt).width+14,h=20;rr(x-w/2,y-h/2,w,h,10);ctx.fillStyle=bg;ctx.fill();ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+.5)}
+function pointAt(lp,s){let k=1;for(let i=1;i<lp.cum.length;i++){if(lp.cum[i]>=s){k=i;break}k=i}
+ const a=lp.pts[k-1],b=lp.pts[k],seg=lp.cum[k]-lp.cum[k-1]||1,t=(s-lp.cum[k-1])/seg;return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+function drawObj(o,cx,cy,w){
+ ctx.save();ctx.translate(cx,cy);const s=u;ctx.lineCap='round';
+ const id=o.id;
+ if(id==='copper'){ctx.strokeStyle=o.col;ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(-w/2,0);for(let i=0;i<=6;i++){ctx.lineTo(-w/2+w*(i+.5)/7,(i%2?5:-5)*s)}ctx.lineTo(w/2,0);ctx.stroke()}
+ else if(id==='nail'){ctx.fillStyle=o.col;rr(-w/2+6*s,-3*s,w-8*s,6*s,3*s);ctx.fill();rr(-w/2,-9*s,10*s,18*s,3*s);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.stroke()}
+ else if(id==='foil'){ctx.fillStyle=o.col;ctx.strokeStyle='#64748b';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-w/2,-8*s);ctx.lineTo(-w/6,-11*s);ctx.lineTo(w/6,-7*s);ctx.lineTo(w/2,-10*s);ctx.lineTo(w/2,9*s);ctx.lineTo(w/6,11*s);ctx.lineTo(-w/6,8*s);ctx.lineTo(-w/2,10*s);ctx.closePath();ctx.fill();ctx.stroke()}
+ else if(id==='coin'){ctx.fillStyle=o.col;ctx.strokeStyle='#92400e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,15*s,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,10*s,0,7);ctx.stroke()}
+ else if(id==='eraser'){ctx.fillStyle=o.col;rr(-w/2+4*s,-10*s,w-8*s,20*s,5*s);ctx.fill();ctx.fillStyle='#3b82f6';ctx.fillRect(-w/2+4*s,-10*s,12*s,20*s);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;rr(-w/2+4*s,-10*s,w-8*s,20*s,5*s);ctx.stroke()}
+ else if(id==='spoon'){ctx.fillStyle=o.col;ctx.strokeStyle='#64748b';ctx.lineWidth=1.2;rr(-w/2,-3*s,w*.62,6*s,3*s);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(w/2-12*s,0,12*s,9*s,0,0,7);ctx.fill();ctx.stroke()}
+ else if(id==='stick'){ctx.fillStyle=o.col;rr(-w/2,-5*s,w,10*s,3*s);ctx.fill();ctx.strokeStyle='#713f12';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-w/4,-2*s);ctx.lineTo(-w/8,1*s);ctx.moveTo(w/6,0);ctx.lineTo(w/3,3*s);ctx.stroke()}
+ else{ctx.fillStyle='rgba(125,211,252,.55)';ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;rr(-w/2+2*s,-12*s,w-4*s,24*s,4*s);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.moveTo(-w/2+8*s,-7*s);ctx.lineTo(-w/2+8*s,5*s);ctx.stroke()}
+ ctx.restore();
+}
+function bulb(i,b,r){
+ const g=st.gl[i],off=!st.b[i]&&(st.mode!=='test'||i===0)&&st.mode!=='short'?true:false;
+ const ink=dark()?'#cbd5e1':'#334155',stage_=getComputedStyle(stage).getPropertyValue('--stage').trim()||'#e8f0fa';
+ const horiz=b.dir==='h';
+ let cx=b.x,cy=b.y;
+ const gap=24*u;
+ if(off){ // wire gap and terminals
+  ctx.fillStyle=stage_;if(horiz)ctx.fillRect(cx-gap,cy-6*u,gap*2,12*u);else ctx.fillRect(cx-6*u,cy-gap,12*u,gap*2);
+  ctx.fillStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.arc(horiz?cx+s*gap:cx,horiz?cy:cy+s*gap,4*u,0,7);ctx.fill()}
+  cx+=b.off[0];cy+=b.off[1];
+ }
+ ctx.save();ctx.translate(cx,cy);if(off)ctx.rotate(horiz?.5:.6);
+ if(g>.02){const rad=(48+60*g)*u,gr=ctx.createRadialGradient(0,0,4*u,0,0,rad);gr.addColorStop(0,`rgba(250,204,21,${.75*g})`);gr.addColorStop(1,'rgba(250,204,21,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,rad,0,7);ctx.fill()}
+ const base=dark()?[34,50,80]:[214,226,240],lit=[254,240,138];
+ ctx.beginPath();ctx.arc(0,0,20*u,0,7);ctx.fillStyle=stage_;ctx.fill();
+ ctx.fillStyle=rgb(mix(base,lit,Math.min(1,g*1.1)));ctx.globalAlpha=off?.7:1;ctx.fill();ctx.globalAlpha=1;
+ ctx.lineWidth=2*u;ctx.strokeStyle=ink;ctx.stroke();
+ // base
+ ctx.fillStyle=dark()?'#64748b':'#94a3b8';rr(-8*u,18*u,16*u,10*u,2*u);ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.2;ctx.stroke();
+ // filament
+ ctx.strokeStyle=g>.02?rgb(mix([217,119,6],[255,255,255],g*.5)):(dark()?'#94a3b8':'#64748b');ctx.lineWidth=(2+g*1.5)*u;ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(-7*u,17*u);ctx.lineTo(-5*u,0);ctx.lineTo(-2.5*u,-6*u);ctx.lineTo(0,0);ctx.lineTo(2.5*u,-6*u);ctx.lineTo(5*u,0);ctx.lineTo(7*u,17*u);
+ if(g>.1){ctx.shadowColor='#f59e0b';ctx.shadowBlur=14*g}ctx.stroke();ctx.shadowBlur=0;
+ ctx.restore();
+ // label
+ const multi=st.mode==='series'||st.mode==='parallel';
+ let txt=off?(multi?`Bulb ${i+1} out`:'Bulb out'):(r.bulbs[i].on?`${multi?(i+1)+': ':''}${r.bulbs[i].pct}%`:(multi?`Bulb ${i+1}: off`:'Off'));
+ ctx.font='700 '+Math.round(12*Math.max(.9,u))+'px system-ui,sans-serif';ctx.fillStyle=ink;ctx.textBaseline='middle';
+ if(horiz){ctx.textAlign='center';ctx.fillText(txt,cx,cy-(off?30:30)*u)}
+ else if(off){ctx.textAlign='center';ctx.fillText(txt,cx+(b.off[0]<0?-2:2),cy+36*u)}
+ else{ctx.textAlign=b.x>cw*.7?'left':'left';ctx.fillText(txt,cx+26*u,cy)}
+}
+function draw(r){
+ const D=dark(),ink=D?'#cbd5e1':'#334155',wireC=D?[148,163,184]:[71,85,105],stageC=getComputedStyle(stage).getPropertyValue('--stage').trim()||'#e8f0fa';
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // wires
+ ctx.strokeStyle=rgb(wireC);ctx.lineWidth=5*u;
+ for(const w of L.wires){poly(w);ctx.stroke()}
+ // hot overlay
+ if(st.heat>.02){const hc=mix(wireC,[239,68,68],Math.min(1,st.heat));ctx.strokeStyle=rgb(hc);ctx.lineWidth=6*u;ctx.shadowColor='#f97316';ctx.shadowBlur=18*st.heat*u;poly(L.loops[0]);ctx.stroke();ctx.shadowBlur=0;
+  const mid=L.xs;ctx.strokeStyle=`rgba(251,146,60,${.7*st.heat})`;ctx.lineWidth=2*u;const tt=performance.now()/260;
+  for(let k=0;k<3;k++){const px=mid-12*u+k*12*u;ctx.beginPath();for(let j=0;j<=10;j++){const yy=L.ym-(j/10)*(46*u)-10*u;ctx.lineTo(px+Math.sin(tt+j*.8+k*2)*5*u,yy)}ctx.stroke()}}
+ // switch gap
+ const sx=L.xsw,sy=L.y0;
+ ctx.fillStyle=stageC;ctx.fillRect(sx-24*u,sy-7*u,48*u,14*u);
+ // test gap
+ let gx=L.xg,gy=L.y1,gw=76*u;
+ if(st.mode==='test'){ctx.fillStyle=stageC;ctx.fillRect(gx-gw/2,gy-7*u,gw,14*u)}
+ // bulbs wire gaps handled in bulb()
+ // dots
+ const lps=L.lp;
+ for(let i=0;i<lps.length;i++){const I=r.loops[i]?r.loops[i].I:0;if(I<=0)continue;const lp=lps[i],sp=26*u;
+  const n=Math.min(80,Math.floor(lp.len/sp));
+  for(let k=0;k<n;k++){let s=(lp.phase+k*lp.len/n)%lp.len;const p=pointAt(lp,s);
+   // skip points inside the test gap if blocked is not an issue (only flows when complete)
+   ctx.beginPath();ctx.arc(p.x,p.y,4.2*u,0,7);ctx.fillStyle='#a855f7';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,1.8*u,0,7);ctx.fillStyle='#f5d0fe';ctx.fill()}}
+ // battery
+ const bx=L.x0,cellH=22*u,pitch=26*u,cw2=34*u;
+ for(let k=0;k<st.n;k++){const yT=L.Pt.y+k*pitch;
+  ctx.fillStyle=st.life<=0?(D?'#334155':'#94a3b8'):(D?'#475569':'#334155');rr(bx-cw2/2,yT+4*u,cw2,cellH,4*u);ctx.fill();
+  ctx.fillStyle='#f59e0b';ctx.fillRect(bx-cw2/2,yT+4*u,cw2,5*u);
+  ctx.fillStyle='#94a3b8';rr(bx-6*u,yT,12*u,5*u,2*u);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='700 '+Math.round(10*Math.max(.9,u))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1.5V',bx,yT+4*u+cellH*.68)}
+ ctx.font='800 '+Math.round(18*Math.max(.9,u))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillStyle='#dc2626';ctx.fillText('+',bx-cw2/2-10*u,L.Pt.y+8*u);ctx.fillStyle='#2563eb';ctx.fillText('−',bx-cw2/2-10*u,L.Pb.y-6*u);
+ // switch
+ ctx.fillStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.arc(sx+s*20*u,sy,4.5*u,0,7);ctx.fill()}
+ ctx.strokeStyle=st.sw?'#16a34a':'#ea580c';ctx.lineWidth=5*u;ctx.beginPath();ctx.moveTo(sx-20*u,sy);
+ if(st.sw)ctx.lineTo(sx+20*u,sy);else ctx.lineTo(sx-20*u+Math.cos(-.6)*40*u,sy+Math.sin(-.6)*40*u);ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='700 '+Math.round(12*Math.max(.9,u))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(st.sw?'Switch closed':'Switch open',sx,sy+(st.sw?18:20)*u);
+ // test gap contents
+ if(st.mode==='test'){
+  ctx.fillStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.arc(gx+s*gw/2,gy,4.5*u,0,7);ctx.fill()}
+  if(st.obj>=0){const o=OBJS[st.obj],t=Math.min(1,st.objT),e=1-Math.pow(1-t,3),oy=gy-(1-e)*70*u;
+   drawObj(o,gx,oy,gw-8*u);
+   if(t>=1)pill(o.c?'Conductor':'Insulator',gx,gy-34*u,o.c?'#15803d':'#c2410c','#fff')}
+  else{ctx.setLineDash([4,4]);ctx.strokeStyle=ink;ctx.lineWidth=1.5;rr(gx-gw/2+4*u,gy-14*u,gw-8*u,28*u,6*u);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle=ink;ctx.font='700 '+Math.round(12*Math.max(.9,u))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Gap',gx,gy-26*u)}
+ }
+ // bulbs
+ for(let i=0;i<L.bulbs.length;i++)bulb(i,L.bulbs[i],r);
+ if(st.mode==='short'){
+  if(st.heat>.05)pill('HOT WIRE!',L.xs,L.ym,'#b91c1c','#fff');
+  ctx.fillStyle=ink;ctx.font='700 '+Math.round(11*Math.max(.9,u))+'px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('skipped',L.x1+26*u,L.ym+16*u);
+ }
+}
+/* ---------- text ---------- */
+function fmtI(I){if(I>=10)return I.toFixed(0);if(I>=1)return I.toFixed(1);return String(parseFloat(I.toFixed(3)))}
+function texts(r){
+ const m=st.mode,V=r.V,flat=st.life<=0;let msg='',sub='',warn=false;
+ const sw=st.sw,b=st.b,vs=V.toFixed(1)+' V';
+ if(flat)msg='The battery is flat. It has no push left, so nothing flows. Press New battery.';
+ else if(m==='one'){
+  if(!sw)msg='The switch is open, so the loop has a break. No charge can flow and the bulb is off.';
+  else if(!b[0])msg='The bulb is unscrewed, so the loop has a gap. No charge can flow and nothing lights.';
+  else msg='The loop is closed: battery, wires and bulb. Charge flows from + around to −, so the bulb glows.';
+  sub=`I = V ÷ R = ${vs} ÷ 10 Ω = ${fmtI(V/R)} A. More cells push harder, so the bulb gets brighter.`}
+ else if(m==='series'){
+  if(!sw)msg='The switch is open, so the one path is broken. Both bulbs are off.';
+  else if(!b[0]||!b[1])msg='A bulb is unscrewed. Series has only one path, so it breaks and both bulbs go out.';
+  else msg='Both bulbs share one path, so the push is shared. Each bulb glows dimmer, only 25% of one bulb alone.';
+  sub=`I = V ÷ (R + R) = ${vs} ÷ 20 Ω = ${fmtI(V/(2*R))} A. The battery drains half as fast as with one bulb.`}
+ else if(m==='parallel'){
+  if(!sw)msg='The switch is open, so charge cannot leave the battery. Both bulbs are off.';
+  else if(!b[0]&&!b[1])msg='Both bulbs are unscrewed, so both paths are broken. Nothing lights.';
+  else if(!b[0]||!b[1])msg='One path is broken, but the other path is still complete. The other bulb stays lit.';
+  else msg='Each bulb has its own path with the full push, so both are 100% bright. The battery drains twice as fast.';
+  sub=`Each branch: ${vs} ÷ 10 Ω = ${fmtI(V/R)} A. Total from the battery = ${fmtI(r.I)} A.`}
+ else if(m==='test'){
+  const o=st.obj>=0?OBJS[st.obj]:null;
+  if(!o)msg='Pick an object to put in the gap. Will charge flow through it?';
+  else if(st.objT<1)msg='Dropping the '+o.name.toLowerCase()+' into the gap...';
+  else if(!sw)msg='The switch is open. Close it to test the '+o.name.toLowerCase()+'.';
+  else if(!b[0])msg='The bulb is unscrewed, so the loop has a gap. Screw it in to test.';
+  else msg=o.c?o.name+' is a conductor. Metals let electrons move, so the loop is complete and the bulb lights.':o.name+' is an insulator. Its electrons cannot move, so the gap stays open and the bulb is dark.';
+  sub=o&&st.objT>=1?o.why:'Metals are conductors. Rubber, plastic, wood and glass are insulators.'}
+ else{
+  warn=true;
+  if(!sw)msg='The switch is open, so nothing flows yet. Close it to see why a short circuit is dangerous.';
+  else msg='The bare wire is an easy path with no bulb to slow charge down. A huge current flows and the wire gets hot.';
+  sub=`A real cell has a tiny inside resistance, about 0.1 Ω per cell. I = ${vs} ÷ ${(RINT*st.n).toFixed(1)} Ω = ${fmtI(V/(RINT*st.n))} A, many times more than a bulb.`}
+ return{msg,sub,warn};
+}
+/* ---------- DOM sync ---------- */
+function syncUI(r){
+ $('hV').textContent=r.V.toFixed(1)+' V';
+ const hI=$('hI');hI.textContent=(r.short&&r.I>0?fmtI(r.I)+' A (max)':fmtI(r.I)+' A');hI.className=r.short&&r.I>0?'bad':'';
+ const any=r.bulbs.filter(x=>x.on);
+ const multi=st.mode==='series'||st.mode==='parallel';
+ $('hB').textContent=any.length?('Bulb '+(multi?'each ':'')+any[0].pct+'%'):'Bulb off';
+ $('hD').textContent='Drain '+(r.drain>=10?Math.round(r.drain):parseFloat(r.drain.toFixed(1)))+'x';
+ const tx=texts(r);
+ const sig=tx.msg+'|'+tx.sub+'|'+tx.warn;
+ if(sig!==st.lastSig){st.lastSig=sig;$('st').textContent=tx.msg;$('sub').textContent=tx.sub;$('warn').hidden=!tx.warn}
+ const lf=Math.max(0,st.life);$('fill').style.width=lf+'%';$('fill').style.background=lf>40?'#16a34a':lf>15?'#f59e0b':'#dc2626';$('track').setAttribute('aria-valuenow',Math.round(lf));
+}
+function syncButtons(){
+ const m=st.mode;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+ $('bShort').setAttribute('aria-pressed',String(m==='short'));
+ $('bSw').setAttribute('aria-pressed',String(st.sw));$('bSw').textContent=st.sw?'Switch on':'Switch off';
+ const two=m==='series'||m==='parallel';
+ for(let i=0;i<2;i++){const b=$('bB'+(i+1));b.hidden=i===1&&!two;b.setAttribute('aria-pressed',String(st.b[i]));
+  const lab=(two||m!=='one'&&m!=='test'&&m!=='short'?'Bulb '+(i+1):'Bulb');b.textContent=lab+(st.b[i]?' in':' out');
+  b.setAttribute('aria-label',(st.b[i]?'Unscrew ':'Screw in ')+lab.toLowerCase())}
+ $('bSw').setAttribute('aria-label',st.sw?'Open the switch':'Close the switch');
+ $('objCard').hidden=m!=='test';
+ document.querySelectorAll('#objs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===st.obj)));
+ $('cellsT').textContent=`${st.n} cell${st.n>1?'s':''} = ${(st.n*CELL).toFixed(1)} V`;
+ $('cells').setAttribute('aria-valuetext',$('cellsT').textContent);
+}
+function setMode(m){
+ if(m!=='short')st.prev=m;
+ st.mode=m;st.b=[true,true];st.obj=-1;st.objT=1;st.heat=0;st.gl=[0,0];st.lastSig='';
+ syncButtons();layout();
+ // layout depends on toggle row height; re-measure after DOM changes
+ requestAnimationFrame(()=>{resize()});
+}
+/* ---------- events ---------- */
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('bShort').addEventListener('click',()=>setMode(st.mode==='short'?st.prev:'short'));
+$('cells').addEventListener('input',e=>{st.n=+e.target.value;syncButtons();layout()});
+$('bSw').addEventListener('click',()=>{st.sw=!st.sw;syncButtons()});
+$('bB1').addEventListener('click',()=>{st.b[0]=!st.b[0];syncButtons()});
+$('bB2').addEventListener('click',()=>{st.b[1]=!st.b[1];syncButtons()});
+$('fresh').addEventListener('click',()=>{st.life=100;syncButtons()});
+const ob=$('objs');OBJS.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=`<span class="sw" style="background:${o.col}"></span>${o.name}`;b.addEventListener('click',()=>{if(st.obj===i){st.obj=-1;st.objT=1}else{st.obj=i;st.objT=0}st.lastSig='';syncButtons()});ob.appendChild(b)});
+cv.addEventListener('pointerup',e=>{
+ const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(Math.abs(x-L.xsw)<30*u&&Math.abs(y-L.y0)<26*u){st.sw=!st.sw;syncButtons();return}
+ L.bulbs.forEach((b,i)=>{const off=!st.b[i];const bx=b.x+(off?b.off[0]:0),by=b.y+(off?b.off[1]:0);
+  if(Math.hypot(x-bx,y-by)<30*u&&!(i===1&&st.mode!=='series'&&st.mode!=='parallel')){st.b[i]=!st.b[i];syncButtons()}});
+});
+new ResizeObserver(resize).observe(stage);
+/* ---------- loop ---------- */
+let last=performance.now(),raf=0;
+function frame(now){
+ raf=0;if(document.hidden)return;
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const r=solve();
+ // battery drain
+ if(r.I>0)st.life=Math.max(0,st.life-Math.min(25,5.5*r.I)*dt);
+ if(st.obj>=0&&st.objT<1)st.objT=Math.min(1,st.objT+dt/.5);
+ // heat
+ st.heat=Math.max(0,Math.min(1,st.heat+(r.short&&r.I>0?dt*.7:-dt*.5)));
+ // glow
+ for(let i=0;i<2;i++){const tg=r.bulbs[i].on?.08+.92*Math.pow(Math.min(1,r.bulbs[i].P/PMAX),.55):0;st.gl[i]+=(tg-st.gl[i])*Math.min(1,dt*9)}
+ // dots
+ L.lp.forEach((lp,i)=>{const I=r.loops[i]?r.loops[i].I:0;lp.phase=(lp.phase+Math.min(260,270*I)*u*dt)%lp.len});
+ draw(r);syncUI(r);
+ raf=requestAnimationFrame(frame);
+}
+function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else start()});
+// test hook
+window.__lab={st,solve,OBJS,setMode,layout};
+syncButtons();resize();start();
+})();
+</script>
+</body>
+</html>

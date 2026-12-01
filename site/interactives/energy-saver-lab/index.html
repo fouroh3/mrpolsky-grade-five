@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Energy Saver Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--warm:#b45309;--bar:#e2e8f0}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--warm:#fbbf24;--bar:#26354f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{position:relative;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,36vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#9ec9ee}
+canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+canvas.det{cursor:crosshair}
+.hud{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;justify-content:space-between;pointer-events:none}
+.hud span{background:rgba(11,26,46,.74);color:#fff;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.hud .stars{color:#fcd34d;letter-spacing:1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.status{font-weight:700;font-size:14.5px;margin:0;line-height:1.3}
+.status.good{color:var(--good)}
+p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.meters div{background:var(--chip);border-radius:10px;padding:5px 6px 6px;text-align:center;min-width:0}
+.meters b{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
+.meters small{display:block;font-size:11px;line-height:1.2;color:var(--muted);font-weight:700}
+.bar{height:6px;border-radius:4px;background:var(--bar);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.grid button,.row2 button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 4px;font-size:13.5px;line-height:1.15}
+.grid button[aria-pressed=true],.row2 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .grid button[aria-pressed=true],html.dark .row2 button[aria-pressed=true]{color:#061428}
+.grid .tile{min-height:38px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);padding:2px 4px;line-height:1.1}
+.grid .tile.on{border:1px solid var(--good);color:var(--good);background:var(--chip)}
+.row2{display:flex;gap:6px}.row2 button{flex:1}
+.count{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 5px}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.why{position:absolute;inset:12px;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(8,14,26,.55);border-radius:14px}
+.why.open{display:flex}
+.why .card{max-width:440px;max-height:100%;overflow:auto;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.why h2{margin:0 0 6px;font-size:18px}.why p{color:var(--ink);font-size:14px;margin:6px 0}.why button{min-height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;cursor:pointer;margin-top:6px}
+html.dark .why button{color:#061428}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:6px;padding:6px}.why{inset:6px}.side{overflow:visible;gap:5px}.card{padding:6px 9px}.hide-sm{display:none}.grid{grid-template-columns:repeat(3,1fr);gap:5px}.grid button,.grid .tile{font-size:12px;padding:1px 2px}.status{font-size:13.5px}.meters b{font-size:15px}.count{display:none}p{font-size:12.5px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Cut-away picture of a house in an Alberta winter with a living room, kitchen, bedroom, bathroom, garage with a car, and a basement with a furnace, hot water tank and washing machine. Red wavy arrows show heat leaking out."></canvas>
+    <div class="hud" aria-hidden="true"><span>Outside -20 °C</span><span class="stars" id="hStars">Target: below 24</span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st"></p></div>
+    <div class="card">
+      <div class="meters">
+        <div><b id="mE">51.2</b><small>Energy, kWh a day</small><div class="bar"><i id="bE" style="background:#f59e0b"></i></div></div>
+        <div><b id="mC">$307</b><small>Cost, $ a month</small><div class="bar"><i id="bC" style="background:#0d9488"></i></div></div>
+        <div><b id="mO">100</b><small>CO2 index</small><div class="bar"><i id="bO" style="background:#64748b"></i></div></div>
+      </div>
+      <p class="hide-sm" style="font-size:11.5px">Cost = kWh x 30 days x $0.20 (a rounded teaching number). All numbers are approximate.</p>
+    </div>
+    <div class="card">
+      <div class="count hide-sm"><span id="cntL">0 of 9 upgrades</span><span id="cntR">Challenge: below 24 kWh a day</span></div>
+      <div class="grid" id="grid" role="group" aria-label="Home upgrades"></div>
+    </div>
+    <div class="row2" role="group" aria-label="Mode">
+      <button type="button" id="mImp" aria-pressed="true">Improve</button>
+      <button type="button" id="mDet" aria-pressed="false">Detective</button>
+      <button type="button" id="bWhy">Why?</button>
+      <button type="button" id="bReset">Reset</button>
+    </div>
+  </div>
+  <div class="why" id="why" role="dialog" aria-label="Why does it matter?"><div class="card">
+    <h2>Why does it matter?</h2>
+    <p><b>Saving energy saves money.</b> Every kWh costs about 20 cents. Use less and the bill gets smaller.</p>
+    <p><b>It means burning less coal, oil and gas.</b> Most of our heat, power and car fuel still comes from them. When they burn they put CO2 in the air. CO2 traps heat and changes our climate.</p>
+    <p><b>Reduce first.</b> Turn it off, seal the leaks, and use less. Then reuse things and recycle what you cannot reuse. The best energy is the energy you never needed.</p>
+    <button type="button" id="whyX">Got it</button>
+  </div></div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (all numbers are rounded, APPROXIMATE teaching values, metric)
+   Energy is shown in kWh per day for a small Alberta house in winter (-20 C outside).
+   Heating (natural gas furnace) = 28 kWh a day in the wasteful home. It leaks out in shares:
+     walls 25%, windows 30%, roof/attic 30%, door and air gaps 15%.
+     Double-pane windows halve the window share. Attic insulation cuts the roof share to 40%.
+     Lowering the thermostat 2 C (22 to 20) cuts the whole heating bill by about 10%.
+   Lighting 5 kWh a day with old bulbs. LED bulbs use 80% less (x0.2). Switching off in empty rooms halves it.
+   Standby: TV and chargers left plugged in = 0.9 kWh a day. Unplugging makes it 0.
+   Fridge 1.5 and TV/laptop use 1.0 kWh a day stay the same. Hot water: showers 3.0 (5 min instead of 10 min = 1.5),
+     other hot water and tank losses 1.0. Laundry: motor 0.4 plus water heating 1.2 (cold wash = 0 for the heating part).
+   Car: 12 km a day at about 0.77 kWh of gasoline energy per km (about 8 L/100 km) = 9.2 kWh. Walk, bike or bus = 0 here.
+   Cost = kWh x 30 days x $0.20 (rounded teaching number; gas and gasoline really cost less per kWh).
+   CO2 index: gas 0.2, Alberta grid electricity 0.5, gasoline 0.25 kg CO2 per kWh (rounded), shown as 100 for the wasteful home.
+   Detective extras add to the meter until found: open window with heater 6, fridge door open 2, light in empty room 0.8,
+     TV on standby 0.5, dripping hot tap 1.2, no door seal 3 kWh a day. Stars: below 24 = 3, below 32 = 2, below 42 = 1. */
+const U=[
+ {id:'led',lab:'LED bulbs',txt:'LED bulbs make the same light with about 80% less energy. Old bulbs turn most of their energy into heat.'},
+ {id:'off',lab:'Lights off',txt:'Lights off in empty rooms. A light that is off uses no energy at all.'},
+ {id:'sb',lab:'Unplug TV, chargers',txt:'Plugged-in things sip energy even when they look off. Unplugging stops it.'},
+ {id:'dp',lab:'Double windows',txt:'Two panes trap a layer of air. Less heat leaks out, so the furnace works less.'},
+ {id:'ins',lab:'Attic insulation',txt:'Warm air rises. Insulation is a thick blanket on the roof, so the heat stays in.'},
+ {id:'th',lab:'Heat down 2 °',txt:'Turning the heat down 2 degrees saves about 10 percent of the heating energy. Wear a sweater!'},
+ {id:'sh',lab:'Short showers',txt:'A 5 minute shower heats half the water of a 10 minute one. The tank has less work to do.'},
+ {id:'cl',lab:'Cold laundry',txt:'Most washer energy heats the water. Cold water cleans clothes well and skips that heating.'},
+ {id:'wk',lab:'Walk, bike, bus',txt:'Driving 12 km a day burns gasoline. Walking, biking or the bus uses almost none.'}
+];
+const DET=[
+ {id:'win',x:90,y:210,r:46,e:6,name:'Open window',msg:'Open window with the heater on! The heater fights the cold air coming in. Close it.'},
+ {id:'fr',x:440,y:350,r:42,e:2,name:'Fridge open',msg:'The fridge door is open. The fridge works hard to cool the whole kitchen. Shut it.'},
+ {id:'lt',x:185,y:158,r:44,e:.8,name:'Empty room light',msg:'The light is on in an empty bedroom. Turn it off when you leave.'},
+ {id:'tv',x:258,y:352,r:40,e:.5,name:'TV standby',msg:'The red light means the TV is on standby. It still uses energy. Switch it off at the wall.'},
+ {id:'dr',x:325,y:244,r:40,e:1.2,name:'Dripping tap',msg:'A dripping hot tap wastes water and the energy used to heat it. Fix the washer.'},
+ {id:'ds',x:90,y:386,r:40,e:3,name:'No door seal',msg:'The door has no seal. Cold air gets in and heat gets out. Weatherstrip fixes it.'}
+];
+const DECOY=[
+ {x:180,y:430,r:55,msg:'That is the furnace. It is needed in winter. Our job is to make it work less.'},
+ {x:590,y:370,r:60,msg:'That is the car. It is parked, so it is not wasting energy right now.'},
+ {x:405,y:440,r:50,msg:'The washer is not running. Nothing is wasted here.'},
+ {x:160,y:375,r:50,msg:'The sofa is fine. Keep looking for wasted energy.'}
+];
+const st={},found={};let mode='imp',hintT=0,hintId=null,why=false,challengeWon=false,lastMsg='';
+U.forEach(u=>st[u.id]=false);
+function calc(){
+ const wall=.25,win=.30*(st.dp?.5:1),roof=.30*(st.ins?.4:1),air=.15;
+ const heat=28*(wall+win+roof+air)*(st.th?.9:1);
+ const light=5*(st.led?.2:1)*(st.off?.5:1),sb=st.sb?0:.9,shw=st.sh?1.5:3,lhot=st.cl?0:1.2,car=st.wk?0:9.2;
+ let gas=heat+shw+1+lhot,el=light+sb+1.5+1+.4,cr=car,xg=0,xe=0;
+ if(mode==='det'){DET.forEach(d=>{if(found[d.id])return;if(d.id==='fr'||d.id==='lt'||d.id==='tv')xe+=d.e;else xg+=d.e})}
+ const e=gas+el+cr+xg+xe,co=(gas+xg)*.2+(el+xe)*.5+cr*.25;
+ return{e,co,heat,gas:gas+xg,el:el+xe,car:cr};
+}
+const CO0=(()=>{const s=Object.assign({},st);U.forEach(u=>st[u.id]=false);const m=mode;mode='imp';const c=calc().co;mode=m;Object.assign(st,s);return c})();
+let disp={e:51.2,c:307,o:100},tgt=null;
+// ---------- UI ----------
+const grid=$('grid');
+function buildGrid(){
+ grid.innerHTML='';
+ if(mode==='imp'){U.forEach(u=>{const b=document.createElement('button');b.type='button';b.textContent=u.lab;b.dataset.id=u.id;b.setAttribute('aria-pressed',st[u.id]);b.setAttribute('aria-label',u.lab+(st[u.id]?' (done)':''));b.onclick=()=>toggle(u.id);grid.appendChild(b)});grid.setAttribute('aria-label','Home upgrades')}
+ else{grid.setAttribute('aria-label','Hidden wasters');DET.forEach(d=>{const t=document.createElement('div');t.className='tile'+(found[d.id]?' on':'');t.textContent=found[d.id]?d.name:'?';grid.appendChild(t)});
+  const h=document.createElement('button');h.type='button';h.textContent='Hint';h.onclick=hint;grid.appendChild(h);
+  const n=document.createElement('button');n.type='button';n.textContent='Tap the picture';n.disabled=true;n.style.opacity=.6;grid.appendChild(n)}
+}
+function refreshUI(){
+ const n=U.filter(u=>st[u.id]).length,f=DET.filter(d=>found[d.id]).length;
+ $('cntL').textContent=mode==='imp'?n+' of 9 upgrades':f+' of 6 found';
+ $('mImp').setAttribute('aria-pressed',mode==='imp');$('mDet').setAttribute('aria-pressed',mode==='det');
+ grid.querySelectorAll('button[data-id]').forEach(b=>{b.setAttribute('aria-pressed',st[b.dataset.id]);b.setAttribute('aria-label',b.textContent+(st[b.dataset.id]?' (done)':''))});
+ if(mode==='det')buildGrid();
+ stars();
+ cv.className=mode==='det'?'det':'';
+}
+function stars(){const e=calc().e,s=mode==='imp'?(e<24?3:e<32?2:e<42?1:0):null;
+ $('hStars').textContent=s===null?'Found '+DET.filter(d=>found[d.id]).length+' of 6':'Below 24: '+'★'.repeat(s)+'☆'.repeat(3-s);
+ $('hStars').setAttribute('aria-hidden','true')}
+function say(t,good){const s=$('st');s.textContent=t;s.className='status'+(good?' good':'')}
+function toggle(id){
+ const before=calc().e;st[id]=!st[id];const after=calc().e,d=Math.abs(before-after),u=U.find(x=>x.id===id);
+ let t;
+ if(st[id])t=u.txt+' You save '+d.toFixed(1)+' kWh a day.';else t='Back to the old way. Energy goes up '+d.toFixed(1)+' kWh a day.';
+ refreshUI();
+ const e=calc().e;
+ if(mode==='imp'&&e<24&&st[id]){challengeWon=true;t='Challenge complete! Below 24 kWh a day. '+(U.every(x=>st[x.id])?'Every upgrade is on.':'Great work.');say(t,true)}else say(t,false);
+}
+function reset(){U.forEach(u=>st[u.id]=false);DET.forEach(d=>found[d.id]=false);challengeWon=false;buildGrid();refreshUI();say(mode==='imp'?'Back to the wasteful home. It is -20 °C outside. Tap an upgrade to start saving.':'Detective mode. Tap the picture to find 6 hidden energy wasters.')}
+function setMode(m){mode=m;buildGrid();refreshUI();say(m==='imp'?'Improve mode. Each upgrade makes the meter drop.':'Detective mode. Tap the picture to find 6 hidden energy wasters.')}
+$('mImp').onclick=()=>setMode('imp');$('mDet').onclick=()=>setMode('det');$('bReset').onclick=reset;
+$('bWhy').onclick=()=>{why=true;$('why').classList.add('open');$('whyX').focus()};
+function closeWhy(){why=false;$('why').classList.remove('open');$('bWhy').focus()}
+$('whyX').onclick=closeWhy;addEventListener('keydown',e=>{if(e.key==='Escape'&&why)closeWhy()});
+function hint(){const d=DET.find(x=>!found[x.id]);if(!d){say('You found them all!',true);return}hintId=d.id;hintT=3;say('Hint: look near the '+({win:'bedroom window',fr:'kitchen',lt:'top left bedroom',tv:'living room',dr:'bathroom',ds:'front door'})[d.id]+'.')}
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,SC=1,OX=0,OY=0;const WW=740,WH=500;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);SC=Math.min(Wd/WW,Ht/WH);OX=(Wd-WW*SC)/2;OY=Ht-WH*SC}
+addEventListener('resize',size);
+cv.addEventListener('click',e=>{
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-OX)/SC,y=(e.clientY-r.top-OY)/SC;
+ if(mode==='det'){
+  let best=null,bd=1e9;DET.forEach(d=>{if(found[d.id])return;const q=Math.hypot(x-d.x,y-d.y);if(q<d.r&&q<bd){bd=q;best=d}});
+  if(best){found[best.id]=true;buildGrid();refreshUI();const n=DET.filter(d=>found[d.id]).length;say('Found! '+best.msg+' Saves '+best.e+' kWh a day. ('+n+' of 6)'+(n===6?' You found them all, great detective!':''),n===6)}
+  else{const dc=DECOY.find(d=>Math.hypot(x-d.x,y-d.y)<d.r);say(dc?dc.msg:'Nothing wasted there. Keep looking.')}
+  return}
+ const zone=[[x<100&&y>285&&y<345&&x>40,'dp'],[x>85&&x<480&&y<160&&y>40&&y<150,'ins'],[x>480&&y>300&&y<400,'wk'],[x>200&&x<280&&y>320&&y<400&&false,'sb'],[x>350&&x<450&&y>405&&y<470,'cl']].find(z=>z[0]);
+ if(zone)toggle(zone[1]);
+});
+// ---------- particles ----------
+const parts=[],flakes=[...Array(55)].map((_,i)=>({x:(i*97)%WW,y:(i*53)%WH,s:.6+((i*7)%10)/10,v:18+((i*11)%10)*3}));
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const SRC=[
+ {k:'roof',rate:5},{k:'wall',rate:4},{k:'win',rate:5},{k:'door',rate:2.5}
+];
+function emit(k,F,scale){
+ if(parts.length>150)return;
+ let x,y,nx,ny;
+ if(k==='roof'){const l=rnd()<.5;const t=.1+rnd()*.8;if(l){x=90+180*t;y=150-100*t;nx=-.485;ny=-.874}else{x=270+200*t;y=50+100*t;nx=.447;ny=-.894}}
+ else if(k==='wall'){const lowerL=rnd();if(lowerL<.4){x=90;y=150+rnd()*30;if(y>180)y=150+rnd()*30;nx=-1;ny=0}else if(lowerL<.55){x=90;y=240+rnd()*30;nx=-1;ny=0}else if(lowerL<.75){x=90;y=275+rnd()*18;nx=-1;ny=0}else{x=470;y=150+rnd()*30;nx=1;ny=0}}
+ else if(k==='win'){const w=[[90,185,235,-1],[90,295,335,-1],[470,185,225,1]][Math.floor(rnd()*3)];x=w[0];y=w[1]+rnd()*(w[2]-w[1]);nx=w[3];ny=0}
+ else{x=90;y=342+rnd()*56;nx=-1;ny=0}
+ parts.push({x,y,nx,ny,t:0,l:1.7,ph:rnd()*6,sc:scale});
+}
+let acc={roof:0,wall:0,win:0,door:0};
+function simParticles(dt){
+ const th=st.th?.9:1,F={roof:(st.ins?.4:1)*th,wall:th,win:(st.dp?.5:1)*th,door:th*(mode==='det'&&!found.ds?1.8:1)};
+ SRC.forEach(s=>{
+  let f=F[s.k];if(s.k==='win'&&mode==='det'&&!found.win)f*=2.5;
+  acc[s.k]+=s.rate*f*dt;
+  while(acc[s.k]>=1){acc[s.k]-=1;emit(s.k,f,.6+.5*Math.min(1.3,f))}
+  if(acc[s.k]>5)acc[s.k]=0;
+ });
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.l)parts.splice(i,1)}
+}
+// ---------- drawing ----------
+let T=0;
+function pal(){const d=document.documentElement.classList.contains('dark');return d?{
+ s1:'#0b1d38',s2:'#1d3a5e',hill:'#1f2f45',snow:'#cfd9e6',earth:'#3a2d24',room:'#3d4258',room2:'#454b66',line:'#d8c9ae',ink:'#e8e0cf',roofc:'#5b6477',dark:true,lab:'rgba(255,255,255,.75)'
+ }:{s1:'#8cc3f0',s2:'#e4f2ff',hill:'#b9d0e6',snow:'#f8fbff',earth:'#8a6a4f',room:'#fdf3dc',room2:'#f6e7c6',line:'#5b4636',ink:'#3b3027',roofc:'#a85c4a',dark:false,lab:'rgba(60,45,30,.75)'}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function bulb(x,y,on,led,P){
+ ctx.strokeStyle=P.line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-10);ctx.lineTo(x,y);ctx.stroke();
+ ctx.fillStyle=on?(led?'#ffffff':'#fde047'):'#9ca3af';ctx.strokeStyle=on?(led?'#e2e8f0':'#d97706'):'#64748b';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.arc(x,y+6,led?5.5:7,0,7);ctx.fill();ctx.stroke();
+ if(led&&on){ctx.fillStyle='#d1d5db';ctx.fillRect(x-4,y-3,8,3)}
+}
+function glow(rx,ry,rw,rh,x,y,on,led){
+ ctx.save();ctx.beginPath();ctx.rect(rx,ry,rw,rh);ctx.clip();
+ if(on){const R=led?55:95,g=ctx.createRadialGradient(x,y+6,2,x,y+6,R);g.addColorStop(0,led?'rgba(255,255,235,.45)':'rgba(255,190,60,.65)');g.addColorStop(1,'rgba(255,190,60,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh)}
+ else{ctx.fillStyle='rgba(10,20,50,.26)';ctx.fillRect(rx,ry,rw,rh)}
+ ctx.restore();
+}
+function heatArrow(p,P){
+ const a=Math.sin(Math.PI*p.t/p.l);if(a<=0)return;
+ const sp=46,s=p.t*sp,L=20*p.sc,n=7;ctx.strokeStyle='#dc2626';ctx.globalAlpha=Math.min(1,a*1.3);ctx.lineWidth=2*Math.max(.8,p.sc);ctx.lineCap='round';ctx.beginPath();
+ const px=-p.ny,py=p.nx;let lx=0,ly=0;
+ for(let i=0;i<=n;i++){const d=s+L*i/n,w=Math.sin(d*.32+p.ph)*3*p.sc,x=p.x+p.nx*d+px*w,y=p.y+p.ny*d+py*w;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);lx=x;ly=y}
+ ctx.stroke();const h=4.5*p.sc;ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(lx+p.nx*h*1.4,ly+p.ny*h*1.4);ctx.lineTo(lx+px*h*.9,ly+py*h*.9);ctx.lineTo(lx-px*h*.9,ly-py*h*.9);ctx.fill();ctx.globalAlpha=1;
+}
+function draw(){
+ const d=devicePixelRatio||1,P=pal();ctx.setTransform(d,0,0,d,0,0);
+ const sky=ctx.createLinearGradient(0,0,0,Ht);sky.addColorStop(0,P.s1);sky.addColorStop(1,P.s2);ctx.fillStyle=sky;ctx.fillRect(0,0,Wd,Ht);
+ ctx.setTransform(d*SC,0,0,d*SC,d*OX,d*OY);
+ const X0=-OX/SC,X1=(Wd-OX)/SC,Y0=-OY/SC;
+ // hills
+ ctx.fillStyle=P.hill;ctx.beginPath();ctx.moveTo(X0,400);for(let x=X0;x<=X1+20;x+=20)ctx.lineTo(x,350+Math.sin(x*.012)*22+Math.sin(x*.03)*8);ctx.lineTo(X1,400);ctx.fill();
+ // ground
+ ctx.fillStyle=P.earth;ctx.fillRect(X0,400,X1-X0,WH-400+2);
+ ctx.fillStyle=P.snow;ctx.fillRect(X0,396,X1-X0,14);
+ // snow flakes
+ ctx.fillStyle=P.dark?'rgba(255,255,255,.7)':'rgba(255,255,255,.95)';
+ flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,1.6*f.s,0,7);ctx.fill()});
+ // garage
+ const gx=470,gy=290;ctx.fillStyle=P.room2;ctx.fillRect(gx,gy,230,110);
+ ctx.strokeStyle=P.line;ctx.lineWidth=5;ctx.strokeRect(gx,gy,230,110);
+ ctx.fillStyle=P.roofc;ctx.beginPath();ctx.moveTo(462,296);ctx.lineTo(462,276);ctx.lineTo(710,290);ctx.lineTo(710,300);ctx.lineTo(462,300);ctx.fill();
+ ctx.fillStyle='#f8fbff';ctx.beginPath();ctx.moveTo(466,276);ctx.lineTo(708,289);ctx.lineTo(708,284);ctx.lineTo(466,270);ctx.fill();
+ // basement
+ ctx.fillStyle=P.room;ctx.fillRect(90,400,380,70);
+ // rooms
+ const rooms=[[90,150,190,125,'Bedroom'],[280,150,190,125,'Bathroom'],[90,275,190,125,'Living room'],[280,275,190,125,'Kitchen']];
+ rooms.forEach(r=>{ctx.fillStyle=P.room;ctx.fillRect(r[0],r[1],r[2],r[3])});
+ // attic
+ ctx.fillStyle=P.dark?'#2c3045':'#efe0bd';ctx.beginPath();ctx.moveTo(90,150);ctx.lineTo(270,50);ctx.lineTo(470,150);ctx.fill();
+ // insulation
+ ctx.fillStyle=st.ins?'#f9a8d4':P.line;const ih=st.ins?16:3;
+ ctx.beginPath();ctx.moveTo(90,150);ctx.lineTo(470,150);ctx.lineTo(470,150-ih);ctx.lineTo(90,150-ih);ctx.fill();
+ if(st.ins){ctx.strokeStyle='#ec4899';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(90,150);ctx.lineTo(270,50);ctx.lineTo(470,150);ctx.stroke();
+  ctx.strokeStyle='#f9a8d4';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(100,142);ctx.lineTo(270,57);ctx.lineTo(460,142);ctx.stroke();
+  ctx.strokeStyle='#ec4899';ctx.lineWidth=1.5;ctx.beginPath();for(let x=100;x<460;x+=14){ctx.moveTo(x,148);ctx.lineTo(x+7,138)}ctx.stroke()}
+ // lights state
+ const offAll=st.off,lt=found.lt||mode!=='det';
+ const lit={bed:!offAll||(mode==='det'&&!found.lt),bath:!offAll,liv:!offAll,kit:!offAll,gar:!offAll};
+ const led=st.led;
+ // bedroom
+ glow(90,150,190,125,185,152,lit.bed,led);
+ ctx.fillStyle='#b4533c';ctx.fillRect(112,252,100,23);ctx.fillStyle='#fff';ctx.fillRect(112,244,100,10);ctx.fillStyle='#93c5fd';ctx.fillRect(112,244,24,10);
+ ctx.fillStyle=P.line;ctx.fillRect(108,240,5,35);
+ // desk + laptop
+ ctx.fillStyle='#8b6b4a';ctx.fillRect(228,262,46,5);ctx.fillRect(232,267,4,8);ctx.fillRect(266,267,4,8);
+ ctx.fillStyle='#475569';ctx.fillRect(240,250,22,12);ctx.fillStyle='#bae6fd';ctx.fillRect(242,252,18,8);ctx.fillStyle='#64748b';ctx.fillRect(237,261,28,2);
+ // chargers
+ ctx.fillStyle='#e5e7eb';ctx.fillRect(266,256,7,6);
+ if(!st.sb){ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(269,262);ctx.lineTo(269,272);ctx.stroke();const g=.5+.5*Math.sin(T*3);ctx.fillStyle='rgba(34,197,94,'+(.5+.5*g)+')';ctx.beginPath();ctx.arc(269,259,1.8,0,7);ctx.fill()}
+ else{ctx.fillStyle='#e5e7eb';ctx.fillRect(278,256,7,6)}
+ bulb(185,152,lit.bed,led,P);
+ // bathroom
+ glow(280,150,190,125,340,152,lit.bath,led);
+ ctx.fillStyle='#e5e7eb';ctx.strokeStyle=P.line;ctx.lineWidth=2;ctx.fillRect(392,160,52,115);ctx.strokeRect(392,160,52,115);
+ ctx.fillStyle='rgba(125,200,235,.25)';ctx.fillRect(394,162,48,111);
+ ctx.strokeStyle='#64748b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(424,175);ctx.lineTo(412,175);ctx.lineTo(412,182);ctx.stroke();
+ // shower drops
+ const nd=st.sh?3:7;ctx.fillStyle='#0284c7';for(let i=0;i<nd;i++){const ph=(T*1.6+i*.37)%1;ctx.fillRect(410+((i*5)%9),184+ph*84,1.6,5)}
+ if(!st.sh){ctx.fillStyle='rgba(180,200,220,.5)';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(425+Math.sin(T*1.5+i)*9,168-((T*10+i*8)%20),6,0,7);ctx.fill()}}
+ ctx.fillStyle='#e5e7eb';ctx.fillRect(298,252,56,6);ctx.fillRect(310,258,32,17);ctx.strokeStyle=P.line;ctx.lineWidth=1.5;ctx.strokeRect(298,252,56,6);
+ ctx.strokeStyle='#64748b';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(325,252);ctx.lineTo(325,242);ctx.lineTo(333,242);ctx.stroke();
+ bulb(340,152,lit.bath,led,P);
+ // living
+ glow(90,275,190,125,185,277,lit.liv,led);
+ ctx.fillStyle='#6d5b9a';ctx.fillRect(112,360,92,40);ctx.fillRect(108,345,16,55);ctx.fillStyle='#8573b5';ctx.fillRect(126,350,76,14);
+ ctx.fillStyle='#374151';ctx.fillRect(230,332,38,28);ctx.fillStyle='#0f172a';ctx.fillRect(233,335,32,22);ctx.fillStyle='#8b6b4a';ctx.fillRect(232,360,34,40);
+ const tvOn=!st.sb||(mode==='det'&&!found.tv);
+ if(tvOn){const g=.55+.45*Math.sin(T*4);ctx.fillStyle='rgba(239,68,68,'+g+')';ctx.beginPath();ctx.arc(262,352,2.4,0,7);ctx.fill();ctx.strokeStyle='rgba(239,68,68,'+g*.5+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(262,352,4+g*3,0,7);ctx.stroke()}
+ // kid
+ ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(150,342,6,0,7);ctx.fill();ctx.fillStyle='#ef4444';ctx.fillRect(145,348,10,14);
+ // thermostat
+ ctx.fillStyle='#e5e7eb';ctx.strokeStyle=P.line;ctx.lineWidth=1.5;rr(252,300,22,16,3);ctx.fill();ctx.stroke();ctx.fillStyle='#0f172a';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText(st.th?'20':'22',263,312);
+ bulb(185,277,lit.liv,led,P);
+ // kitchen
+ glow(280,275,190,125,360,277,lit.kit,led);
+ ctx.fillStyle='#8b6b4a';ctx.fillRect(292,364,112,36);ctx.fillStyle='#d1d5db';ctx.fillRect(292,360,112,5);
+ ctx.fillStyle='#cbd5e1';ctx.fillRect(420,305,42,95);ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.strokeRect(420,305,42,95);
+ if(mode==='det'&&!found.fr){ctx.fillStyle='#fef9c3';ctx.fillRect(423,308,36,89);ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.moveTo(420,305);ctx.lineTo(398,318);ctx.lineTo(398,398);ctx.lineTo(420,400);ctx.fill();
+  ctx.fillStyle='rgba(37,99,235,.6)';for(let i=0;i<4;i++){const ph=(T*.8+i*.25)%1;ctx.beginPath();ctx.arc(410+Math.sin(T*3+i)*5,388+ph*10,2.2,0,7);ctx.fill()}}
+ else{ctx.strokeStyle='#64748b';ctx.beginPath();ctx.moveTo(420,350);ctx.lineTo(462,350);ctx.stroke();ctx.fillStyle='#64748b';ctx.fillRect(425,322,3,14);ctx.fillRect(425,358,3,14)}
+ bulb(360,277,lit.kit,led,P);
+ // garage light and car
+ glow(470,290,230,110,585,292,lit.gar,led);
+ const car=!st.wk;
+ ctx.fillStyle=car?'#2563eb':'#64748b';ctx.beginPath();ctx.moveTo(495,395);ctx.lineTo(495,372);ctx.lineTo(530,366);ctx.lineTo(550,345);ctx.lineTo(610,345);ctx.lineTo(630,366);ctx.lineTo(668,372);ctx.lineTo(668,395);ctx.fill();
+ ctx.fillStyle='#bae6fd';ctx.beginPath();ctx.moveTo(540,366);ctx.lineTo(556,351);ctx.lineTo(584,351);ctx.lineTo(584,366);ctx.fill();ctx.beginPath();ctx.moveTo(592,366);ctx.lineTo(592,351);ctx.lineTo(606,351);ctx.lineTo(620,366);ctx.fill();
+ ctx.fillStyle='#111827';[[527,396],[636,396]].forEach(w=>{ctx.beginPath();ctx.arc(w[0],w[1],13,0,7);ctx.fill()});ctx.fillStyle='#9ca3af';[[527,396],[636,396]].forEach(w=>{ctx.beginPath();ctx.arc(w[0],w[1],5,0,7);ctx.fill()});
+ if(car){ctx.fillStyle=P.dark?'rgba(200,210,225,.5)':'rgba(90,100,115,.45)';for(let i=0;i<4;i++){const ph=(T*.7+i*.25)%1;ctx.beginPath();ctx.arc(486-ph*22,388-ph*18,4+ph*6,0,7);ctx.fill()}}
+ bulb(585,292,lit.gar,led,P);
+ // basement: furnace
+ const hf=calc().heat/28;
+ ctx.fillStyle='#64748b';ctx.fillRect(105,415,115,52);ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.strokeRect(105,415,115,52);
+ ctx.fillStyle='#0f172a';ctx.fillRect(118,435,40,26);
+ const fl=10+22*hf;for(let i=0;i<3;i++){const h=fl*(.7+.3*Math.sin(T*9+i*2));ctx.fillStyle=i===1?'#fbbf24':'#f97316';ctx.beginPath();ctx.moveTo(124+i*13,461);ctx.quadraticCurveTo(122+i*13,461-h*.6,128+i*13,461-h);ctx.quadraticCurveTo(134+i*13,461-h*.5,134+i*13,461);ctx.fill()}
+ ctx.strokeStyle='#94a3b8';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(190,415);ctx.lineTo(190,400);ctx.stroke();
+ // hot water tank
+ ctx.fillStyle='#e5e7eb';rr(262,410,44,58,10);ctx.fill();ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.stroke();
+ const hw=(calc().gas-calc().heat)/(3+1+1.2+1);ctx.fillStyle='rgba(239,68,68,'+(.25+.45*Math.min(1,hw))+')';rr(266,430,36,34,8);ctx.fill();
+ ctx.strokeStyle='#dc2626';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(284,410);ctx.lineTo(284,398);ctx.stroke();
+ // washer
+ ctx.fillStyle='#f1f5f9';ctx.fillRect(365,415,72,52);ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.strokeRect(365,415,72,52);
+ ctx.fillStyle=st.cl?'#38bdf8':'#ef4444';ctx.beginPath();ctx.arc(401,445,17,0,7);ctx.fill();ctx.strokeStyle='#64748b';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(401+Math.sin(T*3)*4,445+Math.cos(T*3)*4,6,0,7);ctx.fill();
+ // walls
+ ctx.strokeStyle=P.line;ctx.lineWidth=7;ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(90,470);ctx.lineTo(90,150);ctx.lineTo(270,50);ctx.lineTo(470,150);ctx.lineTo(470,470);ctx.closePath();ctx.stroke();
+ ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(90,275);ctx.lineTo(470,275);ctx.moveTo(280,150);ctx.lineTo(280,400);ctx.moveTo(90,400);ctx.lineTo(470,400);ctx.stroke();
+ ctx.strokeStyle=P.roofc;ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(80,155);ctx.lineTo(270,44);ctx.lineTo(480,155);ctx.stroke();
+ ctx.strokeStyle='#f8fbff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(86,148);ctx.lineTo(270,40);ctx.lineTo(474,148);ctx.stroke();
+ // windows
+ function win(x,y0,y1,open){const dp=st.dp;ctx.fillStyle='rgba(147,197,253,.65)';ctx.fillRect(x-6,y0,12,y1-y0);ctx.strokeStyle=dp?'#1d4ed8':'#475569';ctx.lineWidth=dp?3:1.6;ctx.strokeRect(x-6,y0,12,y1-y0);if(dp){ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke()}
+  if(open){ctx.strokeStyle='#475569';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y0+2);ctx.lineTo(x-26,y0+14);ctx.stroke()}}
+ win(90,185,235,mode==='det'&&!found.win);win(90,295,335,false);win(470,185,225,false);
+ // heater under open window
+ if(mode==='det'&&!found.win){ctx.fillStyle='#f97316';ctx.fillRect(100,255,22,20);ctx.strokeStyle='#7c2d12';ctx.lineWidth=1.5;ctx.strokeRect(100,255,22,20);ctx.strokeStyle='#fb923c';ctx.lineWidth=2;for(let i=0;i<3;i++){const y=250-((T*14+i*7)%18);ctx.beginPath();ctx.moveTo(104+i*6,y+6);ctx.quadraticCurveTo(108+i*6,y+2,104+i*6,y-2);ctx.stroke()}
+  ctx.fillStyle='rgba(37,99,235,.7)';for(let i=0;i<3;i++){const ph=(T*.9+i*.33)%1;ctx.beginPath();ctx.arc(86+ph*40,200+i*12+Math.sin(T*4+i)*3,2.5,0,7);ctx.fill()}}
+ // door
+ ctx.fillStyle='#92400e';ctx.fillRect(84,342,12,58);ctx.strokeStyle='#451a03';ctx.lineWidth=1.5;ctx.strokeRect(84,342,12,58);ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(93,372,1.8,0,7);ctx.fill();
+ if(mode==='det'&&!found.ds){ctx.fillStyle='#fde68a';ctx.fillRect(84,394,12,6);ctx.fillStyle='rgba(37,99,235,.7)';for(let i=0;i<3;i++){const ph=(T*.8+i*.33)%1;ctx.beginPath();ctx.arc(80+ph*30,392+Math.sin(T*3+i)*2,2.2,0,7);ctx.fill()}}
+ else if(mode==='det'){ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(84,342);ctx.lineTo(84,400);ctx.moveTo(96,342);ctx.lineTo(96,400);ctx.moveTo(84,342);ctx.lineTo(96,342);ctx.stroke()}
+ // dripping tap
+ if(mode==='det'&&!found.dr){const ph=(T*1.2)%1;ctx.fillStyle='#0284c7';ctx.beginPath();ctx.ellipse(333,248+ph*ph*20,2,3,0,0,7);ctx.fill();ctx.fillStyle='rgba(2,132,199,.5)';ctx.beginPath();ctx.ellipse(326,273,6+ph*3,1.8,0,0,7);ctx.fill()}
+ // walking kid
+ if(st.wk){const kx=46+Math.sin(T*.8)*18,sw=Math.sin(T*7)*5;ctx.strokeStyle=P.dark?'#e5e7eb':'#1f2937';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(kx,385);ctx.lineTo(kx,372);ctx.moveTo(kx,372);ctx.lineTo(kx-sw,362);ctx.moveTo(kx,385);ctx.lineTo(kx+sw,396);ctx.moveTo(kx,385);ctx.lineTo(kx-sw,396);ctx.stroke();ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(kx,364,5,0,7);ctx.fill();ctx.fillStyle='#16a34a';ctx.fillRect(kx-4,367,8,7)}
+ // heat arrows
+ parts.forEach(p=>heatArrow(p,P));
+ // detective found marks and hint
+ if(mode==='det'){DET.forEach(dd=>{if(found[dd.id]){ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(dd.x,dd.y,16,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(dd.x-6,dd.y);ctx.lineTo(dd.x-1,dd.y+6);ctx.lineTo(dd.x+8,dd.y-6);ctx.stroke()}});
+  if(hintT>0){const dd=DET.find(x=>x.id===hintId);if(dd&&!found[dd.id]){ctx.strokeStyle='rgba(245,158,11,'+(.5+.5*Math.sin(T*8))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(dd.x,dd.y,dd.r*.8,0,7);ctx.stroke()}}}
+ // labels in screen space
+ ctx.setTransform(d,0,0,d,0,0);ctx.font='600 10px system-ui';ctx.textAlign='left';ctx.fillStyle=P.lab;
+ const sx=x=>OX+x*SC,sy=y=>OY+y*SC;
+ rooms.forEach(r=>ctx.fillText(r[4],sx(r[0])+5,sy(r[1])+12));
+ ctx.fillText('Garage',sx(640),sy(306));ctx.fillText('Basement',sx(98),sy(412));
+ if(SC>=.45){ctx.fillStyle='#e2e8f0';ctx.fillText('Furnace',sx(112),sy(429));ctx.fillStyle=P.lab;ctx.fillText('Hot water',sx(310),sy(440));ctx.fillText('tank',sx(310),sy(451));ctx.fillText('Washer',sx(369),sy(426))}
+ ctx.font='700 11px system-ui';ctx.fillStyle=P.dark?'#e5e7eb':'#1f2937';
+ ctx.fillText(st.wk?'0 km a day':'Car: 12 km a day',sx(500),sy(338));
+}
+// ---------- loop ----------
+let last=0,raf=0;
+function frame(ts){
+ raf=0;if(document.hidden)return;
+ const dt=Math.min(.05,(ts-last)/1000||0.016);last=ts;T+=dt;
+ const c=calc(),k=Math.min(1,dt*3.2);
+ disp.e+=(c.e-disp.e)*k;disp.c+=(c.e*6-disp.c)*k;disp.o+=(c.co/CO0*100-disp.o)*k;
+ $('mE').textContent=disp.e.toFixed(1);$('mC').textContent='$'+Math.round(disp.c);$('mO').textContent=Math.round(disp.o);
+ $('bE').style.width=Math.min(100,disp.e/70*100)+'%';$('bC').style.width=Math.min(100,disp.c/420*100)+'%';$('bO').style.width=Math.min(100,disp.o/140*100)+'%';
+ flakes.forEach(f=>{f.y+=f.v*dt;f.x+=Math.sin(T+f.s*5)*8*dt;if(f.y>405){f.y=-5;f.x=(f.x*7+97)%WW}});
+ if(hintT>0)hintT-=dt;
+ simParticles(dt);draw();
+ raf=requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}});
+window.__lab={st,found,calc,toggle,get mode(){return mode},disp};
+buildGrid();refreshUI();say('Welcome to a wasteful home. It is -20 °C outside and heat is leaking out. Tap upgrades to save energy.');
+size();raf=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

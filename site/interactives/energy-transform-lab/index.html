@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Energy Transformer Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas#c{display:block;width:100%;height:100%}
+.hud{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(11,26,46,.85);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.hud span.ok{background:#166534}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:700;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 4px}
+.seg{display:grid;gap:6px;margin-top:4px}
+.seg.m3{grid-template-columns:repeat(3,1fr);margin-top:0}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg button,.row2 button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 4px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true]{color:#061428}
+.devs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;font-size:11.5px;line-height:1.1}
+.devs canvas{width:30px;height:30px;display:block}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 button{flex:1}
+.row2 select{flex:2;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;padding:0 6px;min-width:0}
+button:disabled{opacity:.45;cursor:default}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sec{margin-top:8px}
+.sec[hidden]{display:none}
+.fb{font-weight:700;color:var(--ink);font-size:14px;margin:6px 0 0;min-height:20px}
+.fb.good{color:var(--good)}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qrow label{font-weight:700;font-size:13px;display:block}
+.qrow select{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;padding:0 6px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:6px}.card{padding:7px 10px}.hide-sm{display:none}input[type=range]{margin:0}.status{font-size:14px}p{font-size:13px;margin-top:2px}.seg button,.row2 button{font-size:13px}.devs button{min-height:44px;font-size:11px}.devs canvas{width:24px;height:24px}.sec{margin-top:6px}.hud span{font-size:12px;padding:2px 7px}.fb{margin-top:4px;font-size:13px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Energy flow diagram"></canvas>
+    <div class="hud"><span id="chip1" class="ok">100 J in = 100 J out ✓</span><span id="chip2">Efficiency 5%</span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">…</p><p id="sub" class="hide-sm"></p></div>
+    <div class="card">
+      <div class="seg m3" role="group" aria-label="Lab mode"><button type="button" data-mode="dev" aria-pressed="true">Devices</button><button type="button" data-mode="chain" aria-pressed="false">Chain</button><button type="button" data-mode="quiz" aria-pressed="false">Which form?</button></div>
+      <div class="sec" id="secDev">
+        <div class="seg c4 devs" id="devs" role="group" aria-label="Choose a device"></div>
+        <div class="seg c2" id="bulbRow" role="group" aria-label="Bulb type"><button type="button" data-b="inc" aria-pressed="true">Old bulb</button><button type="button" data-b="led" aria-pressed="false">LED bulb</button></div>
+      </div>
+      <div class="sec" id="secChain" hidden>
+        <div class="seg c4" id="presets" role="group" aria-label="Example chains"><button type="button" data-p="0" aria-pressed="false">Sun toast</button><button type="button" data-p="1" aria-pressed="false">Coal plant</button><button type="button" data-p="2" aria-pressed="false">Bike light</button><button type="button" data-p="3" aria-pressed="false">Dam lamp</button></div>
+        <div class="row2"><select id="add" aria-label="Next step in the chain"></select><button type="button" id="addB">Add</button><button type="button" id="undoB">Undo</button></div>
+      </div>
+      <div class="sec" id="secQuiz" hidden>
+        <div class="qrow"><div><label for="qin">Energy IN</label><select id="qin"></select></div><div><label for="qout">Energy OUT</label><select id="qout"></select></div></div>
+        <div class="row2"><button type="button" id="qcheck">Check</button><button type="button" id="qnext">Next one</button></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+      </div>
+      <div class="sec" id="secE">
+        <label class="row" for="en">Energy in <small id="enT">100 J</small></label>
+        <input id="en" type="range" min="20" max="200" step="10" value="100">
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+// MODEL (energy accounting, not dynamics): the law of conservation of energy. Energy is never made or used up.
+// Each device changes ENERGY IN into several outputs. Each output has a fixed share (typical real-world values,
+// rounded for learning) and the shares of every device add to exactly 100%. Outputs are rounded with the
+// "largest remainder" rule so the whole numbers ALWAYS add up exactly to the energy that went in.
+// Efficiency = useful energy out / energy in. In a chain, the useful output of one step is the input of the next,
+// so useful energy shrinks at every step, and (final useful + all wasted) = energy in. Energy is measured in joules (J).
+const $=id=>document.getElementById(id);
+let redrawIcons=()=>{};
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d);redrawIcons()}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const isDark=()=>document.documentElement.classList.contains('dark');
+
+/* ---------- data ---------- */
+const FORMS={light:{n:'Light',c:'#facc15'},heat:{n:'Heat',c:'#ea580c'},motion:{n:'Motion',c:'#16a34a'},sound:{n:'Sound',c:'#9333ea'},electrical:{n:'Electrical',c:'#2563eb'},chemical:{n:'Chemical',c:'#92400e'},stored:{n:'Stored',c:'#0d9488'}};
+const ORDER=['light','heat','motion','sound','electrical','chemical','stored'];
+// out: [form, percent, useful(1/0), optional label]
+const B={
+ bulb:{n:'Old bulb',s:'Bulb',ic:'bulb',in:'electrical',out:[['light',5,1],['heat',95,0]]},
+ led:{n:'LED bulb',s:'LED',ic:'led',in:'electrical',out:[['light',40,1],['heat',60,0]]},
+ toaster:{n:'Toaster',s:'Toaster',ic:'toaster',in:'electrical',out:[['heat',90,1,'Toasting heat'],['heat',8,0,'Warm air'],['light',2,0,'Glow']]},
+ solar:{n:'Solar panel',s:'Solar',ic:'solar',in:'light',out:[['electrical',20,1],['heat',75,0],['light',5,0,'Reflected light']]},
+ wind:{n:'Wind turbine',s:'Wind',ic:'wind',in:'motion',out:[['electrical',40,1],['heat',48,0],['sound',12,0]]},
+ campfire:{n:'Campfire',s:'Fire',ic:'campfire',in:'chemical',multi:1,out:[['heat',75,1,'Warmth'],['light',10,1,'Firelight'],['heat',10,0,'Smoke heat'],['sound',5,0,'Crackle']]},
+ speaker:{n:'Speaker',s:'Speaker',ic:'speaker',in:'electrical',out:[['sound',5,1],['heat',95,0]]},
+ engine:{n:'Car engine',s:'Engine',ic:'car',in:'chemical',out:[['motion',25,1],['heat',70,0],['sound',5,0]]},
+ muscle:{n:'Muscles',s:'Muscles',ic:'muscle',in:'chemical',out:[['motion',25,1],['heat',75,0]]},
+ dynamo:{n:'Dynamo',s:'Dynamo',ic:'dynamo',in:'motion',out:[['electrical',60,1],['heat',35,0],['sound',5,0]]},
+ boiler:{n:'Boiler',s:'Boiler',ic:'boiler',in:'chemical',out:[['heat',90,1],['heat',10,0,'Chimney heat']]},
+ turbine:{n:'Steam turbine',s:'Turbine',ic:'turbine',in:'heat',out:[['motion',40,1],['heat',55,0],['sound',5,0]]},
+ generator:{n:'Generator',s:'Generator',ic:'generator',in:'motion',out:[['electrical',95,1],['heat',5,0]]},
+ dam:{n:'Dam turbine',s:'Dam',ic:'dam',in:'stored',out:[['electrical',85,1],['heat',10,0],['sound',5,0]]}
+};
+const DEVS=[
+ {id:'bulb',n:'Bulb',ic:'bulb'},{id:'toaster',n:'Toaster',ic:'toaster'},{id:'solar',n:'Solar panel',ic:'solar'},{id:'wind',n:'Wind turbine',ic:'wind'},
+ {id:'bike',n:'Bike light',ic:'bike'},{id:'campfire',n:'Campfire',ic:'campfire'},{id:'speaker',n:'Speaker',ic:'speaker'},{id:'car',n:'Car engine',ic:'car'}];
+const PRESETS=[['solar','toaster'],['boiler','turbine','generator','bulb'],['muscle','dynamo','led'],['dam','led']];
+const CHAINABLE=Object.keys(B).filter(k=>!B[k].multi);
+const SCEN=[
+ {t:'You rub your hands together fast on a cold day.',ic:'hands',i:'motion',o:'heat',w:'Rubbing is motion. Friction changes it into heat, so your hands get warm.'},
+ {t:'A plant grows taller in a sunny window.',ic:'plant',i:'light',o:'chemical',w:'Plants change light into chemical energy stored in their leaves and stems.'},
+ {t:'A battery lights a small bulb.',ic:'battery',i:'chemical',o:'light',w:'A battery stores chemical energy. The bulb changes it (through electricity) into light.'},
+ {t:'A toaster makes bread brown.',ic:'toaster',i:'electrical',o:'heat',w:'The toaster changes electrical energy into heat.'},
+ {t:'A speaker plays your favourite song.',ic:'speaker',i:'electrical',o:'sound',w:'The speaker changes electrical energy into sound.'},
+ {t:'You pull back a rubber band and let it go. It flies!',ic:'band',i:'stored',o:'motion',w:'A stretched rubber band stores energy. When it snaps back, that becomes motion.'},
+ {t:'Water falls through a dam and spins a turbine to make electricity.',ic:'dam',i:'stored',o:'electrical',w:'Water held high has stored energy. Falling, it spins the turbine, which makes electrical energy.'},
+ {t:'A campfire warms your hands.',ic:'campfire',i:'chemical',o:'heat',w:'Wood has chemical energy. Burning changes it into heat (and light).'},
+ {t:'A solar panel runs a calculator.',ic:'solar',i:'light',o:'electrical',w:'The solar panel changes light into electrical energy.'},
+ {t:'You eat lunch, then run at recess.',ic:'muscle',i:'chemical',o:'motion',w:'Food has chemical energy. Your muscles change it into motion.'},
+ {t:'A wind turbine spins in a strong wind.',ic:'wind',i:'motion',o:'electrical',w:'Moving air has motion energy. The turbine changes it into electrical energy.'}
+];
+
+/* ---------- icons (drawn in code, 40x40 box centred) ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawIcon(c,id,cx,cy,size,ink){
+ c.save();c.translate(cx,cy);c.scale(size/40,size/40);c.lineWidth=2;c.strokeStyle=ink;c.lineCap='round';c.lineJoin='round';
+ const circ=(x,y,r,f,s)=>{c.beginPath();c.arc(x,y,r,0,7);if(f){c.fillStyle=f;c.fill()}if(s!==0)c.stroke()};
+ const ln=(a,b,d,e)=>{c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()};
+ const fillp=(f)=>{c.fillStyle=f;c.fill();c.stroke()};
+ switch(id){
+ case 'bulb':circ(0,-5,11,'#facc15');c.fillStyle='#94a3b8';rr(c,-5,5,10,4,1);c.fill();c.stroke();rr(c,-4,9,8,5,2);c.fill();c.stroke();c.lineWidth=1.5;c.strokeStyle='#a16207';c.beginPath();c.moveTo(-4,0);c.lineTo(-2,-6);c.lineTo(0,0);c.lineTo(2,-6);c.lineTo(4,0);c.stroke();break;
+ case 'led':c.beginPath();c.arc(0,-3,10,Math.PI,0);c.lineTo(10,6);c.lineTo(-10,6);c.closePath();fillp('#fde047');ln(-4,6,-4,17);ln(4,6,4,14);c.strokeStyle='#f59e0b';ln(-14,-14,-11,-11);ln(0,-18,0,-15);ln(14,-14,11,-11);break;
+ case 'toaster':rr(c,-17,-2,34,20,5);fillp('#cbd5e1');c.fillStyle='#d6a56b';rr(c,-11,-12,9,11,2);c.fill();c.stroke();rr(c,2,-12,9,11,2);c.fill();c.stroke();ln(-12,4,12,4);ln(15,6,15,11);break;
+ case 'solar':c.beginPath();c.moveTo(-15,15);c.lineTo(-7,-5);c.lineTo(17,-5);c.lineTo(9,15);c.closePath();fillp('#1d4ed8');c.strokeStyle='#bfdbfe';c.lineWidth=1;ln(-11,5,13,5);ln(-1,-5,-3,15);ln(8,-5,4,15);circ(-11,-12,5,'#facc15');break;
+ case 'wind':c.lineWidth=3;ln(0,0,0,18);c.lineWidth=2;for(let a=0;a<3;a++){c.save();c.translate(0,-3);c.rotate(a*2.094+0.3);c.beginPath();c.moveTo(0,0);c.lineTo(-3,-15);c.lineTo(3,-15);c.closePath();c.fillStyle='#f8fafc';c.fill();c.stroke();c.restore()}circ(0,-3,2.5,'#475569');break;
+ case 'bike':c.beginPath();c.arc(-12,8,7,0,7);c.stroke();c.beginPath();c.arc(12,8,7,0,7);c.stroke();c.beginPath();c.moveTo(-12,8);c.lineTo(-3,-3);c.lineTo(8,-3);c.lineTo(12,8);c.moveTo(-12,8);c.lineTo(0,8);c.lineTo(8,-3);c.moveTo(8,-3);c.lineTo(10,-9);c.lineTo(14,-9);c.stroke();circ(16,-8,3,'#facc15');break;
+ case 'campfire':c.strokeStyle='#92400e';c.lineWidth=4;ln(-14,17,12,11);ln(14,17,-12,11);c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(0,-17);c.bezierCurveTo(8,-8,13,-2,8,6);c.bezierCurveTo(5,10,-5,10,-8,6);c.bezierCurveTo(-12,-2,-2,-6,0,-17);fillp('#ea580c');c.beginPath();c.moveTo(0,-4);c.bezierCurveTo(4,0,5,3,3,6);c.bezierCurveTo(1,8,-3,8,-4,5);c.bezierCurveTo(-5,2,-1,0,0,-4);c.fillStyle='#facc15';c.fill();break;
+ case 'speaker':rr(c,-12,-16,24,32,4);fillp('#64748b');circ(0,6,7,'#cbd5e1');circ(0,6,3,'#334155',0);circ(0,-8,3.5,'#cbd5e1');break;
+ case 'car':rr(c,-17,0,34,10,4);fillp('#2563eb');c.beginPath();c.moveTo(-9,0);c.lineTo(-5,-9);c.lineTo(7,-9);c.lineTo(12,0);c.closePath();fillp('#93c5fd');circ(-9,11,4.5,'#334155');circ(9,11,4.5,'#334155');break;
+ case 'boiler':rr(c,6,-17,6,12,1);fillp('#64748b');rr(c,-15,-6,30,23,3);fillp('#78350f');circ(0,9,6,'#ea580c',0);circ(0,10,3,'#facc15',0);break;
+ case 'turbine':for(let a=0;a<4;a++){c.save();c.rotate(a*1.5708+0.4);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(10,-6,15,-14);c.quadraticCurveTo(2,-12,0,0);c.fillStyle='#22c55e';c.fill();c.stroke();c.restore()}circ(0,0,3,'#475569');break;
+ case 'generator':circ(0,0,15,'#2563eb');c.beginPath();c.moveTo(3,-10);c.lineTo(-5,2);c.lineTo(0,2);c.lineTo(-3,10);c.lineTo(6,-3);c.lineTo(1,-3);c.closePath();c.fillStyle='#facc15';c.fill();c.lineWidth=1;c.stroke();break;
+ case 'muscle':circ(3,-13,4.5,'#f5c9a0');c.lineWidth=3;ln(3,-8,0,3);ln(3,-5,-8,-1);ln(3,-5,11,-2);ln(0,3,-8,14);ln(0,3,8,9);ln(8,9,6,17);break;
+ case 'dynamo':circ(-8,3,12,null);rr(c,6,-5,13,12,3);fillp('#2563eb');ln(6,1,4,1);break;
+ case 'dam':c.fillStyle='#14b8a6';c.fillRect(-19,-8,15,24);c.beginPath();c.moveTo(-4,-14);c.lineTo(8,-14);c.lineTo(12,16);c.lineTo(-4,16);c.closePath();fillp('#94a3b8');c.strokeStyle='#0d9488';c.lineWidth=2.5;ln(14,2,16,16);ln(18,2,19,16);break;
+ case 'hands':c.save();c.rotate(-0.45);c.beginPath();c.ellipse(-5,2,7,13,0,0,7);fillp('#f5c9a0');c.restore();c.save();c.rotate(0.45);c.beginPath();c.ellipse(5,2,7,13,0,0,7);fillp('#f5c9a0');c.restore();c.strokeStyle='#ea580c';c.lineWidth=2;ln(-3,-14,-3,-18);ln(3,-14,3,-18);ln(9,-10,12,-14);break;
+ case 'plant':c.beginPath();c.moveTo(-8,6);c.lineTo(8,6);c.lineTo(6,17);c.lineTo(-6,17);c.closePath();fillp('#c2410c');c.strokeStyle='#15803d';c.lineWidth=2.5;ln(0,6,0,-8);c.strokeStyle=ink;c.lineWidth=1.5;c.save();c.translate(-1,0);c.rotate(-0.5);c.beginPath();c.ellipse(-6,0,7,3.5,0,0,7);fillp('#22c55e');c.restore();c.save();c.translate(1,-7);c.rotate(0.5);c.beginPath();c.ellipse(6,0,7,3.5,0,0,7);fillp('#22c55e');c.restore();circ(14,-14,4,'#facc15');break;
+ case 'battery':rr(c,-10,-11,20,28,3);fillp('#334155');rr(c,-4,-16,8,5,1);c.fillStyle='#94a3b8';c.fill();c.stroke();c.strokeStyle='#facc15';c.lineWidth=2.5;ln(-4,-2,4,-2);ln(0,-6,0,2);ln(-4,9,4,9);break;
+ case 'band':c.strokeStyle='#92400e';c.lineWidth=3.5;ln(0,17,0,3);ln(0,3,-10,-12);ln(0,3,10,-12);c.strokeStyle='#0d9488';c.lineWidth=2.5;c.beginPath();c.moveTo(-10,-12);c.quadraticCurveTo(0,10,10,-12);c.stroke();circ(0,6,3.5,'#facc15');break;
+ }
+ c.restore()}
+
+/* ---------- state + physics ---------- */
+let mode='dev',dev='bulb',bulbT='inc',E=100,chain=[...PRESETS[2]];
+let qOrder=[],qi=0,qSolved=false,qTries=0,qRight=0,qDone=0;
+function alloc(fr,total){const ex=fr.map(f=>f*total/100),fl=ex.map(Math.floor);let rem=total-fl.reduce((a,b)=>a+b,0);const ord=ex.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);for(let k=0;k<ord.length&&rem>0;k++,rem--)fl[ord[k][1]]++;return fl}
+function stagesFor(){if(mode==='chain')return chain;if(dev==='bulb')return[bulbT==='led'?'led':'bulb'];if(dev==='bike')return['muscle','dynamo','led'];if(dev==='car')return['engine'];return[dev]}
+function simulate(ids,en){let inE=en;return ids.map(id=>{const b=B[id],al=alloc(b.out.map(o=>o[1]),inE);const outs=b.out.map((o,j)=>({form:o[0],e:al[j],useful:!!o[2],label:o[3]||FORMS[o[0]].n}));const r={id,b,inE,outs};const u=outs.find(o=>o.useful);inE=u?u.e:0;return r})}
+function totals(res){if(!res.length)return{useful:0,waste:0,out:0};const last=res[res.length-1];const useful=last.outs.filter(o=>o.useful).reduce((a,o)=>a+o.e,0);let waste=0;res.forEach(r=>r.outs.forEach(o=>{if(!o.useful)waste+=o.e}));return{useful,waste,out:useful+waste}}
+
+/* ---------- canvas ---------- */
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.round(Wd*d);cv.height=Math.round(Ht*d);ctx.setTransform(d,0,0,d,0,0);build()}
+let rib=[],cards=[],labels=[],msg='',legend=null;
+function legendLayout(){ctx.font='700 11px system-ui,sans-serif';let x=8,row=0;const items=[];ORDER.forEach(k=>{const w=ctx.measureText(FORMS[k].n).width+22;if(x+w>Wd-4&&x>8){row++;x=8}items.push({k,x,row});x+=w});return{items,rows:row+1,h:(row+1)*15+7}}
+function sample(fn,n){const p=[];for(let i=0;i<=n;i++)p.push(fn(i/n));return p}
+function mkRib(pts,t,form,col){let len=0;const seg=[0];for(let i=1;i<pts.length;i++){len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(len)}
+ const nrm=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]});
+ const n=Math.max(3,Math.min(150,Math.round(len*t/110)));const ps=[];for(let i=0;i<n;i++)ps.push({s:i/n+Math.random()*.2/n,o:(Math.random()-.5)*.8});
+ return{pts,seg,len,t,nrm,form,col:col||FORMS[form].c,ps}}
+function pointAt(r,s){const L=s*r.len;let i=1;while(i<r.seg.length-1&&r.seg[i]<L)i++;const a=r.seg[i-1],b=r.seg[i],f=b>a?(L-a)/(b-a):0;const p0=r.pts[i-1],p1=r.pts[i],n0=r.nrm[i-1],n1=r.nrm[i];return[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f,n0[0]+(n1[0]-n0[0])*f,n0[1]+(n1[1]-n0[1])*f]}
+function straight(x1,x2,y,t,form,col){return mkRib([[x1,y],[x2,y]],t,form,col)}
+function elbow(x0,y0,ex,ey,t,form){const dx=ex-x0,dy=ey-y0;return mkRib(sample(u=>{const a=(1-u)**3,b=3*(1-u)**2*u,c=3*(1-u)*u*u,d=u**3;const x=a*x0+b*(x0+dx*.65)+c*ex+d*ex,y=a*y0+b*y0+c*(y0+dy*.45)+d*ey;return[x,y]},26),t,form)}
+
+function tryLayout(res,level,kf,kBase,legH,xt){xt=xt||{a:0,g:0};
+ const W=Wd,H=Ht,n=res.length,cfg=[{bw:76,mh:64,ic:30,nm:1,lab:2},{bw:58,mh:58,ic:26,nm:2,lab:1},{bw:34,mh:44,ic:20,nm:0,lab:0}][level];
+ const k=kBase*kf,th=e=>e>0?Math.max(2,k*e):0;
+ const lblT=(o)=>cfg.lab===2?`${o.label} ${o.e} J`:cfg.lab===1?`${FORMS[o.form].n} ${o.e}`:`${o.e}`;
+ ctx.font='600 11px system-ui,sans-serif';
+ const topPad=46,bandMax=k*200;
+ const yc=topPad+Math.max(bandMax,cfg.mh-14)/2+8;
+ let maxL=0;res.forEach(r=>maxL=Math.max(maxL,r.outs.filter(o=>!o.useful).length));
+ const lblZone=14+maxL*13+3,yEnd=H-legH-lblZone;
+ if(yEnd<yc+Math.max(bandMax,cfg.mh-14)/2+(level===2?16:24))return null;
+ // input label
+ const e0=res[0].inE;const inTxt=cfg.lab===2?`${FORMS[B[res[0].id].in].n} ${e0} J`:cfg.lab===1?`${FORMS[B[res[0].id].in].n} ${e0}`:`${e0}`;
+ const inLen=Math.max(cfg.lab?ctx.measureText(inTxt).width+10:ctx.measureText(inTxt).width+8,level===0?44:20);
+ let x=8+inLen+xt.a;const stg=[];
+ for(let i=0;i<n;i++){const r=res[i],last=i===n-1;
+  const wastes=r.outs.filter(o=>!o.useful),uses=r.outs.filter(o=>o.useful);
+  const x0=x+cfg.bw;let cur=x0+3;const tw=wastes.map(o=>th(o.e));const ends=[];
+  for(let j=wastes.length-1;j>=0;j--){const ex=cur+tw[j]+3;ends[j]=ex;cur=ex+tw[j]/2+4}
+  const ws=cur-x0;let lw=ctx.measureText('Wasted').width;wastes.forEach(o=>{lw=Math.max(lw,ctx.measureText(lblT(o)).width+14)});
+  const colW=Math.max(ws+(level===2?4:10),lw-cfg.bw+6,i<n-1?(level===2?16:22):0,wastes.length?0:6);
+  stg.push({r,x,x0,ends,tw,wastes,uses,colW,lbl:wastes.map(lblT)});
+  x=x0+colW+(last?0:xt.g)
+ }
+ // tail: useful labels at right
+ const lastS=stg[n-1];let rl=0;ctx.font='800 11px system-ui,sans-serif';lastS.uses.forEach(o=>{rl=Math.max(rl,ctx.measureText(cfg.lab===2?`${o.label} ${o.e} J`:cfg.lab===1?`Useful ${o.e}`:`${o.e}`).width)});
+ const tailMin=level===0?34:18,endX=Math.max(lastS.x0+lastS.colW,lastS.x0+tailMin)+0;
+ const total=endX+rl+(level===2?18:24);
+ if(total>W-4)return null;
+ // spread slack: put the extra width into tail
+ return{cfg,k,th,yc,yEnd,stg,endX:Math.max(endX,W-(rl+24)-4),inTxt,inLen,lblT,total,level}}
+
+function build(){
+ rib=[];cards=[];labels=[];msg='';legend=legendLayout();const legH=legend.h;
+ if(mode==='quiz'){buildQuiz(legH);return}
+ const ids=stagesFor();
+ if(!ids.length){msg='Pick a first step for your chain.';cv.setAttribute('aria-label','Empty energy chain');return}
+ const res=simulate(ids,E),W=Wd,H=Ht;
+ const kBase=Math.min(120,H*.3,W*.28)/200;let L=null;
+ outer:for(let lv=0;lv<3;lv++){let kf=1;for(let it=0;it<14;it++,kf*=.88){L=tryLayout(res,lv,kf,kBase,legH);if(L)break outer}}
+ if(L&&L.level===0){const sl=W-4-L.total,n=res.length;const xt={a:Math.min(sl*.25,140),g:n>1?Math.min(sl*.5/(n-1),110):0};L=tryLayout(res,0,L.k/kBase,kBase,legH,xt)||L}
+ if(!L){L=tryLayout(res,2,.12,kBase,legH)||tryLayout(res,2,.05,kBase,legH)}
+ if(!L){msg='Make the window a little bigger.';return}
+ const {cfg,th,yc,yEnd,stg,endX,lblT}=L,lvl=cfg.nm===1&&cfg.lab===2?0:cfg.lab===1?1:2;
+ const fF=(n)=>n;
+ // input band
+ const first=stg[0],tin=th(res[0].inE);
+ rib.push(straight(8,first.x+4,yc,tin,B[res[0].id].in));
+ labels.push({x:8,y:yc-Math.max(tin,6)/2-6,t:L.inTxt,col:FORMS[B[res[0].id].in].c,b:1});
+ stg.forEach((s,i)=>{const r=s.r,last=i===stg.length-1;
+  const tU=r.outs.filter(o=>o.useful).map(o=>th(o.e));const prim=tU[0]||0;
+  // stack: useful first, then wastes
+  let top=yc-prim/2;const tin2=th(r.inE);
+  const stackH=r.outs.reduce((a,o)=>a+th(o.e),0);
+  let uy=top;const useY=[];s.uses.forEach((o,j)=>{useY.push(uy+tU[j]/2);uy+=tU[j]});
+  let wy=uy;s.wastes.forEach((o,j)=>{const t=s.tw[j],yS=wy+t/2;wy+=t;rib.push(elbow(s.x0-2,yS,s.ends[j],yEnd,t,o.form))});
+  // useful bands
+  s.uses.forEach((o,j)=>{const x2=last?endX:stg[i+1].x+4;rib.push(straight(s.x0-2,x2,useY[j],tU[j],o.form))});
+  const cTop=Math.min(yc-tin2/2,top)-6,cBot=Math.max(yc+tin2/2,top+stackH)+6;let h=cBot-cTop;const mid=(cTop+cBot)/2;h=Math.max(h,cfg.mh);
+  cards.push({x:s.x,y:mid-h/2,w:cfg.bw,h,id:r.id,ic:cfg.ic,nm:cfg.nm,mid});
+  // waste labels
+  const lx=s.x+2;labels.push({x:lx,y:yEnd+11,t:'Wasted',col:null,m:1,sm:1});
+  s.wastes.forEach((o,j)=>{labels.push({x:lx,y:yEnd+11+13*(j+1),t:s.lbl[j],col:FORMS[o.form].c,dot:1})});
+  // useful labels
+  if(last){const arr=[];s.uses.forEach((o,j)=>arr.push({y:useY[j],o}));let py=-99;arr.forEach(a=>{let y=Math.max(a.y,py+14);py=y;labels.push({x:endX+6,y:y+4,t:cfg.lab===2?`${a.o.label} ${a.o.e} J`:cfg.lab===1?`Useful ${a.o.e}`:`${a.o.e}`,col:FORMS[a.o.form].c,b:1,dot:1})})}
+  else{const nx=stg[i+1].x,gap=nx-s.x0;ctx.font='800 11px system-ui,sans-serif';const full=`${FORMS[s.uses[0].form].n} ${s.uses[0].e}`,num=`${s.uses[0].e}`;const tx=ctx.measureText(full).width+6<gap?full:ctx.measureText(num).width+4<gap?num:'';if(tx)labels.push({x:s.x0+gap/2,y:yc-prim/2-5,t:tx,col:FORMS[s.uses[0].form].c,b:1,c:1})}
+ });
+ const tt=totals(res);cv.setAttribute('aria-label',`Energy flow. ${E} J in. ${tt.useful} J useful out. ${tt.waste} J wasted. ${res.map(r=>B[r.id].n).join(', then ')}.`);
+}
+function buildQuiz(legH){
+ const q=SCEN[qOrder[qi]],W=Wd,H=Ht;const t=Math.min(46,H*.12);const yc=Math.max(H*.4,70);const cs=Math.min(112,H*.36,W*.3);
+ const cx=W/2,l=cx-cs/2,r=cx+cs/2;
+ const cI=qSolved?FORMS[q.i].c:'#94a3b8',cO=qSolved?FORMS[q.o].c:'#94a3b8';
+ const a=mkRib([[8,yc],[l+4,yc]],t,q.i,cI),b=mkRib([[r-4,yc],[W-8,yc]],t,q.o,cO);rib.push(a,b);
+ cards.push({x:l,y:yc-cs/2,w:cs,h:cs,id:q.ic,ic:cs*.55,nm:0,mid:yc,big:1});
+ labels.push({x:8,y:yc-t/2-6,t:qSolved?`IN: ${FORMS[q.i].n}`:'IN: ?',col:cI,b:1});
+ labels.push({x:W-8,y:yc-t/2-6,t:qSolved?`OUT: ${FORMS[q.o].n}`:'OUT: ?',col:cO,b:1,r:1});
+ cv.setAttribute('aria-label','Mystery energy change: '+q.t);
+}
+
+function draw(dt){
+ const dark=isDark(),W=Wd,H=Ht;ctx.fillStyle=dark?'#0f1a2e':'#eef3fa';ctx.fillRect(0,0,W,H);
+ const ink=dark?'#e8eef8':'#0f1f33',mut=dark?'#a6b4c8':'#4b5d73',edge=dark?'rgba(255,255,255,.35)':'rgba(15,31,51,.35)';
+ if(msg){ctx.fillStyle=mut;ctx.font='700 15px system-ui';ctx.textAlign='center';ctx.fillText(msg,W/2,H/2);ctx.textAlign='left'}
+ // ribbons
+ rib.forEach(r=>{const n=r.pts.length,h=r.t/2;ctx.beginPath();for(let i=0;i<n;i++){const p=r.pts[i],q=r.nrm[i];const x=p[0]+q[0]*h,y=p[1]+q[1]*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}for(let i=n-1;i>=0;i--){const p=r.pts[i],q=r.nrm[i];ctx.lineTo(p[0]-q[0]*h,p[1]-q[1]*h)}ctx.closePath();ctx.fillStyle=r.col;ctx.globalAlpha=.9;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.stroke()});
+ // particles
+ const sp=Math.min(70,Math.max(42,W*.09));
+ rib.forEach(r=>{const rad=Math.max(1.4,Math.min(2.6,r.t*.35));r.ps.forEach(p=>{p.s=(p.s+sp*dt/Math.max(20,r.len))%1;const q=pointAt(r,p.s);ctx.beginPath();ctx.arc(q[0]+q[2]*p.o*r.t,q[1]+q[3]*p.o*r.t,rad,0,7);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.strokeStyle='rgba(15,31,51,.55)';ctx.lineWidth=.8;ctx.stroke()})});
+ // cards
+ cards.forEach(c=>{rr(ctx,c.x,c.y,c.w,c.h,10);ctx.fillStyle=dark?'#1c2b45':'#ffffff';ctx.fill();ctx.strokeStyle=dark?'#4a6086':'#8aa0bd';ctx.lineWidth=1.6;ctx.stroke();
+  const ic=c.big?c.ic:c.ic;if(c.big)drawIcon(ctx,c.id,c.x+c.w/2,c.mid,c.ic,ink);else if(c.nm){drawIcon(ctx,c.id,c.x+c.w/2,c.mid-9,c.ic,ink);ctx.fillStyle=ink;ctx.font='700 10.5px system-ui';ctx.textAlign='center';ctx.fillText(c.nm===1?B[c.id].n:B[c.id].s,c.x+c.w/2,c.mid+c.ic/2+8,c.w-4);ctx.textAlign='left'}else drawIcon(ctx,c.id,c.x+c.w/2,c.mid,c.ic,ink)});
+ // labels
+ ctx.textBaseline='alphabetic';
+ labels.forEach(l=>{ctx.font=(l.b?'800 ':'600 ')+(l.sm?'10px':'11px')+' system-ui,sans-serif';const w=ctx.measureText(l.t).width+(l.dot?12:0);let x=l.x;if(l.c)x-=w/2;if(l.r)x-=w;
+  if(l.dot){ctx.fillStyle=l.col;ctx.fillRect(x,l.y-8,8,8);ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.strokeRect(x+.5,l.y-7.5,7,7);x+=12}
+  ctx.fillStyle=l.m?mut:ink;if(!l.dot&&l.col){ctx.fillStyle=ink}ctx.fillText(l.t,x,l.y)});
+ // legend
+ if(legend){ctx.font='700 11px system-ui,sans-serif';const y0=H-legend.h+4;legend.items.forEach(it=>{const y=y0+it.row*15+9;ctx.fillStyle=FORMS[it.k].c;ctx.fillRect(it.x,y-8,10,10);ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.strokeRect(it.x+.5,y-7.5,9,9);ctx.fillStyle=ink;ctx.fillText(FORMS[it.k].n,it.x+14,y)})}
+}
+
+/* ---------- UI ---------- */
+function ui(){
+ const ids=stagesFor();$('enT').textContent=E+' J';
+ if(mode==='quiz'){const q=SCEN[qOrder[qi]];$('st').className='status';$('st').textContent=q.t;$('sub').textContent='Pick the form of energy that goes in and the form that comes out, then press Check.';$('chip1').className='';$('chip1').textContent=`Round ${Math.min(qDone+1,SCEN.length)} of ${SCEN.length}`;$('chip2').textContent=`Right first try: ${qRight}`;return}
+ const res=simulate(ids,E),tt=totals(res),eff=E?Math.round(tt.useful/E*100):0;
+ const ok=res.length?tt.out===E:true;
+ $('chip1').className=ok?'ok':'';$('chip1').textContent=res.length?`${E} J in = ${tt.out} J out ${ok?'✓':'✗'}`:`${E} J in`;
+ let st='',sub='';const u=tt.useful,w=tt.waste;
+ if(mode==='chain'){
+  $('chip2').textContent=res.length?(innerWidth<400?`Useful left: ${u}/${E}`:`Useful left: ${u} of ${E}`):'Efficiency 0%';
+  if(!res.length){st='Add a first step to build your chain.';sub='Or press an example chain to start.'}
+  else{const last=res[res.length-1],lu=last.outs.find(o=>o.useful);st=`Useful energy left: ${u} of ${E}. Every step wastes some, so less is left at the end.`;
+   sub=`Steps: ${res.map(r=>B[r.id].n).join(' → ')}. Step ${res.length} gave ${last.inE} J in and ${lu.e} J of ${FORMS[lu.form].n.toLowerCase()} out. Efficiency of the whole chain: ${eff}%.`}
+ } else {
+  $('chip2').textContent=`Efficiency ${eff}%`;
+  const d=dev,hl=tt;const get=(f,useful)=>res[res.length-1].outs.filter(o=>o.form===f&&(useful==null||o.useful===useful)).reduce((a,o)=>a+o.e,0);
+  if(d==='bulb'&&bulbT==='inc'){st=`The old bulb turns only ${u} of ${E} J into light. The rest becomes heat, so the bulb gets hot.`;sub='Try the LED bulb to see less energy wasted as heat.'}
+  else if(d==='bulb'){st='The LED changes more electrical energy into light, so less is wasted as heat.';sub=`It turns ${u} of ${E} J into light. The old bulb would only make ${alloc([5,95],E)[0]} J.`}
+  else if(d==='toaster'){st='The toaster changes electrical energy into heat. Heat is the job, so very little is wasted.';sub=`${u} of ${E} J becomes toasting heat. A little leaks out as warm air and glow.`}
+  else if(d==='solar'){st='The panel changes light into electrical energy, but most light turns into heat or bounces away.';sub=`Only ${u} of ${E} J becomes electricity.`}
+  else if(d==='wind'){st='Moving air spins the blades to make electricity. Friction wastes some as heat and sound.';sub=`${u} of ${E} J becomes electricity.`}
+  else if(d==='bike'){st='Muscles make motion, the dynamo makes electricity, and the lamp makes light. Heat is lost at every step.';sub=`Only ${u} of ${E} J ends up as light. Look at how the band shrinks at each step.`}
+  else if(d==='campfire'){st='The fire changes chemical energy in wood into heat and light. Some heat escapes with the smoke.';sub=`${get('heat',1)} J of warmth and ${get('light',1)} J of light are useful. ${w} J is wasted.`}
+  else if(d==='speaker'){st='The speaker changes electrical energy into sound, but most becomes heat, so it feels warm.';sub=`Only ${u} of ${E} J becomes sound.`}
+  else{st='The engine changes chemical energy in fuel into motion. Most becomes heat and sound.';sub=`Only ${u} of ${E} J moves the car, so the engine gets hot and loud.`}
+ }
+ $('st').className='status';$('st').textContent=st;$('sub').textContent=sub;
+}
+function refresh(){build();ui()}
+// devices buttons
+const devBox=$('devs'),iconCvs=[];
+DEVS.forEach(d=>{const b=document.createElement('button');b.type='button';b.dataset.d=d.id;b.setAttribute('aria-pressed',String(d.id===dev));b.setAttribute('aria-label',d.n);const c=document.createElement('canvas');c.width=60;c.height=60;b.appendChild(c);const s=document.createElement('span');s.textContent=d.n;b.appendChild(s);devBox.appendChild(b);iconCvs.push([c,d.ic,b]);b.onclick=()=>{dev=d.id;devBox.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));syncUI();refresh()}});
+redrawIcons=()=>{const ink=isDark()?'#e8eef8':'#0f1f33';iconCvs.forEach(([c,ic])=>{const x=c.getContext('2d');x.clearRect(0,0,60,60);drawIcon(x,ic,30,30,52,ink)})};
+redrawIcons();
+function syncUI(){$('bulbRow').style.display=(mode==='dev'&&dev==='bulb')?'':'none';}
+document.querySelectorAll('#bulbRow button').forEach(b=>b.onclick=()=>{bulbT=b.dataset.b;document.querySelectorAll('#bulbRow button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));refresh()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('secDev').hidden=mode!=='dev';$('secChain').hidden=mode!=='chain';$('secQuiz').hidden=mode!=='quiz';$('secE').hidden=mode==='quiz';syncUI();fillAdd();if(mode==='quiz')newQ(false);refresh();requestAnimationFrame(size)});
+$('en').oninput=e=>{E=+e.target.value;refresh()};
+// chain
+function endForm(){if(!chain.length)return null;const b=B[chain[chain.length-1]];return b.out.find(o=>o[2])[0]}
+function fillAdd(){const sel=$('add'),f=endForm();sel.innerHTML='';const opts=CHAINABLE.filter(k=>(!f||B[k].in===f));opts.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=B[k].n;sel.appendChild(o)});
+ const full=chain.length>=4||!opts.length;if(full)sel.innerHTML='';$('addB').disabled=full;sel.disabled=full;if(full){const o=document.createElement('option');o.textContent=chain.length>=4?'Chain is full':'Nothing uses '+FORMS[f].n.toLowerCase()+' here';sel.appendChild(o)}
+ $('undoB').disabled=!chain.length;document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(JSON.stringify(PRESETS[+b.dataset.p])===JSON.stringify(chain))))}
+$('addB').onclick=()=>{if(chain.length<4&&$('add').value){chain.push($('add').value);fillAdd();refresh()}};
+$('undoB').onclick=()=>{chain.pop();fillAdd();refresh()};
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{chain=[...PRESETS[+b.dataset.p]];fillAdd();refresh()});
+// quiz
+['qin','qout'].forEach(id=>{const s=$(id);const o0=document.createElement('option');o0.value='';o0.textContent='Choose';s.appendChild(o0);ORDER.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FORMS[k].n;s.appendChild(o)})});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQ(adv){if(!qOrder.length||qi>=qOrder.length-1&&adv){qOrder=shuffle(SCEN.map((_,i)=>i));qi=0;if(adv){qDone=0;qRight=0}}else if(adv)qi++;qSolved=false;qTries=0;$('qin').value='';$('qout').value='';$('fb').textContent='';$('fb').className='fb';$('qcheck').disabled=false}
+$('qcheck').onclick=()=>{const q=SCEN[qOrder[qi]],i=$('qin').value,o=$('qout').value,fb=$('fb');if(qSolved)return;if(!i||!o){fb.className='fb';fb.textContent='Choose both an energy in and an energy out.';return}
+ qTries++;const ri=i===q.i,ro=o===q.o;
+ if(ri&&ro){qSolved=true;qDone++;if(qTries===1)qRight++;fb.className='fb good';fb.textContent='Yes! '+q.w}
+ else if(qTries>=2){qSolved=true;qDone++;fb.className='fb';fb.textContent=`The answer: ${FORMS[q.i].n} in, ${FORMS[q.o].n} out. ${q.w}`}
+ else{fb.className='fb';fb.textContent=ri?'Energy IN is right. Look again at what comes OUT.':ro?'Energy OUT is right. Look again at what goes IN.':'Not quite. What does it start with? What do you feel, see or hear at the end?'}
+ build();ui()};
+$('qnext').onclick=()=>{if(!qSolved)qDone++;newQ(true);build();ui()};
+$('add').addEventListener('change',()=>{});
+
+/* ---------- loop ---------- */
+let last=performance.now(),raf=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;draw(dt);raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}});
+addEventListener('resize',size);
+qOrder=shuffle(SCEN.map((_,i)=>i));
+syncUI();fillAdd();size();ui();raf=requestAnimationFrame(loop);
+window.__lab={get state(){return{mode,dev,E,chain,res:simulate(stagesFor(),E)}},simulate,totals,B,setE:v=>{E=v;$('en').value=v;refresh()},setMode:m=>document.querySelector('[data-mode='+m+']').click()};
+})();
+</script>
+</body>
+</html>
