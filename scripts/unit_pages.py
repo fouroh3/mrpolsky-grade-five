@@ -36,12 +36,30 @@ def explore_block(b, frm, x):
                 f'<a class="secondary flagship-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen workspace ↗</a></article>')
     return ''
 
+def chapter_guide(b, frm, chapters):
+    """Chapter-by-chapter reading guide (novel studies): hidden recap, vocabulary with meanings, the teacher's questions."""
+    e = b.e
+    cards = ''
+    for i, c in enumerate(chapters):
+        words = ''.join(f'<div class="word-card"><dt>{e(v[0])}</dt><dd>{e(v[1])}</dd></div>' for v in c['vocab'])
+        qs = ''.join(f'<li>{e(q)}</li>' for q in c['questions'])
+        cards += (f'<details class="chapter-card" id="chapter-{c["n"]}"{" open" if i == 0 else ""}>'
+                  f'<summary><b>Chapter {c["n"]}</b><span>{e(c["title"])}</span><small>{len(c["vocab"])} words · {len(c["questions"])} questions</small></summary>'
+                  '<div class="chapter-body">'
+                  f'<details class="chapter-recap"><summary>Read the chapter first? Then show a short recap</summary><p>{e(c["recap"])}</p></details>'
+                  f'<h4>Words to know</h4><dl class="chapter-vocab word-cards">{words}</dl>'
+                  f'<h4>Chapter questions</h4><ol class="chapter-questions">{qs}</ol>'
+                  '<p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words.</p>'
+                  '</div></details>')
+    jump = ''.join(f'<a href="#chapter-{c["n"]}">{c["n"]}</a>' for c in chapters)
+    return (f'<div class="chapter-guide"><div class="chapter-jump" aria-label="Jump to a chapter"><span>Jump to chapter</span>{jump}</div>{cards}</div>')
+
 def centrepiece(b, frm, c):
     """Optional big, dark hub feature: the unit's flagship interactive, shown before the lesson list."""
     if not c:
         return ''
     e = b.e
-    src = b.link(frm, f"interactives/{c['name']}/index.html") + ('?dark=1' if c.get('dark') else '')
+    src = b.link(frm, f"interactives/{c['name']}/index.html") + ('?' + '&'.join(q for q in [c.get('query', ''), 'dark=1' if c.get('dark') else ''] if q) if (c.get('query') or c.get('dark')) else '')
     return (f'<section id="centrepiece" class="hub-centrepiece"><div class="section-kicker">{e(c["kicker"])}</div><h2>{e(c["heading"])}</h2><p>{e(c["text"])}</p>'
             f'<div class="flagship-frame" style="--frame-h:{int(c.get("height", 600))}px"><iframe src="{e(src)}" title="{e(c["title"])}" loading="lazy"></iframe></div>'
             f'<a class="hub-centrepiece-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen ↗</a></section>')
@@ -84,7 +102,8 @@ def build_lesson(b, subj, unit, i, l):
                     + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
     parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
-             + extras.vocab_list(l.get('vocab')) + '</section>', extras.quick_check(l)]
+             + extras.vocab_list(l.get('vocab'))
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
     parts.append(b.ad(frm, 'early'))
@@ -126,7 +145,7 @@ def build_lesson(b, subj, unit, i, l):
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, l['title'], l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
+    b.page(frm, l.get('seo_title', l['title']), l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
            publish=unit.get('publish', True))
 
 def build_hub(b, subj, unit):
@@ -185,4 +204,4 @@ def build_hub(b, subj, unit):
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, unit['title'], unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
+    b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))

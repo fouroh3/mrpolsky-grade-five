@@ -363,12 +363,12 @@ if (hasAudio) {
   // Learn It: read the whole section, or one idea at a time
   $$('#learn').forEach(sec => {
     const h = $(':scope > h2', sec);
-    const blocks = () => { const ideas = $$('.idea, .chapter-recap, .chapter', sec).filter(n => !n.parentElement.closest('.idea, .chapter')); return ideas.length ? ideas : [sec]; };
+    const blocks = () => { const ideas = $$('.idea', sec); return ideas.length ? ideas : [sec]; };
     if (h) { const wrap = mk('div', 'read-row'); wrap.append(readBtn('Read Learn It to me', blocks, 'read-btn-wide')); h.after(wrap); }
     $$('.idea', sec).forEach(idea => { const t = $('h3', idea); (t || idea).append(readBtn('', () => [idea], 'read-btn-mini')); $('h3 .read-btn', idea)?.setAttribute('aria-label', 'Listen to “' + (t?.firstChild?.textContent || 'this idea') + '”'); });
   });
   // Callouts, misconceptions, region snapshots, challenges, video jobs
-  $$('.context-callout, .misconception, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
+  $$('.context-callout, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
     el.classList.add('has-read'); el.prepend(readBtn('', () => [el], 'read-btn-mini read-btn-corner'));
   });
   // Quizzes: read the question and the choices
