@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visit a region</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#102345;--muted:#52627d;--line:#dbe4f0;--accent:#1464ed;--chip:#eef3fb;--sky1:#86c2ea;--sky2:#eaf6fd;--sun:#ffd868;color-scheme:light}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--chip:#18243a;--sky1:#0c1e3a;--sky2:#2b4a72;--sun:#d9c27a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:8px;padding:8px}
+.stage{min-height:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(to bottom,var(--sky1) 0,var(--sky1) 50%,var(--gnd,#5a3f25) 50%)}
+svg{display:block;width:100%;height:100%}
+.hs{cursor:pointer}
+.hs .dot{fill:#fff;stroke:var(--c,#1464ed);stroke-width:4;transition:transform .15s}
+.hs text{font:800 16px Manrope,system-ui,sans-serif;fill:#102345;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs .ring{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.hs[aria-pressed=true] .dot{fill:var(--c,#1464ed);transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+.hs[aria-pressed=true] text{fill:#fff}
+.hs[aria-pressed=true] .ring{opacity:.9}
+.hs:hover .dot{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
+.hs:focus-visible .ring{opacity:1;stroke:#ffd84d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-weight:600;font-size:13px}
+.chips button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#102345;border:2px solid var(--c);font:800 12px Manrope,sans-serif}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.chips button[aria-pressed=true] b{border-color:#fff}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;border-left:6px solid var(--c)}
+.card h2{margin:0 0 2px;font:800 17px/1.2 Manrope,sans-serif}
+.card p{margin:0;color:var(--ink);font-size:14.5px}
+.toggle{align-self:center;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:12.5px;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--chip);padding:7px 12px;font-weight:700;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#061428}
+.note{font-size:11.5px;color:var(--muted);margin:0;grid-column:1/-1}
+@media (min-width:760px){.app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr);gap:10px}.side{display:grid;grid-template-rows:auto auto;gap:8px;min-height:0;align-content:start}.card{grid-template-columns:1fr}.toggle{align-self:start}}
+@media (max-width:759px){.side{display:contents}.stage{min-height:34vh}.card{grid-template-columns:1fr;padding:8px 12px}.card h2{font-size:15.5px}.card p{font-size:13.5px}.toggle{flex-direction:row;align-items:center;gap:8px}}
+@media (max-width:520px){.chips{gap:5px}.chips button span{display:none}.chips button{padding:3px;min-height:36px}.chips button b{width:28px;height:28px;font-size:13px}.note{display:none}.app{gap:6px;padding:6px}}
+@media (max-height:520px) and (max-width:759px){.chips button span{display:none}.chips button{padding:4px 5px}}
+/* scene animation */
+.cloud{animation:drift 14s linear infinite}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(170px)}}
+.rain line{animation:fall 1s linear infinite}
+@keyframes fall{from{transform:translate(0,-6px);opacity:.1}50%{opacity:.8}to{transform:translate(-4px,12px);opacity:0}}
+.beam{animation:beam 4s ease-in-out infinite}
+@keyframes beam{50%{opacity:.25}}
+.pump{transform-origin:0 0;animation:pump 3s ease-in-out infinite}
+@keyframes pump{50%{transform:rotate(-14deg)}}
+.fogband{animation:fog 12s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.cloud,.rain line,.beam,.pump,.fogband{animation:none}}
+.tideg,.sea-level{transition:transform .9s ease}
+@media (prefers-reduced-motion:reduce){.tideg,.sea-level{transition:none}}
+.winter-only,.summer-only{transition:opacity .5s}
+.is-winter .summer-only{opacity:0}.is-summer .winter-only{opacity:0}
+.is-winter .active-layer{transform:scaleY(.3)}
+.active-layer{transform-box:fill-box;transform-origin:top;transition:transform .6s}
+</style>
+</head>
+<body>
+<div class="app" id="app" style="--c:#1464ed">
+  <div class="stage"><svg id="svg" viewBox="0 -90 800 530" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A drawn scene. Tap the numbered spots to learn about the place."></svg></div>
+  <div class="side">
+    <div class="chips" id="chips" role="group" aria-label="Places to visit in this scene"></div>
+    <div class="card" id="card" aria-live="polite"><div><h2 id="t"></h2><p id="b"></p></div><div class="toggle" id="tg" hidden><span id="tgl"></span><div class="seg" id="seg" role="group"></div></div><p class="note">A drawn scene, not a photo. It shows typical things in this region, not one real spot.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const f=n=>Math.round(n*10)/10;
+/* drawing helpers (800 x 440 scene; ground line at y=310) */
+const tree=(x,y,s=1,c='#2f6b3a')=>`<path d="M${x} ${f(y-34*s)}l${f(-9*s)} ${f(18*s)}h${f(5*s)}l${f(-8*s)} ${f(16*s)}h${f(6*s)}l${f(-9*s)} ${f(18*s)}h${f(30*s)}l${f(-9*s)} ${f(-18*s)}h${f(6*s)}l${f(-8*s)} ${f(-16*s)}h${f(5*s)}z" fill="${c}"/>`;
+const mtn=(x,py,bl,br,c1,c2,snow=0,base=310)=>{let s=`<path d="M${bl} ${base}L${x} ${py}L${x} ${base}z" fill="${c1}"/><path d="M${x} ${py}L${br} ${base}L${x} ${base}z" fill="${c2}"/>`;
+  if(snow){const lx=x-(x-bl)*snow,ly=py+(base-py)*snow,rx=x+(br-x)*snow,ry=py+(base-py)*snow,w=(rx-lx)/4;
+    s+=`<path d="M${x} ${py}L${f(lx)} ${f(ly)}L${f(lx+w*.8)} ${f(ly-12)}L${f(lx+w*1.6)} ${f(ly+6)}L${x} ${f(ly-8)}L${f(rx-w*1.6)} ${f(ry+6)}L${f(rx-w*.8)} ${f(ry-12)}L${f(rx)} ${f(ry)}z" fill="#f7fbff"/>`}return s};
+const cloud=(x,y,s=1,o=.95)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff"/><ellipse cx="-16" cy="-8" rx="18" ry="13" fill="#fff"/><ellipse cx="12" cy="-12" rx="22" ry="16" fill="#fff"/></g>`;
+const sunEl=(x,y)=>`<circle cx="${x}" cy="${y}" r="26" fill="var(--sun)" opacity=".9"/><circle cx="${x}" cy="${y}" r="40" fill="var(--sun)" opacity=".18"/>`;
+const slab=(layers,y0=310)=>{let y=y0,s='';layers.forEach(([h,c])=>{s+=`<rect x="0" y="${y}" width="800" height="${h}" fill="${c}"/>`;y+=h});return s};
+const dots=(n,x0,x1,y0,y1,c,r=2)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${f(x0+rnd()*(x1-x0))}" cy="${f(y0+rnd()*(y1-y0))}" r="${f(r*(.6+rnd()*.8))}" fill="${c}"/>`;return s};
+const skyBG=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs><rect x="0" y="-90" width="800" height="410" fill="url(#sk)"/>`;
+
+const SCENES={
+cordillera:{color:'#c2410c',gnd:'#5a3f25',aria:'A cross-section of the Cordillera. On the left is the Pacific Ocean and the wet Coast Mountains. In the middle is a dry valley. On the right are the Rocky Mountains.',
+ toggle:{label:'Ocean air',opts:['Show wet air','Hide']},
+ draw(){seed=3;let s=skyBG+sunEl(690,60);
+  s+=mtn(690,150,560,800,'#a3adb8','#838f9c',.4)+mtn(560,90,430,690,'#aab4bf','#8794a2',.38);
+  s+=mtn(255,115,110,400,'#5f805a','#4b6a48',.3);
+  for(let x=135;x<240;x+=13){const y=310-(x-110)*(195/145)+10+rnd()*18;s+=tree(x,Math.min(305,y+38),.9+rnd()*.5,rnd()>.5?'#2d6a3e':'#255a35')}
+  for(let x=300;x<390;x+=16)s+=tree(x,300,.55+rnd()*.3,'#4b7a4a');
+  s+=`<rect x="385" y="262" width="70" height="48" fill="#cfae63"/><path d="M390 310 Q420 238 470 300z" fill="#bd9a52"/>`+dots(10,390,450,285,308,'#8a7a3d',2.5);
+  for(let i=0;i<4;i++)s+=`<path d="M${395+i*14} 292h8" stroke="#6f8f3a" stroke-width="3"/>`;
+  s+=slab([[22,'#8c6c45'],[44,'#70512f'],[64,'#5a3f25']])+`<rect x="0" y="300" width="125" height="140" fill="#2b6ea8"/><path d="M0 300q15-7 30 0t30 0t30 0t35 0" stroke="#7fc0ee" stroke-width="3" fill="none"/>`;
+  s+=`<path d="M130 313 Q250 304 330 313 T470 313" stroke="#3b8ed0" stroke-width="6" fill="none"/>`;
+  [[160,314],[200,311],[250,313]].forEach(([x,y])=>s+=`<g transform="translate(${x} ${y}) rotate(-8)"><ellipse rx="10" ry="4" fill="#ef6a4a"/><path d="M9 0l7-4v8z" fill="#ef6a4a"/></g>`);
+  s+=`<g class="wet" id="wet"><g class="cloud">${cloud(40,190,1)}${cloud(-20,120,.8,.8)}</g><g class="rain" stroke="#bfe0ff" stroke-width="2.2">${[...Array(14)].map((_,i)=>`<line x1="${150+i*9}" y1="${175+(i%4)*10}" x2="${146+i*9}" y2="${189+(i%4)*10}" style="animation-delay:${(i%5)*.2}s"/>`).join('')}</g></g>`;
+  return s},
+ spots:[{x:75,y:255,t:'Wet air from the Pacific',b:'Winds push ocean air toward the land. It is full of water vapour. When it hits the mountains, it has to rise.'},
+  {x:255,y:175,t:'Coast Mountains: the rain catchers',b:'Rising air cools, and cool air cannot hold as much water. Clouds form, and rain or snow falls on the ocean side.'},
+  {x:185,y:292,t:'Temperate rainforest',b:'The coast is mild and very wet, so giant trees like Douglas-fir and western red cedar grow here.'},
+  {x:422,y:268,t:'The rain shadow',b:'By the time the air crosses the mountains, it has lost most of its water. Valleys like the Okanagan are dry, and some are nearly desert.'},
+  {x:560,y:135,t:'The Rocky Mountains',b:'These mountains are tall, sharp and snowy. Banff and Jasper national parks protect parts of them.'},
+  {x:335,y:292,t:'Salmon rivers',b:'Salmon hatch in rivers, swim to the ocean, then return to lay eggs. Bears, eagles and people all depend on them.'}],
+ init(svg,st){const w=svg.querySelector('#wet');st.apply=i=>{w.style.display=i===0?'':'none'};st.apply(0)}},
+
+plains:{color:'#b88207',gnd:'#8d8a85',aria:'A prairie scene with a grain elevator, wheat and canola fields, an oil pumpjack, cattle, a chinook arch in the sky and badlands on the right.',
+ draw(){seed=11;let s=skyBG+sunEl(90,70);
+  s+=`<path d="M0 290Q120 270 240 285T500 282T800 288V320H0z" fill="#9ab8c8" opacity=".6"/>`;
+  s+=cloud(300,70,1,.9)+cloud(420,50,.7,.85);
+  s+=`<path d="M470 150Q610 40 750 150" stroke="#fff" stroke-width="22" fill="none" opacity=".9" stroke-linecap="round"/><path d="M490 150Q610 66 730 150" fill="var(--sky1)" opacity=".7"/>`;
+  s+=`<rect x="0" y="296" width="800" height="14" fill="#8fb35a"/>`;
+  s+=`<rect x="170" y="296" width="120" height="14" fill="#e0b640"/><rect x="290" y="296" width="130" height="14" fill="#f2cf2b"/>`;
+  for(let i=0;i<30;i++)s+=`<path d="M${175+i*4} 308v-10" stroke="#c99b25" stroke-width="2"/>`;
+  for(let i=0;i<32;i++)s+=`<path d="M${292+i*4} 308v-9" stroke="#d6b400" stroke-width="2"/>`;
+  s+=`<rect x="100" y="180" width="38" height="128" fill="#f0eadb"/><path d="M96 180l23-26 23 26z" fill="#a8443a"/><rect x="138" y="228" width="26" height="80" fill="#d9d2bd"/><path d="M138 228l13-16 13 16z" fill="#a8443a"/><rect x="112" y="205" width="14" height="22" fill="#6b5a45"/><path d="M118 154v-14" stroke="#555" stroke-width="3"/>`;
+  s+=`<rect x="325" y="288" width="40" height="10" fill="#444"/><path d="M335 288l12-48 12 48z" fill="#666"/><g transform="translate(347 240)"><g class="pump"><path d="M-34 0h56" stroke="#e8e0cf" stroke-width="9" stroke-linecap="round"/><path d="M-34 0l-6 14 10 2z" fill="#e8e0cf"/><path d="M22 0v30" stroke="#555" stroke-width="3"/></g></g>`;
+  const cow=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-12" rx="17" ry="9" fill="#6b3f26"/><rect x="-13" y="-6" width="4" height="12" fill="#4f2d1b"/><rect x="9" y="-6" width="4" height="12" fill="#4f2d1b"/><circle cx="-19" cy="-16" r="6" fill="#6b3f26"/><path d="M-22-22l-3-4M-17-22l1-5" stroke="#e8dcc2" stroke-width="2"/></g>`;
+  s+=cow(470,308)+cow(500,304,.85)+cow(525,309,1.05);
+  s+=`<path d="M600 310V262Q620 250 650 258Q680 238 710 252Q740 240 800 262V310z" fill="#c79a62"/><path d="M600 310V282Q640 272 670 280Q710 268 740 280Q770 272 800 284V310z" fill="#a8683b"/><path d="M620 310V296Q660 290 700 296T800 298V310z" fill="#d8b98a"/>`;
+  s+=slab([[24,'#4a3320'],[40,'#7a5a39'],[66,'#8d8a85']])+`<path d="M347 310V400" stroke="#333" stroke-width="3"/><ellipse cx="347" cy="402" rx="40" ry="14" fill="#1b1b1f"/>`;
+  s+=`<g transform="translate(690 392) rotate(-8)" fill="#f4efe0"><rect x="-20" y="-3" width="40" height="6" rx="3"/><circle cx="-20" cy="-4" r="5"/><circle cx="-20" cy="4" r="5"/><circle cx="20" cy="-4" r="5"/><circle cx="20" cy="4" r="5"/></g>`;
+  return s},
+ spots:[{x:118,y:215,t:'Grain elevator',b:'Farmers store grain here before it ships out by train. Old wooden elevators were once the tallest buildings on the Prairies.'},
+  {x:300,y:282,t:'Wheat and canola fields',b:'Flat land and rich dark soil make huge farms. In July, canola flowers turn whole fields bright yellow.'},
+  {x:360,y:262,t:'Oil pumpjack',b:'A pumpjack lifts oil from deep underground. Alberta has huge oil and natural gas deposits.'},
+  {x:495,y:272,t:'Cattle ranch',b:'Dry grassland is good for grazing. Alberta raises more beef cattle than any other province.'},
+  {x:610,y:112,t:'Chinook arch',b:'A chinook is a warm, dry wind from the mountains. People call it a snow eater, because it can melt snow in hours.'},
+  {x:710,y:268,t:'Badlands',b:'Wind and water carved this dry land into hills and gullies. Near Drumheller, the layers hold dinosaur fossils.'}]},
+
+shield:{color:'#be123c',gnd:'#7a7068',aria:'A Canadian Shield scene with bare ancient rock, glacier scratches, lakes, boreal forest, a mine headframe and a hydroelectric dam.',
+ draw(){seed=5;let s=skyBG+sunEl(640,70)+cloud(180,80,1,.9);
+  s+=`<path d="M0 300Q60 262 130 290T250 282T380 296T520 280T650 294T800 286V312H0z" fill="#9a9087"/>`;
+  s+=`<path d="M0 312Q120 296 220 308T360 306T520 300T800 304V316H0z" fill="#8a8077"/>`;
+  s+=`<path d="M360 306Q410 292 470 306" fill="#5aa3d8"/><ellipse cx="415" cy="306" rx="46" ry="6" fill="#5aa3d8"/>`;
+  for(let x=10;x<175;x+=14)s+=tree(x,304-rnd()*6,.9+rnd()*.6,rnd()>.4?'#2b5f3a':'#214d31');
+  s+=`<g transform="translate(300 292)"><path d="M0 14L90 6V26L0 30z" fill="#a89c91"/>${[...Array(7)].map((_,i)=>`<path d="M${8+i*11} ${15-i*.9}l6 8M${6+i*11} ${20-i*.9}l6 8" stroke="#5e554d" stroke-width="1.6"/>`).join('')}<path d="M72 -6l22 6-22 6" stroke="#fff" stroke-width="3" fill="none"/></g>`;
+  s+=`<g transform="translate(520 205)"><path d="M0 105L14 10L28 105" fill="none" stroke="#3a3f47" stroke-width="5"/><path d="M-4 105L14 18M32 105L14 18" stroke="#3a3f47" stroke-width="4"/><circle cx="14" cy="8" r="10" fill="#e0b640" stroke="#3a3f47" stroke-width="3"/><path d="M14 8V2M14 8h6" stroke="#3a3f47" stroke-width="2"/><rect x="26" y="70" width="40" height="36" fill="#777c85"/></g>`;
+  s+=`<rect x="610" y="262" width="26" height="46" fill="#aeb4bc"/><path d="M636 262l54 46v0h-54z" fill="#93a1ad"/><path d="M690 308V270l32 38z" fill="#5aa3d8"/><rect x="610" y="262" width="12" height="46" fill="#c4c9d0"/><path d="M700 250v60M720 240v70" stroke="#666" stroke-width="2" opacity="0"/><g stroke="#2b3138" stroke-width="2" fill="none"><path d="M730 200v108M730 215l-24 18M730 215l24 18"/><path d="M706 233Q640 220 640 262" stroke-dasharray="3 3"/></g><path d="M640 308q10-12 22 0M660 308q10-12 22 0" stroke="#fff" stroke-width="3" fill="none"/>`;
+  s+=slab([[26,'#807a72'],[44,'#a69a8e'],[64,'#7a7068']])+`<path d="M0 360Q200 340 400 372T800 350" stroke="#c9a7a0" stroke-width="10" fill="none" opacity=".6"/><path d="M0 395Q220 380 420 410T800 392" stroke="#b9b1a8" stroke-width="8" fill="none" opacity=".6"/>`;
+  s+=`<path d="M534 312V400M534 400H600M534 372H480" stroke="#3a3f47" stroke-width="7"/>`+dots(14,440,620,368,404,'#f2c54a',3.4);
+  return s},
+ spots:[{x:150,y:285,t:'Boreal forest',b:'Spruce, pine and tamarack grow in thin soil. Moose, wolves and black bears live here. First Nations like the Cree and Anishinaabe have lived across the Shield for thousands of years.'},
+  {x:215,y:262,t:'Ancient bare rock',b:'Some Shield rock is more than 2.5 billion years old, among the oldest on Earth. Glaciers stripped the soil off and left the rock bare.'},
+  {x:340,y:268,t:'Glacier scratches',b:'Moving ice dragged stones across the rock and left long scratches called striations. They show which way the ice flowed.'},
+  {x:415,y:290,t:'Countless lakes',b:'Glaciers scooped out hollows in the hard rock. When the ice melted, water filled them.'},
+  {x:534,y:235,t:'Mine headframe',b:'This tower holds the cables that lift miners and rock from deep underground. Nickel, copper, gold and more come from the Shield.'},
+  {x:660,y:240,t:'Hydroelectric dam',b:'Rivers drop over hard rock. A dam uses that falling water to spin turbines and make electricity (hydroelectricity).'}]},
+
+greatlakes:{color:'#15803d',gnd:'#6f6a62',aria:'A Great Lakes scene with a factory, a freighter on the lake, ship locks, Niagara Falls, orchards and a city skyline.',
+ draw(){seed=9;let s=skyBG+sunEl(250,62)+cloud(520,70,1,.9);
+  s+=`<g fill="#7c8ea3" opacity=".9"><rect x="690" y="130" width="22" height="180"/><rect x="716" y="170" width="30" height="140"/><rect x="750" y="200" width="30" height="110"/><rect x="668" y="230" width="22" height="80"/><path d="M700 130l-3-70h3l-3 70" /><rect x="697" y="64" width="6" height="68"/></g><ellipse cx="700" cy="150" rx="12" ry="6" fill="#aab6c6"/><g fill="#fff" opacity=".5">${[...Array(10)].map((_,i)=>`<rect x="${694+(i%2)*10}" y="${150+i*14}" width="4" height="5"/>`).join('')}</g>`;
+  s+=`<rect x="0" y="296" width="800" height="14" fill="#7fae5a"/>`;
+  s+=`<path d="M0 296H330V310H0z" fill="#2b79b8"/><path d="M0 302q16-6 33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0" stroke="#8cc8f0" stroke-width="2" fill="none"/>`;
+  s+=`<g transform="translate(150 290)"><path d="M0 0h100l14-12H-10z" fill="#c9332b"/><rect x="-10" y="-12" width="124" height="6" fill="#222"/><rect x="82" y="-30" width="26" height="18" fill="#f4f0e6"/><rect x="86" y="-36" width="18" height="6" fill="#d8d2c0"/><path d="M-10 -6v8" stroke="#fff"/></g>`;
+  s+=`<g><rect x="360" y="278" width="60" height="32" fill="#3f8ec9"/><rect x="420" y="262" width="52" height="48" fill="#2f7ab8" opacity=".95"/><rect x="472" y="246" width="40" height="64" fill="#2b6ea8"/><path d="M360 278v-10h60M420 262v-8h52M472 246v-8h40" stroke="#9aa7b4" stroke-width="5" fill="none"/><g transform="translate(436 252)"><path d="M0 0h30l5-8H-5z" fill="#c9332b"/><rect x="18" y="-16" width="10" height="9" fill="#f4f0e6"/></g></g>`;
+  s+=`<path d="M530 310V248H585V310z" fill="#8a8e96"/><path d="M585 248V310H620V300H612V248z" fill="#6c7078"/><g stroke="#fff" stroke-width="5" opacity=".95">${[...Array(6)].map((_,i)=>`<path d="M${548+i*6} 252v56"/>`).join('')}</g><ellipse cx="560" cy="310" rx="30" ry="8" fill="#e8f3fb" opacity=".8"/>`;
+  for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=630+i*30+(r*14),y=296+r*10;s+=`<circle cx="${x}" cy="${y}" r="10" fill="#4d8a3a"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#e0524a"/><circle cx="${x+4}" cy="${y+2}" r="3" fill="#e0524a"/>`}
+  s+=`<g fill="#6b6f77"><rect x="30" y="226" width="90" height="70"/><rect x="44" y="190" width="14" height="40"/><rect x="82" y="200" width="14" height="30"/></g><g fill="#c9ced6" opacity=".8" class="fogband"><ellipse cx="52" cy="178" rx="22" ry="10"/><ellipse cx="72" cy="162" rx="26" ry="11"/><ellipse cx="92" cy="186" rx="20" ry="9"/></g><g fill="#fff" opacity=".7">${[...Array(9)].map((_,i)=>`<rect x="${36+(i%3)*28}" y="${236+Math.floor(i/3)*18}" width="14" height="9"/>`).join('')}</g>`;
+  s+=slab([[22,'#6f5233'],[44,'#8a8780'],[64,'#6f6a62']]);
+  return s},
+ spots:[{x:60,y:215,t:'Factories',b:'Cars, steel and food products are made here, close to the people, the farms and the shipping routes.'},
+  {x:205,y:268,t:'Lake freighter',b:'Long ships called lakers carry grain, iron ore and other goods across the Great Lakes.'},
+  {x:440,y:238,t:'Locks lift ships',b:'Ships cannot climb hills. A lock is a chamber that fills or empties with water to lift or lower a ship. The Welland Canal locks lift ships about 100 metres.'},
+  {x:565,y:228,t:'Niagara Falls',b:'Water drops over the Niagara Escarpment, a long ridge of hard rock. Ships go around the falls through the Welland Canal.'},
+  {x:700,y:282,t:'Orchards and vineyards',b:'Warm summers and rich soil near the lakes grow peaches, apples and grapes.'},
+  {x:730,y:110,t:'Big cities',b:'About half of all Canadians live in this small region, in cities like Toronto, Ottawa and Montréal.'}]},
+
+atlantic:{color:'#6d28d9',gnd:'#6b6962',aria:'An Atlantic coast scene with rounded old mountains, red potato fields, a lighthouse, a lobster boat, a tide post and fog over the sea.',
+ toggle:{label:'The tide',opts:['Low tide','High tide']},
+ draw(){seed=13;let s=skyBG+sunEl(120,70)+cloud(420,60,.9,.9);
+  s+=`<path d="M0 310V230Q60 150 150 200Q210 160 290 230Q330 260 340 310z" fill="#5c8a55"/><path d="M0 310V260Q80 200 170 250Q230 215 300 270V310z" fill="#4a7745"/>`;
+  s+=`<path d="M330 296H470V310H330z" fill="#b45a38"/>`+[...Array(22)].map((_,i)=>`<path d="M${334+i*6} 308v-7" stroke="#6fa14a" stroke-width="3"/>`).join('');
+  s+=`<path d="M440 310Q450 270 480 262Q520 262 540 310z" fill="#7d7468"/><g transform="translate(486 214)"><path d="M0 48L6-0H22L28 48z" fill="#f5f2ea"/><path d="M3 12H25L24 22H4zM2 32H26L25 42H3z" fill="#d8392f"/><rect x="4" y="-8" width="20" height="10" fill="#333"/><path d="M14-14l-6 6h12z" fill="#d8392f"/><g class="beam"><path d="M24-3L130-26V20z" fill="#fff6c8" opacity=".55"/></g></g>`;
+  s+=slab([[22,'#7b4a35'],[44,'#8a8780'],[64,'#6b6962']]);
+  s+=`<g class="sea-level" id="sea" style="transform:translateY(0)"><path d="M520 300H800V470H520z" fill="#2b6ea8" opacity=".96"/><path d="M520 300q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#8cc8f0" stroke-width="3" fill="none"/><g transform="translate(590 288)"><path d="M0 8L12 28H84L98 8z" fill="#d84a3a"/><rect x="-2" y="2" width="102" height="6" fill="#f5f2ea"/><rect x="58" y="-20" width="26" height="24" fill="#f5f2ea"/><rect x="62" y="-16" width="8" height="8" fill="#6aaee0"/><path d="M20-4v-24M20-28l14 4" stroke="#444" stroke-width="3"/><rect x="26" y="-6" width="12" height="9" fill="#a37a3f"/><rect x="40" y="-6" width="12" height="9" fill="#a37a3f"/></g></g>`;
+  s+=`<path d="M520 410Q640 400 800 410V440H520z" fill="#c9b27a"/>`;
+  s+=`<g fill="#fff" opacity=".55" class="fogband"><ellipse cx="640" cy="205" rx="90" ry="16"/><ellipse cx="730" cy="235" rx="80" ry="14"/><ellipse cx="560" cy="248" rx="70" ry="12"/></g>`;
+  s+=`<g id="post"><rect x="758" y="190" width="10" height="250" fill="#8c6a3c"/>${[...Array(9)].map((_,i)=>`<path d="M758 ${206+i*24}h-12" stroke="#f5f2ea" stroke-width="3"/>`).join('')}</g>`;
+  return s},
+ spots:[{x:150,y:205,t:'Rounded Appalachians',b:'These mountains are hundreds of millions of years old. Wind, rain and ice have worn them down into rounded hills.'},
+  {x:398,y:282,t:'Red soil of Prince Edward Island',b:'Iron in the soil turns it red. Prince Edward Island grows lots of potatoes.'},
+  {x:500,y:185,t:'Lighthouse',b:'Lighthouses warn ships about rocks and shallow water. Fog and storms are common on this coast.'},
+  {x:640,y:262,t:'Lobster boat',b:'Fishers set baited traps on the sea floor, then haul them up by boat. Lobster is one of the most valuable seafoods in Canada.'},
+  {x:713,y:215,t:'Fog bank',b:'Where cold ocean water meets warm air, fog forms. The Grand Banks near Newfoundland are some of the foggiest waters on Earth.'},
+  {x:763,y:300,t:'Bay of Fundy tides',b:'The Bay of Fundy has the highest tides in the world, up to about 16 metres. Try the tide buttons to see the water rise and fall.'}],
+ init(svg,st){const sea=svg.querySelector('#sea');st.apply=i=>{sea.style.transform=i===0?'translateY(34px)':'translateY(-46px)'};st.apply(0)}},
+
+arctic:{color:'#0284c7',gnd:'#a9c9dd',aria:'An Arctic scene with caribou, tundra, an inuksuk, houses on stilts, sea ice and frozen ground underneath.',
+ toggle:{label:'Season',opts:['Summer','Winter']},
+ draw(){seed=17;let s=skyBG+`<circle cx="660" cy="86" r="24" fill="var(--sun)" opacity=".9"/><circle cx="660" cy="86" r="40" fill="var(--sun)" opacity=".16"/>`+cloud(260,70,1,.85);
+  s+=`<path d="M0 300Q200 290 400 298T520 296V312H0z" fill="#b9b49a"/><g class="summer-only"><path d="M0 300Q200 290 400 298T520 296V312H0z" fill="#9aa06a"/>${dots(40,0,510,298,308,'#d36f8d',2.2)}${dots(30,0,510,298,310,'#e8d56a',2)}</g><g class="winter-only"><path d="M0 298Q200 288 400 296T520 294V312H0z" fill="#f4f8fc"/></g>`;
+  s+=`<path d="M520 312V298H800V312z" fill="#cfe3f0"/><path d="M520 300H800V312H520z" fill="#3b86b8"/>`;
+  s+=[[560,306,50],[640,308,70],[720,306,56]].map(([x,y,w])=>`<path d="M${x} ${y}q${w/2} -12 ${w} 0l-4 6h-${w-8}z" fill="#fbfeff"/>`).join('');
+  s+=`<g class="summer-only"><ellipse cx="600" cy="306" rx="30" ry="4" fill="#3b86b8"/></g><ellipse cx="672" cy="307" rx="9" ry="3" fill="#1d3a4f"/><circle cx="672" cy="304" r="5" fill="#2a3b4a"/>`;
+  s+=`<g transform="translate(210 250)" fill="#8a8680"><rect x="-12" y="46" width="24" height="12" rx="2"/><rect x="-14" y="36" width="28" height="10" rx="2" fill="#9b968f"/><rect x="-6" y="24" width="12" height="12" rx="2"/><rect x="-26" y="36" width="12" height="22" rx="2"/><rect x="14" y="36" width="12" height="22" rx="2"/><rect x="-7" y="12" width="14" height="12" rx="2" fill="#9b968f"/><rect x="-5" y="2" width="10" height="10" rx="3"/></g>`;
+  const house=(x,c)=>`<g transform="translate(${x} 266)"><path d="M-3 44v-8M33 44v-8" stroke="#6b5a45" stroke-width="4"/><rect x="-6" y="14" width="42" height="24" fill="${c}"/><path d="M-9 14l27-14 27 14z" fill="#e8e3da"/><rect x="6" y="22" width="9" height="9" fill="#bfe0f2"/></g>`;
+  s+=house(380,'#d8584a')+house(440,'#3f8ec9')+house(490,'#e6b93d');
+  const car=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#6a5a49"><ellipse cx="0" cy="-8" rx="13" ry="7"/><rect x="-10" y="-3" width="3" height="11"/><rect x="7" y="-3" width="3" height="11"/><circle cx="-15" cy="-13" r="4.5"/><path d="M-17-17l-4-9l-4 2M-17-17l4-9l5 1" stroke="#4a3d30" stroke-width="2" fill="none"/></g>`;
+  s+=car(70,305,1.1)+car(110,308,1)+car(150,304,.9);
+  s+=`<g class="winter-only"><path d="M0 298Q200 288 400 296" stroke="#fff" stroke-width="8" fill="none" opacity=".9"/></g>`;
+  s+=`<rect x="0" y="312" width="800" height="128" fill="#d9e6ef"/><g class="active-layer" id="al"><rect x="0" y="312" width="800" height="42" fill="#7a5a3a"/>${dots(30,0,800,316,350,'#5a4128',3)}</g><rect x="0" y="354" width="800" height="86" fill="#a9c9dd"/><g stroke="#e9f6ff" stroke-width="3" opacity=".9">${[...Array(7)].map((_,i)=>`<path d="M${40+i*115} ${368+(i%3)*14}q30 -8 70 4"/>`).join('')}</g><text x="14" y="338" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#f5e9d8">Active layer</text><text x="14" y="384" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#16405c">Permafrost</text>`;
+  return s},
+ spots:[{x:110,y:262,t:'Caribou',b:'Caribou travel across the tundra in big herds, looking for food. Many northern communities have hunted them for thousands of years.'},
+  {x:300,y:285,t:'Tundra',b:'Low plants like moss, lichen and tiny flowers grow here. It is too cold and windy for trees.'},
+  {x:215,y:238,t:'Inuksuk',b:'Inuit build inuksuit (stone markers) to guide travellers, mark good hunting places and share messages.'},
+  {x:440,y:250,t:'Houses on stilts',b:'Buildings sit on raised posts so heat from inside does not thaw the frozen ground. Many communities can only be reached by plane, or by ship in summer.'},
+  {x:640,y:285,t:'Sea ice',b:'Ice covers the ocean much of the year. Seals live in and under it, and hunters have travelled on it for thousands of years.'},
+  {x:420,y:385,t:'Permafrost',b:'Below the surface, the ground stays frozen all year. Only the top layer, the active layer, thaws in summer. Try the season buttons.'}],
+ init(svg,st){st.apply=i=>{svg.classList.toggle('is-winter',i===1);svg.classList.toggle('is-summer',i===0)};st.apply(0)}}
+};
+
+const key=(new URLSearchParams(location.search).get('r')||'cordillera');
+const sc=SCENES[key]||SCENES.cordillera;
+const app=$('app'),svg=$('svg'),chips=$('chips');
+app.style.setProperty('--c',sc.color);document.documentElement.style.setProperty('--gnd',sc.gnd||'#5a3f25');
+svg.setAttribute('aria-label',sc.aria);
+svg.innerHTML=sc.draw()+sc.spots.map((p,i)=>`<g class="hs" role="button" tabindex="0" aria-pressed="false" aria-label="${i+1}: ${p.t}" data-i="${i}" transform="translate(${p.x} ${p.y})" style="--c:${sc.color}"><circle r="34" fill="transparent"/><circle class="ring" r="28"/><circle class="dot" r="19"/><text>${i+1}</text></g>`).join('');
+const st={apply:()=>{}};
+if(sc.init)sc.init(svg,st);
+chips.innerHTML=sc.spots.map((p,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><b>${i+1}</b><span>${p.t}</span></button>`).join('');
+let cur=-1;
+function pick(i,focus){cur=i;const p=sc.spots[i];$('t').textContent=p.t;$('b').textContent=p.b;
+  svg.querySelectorAll('.hs').forEach(g=>g.setAttribute('aria-pressed',String(+g.dataset.i===i)));
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))}
+svg.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+if(sc.toggle){$('tg').hidden=false;$('tgl').textContent=sc.toggle.label;const seg=$('seg');seg.setAttribute('aria-label',sc.toggle.label);
+  seg.innerHTML=sc.toggle.opts.map((o,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===0}">${o}</button>`).join('');
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));st.apply(+b.dataset.k)})}
+pick(0);
+})();
+</script>
+</body>
+</html>

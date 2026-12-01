@@ -289,15 +289,30 @@ def region_explorer(frm, unit):
 
 # ---------------------------------------------------------------- page types
 
+def idea_big(x):
+    b = x.get('big')
+    return f'<div class="idea-big"><strong>{e(b[0])}</strong><span>{e(b[1])}</span></div>' if b else ''
+
+
+def region_visit(frm, l):
+    """Explore: step into a drawn scene of the region and tap things to learn about them (site/interactives/region-place)."""
+    if not l.get('place'):
+        return ''
+    import unit_pages
+    x = {'type': 'interactive', 'name': 'region-place', 'query': 'r=' + l['place']['scene'], 'height': 620,
+         'title': l['place']['title'], 'description': l['place']['description']}
+    return (f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(l["place"]["heading"])}</h2>'
+            f'<p>{e(l["place"]["lead"])}</p>{unit_pages.explore_block(sys.modules[__name__], frm, x)}</section>')
+
 def build_region_lesson(unit, i, l):
     subj = subject_of(unit['subject'])
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + [('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections')] \
+    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + [('map', 'Map'), ('practice', 'Practice'), ('connections', 'Connections')] \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
-    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
+    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}</div></article>' for n, x in enumerate(l['learn']))
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next region">'
@@ -313,7 +328,8 @@ def build_region_lesson(unit, i, l):
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}</section>'
             f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
             f'{ad(frm, "early")}'
-            f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
+            f'{region_visit(frm, l)}'
+            f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
             f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
             + quiz_section(l['check'], 'practice', 'Your turn', 'Check what you know', 'Choose an answer. You will see why it is right or what to rethink.')
             + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
