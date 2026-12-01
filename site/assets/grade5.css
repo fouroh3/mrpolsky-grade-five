@@ -490,3 +490,6 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 @media(min-width:1151px){.unit-section-nav{display:none!important}} /* the sticky "On This Page" rail already does this job */
 .reference-unit .reference-columns{margin-top:14px!important}
 .reference-unit .reference-content>.topic-section:first-child{padding-top:10px}
+/* Unboxed by default: interactive embeds sit directly on the page, no frame around the frame. */
+.reference-unit .cells-live-model{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;margin:6px 0 20px}
+.reference-unit .cells-live-model header p{margin-bottom:12px}

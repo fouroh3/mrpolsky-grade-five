@@ -149,3 +149,7 @@ Each unit gets one row. ✓ met, ◐ partly, ✗ missing. A unit is "exceptional
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 The live scorecard is kept in `review/excellence-scorecard.md`.
+
+## Unboxed by default (Daniel, 1 Dec 2026)
+
+Prefer open, unboxed layouts everywhere. Content sits on the page itself and uses the full width of its column: no card inside a card, no bordered frame around an interactive, video or list. Use space, a thin divider, a heading or a colour band to separate things. Add a box only when it carries meaning (a quiz, a warning, a person's card) and never put one inside another. Shared CSS in `site/assets/grade5.css` ("Layout pass" and "Unboxed by default") already flattens lesson sections and interactive embeds.
