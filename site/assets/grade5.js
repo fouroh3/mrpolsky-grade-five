@@ -470,3 +470,21 @@ $$('[data-progress-list]').forEach(list => {
   if (list.matches('nav')) list.before(panel); else if (h2) h2.after(panel); else list.prepend(panel);
 });
 })();
+
+/* =====================================================================
+   Writing boxes (textarea[data-save]): answers save on this device only.
+   ===================================================================== */
+(() => {
+const get = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); return true; } catch { return false; } };
+document.querySelectorAll('textarea[data-save]').forEach(box => {
+  const key = 'g5:' + box.dataset.save, note = box.parentElement.querySelector('.write-saved');
+  box.value = get(key);
+  let t;
+  box.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { const ok = put(key, box.value.trim() ? box.value : ''); if (note) note.textContent = box.value.trim() ? (ok ? 'Saved on this device' : 'Could not save here (private browsing?)') : ''; }, 400);
+  });
+  if (note && box.value) note.textContent = 'Saved on this device';
+});
+})();

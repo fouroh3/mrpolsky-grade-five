@@ -36,21 +36,32 @@ def explore_block(b, frm, x):
                 f'<a class="secondary flagship-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen workspace ↗</a></article>')
     return ''
 
-def chapter_guide(b, frm, chapters):
-    """Chapter-by-chapter reading guide (novel studies): hidden recap, vocabulary with meanings, the teacher's questions."""
+def chapter_question(e, key, n, j, q, guide):
+    """One chapter question: a writing box saved on this device, plus a 'compare with a strong answer' reveal."""
+    if guide is None:
+        return f'<li>{e(q)}</li>'
+    qid = f'{key}-ch{n}-q{j + 1}'
+    return (f'<li class="write-q"><label for="{qid}">{e(q)}</label>'
+            f'<textarea id="{qid}" class="write-box" data-save="answer:{qid}" rows="3" placeholder="Type your answer in full sentences…"></textarea>'
+            '<span class="write-saved" aria-live="polite"></span>'
+            f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>{"Tip:" if guide.startswith("Look back") else "A strong answer mentions:"}</b> {e(guide)}</p></details></li>')
+
+def chapter_guide(b, frm, chapters, key='novel'):
+    """Chapter-by-chapter reading guide (novel studies): hidden recap, vocabulary with meanings, the teacher's questions as writing boxes."""
     e = b.e
     cards = ''
     for i, c in enumerate(chapters):
         words = ''.join(f'<div class="word-card"><dt>{e(v[0])}</dt><dd>{e(v[1])}</dd></div>' for v in c['vocab'])
-        qs = ''.join(f'<li>{e(q)}</li>' for q in c['questions'])
+        ans = c.get('answers') or [None] * len(c['questions'])
+        qs = ''.join(chapter_question(e, key, c['n'], j, q, ans[j]) for j, q in enumerate(c['questions']))
         cards += (f'<details class="chapter-card" id="chapter-{c["n"]}"{" open" if i == 0 else ""}>'
                   f'<summary><b>Chapter {c["n"]}</b><span>{e(c["title"])}</span><small>{len(c["vocab"])} words · {len(c["questions"])} questions</small></summary>'
                   '<div class="chapter-body">'
                   f'<details class="chapter-recap"><summary>Read the chapter first? Then show a short recap</summary><p>{e(c["recap"])}</p></details>'
                   f'<h4>Words to know</h4><dl class="chapter-vocab word-cards">{words}</dl>'
-                  f'<h4>Chapter questions</h4><ol class="chapter-questions">{qs}</ol>'
-                  '<p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words.</p>'
-                  '</div></details>')
+                  '<h4>Chapter questions</h4><p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words. '
+                  + ('Your answers save on this device only, and nothing is sent anywhere. Try first, then compare with a strong answer.' if c.get('answers') else '')
+                  + f'</p><ol class="chapter-questions">{qs}</ol></div></details>')
     jump = ''.join(f'<a href="#chapter-{c["n"]}">{c["n"]}</a>' for c in chapters)
     return (f'<div class="chapter-guide"><div class="chapter-jump" aria-label="Jump to a chapter"><span>Jump to chapter</span>{jump}</div>{cards}</div>')
 
@@ -103,7 +114,7 @@ def build_lesson(b, subj, unit, i, l):
                     for n, x in enumerate(l['learn']))
     parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
              + extras.vocab_list(l.get('vocab'))
-             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
     parts.append(b.ad(frm, 'early'))
