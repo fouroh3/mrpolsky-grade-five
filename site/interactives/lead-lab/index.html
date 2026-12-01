@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lead Lab: Hook Your Reader</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#6d28d9;--accent-soft:#ede9fe;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;--paper:#fffdf5;--rule:#e5e7eb}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#a78bfa;--accent-soft:#2a1f4d;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--bad:#f87171;--bad-soft:#3a1717;--paper:#17263d;--rule:#22344f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 auto 0 0}
+select,.btn{min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 10px;font-size:13px}
+.btn{font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#1a1033}
+.dull{border:1px dashed var(--line);border-radius:12px;padding:7px 10px;font-size:13.5px;background:var(--soft)}
+.dull s{color:var(--muted)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;min-height:0}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start}
+.type{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;text-align:left;display:flex;gap:8px;align-items:center;min-height:48px}
+.type svg{flex:none;width:26px;height:26px;color:var(--accent)}
+.type b{display:block;font-size:14px}.type small{display:block;font-size:11.5px;color:var(--muted);line-height:1.25}
+.type[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
+.page{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 25px,var(--rule) 25px 26px);padding:12px 14px 10px 40px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.page:before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:#f87171;opacity:.5}
+.page h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.story{font-size:15.5px;line-height:26px;margin:0;overflow:auto;min-height:0;flex:1}
+.story .lead{background:linear-gradient(transparent 55%,var(--accent-soft) 55%);font-weight:650}
+.story .rest{color:var(--muted)}
+textarea{width:100%;min-height:56px;resize:none;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:14px;line-height:1.4}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fb{min-height:44px;border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.meter{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--muted)}
+.meter i{width:14px;height:8px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--accent)}
+@media (max-width:640px){.main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.types{grid-template-columns:repeat(3,1fr);gap:5px}.type{padding:5px;min-height:44px;flex-direction:column;gap:2px;text-align:center}.type small{display:none}.type b{font-size:12.5px}.type svg{width:20px;height:20px}.dull{font-size:12.5px}.page{padding-left:30px}.page:before{left:20px}textarea{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><h1>Lead Lab</h1><label>Story: <select id="scene" aria-label="Choose a story"></select></label></div>
+ <div class="dull" id="dull"></div>
+ <div class="main">
+  <div class="types" id="types" role="group" aria-label="Kinds of leads"></div>
+  <section class="page" aria-labelledby="ph">
+   <h2 id="ph">Your story's first lines</h2>
+   <p class="story" id="story"></p>
+   <label for="mine" class="sr" style="position:absolute;left:-9999px">Write your own lead</label>
+   <textarea id="mine" placeholder="Now write your own lead for this story..."></textarea>
+   <div class="row"><button class="btn primary" id="check" type="button">Check my lead</button><span class="meter" id="meter" aria-hidden="true">Hook: <i></i><i></i><i></i><i></i><i></i></span></div>
+  </section>
+ </div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Pick a kind of lead to see the dull opener turned into a hook. Then write your own.</div>
+</div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const ICON={
+ action:'<path d="M5 18 L12 4 L13 11 L19 6 L12 20 L11 13Z" fill="currentColor"/>',
+ dialogue:'<path d="M3 5h18v11H9l-5 4v-4H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ sound:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ question:'<path d="M8 8a4 4 0 1 1 6 3.5c-1.4.8-2 1.6-2 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
+ setting:'<path d="M2 19 L9 8 L13 14 L16 10 L22 19Z" fill="currentColor"/><circle cx="17" cy="5" r="2.5" fill="currentColor"/>',
+ thought:'<circle cx="13" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="2" fill="currentColor"/><circle cx="3" cy="21" r="1.2" fill="currentColor"/>'};
+const TYPES=[['action','Action','Start in the middle of something happening'],['dialogue','Dialogue','Start with someone talking'],['sound','Sound','Start with a sound word'],['question','Question','Ask the reader something'],['setting','Setting','Paint the scene with your senses'],['thought','Thought','Start inside the character’s head']];
+const SCENES=[
+ {name:'The canoe trip',dull:'One day I went to the lake with my family.',rest:'We had paddled halfway across the lake when the wind picked up, and Dad said we should head back.',
+  leads:{action:'The canoe tipped, and cold lake water rushed up my nose.',dialogue:'“Paddle LEFT!” Dad yelled, but it was already too late.',sound:'SPLASH! My paddle slipped out of my hands and smacked the water.',question:'Have you ever watched your shoe float away across a lake?',setting:'The lake was glassy and gold, and the air smelled like pine needles and sunscreen.',thought:'I should have worn the life jacket that fit.'}},
+ {name:'The first day of school',dull:'This story is about my first day at a new school.',rest:'I didn’t know a single person, and the hallway seemed a kilometre long.',
+  leads:{action:'I pushed open the heavy door and every head in the classroom turned.',dialogue:'“You must be the new kid,” said a girl with a purple backpack.',sound:'BRRRING! The bell rang, and I still couldn’t find room 12.',question:'Do you know what it feels like to be the only one who doesn’t know where to go?',setting:'The hallway smelled like floor wax and wet mittens, and lockers banged all around me.',thought:'Maybe if I walk slowly enough, the day will be over before I get there.'}},
+ {name:'The big game',dull:'Once upon a time there was a soccer game.',rest:'It was the last minute of the championship, and the score was tied.',
+  leads:{action:'I dove for the ball and felt the grass scrape my knees.',dialogue:'“Take the shot!” Coach screamed from the sideline.',sound:'THWACK! The ball rocketed off my foot.',question:'What would you do with one minute left and the whole team counting on you?',setting:'Rain dripped off my nose, and the field was a slippery mess of mud and chalk lines.',thought:'Don’t miss. Please, please don’t miss.'}}];
+const $=s=>document.querySelector(s);let si=0,cur=null;
+$('#scene').innerHTML=SCENES.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');
+$('#types').innerHTML=TYPES.map(([id,n,d])=>`<button type="button" class="type" data-t="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function show(lead){const s=SCENES[si];$('#story').innerHTML=lead?`<span class="lead">${esc(lead)}</span> <span class="rest">${esc(s.rest)}</span>`:`<span class="rest">${esc(s.dull)} ${esc(s.rest)}</span>`}
+function scene(){const s=SCENES[si];cur=null;$('#dull').innerHTML=`Dull opener: <s>${esc(s.dull)}</s>`;document.querySelectorAll('.type').forEach(b=>b.setAttribute('aria-pressed','false'));show(null);meter(0);
+ say('Pick a kind of lead to see the dull opener turned into a hook. Then write your own.')}
+function say(t,c){const f=$('#fb');f.className='fb'+(c?' '+c:'');f.innerHTML=t}
+function meter(n){document.querySelectorAll('#meter i').forEach((i,k)=>i.classList.toggle('on',k<n))}
+document.querySelectorAll('.type').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.t;document.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ show(SCENES[si].leads[cur]);meter(4);const t=TYPES.find(x=>x[0]===cur);say(`<b>${t[1]} lead.</b> ${t[2]}. Notice how it drops you into the story instead of announcing it.`)}));
+$('#scene').addEventListener('change',e=>{si=+e.target.value;scene()});
+function classify(t){
+ const s=t.trim(),low=s.toLowerCase();
+ if(/^["“‘']/.test(s))return 'dialogue';
+ if(/\?["”]?\s*$/.test(s.split(/(?<=[.!?])\s/)[0]))return 'question';
+ if(/^[A-Z]{3,}[!.]?|^(boom|crash|splash|bang|thud|whoosh|bzz+|ring|pop|crack|thwack|smash|zoom)\b/i.test(s))return 'sound';
+ if(/^(i|he|she|we|they)\b.{0,25}\b(thought|knew|wondered|wished|felt|hoped|should|couldn.t believe)|^(maybe|please|why did|what if)\b/i.test(s))return 'thought';
+ const senses=(low.match(/\b(smell|smelled|sound|sounded|taste|tasted|cold|warm|hot|bright|dark|glow|glowed|sparkl|crunch|soft|rough|air|sky|rain|snow|wind|sun|lake|forest|hallway)/g)||[]).length;
+ if(senses>=2)return 'setting';
+ return 'action';
+}
+$('#check').addEventListener('click',()=>{
+ const t=$('#mine').value.trim();
+ if(t.length<8){say('Write at least one full sentence first.','bad');meter(0);return}
+ const low=t.toLowerCase();
+ if(/^once upon a time|^one day|^this (story|is a story) is about|^hi,? my name/.test(low)){say('That still sounds like the dull opener. Start right in the action, with words, a sound, a question, the setting or a thought.','bad');meter(1);show(t);return}
+ const k=classify(t),name=TYPES.find(x=>x[0]===k)[1];
+ let score=3+(t.length>40?1:0)+(/[!?]|”|"/.test(t)?1:0);meter(Math.min(5,score));show(t);
+ say(`<b>Nice hook!</b> It looks like a <b>${name.toLowerCase()}</b> lead to me. Read it aloud: does it make you want the next sentence? Try another kind and compare.`,'ok');
+});
+scene();
+window.__lead={classify};
+</script>
+</body>
+</html>
