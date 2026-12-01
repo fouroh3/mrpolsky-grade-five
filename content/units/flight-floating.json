@@ -1,0 +1,1941 @@
+{
+ "id": "flight-floating",
+ "subject": "science",
+ "title": "Flight & Floating",
+ "path": "science/flight-floating/index.html",
+ "symbol": "✈",
+ "mark": "teal",
+ "accent": "#0f766e",
+ "art": "assets/units/flight-floating/hero.svg",
+ "description": "Grade 5 science: the four forces of flight, thrust and drag, how wings make lift, traditional technologies like the atlatl and bow, and buoyancy. Interactive labs, videos and practice.",
+ "intro": "Planes, parachutes, arrows and boats all follow the same rules about forces. Fly, drop, launch and float things in five hands-on labs, and find out what holds them up.",
+ "goals": [
+  "I can name the four forces of flight and show which way each one acts.",
+  "I can explain what happens when forces are balanced or unbalanced.",
+  "I can explain how shape and size change drag, and why parachutes work.",
+  "I can explain how wings make lift, and what a stall is.",
+  "I can describe how traditional tools like the atlatl and bow and arrow use flight.",
+  "I can explain buoyant force and why a boat floats."
+ ],
+ "centrepiece": {
+  "nav": "Flight Lab",
+  "kicker": "Start here: take off",
+  "heading": "Flight Lab: balance the four forces",
+  "text": "Throttle up, tilt the wings and add cargo. Watch thrust, drag, lift and weight change as you fly. Can you take off, climb, and then fly perfectly level?",
+  "name": "flight-forces",
+  "title": "Four Forces Flight Lab",
+  "height": 600,
+  "dark": true
+ },
+ "keywords": [
+  "four forces of flight",
+  "thrust and drag",
+  "lift and weight",
+  "how do wings work grade 5",
+  "parachute drag",
+  "atlatl",
+  "buoyant force",
+  "why do boats float",
+  "Alberta grade 5 science flight"
+ ],
+ "hub_video": {
+  "provider": "youtube",
+  "id": "MFGg1calQ6k",
+  "title": "The Engineering Design Process",
+  "channel": "Smithsonian National Air and Space Museum",
+  "minutes": 4,
+  "notice": "Engineers who design planes and boats follow a design process. Watch for the steps, then use them in the unit challenge.",
+  "watch_for": [
+   "List the steps of the design process in order.",
+   "Notice what happens when the first try does not work.",
+   "Think of how you could use these steps to design a glider."
+  ],
+  "after": {
+   "q": "What do engineers do when their first design does not work?",
+   "choices": [
+    "Test it, find the problem and improve it",
+    "Give up and start a different project",
+    "Keep using it anyway"
+   ],
+   "answer": 0,
+   "explain": "Testing and improving is the heart of the design process.",
+   "feedback": [
+    null,
+    "Engineers expect early designs to have problems. That is how they learn.",
+    "They fix problems instead of ignoring them."
+   ]
+  }
+ },
+ "hub_review": [
+  {
+   "q": "Which force pushes a plane forward?",
+   "choices": [
+    "Thrust",
+    "Lift",
+    "Drag",
+    "Weight"
+   ],
+   "answer": 0,
+   "explain": "Engines and propellers make thrust.",
+   "feedback": [
+    null,
+    "Lift pushes up.",
+    "Drag pushes back.",
+    "Weight pulls down."
+   ]
+  },
+  {
+   "q": "A plane flies level at a steady speed. Which is true?",
+   "choices": [
+    "Lift equals weight and thrust equals drag",
+    "Thrust is bigger than drag",
+    "There are no forces on it",
+    "Weight is bigger than lift"
+   ],
+   "answer": 0,
+   "explain": "Steady and level means all forces are balanced.",
+   "feedback": [
+    null,
+    "Then it would speed up.",
+    "All four forces still act.",
+    "Then it would sink."
+   ]
+  },
+  {
+   "q": "Why is a parachute wide?",
+   "choices": [
+    "To make lots of drag",
+    "To make lots of thrust",
+    "To make it heavier",
+    "To make it streamlined"
+   ],
+   "answer": 0,
+   "explain": "A wide canopy catches lots of air, so drag is large and the fall is slow.",
+   "feedback": [
+    null,
+    "A parachute has no engine.",
+    "It is light. Its job is drag.",
+    "Streamlined shapes make LESS drag."
+   ]
+  },
+  {
+   "q": "What happens to drag as something moves faster?",
+   "choices": [
+    "It grows",
+    "It shrinks",
+    "It stays the same",
+    "It becomes lift"
+   ],
+   "answer": 0,
+   "explain": "Faster motion means more air pushing back.",
+   "feedback": [
+    null,
+    "Faster means more drag, not less.",
+    "Drag depends on speed.",
+    "Drag and lift are different forces."
+   ]
+  },
+  {
+   "q": "How does a wing make lift?",
+   "choices": [
+    "It turns air downward, and the air pushes it up",
+    "It is lighter than air",
+    "It pushes the plane forward",
+    "The engine pulls it up"
+   ],
+   "answer": 0,
+   "explain": "A wing turns air down and has lower pressure on top.",
+   "feedback": [
+    null,
+    "Wings are heavy. They need moving air.",
+    "That is thrust.",
+    "Engines make thrust, not lift."
+   ]
+  },
+  {
+   "q": "What is a stall?",
+   "choices": [
+    "A wing tilted too much loses lift",
+    "An engine stopping",
+    "A boat sinking",
+    "A parachute opening"
+   ],
+   "answer": 0,
+   "explain": "Too much tilt makes the air break away from the wing.",
+   "feedback": [
+    null,
+    "Stall is about the wing's air, not the engine.",
+    "Sinking boats are about buoyancy.",
+    "A parachute opening adds drag."
+   ]
+  },
+  {
+   "q": "What do the feathers on an arrow do?",
+   "choices": [
+    "Keep it pointing forward",
+    "Give it thrust",
+    "Make it heavier",
+    "Make lift like a wing"
+   ],
+   "answer": 0,
+   "explain": "Fletching keeps the arrow stable, so it flies straight with less drag.",
+   "feedback": [
+    null,
+    "Thrust comes only from the bow.",
+    "Feathers are very light.",
+    "Their job is to steer, not to lift."
+   ]
+  },
+  {
+   "q": "A floating boat has a mass of 200 g. How much water does it push aside?",
+   "choices": [
+    "200 g",
+    "100 g",
+    "400 g",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "A floating object pushes aside its own weight of water.",
+   "feedback": [
+    null,
+    "It needs to push aside all 200 g to float.",
+    "That is more than its own weight.",
+    "Anything in water pushes some aside."
+   ]
+  },
+  {
+   "q": "Why does a steel ship float?",
+   "choices": [
+    "Its hollow shape pushes aside lots of water",
+    "Steel floats",
+    "Its engines hold it up",
+    "Salt water is magnetic"
+   ],
+   "answer": 0,
+   "explain": "A hollow hull displaces a lot of water.",
+   "feedback": [
+    null,
+    "A solid steel bolt sinks.",
+    "Engines push forward, not up.",
+    "Magnets have nothing to do with floating."
+   ]
+  }
+ ],
+ "challenge": {
+  "title": "Design challenge: the best paper glider",
+  "text": "Use the design process to build a paper glider that flies the farthest, then improve it using what you know about the four forces.",
+  "steps": [
+   "Ask: what makes a glider fly far? List the forces that will act on it.",
+   "Imagine and plan: sketch two designs. Label where lift, weight and drag act.",
+   "Create: fold both gliders from the same size paper.",
+   "Test: throw each one five times with the same push and measure the distance.",
+   "Improve: change one thing (wing size, a paper clip on the nose, folded wing tips) and test again.",
+   "Share: explain your best design to someone using the words thrust, drag, lift and weight."
+  ]
+ },
+ "activities": [
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Air, Aerodynamics & Flight Vocabulary (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Vocabulary%20-%20Air%20Aerodynamics%20and%20Flight.pdf",
+   "desc": "Mr. Polsky's word list with definitions and pictures: airfoil, drag, lift, thrust and more."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Flight Unit Review (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Unit%20Review.pdf",
+   "desc": "Mr. Polsky's review package: properties of air, the forces of flight and a flying-objects chart."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Scientific Method (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Scientific%20Method.pdf",
+   "desc": "How to write up an experiment: problem, hypothesis, variables, procedure, observations and conclusion."
+  },
+  {
+   "type": "website",
+   "provider": "Smithsonian National Air and Space Museum",
+   "title": "How Things Fly: The Four Forces",
+   "url": "https://howthingsfly.si.edu/forces-flight/four-forces",
+   "desc": "Read how lift, weight, thrust and drag play tug-of-war during takeoff, flying level and landing, then try the pop quiz."
+  },
+  {
+   "type": "activity",
+   "provider": "NASA",
+   "title": "Four Forces of Flight activities",
+   "url": "https://www.nasa.gov/stem-content/four-forces-of-flight/",
+   "desc": "Hands-on experiments with balloons, balls and a fan that show weight, thrust, drag and lift. Includes a printable PDF."
+  },
+  {
+   "type": "interactive",
+   "provider": "PhET (University of Colorado)",
+   "title": "Buoyancy: Basics",
+   "url": "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+   "desc": "Drop blocks into a pool, change their mass and size, and watch the water level and the buoyant force."
+  },
+  {
+   "type": "website",
+   "provider": "Black Gold Regional Division",
+   "title": "Grade 5 Science 5 (Black Gold)",
+   "url": "https://sites.google.com/gshare.blackgold.ca/grade5/science-5",
+   "desc": "Black Gold teachers' Grade 5 Science pages for the new Alberta curriculum, with notes and activities for each unit."
+  }
+ ],
+ "helping": {
+  "parents": "This unit is full of kitchen-table experiments: paper airplanes, plastic-bag parachutes and foil boats with pennies. Ask your child to predict before each test and explain afterward using the force words: thrust, drag, lift, weight and buoyant force. Dinner-table question: why do you think birds tuck in their wings when they dive?",
+  "teachers": "This unit covers the flight and buoyancy outcomes of the Alberta Grade 5 Science curriculum: the four forces of flight, how shape affects drag and lift, traditional technologies that use flight (including First Nations atlatls and bows), and buoyant force. Every lesson has its own lab that works on a projector or Chromebook. Classroom idea: run a foil boat challenge in teams with the same size foil and the same pennies, record results on the board, and compare the shapes that held the most."
+ },
+ "lessons": [
+  {
+   "slug": "four-forces",
+   "card": "assets/units/flight-floating/lesson-1.svg",
+   "title": "The Four Forces of Flight",
+   "nav_title": "Four forces",
+   "intro": "Every plane, bird and paper airplane is pushed and pulled by the same four forces. Learn their names and how they work together.",
+   "description": "Grade 5 science: the four forces of flight (lift, weight, thrust and drag) and how balanced and unbalanced forces make a plane climb, cruise or slow down.",
+   "teaches": "Name the four forces of flight, tell which way each one acts, and explain what happens when forces are balanced or unbalanced.",
+   "learn_heading": "What keeps a plane in the air?",
+   "learn": [
+    {
+     "title": "A force is a push or a pull",
+     "body": "Forces make things start moving, stop, speed up, slow down or change direction. Every force has a size (how strong) and a direction (which way). Scientists draw a force as an arrow. A longer arrow means a stronger force."
+    },
+    {
+     "title": "Four forces act on anything that flies",
+     "body": "Thrust pushes a plane forward. Drag is the air pushing back against it. Lift pushes it up. Weight is gravity pulling it down. These forces come in opposite pairs: thrust against drag, and lift against weight.",
+     "visual": "<svg viewBox=\"0 0 600 280\" width=\"600\" role=\"img\" aria-label=\"A plane with four force arrows. Thrust pushes it forward. Drag is the air pushing back. Lift from the wings pushes up. Weight, the pull of gravity, pulls down.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"280\" rx=\"14\" fill=\"#f1f6fc\"/><polygon points=\"195.5,133.4 234.0,124.6 344.0,122.4 385.8,131.2 401.2,140.0 385.8,148.8 344.0,153.2 234.0,148.8 195.5,142.2\" fill=\"#cbd5e1\" stroke=\"#64748b\"/><polygon points=\"195.5,133.4 181.2,91.6 203.2,91.6 223.0,126.8\" fill=\"#0ea5e9\"/><polygon points=\"278.0,142.2 333.0,142.2 306.6,173.0 269.2,173.0\" fill=\"#94a3b8\"/><polygon points=\"322.0,124.6 357.2,126.8 368.2,133.4 326.4,133.4\" fill=\"#1e3a5f\"/><rect x=\"401.2\" y=\"111.4\" width=\"5.5\" height=\"57.2\" rx=\"2\" fill=\"#64748b\"/><path d=\"M412.0 140.0L517.6 140.0\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M532.0 140.0L517.6 148.6L517.6 131.4Z\" fill=\"#ea580c\"/><text x=\"496\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#ea580c\">Thrust</text><text x=\"496\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">pushes forward</text><path d=\"M175.0 140.0L69.4 140.0\" stroke=\"#7c3aed\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M55.0 140.0L69.4 131.4L69.4 148.6Z\" fill=\"#7c3aed\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#7c3aed\">Drag</text><text x=\"100\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">air pushes back</text><path d=\"M306.0 116.0L306.0 40.4\" stroke=\"#16a34a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M306.0 26.0L314.6 40.4L297.4 40.4Z\" fill=\"#16a34a\"/><text x=\"318\" y=\"48\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#16a34a\">Lift</text><text x=\"318\" y=\"66\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">wings push up</text><path d=\"M306.0 180.0L306.0 255.6\" stroke=\"#dc2626\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M306.0 270.0L297.4 255.6L314.6 255.6Z\" fill=\"#dc2626\"/><text x=\"318\" y=\"252\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#dc2626\">Weight</text><text x=\"318\" y=\"270\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">gravity pulls down</text></svg>"
+    },
+    {
+     "title": "Balanced forces mean no change",
+     "body": "When thrust equals drag and lift equals weight, the forces are balanced. The plane does not stop! It keeps flying at the same speed and the same height. Balanced forces mean nothing changes."
+    },
+    {
+     "title": "Unbalanced forces cause a change",
+     "body": "If thrust is bigger than drag, the plane speeds up. If drag is bigger, it slows down. If lift is bigger than weight, it climbs. If weight is bigger, it sinks. Pilots change the forces to take off, cruise and land.",
+     "visual": "<svg viewBox=\"0 0 620 230\" width=\"620\" role=\"img\" aria-label=\"Comparing pairs of forces. When thrust is bigger than drag the plane speeds up, when they are equal it keeps a steady speed, and when drag is bigger it slows down. When lift is bigger than weight it climbs, when they are equal it stays level, and when weight is bigger it sinks.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"230\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"20\" y=\"30\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Thrust vs Drag</text><path d=\"M110.0 60.0L168.0 60.0\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M180.0 60.0L168.0 67.2L168.0 52.8Z\" fill=\"#ea580c\"/><path d=\"M106.0 60.0L78.0 60.0\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M66.0 60.0L78.0 52.8L78.0 67.2Z\" fill=\"#7c3aed\"/><circle cx=\"108\" cy=\"60\" r=\"7\" fill=\"#0f1f33\"/><text x=\"108\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Thrust bigger: speeds up</text><path d=\"M310.0 60.0L353.0 60.0\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M365.0 60.0L353.0 67.2L353.0 52.8Z\" fill=\"#ea580c\"/><path d=\"M306.0 60.0L263.0 60.0\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M251.0 60.0L263.0 52.8L263.0 67.2Z\" fill=\"#7c3aed\"/><circle cx=\"308\" cy=\"60\" r=\"7\" fill=\"#0f1f33\"/><text x=\"308\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Equal: steady speed</text><path d=\"M510.0 60.0L533.0 60.0\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M545.0 60.0L533.0 67.2L533.0 52.8Z\" fill=\"#ea580c\"/><path d=\"M506.0 60.0L448.0 60.0\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M436.0 60.0L448.0 52.8L448.0 67.2Z\" fill=\"#7c3aed\"/><circle cx=\"508\" cy=\"60\" r=\"7\" fill=\"#0f1f33\"/><text x=\"508\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Drag bigger: slows down</text><text x=\"20\" y=\"140\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Lift vs Weight</text><path d=\"M110.0 170.0L168.0 170.0\" stroke=\"#16a34a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M180.0 170.0L168.0 177.2L168.0 162.8Z\" fill=\"#16a34a\"/><path d=\"M106.0 170.0L78.0 170.0\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M66.0 170.0L78.0 162.8L78.0 177.2Z\" fill=\"#dc2626\"/><circle cx=\"108\" cy=\"170\" r=\"7\" fill=\"#0f1f33\"/><text x=\"108\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Lift bigger: climbs</text><path d=\"M310.0 170.0L353.0 170.0\" stroke=\"#16a34a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M365.0 170.0L353.0 177.2L353.0 162.8Z\" fill=\"#16a34a\"/><path d=\"M306.0 170.0L263.0 170.0\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M251.0 170.0L263.0 162.8L263.0 177.2Z\" fill=\"#dc2626\"/><circle cx=\"308\" cy=\"170\" r=\"7\" fill=\"#0f1f33\"/><text x=\"308\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Equal: stays level</text><path d=\"M510.0 170.0L533.0 170.0\" stroke=\"#16a34a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M545.0 170.0L533.0 177.2L533.0 162.8Z\" fill=\"#16a34a\"/><path d=\"M506.0 170.0L448.0 170.0\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M436.0 170.0L448.0 162.8L448.0 177.2Z\" fill=\"#dc2626\"/><circle cx=\"508\" cy=\"170\" r=\"7\" fill=\"#0f1f33\"/><text x=\"508\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Weight bigger: sinks</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Which force pulls a plane down toward the ground?",
+     "choices": [
+      "Weight",
+      "Lift",
+      "Thrust"
+     ],
+     "answer": 0,
+     "explain": "Weight is the pull of gravity, and it always pulls down.",
+     "feedback": [
+      null,
+      "Lift is the opposite: it pushes up.",
+      "Thrust pushes the plane forward, not down."
+     ]
+    },
+    {
+     "q": "A plane flies at a steady speed and height. What is true?",
+     "choices": [
+      "The forces are balanced",
+      "There are no forces on it",
+      "Thrust is much bigger than drag"
+     ],
+     "answer": 0,
+     "explain": "Steady speed and height means the forces are balanced: thrust equals drag and lift equals weight.",
+     "feedback": [
+      null,
+      "All four forces are still acting. They just cancel each other out.",
+      "If thrust were bigger than drag, the plane would be speeding up."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Force",
+     "A push or a pull. A force has a size and a direction."
+    ],
+    [
+     "Thrust",
+     "The force that pushes a plane forward. Engines and propellers make thrust."
+    ],
+    [
+     "Drag",
+     "Air pushing back on something moving through it. Also called air resistance."
+    ],
+    [
+     "Lift",
+     "The upward push that wings make when air flows past them."
+    ],
+    [
+     "Weight",
+     "The pull of gravity on an object. It always points down, toward the centre of Earth."
+    ],
+    [
+     "Balanced forces",
+     "Forces that are equal in size and opposite in direction, so nothing changes."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "zKSNudPl9UI",
+    "title": "The Four Forces of Flight",
+    "channel": "Smithsonian National Air and Space Museum",
+    "minutes": 3,
+    "notice": "Watch the museum educator show each force with simple objects.",
+    "watch_for": [
+     "Name the four forces in the order the video shows them.",
+     "Find the pair of forces that works against each other sideways.",
+     "Notice what happens when one force gets bigger than its partner."
+    ],
+    "after": {
+     "q": "In the video, which two forces work against each other along the direction the plane is moving?",
+     "choices": [
+      "Thrust and drag",
+      "Lift and weight",
+      "Lift and thrust"
+     ],
+     "answer": 0,
+     "explain": "Thrust pushes forward and drag pushes back, so they are a pair.",
+     "feedback": [
+      null,
+      "Lift and weight are a pair too, but they act up and down.",
+      "Lift acts up and thrust acts forward, so they are not opposites."
+     ]
+    }
+   },
+   "explore": {
+    "heading": "Four Forces Flight Lab",
+    "type": "interactive",
+    "name": "flight-forces",
+    "title": "Four Forces Flight Lab: thrust, drag, lift and weight",
+    "height": 600,
+    "text": "Take off from the runway. Change the thrust, the wing tilt and the cargo, and watch the force arrows grow and shrink. Can you make the plane fly level with all four forces balanced?",
+    "description": "A simple flight model: lift and drag grow with the square of the speed, and wings stall when tilted more than 15 degrees."
+   },
+   "examples": [
+    {
+     "title": "Taking off",
+     "steps": [
+      "On the runway, the pilot gives full power. Thrust is much bigger than drag, so the plane speeds up.",
+      "Faster air over the wings makes more lift.",
+      "When lift becomes bigger than weight, the plane lifts off and climbs."
+     ]
+    },
+    {
+     "title": "Landing",
+     "steps": [
+      "The pilot lowers the power. Now drag is bigger than thrust, so the plane slows down.",
+      "Slower air makes less lift. Weight is now a little bigger than lift, so the plane gently sinks.",
+      "On the ground, brakes add even more force against the motion to stop the plane."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"If a plane is moving, there must be more thrust than drag.\"",
+    "why": "A plane flying at a steady speed has thrust EQUAL to drag. You only need more thrust than drag to speed up. Balanced forces keep things moving just the way they already are."
+   },
+   "guided": {
+    "problem": "A glider has no engine. It is flying, but slowly sinking and slowing down. Let's figure out its forces.",
+    "steps": [
+     {
+      "q": "Does a glider have any thrust from an engine? (yes or no)",
+      "answers": [
+       "no"
+      ],
+      "hint": "A glider has no engine or propeller.",
+      "explain": "No engine means no thrust from an engine."
+     },
+     {
+      "q": "Which force pushes back on the glider as it moves through the air?",
+      "answers": [
+       "drag",
+       "airresistance"
+      ],
+      "hint": "It is the force of air pushing against a moving object.",
+      "explain": "Drag pushes back, so the glider slows down unless it dives to keep its speed."
+     },
+     {
+      "q": "The glider is sinking. Which is bigger: lift or weight?",
+      "answers": [
+       "weight"
+      ],
+      "hint": "Sinking means the downward force wins.",
+      "explain": "Weight is a bit bigger than lift, so the glider slowly sinks."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which force do a plane's engines make?",
+     "choices": [
+      "Thrust",
+      "Lift",
+      "Weight",
+      "Drag"
+     ],
+     "answer": 0,
+     "explain": "Engines and propellers push the plane forward. That push is thrust.",
+     "feedback": [
+      null,
+      "Wings make lift, not the engines.",
+      "Weight comes from gravity, not engines.",
+      "Drag comes from the air pushing back."
+     ]
+    },
+    {
+     "q": "Which pair of forces works against each other?",
+     "choices": [
+      "Lift and weight",
+      "Lift and thrust",
+      "Thrust and weight",
+      "Drag and lift"
+     ],
+     "answer": 0,
+     "explain": "Lift pushes up and weight pulls down, so they are opposite.",
+     "feedback": [
+      null,
+      "Lift is up and thrust is forward. They are not opposite.",
+      "Thrust is forward and weight is down. They are not opposite.",
+      "Drag is backward and lift is up. They are not opposite."
+     ]
+    },
+    {
+     "q": "A plane's thrust becomes bigger than its drag. What happens?",
+     "choices": [
+      "It speeds up",
+      "It slows down",
+      "It keeps the same speed",
+      "It falls"
+     ],
+     "answer": 0,
+     "explain": "Unbalanced forward forces make it speed up.",
+     "feedback": [
+      null,
+      "That would happen if drag were bigger.",
+      "Same speed happens only when thrust equals drag.",
+      "Thrust and drag change the speed, not up and down."
+     ]
+    },
+    {
+     "q": "Which force always points toward the ground?",
+     "choices": [
+      "Weight",
+      "Lift",
+      "Drag",
+      "Thrust"
+     ],
+     "answer": 0,
+     "explain": "Gravity always pulls down, so weight always points down.",
+     "feedback": [
+      null,
+      "Lift usually points up.",
+      "Drag points opposite to the direction of motion.",
+      "Thrust points the way the engine pushes."
+     ]
+    },
+    {
+     "q": "A loaded cargo plane needs more lift than an empty one. Why?",
+     "choices": [
+      "It has more weight",
+      "It has less drag",
+      "It has more thrust",
+      "Its wings are smaller"
+     ],
+     "answer": 0,
+     "explain": "More cargo means more mass, so more weight to hold up.",
+     "feedback": [
+      null,
+      "Drag is about air pushing back, not about how much lift is needed.",
+      "Thrust pushes forward. It does not change how much weight there is.",
+      "The wings are the same size. The cargo is what changed."
+     ]
+    },
+    {
+     "q": "Think harder: a plane flies level at a steady speed. The pilot adds a heavy load of fuel. If nothing else changes, what will happen?",
+     "choices": [
+      "It will start to sink",
+      "It will climb",
+      "It will speed up",
+      "Nothing will change"
+     ],
+     "answer": 0,
+     "explain": "Weight is now bigger than lift, so the plane sinks until the pilot makes more lift.",
+     "feedback": [
+      null,
+      "Climbing needs lift bigger than weight, but weight just went up.",
+      "More weight does not add thrust.",
+      "Adding weight unbalances lift and weight."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "A bird uses the same four forces. Flapping gives it thrust, its wings make lift, and it tucks its wings in to make less drag when it dives. Pilots of Canada's water bombers fight forest fires by carefully balancing a huge extra weight of water.",
+    "think": "A paper airplane has no engine. Where does its thrust come from, and why does it always land in the end?"
+   },
+   "challenge": {
+    "title": "Go further: the paper airplane test",
+    "text": "Fold two paper airplanes that are exactly the same. Add a paper clip to the nose of one.",
+    "steps": [
+     "Throw each one five times with the same gentle push.",
+     "Measure how far each one goes.",
+     "Which force did the paper clip change? Did it help or hurt? Explain with force words."
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Air, Aerodynamics & Flight Vocabulary (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Vocabulary%20-%20Air%20Aerodynamics%20and%20Flight.pdf",
+     "desc": "Mr. Polsky's word list with definitions and pictures: airfoil, drag, lift, thrust and more."
+    },
+    {
+     "type": "website",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "How Things Fly: The Four Forces",
+     "url": "https://howthingsfly.si.edu/forces-flight/four-forces",
+     "desc": "Read how lift, weight, thrust and drag play tug-of-war during takeoff, flying level and landing, then try the pop quiz."
+    },
+    {
+     "type": "activity",
+     "provider": "NASA",
+     "title": "Four Forces of Flight activities",
+     "url": "https://www.nasa.gov/stem-content/four-forces-of-flight/",
+     "desc": "Hands-on experiments with balloons, balls and a fan that show weight, thrust, drag and lift. Includes a printable PDF."
+    },
+    {
+     "type": "interactive",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "Controlled Flight simulator",
+     "url": "https://howthingsfly.si.edu/activities/controlled-flight",
+     "desc": "Learn the controls, then fly a Cessna, a Corsair and an aerobatic plane. (Mr. Polsky's classes called this the Polsky Airlines job interview!)"
+    },
+    {
+     "type": "website",
+     "provider": "NASA Glenn Research Center",
+     "title": "Four Forces on an Airplane",
+     "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/",
+     "desc": "A one-page NASA explanation with a diagram of the four forces. Good for a challenge reader."
+    }
+   ],
+   "grownups": "Your child is learning the four forces of flight: thrust, drag, lift and weight. Ask them to point to each force on a bird or a plane you see, and to say which force wins when it takes off.",
+   "path": "science/flight-floating/four-forces.html"
+  },
+  {
+   "slug": "thrust-and-drag",
+   "card": "assets/units/flight-floating/lesson-2.svg",
+   "title": "Thrust and Drag",
+   "nav_title": "Thrust & drag",
+   "intro": "Why do race cars, birds and rockets have pointy shapes, while parachutes are big and wide? It is all about drag.",
+   "description": "Grade 5 science: thrust and drag (air resistance), streamlined shapes, parachutes and terminal speed, with a parachute drop lab.",
+   "teaches": "Explain how thrust moves things forward, how drag pushes back, and how shape and size change drag.",
+   "learn_heading": "Pushing forward and pushing back",
+   "learn": [
+    {
+     "title": "Thrust is the forward push",
+     "body": "A propeller or jet engine pushes air backward very fast. The air pushes the plane forward with the same strength. That push is thrust. A rocket works the same way with hot gas, and a bird gets thrust by pushing air back with its wings."
+    },
+    {
+     "title": "Drag is the air pushing back",
+     "body": "Air is made of tiny particles. Anything moving through air bumps into them, and they push back. This push is called drag or air resistance. The faster you go, the bigger the drag. Stick your hand out of a moving car window to feel it."
+    },
+    {
+     "title": "Shape changes drag",
+     "body": "A flat front shoves a lot of air out of the way and leaves swirling air behind it. A smooth, pointed shape lets air slide past. That is called streamlined. Planes, fish, birds and bullet trains are streamlined to make less drag.",
+     "visual": "<svg viewBox=\"0 0 640 246\" width=\"640\" role=\"img\" aria-label=\"Air flowing past three shapes. A flat front makes the air swirl and causes lots of drag. A rounded shape causes less drag. A streamlined shape lets air slide past smoothly with the least drag.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"246\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M10 70C60 70 70 42 110 42S156 70 160 70q6 13 12 0q6 -13 12 0q6 13 12 0q6 -13 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M10 95C60 95 70 81 110 81S156 95 160 95q6 13 12 0q6 -13 12 0q6 13 12 0q6 -13 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M10 120C60 120 70 120 110 120S156 120 160 120q6 13 12 0q6 -13 12 0q6 13 12 0q6 -13 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M10 145C60 145 70 159 110 159S156 145 160 145q6 13 12 0q6 -13 12 0q6 13 12 0q6 -13 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M10 170C60 170 70 198 110 198S156 170 160 170q6 13 12 0q6 -13 12 0q6 13 12 0q6 -13 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><rect x=\"70\" y=\"80\" width=\"80\" height=\"80\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"110\" y=\"210\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Flat front</text><text x=\"110\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">lots of drag</text><path d=\"M210 70C260 70 270 42 310 42S356 70 360 70q6 8 12 0q6 -8 12 0q6 8 12 0q6 -8 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M210 95C260 95 270 81 310 81S356 95 360 95q6 8 12 0q6 -8 12 0q6 8 12 0q6 -8 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M210 120C260 120 270 120 310 120S356 120 360 120q6 8 12 0q6 -8 12 0q6 8 12 0q6 -8 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M210 145C260 145 270 159 310 159S356 145 360 145q6 8 12 0q6 -8 12 0q6 8 12 0q6 -8 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M210 170C260 170 270 198 310 198S356 170 360 170q6 8 12 0q6 -8 12 0q6 8 12 0q6 -8 12 0\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><ellipse cx=\"310\" cy=\"120\" rx=\"50\" ry=\"40\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"310\" y=\"210\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Rounded</text><text x=\"310\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">less drag</text><path d=\"M410 70C460 70 470 42 510 42S560 70 570 70\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M410 95C460 95 470 81 510 81S560 95 570 95\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M410 120C460 120 470 120 510 120S560 120 570 120\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M410 145C460 145 470 159 510 159S560 145 570 145\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M410 170C460 170 470 198 510 198S560 170 570 170\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\" stroke-opacity=\".9\"/><path d=\"M455 120C470 90 520 92 570 120C520 148 470 150 455 120Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"510\" y=\"210\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Streamlined</text><text x=\"510\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">least drag</text></svg>"
+    },
+    {
+     "title": "Parachutes make drag on purpose",
+     "body": "A falling object speeds up until drag grows as big as its weight. Then the forces are balanced, so it stops speeding up. This top speed is called terminal speed. A wide parachute makes so much drag that the top speed is slow and safe.",
+     "visual": "<svg viewBox=\"0 0 600 246\" width=\"600\" role=\"img\" aria-label=\"Graph of speed while falling. Without a parachute the speed grows for a long time before it levels off at a high top speed. With a parachute the speed levels off quickly at a low top speed. Speed stops growing when drag equals weight.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"246\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M70 30V200H560\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><text x=\"30\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Speed</text><text x=\"315\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Time falling</text><polyline points=\"70.0,200.0 74.8,199.6 79.6,199.1 84.4,198.7 89.2,198.2 94.0,197.8 98.8,197.4 103.6,196.9 108.4,196.5 113.2,196.0 118.0,195.6 122.8,195.2 127.6,194.7 132.4,194.3 137.2,193.8 142.0,193.4 146.8,192.9 151.6,192.5 156.4,192.1 161.2,191.6 166.0,191.2 170.8,190.8 175.6,190.3 180.4,189.9 185.2,189.4 190.0,189.0 194.8,188.6 199.6,188.1 204.4,187.7 209.2,187.2 214.0,186.8 218.8,186.4 223.6,185.9 228.4,185.5 233.2,185.1 238.0,184.6 242.8,184.2 247.6,183.7 252.4,183.3 257.2,182.9 262.0,182.4 266.8,182.0 271.6,181.6 276.4,181.1 281.2,180.7 286.0,180.3 290.8,179.8 295.6,179.4 300.4,179.0 305.2,178.5 310.0,178.1 314.8,177.7 319.6,177.2 324.4,176.8 329.2,176.4 334.0,176.0 338.8,175.5 343.6,175.1 348.4,174.7 353.2,174.2 358.0,173.8 362.8,173.4 367.6,173.0 372.4,172.5 377.2,172.1 382.0,171.7 386.8,171.3 391.6,170.8 396.4,170.4 401.2,170.0 406.0,169.6 410.8,169.1 415.6,168.7 420.4,168.3 425.2,167.9 430.0,167.5 434.8,167.0 439.6,166.6 444.4,166.2 449.2,165.8 454.0,165.4 458.8,164.9 463.6,164.5 468.4,164.1 473.2,163.7 478.0,163.3 482.8,162.9 487.6,162.4 492.4,162.0 497.2,161.6 502.0,161.2 506.8,160.8 511.6,160.4 516.4,160.0 521.2,159.6 526.0,159.2 530.8,158.8 535.6,158.3 540.4,157.9 545.2,157.5 550.0,157.1\" stroke=\"#dc2626\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M70 50H560\" stroke=\"#dc2626\" stroke-dasharray=\"4 6\" stroke-opacity=\".6\"/><text x=\"556\" y=\"40\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">No parachute</text><polyline points=\"70.0,200.0 74.8,199.6 79.6,199.1 84.4,198.7 89.2,198.2 94.0,197.8 98.8,197.4 103.6,196.9 108.4,196.5 113.2,196.0 118.0,195.6 122.8,195.2 127.6,194.7 132.4,194.3 137.2,193.9 142.0,193.4 146.8,193.0 151.6,192.6 156.4,192.1 161.2,191.7 166.0,191.3 170.8,190.9 175.6,190.4 180.4,190.0 185.2,189.6 190.0,189.2 194.8,188.8 199.6,188.4 204.4,188.0 209.2,187.5 214.0,187.1 218.8,186.7 223.6,186.3 228.4,185.9 233.2,185.5 238.0,185.1 242.8,184.8 247.6,184.4 252.4,184.0 257.2,183.6 262.0,183.2 266.8,182.8 271.6,182.5 276.4,182.1 281.2,181.7 286.0,181.3 290.8,181.0 295.6,180.6 300.4,180.3 305.2,179.9 310.0,179.6 314.8,179.2 319.6,178.9 324.4,178.5 329.2,178.2 334.0,177.8 338.8,177.5 343.6,177.2 348.4,176.9 353.2,176.5 358.0,176.2 362.8,175.9 367.6,175.6 372.4,175.3 377.2,175.0 382.0,174.7 386.8,174.4 391.6,174.1 396.4,173.8 401.2,173.5 406.0,173.2 410.8,172.9 415.6,172.6 420.4,172.4 425.2,172.1 430.0,171.8 434.8,171.6 439.6,171.3 444.4,171.0 449.2,170.8 454.0,170.5 458.8,170.3 463.6,170.0 468.4,169.8 473.2,169.5 478.0,169.3 482.8,169.1 487.6,168.8 492.4,168.6 497.2,168.4 502.0,168.2 506.8,167.9 511.6,167.7 516.4,167.5 521.2,167.3 526.0,167.1 530.8,166.9 535.6,166.7 540.4,166.5 545.2,166.3 550.0,166.1\" stroke=\"#7c3aed\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M70 155H560\" stroke=\"#7c3aed\" stroke-dasharray=\"4 6\" stroke-opacity=\".6\"/><text x=\"556\" y=\"145\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#7c3aed\">With a parachute</text><text x=\"330\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">Speed stops growing when drag = weight</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What happens to drag when something moves faster?",
+     "choices": [
+      "It gets bigger",
+      "It gets smaller",
+      "It stays the same"
+     ],
+     "answer": 0,
+     "explain": "The faster you go, the harder the air pushes back.",
+     "feedback": [
+      null,
+      "Moving faster makes you hit more air each second, so drag grows.",
+      "Drag changes with speed. Think about your hand out a car window."
+     ]
+    },
+    {
+     "q": "Which shape makes the least drag?",
+     "choices": [
+      "A smooth, pointed shape",
+      "A flat board facing forward",
+      "An open umbrella"
+     ],
+     "answer": 0,
+     "explain": "A streamlined shape lets the air slide past smoothly.",
+     "feedback": [
+      null,
+      "A flat board shoves lots of air out of the way.",
+      "An umbrella catches air, like a parachute."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Thrust",
+     "The force that pushes something forward, like a propeller or jet engine pushing a plane."
+    ],
+    [
+     "Drag",
+     "Air pushing back on a moving object. It grows when you go faster."
+    ],
+    [
+     "Air resistance",
+     "Another name for drag in air.",
+     "air ree-ZIS-tance"
+    ],
+    [
+     "Streamlined",
+     "Shaped so air or water slides past smoothly, which makes less drag."
+    ],
+    [
+     "Terminal speed",
+     "The top speed of a falling object, reached when drag equals weight.",
+     "TER-min-al speed"
+    ],
+    [
+     "Propeller",
+     "Spinning blades that push air backward to make thrust."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "Ab_g5sLoXoY",
+    "title": "Playtime with Parachutes | Physics for Kids",
+    "channel": "SciShow Kids",
+    "minutes": 4,
+    "notice": "Watch how a parachute uses air to slow a fall.",
+    "watch_for": [
+     "Find the force that pulls the toy down.",
+     "Find the force that the parachute catches from the air.",
+     "Notice which parachute falls slowest, and guess why."
+    ],
+    "after": {
+     "q": "Why does a bigger parachute fall more slowly?",
+     "choices": [
+      "It pushes against more air, so there is more drag",
+      "It has less weight",
+      "Gravity stops working on it"
+     ],
+     "answer": 0,
+     "explain": "A wider parachute hits more air, so drag balances weight at a slower speed.",
+     "feedback": [
+      null,
+      "A bigger parachute actually weighs a little more, not less.",
+      "Gravity always pulls. The parachute just adds drag to fight it."
+     ]
+    }
+   },
+   "explore": {
+    "heading": "Parachute Drop Lab",
+    "type": "interactive",
+    "name": "parachute-lab",
+    "title": "Parachute Drop Lab: drag, weight and terminal speed",
+    "height": 620,
+    "text": "Drop a package from 50 metres. Change the parachute size and the mass of the package. Watch the drag arrow grow until it matches weight, then check the landing speed. Can you land a 500 g package gently?",
+    "description": "The model uses real air density and the drag equation, so drag grows with the square of the speed."
+   },
+   "examples": [
+    {
+     "title": "The skydiver",
+     "steps": [
+      "A skydiver jumps. At first, weight is much bigger than drag, so the skydiver speeds up.",
+      "As speed grows, drag grows too. At about 200 km/h, drag equals weight.",
+      "Now the forces are balanced and the speed stops growing. When the parachute opens, drag jumps up and the skydiver slows to a safe speed."
+     ]
+    },
+    {
+     "title": "Cycling into the wind",
+     "steps": [
+      "A cyclist pedals hard on a windy day. Pedalling gives thrust.",
+      "Sitting up straight catches lots of air, making lots of drag.",
+      "Tucking down low makes the cyclist more streamlined, so drag shrinks and they go faster with the same effort."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Heavy things always fall faster because gravity pulls them harder.\"",
+    "why": "Without air, a feather and a hammer fall at the same speed. Astronauts tested this on the Moon! On Earth, drag is what makes the difference. A feather has lots of drag for its tiny weight, so it reaches a very slow top speed."
+   },
+   "guided": {
+    "problem": "Sam drops two identical toy figures from a balcony. One has a paper parachute. Let's explain what happens.",
+    "steps": [
+     {
+      "q": "Which toy lands first: the one with or without the parachute? (with or without)",
+      "answers": [
+       "without"
+      ],
+      "hint": "Which one has more drag?",
+      "explain": "Without a parachute there is much less drag, so it falls faster."
+     },
+     {
+      "q": "Name the force that the parachute increases.",
+      "answers": [
+       "drag",
+       "airresistance"
+      ],
+      "hint": "It is the air pushing back.",
+      "explain": "The parachute catches air, which makes much more drag."
+     },
+     {
+      "q": "When the toy stops speeding up, drag is equal to which force?",
+      "answers": [
+       "weight",
+       "gravity"
+      ],
+      "hint": "Which force pulls it down?",
+      "explain": "When drag equals weight, the forces are balanced and the speed stays the same."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "What makes thrust for a propeller plane?",
+     "choices": [
+      "The propeller pushing air backward",
+      "The wings pushing air down",
+      "Gravity pulling the plane",
+      "The wheels on the runway"
+     ],
+     "answer": 0,
+     "explain": "The propeller throws air backward, and the air pushes the plane forward.",
+     "feedback": [
+      null,
+      "Wings pushing air down make lift, not thrust.",
+      "Gravity makes weight, which pulls down.",
+      "Wheels only help on the ground. In the air, the propeller makes thrust."
+     ]
+    },
+    {
+     "q": "Why are race cars low and pointed?",
+     "choices": [
+      "To make less drag",
+      "To make more weight",
+      "To make more lift",
+      "To catch more air"
+     ],
+     "answer": 0,
+     "explain": "A low, pointed shape is streamlined, so the air slides past with less drag.",
+     "feedback": [
+      null,
+      "Race cars are built to be light, not heavy.",
+      "Race cars actually try NOT to lift off the road.",
+      "Catching air would slow them down."
+     ]
+    },
+    {
+     "q": "A skydiver falls at the same speed for a while. What is true?",
+     "choices": [
+      "Drag equals weight",
+      "Drag is zero",
+      "Weight is zero",
+      "Drag is bigger than weight"
+     ],
+     "answer": 0,
+     "explain": "Same speed means balanced forces: drag equals weight.",
+     "feedback": [
+      null,
+      "There is lots of drag at high speed.",
+      "Gravity keeps pulling, so weight is not zero.",
+      "If drag were bigger, the skydiver would be slowing down."
+     ]
+    },
+    {
+     "q": "Which would fall most slowly?",
+     "choices": [
+      "A flat sheet of paper",
+      "The same paper crumpled into a ball",
+      "A coin",
+      "A marble"
+     ],
+     "answer": 0,
+     "explain": "The flat sheet has a large area for its weight, so it has lots of drag.",
+     "feedback": [
+      null,
+      "Crumpling the paper makes it smaller, so it has less drag and falls faster.",
+      "A coin is heavy for its small size, so drag cannot slow it much.",
+      "A marble is small and heavy, so it falls fast."
+     ]
+    },
+    {
+     "q": "Why do swimmers wear tight suits and caps?",
+     "choices": [
+      "To make the water slide past with less drag",
+      "To keep their weight up",
+      "To make more thrust from the suit",
+      "To float higher"
+     ],
+     "answer": 0,
+     "explain": "Water causes drag too. Smooth suits and caps are more streamlined.",
+     "feedback": [
+      null,
+      "A swimmer's weight does not help them go faster.",
+      "The suit does not push. Arms and legs make the thrust.",
+      "Floating is about buoyancy, not the suit."
+     ]
+    },
+    {
+     "q": "Think harder: a parachute lands a 250 g package at 3 m/s. You make the package 500 g. What will happen to the landing speed?",
+     "choices": [
+      "It will be faster",
+      "It will be slower",
+      "It will be the same",
+      "The parachute will not open"
+     ],
+     "answer": 0,
+     "explain": "More weight needs more drag to balance it. Drag only grows if the speed grows, so the package falls faster.",
+     "feedback": [
+      null,
+      "More weight pulls harder, so it cannot be slower.",
+      "The weight changed, so the balance point changes too.",
+      "The parachute still opens. It just has more weight to hold back."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Engineers test car and plane shapes in wind tunnels to cut drag and save fuel. The Canadarm, Canadian snowboarders and speed skaters all use streamlined shapes. Even maple keys spin to make drag so the seeds float farther from the tree.",
+    "think": "Why would a cyclist going downhill tuck their body down low? Use the words drag and streamlined."
+   },
+   "challenge": {
+    "title": "Go further: build the slowest parachute",
+    "text": "With an adult, make parachutes from a plastic bag, string and a small toy or a few paper clips.",
+    "steps": [
+     "Make three canopies: small, medium and large squares.",
+     "Drop each from the same height (a stair landing works well) and time the fall three times.",
+     "Make a table of size and time. Does doubling the size double the time? Try cutting a small hole in the top of the best one. What changes?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Parachute Design Challenge (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Parachute%20Challenge.pdf",
+     "desc": "Plan, build and test a paper parachute that carries a load. Record each trial and how you improved it."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "It's a Drag: Notes & Challenge (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Drag.pdf",
+     "desc": "Notes on drag and streamlining, plus a timing challenge with paper shapes."
+    },
+    {
+     "type": "video",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "How Things Fly: Drag demo",
+     "url": "https://howthingsfly.si.edu/media/drag-0",
+     "desc": "See friction drag and pressure drag with a golf ball, a disc and a teardrop shape."
+    },
+    {
+     "type": "activity",
+     "provider": "NASA",
+     "title": "Four Forces of Flight activities",
+     "url": "https://www.nasa.gov/stem-content/four-forces-of-flight/",
+     "desc": "Hands-on experiments with balloons, balls and a fan that show weight, thrust, drag and lift. Includes a printable PDF."
+    },
+    {
+     "type": "website",
+     "provider": "Black Gold Regional Division",
+     "title": "Grade 5 Science 5 (Black Gold)",
+     "url": "https://sites.google.com/gshare.blackgold.ca/grade5/science-5",
+     "desc": "Black Gold teachers' Grade 5 Science pages for the new Alberta curriculum, with notes and activities for each unit."
+    }
+   ],
+   "grownups": "This lesson is about thrust (the forward push) and drag (air pushing back). In the car, have your child feel the air on a flat hand and on a hand turned sideways, and explain the difference using the word \"drag\".",
+   "path": "science/flight-floating/thrust-and-drag.html"
+  },
+  {
+   "slug": "lift-and-weight",
+   "card": "assets/units/flight-floating/lesson-3.svg",
+   "title": "Lift and Weight",
+   "nav_title": "Lift & weight",
+   "intro": "A jumbo jet can weigh as much as 50 elephants. How can wings hold all that up? See the air at work.",
+   "description": "Grade 5 science: how wings make lift by turning air downward, angle of attack, stalls, and how lift must match weight.",
+   "teaches": "Explain how a wing makes lift and how speed, wing tilt and weight change whether a plane climbs or sinks.",
+   "learn_heading": "How do wings lift?",
+   "learn": [
+    {
+     "title": "Weight pulls everything down",
+     "body": "Weight is the pull of gravity. A plane, its fuel, its passengers and their bags all add weight. To stay in the air, the wings have to push up just as hard as weight pulls down. That upward push is lift."
+    },
+    {
+     "title": "Wings turn the air downward",
+     "body": "A wing is shaped and tilted so that air flowing past is pushed downward behind it. When the wing pushes air down, the air pushes the wing up. Air pressure also becomes lower above the wing than below it. Together, these make lift.",
+     "visual": "<svg viewBox=\"0 0 640 250\" width=\"640\" role=\"img\" aria-label=\"Air flowing past a tilted wing. The wing turns the air downward, and the air pushes the wing up. Air pressure is lower above the wing and higher below it. The upward push is lift.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"250\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M20 40C170 40 220 32 300 42S440 66 600 88\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M20 64C170 64 220 56 300 66S440 90 600 112\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M20 88C170 88 220 80 300 90S440 114 600 136\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M20 150C170 150 220 142 300 152S440 168 600 190\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M20 174C170 174 220 166 300 176S440 192 600 214\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M20 198C170 198 220 190 300 200S440 216 600 238\" stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M170 122C220 98 320 98 410 132C330 128 240 130 170 122Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M300.0 104.0L300.0 42.8\" stroke=\"#16a34a\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M300.0 26.0L310.1 42.8L289.9 42.8Z\" fill=\"#16a34a\"/><text x=\"316\" y=\"40\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#16a34a\">Lift</text><path d=\"M520.0 178.0L550.4 200.8\" stroke=\"#0284c7\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M560.0 208.0L546.1 206.6L554.7 195.0Z\" fill=\"#0284c7\"/><text x=\"520\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Air is turned downward</text><text x=\"110\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Air</text><path d=\"M80.0 154.0L132.8 154.0\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M140.0 154.0L132.8 158.3L132.8 149.7Z\" fill=\"#38bdf8\"/><text x=\"260\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0369a1\">lower pressure</text><text x=\"270\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#b45309\">higher pressure</text></svg>"
+    },
+    {
+     "title": "Faster air means more lift",
+     "body": "Lift grows quickly with speed. If a plane goes twice as fast, its wings make about four times as much lift. That is why planes need a long runway to speed up before they can take off."
+    },
+    {
+     "title": "Tilt helps, but too much causes a stall",
+     "body": "Tilting the front of the wing up a little makes more lift. Tilt it too far, about 15 degrees or more, and the air can no longer follow the top of the wing. It breaks away and swirls, and the lift suddenly drops. This is called a stall.",
+     "visual": "<svg viewBox=\"0 0 640 230\" width=\"640\" role=\"img\" aria-label=\"Three wings. With a small tilt the wing makes a little lift. With a bigger tilt it makes more lift. If the wing is tilted too steeply, the air breaks away from the top and the lift drops. This is called a stall.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"230\" rx=\"14\" fill=\"#f1f6fc\"/><g transform=\"rotate(-2 110 140)\"><path d=\"M40 140C70 124 130 124 180 142C130 146 80 146 40 140Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/></g><path d=\"M110.0 126.0L110.0 110.4\" stroke=\"#16a34a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M110.0 96.0L118.6 110.4L101.4 110.4Z\" fill=\"#16a34a\"/><text x=\"110\" y=\"196\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Small tilt</text><text x=\"110\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">a little lift</text><g transform=\"rotate(-10 320 140)\"><path d=\"M250 140C280 124 340 124 390 142C340 146 290 146 250 140Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/></g><path d=\"M320.0 126.0L320.0 70.4\" stroke=\"#16a34a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M320.0 56.0L328.6 70.4L311.4 70.4Z\" fill=\"#16a34a\"/><text x=\"320\" y=\"196\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Bigger tilt</text><text x=\"320\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">more lift</text><g transform=\"rotate(-22 530 140)\"><path d=\"M460 140C490 124 550 124 600 142C550 146 500 146 460 140Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/></g><path d=\"M520 112q8 -14 16 0t16 0\" stroke=\"#f59e0b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M538 112q8 -14 16 0t16 0\" stroke=\"#f59e0b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M556 112q8 -14 16 0t16 0\" stroke=\"#f59e0b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M530.0 126.0L530.0 118.4\" stroke=\"#dc2626\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M530.0 104.0L538.6 118.4L521.4 118.4Z\" fill=\"#dc2626\"/><text x=\"530\" y=\"196\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Too steep: stall</text><text x=\"530\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">air breaks away, lift drops</text><text x=\"24\" y=\"30\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Air →</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "How does a wing push itself up?",
+     "choices": [
+      "It turns the air downward, and the air pushes back up",
+      "It is lighter than air",
+      "It pulls on the clouds"
+     ],
+     "answer": 0,
+     "explain": "Pushing air down makes the air push the wing up.",
+     "feedback": [
+      null,
+      "Wings are heavy. They work only when air moves past them.",
+      "Clouds have nothing to do with lift."
+     ]
+    },
+    {
+     "q": "What is a stall?",
+     "choices": [
+      "When a wing is tilted too much and lift suddenly drops",
+      "When the engine stops",
+      "When the plane stops on the runway"
+     ],
+     "answer": 0,
+     "explain": "A stall is about the wing, not the engine: the air breaks away from the top and lift drops.",
+     "feedback": [
+      null,
+      "An engine can stop without a stall. A stall is about the air over the wing.",
+      "Stopping on the runway is just parking!"
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Lift",
+     "The upward push made by wings when air flows past them."
+    ],
+    [
+     "Weight",
+     "The downward pull of gravity on an object."
+    ],
+    [
+     "Wing",
+     "A shaped surface that turns moving air downward to make lift."
+    ],
+    [
+     "Air pressure",
+     "How hard air particles push on a surface. Lower pressure above a wing helps lift it."
+    ],
+    [
+     "Angle of attack",
+     "How much the front of a wing is tilted up into the oncoming air."
+    ],
+    [
+     "Stall",
+     "When a wing is tilted too much, the air breaks away from its top and lift suddenly drops."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "3b9xCC_vaZQ",
+    "title": "Lift: Bernoulli's Principle (How Things Fly Demonstration)",
+    "channel": "Smithsonian National Air and Space Museum",
+    "minutes": 3,
+    "notice": "Watch how moving air changes air pressure.",
+    "watch_for": [
+     "Find where the air moves faster: above or below the wing.",
+     "Notice what happens to air pressure where air moves faster.",
+     "Watch the paper demo and predict what will happen before it does."
+    ],
+    "after": {
+     "q": "According to the video, where is the air pressure lower?",
+     "choices": [
+      "Above the wing, where the air moves faster",
+      "Below the wing",
+      "Inside the engine"
+     ],
+     "answer": 0,
+     "explain": "Faster air above the wing has lower pressure, so the higher pressure below pushes the wing up.",
+     "feedback": [
+      null,
+      "The air below is slower, with higher pressure.",
+      "The video is about air flowing over wings, not engines."
+     ]
+    },
+    "note": "The video explains lift with air pressure. That is true, but it is only half the story: the wing also turns air downward, and pushing air down pushes the wing up. Try it with your hand out a car window!"
+   },
+   "explore": {
+    "heading": "Wind Tunnel Wing Lab",
+    "type": "interactive",
+    "name": "wing-lab",
+    "title": "Wind Tunnel Wing Lab: lift, tilt and stalls",
+    "height": 600,
+    "text": "Turn on the wind and tilt the wing. Watch the air get turned downward and the lift arrow grow. Can you lift the heaviest toy plane? Then tilt too far and see a stall.",
+    "description": "Lift is calculated from air density, wind speed, wing area and tilt. Above about 15 degrees the wing stalls."
+   },
+   "examples": [
+    {
+     "title": "Your hand out the window",
+     "steps": [
+      "In a moving car (with an adult's OK), hold your hand flat. You feel only a little push back.",
+      "Tilt the front of your hand up a little. Your hand rises: that is lift!",
+      "Tilt it up a lot. The push becomes mostly backward and your hand is shoved back. That is like a stall with lots of drag."
+     ]
+    },
+    {
+     "title": "Hot day, longer runway",
+     "steps": [
+      "Hot air is thinner than cold air, so it has fewer particles to push down.",
+      "A plane needs more speed on a hot day to make enough lift.",
+      "So airports in hot places, or high in the mountains like Calgary, need long runways."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Air going over the top of the wing has to meet the air going under it at the back.\"",
+    "why": "Many books say this, but it is not true. Air over the top actually arrives at the back sooner. What really matters is that the wing turns the air downward and creates lower pressure on top."
+   },
+   "guided": {
+    "problem": "A toy glider keeps sinking right after you throw it. Let's use lift and weight to fix it.",
+    "steps": [
+     {
+      "q": "If the glider sinks, which is bigger: lift or weight?",
+      "answers": [
+       "weight"
+      ],
+      "hint": "Which way is it moving?",
+      "explain": "It sinks, so weight is bigger than lift."
+     },
+     {
+      "q": "To make more lift, should you throw it faster or slower?",
+      "answers": [
+       "faster"
+      ],
+      "hint": "Lift grows with speed.",
+      "explain": "More speed means much more lift."
+     },
+     {
+      "q": "Name one way to change the glider's weight to help it fly.",
+      "answers": [
+       "lighter",
+       "makeitlighter",
+       "removeweight",
+       "lessweight",
+       "removeclips",
+       "removepaperclips"
+      ],
+      "hint": "Should it be heavier or lighter?",
+      "explain": "Making it lighter means the lift it already has can hold it up."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which force must lift balance for a plane to fly level?",
+     "choices": [
+      "Weight",
+      "Thrust",
+      "Drag",
+      "Speed"
+     ],
+     "answer": 0,
+     "explain": "Lift pushes up and weight pulls down, so they must be equal to fly level.",
+     "feedback": [
+      null,
+      "Thrust is balanced by drag, not by lift.",
+      "Drag is balanced by thrust.",
+      "Speed is not a force."
+     ]
+    },
+    {
+     "q": "What happens to lift when a plane flies faster?",
+     "choices": [
+      "It increases",
+      "It decreases",
+      "It stays the same",
+      "It turns into thrust"
+     ],
+     "answer": 0,
+     "explain": "Faster air past the wing makes more lift.",
+     "feedback": [
+      null,
+      "Faster air means the wing turns more air down each second, so lift grows.",
+      "Speed changes lift a lot.",
+      "Lift and thrust are different forces."
+     ]
+    },
+    {
+     "q": "A pilot tilts the wing too steeply. What happens?",
+     "choices": [
+      "The wing stalls and lift drops",
+      "The plane goes faster",
+      "Weight disappears",
+      "Lift keeps growing forever"
+     ],
+     "answer": 0,
+     "explain": "Too much tilt makes the air break away from the top of the wing. Lift drops suddenly.",
+     "feedback": [
+      null,
+      "A steep tilt adds drag, which slows the plane.",
+      "Weight never disappears. Gravity always pulls.",
+      "Lift grows with tilt only up to about 15 degrees."
+     ]
+    },
+    {
+     "q": "Where is air pressure lower on a wing that is making lift?",
+     "choices": [
+      "On top of the wing",
+      "Under the wing",
+      "At the tip of the propeller",
+      "It is the same everywhere"
+     ],
+     "answer": 0,
+     "explain": "The lower pressure above and higher pressure below push the wing up.",
+     "feedback": [
+      null,
+      "The higher pressure is under the wing.",
+      "The propeller makes thrust, not lift for the wing.",
+      "If the pressure were the same, there would be no lift."
+     ]
+    },
+    {
+     "q": "Why can't a plane take off from a very short runway?",
+     "choices": [
+      "It can't go fast enough to make enough lift",
+      "It has too much thrust",
+      "The wings are too big",
+      "The runway is too heavy"
+     ],
+     "answer": 0,
+     "explain": "Wings need fast air to make enough lift. A short runway does not give enough time to speed up.",
+     "feedback": [
+      null,
+      "More thrust would actually help it take off sooner.",
+      "Bigger wings would help, not hurt.",
+      "The runway's weight has nothing to do with the plane's lift."
+     ]
+    },
+    {
+     "q": "Think harder: a cargo plane is loaded with twice as much freight. What does it need to do to take off?",
+     "choices": [
+      "Go faster to make more lift",
+      "Go slower",
+      "Tilt the wings down",
+      "Turn off the engines"
+     ],
+     "answer": 0,
+     "explain": "More weight needs more lift, and more speed makes more lift.",
+     "feedback": [
+      null,
+      "Going slower makes less lift.",
+      "Tilting the wing down makes less lift.",
+      "Without engines there is no thrust to get going."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Birds change their wing shape and tilt all the time. Canada geese spread their wings wide and tilt them up to land slowly. Wind turbine blades, sailboat sails and even hockey sticks use the same idea: turning moving air or water to make a push.",
+    "think": "Why do planes take off into the wind, not with the wind behind them?"
+   },
+   "challenge": {
+    "title": "Go further: the hair dryer wing",
+    "text": "Bend a strip of paper into a gentle curve and tape the ends to a pencil, like a wing.",
+    "steps": [
+     "Hold the pencil level in front of a hair dryer on the cool setting (ask an adult first).",
+     "Slowly tilt the pencil to change the wing's angle. When does the paper rise most?",
+     "Tilt it a lot. Does the wing still rise? Explain what you saw using the words lift and stall."
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Airfoil Design Task (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Airfoil%20Design%20Task.pdf",
+     "desc": "Design and test a foam wing that makes the most lift. Includes the proposal, research log and test sheet."
+    },
+    {
+     "type": "website",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "How Things Fly",
+     "url": "https://howthingsfly.si.edu/",
+     "desc": "The museum's flight website, with short explanations and interactives about air, lift, engines and more."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Glenn Research Center",
+     "title": "Four Forces on an Airplane",
+     "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/",
+     "desc": "A one-page NASA explanation with a diagram of the four forces. Good for a challenge reader."
+    },
+    {
+     "type": "interactive",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "Controlled Flight simulator",
+     "url": "https://howthingsfly.si.edu/activities/controlled-flight",
+     "desc": "Learn the controls, then fly a Cessna, a Corsair and an aerobatic plane. (Mr. Polsky's classes called this the Polsky Airlines job interview!)"
+    }
+   ],
+   "grownups": "This lesson explains how wings make lift and why too much tilt causes a stall. Watching birds land or planes take off together is a great way to talk about it.",
+   "path": "science/flight-floating/lift-and-weight.html"
+  },
+  {
+   "slug": "flight-before-airplanes",
+   "card": "assets/units/flight-floating/lesson-4.svg",
+   "title": "Flight Before Airplanes",
+   "nav_title": "Atlatls & arrows",
+   "intro": "Long before airplanes, people used the science of flight in tools like the atlatl and the bow and arrow. Discover the clever physics inside them.",
+   "description": "Grade 5 science: traditional technologies that use flight, including the First Nations atlatl (spear-thrower) and bow and arrow, and how thrust, drag and feathers (fletching) help them fly.",
+   "teaches": "Explain how traditional tools like the atlatl and bow and arrow use thrust, drag and stable shapes to fly far and straight.",
+   "learn_heading": "The science in traditional tools",
+   "learn": [
+    {
+     "title": "People have used flight for thousands of years",
+     "body": "First Nations peoples across what is now Canada, including the Plains peoples of Alberta, hunted with flying tools for thousands of years. These tools were designed by testing and improving, which is how engineers still work today."
+    },
+    {
+     "title": "The atlatl is a longer arm",
+     "body": "An atlatl (AT-lat-ul) is a spear-thrower: a stick with a hook that holds the back of a long dart. When you swing it, the end of the atlatl moves much farther than your hand in the same time. That gives the dart more thrust and much more speed.",
+     "visual": "<svg viewBox=\"0 0 640 244\" width=\"640\" role=\"img\" aria-label=\"An arm swinging an atlatl around the shoulder. In the same swing, the tip of the atlatl travels about 2 times as far as the hand, so it launches the dart much faster.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"244\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M40 214H600\" stroke=\"#94a3b8\" stroke-width=\"2\"/><g opacity=\"0.35\"><path d=\"M150 200L104.1 134.5\" stroke=\"#475569\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M104.1 134.5L83.0 55.2\" stroke=\"#a16207\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"104.1\" cy=\"134.5\" r=\"6\" fill=\"#475569\"/></g><g opacity=\"1\"><path d=\"M150 200L195.9 134.5\" stroke=\"#475569\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M195.9 134.5L263.1 87.5\" stroke=\"#a16207\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"195.9\" cy=\"134.5\" r=\"6\" fill=\"#475569\"/></g><path d=\"M104.1 134.5A80 80 0 0 1 195.9 134.5\" stroke=\"#2563eb\" stroke-width=\"4\" fill=\"none\"/><path d=\"M83.0 55.2A159.5 159.5 0 0 1 263.1 87.5\" stroke=\"#ea580c\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"9 6\"/><circle cx=\"150\" cy=\"200\" r=\"8\" fill=\"#0f1f33\"/><text x=\"150\" y=\"232\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">shoulder</text><path d=\"M370 66h34\" stroke=\"#2563eb\" stroke-width=\"4\"/><text x=\"414\" y=\"71\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#1d4ed8\">Path of the hand</text><path d=\"M370 104h34\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-dasharray=\"9 6\"/><text x=\"414\" y=\"109\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#ea580c\">Path of the atlatl tip</text><text x=\"370\" y=\"150\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"#334155\">Same swing, same time.</text><text x=\"370\" y=\"172\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"#334155\">The tip travels about 2 times as far,</text><text x=\"370\" y=\"194\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">so the dart leaves much faster.</text></svg>"
+    },
+    {
+     "title": "The bow stores energy",
+     "body": "When an archer pulls back a bow, the bent wood stores energy. When the string is let go, the bow springs back and pushes the arrow forward very fast. Once the arrow leaves the string, there is no more thrust. Only weight and drag act on it."
+    },
+    {
+     "title": "Feathers keep it pointed forward",
+     "body": "Feathers on the back of an arrow or dart are called fletching. If the arrow starts to turn, the air pushes harder on the feathers and swings the back into line. The arrow keeps pointing forward, so it makes less drag and flies straighter.",
+     "visual": "<svg viewBox=\"0 0 640 252\" width=\"640\" role=\"img\" aria-label=\"An arrow with feathers on the back keeps pointing forward and flies straight. An arrow without feathers tumbles end over end, makes more drag and lands short.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"252\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M40 82H600\" stroke=\"#16a34a\" stroke-dasharray=\"3 8\" stroke-width=\"3\"/><g transform=\"translate(250 82)\"><path d=\"M0 0L-14 -6L-14 6Z\" fill=\"#475569\"/><path d=\"M-14 0H-130\" stroke=\"#a16207\" stroke-width=\"4\"/><path d=\"M-110 0L-132 -12L-138 -12L-120 0Z\" fill=\"#ef4444\"/><path d=\"M-110 0L-132 12L-138 12L-120 0Z\" fill=\"#f87171\"/></g><g transform=\"translate(520 82)\"><path d=\"M0 0L-14 -6L-14 6Z\" fill=\"#475569\"/><path d=\"M-14 0H-130\" stroke=\"#a16207\" stroke-width=\"4\"/><path d=\"M-110 0L-132 -12L-138 -12L-120 0Z\" fill=\"#ef4444\"/><path d=\"M-110 0L-132 12L-138 12L-120 0Z\" fill=\"#f87171\"/></g><text x=\"40\" y=\"44\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#15803d\">With feathers: it keeps pointing forward and flies straight</text><path d=\"M40 170C150 162 220 186 320 174S470 200 600 196\" stroke=\"#dc2626\" stroke-dasharray=\"3 8\" stroke-width=\"3\" fill=\"none\"/><g transform=\"translate(110 166) rotate(25)\"><path d=\"M48 0L36 -5L36 5Z\" fill=\"#475569\"/><path d=\"M36 0H-48\" stroke=\"#a16207\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(240 178) rotate(100)\"><path d=\"M48 0L36 -5L36 5Z\" fill=\"#475569\"/><path d=\"M36 0H-48\" stroke=\"#a16207\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(370 178) rotate(175)\"><path d=\"M48 0L36 -5L36 5Z\" fill=\"#475569\"/><path d=\"M36 0H-48\" stroke=\"#a16207\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(500 190) rotate(250)\"><path d=\"M48 0L36 -5L36 5Z\" fill=\"#475569\"/><path d=\"M36 0H-48\" stroke=\"#a16207\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"40\" y=\"236\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#b91c1c\">No feathers: it tumbles, makes more drag and lands short</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "How does an atlatl help a hunter throw a dart faster?",
+     "choices": [
+      "It acts like a longer arm, so the end moves faster",
+      "It makes the dart lighter",
+      "It pulls the dart with a string"
+     ],
+     "answer": 0,
+     "explain": "The end of a longer lever moves farther in the same time, so it moves faster.",
+     "feedback": [
+      null,
+      "The dart weighs the same. The atlatl changes how fast it is launched.",
+      "That describes a bow, not an atlatl."
+     ]
+    },
+    {
+     "q": "What do the feathers on an arrow do?",
+     "choices": [
+      "Keep it pointing forward so it flies straight",
+      "Make it heavier so it goes farther",
+      "Give it thrust while it flies"
+     ],
+     "answer": 0,
+     "explain": "Fletching keeps the arrow lined up with its path, which means less drag.",
+     "feedback": [
+      null,
+      "Feathers are very light. Their job is to steer, not add weight.",
+      "Once the arrow leaves the bow, there is no more thrust."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Atlatl",
+     "A spear-thrower: a stick with a hook that launches a long dart faster than a hand can throw.",
+     "AT-lat-ul"
+    ],
+    [
+     "Fletching",
+     "The feathers or vanes on the back of an arrow or dart that keep it flying straight.",
+     "FLETCH-ing"
+    ],
+    [
+     "Projectile",
+     "An object that is thrown or launched and then flies on its own.",
+     "pro-JEK-tile"
+    ],
+    [
+     "Lever",
+     "A bar that turns around a point. A long lever makes its end move fast."
+    ],
+    [
+     "Stable",
+     "Steady. A stable arrow keeps pointing forward instead of tumbling."
+    ],
+    [
+     "Traditional technology",
+     "Tools and methods developed and passed down by a culture over many generations."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "tbLwuq-MK1Q",
+    "title": "The Legacy of Bow Making | Thrive: Traditions",
+    "channel": "Chickasaw TV",
+    "minutes": 6,
+    "notice": "This video is made by the Chickasaw Nation. Watch a traditional bow maker at work.",
+    "watch_for": [
+     "Notice what materials the bow is made from.",
+     "Listen for how the knowledge was passed down.",
+     "Look for the design choices that make the bow strong and springy."
+    ],
+    "after": {
+     "q": "Why is a bow made from wood that bends and springs back?",
+     "choices": [
+      "So it can store energy and push the arrow fast",
+      "So it is lighter to carry",
+      "So it floats in water"
+     ],
+     "answer": 0,
+     "explain": "A springy bow stores energy as it bends, then gives it to the arrow as thrust.",
+     "feedback": [
+      null,
+      "Being light is nice, but springiness is what launches the arrow.",
+      "Floating has nothing to do with shooting arrows."
+     ]
+    },
+    "note": "Made by an Indigenous nation about its own tradition. It shows the craft rather than the physics, so pair it with the Launch Lab."
+   },
+   "explore": {
+    "heading": "Launch Lab",
+    "type": "interactive",
+    "name": "launch-lab",
+    "title": "Launch Lab: hand throw, atlatl and bow",
+    "height": 600,
+    "text": "Choose a hand throw, an atlatl or a bow, set the launch angle, and turn the feathers on or off. Compare how far each one flies. Which angle sends it farthest?",
+    "description": "Launch speeds are typical values. Flight uses gravity and drag, and darts without feathers tumble and make much more drag."
+   },
+   "examples": [
+    {
+     "title": "Comparing launches",
+     "steps": [
+      "A hunter can throw a dart by hand at about 18 m/s.",
+      "With an atlatl, the same arm launches the dart at about 30 m/s.",
+      "Faster launch means more energy, so the dart flies much farther and hits harder."
+     ]
+    },
+    {
+     "title": "Why arrows have three feathers",
+     "steps": [
+      "If an arrow tilts as it flies, one side of the feathers meets more air.",
+      "That air pushes the back of the arrow back into line, like a weather vane turning into the wind.",
+      "Three feathers spaced evenly work no matter which way the arrow turns."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"An arrow keeps being pushed forward while it flies.\"",
+    "why": "The bow only pushes the arrow while the string is touching it. After that, no force pushes it forward. The arrow keeps moving because it is already moving, while drag slowly slows it and weight pulls it down into a curve."
+   },
+   "guided": {
+    "problem": "Two darts are launched with an atlatl at the same speed and angle. Dart A has feathers. Dart B does not.",
+    "steps": [
+     {
+      "q": "Which dart will tumble in the air? (A or B)",
+      "answers": [
+       "b",
+       "dartb"
+      ],
+      "hint": "Which one has nothing to keep it lined up?",
+      "explain": "Dart B has no fletching to keep it pointed forward, so it tumbles."
+     },
+     {
+      "q": "A tumbling dart makes more of which force?",
+      "answers": [
+       "drag",
+       "airresistance"
+      ],
+      "hint": "It is the air pushing back.",
+      "explain": "A tumbling dart shoves more air out of the way, so it makes more drag."
+     },
+     {
+      "q": "Which dart will fly farther? (A or B)",
+      "answers": [
+       "a",
+       "darta"
+      ],
+      "hint": "Less drag means it keeps its speed longer.",
+      "explain": "Dart A keeps its speed longer, so it flies farther and straighter."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "What is an atlatl?",
+     "choices": [
+      "A spear-thrower that launches darts",
+      "A kind of bow string",
+      "A type of feather",
+      "A small canoe"
+     ],
+     "answer": 0,
+     "explain": "An atlatl is a throwing stick that launches long darts.",
+     "feedback": [
+      null,
+      "A bow string is part of a bow, not an atlatl.",
+      "Feathers on a dart are fletching.",
+      "A canoe floats. An atlatl throws."
+     ]
+    },
+    {
+     "q": "After an arrow leaves the bow, which forces act on it?",
+     "choices": [
+      "Weight and drag",
+      "Thrust and lift",
+      "Only thrust",
+      "No forces at all"
+     ],
+     "answer": 0,
+     "explain": "Once it leaves the string, gravity pulls it down and drag slows it.",
+     "feedback": [
+      null,
+      "Thrust stops when the arrow leaves the string.",
+      "There is no more push from the bow.",
+      "Gravity and air always act on it."
+     ]
+    },
+    {
+     "q": "Why does an arrow fly in a curved path?",
+     "choices": [
+      "Weight pulls it down while it moves forward",
+      "The feathers steer it in a circle",
+      "The bow bends it",
+      "Drag pushes it upward"
+     ],
+     "answer": 0,
+     "explain": "It keeps moving forward while gravity pulls it down, which makes a curve.",
+     "feedback": [
+      null,
+      "Feathers keep it straight, not curved.",
+      "The arrow is stiff and does not bend much.",
+      "Drag points backward, not up."
+     ]
+    },
+    {
+     "q": "Why is the atlatl dart faster than a hand-thrown dart?",
+     "choices": [
+      "The end of the atlatl moves faster than the hand",
+      "The dart is lighter",
+      "Atlatls have engines",
+      "The hunter throws it uphill"
+     ],
+     "answer": 0,
+     "explain": "A longer lever moves its end faster, so the dart is launched faster.",
+     "feedback": [
+      null,
+      "The same dart can be thrown both ways.",
+      "Atlatls are simple wooden tools.",
+      "The angle does not explain the extra speed."
+     ]
+    },
+    {
+     "q": "Which launch angle usually sends a dart farthest?",
+     "choices": [
+      "About 40 degrees",
+      "Straight up",
+      "Straight along the ground",
+      "Pointing down"
+     ],
+     "answer": 0,
+     "explain": "A middle angle balances going up and going forward. With drag, the best angle is a little under 45 degrees.",
+     "feedback": [
+      null,
+      "Straight up, it comes right back down near you.",
+      "Along the ground, it hits the ground almost right away.",
+      "Pointing down sends it into the ground."
+     ]
+    },
+    {
+     "q": "Think harder: why did people improve these tools over many generations?",
+     "choices": [
+      "They tested them and kept the designs that worked best",
+      "They copied airplanes",
+      "They had to follow a rule book",
+      "The tools changed by themselves"
+     ],
+     "answer": 0,
+     "explain": "Testing, improving and sharing designs is the same design process engineers use today.",
+     "feedback": [
+      null,
+      "Atlatls and bows are thousands of years older than airplanes.",
+      "Knowledge was shared by teaching and practice.",
+      "People improved the tools with skill and testing."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Archery is an Olympic sport, and Indigenous archers and atlatl throwers still compete and teach today. The same ideas keep darts, badminton birdies and even rockets stable: fins or feathers at the back keep the front pointing forward.",
+    "think": "A badminton birdie always flips so the rounded end goes first. How is this like the fletching on an arrow?"
+   },
+   "challenge": {
+    "title": "Go further: paper dart fletching test",
+    "text": "Make two darts from straws with a ball of modelling clay on the front. Add paper fins to the back of only one.",
+    "steps": [
+     "Throw each dart gently five times with the same push. Never throw toward people.",
+     "Measure how far each one goes and watch whether it tumbles.",
+     "Move the clay to the back of the finned dart. What happens? Explain why weight at the front helps."
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "How Things Fly",
+     "url": "https://howthingsfly.si.edu/",
+     "desc": "The museum's flight website, with short explanations and interactives about air, lift, engines and more."
+    },
+    {
+     "type": "website",
+     "provider": "Black Gold Regional Division",
+     "title": "Grade 5 Science 5 (Black Gold)",
+     "url": "https://sites.google.com/gshare.blackgold.ca/grade5/science-5",
+     "desc": "Black Gold teachers' Grade 5 Science pages for the new Alberta curriculum, with notes and activities for each unit."
+    },
+    {
+     "type": "activity",
+     "provider": "NASA",
+     "title": "Four Forces of Flight activities",
+     "url": "https://www.nasa.gov/stem-content/four-forces-of-flight/",
+     "desc": "Hands-on experiments with balloons, balls and a fan that show weight, thrust, drag and lift. Includes a printable PDF."
+    }
+   ],
+   "grownups": "This lesson connects the science of flight to traditional technologies such as the atlatl and the bow and arrow, used by First Nations peoples for thousands of years. Ask your child to explain how feathers help an arrow fly straight.",
+   "path": "science/flight-floating/flight-before-airplanes.html"
+  },
+  {
+   "slug": "buoyant-force",
+   "card": "assets/units/flight-floating/lesson-5.svg",
+   "title": "Buoyancy: Why Boats Float",
+   "nav_title": "Buoyancy",
+   "intro": "A steel ship weighs thousands of tonnes, but it floats. A tiny pebble sinks. Find out how water pushes up.",
+   "description": "Grade 5 science: buoyant force, displacement, and why shape lets heavy boats float, with a foil boat lab.",
+   "teaches": "Explain that water pushes up with a buoyant force equal to the weight of the water pushed aside, and use this to explain why boats float.",
+   "learn_heading": "How does water hold things up?",
+   "learn": [
+    {
+     "title": "Water pushes up",
+     "body": "Push a beach ball under water and you can feel the water pushing it back up. This upward push is called the buoyant force. It acts on everything in water, even things that sink. That is why things feel lighter in a swimming pool."
+    },
+    {
+     "title": "Floating things push water aside",
+     "body": "When you put a boat in water, it pushes some water out of the way, so the water level rises. This is called displacement. The buoyant force equals the weight of the water pushed aside. A boat sinks in until it has pushed aside its own weight of water.",
+     "visual": "<svg viewBox=\"0 0 640 250\" width=\"640\" role=\"img\" aria-label=\"A tank of water before and after a boat is put in. The water level rises because the boat pushes water aside. The water pushed aside weighs the same as the floating boat. The buoyant force pushes up and the weight pulls down.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"250\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"60\" y=\"150\" width=\"200\" height=\"60\" fill=\"#7dd3fc\" fill-opacity=\".7\"/><path d=\"M60 50V210H260V50\" stroke=\"#475569\" stroke-width=\"3\" fill=\"none\"/><path d=\"M260 190h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 170h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 150h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 130h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 110h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 90h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M260 70h-12\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"160\" y=\"236\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Before</text><rect x=\"360\" y=\"120\" width=\"200\" height=\"90\" fill=\"#7dd3fc\" fill-opacity=\".7\"/><path d=\"M360 50V210H560V50\" stroke=\"#475569\" stroke-width=\"3\" fill=\"none\"/><path d=\"M560 190h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 170h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 150h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 130h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 110h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 90h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M560 70h-12\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M410 96L418 132H502L510 96Z\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"410\" y=\"121\" width=\"100\" height=\"12\" fill=\"#38bdf8\" fill-opacity=\".35\"/><path d=\"M460.0 150.0L460.0 118.0\" stroke=\"#0284c7\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M460.0 106.0L467.2 118.0L452.8 118.0Z\" fill=\"#0284c7\"/><path d=\"M480.0 70.0L480.0 90.4\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M480.0 100.0L474.2 90.4L485.8 90.4Z\" fill=\"#dc2626\"/><path d=\"M565 150V120\" stroke=\"#ea580c\" stroke-width=\"3\"/><path d=\"M560 150h10M560 120h10\" stroke=\"#ea580c\" stroke-width=\"3\"/><text x=\"576\" y=\"132\" text-anchor=\"start\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\">water</text><text x=\"576\" y=\"146\" text-anchor=\"start\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\">rises</text><text x=\"460\" y=\"236\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">After</text><text x=\"330\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">The water pushed aside weighs the same as the floating boat</text></svg>"
+    },
+    {
+     "title": "Shape matters",
+     "body": "A ball of foil sinks, but the same foil shaped into a boat floats. The boat shape has lots of air inside, so it pushes aside much more water. More water pushed aside means a bigger buoyant force. Steel ships float for the same reason.",
+     "visual": "<svg viewBox=\"0 0 640 230\" width=\"640\" role=\"img\" aria-label=\"The same piece of foil in two shapes. Crumpled into a ball it pushes aside very little water, so the buoyant force is small and it sinks. Shaped into a boat it pushes aside lots of water, so the buoyant force equals its weight and it floats.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"230\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"20\" y=\"110\" width=\"600\" height=\"110\" fill=\"#7dd3fc\" fill-opacity=\".6\"/><path d=\"M20 110H620\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"200\" r=\"14\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M150.0 208.0L150.0 193.6\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M150.0 184.0L155.8 193.6L144.2 193.6Z\" fill=\"#0284c7\"/><path d=\"M162.0 196.0L162.0 216.4\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M162.0 226.0L156.2 216.4L167.8 216.4Z\" fill=\"#dc2626\"/><text x=\"150\" y=\"60\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Foil ball</text><text x=\"150\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">pushes aside very little water: sinks</text><path d=\"M400 90L410 130H530L540 90Z\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"402\" y=\"111\" width=\"136\" height=\"19\" fill=\"#38bdf8\" fill-opacity=\".35\"/><path d=\"M470.0 150.0L470.0 104.4\" stroke=\"#0284c7\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M470.0 90.0L478.6 104.4L461.4 104.4Z\" fill=\"#0284c7\"/><path d=\"M500.0 76.0L500.0 94.0\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M500.0 106.0L492.8 94.0L507.2 94.0Z\" fill=\"#dc2626\"/><text x=\"470\" y=\"50\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Same foil as a boat</text><text x=\"470\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">pushes aside lots of water: floats</text></svg>"
+    },
+    {
+     "title": "Too much cargo sinks a boat",
+     "body": "Each time you add cargo, the boat sinks a little deeper and pushes aside more water. But if the water reaches the top of the sides, it pours in. Then the boat cannot push aside any more water, and it sinks. Engineers mark a safe load line on ships."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What is the buoyant force?",
+     "choices": [
+      "The upward push of water",
+      "The pull of gravity",
+      "The push of the wind"
+     ],
+     "answer": 0,
+     "explain": "Water pushes up on things in it. That push is the buoyant force.",
+     "feedback": [
+      null,
+      "Gravity pulls down. Buoyant force is the push up.",
+      "Wind pushes sails, but buoyant force comes from the water."
+     ]
+    },
+    {
+     "q": "Why does a foil boat float when a foil ball sinks?",
+     "choices": [
+      "The boat pushes aside more water",
+      "The boat has less foil",
+      "Water is stronger near the top"
+     ],
+     "answer": 0,
+     "explain": "The boat shape pushes aside much more water, so the buoyant force can match its weight.",
+     "feedback": [
+      null,
+      "They can be made from exactly the same amount of foil.",
+      "The shape, not the depth, makes the difference."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Buoyant force",
+     "The upward push of water (or air) on an object in it.",
+     "BOY-ant force"
+    ],
+    [
+     "Buoyancy",
+     "The ability to float because of the buoyant force.",
+     "BOY-an-see"
+    ],
+    [
+     "Displacement",
+     "Pushing water out of the way. The amount pushed aside is the displaced water."
+    ],
+    [
+     "Float",
+     "To stay at the top of a liquid because the buoyant force equals the weight."
+    ],
+    [
+     "Sink",
+     "To fall to the bottom because the weight is more than the biggest buoyant force possible."
+    ],
+    [
+     "Hull",
+     "The main body of a boat that sits in the water."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "CvWrkxzCiaY",
+    "title": "Why Do Ships Float?",
+    "channel": "SciShow Kids",
+    "minutes": 4,
+    "notice": "Watch how huge, heavy ships stay on top of the water.",
+    "watch_for": [
+     "Find the word the video uses for the upward push of water.",
+     "Watch what happens to the water when something goes in.",
+     "Listen for why the shape of a ship matters."
+    ],
+    "after": {
+     "q": "Why can a heavy steel ship float?",
+     "choices": [
+      "Its shape pushes aside a lot of water",
+      "Steel is lighter than water",
+      "The engines hold it up"
+     ],
+     "answer": 0,
+     "explain": "The hollow hull pushes aside enough water to equal the ship's huge weight.",
+     "feedback": [
+      null,
+      "A solid block of steel sinks. Steel is much denser than water.",
+      "Engines push a ship forward, not up."
+     ]
+    }
+   },
+   "explore": {
+    "heading": "Foil Boat Lab",
+    "type": "interactive",
+    "name": "boat-lab",
+    "title": "Foil Boat Lab: cargo, displacement and buoyant force",
+    "height": 600,
+    "text": "Pick a hull shape and add pennies one at a time. Watch the boat sink deeper and the water level rise. How many pennies can each shape hold before it sinks? Which shape wins?",
+    "description": "The boat floats where the water pushed aside weighs as much as the boat and its cargo. It sinks when water reaches the top of its sides."
+   },
+   "examples": [
+    {
+     "title": "The penny boat",
+     "steps": [
+      "An empty foil boat has a mass of 5 g. It sinks in until it pushes aside 5 mL of water (5 mL of water has a mass of 5 g).",
+      "Add 10 pennies (25 g). Now the total is 30 g, so it sinks deeper until it pushes aside 30 mL of water.",
+      "If the boat can only push aside 80 mL before water pours in, it can hold up to 80 g in total."
+     ]
+    },
+    {
+     "title": "Lifting a friend in the pool",
+     "steps": [
+      "On land, lifting a friend is hard.",
+      "In the pool, the water pushes up on your friend with a buoyant force.",
+      "Water does part of the lifting, so your friend feels much lighter."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Things float because they are light.\"",
+    "why": "A huge ship that weighs more than a thousand cars floats, and a small pebble sinks. What matters is whether the object can push aside its own weight of water before it is under the surface. Shape and density decide that, not just weight."
+   },
+   "guided": {
+    "problem": "A toy boat with its cargo has a mass of 120 g. It is floating in a tank.",
+    "steps": [
+     {
+      "q": "How many grams of water has it pushed aside?",
+      "answers": [
+       "120",
+       "120g"
+      ],
+      "hint": "A floating boat pushes aside its own weight of water.",
+      "explain": "It pushes aside 120 g of water."
+     },
+     {
+      "q": "How many mL is that? (1 mL of water has a mass of 1 g)",
+      "answers": [
+       "120",
+       "120ml"
+      ],
+      "hint": "Each gram of water is 1 mL.",
+      "explain": "120 g of water is 120 mL."
+     },
+     {
+      "q": "You add 30 g of cargo. How many mL of water will it push aside now?",
+      "answers": [
+       "150",
+       "150ml"
+      ],
+      "hint": "Add the new cargo to the total mass.",
+      "explain": "120 + 30 = 150 g, so it pushes aside 150 mL."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which way does the buoyant force push?",
+     "choices": [
+      "Up",
+      "Down",
+      "Sideways",
+      "It doesn't push"
+     ],
+     "answer": 0,
+     "explain": "Water pushes up on objects in it.",
+     "feedback": [
+      null,
+      "Down is the direction of weight.",
+      "Water pushes from all sides, but the total push is upward.",
+      "You can feel it push when you hold a ball under water."
+     ]
+    },
+    {
+     "q": "When a boat floats, how does the buoyant force compare to its weight?",
+     "choices": [
+      "They are equal",
+      "Buoyant force is bigger",
+      "Weight is bigger",
+      "There is no buoyant force"
+     ],
+     "answer": 0,
+     "explain": "Floating still is balanced forces: buoyant force equals weight.",
+     "feedback": [
+      null,
+      "If buoyant force were bigger, the boat would rise up higher.",
+      "If weight were bigger, the boat would sink deeper.",
+      "The water is pushing up on it, or it would sink."
+     ]
+    },
+    {
+     "q": "What happens to the water level when you put a boat in a tank?",
+     "choices": [
+      "It rises",
+      "It drops",
+      "It stays the same",
+      "The water disappears"
+     ],
+     "answer": 0,
+     "explain": "The boat pushes water aside, so the level goes up.",
+     "feedback": [
+      null,
+      "Putting something in cannot make the water go down.",
+      "The boat takes up space, so the water has to move.",
+      "The water is just pushed out of the way."
+     ]
+    },
+    {
+     "q": "Why does the same lump of clay sink as a ball but float as a bowl?",
+     "choices": [
+      "The bowl pushes aside more water",
+      "The bowl has less clay",
+      "Bowls are lighter than balls",
+      "The water gets thicker"
+     ],
+     "answer": 0,
+     "explain": "Same clay, bigger shape in the water, so it pushes aside more water and gets more buoyant force.",
+     "feedback": [
+      null,
+      "It can be the very same clay.",
+      "The mass did not change, only the shape.",
+      "The water stays the same."
+     ]
+    },
+    {
+     "q": "You keep adding pennies to a foil boat. Why does it finally sink?",
+     "choices": [
+      "Water pours in over the sides",
+      "Pennies make the water heavier",
+      "The buoyant force turns off",
+      "The foil gets lighter"
+     ],
+     "answer": 0,
+     "explain": "Once water comes over the sides, the boat cannot push aside any more water.",
+     "feedback": [
+      null,
+      "The pennies are in the boat, not in the water.",
+      "The buoyant force is still there, but it can no longer grow.",
+      "The foil stays the same."
+     ]
+    },
+    {
+     "q": "Think harder: a boat floats in a lake. Then it sails into the salty ocean, where water is denser. What happens?",
+     "choices": [
+      "It floats a little higher",
+      "It sinks",
+      "It floats lower",
+      "Nothing changes at all"
+     ],
+     "answer": 0,
+     "explain": "Salty water weighs more for each mL, so the boat needs to push aside less of it to hold up its weight.",
+     "feedback": [
+      null,
+      "Denser water pushes up harder, so it will not sink.",
+      "Denser water holds it up better, not worse.",
+      "The water changed, so the waterline changes too."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Ships, canoes and kayaks all float by displacement. Life jackets add a lot of volume for very little weight, so you float. Hot air balloons use the same idea in air: the balloon pushes aside heavy cold air, and the air pushes it up.",
+    "think": "Why do you float more easily in a very salty lake than in a swimming pool?"
+   },
+   "challenge": {
+    "title": "Go further: the penny boat challenge",
+    "text": "Use one square of aluminum foil (about 15 cm by 15 cm) to build a boat.",
+    "steps": [
+     "Predict how many pennies it will hold, then add them one at a time until it sinks.",
+     "Change only the shape: try a wider boat, then a deeper one.",
+     "Which shape held the most? Use the words displacement and buoyant force to explain why."
+    ]
+   },
+   "activities": [
+    {
+     "type": "interactive",
+     "provider": "PhET (University of Colorado)",
+     "title": "Buoyancy: Basics",
+     "url": "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+     "desc": "Drop blocks into a pool, change their mass and size, and watch the water level and the buoyant force."
+    },
+    {
+     "type": "website",
+     "provider": "Smithsonian National Air and Space Museum",
+     "title": "How Things Fly",
+     "url": "https://howthingsfly.si.edu/",
+     "desc": "The museum's flight website, with short explanations and interactives about air, lift, engines and more."
+    },
+    {
+     "type": "website",
+     "provider": "Black Gold Regional Division",
+     "title": "Grade 5 Science 5 (Black Gold)",
+     "url": "https://sites.google.com/gshare.blackgold.ca/grade5/science-5",
+     "desc": "Black Gold teachers' Grade 5 Science pages for the new Alberta curriculum, with notes and activities for each unit."
+    }
+   ],
+   "grownups": "This lesson is about buoyancy: water pushes up with a force equal to the weight of the water pushed aside. At bath time or the pool, test which toys float and ask your child to explain why using the word \"displacement\".",
+   "path": "science/flight-floating/buoyant-force.html"
+  }
+ ]
+}

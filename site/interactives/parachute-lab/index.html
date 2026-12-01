@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parachute Drop Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--ok:#b45309;--bad:#dc2626}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--ok:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.hud span{background:rgba(11,26,46,.72);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.legend{position:absolute;right:8px;bottom:5px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#0b1a2e;background:rgba(255,255,255,.82);padding:2px 8px;border-radius:8px;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#0b1a2e;margin-right:4px;vertical-align:1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.hud span[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.stat{display:flex;gap:10px;align-items:flex-start}
+.stat svg{flex:none;width:38px;height:44px}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.lbl{font-weight:700;font-size:14px;margin-bottom:4px}
+.field+.field{margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg4{grid-template-columns:repeat(2,1fr)}
+.seg button,.row2 button,.tog{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 6px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true]{color:#061428}
+.seg button:disabled{opacity:.55;cursor:default}
+.row2{display:flex;gap:6px;margin-top:10px}.row2>button{flex:1}.row2 .spd{flex:none;grid-template-columns:repeat(2,40px);gap:4px}.row2 .spd button{padding:2px 0}
+#drop{background:#f97316;border-color:#ea580c;color:#fff;font-weight:800}
+html.dark #drop{background:#fb923c;border-color:#fb923c;color:#1a0d02}
+#drop:disabled{opacity:.55;cursor:default}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.ghd .lbl{margin:0}
+.tog{min-height:34px;font-size:13px}
+.tog[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.gbox{height:118px}
+.side>.gcard{flex:1 1 auto;display:flex;flex-direction:column;min-height:150px}.side>.gcard .gbox{flex:1;min-height:100px;height:auto}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:7px}.card{padding:7px 10px}.hide-sm{display:none}
+ .stat svg{width:30px;height:36px}.status{font-size:14px}p{font-size:13px;margin-top:1px}
+ .field{display:grid;grid-template-columns:76px 1fr;align-items:center}.field .lbl{margin:0;font-size:13px}
+ .field+.field{margin-top:6px}
+ .seg4{grid-template-columns:repeat(4,1fr)}.seg{gap:4px}.seg button{font-size:13px;padding:2px 3px}
+ .row2{margin-top:6px}
+ .side>.gcard{min-height:0;flex:none;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+ .ghd{flex-direction:column;align-items:stretch;margin:0;order:2}.ghd .lbl{display:none}
+ .tog{min-height:38px;padding:2px 8px}
+ .side>.gcard .gbox{height:62px;min-height:0}
+ .hud span{font-size:12px;padding:2px 6px}
+ .legend{font-size:11px;gap:7px;padding:1px 6px}
+}
+@media (max-width:350px){.seg button{font-size:12px;padding:2px 1px}.field{grid-template-columns:70px 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="A package with a parachute falling from 50 metres, with weight and drag arrows"></canvas>
+    <div class="hud" aria-hidden="true"><span id="hSpd">0.0 m/s (0 km/h)</span><span id="hAlt">Height 50 m</span><span id="hT">Time 0.0 s</span><span id="hFast" hidden style="background:#f97316">4× speed</span></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#dc2626"></i>Weight</span><span><i style="background:#8b5cf6"></i>Drag</span><span class="hide-sm"><b></b>dot every 0.5 s</span></div>
+  </div>
+  <div class="side">
+    <div class="card stat" aria-live="polite">
+      <svg id="egg" viewBox="0 0 40 46" aria-hidden="true"></svg>
+      <div><p class="status" id="st">Ready to drop from 50 m</p><p id="sub">There is an egg in the box. Pick a parachute, then press Drop.</p></div>
+    </div>
+    <div class="card">
+      <div class="field"><div class="lbl" id="chL">Parachute</div>
+        <div class="seg seg4" id="chute" role="group" aria-labelledby="chL"><button type="button" data-i="0" aria-pressed="false">None</button><button type="button" data-i="1" aria-pressed="false">Small</button><button type="button" data-i="2" aria-pressed="true">Medium</button><button type="button" data-i="3" aria-pressed="false">Large</button></div></div>
+      <div class="field"><div class="lbl" id="mL">Mass</div>
+        <div class="seg" id="mass" role="group" aria-labelledby="mL"><button type="button" data-i="0" aria-pressed="false">100 g</button><button type="button" data-i="1" aria-pressed="true">250 g</button><button type="button" data-i="2" aria-pressed="false">500 g</button></div></div>
+      <div class="row2"><button type="button" id="drop">Drop</button><button type="button" id="reset">Reset</button><div class="seg spd" id="spd" role="group" aria-label="Playback speed"><button type="button" data-x="1" aria-pressed="true">1×</button><button type="button" data-x="4" aria-pressed="false">4×</button></div></div>
+    </div>
+    <div class="card gcard">
+      <div class="ghd"><div class="lbl">Speed graph</div><button type="button" class="tog" id="cmp" aria-pressed="true">Compare</button></div>
+      <div class="gbox"><canvas id="g" role="img" aria-label="Graph of speed against time"></canvas></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+/* MODEL (real physics, SI units). A package falls straight down from 50 m, starting at rest.
+   m dv/dt = m g - 1/2 rho Cd A v^2      (down is positive)
+   rho = 1.2 kg/m^3 (air), g = 9.8 m/s^2.
+   Drag area CdA = 1.5 * canopy area (0, 0.15, 0.4 or 0.9 m^2) + 1.05 * 0.01 m^2 (the box itself).
+   Terminal speed: v_t = sqrt(2 m g / (rho CdA)), reached when drag = weight.
+   Integrated with RK4 in fixed 2 ms steps, in real time. Landing speed is interpolated at h = 0.
+   Checks: 250 g, no chute -> lands at 18.9 m/s (v_t 19.7). 250 g, large chute -> 1.73 m/s after 29 s. */
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+const G=9.8,RHO=1.2,H0=50,CD_CHUTE=1.5,BOX_CDA=1.05*0.01,DT=0.002;
+const AREAS=[0,0.15,0.4,0.9],CHUTE_NAMES=['No parachute','Small','Medium','Large'],MASSES=[0.1,0.25,0.5];
+let ci=2,mi=1,compare=true,speedX=1; // speedX only speeds up playback; the clock shows simulated seconds
+const cdaOf=c=>CD_CHUTE*AREAS[c]+BOX_CDA;
+const vTerm=(c,m)=>Math.sqrt(2*MASSES[m]*G/(RHO*cdaOf(c)));
+function acc(v,m,cda){return G-0.5*RHO*cda*v*v/m}
+// one RK4 step of (h, v)
+function rk4(s,m,cda,dt){const a1=acc(s.v,m,cda),v1=s.v;const v2=s.v+a1*dt/2,a2=acc(v2,m,cda);const v3=s.v+a2*dt/2,a3=acc(v3,m,cda);const v4=s.v+a3*dt,a4=acc(v4,m,cda);
+ return{h:s.h-dt*(v1+2*v2+2*v3+v4)/6,v:s.v+dt*(a1+2*a2+2*a3+a4)/6}}
+// whole drop, for predictions and tests (bounded: at most 120 s of fall)
+function simulate(c,m){const cda=cdaOf(c),M=MASSES[m];let s={h:H0,v:0},t=0;for(let i=0;i<60000;i++){const n=rk4(s,M,cda,DT);if(n.h<=0){const f=s.h/(s.h-n.h);return{v:s.v+(n.v-s.v)*f,t:t+DT*f}}s=n;t+=DT}return{v:s.v,t}}
+
+// run state
+let run=null,prev=null,finished=null;
+function newRun(){const pr=simulate(ci,mi);return{c:ci,m:mi,h:H0,v:0,t:0,state:'ready',samples:[{t:0,h:H0,v:0}],dots:[],landV:0,tEnd:pr.t,vPred:pr.v,vt:vTerm(ci,mi)}}
+function stash(){if(finished&&finished!==run)prev=finished;else if(run&&run.state==='landed')prev=run;finished=null;if(prev&&prev.vmax==null)prev.vmax=prev.samples.reduce((a,p)=>Math.max(a,p.v),0)}
+run=newRun();
+function physics(dt){if(run.state!=='falling')return;const M=MASSES[run.m],cda=cdaOf(run.c);let left=dt;
+ for(let k=0;k<120&&left>1e-9;k++){const d=Math.min(DT,left);left-=d;const n=rk4(run,M,cda,d);
+  if(n.h<=0){const f=run.h/(run.h-n.h);run.t+=d*f;run.v=run.v+(n.v-run.v)*f;run.h=0;run.landV=run.v;run.state='landed';run.samples.push({t:run.t,h:0,v:run.v});finished=run;
+   setCtrls(false);break}
+  run.h=n.h;run.v=n.v;const tp=run.t;run.t+=d;
+  if(Math.floor(run.t/0.05)>Math.floor(tp/0.05))run.samples.push({t:run.t,h:run.h,v:run.v});
+  if(Math.floor(run.t/0.5)>Math.floor(tp/0.5))run.dots.push(run.h)}}
+
+// ---------- drawing ----------
+const cv=$('c'),ctx=cv.getContext('2d'),gc=$('g'),gx=gc.getContext('2d');let W=0,H=0,GW=0,GH=0;
+function size(){const d=devicePixelRatio||1;let r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ r=gc.getBoundingClientRect();GW=r.width;GH=r.height;gc.width=GW*d;gc.height=GH*d;gx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);
+const isDark=()=>document.documentElement.classList.contains('dark');
+function arrow(x,y,dx,dy,col){const len=Math.hypot(dx,dy);if(len<4)return;const ux=dx/len,uy=dy/len,hw=Math.min(8,len*.45),hl=Math.min(13,len*.6);
+ ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*hl,y+dy-uy*hl);ctx.stroke();
+ ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*hl*.9,y+dy-uy*hl*.9);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-ux*hl-uy*hw,y+dy-uy*hl+ux*hw);ctx.lineTo(x+dx-ux*hl+uy*hw,y+dy-uy*hl-ux*hw);ctx.closePath();ctx.fill()}
+function geo(){const s=Math.max(.62,Math.min(1.2,H/420,W/300)),gh=H<300?22:30,rul=H<300?36:44,drone=H>=380;const yG=H-gh,above=88*s,yT=10+above+(drone?26*s:0);
+ const hud=W<700?128:0;return{s,gh,rul,yG,yT,drone,laneR:W-hud,y:h=>yG-h/H0*(yG-yT)}}
+const canopyTop=(c,m,s,yb)=>{const bh=(18+m*3)*s,hw=(12+40*Math.sqrt(AREAS[c]/0.9))*s;return c>0?yb-bh-26*s-hw*.7:yb-bh}
+function droneAt(x,y,s,t){ctx.save();ctx.translate(x,y);ctx.fillStyle='#334155';ctx.fillRect(-22*s,-3*s,44*s,4*s);ctx.fillStyle='#1e293b';ctx.beginPath();ctx.roundRect?ctx.roundRect(-11*s,-9*s,22*s,11*s,4*s):ctx.rect(-11*s,-9*s,22*s,11*s);ctx.fill();
+ ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(0,-4*s,2*s,0,7);ctx.fill();ctx.fillStyle='rgba(148,163,184,.75)';for(const sx of[-22,22]){const w=(10+4*Math.sin(t*40+sx))*s;ctx.beginPath();ctx.ellipse(sx*s,-6*s,w,2*s,0,0,7);ctx.fill();ctx.fillStyle='#334155';ctx.fillRect(sx*s-1.5*s,-6*s,3*s,4*s);ctx.fillStyle='rgba(148,163,184,.75)'}ctx.restore()}
+const clouds=[[.18,.16,1],[.62,.08,.8],[.85,.3,1.1],[.4,.42,.7]];
+const trees=[.05,.12,.9,.96];
+function scenery(dk,q,t){const{yG,s}=q;ctx.fillStyle=dk?'rgba(203,213,235,.14)':'rgba(255,255,255,.8)';
+ for(const[cx0,cy0,k]of clouds){const span=W+200,x=((cx0*span+t*4*k)%span)-100,y=cy0*yG,r=16*k*Math.max(.8,s);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.arc(x+r*1.1,y-r*.4,r*1.2,0,7);ctx.arc(x+r*2.2,y,r*.9,0,7);ctx.rect(x,y,r*2.2,r*.9);ctx.fill()}
+ ctx.fillStyle=dk?'#1a3326':'#9fd49a';ctx.beginPath();ctx.moveTo(0,yG);for(let i=0;i<=24;i++){const x=i/24*W;ctx.lineTo(x,yG-(14+10*Math.sin(i*.9)+8*Math.sin(i*.37))*s)}ctx.lineTo(W,yG);ctx.fill();
+ for(const tx of trees){const x=tx*W;if(x<q.rul+10)continue;const h=26*s;ctx.fillStyle='#7c4a1e';ctx.fillRect(x-2*s,yG-h*.45,4*s,h*.45);ctx.fillStyle=dk?'#1f5134':'#2f8f46';ctx.beginPath();ctx.arc(x,yG-h*.6,h*.35,0,7);ctx.arc(x-h*.22,yG-h*.45,h*.25,0,7);ctx.arc(x+h*.22,yG-h*.45,h*.25,0,7);ctx.fill()}}
+// package drawing: (x, yBottom) is bottom centre of the box
+function pkg(x,yb,c,m,s,alpha,landed,crash,v){ctx.save();ctx.globalAlpha=alpha;const bw=(22+m*4)*s,bh=(18+m*3)*s,top=yb-bh;
+ if(c>0){const hw=(12+40*Math.sqrt(AREAS[c]/0.9))*s;const colors=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7'];
+  if(!landed){const cy=top-26*s-hw*.15;ctx.strokeStyle=isDark()?'#cbd5e1':'#475569';ctx.lineWidth=1;ctx.beginPath();for(const fx of[-1,-.4,.4,1]){ctx.moveTo(x+fx*bw*.45,top);ctx.lineTo(x+fx*hw*.95,cy)}ctx.stroke();
+   const n=5;for(let k=0;k<n;k++){const a0=Math.PI+k*Math.PI/n,a1=a0+Math.PI/n;ctx.fillStyle=colors[k%colors.length];ctx.beginPath();ctx.moveTo(x,cy);ctx.ellipse(x,cy,hw,hw*.55,0,a0,a1);ctx.closePath();ctx.fill()}
+   ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,cy,hw,hw*.55,0,Math.PI,2*Math.PI);ctx.lineTo(x-hw,cy);ctx.stroke()}
+  else{ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.ellipse(x+bw*.5+hw*.55,yb-3*s,hw*.75,4*s,0,0,7);ctx.fill();ctx.strokeStyle='#475569';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+bw*.5,top+3);ctx.lineTo(x+bw*.5+hw*.2,yb-4*s);ctx.stroke()}}
+ if(landed&&crash){ctx.fillStyle='#facc15';ctx.beginPath();ctx.ellipse(x-bw*.9,yb-1,9*s,3*s,0,0,7);ctx.fill();ctx.fillStyle='#fff7ed';ctx.beginPath();ctx.ellipse(x-bw*.9,yb-1,4*s,2*s,0,0,7);ctx.fill();
+  ctx.strokeStyle=isDark()?'#e2e8f0':'#334155';ctx.lineWidth=2;ctx.beginPath();for(const a of[-2.5,-2,-1.1,-.6]){ctx.moveTo(x+Math.cos(a)*bw*.9,yb+Math.sin(a)*bw*.9);ctx.lineTo(x+Math.cos(a)*bw*1.35,yb+Math.sin(a)*bw*1.35)}ctx.stroke()}
+ ctx.translate(x,yb);if(landed&&crash)ctx.rotate(-.18);
+ ctx.fillStyle='#c08a4b';ctx.strokeStyle='#7c4a1e';ctx.lineWidth=1.5;ctx.beginPath();ctx.rect(-bw/2,-bh,bw,bh);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#e8c690';ctx.fillRect(-bw*.1,-bh,bw*.2,bh);ctx.restore()}
+function draw(){const dk=isDark(),q=geo(),{s,yG,rul}=q;
+ const sky=ctx.createLinearGradient(0,0,0,yG);sky.addColorStop(0,dk?'#0b2545':'#5fb0f0');sky.addColorStop(1,dk?'#27486e':'#e3f3ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ scenery(dk,q,performance.now()/1000);
+ // ground
+ ctx.fillStyle=dk?'#1f3b2a':'#6fbf6a';ctx.fillRect(0,yG,W,H-yG);ctx.fillStyle=dk?'#2d5a3d':'#4f9f4b';ctx.fillRect(0,yG,W,4);
+ // height ruler
+ ctx.fillStyle=dk?'rgba(8,18,34,.55)':'rgba(255,255,255,.6)';ctx.fillRect(0,0,rul,yG);ctx.strokeStyle=dk?'#cbd5e1':'#1e3a5f';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(rul-1,q.y(H0));ctx.lineTo(rul-1,yG);ctx.stroke();ctx.font=`700 ${H<300?10:12}px system-ui`;ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let m=0;m<=H0;m+=5){const y=q.y(m),big=m%10===0;ctx.beginPath();ctx.moveTo(rul-1,y);ctx.lineTo(rul-(big?10:5),y);ctx.stroke();if(big)ctx.fillText(m+' m',rul-12,y-(m===0?6:0))}
+ // lanes
+ const avail=q.laneR-rul,ghostOn=compare&&prev,xs=ghostOn?[rul+avail*.3,rul+avail*.68]:[0,rul+avail*.5];
+ // ghost: previous drop, replayed at the same time as the current drop
+ if(ghostOn){const p=prev,gxp=xs[0];ctx.fillStyle=dk?'rgba(226,232,240,.45)':'rgba(30,58,95,.35)';for(const h of p.dots){ctx.beginPath();ctx.arc(gxp,q.y(h),2.6,0,7);ctx.fill()}
+  const t=run.state==='ready'?p.t:Math.min(run.t,p.t),gh=hAt(p,t);pkg(gxp,q.y(gh),p.c,p.m,s,.38,gh<=0,p.landV>=7);
+  ctx.font=`700 ${H<300?10:12}px system-ui`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle=dk?'rgba(226,232,240,.8)':'rgba(15,31,51,.7)';
+  ctx.fillText('Last drop',gxp,yG+ (H<300?15:19));}
+ // current trail dots
+ const cx=xs[1];ctx.fillStyle=dk?'#f8fafc':'#0b1a2e';for(const h of run.dots){ctx.beginPath();ctx.arc(cx,q.y(h),2.8,0,7);ctx.fill()}
+ const yb=q.y(run.h),landed=run.state==='landed';
+ if(q.drone){const yd=canopyTop(run.c,run.m,s,q.y(H0))-6*s;droneAt(cx,yd,s,performance.now()/1000);if(run.state==='ready'){ctx.strokeStyle='#334155';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,yd+2*s);ctx.lineTo(cx,yd+6*s);ctx.stroke()}}
+pkg(cx,yb,run.c,run.m,s,1,landed,landed&&run.landV>=7);
+ if(ghostOn){ctx.font=`700 ${H<300?10:12}px system-ui`;ctx.textAlign='center';ctx.fillStyle=dk?'#f8fafc':'#0f1f33';ctx.textBaseline='alphabetic';ctx.fillText('This drop',cx,yG+(H<300?15:19))}
+ // force arrows (length proportional to force; 500 g weight = about a fifth of the drop height)
+ if(!landed){const M=MASSES[run.m],Wt=M*G,D=0.5*RHO*cdaOf(run.c)*run.v*run.v,K=Math.min(110,(yG-q.yT)*.3)/(0.5*G),bh=(18+run.m*3)*s;
+  arrow(cx+4*s,yb-bh/2,0,Wt*K+bh/2,'#dc2626');arrow(cx-4*s,yb-bh/2,0,-(D*K+bh/2)*(D*K>3?1:0),'#8b5cf6')}}
+function hAt(p,t){const S=p.samples;if(t>=p.t)return 0;let lo=0,hi=S.length-1;for(let k=0;k<30&&hi-lo>1;k++){const mid=(lo+hi)>>1;if(S[mid].t<=t)lo=mid;else hi=mid}
+ const a=S[lo],b=S[hi];if(b.t===a.t)return a.h;return a.h+(b.h-a.h)*(t-a.t)/(b.t-a.t)}
+function nice(x){const steps=[1,1.5,2,2.5,3,4,5,6,8,10];const p=Math.pow(10,Math.floor(Math.log10(x)));for(const k of steps)if(k*p>=x)return k*p;return 10*p}
+function drawGraph(){const dk=isDark(),small=GH<90;gx.clearRect(0,0,GW,GH);const L=small?24:28,B=small?13:16,T=small?4:8,R=6,pw=GW-L-R,ph=GH-T-B;
+ const ghostOn=compare&&prev;let vmax=Math.max(run.vt,run.vPred,1),tmax=Math.max(run.tEnd,2);if(ghostOn){vmax=Math.max(vmax,prev.vmax||0);tmax=Math.max(tmax,prev.t)}
+ vmax=nice(vmax*1.08);tmax=nice(tmax);const X=t=>L+t/tmax*pw,Y=v=>T+ph-v/vmax*ph;
+ gx.strokeStyle=dk?'#23324a':'#d6dfeb';gx.lineWidth=1;gx.font=`600 ${small?9:11}px system-ui`;gx.fillStyle=dk?'#a6b4c8':'#4b5d73';
+ gx.textAlign='right';gx.textBaseline='middle';const vs=[0,vmax/2,vmax];for(const v of vs){gx.beginPath();gx.moveTo(L,Y(v));gx.lineTo(L+pw,Y(v));gx.stroke();gx.fillText(+v.toFixed(1)+'',L-3,Y(v))}
+ gx.textAlign='center';gx.textBaseline='top';for(const t of[0,tmax/2,tmax])gx.fillText(+t.toFixed(1)+' s',Math.min(Math.max(X(t),L+8),L+pw-10),T+ph+2);
+ gx.textAlign='left';gx.textBaseline='top';gx.fillText('speed (m/s)',L+4,T+1);
+ // terminal speed line for the current setup
+ gx.setLineDash([4,4]);gx.strokeStyle='#8b5cf6';gx.lineWidth=1.5;gx.beginPath();gx.moveTo(L,Y(run.vt));gx.lineTo(L+pw,Y(run.vt));gx.stroke();gx.setLineDash([]);
+ if(!small||GW>200){gx.fillStyle='#8b5cf6';gx.textAlign='right';gx.textBaseline='bottom';gx.font=`700 ${small?9:11}px system-ui`;gx.fillText('terminal speed '+run.vt.toFixed(1),L+pw-2,Y(run.vt)-1)}
+ const line=(S,col,w)=>{if(S.length<2)return;gx.strokeStyle=col;gx.lineWidth=w;gx.lineJoin='round';gx.beginPath();S.forEach((p,i)=>i?gx.lineTo(X(p.t),Y(p.v)):gx.moveTo(X(p.t),Y(p.v)));gx.stroke()};
+ if(ghostOn)line(prev.samples,dk?'rgba(203,213,225,.5)':'rgba(71,85,105,.45)',2.5);
+ const cur=run.samples.concat(run.state==='falling'?[{t:run.t,v:run.v}]:[]);line(cur,dk?'#7cb1ff':'#2563c5',3);
+ if(run.state!=='ready'){gx.fillStyle=dk?'#7cb1ff':'#2563c5';gx.beginPath();gx.arc(X(run.t),Y(run.v),3.5,0,7);gx.fill()}}
+
+// ---------- egg icon ----------
+function egg(kind){const base='<ellipse cx="20" cy="25" rx="13" ry="17" fill="#fff7e6" stroke="#b8956a" stroke-width="2"/><ellipse cx="15" cy="17" rx="3" ry="5" fill="#fff" opacity=".9"/>';
+ const e=$('egg');if(kind==='crack')e.innerHTML=base+'<path d="M8 24 l5 -3 l3 4 l4 -5 l4 4 l4 -3 l4 3" fill="none" stroke="#7c4a1e" stroke-width="2" stroke-linejoin="round"/>';
+ else if(kind==='broken')e.innerHTML='<path d="M3 36 q6 -9 12 -4 q3 -8 9 -3 q7 -6 12 3 q4 3 0 7 l-33 1 q-4 -1 0 -4z" fill="#fff7e6" stroke="#b8956a" stroke-width="1.5"/><ellipse cx="20" cy="37" rx="7" ry="4.5" fill="#f59e0b"/><path d="M6 12 l4 6 M33 10 l-3 7 M20 6 v7" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>';
+ else if(kind==='safe')e.innerHTML=base+'<path d="M12 27 l6 6 l11 -12" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+ else e.innerHTML=base}
+
+// ---------- text ----------
+let lastSt='',lastSub='',lastCls='',lastEgg='';
+function setText(a,b,cls,eg){const st=$('st');if(a!==lastSt){st.textContent=a;lastSt=a}if(b!==lastSub){$('sub').textContent=b;lastSub=b}if(cls!==lastCls){st.className='status '+cls;lastCls=cls}if(eg!==lastEgg){egg(eg);lastEgg=eg}}
+const f1=x=>x.toFixed(1);
+function ui(){const v=run.v,kmh=Math.round(v*3.6);$('hSpd').textContent=`${f1(v)} m/s (${kmh} km/h)`;$('hAlt').textContent=`Height ${run.h>=9.95?Math.round(run.h):f1(run.h)} m`;$('hT').textContent=`Time ${f1(run.t)} s`;
+ const M=MASSES[run.m],Wt=M*G,D=0.5*RHO*cdaOf(run.c)*v*v,r=D/Wt;
+ if(run.state==='ready'){setText('Ready to drop from 50 m',run.c===0?'No parachute this time. Do you think the egg will be safe?':'There is an egg in the box. Press Drop to let it fall.','','egg')}
+ else if(run.state==='falling'){
+  if(r<0.5)setText('Speeding up','Weight pulls the package down. Drag is still small, so it keeps going faster.','','egg');
+  else if(r<0.9)setText('Still speeding up, but more slowly','The faster it falls, the harder the air pushes back. Drag is growing.','','egg');
+  else if(r<0.98)setText('Almost at top speed','Drag is almost as big as weight, so the speed grows only a little.','','egg');
+  else setText('Terminal speed: '+f1(run.vt)+' m/s','Drag now equals weight, so the speed stops growing. This top speed is called terminal speed.','good','egg')}
+ else{const L=run.landV,head=`Landing speed ${f1(L)} m/s (${Math.round(L*3.6)} km/h)`;
+  if(L<4)setText(head+'. Gentle!','The egg is safe. The parachute made lots of drag, so the package fell slowly.','good','safe');
+  else if(L<7)setText(head+'. OK landing.','The egg has a small crack. A bigger parachute or a lighter package would land softer.','ok','crack');
+  else setText(head+'. Crash!',run.c===0?'The egg broke. With no parachute, drag stays small, so the package hits the ground fast.':'The egg broke. This package is too heavy for this parachute.','bad','broken')}}
+
+// ---------- controls ----------
+function setCtrls(lock){document.querySelectorAll('#chute button,#mass button').forEach(b=>b.disabled=lock);$('drop').disabled=lock}
+function ready(){stash();run=newRun();setCtrls(false);ui()}
+function pick(id,set){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{set(+b.dataset.i);document.querySelectorAll(`#${id} button`).forEach(o=>o.setAttribute('aria-pressed',String(o===b)));ready()})}
+pick('chute',i=>ci=i);pick('mass',i=>mi=i);
+$('drop').onclick=()=>{if(run.state!=='ready')ready();run.state='falling';setCtrls(true);ui()};
+$('reset').onclick=ready;
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{speedX=+b.dataset.x;document.querySelectorAll('#spd button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('hFast').hidden=speedX===1});
+$('cmp').onclick=()=>{compare=!compare;$('cmp').setAttribute('aria-pressed',String(compare))};
+
+// ---------- loop (pauses when the tab is hidden) ----------
+let last=performance.now(),fr=0;
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+function loop(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(!document.hidden){physics(dt*speedX);draw();drawGraph();if(++fr%4===0||run.state!=='falling')ui()}requestAnimationFrame(loop)}
+size();egg('egg');ui();requestAnimationFrame(loop);
+// small hook for testing and for teachers: predicted landing for any setup
+window.parachuteLab={simulate:(c,m)=>simulate(c,m),vTerm,state:()=>({c:run.c,m:run.m,h:run.h,v:run.v,t:run.t,state:run.state,landV:run.landV})};
+})();
+</script>
+</body>
+</html>
