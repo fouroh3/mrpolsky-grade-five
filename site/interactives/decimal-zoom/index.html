@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Decimal Zoom | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#102345;--muted:#536481;--paper:#fff;--bg:#f4f7fc;--line:#dbe4f0;--grid:#b9c7da;--cell:#ffffff;
+  --t:#1464ed;--h:#0f9a73;--th:#e0661d;--whole:#7c3aed;color-scheme:light;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.dark{--ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--grid:#4a5f80;--cell:#1b2f4c;--t:#5b9bff;--h:#3fd3a5;--th:#ff9a5c;--whole:#b794ff;color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f4a72d;outline-offset:2px}
+h1{font:800 17px/1.2 Manrope,Arial,sans-serif;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.modes{display:flex;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.panel{position:relative;min-width:0}
+.cap{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 5px}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#lens{max-width:190px}
+.wholes{display:flex;gap:4px;align-items:center;min-height:20px;margin-bottom:5px;font-size:12px;color:var(--muted);font-weight:700}
+.wholes i{display:inline-block;width:16px;height:16px;border-radius:3px;background:var(--whole)}
+.side{display:flex;flex-direction:column;gap:10px}
+.big{font:800 clamp(30px,6vw,46px)/1 Manrope,Arial,sans-serif;letter-spacing:-.02em}
+.big .t{color:var(--t)}.big .h{color:var(--h)}.big .th{color:var(--th)}.big .w{color:var(--whole)}
+.words{font-size:14px;font-weight:600;margin:0}
+.frac{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.frac b{font-weight:800}
+.steppers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stepper{background:var(--bg);border-radius:10px;padding:5px 3px;text-align:center}
+.stepper span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--muted)}
+.stepper .row{display:flex;align-items:center;justify-content:space-between}
+.stepper button{border:0;background:transparent;width:30px;height:32px;border-radius:7px;font-size:16px;font-weight:800}
+.stepper button:hover{background:var(--line)}
+.stepper output{font:800 20px Manrope,Arial,sans-serif}
+.s-w output{color:var(--whole)}.s-t output{color:var(--t)}.s-h output{color:var(--h)}.s-th output{color:var(--th)}
+.task{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task strong{font:800 18px Manrope,Arial,sans-serif}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;min-height:38px}
+.btn.primary{background:#1464ed;border-color:#1464ed;color:#fff}
+.msg{font-size:13px;min-height:19px;margin:0;color:var(--muted)}
+.msg.good{color:#0b7a50}.msg.bad{color:#a23d2f}.dark .msg.good{color:#68e0ac}.dark .msg.bad{color:#ffada2}
+.hint{font-size:12px;color:var(--muted);margin:0}
+@media(max-width:520px){
+  body{padding:10px 8px;gap:8px}
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:8px}
+  .top p{display:none}
+  .side{gap:6px}
+  .steppers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frac,.words{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>Decimal Zoom</h1><p>The big square is one whole. Tap a part of it, or use the arrows.</p></div>
+  <div class="modes"><button class="chip" type="button" id="exploreBtn" aria-pressed="true">Explore</button><button class="chip" type="button" id="challengeBtn" aria-pressed="false">Challenge</button></div>
+</div>
+<div class="task" id="task" hidden><span>Show</span><strong id="target"></strong><button class="btn primary" type="button" id="check">Check</button><button class="btn" type="button" id="nextTask">New number</button></div>
+<div class="stage">
+  <div class="panel">
+    <div class="wholes" id="wholes" aria-hidden="true"></div>
+    <svg id="grid" viewBox="-1 -1 102 102" role="img" aria-labelledby="gridLabel"><title id="gridLabel">Hundred grid</title></svg>
+  </div>
+  <div class="side">
+    <div>
+      <p class="cap">Zoom into one hundredth</p>
+      <svg id="lens" viewBox="-0.6 -0.6 11.2 11.2" role="img" aria-label="One hundredth square, split into ten thousandths"></svg>
+    </div>
+    <div class="big" id="big" aria-live="polite"></div>
+    <p class="words" id="words"></p>
+    <p class="frac" id="frac"></p>
+  </div>
+</div>
+<div class="steppers" id="steppers"></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<script>
+'use strict';
+(() => {
+const $ = s => document.querySelector(s);
+try { const pd = parent.document.documentElement; const sync = () => document.documentElement.classList.toggle('dark', pd.classList.contains('dark'));
+  sync(); new MutationObserver(sync).observe(pd, {attributes: true, attributeFilter: ['class']}); } catch (e) {}
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.append(n); return n; };
+const q = new URLSearchParams(location.search);
+// state: wholes (0-3) and thousandths (0-999), all whole numbers, so every value is exact
+let W = 0, V = 375;
+if (q.get('n')) { const [a, b = ''] = q.get('n').split('.'); W = Math.min(3, +a || 0); V = +(b + '000').slice(0, 3); }
+let target = null;
+
+/* ---------- grid ---------- */
+const grid = $('#grid'), lens = $('#lens');
+const gShade = el('g', {}, grid), gLines = el('g', {}, grid), gHot = el('g', {}, grid), gFocus = el('g', {}, grid);
+for (let i = 0; i <= 10; i++) {
+  const heavy = i === 0 || i === 10;
+  el('line', {x1: i * 10, y1: 0, x2: i * 10, y2: 100, stroke: 'var(--grid)', 'stroke-width': heavy ? .8 : .5}, gLines);
+  el('line', {x1: 0, y1: i * 10, x2: 100, y2: i * 10, stroke: 'var(--grid)', 'stroke-width': heavy ? .8 : .25}, gLines);
+}
+// invisible hit areas: tap a square to shade up to it
+for (let c = 0; c < 10; c++) for (let r = 0; r < 10; r++) {
+  const h = el('rect', {x: c * 10, y: r * 10, width: 10, height: 10, fill: 'transparent', style: 'cursor:pointer'}, gHot);
+  h.addEventListener('click', () => { const nv = (c * 10 + r + 1) * 10; V = (V === nv) ? nv - 10 : nv; render(); });
+}
+// lens: one hundredth square split into 10 thousandths
+const lShade = el('g', {}, lens), lLines = el('g', {}, lens), lHot = el('g', {}, lens);
+el('rect', {x: 0, y: 0, width: 10, height: 10, fill: 'none', stroke: 'var(--grid)', 'stroke-width': .18}, lLines);
+for (let k = 1; k < 10; k++) el('line', {x1: k, y1: 0, x2: k, y2: 10, stroke: 'var(--grid)', 'stroke-width': .08}, lLines);
+for (let k = 0; k < 10; k++) {
+  const h = el('rect', {x: k, y: 0, width: 1, height: 10, fill: 'transparent', style: 'cursor:pointer'}, lHot);
+  h.addEventListener('click', () => { const base = Math.floor(V / 10) * 10; const nv = base + k + 1; V = Math.min(999, V === nv ? nv - 1 : nv); render(); });
+}
+
+/* ---------- steppers ---------- */
+const STEPS = [['w', 'Ones', () => W, v => W = v, 3], ['t', 'Tenths', () => Math.floor(V / 100), v => V = v * 100 + V % 100, 9],
+  ['h', 'Hundredths', () => Math.floor(V / 10) % 10, v => V = Math.floor(V / 100) * 100 + v * 10 + V % 10, 9],
+  ['th', 'Thousandths', () => V % 10, v => V = V - V % 10 + v, 9]];
+STEPS.forEach(([k, name, get, set, max]) => {
+  const s = document.createElement('div'); s.className = 'stepper s-' + k;
+  s.innerHTML = `<span>${name}</span><div class="row"><button type="button" aria-label="Fewer ${name.toLowerCase()}">−</button><output aria-label="${name}"></output><button type="button" aria-label="More ${name.toLowerCase()}">+</button></div>`;
+  const [dn, up] = s.querySelectorAll('button');
+  dn.addEventListener('click', () => { set((get() + max) % (max + 1)); render(); });
+  up.addEventListener('click', () => { set((get() + 1) % (max + 1)); render(); });
+  s.querySelector('output').dataset.k = k;
+  $('#steppers').append(s);
+});
+
+/* ---------- words ---------- */
+const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const w3 = n => { const h = Math.floor(n / 100), r = n % 100, o = []; if (h) o.push(ONES[h] + ' hundred'); if (r) o.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : '')); return o.join(' ') || 'zero'; };
+function describe(w, v) {
+  const t = Math.floor(v / 100), h = Math.floor(v / 10) % 10, th = v % 10;
+  const places = th ? 3 : h ? 2 : t ? 1 : 0;
+  const digits = String(v).padStart(3, '0').slice(0, places);
+  const num = (w || '0') + (places ? '.' + digits : '');
+  let words = '';
+  if (places) { const n = +digits; words = w3(n) + ' ' + ['', 'tenth', 'hundredth', 'thousandth'][places] + (n === 1 ? '' : 's'); }
+  words = w ? (ONES[w] + (places ? ' and ' + words : '')) : (words || 'zero');
+  return {num, words, t, h, th, places, digits};
+}
+
+/* ---------- render ---------- */
+function render() {
+  const D = describe(W, V);
+  gShade.innerHTML = ''; lShade.innerHTML = ''; gFocus.innerHTML = '';
+  for (let c = 0; c < D.t; c++) el('rect', {x: c * 10, y: 0, width: 10, height: 100, fill: 'var(--t)', opacity: .85}, gShade);
+  for (let r = 0; r < D.h; r++) el('rect', {x: D.t * 10, y: r * 10, width: 10, height: 10, fill: 'var(--h)', opacity: .85}, gShade);
+  if (D.th) el('rect', {x: D.t * 10, y: D.h * 10, width: D.th, height: 10, fill: 'var(--th)', opacity: .9}, gShade);
+  // the hundredth square shown in the lens
+  const lc = D.t < 10 ? D.t : 9, lr = D.h;
+  if (V < 1000) el('rect', {x: lc * 10, y: lr * 10, width: 10, height: 10, fill: 'none', stroke: '#f4a72d', 'stroke-width': 1.1, 'stroke-dasharray': '2 1.2'}, gFocus);
+  for (let k = 0; k < D.th; k++) el('rect', {x: k, y: 0, width: 1, height: 10, fill: 'var(--th)', opacity: .9}, lShade);
+  $('#wholes').innerHTML = W ? '<span>Plus</span>' + '<i></i>'.repeat(W) + `<span>${W} whole${W > 1 ? 's' : ''}</span>` : '';
+  const ds = D.digits;
+  $('#big').innerHTML = `<span class="w">${W}</span>${D.places ? '.' : ''}` + [...ds].map((c, i) => `<span class="${['t', 'h', 'th'][i]}">${c}</span>`).join('');
+  $('#words').textContent = D.words.charAt(0).toUpperCase() + D.words.slice(1);
+  const pieces = [];
+  if (W) pieces.push(`${W}`);
+  if (D.t) pieces.push(`<b style="color:var(--t)">${D.t}/10</b>`);
+  if (D.h) pieces.push(`<b style="color:var(--h)">${D.h}/100</b>`);
+  if (D.th) pieces.push(`<b style="color:var(--th)">${D.th}/1000</b>`);
+  const total = D.places ? ` = ${W ? W + ' and ' : ''}${+ds}/${10 ** D.places}` : '';
+  $('#frac').innerHTML = (pieces.length > 1 || D.places ? pieces.join(' + ') + total : '') +
+    (V ? `<br>${V} thousandth${V === 1 ? '' : 's'} of the square are shaded.` : '');
+  document.querySelectorAll('#steppers output').forEach(o => { const s = STEPS.find(x => x[0] === o.dataset.k); o.textContent = s[2](); });
+  grid.querySelector('title').textContent = `Hundred grid showing ${D.num}`;
+}
+
+/* ---------- challenge ---------- */
+const TARGETS = ['0.4', '0.04', '0.004', '0.25', '0.205', '0.52', '0.375', '0.09', '0.6', '0.06', '0.111', '0.909', '1.05', '0.75', '0.019', '2.3', '0.333', '0.8'];
+function newTask() {
+  let t; do { t = TARGETS[Math.floor(Math.random() * TARGETS.length)]; } while (t === target && TARGETS.length > 1);
+  target = t; $('#target').textContent = t; W = 0; V = 0; render(); msg('Build the number, then press Check.');
+}
+function check() {
+  const [a, b = ''] = target.split('.'); const tw = +a, tv = +(b + '000').slice(0, 3);
+  if (W === tw && V === tv) return msg(`Yes! ${describe(tw, tv).words} is shaded.`, 'good');
+  const D = describe(W, V), T = describe(tw, tv), tips = [];
+  if (W !== tw) tips.push(`ones should be ${tw}`);
+  if (D.t !== T.t) tips.push(`tenths should be ${T.t}`);
+  if (D.h !== T.h) tips.push(`hundredths should be ${T.h}`);
+  if (D.th !== T.th) tips.push(`thousandths should be ${T.th}`);
+  msg(`Not yet. Read ${target} digit by digit: the ${tips[0]}.`, 'bad');
+}
+function msg(t, cls) { const m = $('#msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+$('#check').addEventListener('click', check);
+$('#nextTask').addEventListener('click', newTask);
+$('#exploreBtn').addEventListener('click', () => { $('#exploreBtn').setAttribute('aria-pressed', 'true'); $('#challengeBtn').setAttribute('aria-pressed', 'false'); $('#task').hidden = true; target = null; msg(''); });
+$('#challengeBtn').addEventListener('click', () => { $('#challengeBtn').setAttribute('aria-pressed', 'true'); $('#exploreBtn').setAttribute('aria-pressed', 'false'); $('#task').hidden = false; newTask(); });
+render();
+})();
+</script>
+<script>
+/* Grow or shrink the frame on the lesson page to fit this model exactly (same site only). */
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) { /* opened on its own */ } })();
+</script>
+</body>
+</html>

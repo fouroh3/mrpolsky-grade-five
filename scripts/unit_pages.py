@@ -28,7 +28,7 @@ def explore_block(b, frm, x):
                 '<noscript><p>This model needs JavaScript. Use the place value chart in the Learn It section instead.</p></noscript></div>')
     if x['type'] == 'interactive':
         # A self-contained interactive at site/interactives/<name>/index.html, shown in a lazy frame.
-        src = link(frm, f"interactives/{x['name']}/index.html")
+        src = link(frm, f"interactives/{x['name']}/index.html") + (f"?{x['query']}" if x.get('query') else '')
         return (f'<article class="cells-live-model flagship-model"><div class="flagship-frame" style="--frame-h:{int(x.get("height", 560))}px">'
                 f'<iframe src="{e(src)}" title="{e(x["title"])}" loading="lazy"></iframe></div>'
                 f'<p class="flagship-description">{e(x["description"])}</p>'
@@ -133,13 +133,22 @@ def build_hub(b, subj, unit):
     secs = [('goals', 'Learning goals')]
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
     secs.append(('lessons', 'Lessons'))
+    if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
     if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
     secs.append(('helping', 'Helping with this unit?'))
-    rows = ''.join(f'<a href="{L(l["path"])}"><b>{n:02d}</b><span><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span>{b.icon("arrow")}</a>'
-                   for n, l in enumerate(unit['lessons'], 1))
+    if all(l.get('card') for l in unit['lessons']):
+        # optional visual lesson cards: each lesson gives a picture ('card') drawn in code
+        cards = ''.join(f'<a class="lesson-card" href="{L(l["path"])}"><span class="lesson-card-art"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></span>'
+                        f'<span class="lesson-card-body"><b>Lesson {n}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>'
+                        for n, l in enumerate(unit['lessons'], 1))
+        lesson_list = f'<div class="lesson-card-grid">{cards}</div>'
+    else:
+        rows = ''.join(f'<a href="{L(l["path"])}"><b>{n:02d}</b><span><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span>{b.icon("arrow")}</a>'
+                       for n, l in enumerate(unit['lessons'], 1))
+        lesson_list = f'<div class="linear-lesson-list">{rows}</div>'
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     notes = ''
     if unit.get('class_notes'):
@@ -147,7 +156,10 @@ def build_hub(b, subj, unit):
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
     parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
              centrepiece(b, frm, unit.get('centrepiece')),
-             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2><div class="linear-lesson-list">{rows}</div></section>']
+             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>']
+    if unit.get('hub_explore'):
+        x = unit['hub_explore']
+        parts.append(f'<section id="explore" class="topic-section"><div class="section-kicker">Try it</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>')
     if unit.get('hub_video'):
         parts.append(b.video_section(unit['hub_video']))
     parts.append(b.ad(frm, 'early'))

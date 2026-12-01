@@ -152,6 +152,24 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .flagship-open{display:inline-flex}
 .lesson-pager strong{overflow-wrap:anywhere}
 
+/* Visual lesson cards on a unit hub (used when every lesson has a "card" picture) */
+.lesson-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.lesson-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);transition:transform .15s,box-shadow .15s}
+.lesson-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #203c6418}
+.lesson-card-art{display:block;background:#f4f7fc;padding:10px 10px 0}
+.lesson-card-art img{display:block;width:100%;height:auto;border-radius:10px 10px 0 0}
+.dark .lesson-card-art{background:#1a304c}
+.lesson-card-body{display:flex;flex-direction:column;gap:4px;padding:13px 16px 16px}
+.lesson-card-body b{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.lesson-card-body strong{font:800 17px/1.3 Manrope,Arial,sans-serif;letter-spacing:-.02em}
+.lesson-card-body small{font-size:13px;line-height:1.55}
+.lesson-card:hover strong{color:var(--blue)}
+@media(max-width:700px){.lesson-card-grid{grid-template-columns:1fr}}
+/* Learn It diagrams drawn in code sit on their own white plate */
+.idea-visual img{display:block;width:100%;height:auto;max-width:760px;border-radius:14px}
+/* Interactives use the full width on small screens (the frame sizes itself to the model) */
+@media(max-width:700px){.unit-system .cells-live-model.flagship-model{padding:0;border:0;background:transparent;margin:0 -6px 24px}
+  .unit-system .flagship-model .flagship-description{padding:0 6px}.unit-system .flagship-model .flagship-open{margin-left:6px}}
 /* Regions hub explorer: a dark "atlas table" with the map large and a snapshot card beside it */
 .rx{margin:0 0 2rem;padding:1.5rem;border-radius:22px;color:#e8eef7;
   background:radial-gradient(120% 80% at 20% 0%,#1d3557 0%,#0d1b2e 55%,#081321 100%);box-shadow:0 18px 40px -18px rgb(8 19 33 / .55)}
