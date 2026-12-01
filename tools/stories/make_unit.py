@@ -5,6 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content_lib import *
 import r1_lessons as R1
 import r2_lessons as R2
+import r3_lessons as R3
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 U = 'social/stories-of-canada/'
 A = 'assets/units/stories-of-canada/'
@@ -317,6 +318,18 @@ n = by('settling-the-west')
 n['learn'] = n['learn'][:3] + R2.NEW_EXTRA[:3] + n['learn'][3:] + R2.NEW_EXTRA[3:]
 n['activities'] += R2.NEW_ACT
 n['challenge'] = {'title': 'What’s in a name? project', 'text': 'Pick your town, a nearby river or a street. Find out where its name comes from. Who named it, and what language is it from? Draw a map poster with five names and their stories.'}
+# ---- round 3 splice
+pc = by('the-famous-five')
+pc['slug'] = 'the-persons-case'; pc['path'] = U + 'the-persons-case.html'; pc['card'] = A + 'cards/the-persons-case.svg'
+pc['title'] = 'The Persons Case: Are Women Persons?'
+pc['seo_title'] = 'The Persons Case of 1929: How Five Alberta Women Won the Right to Be Called Persons'
+pc['learn'] = pc['learn'][:1] + R3.PERSONS_EXTRA + pc['learn'][1:]
+keep = [a for a in pc['activities'] if a['title'] in ('Milestones for Canadian women', 'The Famous 5', 'Heritage Minute: Emily Murphy', 'The Famous Five (Grade 5 Social Studies)')]
+pc['activities'] = R3.PERSONS_ACT + keep
+i = L.index(pc)
+L.insert(i, R3.F5)
+j = L.index(by('mounties-then-and-now')) + 1
+L.insert(j, R3.WARS); L.insert(j + 1, R3.REMEMBER)
 hub_review = [
  mc('Which event came first?', ['The last spike of the CPR', 'Confederation', 'The Persons Case'], 1, 'Confederation was in 1867.', {0: 'The last spike was in 1885.', 2: 'The Persons Case was in 1929.'}),
  mc('Why did BC join Canada in 1871?', ['A promised railway', 'A gold rush', 'A war'], 0, 'Canada promised a railway to the coast.', {1: 'The gold rush was earlier.', 2: 'There was no war.'}),
@@ -330,13 +343,14 @@ hub_review = [
 unit = {
  'id': 'stories-of-canada', 'subject': 'social', 'title': 'hiStories of Canada', 'path': U + 'index.html', 'symbol': '⌛', 'mark': 'amber', 'accent': '#b45309',
  'art': A + 'hero.svg',
- 'description': 'Grade 5 hiStories of Canada: Confederation and the close calls, the Pig War, the Canadian Pacific Railway, the North-West Mounted Police, newcomers to the West, the Famous Five and the fight for the vote. Maps, games and the voices of the people.',
+ 'description': 'Grade 5 hiStories of Canada: Confederation and the close calls, the Pig War, the Canadian Pacific Railway, the North-West Mounted Police, newcomers to the West, the World Wars and Remembrance, the Famous Five and the fight for the vote. Maps, games and the voices of the people.',
  'intro': 'Canada’s history is full of big dreams, close calls and strange stories: provinces that nearly said no, a war over a pig, and a railway that should have been impossible. Build a railway, march across the prairie, try to prove up a homestead and take on the law with the Famous Five.',
- 'goals': ['I can explain how Canada grew from four provinces to ten provinces and three territories, and how close it came to not happening.', 'I can describe why the Canadian Pacific Railway was built and who built it.', 'I can tell the story of the North-West Mounted Police and the March West.', 'I can explain why newcomers came to the West and what homesteading was like.', 'I can describe how the Famous Five changed the law.', 'I can explain how the right to vote grew and who was left out.'],
- 'keywords': ['hiStories of Canada', 'Stories of Canada', 'Pig War', 'Confederation close calls', 'Canadian Pacific Railway', 'CPR', 'NWMP', 'March West', 'Famous Five', 'Persons Case', 'homesteading', 'Confederation', 'Grade 5 Social Studies'],
+ 'goals': ['I can explain how Canada grew from four provinces to ten provinces and three territories, and how close it came to not happening.', 'I can describe why the Canadian Pacific Railway was built and who built it.', 'I can tell the story of the North-West Mounted Police and the March West.', 'I can explain why newcomers came to the West and what homesteading was like.', 'I can explain how the First and Second World Wars changed Canada, and why we remember.', 'I can describe how the Famous Five changed the law.', 'I can explain how the right to vote grew and who was left out.'],
+ 'keywords': ['Remembrance Day', 'World Wars', 'Famous Five', 'hiStories of Canada', 'Stories of Canada', 'Pig War', 'Confederation close calls', 'Canadian Pacific Railway', 'CPR', 'NWMP', 'March West', 'Famous Five', 'Persons Case', 'homesteading', 'Confederation', 'Grade 5 Social Studies'],
  'lesson_groups': [{'title': 'Building a country', 'text': 'How the country began, how close it came to not happening, a war over a pig, and a railway that tied it together.', 'lessons': ['canada-becomes-a-country', 'almost-not-canada', 'the-pig-war', 'building-the-railway']},
                    {'title': 'People of the West', 'text': 'Police, treaties, newcomers and the land they all shared.', 'lessons': ['the-march-west', 'mounties-then-and-now', 'settling-the-west']},
-                   {'title': 'The fight for fairness', 'text': 'Who counted as a person, and who could vote?', 'lessons': ['the-famous-five', 'votes-for-everyone']}],
+                   {'title': 'War and remembrance', 'text': 'How two world wars changed Canada, and why we pause every November 11.', 'lessons': ['canada-in-the-world-wars', 'remembrance']},
+                   {'title': 'The fight for fairness', 'text': 'Five Alberta women, the Persons Case, and who could vote.', 'lessons': ['the-famous-five', 'the-persons-case', 'votes-for-everyone']}],
  'centrepiece': {'kicker': 'Watch it grow', 'nav': 'Map', 'heading': 'Watch Canada grow', 'text': 'Slide through the years from 1867 to 1999. See provinces and territories join, and watch the huge North-West Territories shrink as new places are carved out of it.', 'name': 'canada-grows', 'title': 'Canada grows on the map', 'height': 620},
  'hub_review': hub_review,
  'challenge': {'title': 'Make a Canada story museum', 'text': 'Your class is making a museum about the stories of Canada. Pick one story from this unit and make a table for it.', 'steps': ['Choose a story: the railway, the March West, homesteading, the Famous Five or the vote.', 'Draw a map or timeline for it with at least four dates.', 'Add one person’s voice. Write what they might say. Say that it is imagined.', 'Say who was left out of the story, and how it affected them.', 'Add a question visitors can answer.']},

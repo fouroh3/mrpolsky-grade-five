@@ -82,4 +82,11 @@ def cards():
     # mounties then and now: red-coated rider in front of a fort and a modern town skyline
     card('mounties-then-and-now.svg', sun(90, 60, 18, '#fcd34d') + '<rect y="150" width="480" height="70" fill="#b08d3c"/><rect x="250" y="96" width="120" height="54" fill="#7a5a34"/><path d="M250 96h12v-14h12v14h12v-14h12v14h12v-14h12v14h12v-14h12v14h12v-14h12v14" fill="#7a5a34"/>'
          + ''.join(f'<rect x="{390 + i * 18}" y="{110 - h}" width="14" height="{40 + h}" fill="#334155"/>' for i, h in enumerate([10, 38, 22, 50])) + rid(150, 176, 1.3) + rid(70, 190, .9), sky=('#3a5a8c', '#f5c47a'))
+    poppy = lambda x, y, r: f'<g transform="translate({x} {y})"><path d="M0 {r}V{r * 4}" stroke="#14532d" stroke-width="3"/>' + ''.join(f'<ellipse cx="{dx}" cy="{dy}" rx="{r * .85}" ry="{r * .7}" fill="#dc2626"/>' for dx, dy in [(-r * .7, 0), (r * .7, 0), (0, -r * .7), (0, r * .6)]) + f'<circle r="{r * .35}" fill="#111827"/></g>'
+    # persons case: a big scale of justice with a gavel and five coloured pillars
+    card('the-persons-case.svg', '<rect x="0" y="176" width="480" height="44" fill="#2b2147"/>' + ''.join(f'<rect x="{60 + i * 82}" y="70" width="22" height="106" fill="{c}"/><rect x="{52 + i * 82}" y="62" width="38" height="10" fill="{c}"/>' for i, c in enumerate(['#be123c', '#1464ed', '#0f766e', '#b45309', '#7c3aed'])) + '<path d="M240 38v-12M200 38h80M200 38l-16 28h32zM280 38l-16 28h32z" stroke="#fde68a" stroke-width="3" fill="#fde68a" fill-opacity=".45"/>', sky=('#241a46', '#7a3d6b'))
+    # world wars: poppies in a field with a cenotaph silhouette
+    card('canada-in-the-world-wars.svg', sun(380, 56, 16, '#fca5a5') + '<rect y="150" width="480" height="70" fill="#3f4a2c"/><rect x="200" y="70" width="40" height="80" fill="#9ca3af"/><rect x="190" y="146" width="60" height="8" fill="#6b7280"/><path d="M200 70h40l-20 -26z" fill="#d1d5db"/>' + ''.join(poppy(40 + i * 62, 140 + (i % 3) * 14, 9) for i in range(8)), sky=('#1f2937', '#9a3412'))
+    # remembrance: a big poppy and a bugle
+    card('remembrance.svg', poppy(150, 80, 40).replace('stroke-width="3"', 'stroke-width="6"') + '<path d="M300 110h70l50 -26v76l-50 -26h-70z" fill="#fbbf24"/><circle cx="296" cy="124" r="14" fill="#f59e0b"/><rect y="176" width="480" height="44" fill="#1f2a1c"/>', sky=('#111827', '#7f1d1d'))
 hero(); cards(); print('ok')
