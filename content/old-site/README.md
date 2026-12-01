@@ -13,7 +13,8 @@ Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plu
 ## How unit threads use this
 
 - Filter `inventory.csv` by your `unit`. Every `keep` page is yours to rebuild **at that exact path**. Every `keep-file` PDF/image stays at its exact path on the server; link it from your lesson's **Activities & extra help** using the old URL.
-- `review` rows (scanned textbook chapters, Apple/LEGO/Alberta Education documents) are **not** to be linked until Daniel decides.
+- `review` rows (Apple/LEGO/Alberta Education documents, dated class handouts) are **not** to be linked until Daniel decides.
+- The scanned *Voices of Canada* chapters (Ch 1–12) and their question PDFs are cleared: Daniel confirmed on Dec 1 2026 he may share them. Link each from the matching region or Canada's story lesson.
 - `gone` rows (class lists, student names, consent forms, full-text novels) must never be restored, linked or redirected.
 - If you retire or rename something, add it in `build_inventory.py`, not by hand.
 
@@ -27,7 +28,7 @@ Crawled read-only on Dec 1 2026 (sitemap.xml: 214 URLs, 67 pages + 147 PDFs; plu
 | Class pages (calendar, photos, news front/archive) | 7 | Retire → 301 |
 | Class newsletters 2017–2023 | 36 | Retire → 301 home (6 from 2023 were never in the sitemap) |
 | PDFs kept at old URL | 131 | Linked from the matching unit |
-| PDFs for Daniel to decide | 18 | 12 scanned *Voices of Canada* chapters, 6 third-party/old-curriculum docs |
+| PDFs for Daniel to decide | 6 | Third-party/old-curriculum docs (12 *Voices of Canada* chapters cleared Dec 1 2026) |
 | Resource images | 16 | Kept at old URL |
 | Old iWeb-era URLs (404 today) | 8 | 301 to the current page |
 | EverWeb broken links inside news posts (`News/Entries/<year>/math.html` etc.) | ~220 | 301 to the real page |
@@ -105,7 +106,7 @@ Ordered by real Google clicks (16 months to Nov 29 2026) and by impressions we a
 | 1 | Canada maps | `Maps & Atlas.pdf`, map images | 1,277 | "map of canada pdf", "canada map pdf", "map of canada with provinces and capitals pdf" (≈370 clicks) | printable map of canada pdf, provinces and capitals |
 | 1 | Hatchet novel study | 4 chapter-question PDFs + final project | 3,661 | Biggest non-Canada draw. Queries: hatchet chapter questions, hatchet questions and answers pdf, hatchet final project | Build an HTML Hatchet novel-study page linking the PDFs |
 | 1 | Brand | home, hubs | 2,564 home | "mr polsky grade 5" 1,031 clicks, "mr polsky" 527 | Keep "Mr. Polsky" in every title |
-| 2 | Voices of Canada chapter PDFs | `Ch 1`–`Ch 12` | 3,297 | "voices of canada", "grade 5 social studies textbook pdf alberta". Copyright question: Daniel decides | Do not link until cleared |
+| 1 | Voices of Canada chapter PDFs | `Ch 1`–`Ch 12` | 3,297 | "voices of canada", "grade 5 social studies textbook pdf alberta". Cleared by Daniel to share | Link each chapter from its region page |
 | 2 | Division practice | `Division2x1/2x2.pdf`, long division | 1,153 | "4-digit by 2-digit division worksheets with answers" | long division worksheets, DMSB |
 | 2 | Math hub | `math.html` | 1,083 | "grade 5 math alberta", "alberta grade 5 math worksheets" | grade 5 math alberta worksheets |
 | 2 | Language Arts hub | `languagearts.html`, story rubric | 1,051 | | |
