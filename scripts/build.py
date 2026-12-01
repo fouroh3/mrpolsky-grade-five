@@ -396,7 +396,7 @@ def build_404():
             f'<a href="{link("404.html", "regionsofcanada/regions-index.html")}">Regions of Canada</a> · <a href="{link("404.html", "math.html")}">Math</a></p></section></div>')
     page('404.html', 'Page not found', 'This page could not be found on the Grade 5 site.', body, publish=True, kind='WebPage')
     f = DIST / '404.html'   # served at any depth, so its relative links must resolve from the site root
-    t = f.read_text().replace('<head>', '<head><base href="/">', 1)
+    t = f.read_text().replace('<head>', '<head><base href="/">', 1) if PROD else f.read_text()
     if '<meta name="robots"' not in t:
         t = t.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
     f.write_text(t)
