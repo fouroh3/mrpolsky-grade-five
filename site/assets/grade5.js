@@ -90,8 +90,14 @@ $$('[data-quiz]').forEach(sec => {
     const item = qs[n];
     count.textContent = `Question ${n + 1} of ${qs.length}`; sc.textContent = `Score: ${score}`;
     q.textContent = item.q; fb.textContent = ''; next.hidden = true; box.replaceChildren();
-    item.choices.forEach((c, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+    // Shuffle the order each time, so the right answer isn't always in the same spot.
+    // `i` stays the ORIGINAL index, so item.answer and item.feedback[i] still line up.
+    const order = item.choices.map((_, i) => i);
+    if (!/\b(all|both|none) of (the|these)\b/i.test(item.choices.join(' '))) {
+      for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+    }
+    order.forEach(i => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = item.choices[i];
       b.addEventListener('click', () => answer(i, b)); box.append(b);
     });
   }
