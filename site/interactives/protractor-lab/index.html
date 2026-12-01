@@ -1,0 +1,85 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Protractor Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+.sl{display:grid;grid-template-columns:70px 1fr 48px;gap:6px;align-items:center;font-size:14px;margin:2px 0}.sl input{width:100%}.in{width:90px;min-height:42px;font:800 19px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+</style></head><body><div class="app">
+<div class="top"><h1>Read the protractor</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Read it</button><button class="btn" id="m2" aria-pressed="false">Make it</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,th,arm,target;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pt(r,a){return [120+r*Math.cos(a*Math.PI/180),120-r*Math.sin(a*Math.PI/180)]}
+function proto(th,arm,showRay){var h='<svg class="fig" viewBox="0 0 240 140" style="max-height:34vh" role="img" aria-label="A protractor with a ray">';
+ h+='<path d="M10 120a110 110 0 0 1 220 0z" fill="#1464ed" fill-opacity=".08" stroke="#0f172a" stroke-width="2"/><line x1="10" y1="120" x2="230" y2="120" stroke="#0f172a" stroke-width="2"/>';
+ for(var a=0;a<=180;a+=10){var p1=pt(110,a),p2=pt(a%90===0?92:98,a),p3=pt(84,a),p4=pt(74,a);h+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#0f172a" stroke-width="1.3"/>';
+  h+='<text x="'+p3[0]+'" y="'+(p3[1]+3)+'" font-size="7.5" text-anchor="middle" fill="#0f172a">'+a+'</text><text x="'+p4[0]+'" y="'+(p4[1]+3)+'" font-size="6.5" text-anchor="middle" fill="#64748b">'+(180-a)+'</text>'}
+ for(var a=5;a<180;a+=10){var q1=pt(110,a),q2=pt(104,a);h+='<line x1="'+q1[0]+'" y1="'+q1[1]+'" x2="'+q2[0]+'" y2="'+q2[1]+'" stroke="#0f172a" stroke-width=".8"/>'}
+ var armA=arm==='right'?0:180,r1=pt(112,armA),r2=pt(112,th);
+ h+='<line x1="120" y1="120" x2="'+r1[0]+'" y2="'+r1[1]+'" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round"/>';
+ if(showRay)h+='<line x1="120" y1="120" x2="'+r2[0]+'" y2="'+r2[1]+'" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>';
+ return h+'<circle cx="120" cy="120" r="3" fill="#0f172a"/></svg>'}
+function val(){return arm==='right'?th:180-th}
+function kind(v){return v<90?'acute (less than 90°)':v===90?'right (exactly 90°)':v<180?'obtuse (more than 90°)':'straight (180°)'}
+function read(){th=rnd(1,35)*5;arm=Math.random()<.5?'right':'left';while(th===0||th===180)th=rnd(1,35)*5;
+ $('pane').innerHTML=proto(th,arm,true)+'<div class="q">The <b style="color:#c2410c">orange</b> arm lies along the zero line. Which scale starts at 0 on the orange arm? Read the angle to the <b style="color:#0f766e">green</b> ray.</div><div class="row"><input class="in" id="a" inputmode="numeric" aria-label="angle in degrees"> °<button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div><p id="f" role="status"></p>';
+ $('ck').onclick=function(){var v=val(),g=+$('a').value;$('f').innerHTML=g===v?'<b>Yes!</b> The angle is '+v+'°. It is '+kind(v)+'.':(g===180-v?'Careful: you read the wrong scale. Start counting from 0 on the side where the orange arm is. The other number is '+(180-v)+'°, which is the angle on the other side.':(Math.abs(g-v)<=5?'Very close. Look at the small marks: each one is 5°.':'Not yet. First decide: is the angle acute (small) or obtuse (big)? That tells you which of the two numbers to use.'))};$('nx').onclick=read}
+function make(){target=rnd(2,34)*5;arm=Math.random()<.5?'right':'left';th=arm==='right'?90:90;
+ $('pane').innerHTML='<div id="pv"></div><div class="q">Make an angle of <b>'+target+'°</b> from the <b style="color:#c2410c">orange</b> arm.</div><div class="sl"><label for="s">Ray</label><input type="range" id="s" min="0" max="180" step="5" value="90"><b id="sv">90°</b></div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New angle</button></div><p id="f" role="status"></p>';
+ var upd=function(){th=+$('s').value;var ang=arm==='right'?th:180-th;$('sv').textContent=ang+'°';$('pv').innerHTML=proto(th,arm,true)};upd();
+ $('s').oninput=upd;$('ck').onclick=function(){var ang=arm==='right'?th:180-th;$('f').innerHTML=ang===target?'<b>Yes!</b> '+target+'° is '+kind(target)+'.':'Yours is '+ang+'°. '+(ang<target?'Open it wider.':'Close it a little.')};$('nx').onclick=make}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?read():make()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};read();
+
+})();
+</script></body></html>
