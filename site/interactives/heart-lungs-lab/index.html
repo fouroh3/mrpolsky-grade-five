@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Heart, Blood and Breathing Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c;--red:#dc2626;--blue:#2563eb}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171;--red:#f05252;--blue:#6b9bff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#f1f6fc}
+html.dark .stage{background:#0e1829}
+canvas{display:block;width:100%;height:100%}
+#c{position:absolute;left:0;top:0}
+.side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;flex:none}
+.status{font-weight:800;font-size:15px;margin:0}
+p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.35}
+.why{color:var(--ink)}
+.where{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 5px}
+.reads{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.reads div{background:var(--chip);border-radius:10px;padding:5px 6px;text-align:center;min-width:0}
+.reads b{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
+.reads b i{font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+.reads small{display:block;font-size:11.5px;line-height:1.2;color:var(--muted);font-weight:600}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:3px 2px 2px}
+.bar i{display:block;height:100%;width:0;background:#16a34a;border-radius:5px}
+.note{font-size:11.5px;margin:5px 0 0}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:700;color:var(--accent);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 0}
+.seg{display:grid;gap:6px}
+.seg.t5{grid-template-columns:repeat(3,1fr)}
+.seg.t3{grid-template-columns:repeat(3,1fr)}
+button.b{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 4px;font-size:13.5px}
+button.b[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark button.b[aria-pressed=true]{color:#061428}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+html.dark button.go{color:#061428}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:stretch;margin-top:8px}
+.rec canvas{border:1px solid var(--line);border-radius:8px;background:var(--chip);height:78px;width:100%}
+.big{width:100%;min-height:64px;font-size:17px;font-weight:800;border-radius:14px;border:0;background:var(--red);color:#fff;cursor:pointer;position:relative}
+html.dark .big{background:#ef4444;color:#fff}
+.big.pop{animation:pop .22s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+.two{display:flex;gap:6px;margin-top:6px}.two button{flex:1}
+.qq{font-weight:700;color:var(--ink);font-size:14px;margin:0 0 6px}
+.opts{display:grid;gap:5px}
+.opts button{text-align:left;padding:5px 9px;line-height:1.25}
+.opts button.ok{background:var(--good);border-color:var(--good);color:#fff}
+html.dark .opts button.ok{color:#04210f}
+.opts button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+html.dark .opts button.no{color:#2a0606}
+.fb{font-size:13px;margin:6px 0 0;color:var(--ink);min-height:0}
+.small{font-size:12px;color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.big.pop{animation:none}}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:6px;padding:8px}.side{overflow:visible;gap:5px}.card{padding:6px 9px}.hide-sm{display:none}input[type=range]{margin:0;height:22px}.where{display:none}.status{font-size:14px}p{font-size:12.5px;margin-top:1px}
+ .reads{grid-template-columns:repeat(4,1fr);gap:4px}.reads b{font-size:15px}.reads small{font-size:10.5px}.reads div{padding:3px 2px}
+ .seg.t5{grid-template-columns:repeat(5,1fr);gap:4px}button.b{font-size:12.5px;padding:0 1px}
+ .rec{margin-top:4px}.rec canvas{height:40px}
+ .grp-st .status,.grp-st .why{display:inline}.grp-st .status::after{content:': ';font-weight:800}
+ .side[data-tab=pulse] .grp-st,.side[data-tab=quiz] .grp-st{display:none}
+ .opts{gap:3px}.opts button{padding:3px 8px;font-size:12.5px}.qq{font-size:13px;margin-bottom:4px}.fb{font-size:12px;margin-top:4px}
+ .big{min-height:46px;font-size:15px}.two{margin-top:4px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.where{display:none}.rec canvas{height:70px}.card{padding:8px 11px}.side{gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Simplified diagram of blood going around the body. The heart is in the middle. Blue blood goes from the right side of the heart to the lungs, picks up oxygen and turns red, and comes back to the left side. The left side pumps red blood to the brain and the muscles, which use the oxygen and send back blue blood."></canvas>
+  </div>
+  <div class="side" id="side" data-tab="explore">
+    <div class="card grp-st" aria-live="polite"><p class="status" id="st">Resting</p><p class="why" id="why"></p></div>
+    <div class="card grp-st">
+      <p class="where">Live body readings (rounded teaching values)</p>
+      <div class="reads">
+        <div><b id="rHr">85</b><small>Heart beats per minute</small></div>
+        <div><b id="rBr">20</b><small>Breaths per minute</small></div>
+        <div title="Rough guess: heart rate times about 50 mL per beat for a child"><b id="rBl">4.3 <i>L</i></b><small><span class="lg-only">Blood pumped per minute (about 50 mL a beat)</span><span class="sm-only">Blood/min (50 mL a beat)</span></small></div>
+        <div><small id="rOxL">Oxygen to muscles</small><div class="bar" role="progressbar" aria-labelledby="rOxL" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="oxBar"><i id="oxFill"></i></div><small id="rOxT">1.0 x resting</small></div>
+      </div>
+    </div>
+    <div class="card" id="tabs"><div class="seg t3" role="group" aria-label="Lab sections">
+      <button type="button" class="b" data-tab="explore" aria-pressed="true">Explore</button>
+      <button type="button" class="b" data-tab="pulse" aria-pressed="false">My pulse</button>
+      <button type="button" class="b" data-tab="quiz" aria-pressed="false">Quiz</button></div>
+      <div id="pExplore" style="margin-top:7px">
+        <div class="seg t5" role="group" aria-label="Activity" id="acts"></div>
+        <label class="row" for="eff" style="margin-top:6px">Effort <small id="effT">Resting</small></label>
+        <input id="eff" type="range" min="0" max="100" value="25" step="1">
+        <div class="rec"><button type="button" class="b go" id="rec" style="padding:0 10px">Exercise recovery</button><canvas id="g" role="img" aria-label="Graph of heart rate in beats per minute over the last 60 seconds"></canvas></div>
+      </div>
+      <div id="pPulse" hidden style="margin-top:7px">
+        <p class="small hide-sm" style="margin:0 0 6px">Find your pulse on your wrist or neck. Tap the button with every beat. Stop after 10 taps or 15 seconds.</p>
+        <button type="button" class="big" id="tap">Tap with your pulse</button>
+        <p class="small" id="tapInfo" style="margin-top:4px">Taps 0 of 10. Time 15 s.</p>
+        <p class="fb" id="pRes" aria-live="polite"></p>
+        <div class="two"><button type="button" class="b" id="pLab" hidden>Show it in the lab</button><button type="button" class="b" id="pAgain" hidden>Try again</button></div>
+        <p class="small hide-sm">Chart: sleeping 65, resting 85, walking 100, jogging 140, sprinting 180 beats per minute.</p>
+      </div>
+      <div id="pQuiz" hidden style="margin-top:7px">
+        <p class="small" id="qn" style="margin:0 0 2px">Question 1 of 4</p>
+        <p class="qq" id="qq"></p>
+        <div class="opts" id="qo" role="group" aria-label="Answers"></div>
+        <p class="fb" id="qf" aria-live="polite"></p>
+        <div class="two"><button type="button" class="b go" id="qNext" hidden>Next question</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (simplified teaching model, rounded values for a 10-year-old)
+   Effort e runs from 0 (sleeping) to 1 (sprinting). Heart rate and breathing rate are read from a chart and joined by straight lines:
+     effort      0     0.25   0.5     0.75    1
+     activity    Sleep Rest   Walk    Jog     Sprint
+     heart (bpm) 65    85     100     140     180
+     breaths/min 16    20     24      35      45
+   The shown rates are NOT jumpy. Each one eases toward its target like a first-order lag: r += (target - r)*(1 - exp(-dt/tau)).
+   tau = 1.8 s speeding up, 3.2 s slowing down, 9 s in "Exercise recovery" (real recovery takes minutes, so time is squeezed).
+   Blood pumped per minute (cardiac output) = heart rate x stroke volume. A child's stroke volume is about 50 mL per beat, so 85 bpm gives about 4.3 L/min.
+   Oxygen to muscles = blood pumped x share of blood going to muscles. The share grows with effort: share = 0.15 + 0.65*e (about 30% at rest, 80% when sprinting).
+   The bar shows this flow compared with the sprint maximum (9 L/min x 0.8 = 7.2 L/min); the text shows it as a multiple of resting.
+   Blood cells move along the loops at a speed proportional to heart rate (v = 1 map unit per second per beat per minute).
+   Heart: "lub-dub" scale pulse once per beat. Lungs: slow smooth swell once per breath (deeper with effort).
+   Blue is oxygen-poor blood, red is oxygen-rich blood. Colour changes gradually inside the lungs (blue to red) and the brain and muscles (red to blue).
+   Not to scale: the real lungs, brain and muscles are much bigger and have millions of tiny blood vessels called capillaries. */
+const BLUE='#2563eb',RED='#dc2626',PI2=Math.PI*2;
+const ACTS=[{n:'Sleeping',e:0,hr:65,br:16,w:'Sleeping'},{n:'Resting',e:.25,hr:85,br:20},{n:'Walking',e:.5,hr:100,br:24},{n:'Jogging',e:.75,hr:140,br:35},{n:'Sprinting',e:1,hr:180,br:45}];
+function interp(e,k){e=Math.max(0,Math.min(1,e));const i=Math.min(3,Math.floor(e*4)),f=e*4-i;return ACTS[i][k]+(ACTS[i+1][k]-ACTS[i][k])*f}
+const hrOf=e=>interp(e,'hr'),brOf=e=>interp(e,'br');
+function eOf(hr){hr=Math.max(65,Math.min(180,hr));for(let i=0;i<4;i++)if(hr<=ACTS[i+1].hr)return (i+(hr-ACTS[i].hr)/(ACTS[i+1].hr-ACTS[i].hr))/4;return 1}
+const shareOf=e=>.15+.65*e,REST_FLOW=hrOf(.25)*.05*shareOf(.25),MAX_FLOW=9*.8;
+const nearestAct=e=>{let b=0;ACTS.forEach((a,i)=>{if(Math.abs(a.e-e)<Math.abs(ACTS[b].e-e))b=i});return b};
+// ---------- state ----------
+let effT=.25,hrNow=85,brNow=20,recovering=false,recAt=-99,simT=0,hbPh=0,brPh=0,note='',noteUntil=0,tab='explore';
+const hist=[];for(let i=0;i<=240;i++)hist.push({t:-60+i*.25,hr:85});
+const marks=[];
+// ---------- geometry ----------
+function Poly(pts,ox){this.p=pts;this.c=[0];for(let i=1;i<pts.length;i++)this.c.push(this.c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));this.len=this.c[pts.length-1];this.ox=ox||null}
+const Q={x:0,y:0,tx:1,ty:0};
+Poly.prototype.at=function(s){s=Math.max(0,Math.min(this.len,s));const c=this.c;let i=1;for(;i<c.length-1&&c[i]<s;i++);const a=this.p[i-1],b=this.p[i],d=(c[i]-c[i-1])||1,f=(s-c[i-1])/d;Q.x=a[0]+(b[0]-a[0])*f;Q.y=a[1]+(b[1]-a[1])*f;Q.tx=(b[0]-a[0])/d;Q.ty=(b[1]-a[1])/d;return Q};
+Poly.prototype.oxy=function(s){const o=this.ox;if(!o)return 0;if(s<=o.a)return o.v0;if(s>=o.b)return o.v1;return o.v0+(o.v1-o.v0)*(s-o.a)/(o.b-o.a)};
+function ramp(pts,ia,ib,v0,v1){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return {a:c[ia],b:c[ib],v0,v1}}
+// map units: x 20..380, y 0..530. Heart centre (200,295). Viewer-left is the body's RIGHT side (blue), viewer-right is the LEFT side (red).
+const PRE_P=[[172,258],[172,322],[143,300],[135,262],[135,215],[135,118],[265,118],[265,215],[265,262],[228,262],[228,322],[258,340],[300,340]];
+const BRN_P=[[300,340],[335,340],[335,44],[254,44],[146,44],[40,44],[40,246],[172,246],[172,258]];
+const MUS_P=[[300,340],[300,470],[296,470],[104,470],[40,470],[40,246],[172,246],[172,258]];
+const PRE=new Poly(PRE_P,ramp(PRE_P,4,7,0,1)),BRN=new Poly(BRN_P,ramp(BRN_P,3,4,1,0)),MUS=new Poly(MUS_P,ramp(MUS_P,2,3,1,0));
+const PATHS=[PRE,BRN,MUS];
+const SACL=[[156,140],[158,165],[156,190]],SACR=[[244,140],[242,165],[244,190]];
+// ---------- dots ----------
+const dots=[];
+function makeDots(){dots.length=0;const sp=25;[[PRE,0],[BRN,1],[MUS,2]].forEach(([p,k])=>{for(let s=Math.random()*sp;s<p.len;s+=sp)dots.push({p,s})})}
+makeDots();
+const parts=[];
+function addPart(type,pts,v,delay){if(parts.length<170)parts.push({type,po:new Poly(pts),s:-delay,v})}
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,DPR=1,lay={sc:1,ox:0,oy:0,rot:false,side:false,leg:0};
+function dark(){return document.documentElement.classList.contains('dark')}
+function size(){const r=cv.getBoundingClientRect();DPR=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Math.round(Wd*DPR));cv.height=Math.max(1,Math.round(Ht*DPR));sizeG()}
+function mixc(o,w){const r=37+(220-37)*o,g=99+(38-99)*o,b=235+(38-235)*o,k=w||0;return`rgb(${Math.round(r+(255-r)*k)},${Math.round(g+(255-g)*k)},${Math.round(b+(255-b)*k)})`}
+const LEG=[['cell',1,'Oxygen-rich blood','Rich in O2'],['cell',0,'Oxygen-poor blood','Poor in O2'],['gas','#22c55e','Oxygen (O2)','O2'],['gas','#6b7280','Carbon dioxide (CO2)','CO2']];
+function legend(x,y,w,vert,draw,px){ctx.font=`700 ${px}px system-ui`;let cx=x,cy=y,rh=px+8;for(let i=0;i<LEG.length;i++){const it=LEG[i],lb=Wd<420&&!vert?it[3]:it[2],tw=ctx.measureText(lb).width,iw=px+8+tw+14;if(vert){if(i)cy+=rh+4;cx=x}else if(cx+iw>x+w+4&&cx>x){cx=x;cy+=rh}
+ if(draw){ctx.fillStyle=it[0]==='cell'?mixc(it[1]):(dark()&&it[1]==='#6b7280'?'#9ca3af':it[1]);ctx.beginPath();ctx.arc(cx+px/2,cy+rh/2,px*.42,0,PI2);ctx.fill();if(it[0]==='cell'){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.2;ctx.stroke()}
+  ctx.fillStyle=dark()?'#dbe6f6':'#1f3350';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(lb,cx+px+6,cy+rh/2+1)}
+ cx+=iw}return cy+rh}
+function doLayout(){let legH=0,px=11.5;ctx.save();legH=legend(8,0,Wd-16,false,false,px)+6;ctx.restore();
+ const CAP=1.5,Ls=158,cands=[{rot:false,side:false,sc:Math.min(Wd/360,(Ht-legH-4)/530)},{rot:true,side:false,sc:Math.min(Wd/530,(Ht-legH-4)/360)},{rot:true,side:true,sc:Math.min((Wd-Ls)/530,(Ht-6)/360)}];
+ let best=cands[0];cands.forEach(c=>{if(c.sc>best.sc+.001)best=c});const sc=Math.min(CAP,best.sc),rot=best.rot,side=best.side,vw=rot?530:360,vh=rot?360:530,left=side?Ls:0,availH=side?Ht:Ht-legH;
+ lay={sc,rot,side,leg:legH,ox:left+(Wd-left-vw*sc)/2-(rot?0:20*sc),oy:Math.max(2,(availH-vh*sc)/2)}}
+function scr(x,y){const l=lay;return l.rot?[l.ox+y*l.sc,l.oy+(380-x)*l.sc]:[l.ox+x*l.sc,l.oy+y*l.sc]}
+function txt(s,x,y,px,col,al,bold){const p=scr(x,y);ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.font=`${bold===false?500:700} ${px}px system-ui`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,p[0],p[1]);ctx.restore()}
+function heartPath(){ctx.beginPath();ctx.moveTo(0,-30);ctx.bezierCurveTo(0,-62,-62,-62,-62,-20);ctx.bezierCurveTo(-62,25,-10,45,0,62);ctx.bezierCurveTo(10,45,62,25,62,-20);ctx.bezierCurveTo(62,-62,0,-62,0,-30);ctx.closePath()}
+function lobe(cx,cy,rx,ry,k,flip){ctx.save();ctx.translate(cx,cy);ctx.scale(1+.09*k,1+.07*k);ctx.beginPath();ctx.moveTo(-rx*.2*flip,-ry);ctx.bezierCurveTo(-rx*1.15*flip,-ry*.9,-rx*1.25*flip,ry*.5,-rx*.55*flip,ry);ctx.lineTo(rx*.95*flip,ry*.97);ctx.bezierCurveTo(rx*1.12*flip,ry*.3,rx*.9*flip,-ry*.9,-rx*.2*flip,-ry);ctx.closePath();ctx.restore()}
+function lobeDraw(cx,cy,flip,k,dk){ctx.save();ctx.translate(cx,cy);ctx.scale(1+.09*k,1+.07*k);ctx.beginPath();ctx.ellipse(0,0,44,66,flip*.06,0,PI2);ctx.fillStyle=dk?'#6b3a52':'#f8c4d4';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=dk?'#a85a7c':'#ec8fae';ctx.stroke();ctx.restore()}
+function sacs(list,k,dk){list.forEach((s,i)=>{const r=7.5*(1+.28*k);ctx.fillStyle=dk?'#2a1523':'#fff4f8';ctx.strokeStyle=dk?'#c97a9a':'#e07aa0';ctx.lineWidth=1.4;[[0,0,r],[-r*.9,r*.9,r*.7],[r*.8,r*.95,r*.65]].forEach(q=>{ctx.beginPath();ctx.arc(s[0]+q[0],s[1]+q[1]*.6,q[2],0,PI2);ctx.fill();ctx.stroke()})})}
+function tube(p,wd){const dk=dark(),step=5;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.strokeStyle=dk?'rgba(255,255,255,.28)':'rgba(15,31,51,.2)';ctx.lineWidth=wd+3;ctx.beginPath();p.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+ ctx.lineWidth=wd;for(let s=0;s<p.len;s+=step){const a=p.at(s),ax=a.x,ay=a.y,b=p.at(Math.min(p.len,s+step+.5));ctx.strokeStyle=mixc(p.oxy(s),.5);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+function chevrons(p,wd){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=Math.max(1.4,wd*.2);ctx.lineCap='round';for(let s=34;s<p.len-8;s+=64){const a=p.at(s);if(Math.abs(a.x-200)<72&&Math.abs(a.y-295)<68)continue;const tx=a.tx,ty=a.ty,x=a.x,y=a.y,h=wd*.32;ctx.beginPath();ctx.moveTo(x-tx*h-ty*h,y-ty*h+tx*h);ctx.lineTo(x+tx*h,y+ty*h);ctx.lineTo(x-tx*h+ty*h,y-ty*h-tx*h);ctx.stroke()}}
+function cell(x,y,r,o){ctx.fillStyle=mixc(o);ctx.beginPath();ctx.arc(x,y,r,0,PI2);ctx.fill();ctx.lineWidth=r*.3;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke();ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,y,r*.48,r*.3,0,0,PI2);ctx.fill()}
+function draw(){
+ const dk=dark(),sc=lay.sc,ink=dk?'#e8eef8':'#12263f',mut=dk?'#a6b4c8':'#3c4f68',e=eOf(hrNow);
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,Wd,Ht);
+ const wd=Math.max(7,4.6/sc),cr=wd*.64;
+ // breathing and heartbeat
+ const infl=(.5-.5*Math.cos(brPh*PI2)),amp=.55+.45*e,k=infl*amp;
+ const f=hbPh%1,beat=(f<.14?Math.sin(Math.PI*f/.14):0)+(f>.28&&f<.4?.5*Math.sin(Math.PI*(f-.28)/.12):0),bs=1+.085*beat;
+ ctx.save();ctx.translate(lay.ox,lay.oy);ctx.scale(sc,sc);if(lay.rot)ctx.transform(0,-1,1,0,0,380);
+ // trachea and bronchi (behind everything)
+ ctx.strokeStyle=dk?'#c97a9a':'#e07aa0';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(200,88);ctx.lineTo(200,122);ctx.moveTo(200,122);ctx.lineTo(176,140);ctx.lineTo(160,141);ctx.moveTo(200,122);ctx.lineTo(224,140);ctx.lineTo(240,141);ctx.stroke();
+ ctx.strokeStyle=dk?'#2a1523':'#fff4f8';ctx.lineWidth=5;ctx.stroke();
+ // lungs
+ lobeDraw(136,165,1,k,dk);lobeDraw(264,165,-1,k,dk);sacs(SACL,k,dk);sacs(SACR,k,dk);
+ // brain
+ ctx.fillStyle=dk?'#5b4491':'#dcc7fb';ctx.strokeStyle=dk?'#9b86d4':'#b794f4';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(200,34,56,31,0,0,PI2);ctx.fill();ctx.stroke();
+ ctx.strokeStyle=dk?'#8b74c8':'#b794f4';ctx.lineWidth=1.6;ctx.beginPath();for(const x of [-30,-10,10,30]){ctx.moveTo(200+x-6,12+Math.abs(x)*.12);ctx.quadraticCurveTo(200+x+8,22,200+x-4,30)}ctx.stroke();
+ // muscles
+ const wk=Math.round(e*60);ctx.fillStyle=dk?`rgb(${135+Math.round(e*55)},${88-Math.round(e*18)},${68-Math.round(e*14)})`:`rgb(${248},${201-Math.round(e*38)},${168-Math.round(e*45)})`;ctx.strokeStyle=dk?'#c58a6a':'#e0916a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(200,478,104,31+e*3,0,0,PI2);ctx.fill();ctx.stroke();
+ ctx.strokeStyle=dk?'rgba(255,200,170,.35)':'rgba(190,100,60,.35)';ctx.lineWidth=1.5;ctx.beginPath();for(let x=-80;x<=80;x+=20){ctx.moveTo(200+x,452);ctx.lineTo(200+x+10,504)}ctx.stroke();
+ // vessels
+ PATHS.forEach(p=>tube(p,wd));PATHS.forEach(p=>chevrons(p,wd));
+ // heart
+ ctx.save();ctx.translate(200,295);ctx.scale(bs,bs);heartPath();ctx.save();ctx.clip();
+ ctx.fillStyle=BLUE;ctx.fillRect(-70,-70,70,140);ctx.fillStyle=RED;ctx.fillRect(0,-70,70,140);
+ ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(-70,-70,140,68);
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(0,62);ctx.moveTo(-62,-2);ctx.lineTo(62,-2);ctx.stroke();ctx.restore();
+ heartPath();ctx.lineWidth=2.5;ctx.strokeStyle=dk?'rgba(255,255,255,.55)':'rgba(15,31,51,.45)';ctx.stroke();
+ ctx.fillStyle='#fff';[[-28],[28]].forEach(v=>{ctx.beginPath();ctx.moveTo(v[0]-9,-6);ctx.lineTo(v[0],4);ctx.lineTo(v[0]+9,-6);ctx.lineWidth=2.6;ctx.strokeStyle='#fff';ctx.stroke()});
+ ctx.restore();
+ // blood cells
+ dots.forEach(d=>{const a=d.p.at(d.s);cell(a.x,a.y,cr,d.p.oxy(d.s))});
+ // gas particles
+ parts.forEach(q=>{if(q.s<0)return;const a=q.po.at(q.s),rem=q.po.len-q.s,al=Math.min(1,rem/20,(q.s+4)/10),o2=q.type==='o';ctx.globalAlpha=Math.max(0,al);ctx.fillStyle=o2?'#22c55e':(dk?'#9ca3af':'#6b7280');ctx.strokeStyle=dk?'#0e1829':'#fff';ctx.lineWidth=1;ctx.beginPath();ctx.arc(a.x,a.y,cr*.62,0,PI2);ctx.fill();ctx.stroke();ctx.globalAlpha=1});
+ // air arrow at mouth
+ ctx.fillStyle=mut;const inh=(brPh%1)<.5,ay=inh?0:6;ctx.beginPath();if(inh){ctx.moveTo(193,72);ctx.lineTo(207,72);ctx.lineTo(200,84)}else{ctx.moveTo(193,84);ctx.lineTo(207,84);ctx.lineTo(200,72)}ctx.fill();
+ ctx.restore();
+ // labels (screen pixels)
+ const lp=Math.max(10,Math.min(14,12.5*sc));
+ txt('Brain',200,16,lp,dk?'#f1e8ff':'#4c2a85');txt('Muscles',200,500,lp,dk?'#ffe6d6':'#7a3b1a');txt('Lungs',200,205,lp,dk?'#ffd9e6':'#9b2c56');
+ if(sc>=.6)txt(inh?'air in':'air out',214,78,lp*.9,mut,'left');
+ if(lay.rot){txt(sc<.6?'Right':'Right side',160,372,lp,dk?'#9db9ff':BLUE,'left');if(sc>=.6)txt('oxygen-poor',144,372,lp*.88,mut,'left',false);txt(sc<.6?'Left':'Left side',256,372,lp,dk?'#ff9b9b':RED,'left');if(sc>=.6)txt('oxygen-rich',240,372,lp*.88,mut,'left',false)}
+ else{txt('Right side',152,376,lp,dk?'#9db9ff':BLUE);if(sc>=.6)txt('oxygen-poor',152,392,lp*.88,mut,'center',false);txt('Left side',248,376,lp,dk?'#ff9b9b':RED);if(sc>=.6)txt('oxygen-rich',248,392,lp*.88,mut,'center',false)}
+ // legend
+ ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+ if(lay.side)legend(12,Ht/2-62,150,true,true,12);else legend(8,Ht-lay.leg+2,Wd-16,false,true,11.5);
+ ctx.restore()}
+// ---------- graph ----------
+const gc=$('g'),gx=gc.getContext('2d');let gW=0,gH=0,gD=1;
+function sizeG(){const r=gc.getBoundingClientRect();gD=devicePixelRatio||1;gW=r.width;gH=r.height;gc.width=Math.max(1,Math.round(gW*gD));gc.height=Math.max(1,Math.round(gH*gD))}
+function drawG(){if(!gW||!gH)return;const dk=dark(),big=gH>=60,L=big?30:0,B=big?14:0,T=big?4:2,R=3,w=gW-L-R,h=gH-T-B;gx.setTransform(gD,0,0,gD,0,0);gx.clearRect(0,0,gW,gH);
+ const X=t=>L+(t-(simT-60))/60*w,Y=v=>T+h-(v-50)/140*h;
+ gx.font='600 9.5px system-ui';gx.textBaseline='middle';gx.fillStyle=dk?'#a6b4c8':'#4b5d73';gx.strokeStyle=dk?'rgba(255,255,255,.14)':'rgba(15,31,51,.14)';gx.lineWidth=1;
+ if(big){[60,100,140,180].forEach(v=>{gx.beginPath();gx.moveTo(L,Y(v));gx.lineTo(L+w,Y(v));gx.stroke();gx.textAlign='right';gx.fillText(v,L-3,Y(v))});gx.textAlign='left';gx.fillText('-60 s',L,gH-5);gx.textAlign='right';gx.fillText('now',L+w,gH-5);gx.textAlign='left';gx.fillText('bpm',L+3,T+6)}
+ else{gx.textAlign='left';gx.fillText('bpm',3,8);gx.textAlign='right';gx.fillText('last 60 s',gW-3,gH-6)}
+ gx.setLineDash([3,3]);gx.strokeStyle=dk?'rgba(255,255,255,.4)':'rgba(15,31,51,.35)';gx.beginPath();gx.moveTo(L,Y(85));gx.lineTo(L+w,Y(85));gx.stroke();gx.setLineDash([]);
+ marks.forEach(m=>{const x=X(m);if(x>L){gx.strokeStyle='#f59e0b';gx.lineWidth=1.5;gx.beginPath();gx.moveTo(x,T);gx.lineTo(x,T+h);gx.stroke()}});
+ gx.strokeStyle=dk?'#f87171':RED;gx.lineWidth=2.2;gx.lineJoin='round';gx.beginPath();let first=true;for(const p of hist){const x=X(p.t);if(x<L)continue;first?gx.moveTo(x,Y(p.hr)):gx.lineTo(x,Y(p.hr));first=false}gx.stroke()}
+// ---------- UI ----------
+const cache={};function setT(id,t){if(cache[id]!==t){cache[id]=t;$(id).textContent=t}}
+const acts=$('acts');ACTS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='b';b.textContent=a.n;b.setAttribute('aria-pressed','false');b.onclick=()=>{effT=a.e;recovering=false;$('eff').value=Math.round(a.e*100)};acts.appendChild(b)});
+const smSpan=document.createElement('style');smSpan.textContent='.sm-only{display:none}@media (max-width:620px){.sm-only{display:inline}.lg-only{display:none}}';document.head.appendChild(smSpan);
+$('eff').oninput=e=>{effT=+e.target.value/100;recovering=false};
+$('rec').onclick=()=>{if(hrNow<hrOf(.25)+6&&effT<=.3){note='You are already resting. Pick Jogging or Sprinting first, then press Exercise recovery.';noteUntil=simT+5;return}
+ recovering=true;effT=.25;$('eff').value=25;marks.push(simT);if(marks.length>4)marks.shift();note='';noteUntil=0};
+function why(){const e=effT;
+ if(recovering&&hrNow>hrOf(.25)+3)return['Recovering','Your muscles need less oxygen now, so your heart slows down and you breathe slower. It takes a little time.'];
+ const rising=hrNow<hrOf(e)-4,falling=hrNow>hrOf(e)+4;let a,b;
+ if(e<.12){a='Sleeping';b='Your muscles need very little oxygen, so your heart beats slowly and you breathe slowly.'}
+ else if(e<.37){a='Resting';b='Your muscles need only a little oxygen. A calm heart and slow breaths are enough.'}
+ else if(e<.62){a='Walking';b='Your muscles need more oxygen, so your heart beats faster and you breathe faster.'}
+ else if(e<.87){a='Jogging';b='Your muscles work hard. They use up oxygen and make more carbon dioxide, so your heart pumps harder and you breathe much faster.'}
+ else{a='Sprinting';b='Your muscles need the most oxygen right now. Your heart and lungs work at top speed to bring it and clear away carbon dioxide.'}
+ if(rising)a+=' (speeding up)';else if(falling)a+=' (slowing down)';return[a,b]}
+function ui(){const e=eOf(hrNow),flow=hrNow*.05*shareOf(e),w=why();
+ setT('st',w[0]);setT('why',note&&simT<noteUntil?note:w[1]);
+ setT('rHr',String(Math.round(hrNow)));setT('rBr',String(Math.round(brNow)));
+ const bl=(hrNow*.05).toFixed(1);if(cache.rBl!==bl){cache.rBl=bl;$('rBl').innerHTML=bl+' <i>L</i>'}
+ const pc=Math.round(flow/MAX_FLOW*100);if(cache.ox!==pc){cache.ox=pc;$('oxFill').style.width=pc+'%';$('oxBar').setAttribute('aria-valuenow',pc)}
+ setT('rOxT',(flow/REST_FLOW).toFixed(1)+' x resting');
+ const lv=effT<.12?'Sleeping':effT<.37?'Resting':effT<.62?'Walking':effT<.87?'Jogging':'Sprinting';setT('effT',Math.round(effT*100)+'%');
+ const na=nearestAct(effT);[...acts.children].forEach((b,i)=>{const v=String(i===na);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)})}
+// tabs
+function setTab(t){tab=t;$('side').dataset.tab=t;document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));$('pExplore').hidden=t!=='explore';$('pPulse').hidden=t!=='pulse';$('pQuiz').hidden=t!=='quiz';relayout();requestAnimationFrame(relayout)}
+document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+// pulse tool
+let pul={st:'idle',taps:[],t0:0};
+function pulseReset(){pul={st:'idle',taps:[],t0:0};$('tap').textContent='Tap with your pulse';$('pRes').textContent='';$('pLab').hidden=true;$('pAgain').hidden=true;setT('tapInfo','Taps 0 of 10. Time 15 s.')}
+function pulseFinish(){const t=pul.taps,n=t.length;pul.st='done';$('tap').textContent='Done';$('pAgain').hidden=false;
+ if(n<4){$('pRes').textContent='We need at least 4 taps. Try again and tap with every beat.';return}
+ const bpm=Math.round((n-1)*60000/(t[n-1]-t[0]));
+ if(bpm<40||bpm>230){$('pRes').textContent=`That gives ${bpm} beats per minute, which looks off. Try again and tap with each beat.`;return}
+ const na=nearestAct(eOf(bpm)),a=ACTS[na];let s2;
+ if(bpm<60)s2='That is slow and calm, like a sleeping heart.';
+ else if(bpm<=110)s2='That is a normal resting pulse for a 10-year-old (about 70 to 110).';
+ else if(bpm<=150)s2='Your heart is working harder than at rest. Did you just move around?';
+ else s2='Your heart is racing, like after hard exercise. Rest and try again to see it slow down.';
+ $('pRes').textContent=`Your pulse is about ${bpm} beats per minute. On the chart that is closest to ${a.n.toLowerCase()} (${a.hr}). ${s2}`;pul.bpm=bpm;$('pLab').hidden=false}
+$('tap').onclick=()=>{const now=performance.now();if(pul.st==='done')pulseReset();if(pul.st==='idle'){pul.st='tap';pul.t0=now;pul.taps=[now]}else pul.taps.push(now);
+ const b=$('tap');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.textContent='Tap! ('+pul.taps.length+')';if(pul.taps.length>=10)pulseFinish()};
+$('pAgain').onclick=pulseReset;
+$('pLab').onclick=()=>{effT=eOf(pul.bpm);recovering=false;$('eff').value=Math.round(effT*100);setTab('explore')};
+// quiz
+const QZ=[
+ {q:'Which side of the heart carries oxygen-rich blood?',o:['The right side','The left side','Both sides, the same'],a:1,ex:'The left side gets red, oxygen-rich blood from the lungs and pumps it out to the body. The right side carries blue, oxygen-poor blood.'},
+ {q:'What carries oxygen around your body?',o:['Your blood','Your bones','Your skin'],a:0,ex:'Red blood cells in your blood pick up oxygen in the lungs and carry it to every part of you.'},
+ {q:'Why does your heart rate go up when you run?',o:['Your blood needs to get colder','Your lungs are empty','Your muscles need more oxygen'],a:2,ex:'Working muscles use more oxygen, so the heart pumps faster to bring more blood to them.'},
+ {q:'What waste gas do we breathe out?',o:['Oxygen','Carbon dioxide','Helium'],a:1,ex:'Your blood picks up carbon dioxide from the muscles and drops it off in the lungs. Then you breathe it out.'}];
+let qi=0,score=0,ans=false;
+function qRender(){const q=QZ[qi],o=$('qo');o.textContent='';ans=false;$('qf').textContent='';$('qNext').hidden=true;$('qn').textContent=`Question ${qi+1} of 4`;$('qq').textContent=q.q;
+ q.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='b';b.textContent=t;b.onclick=()=>{if(ans)return;ans=true;const ok=i===q.a;if(ok)score++;[...o.children].forEach((c,j)=>{c.disabled=true;if(j===q.a)c.classList.add('ok');else if(j===i)c.classList.add('no')});
+  $('qf').textContent=(ok?'Correct! ':'Not quite. ')+q.ex;const nb=$('qNext');nb.textContent=qi<3?'Next question':'See my score';nb.hidden=false;nb.focus()};o.appendChild(b)})}
+$('qNext').onclick=()=>{if(qi<3){qi++;qRender();return}
+ $('qn').textContent='Quiz finished';$('qq').textContent=`You got ${score} out of 4.`;$('qo').textContent='';$('qf').textContent=score===4?'Perfect! You know how the heart, blood and lungs work together.':score>=2?'Good work. Try the lab again and watch the blood change colour in the lungs.':'Keep exploring. Press Sprinting and watch what the heart and lungs do.';
+ const nb=$('qNext');nb.textContent='Try again';nb.onclick=()=>{qi=0;score=0;nb.onclick=null;nb.onclick=restartHandler;qRender()}};
+const restartHandler=$('qNext').onclick;
+qRender();
+// ---------- loop ----------
+function step(dt){simT+=dt;
+ const hrT=hrOf(effT),brT=brOf(effT),tau=recovering?9:(hrT>hrNow?1.8:3.2),k=1-Math.exp(-dt/tau);hrNow+=(hrT-hrNow)*k;brNow+=(brT-brNow)*k;
+ if(recovering&&Math.abs(hrNow-hrT)<1.5)recovering=false;
+ const e=eOf(hrNow);hbPh+=dt*hrNow/60;
+ const pb=Math.floor(brPh*2);brPh+=dt*brNow/60;const nb=Math.floor(brPh*2);
+ if(nb!==pb){const inh=nb%2===0,n=2+Math.round(3*e);for(let i=0;i<n;i++){const lb=i%2,ss=(lb?SACR:SACL)[(i+nb)%3],vx=lb?265:135,mv=[200,88],tr=[200,120],br=lb?[224,140]:[176,140];
+  if(inh)addPart('o',[mv,tr,br,[ss[0],ss[1]],[vx,ss[1]]],85,i*14);else addPart('c',[[vx,ss[1]],[ss[0],ss[1]],br,tr,mv,[200,74]],85,i*14)}}
+ const v=hrNow*1;
+ dots.forEach(d=>{d.s+=v*dt;if(d.s>=d.p.len){d.s-=d.p.len;if(d.p===PRE)d.p=Math.random()<shareOf(e)?MUS:BRN;else d.p=PRE}});
+ spawnT.b+=dt*(1.1*hrNow/85);spawnT.m+=dt*(.8+5.5*e)*hrNow/85;
+ for(let i=0;i<3&&spawnT.b>=1;i++){spawnT.b-=1;const x=165+Math.random()*70;addPart('o',[[x,44],[x,22]],26,0);const x2=165+Math.random()*70;addPart('c',[[x2,20],[x2,44]],26,0)}
+ for(let i=0;i<3&&spawnT.m>=1;i++){spawnT.m-=1;const x=120+Math.random()*160;addPart('o',[[x,470],[x+6,494]],28,0);const x2=120+Math.random()*160;addPart('c',[[x2,496],[x2,470]],28,0)}
+ for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.s+=q.v*dt;if(q.s>=q.po.len){parts[i]=parts[parts.length-1];parts.pop()}}
+ hSample+=dt;if(hSample>=.25){hSample=0;hist.push({t:simT,hr:hrNow});while(hist.length>0&&hist[0].t<simT-61)hist.shift()}
+ const now=performance.now();if(pul.st==='tap'){const left=Math.max(0,15-(now-pul.t0)/1000);setT('tapInfo',`Taps ${pul.taps.length} of 10. Time ${Math.ceil(left)} s.`);if(left<=0)pulseFinish()}}
+const spawnT={b:0,m:0};let hSample=0;
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(!document.hidden){step(dt);draw();drawG();ui()}requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+function relayout(){size();doLayout();draw();drawG()}
+addEventListener('resize',relayout);
+try{new ResizeObserver(relayout).observe(cv.parentElement)}catch(e){}
+window.heartLab={set:e=>{effT=e;recovering=false;$('eff').value=Math.round(e*100)},get:()=>({effT,hr:hrNow,br:brNow,bl:hrNow*.05,flow:hrNow*.05*shareOf(eOf(hrNow)),recovering,parts:parts.length,dots:dots.length}),jump:()=>{hrNow=hrOf(effT);brNow=brOf(effT)}};
+size();doLayout();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
