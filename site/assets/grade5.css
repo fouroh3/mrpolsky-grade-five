@@ -213,3 +213,7 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 /* Hero art as an image (works at any folder depth) */
 .reference-unit .topic-heading .hero-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;pointer-events:none}
 @media(max-width:760px){.reference-unit .topic-heading .hero-art{object-position:70% center}}
+/* Hub centrepiece: a large dark interactive at the top of a unit hub */
+.hub-showcase{margin:.4rem 0 1.6rem}
+.hub-showcase iframe{display:block;width:100%;border:0;margin-top:1.1rem;background:transparent;color-scheme:dark}
+@media(max-width:760px){.hub-showcase{padding:1rem .8rem;border-radius:16px}}

@@ -120,7 +120,8 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('goals', 'Learning goals'), ('lessons', 'Lessons')]
+    secs = [('start', 'Start exploring')] if unit.get('hub_showcase') else []
+    secs += [('goals', 'Learning goals'), ('lessons', 'Lessons')]
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
@@ -142,7 +143,15 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
-    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
+    parts = []
+    if unit.get('hub_showcase'):
+        # optional dark centrepiece at the top of the hub: one interactive shown large, loaded right away
+        x = unit['hub_showcase']
+        src = L(f"interactives/{x['name']}/index.html") + (f"?{x['query']}" if x.get('query') else '')
+        parts.append(f'<section id="start" class="rx hub-showcase"><div class="rx-head"><div class="section-kicker">Start exploring</div>'
+                     f'<h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p></div>'
+                     f'<iframe src="{e(src)}" title="{e(x["title"])}" style="height:{int(x.get("height", 560))}px"></iframe></section>')
+    parts += [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
              f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>']
     if unit.get('hub_explore'):
         x = unit['hub_explore']

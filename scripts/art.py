@@ -60,22 +60,22 @@ def place_value():
     amber = ('#fde68a', '#f59e0b', '#c2410c')
     green = ('#bbf7d0', '#22c55e', '#15803d')
     pink = ('#fbcfe8', '#ec4899', '#be185d')
-    u = 13
+    u = 10
     parts = [
         # soft floor shadow line that the blocks sit along
         '<path d="M760,420 C1050,405 1300,400 1600,392" stroke="#60a5fa" stroke-opacity=".18" stroke-width="2" fill="none"/>',
-        box(930, 255, u, 10, 10, 10, violet),          # one thousand
-        box(1165, 272, u, 10, 10, 1, blue),            # one hundred
-        box(1312, 330, u, 10, 1, 1, amber),            # ten
-        box(1446, 372, u, 1, 1, 1, green),             # one
-        box(1484, 384, u, 1, 1, 0.1, pink, grid=False),  # one tenth
-        box(1515, 388, u, 1, 0.1, 0.1, pink, grid=False),  # one hundredth
+        box(1085, 272, u, 10, 10, 10, violet),          # one thousand
+        box(1265, 285, u, 10, 10, 1, blue),            # one hundred
+        box(1378, 330, u, 10, 1, 1, amber),            # ten
+        box(1482, 362, u, 1, 1, 1, green),             # one
+        box(1511, 372, u, 1, 1, 0.1, pink, grid=False),  # one tenth
+        box(1535, 375, u, 1, 0.1, 0.1, pink, grid=False),  # one hundredth
     ]
     # thousandth: a speck under a lens, drawn larger inside the lens so it can be seen
-    parts.append('<circle cx="1556" cy="380" r="28" fill="#0b1a2e" fill-opacity=".55" stroke="#e0f2fe" stroke-opacity=".8" stroke-width="3"/>'
-                 '<path d="M1576,400 L1592,416" stroke="#e0f2fe" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>')
-    parts.append(box(1556, 371, 12, 1, 1, 1, pink, grid=False))
-    parts.append('<circle cx="1556" cy="380" r="1.3" fill="#f9a8d4"/>')
+    parts.append('<circle cx="1566" cy="368" r="24" fill="#0b1a2e" fill-opacity=".55" stroke="#e0f2fe" stroke-opacity=".8" stroke-width="3"/>'
+                 '<path d="M1583,385 L1596,398" stroke="#e0f2fe" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>')
+    parts.append(box(1566, 357, 10, 1, 1, 1, pink, grid=False))
+    parts.append('<circle cx="1566" cy="368" r="1.1" fill="#f9a8d4"/>')
     return _frame(''.join(parts), glow='#7c3aed')
 
 def write_all(dest, regions_map):
