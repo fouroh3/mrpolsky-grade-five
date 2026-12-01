@@ -55,15 +55,16 @@ def chapter_guide(b, frm, chapters, key='novel'):
         ans = c.get('answers') or [None] * len(c['questions'])
         qs = ''.join(chapter_question(e, key, c['n'], j, q, ans[j]) for j, q in enumerate(c['questions']))
         cards += (f'<details class="chapter-card" id="chapter-{c["n"]}"{" open" if i == 0 else ""}>'
-                  f'<summary><b>Chapter {c["n"]}</b><span>{e(c["title"])}</span><small>{len(c["vocab"])} words · {len(c["questions"])} questions</small></summary>'
+                  f'<summary><b>{e(c.get("label") or "Chapter " + str(c["n"]))}</b><span>{e(c["title"])}</span><small>{len(c["vocab"])} words · {len(c["questions"])} questions</small></summary>'
                   '<div class="chapter-body">'
                   f'<details class="chapter-recap"><summary>Read the chapter first? Then show a short recap</summary><p>{e(c["recap"])}</p></details>'
                   f'<h4>Words to know</h4><dl class="chapter-vocab word-cards">{words}</dl>'
                   '<h4>Chapter questions</h4><p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words. '
                   + ('Your answers save on this device only, and nothing is sent anywhere. Try first, then compare with a strong answer.' if c.get('answers') else '')
                   + f'</p><ol class="chapter-questions">{qs}</ol></div></details>')
-    jump = ''.join(f'<a href="#chapter-{c["n"]}">{c["n"]}</a>' for c in chapters)
-    return (f'<div class="chapter-guide"><div class="chapter-jump" aria-label="Jump to a chapter"><span>Jump to chapter</span>{jump}</div>{cards}</div>')
+    jump = ''.join(f'<a href="#chapter-{c["n"]}">{(i + 1) if c.get("label") else c["n"]}</a>' for i, c in enumerate(chapters))
+    jump_label = 'Jump to section' if any(c.get('label') for c in chapters) else 'Jump to chapter'
+    return (f'<div class="chapter-guide"><div class="chapter-jump" aria-label="{jump_label}"><span>{jump_label}</span>{jump}</div>{cards}</div>')
 
 def centrepiece(b, frm, c):
     """Optional big, dark hub feature: the unit's flagship interactive, shown before the lesson list."""
