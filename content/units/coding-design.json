@@ -1,0 +1,1066 @@
+{
+ "id": "coding-design",
+ "subject": "science",
+ "title": "Coding & Design",
+ "path": "science/coding-design/index.html",
+ "symbol": "⌘",
+ "mark": "teal",
+ "accent": "#0f766e",
+ "art": "assets/units/coding-design/hero.svg",
+ "description": "Grade 5 coding and design: algorithms, loops, debugging and the engineering design cycle. Program a robot and solve a design problem.",
+ "intro": "Coders and designers solve problems. Write steps a robot can follow, use loops, hunt for bugs and design something that works.",
+ "goals": [
+  "I can write clear steps (an algorithm) for a robot.",
+  "I can use a loop to repeat steps.",
+  "I can find and fix a bug.",
+  "I can use the design cycle to solve a problem.",
+  "I can test and improve my work."
+ ],
+ "keywords": [
+  "coding for kids",
+  "algorithms",
+  "loops",
+  "debugging",
+  "design process",
+  "Grade 5 computational thinking"
+ ],
+ "lesson_groups": [
+  {
+   "title": "Coding",
+   "text": "Algorithms, loops and bugs.",
+   "lessons": [
+    "algorithms",
+    "loops",
+    "debugging"
+   ]
+  },
+  {
+   "title": "Design",
+   "text": "Solve a problem like an engineer.",
+   "lessons": [
+    "design-cycle"
+   ]
+  }
+ ],
+ "centrepiece": {
+  "kicker": "Try it",
+  "nav": "Robot",
+  "heading": "Program the robot",
+  "text": "Build a list of steps and send the robot to the star. Five levels, including a bug to fix.",
+  "name": "code-blocks",
+  "title": "Robot coding",
+  "height": 600
+ },
+ "hub_review": [
+  {
+   "q": "What is an algorithm?",
+   "choices": [
+    "Steps to solve a problem",
+    "A game",
+    "A picture"
+   ],
+   "answer": 0,
+   "explain": "A list of steps.",
+   "feedback": [
+    "",
+    "No.",
+    "No."
+   ]
+  },
+  {
+   "q": "What does a loop do?",
+   "choices": [
+    "Repeats steps",
+    "Stops code",
+    "Draws"
+   ],
+   "answer": 0,
+   "explain": "Repeats.",
+   "feedback": [
+    "",
+    "No.",
+    "No."
+   ]
+  },
+  {
+   "q": "What is debugging?",
+   "choices": [
+    "Finding and fixing mistakes",
+    "Making a bug",
+    "Deleting"
+   ],
+   "answer": 0,
+   "explain": "Fix mistakes.",
+   "feedback": [
+    "",
+    "No.",
+    "No."
+   ]
+  },
+  {
+   "q": "What comes first in the design cycle?",
+   "choices": [
+    "Understand the problem",
+    "Build",
+    "Test"
+   ],
+   "answer": 0,
+   "explain": "Start with the problem.",
+   "feedback": [
+    "",
+    "Later.",
+    "Later."
+   ]
+  },
+  {
+   "q": "A prototype is...",
+   "choices": [
+    "A first model",
+    "A final product",
+    "A bug"
+   ],
+   "answer": 0,
+   "explain": "Test version.",
+   "feedback": [
+    "",
+    "No.",
+    "No."
+   ]
+  },
+  {
+   "q": "Order of steps matters because...",
+   "choices": [
+    "A different order can change the result",
+    "It never does",
+    "It is a rule"
+   ],
+   "answer": 0,
+   "explain": "Order affects results.",
+   "feedback": [
+    "",
+    "It does.",
+    "It has a reason."
+   ]
+  },
+  {
+   "q": "Repeat 3: Forward does...",
+   "choices": [
+    "Move forward three times",
+    "Move once",
+    "Turn"
+   ],
+   "answer": 0,
+   "explain": "Three moves.",
+   "feedback": [
+    "",
+    "Three.",
+    "No."
+   ]
+  },
+  {
+   "q": "Why change one thing when debugging?",
+   "choices": [
+    "To know what fixed it",
+    "To be slow",
+    "Rule"
+   ],
+   "answer": 0,
+   "explain": "Like a fair test.",
+   "feedback": [
+    "",
+    "No.",
+    "There is a reason."
+   ]
+  }
+ ],
+ "challenge": {
+  "title": "Design and code a game plan",
+  "text": "Plan a simple game, as a designer and a coder.",
+  "steps": [
+   "Name the problem or goal of your game.",
+   "Brainstorm three ideas and choose one.",
+   "Write the rules as steps (an algorithm).",
+   "Use a loop somewhere in your plan.",
+   "Test it with a friend, find one bug and fix it."
+  ]
+ },
+ "activities": [
+  {
+   "type": "game",
+   "provider": "Code.org",
+   "title": "Hour of Code activities",
+   "url": "https://hourofcode.com/ca",
+   "desc": "Free coding games from Code.org."
+  },
+  {
+   "type": "game",
+   "provider": "MIT",
+   "title": "Scratch: make a game or animation",
+   "url": "https://scratch.mit.edu",
+   "desc": "Free block-coding for kids. No account needed to try."
+  }
+ ],
+ "helping": {
+  "parents": "Try an unplugged activity: give each other step-by-step instructions to draw a house. Ask: what bug did we find? Dinner-table question: what is something you design every day?",
+  "teachers": "Introduces computational thinking: sequence, loops, debugging and the design process. Classroom idea: have students swap algorithms and debug each other’s."
+ },
+ "curriculum_note": "Supports computational thinking and design ideas in Grade 5 science.",
+ "lessons": [
+  {
+   "slug": "algorithms",
+   "path": "science/coding-design/algorithms.html",
+   "card": "assets/units/coding-design/cards/algorithms.svg",
+   "title": "Algorithms: Step-by-Step Instructions",
+   "seo_title": "What Is an Algorithm? Coding for Kids (Grade 5)",
+   "intro": "A recipe, a dance move, a game: they are all lists of steps. Learn how to write clear steps that a robot can follow.",
+   "description": "Learn what an algorithm is and program a robot with step blocks. Grade 5 coding and computational thinking.",
+   "teaches": "Write clear step-by-step instructions (algorithms) for a robot.",
+   "learn_heading": "Clear steps, in order",
+   "learn": [
+    {
+     "title": "An algorithm is a list of steps",
+     "body": "A recipe is an algorithm. So are directions to the gym. The steps must be in the right order.",
+     "visual": "<ol aria-label=\"Make toast\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Put bread in the toaster</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">2</b>Push the lever down</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">3</b>Wait</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">4</b>Take the toast out</li></ol>"
+    },
+    {
+     "title": "Computers need exact steps",
+     "body": "A computer cannot guess. “Go to the star” is too vague. “Forward, forward, turn left” is exact."
+    },
+    {
+     "title": "Order matters",
+     "body": "Turn first, then move, and the robot ends up somewhere different from move first, then turn."
+    },
+    {
+     "title": "Coding is writing algorithms for computers",
+     "body": "A program is an algorithm in a language that a computer understands, like blocks or Python."
+    }
+   ],
+   "vocab": [
+    [
+     "Algorithm",
+     "A list of steps to solve a problem.",
+     "AL-guh-rith-um"
+    ],
+    [
+     "Program",
+     "An algorithm written for a computer."
+    ],
+    [
+     "Code",
+     "The instructions a computer follows."
+    ],
+    [
+     "Sequence",
+     "Steps in a certain order."
+    ],
+    [
+     "Command",
+     "One instruction."
+    ],
+    [
+     "Robot",
+     "A machine that follows instructions."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "Which is an algorithm?",
+     "choices": [
+      "A recipe",
+      "A song title",
+      "A colour"
+     ],
+     "answer": 0,
+     "explain": "A recipe is steps in order.",
+     "feedback": [
+      "",
+      "A title is not steps.",
+      "A colour is not steps."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Program the robot",
+    "text": "Build a list of steps. Press Run. Can the robot reach the star?",
+    "type": "interactive",
+    "name": "code-blocks",
+    "title": "Robot coding",
+    "height": 600,
+    "query": "level=0",
+    "description": "Block coding on a grid. Try levels 1 and 2."
+   },
+   "examples": [
+    {
+     "title": "Look closer: why order matters",
+     "steps": [
+      "Steps A: Forward, Forward, Turn left, Forward. The robot ends one place.",
+      "Steps B: Turn left, Forward, Forward, Forward. It ends somewhere else.",
+      "Same blocks, different order, different result."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“Computers understand what you mean.”",
+    "why": "Computers only do exactly what the code says. That is why clear, exact steps matter."
+   },
+   "practice": [
+    {
+     "q": "What is an algorithm?",
+     "choices": [
+      "Steps to solve a problem",
+      "A computer",
+      "A game"
+     ],
+     "answer": 0,
+     "explain": "A list of steps.",
+     "feedback": [
+      "",
+      "A computer follows algorithms.",
+      "A game can use algorithms."
+     ]
+    },
+    {
+     "q": "Why does order matter?",
+     "choices": [
+      "Different order can give a different result",
+      "It never matters",
+      "Only for robots"
+     ],
+     "answer": 0,
+     "explain": "Turn then move is different from move then turn.",
+     "feedback": [
+      "",
+      "It often matters.",
+      "It matters for people too."
+     ]
+    },
+    {
+     "q": "Which step is exact enough for a robot?",
+     "choices": [
+      "Forward 3 squares",
+      "Go near the star",
+      "Do the right thing"
+     ],
+     "answer": 0,
+     "explain": "Exact numbers and directions.",
+     "feedback": [
+      "",
+      "Vague.",
+      "Vague."
+     ]
+    },
+    {
+     "q": "What is code?",
+     "choices": [
+      "Instructions a computer follows",
+      "A secret word",
+      "A picture"
+     ],
+     "answer": 0,
+     "explain": "Code tells the computer what to do.",
+     "feedback": [
+      "",
+      "Not just secret words.",
+      "Not a picture."
+     ]
+    },
+    {
+     "q": "A robot faces right. You say: turn left, forward. Which way does it go?",
+     "choices": [
+      "Up",
+      "Down",
+      "Right"
+     ],
+     "answer": 0,
+     "explain": "Turn left from facing right means facing up.",
+     "feedback": [
+      "",
+      "Down would be a right turn.",
+      "It turned, so it is no longer facing right."
+     ]
+    },
+    {
+     "q": "Think harder: why test your algorithm?",
+     "choices": [
+      "To see if it really works",
+      "To waste time",
+      "To make it longer"
+     ],
+     "answer": 0,
+     "explain": "Testing finds mistakes.",
+     "feedback": [
+      "",
+      "Testing helps.",
+      "Short is better."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "GPS apps, video games and traffic lights all follow algorithms that someone wrote. Alberta engineers write code for oil sands sensors, hospitals and farm drones.",
+    "think": "Write an algorithm for tying a shoe. Could a friend follow it exactly?"
+   },
+   "activities": [
+    {
+     "type": "game",
+     "provider": "Code.org",
+     "title": "Hour of Code activities",
+     "url": "https://hourofcode.com/ca",
+     "desc": "Free coding games from Code.org."
+    },
+    {
+     "type": "game",
+     "provider": "MIT",
+     "title": "Scratch: make a game or animation",
+     "url": "https://scratch.mit.edu",
+     "desc": "Free block-coding for kids. No account needed to try."
+    }
+   ],
+   "challenge": {
+    "title": "Human robot",
+    "text": "Write directions from your desk to the door. A friend follows your steps exactly, like a robot. Fix any bugs."
+   },
+   "grownups": "This lesson introduces algorithms. Ask: can you give me exact steps to make a sandwich?"
+  },
+  {
+   "slug": "loops",
+   "path": "science/coding-design/loops.html",
+   "card": "assets/units/coding-design/cards/loops.svg",
+   "title": "Loops: Repeat Instead of Retyping",
+   "seo_title": "What Is a Loop in Coding? Repeat Blocks for Kids (Grade 5)",
+   "intro": "Why write the same step ten times when you can say “repeat”? Loops make code shorter and smarter.",
+   "description": "Learn what a loop is and how repeat blocks make code shorter. Interactive robot coding for Grade 5.",
+   "teaches": "Use loops to repeat instructions.",
+   "learn_heading": "Say it once, do it many times",
+   "learn": [
+    {
+     "title": "A loop repeats steps",
+     "body": "Instead of Forward, Forward, Forward, write “Repeat 3 times: Forward”.",
+     "visual": "<div role=\"group\" aria-label=\"Without and with a loop\" style=\"display:flex;flex-wrap:wrap;gap:1rem\"><div style=\"flex:1 1 200px;border-top:5px solid #be123c;padding:.5rem .1rem\"><b style=\"color:#be123c\">Without</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>Forward</li><li>Forward</li><li>Forward</li></ul></div><div style=\"flex:1 1 200px;border-top:5px solid #0f766e;padding:.5rem .1rem\"><b style=\"color:#0f766e\">With</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>Repeat 3 times:</li><li>Forward</li></ul></div></div>"
+    },
+    {
+     "title": "Loops save time and mistakes",
+     "body": "Short code is easier to read and to fix. If you want 100 steps, change one number."
+    },
+    {
+     "title": "Loops are everywhere",
+     "body": "A song chorus, a dance move, brushing teeth: patterns that repeat."
+    },
+    {
+     "title": "Count your repeats",
+     "body": "Loops need a number. Too many repeats and the robot bumps into the wall."
+    }
+   ],
+   "vocab": [
+    [
+     "Loop",
+     "Code that repeats steps."
+    ],
+    [
+     "Repeat",
+     "Do again."
+    ],
+    [
+     "Pattern",
+     "Something that repeats."
+    ],
+    [
+     "Block",
+     "A drag-and-drop piece of code."
+    ],
+    [
+     "Efficient",
+     "Done with little waste."
+    ],
+    [
+     "Count",
+     "How many times to repeat."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "What does a loop do?",
+     "choices": [
+      "Repeats steps",
+      "Stops the program",
+      "Makes a picture"
+     ],
+     "answer": 0,
+     "explain": "It repeats.",
+     "feedback": [
+      "",
+      "Not stopping.",
+      "Not pictures."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Use Repeat to save blocks",
+    "text": "Go to Level 3. Use the Repeat block to cross the grid with fewer blocks.",
+    "type": "interactive",
+    "name": "code-blocks",
+    "title": "Robot coding: loops",
+    "height": 600,
+    "query": "level=2",
+    "description": "Repeat ×3 repeats the block after it."
+   },
+   "examples": [
+    {
+     "title": "Look closer: finding the pattern",
+     "steps": [
+      "A dance: clap, stomp, clap, stomp, clap, stomp.",
+      "The pattern is “clap, stomp”, three times.",
+      "Loop: repeat 3 times: clap, stomp."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“Loops make the code run slower.”",
+    "why": "A loop just makes the code shorter to write. The computer does the same steps."
+   },
+   "practice": [
+    {
+     "q": "Which is shorter?",
+     "choices": [
+      "Repeat 3: Forward",
+      "Forward, Forward, Forward",
+      "Same"
+     ],
+     "answer": 0,
+     "explain": "The loop.",
+     "feedback": [
+      "",
+      "That is longer.",
+      "The loop is shorter."
+     ]
+    },
+    {
+     "q": "What does “Repeat 4: clap” do?",
+     "choices": [
+      "Clap 4 times",
+      "Clap once",
+      "Clap forever"
+     ],
+     "answer": 0,
+     "explain": "Four claps.",
+     "feedback": [
+      "",
+      "Once is not 4.",
+      "It has a number."
+     ]
+    },
+    {
+     "q": "Why use loops?",
+     "choices": [
+      "Shorter code with fewer mistakes",
+      "Slower code",
+      "Bigger code"
+     ],
+     "answer": 0,
+     "explain": "Less to write and fix.",
+     "feedback": [
+      "",
+      "Not slower.",
+      "Smaller."
+     ]
+    },
+    {
+     "q": "A pattern of “A, B, A, B, A, B” can be:",
+     "choices": [
+      "Repeat 3: A, B",
+      "Repeat 6: A",
+      "Repeat 2: B"
+     ],
+     "answer": 0,
+     "explain": "3 repeats of A, B.",
+     "feedback": [
+      "",
+      "That is only A.",
+      "That is only B."
+     ]
+    },
+    {
+     "q": "Which has a loop in real life?",
+     "choices": [
+      "A song chorus",
+      "A single sneeze",
+      "One page"
+     ],
+     "answer": 0,
+     "explain": "Choruses repeat.",
+     "feedback": [
+      "",
+      "One sneeze is not repeating.",
+      "One page is not a loop."
+     ]
+    },
+    {
+     "q": "Think harder: what happens if a loop never ends?",
+     "choices": [
+      "The program keeps going and may freeze",
+      "Nothing",
+      "It finishes faster"
+     ],
+     "answer": 0,
+     "explain": "An endless loop can freeze a program.",
+     "feedback": [
+      "",
+      "There is an effect.",
+      "It never finishes."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Washing machines loop through rinse cycles. Your phone loops to check for new messages.",
+    "think": "Find a loop in your day. How many repeats?"
+   },
+   "activities": [
+    {
+     "type": "game",
+     "provider": "Code.org",
+     "title": "Hour of Code activities",
+     "url": "https://hourofcode.com/ca",
+     "desc": "Free coding games from Code.org."
+    },
+    {
+     "type": "game",
+     "provider": "MIT",
+     "title": "Scratch: make a game or animation",
+     "url": "https://scratch.mit.edu",
+     "desc": "Free block-coding for kids. No account needed to try."
+    }
+   ],
+   "challenge": {
+    "title": "Loop dance",
+    "text": "Make up a 4-move dance with a loop. Write it as code, then dance it for a friend."
+   },
+   "grownups": "This lesson teaches loops. Ask: what do you do over and over each day?"
+  },
+  {
+   "slug": "debugging",
+   "path": "science/coding-design/debugging.html",
+   "card": "assets/units/coding-design/cards/debugging.svg",
+   "title": "Debugging: Finding and Fixing Mistakes",
+   "seo_title": "Debugging for Kids: How to Find and Fix Coding Bugs (Grade 5)",
+   "intro": "Every programmer makes mistakes. The skill is finding them and fixing them. Be a bug detective!",
+   "description": "Learn what debugging is and fix a buggy robot program. Interactive practice for Grade 5 coding.",
+   "teaches": "Find and fix errors in a program.",
+   "learn_heading": "Bugs happen to everyone",
+   "learn": [
+    {
+     "title": "A bug is a mistake in code",
+     "body": "A bug makes a program do the wrong thing. Finding and fixing it is called debugging."
+    },
+    {
+     "title": "Run it and watch carefully",
+     "body": "Run the program and see where it goes wrong. That is a clue.",
+     "visual": "<ol aria-label=\"Debug steps\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Run it</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">2</b>Find where it goes wrong</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">3</b>Guess the bug</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">4</b>Fix and test</li></ol>"
+    },
+    {
+     "title": "Change one thing at a time",
+     "body": "Just like a fair test, change one thing, then run again. That way you know what fixed it."
+    },
+    {
+     "title": "Bugs are normal",
+     "body": "Even expert programmers spend lots of time debugging. Being patient is part of the job."
+    }
+   ],
+   "vocab": [
+    [
+     "Bug",
+     "A mistake in a program."
+    ],
+    [
+     "Debug",
+     "To find and fix bugs."
+    ],
+    [
+     "Test",
+     "Run the program to see if it works."
+    ],
+    [
+     "Error",
+     "A mistake."
+    ],
+    [
+     "Trace",
+     "Follow the steps one at a time."
+    ],
+    [
+     "Fix",
+     "To make right."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "What does debugging mean?",
+     "choices": [
+      "Finding and fixing mistakes",
+      "Writing new code",
+      "Deleting code"
+     ],
+     "answer": 0,
+     "explain": "Fix the bugs.",
+     "feedback": [
+      "",
+      "That is just coding.",
+      "Not always."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Fix the buggy robot",
+    "text": "Open the 🐞 Fix it level. The program has a bug. Tap a wrong block to remove it and run again.",
+    "type": "interactive",
+    "name": "code-blocks",
+    "title": "Robot debugging",
+    "height": 600,
+    "query": "level=4",
+    "description": "Hint: the robot turned the wrong way."
+   },
+   "examples": [
+    {
+     "title": "Look closer: trace the program",
+     "steps": [
+      "Walk through the steps yourself: Forward x3, Right...",
+      "The star is above. A right turn points the robot down.",
+      "The bug is the turn. Replace it with a left turn."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“If my program has a bug, I am bad at coding.”",
+    "why": "Every coder has bugs. Fixing them is how you learn."
+   },
+   "practice": [
+    {
+     "q": "What is a bug?",
+     "choices": [
+      "A mistake in code",
+      "A real insect",
+      "A program"
+     ],
+     "answer": 0,
+     "explain": "A mistake.",
+     "feedback": [
+      "",
+      "Only in jokes.",
+      "A bug is part of one."
+     ]
+    },
+    {
+     "q": "What should you do first?",
+     "choices": [
+      "Run it and see where it goes wrong",
+      "Delete everything",
+      "Give up"
+     ],
+     "answer": 0,
+     "explain": "Find the clue.",
+     "feedback": [
+      "",
+      "Too much.",
+      "Try again."
+     ]
+    },
+    {
+     "q": "Why change one thing at a time?",
+     "choices": [
+      "So you know what fixed it",
+      "To be slow",
+      "It is a rule"
+     ],
+     "answer": 0,
+     "explain": "Like a fair test.",
+     "feedback": [
+      "",
+      "To be clear.",
+      "It has a reason."
+     ]
+    },
+    {
+     "q": "A robot faces right and turns right. It now faces:",
+     "choices": [
+      "Down",
+      "Up",
+      "Right"
+     ],
+     "answer": 0,
+     "explain": "Right turn from right is down.",
+     "feedback": [
+      "",
+      "That is a left turn.",
+      "It turned."
+     ]
+    },
+    {
+     "q": "Do expert coders get bugs?",
+     "choices": [
+      "Yes, all the time",
+      "Never",
+      "Only beginners"
+     ],
+     "answer": 0,
+     "explain": "All coders do.",
+     "feedback": [
+      "",
+      "Everyone does.",
+      "Experts too."
+     ]
+    },
+    {
+     "q": "Think harder: why is debugging a good skill outside coding?",
+     "choices": [
+      "It teaches patient problem solving",
+      "It does not",
+      "Only for computers"
+     ],
+     "answer": 0,
+     "explain": "Finding what went wrong helps everywhere.",
+     "feedback": [
+      "",
+      "It does.",
+      "Not just computers."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Software teams test and fix bugs before an app is released. The first computer “bug” was a real moth found in a machine in 1947.",
+    "think": "Tell about a time something you made did not work. How did you fix it?"
+   },
+   "activities": [
+    {
+     "type": "game",
+     "provider": "Code.org",
+     "title": "Hour of Code activities",
+     "url": "https://hourofcode.com/ca",
+     "desc": "Free coding games from Code.org."
+    },
+    {
+     "type": "game",
+     "provider": "MIT",
+     "title": "Scratch: make a game or animation",
+     "url": "https://scratch.mit.edu",
+     "desc": "Free block-coding for kids. No account needed to try."
+    }
+   ],
+   "challenge": {
+    "title": "Bug hunt",
+    "text": "Write 5 steps to draw a square. Hide one bug. Swap with a friend. Can they find it?"
+   },
+   "grownups": "This lesson teaches debugging. Praise your child when they find and fix a mistake."
+  },
+  {
+   "slug": "design-cycle",
+   "path": "science/coding-design/design-cycle.html",
+   "card": "assets/units/coding-design/cards/design-cycle.svg",
+   "title": "The Design Cycle: Problem, Build, Test, Improve",
+   "seo_title": "The Engineering Design Process for Kids (Grade 5)",
+   "intro": "Designers do not get it right the first time. They test and improve, again and again. Solve a real playground problem.",
+   "description": "Learn the design cycle: define a problem, brainstorm, build, test and improve. Interactive for Grade 5.",
+   "teaches": "Use a design process to solve a problem.",
+   "learn_heading": "Design is a cycle",
+   "learn": [
+    {
+     "title": "Start with a problem and people",
+     "body": "Ask who needs this and what they need. A clear problem leads to a better design.",
+     "visual": "<ol aria-label=\"Design cycle\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">1</b>Understand the problem</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">2</b>Brainstorm ideas</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">3</b>Build a model</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">4</b>Test it</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">5</b>Improve it</li></ol>"
+    },
+    {
+     "title": "Brainstorm lots of ideas",
+     "body": "More ideas give more choices. Wild ideas can lead to great ones."
+    },
+    {
+     "title": "Build a prototype",
+     "body": "A prototype is a first model. It can be cheap: cardboard, paper or a sketch."
+    },
+    {
+     "title": "Test and improve, then repeat",
+     "body": "Testing shows what works and what does not. Improve and test again. That is why it is a cycle."
+    }
+   ],
+   "vocab": [
+    [
+     "Design",
+     "Planning and making something to solve a problem."
+    ],
+    [
+     "Prototype",
+     "A first model to test."
+    ],
+    [
+     "Brainstorm",
+     "Coming up with many ideas."
+    ],
+    [
+     "Criteria",
+     "What your design must do."
+    ],
+    [
+     "Constraint",
+     "A limit, like cost or size."
+    ],
+    [
+     "Improve",
+     "Make better."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "What is a prototype?",
+     "choices": [
+      "A first model to test",
+      "A final product",
+      "A drawing of a robot"
+     ],
+     "answer": 0,
+     "explain": "A test version.",
+     "feedback": [
+      "",
+      "Not final.",
+      "Not only robots."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Solve the playground problem",
+    "text": "Choose what a designer would do at each step.",
+    "type": "interactive",
+    "name": "design-cycle",
+    "title": "Design cycle",
+    "height": 560,
+    "description": "Five steps with feedback."
+   },
+   "examples": [
+    {
+     "title": "Look closer: why prototypes?",
+     "steps": [
+      "A full shade structure costs thousands of dollars.",
+      "A cardboard model costs almost nothing.",
+      "If the model fails, you learned cheaply."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“A good designer gets it right the first time.”",
+    "why": "Good designers test, find problems and improve. Changing a design is a strength."
+   },
+   "practice": [
+    {
+     "q": "What should you do first in design?",
+     "choices": [
+      "Understand the problem and who it is for",
+      "Build the biggest thing",
+      "Pick any idea"
+     ],
+     "answer": 0,
+     "explain": "Start with the problem.",
+     "feedback": [
+      "",
+      "Too early.",
+      "Skip the thinking."
+     ]
+    },
+    {
+     "q": "Why brainstorm many ideas?",
+     "choices": [
+      "More choices to compare",
+      "To be slow",
+      "To copy"
+     ],
+     "answer": 0,
+     "explain": "More ideas, better design.",
+     "feedback": [
+      "",
+      "Not to be slow.",
+      "Be original."
+     ]
+    },
+    {
+     "q": "Why test a prototype?",
+     "choices": [
+      "To find problems early",
+      "To finish quickly",
+      "To skip building"
+     ],
+     "answer": 0,
+     "explain": "Testing finds problems.",
+     "feedback": [
+      "",
+      "Not about speed.",
+      "You still build."
+     ]
+    },
+    {
+     "q": "What is a constraint?",
+     "choices": [
+      "A limit like cost or size",
+      "A free wish",
+      "A colour"
+     ],
+     "answer": 0,
+     "explain": "Designs have limits.",
+     "feedback": [
+      "",
+      "No.",
+      "No."
+     ]
+    },
+    {
+     "q": "After you improve a design, what next?",
+     "choices": [
+      "Test it again",
+      "Stop",
+      "Hide it"
+     ],
+     "answer": 0,
+     "explain": "Test the change.",
+     "feedback": [
+      "",
+      "Check first.",
+      "Share it."
+     ]
+    },
+    {
+     "q": "Think harder: why share a design with users?",
+     "choices": [
+      "They can tell you what does not work for them",
+      "It is a rule",
+      "To show off"
+     ],
+     "answer": 0,
+     "explain": "Users give real feedback.",
+     "feedback": [
+      "",
+      "It helps.",
+      "Not for show."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Engineers in Alberta design bridges, wheelchairs and wind turbines with this same cycle.",
+    "think": "What problem in your school could you solve with a design? Who would use it?"
+   },
+   "activities": [
+    {
+     "type": "game",
+     "provider": "Code.org",
+     "title": "Hour of Code activities",
+     "url": "https://hourofcode.com/ca",
+     "desc": "Free coding games from Code.org."
+    },
+    {
+     "type": "reference",
+     "provider": "Engineering is Elementary",
+     "title": "Engineering design process",
+     "url": "https://eie.org/",
+     "desc": "Explains the engineering design process for kids."
+    }
+   ],
+   "challenge": {
+    "title": "Design challenge",
+    "text": "Design a way to keep a paper cup of water from spilling when dropped 1 metre. Build a prototype, test three times, improve."
+   },
+   "grownups": "This lesson is about design. Offer a household problem to design a solution for."
+  }
+ ]
+}

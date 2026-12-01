@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Design Cycle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto auto minmax(0,1fr)}.pane{overflow-y:auto}
+.steps{display:flex;gap:4px}.steps span{flex:1;text-align:center;font-size:11.5px;font-weight:800;padding:6px 2px;border-radius:8px;background:var(--soft);color:var(--muted)}.steps span.on{background:var(--blue);color:#fff}.steps span.done{background:color-mix(in srgb,var(--teal) 25%,var(--paper));color:var(--ink)}
+html.dark .steps span.on{color:#0d192b}
+.sc{font:700 16px/1.4 Manrope,sans-serif;padding:12px;border-radius:14px;background:var(--soft);margin:6px 0}
+.ch{display:grid;gap:6px}.ch button{text-align:left;min-height:46px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+@media(max-width:420px){.steps span{font-size:10px}}
+</style></head><body><div class="app">
+<div class="top"><h1>The design cycle</h1><p class="hint">Problem: our playground has no shade.</p></div>
+<div class="steps" id="st"></div><div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var S=['Problem','Ideas','Build','Test','Improve'];
+var Q=[
+{s:'Kids get hot on the playground in summer. Before you design, what should you do first?',c:[['Ask kids and teachers what they need, and name the problem clearly.',1,'Yes. Understanding the problem and the people comes first.'],['Build the biggest roof you can.',0,'Jumping to a solution skips understanding who it is for.'],['Pick the first idea you think of.',0,'The first idea is rarely the best one.']]},
+{s:'You know the problem: shade for 30 kids, cheap, safe, and it must not block the view. What next?',c:[['Brainstorm many ideas, including wild ones.',1,'Yes. More ideas means a better chance of a good one.'],['Stop at one idea.',0,'One idea gives you nothing to compare.'],['Ask a friend to do it all.',0,'Ideas from many people are great, but you still need to brainstorm.']]},
+{s:'You picked a shade sail idea. How do you try it out cheaply first?',c:[['Make a small model or sketch (a prototype) and test it.',1,'Yes. A prototype lets you test before spending big.'],['Build the full thing right away.',0,'If it fails, it costs a lot.'],['Skip testing.',0,'Without testing you do not know if it works.']]},
+{s:'Your model gives shade at noon but not at 3 pm, when the sun moves. What does that tell you?',c:[['Testing found a problem. Good.',1,'Yes. Finding problems early is the point of testing.'],['The design is perfect.',0,'The test showed a gap.'],['Designs never need changes.',0,'Real designers change designs many times.']]},
+{s:'You adjust the sail so it covers the area in the afternoon too. What now?',c:[['Test again, and share what you learned.',1,'Yes. Design is a cycle: test, improve, test again.'],['Never test again.',0,'Always check that the change worked.'],['Hide the first design.',0,'Sharing early versions helps others learn.']]}];
+var i=0;
+function draw(){$('st').innerHTML=S.map(function(n,k){return '<span class="'+(k===i?'on':k<i?'done':'')+'">'+n+'</span>'}).join('');
+ if(i>=Q.length){$('pane').innerHTML='<div class="sc">You finished the design cycle! Designers go around again and again: problem, ideas, build, test, improve.</div><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;draw()};return}
+ var q=Q[i];$('pane').innerHTML='<div class="sc">'+q.s+'</div><div class="ch">'+q.c.map(function(c,k){return '<button data-k="'+k+'">'+c[0]+'</button>'}).join('')+'</div><p id="fb" class="note" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var c=q.c[+b.dataset.k];b.classList.add(c[1]?'good':'bad');$('fb').textContent=c[2];if(c[1])$('nx').hidden=false}});$('nx').onclick=function(){i++;draw()}}
+draw();
+})();
+</script></body></html>
