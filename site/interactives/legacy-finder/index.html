@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ancient Ideas All Around You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--teal-soft:#e3f4f1;--gold:#b45309;--gold-soft:#fbf1df;--good:#15803d;
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 18px rgba(16,35,69,.07);
+  /* scene */
+  --sky1:#a9d8f2;--sky2:#fdf1d8;--sun:#ffd36a;--cloud:rgba(255,255,255,.85);
+  --mtn:#8ea6c0;--mtn2:#b9c9da;--snow:#ffffff;--hill:#a9cc78;--grass:#9cc56b;--grass2:#88b75a;--tree:#3f7d4a;--tree2:#2f6a3c;--trunk:#7a5233;
+  --field:#d6dc85;--field2:#b9c766;--river:#5aaedb;--river2:#8fcdec;
+  --stone:#efe8da;--stone2:#d8cdb6;--stone3:#bfb197;--wall:#e4dccb;--brick:#c9785a;--brick2:#a95f43;--roof:#6f4a33;
+  --glass:#b7dcf0;--glass2:#8cc3e2;--door:#5b3b25;--wood:#b07a45;--wood2:#8c5c30;
+  --walk:#dcd6c9;--road:#58627a;--dash:#f3d36a;--bus:#d9473a;--bus2:#b8372c;--tire:#2a2f3a;
+  --banner:#1f5fb8;--flame:#f28a24;--flame2:#ffd36a;--paperc:#fffdf7;--txt:#3b3226;--sign:#1f3b63;
+  --book1:#d9473a;--book2:#1f5fb8;--book3:#e3b23c;--book4:#2f8a6a;--book5:#7a5bb5;--lit:#b7dcf0;--cardbg:#fbf6ea;--note:#6b5d4a;
+  --clay:#d8a777;--clay2:#b47c4d;--clay3:#8f5c33;--metal:#d9b44a;--metal2:#a9831f;--bronze:#8d9a74;--bronze2:#6e7b57;
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;--blue:#7fb0ff;
+  --teal:#5eead4;--teal-soft:#123c3c;--gold:#f6b65a;--gold-soft:#3a2d17;--good:#6ee7a0;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  --sky1:#0f2140;--sky2:#3a3f66;--sun:#f1e3b0;--cloud:rgba(190,200,230,.18);
+  --mtn:#2f415d;--mtn2:#3c5070;--snow:#c9d6e6;--hill:#3f6a3e;--grass:#3b6338;--grass2:#335834;--tree:#2b5535;--tree2:#21462b;--trunk:#4e3420;
+  --field:#5d6a35;--field2:#4c5a2b;--river:#2a6a95;--river2:#4a8fb9;
+  --stone:#a9a192;--stone2:#8f8676;--stone3:#756c5c;--wall:#7d7668;--brick:#8e5440;--brick2:#743f2e;--roof:#3d2a1d;
+  --glass:#f4c66a;--glass2:#d9a84a;--door:#2c1c0f;--wood:#7d5631;--wood2:#5f4023;
+  --walk:#6d6a64;--road:#2b3244;--dash:#c9ac4f;--bus:#a8382e;--bus2:#8a2c24;--tire:#11141b;
+  --banner:#2a5fa8;--paperc:#ece6d6;--txt:#2a241b;--sign:#1b2f4e;
+  --lit:#f4c66a;--cardbg:#e6dec9;--note:#5c4f3d;
+  --clay:#b98c61;--clay2:#96673f;--clay3:#6e4627;--metal:#d0a940;--metal2:#9a7619;--bronze:#7d8a66;--bronze2:#5f6b4b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px 12px 6px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:17px;margin:0;line-height:1.15;letter-spacing:-.01em}
+.kicker{font-size:11.5px;color:var(--teal);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1 1 100%;background:var(--soft);border-radius:12px;padding:3px}
+.tab{white-space:nowrap;min-height:40px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 6px}
+.tab .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:11.5px;font-weight:700;color:var(--ink);flex:none}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tab[aria-selected="true"] .n{background:var(--teal);color:var(--paper)}
+@media (min-width:640px){.tabs{flex:0 1 400px}}
+
+.mode{flex:1;min-height:0;display:none;grid-template-rows:minmax(120px,1fr) auto}
+.mode.active{display:grid}
+.scene{min-height:0;position:relative;overflow:hidden;background:var(--sky2)}
+#evolveScene{background:var(--bg)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{background:var(--paper);border-top:1px solid var(--line);padding:10px 12px 12px;overflow:auto;max-height:70vh;display:flex;flex-direction:column;gap:8px}
+@media (min-width:700px) and (min-aspect-ratio:3/2), (min-width:1000px){
+  .mode{grid-template-rows:1fr;grid-template-columns:1fr minmax(320px,370px)}
+  .panel{border-top:0;border-left:1px solid var(--line);max-height:none;padding:16px 18px;gap:11px}
+  h1{font-size:20px}
+}
+.phead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phead h2{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:800;margin:0;flex:1;line-height:1.2;min-width:0}
+.btn{min-height:40px;min-width:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--muted);padding:6px 8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lead{margin:0;color:var(--muted)}
+.lead b{color:var(--ink)}
+.count{font-weight:700;font-size:13px;color:var(--teal);background:var(--teal-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.dots{display:flex;gap:3px;flex-wrap:nowrap}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--teal)}
+.card{display:flex;flex-direction:column;gap:6px;min-height:0}
+.tagrow{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.card h3{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-size:17px;font-weight:800;margin:0;line-height:1.2}
+.card p{margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;font-size:12.5px;line-height:1.25}
+.chain span{background:var(--soft);border-radius:8px;padding:4px 8px;font-weight:600}
+.chain span.now{background:var(--teal-soft);color:var(--ink);border:1px solid var(--teal)}
+.chain em{font-style:normal;color:var(--muted);align-self:center;font-weight:700}
+.fb{margin:0;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13px}
+.fb:empty{display:none}
+.fb.good{background:var(--teal-soft)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* scene hotspots */
+.hs{cursor:pointer;outline:none}
+.hs .hit{fill:transparent}
+.hs .ring{fill:none;stroke:var(--teal);stroke-width:3;opacity:0;transition:opacity .2s}
+.hs:hover .ring{opacity:.55;stroke-dasharray:6 5}
+.hs:focus-visible .ring{opacity:1;stroke:var(--blue);stroke-width:4}
+.hs.found .ring{opacity:.35;stroke-width:2;stroke-dasharray:none}
+.hs.sel .ring{opacity:1;stroke-width:4;stroke:#fff}
+html.dark .hs.sel .ring{stroke:var(--teal)}
+.hs .badge{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.hs.found .badge{opacity:1;transform:scale(1)}
+.hs .hintring{fill:rgba(255,211,106,.18);stroke:#f59e0b;stroke-width:5;opacity:0}
+.hs.hint .hintring{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%{opacity:0;transform:scale(1.6)}50%{opacity:1}100%{opacity:.2;transform:scale(1)}}
+.hs .hintring{transform-box:fill-box;transform-origin:center}
+.cloudmove{animation:drift 40s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-20px)}to{transform:translateX(30px)}}
+.flag{animation:wave 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+@keyframes wave{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
+.spray{animation:spray 1.6s linear infinite}
+@keyframes spray{to{stroke-dashoffset:-10}}
+
+/* evolve */
+.ideas{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:var(--soft);padding:3px;border-radius:11px}
+.ideas button{min-height:42px;border:0;background:transparent;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted);line-height:1.1;padding:2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ideas button svg{width:18px;height:18px}
+.ideas button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.ideas button[aria-pressed="true"] svg{color:var(--teal)}
+.slide{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--teal);cursor:pointer}
+.when{font-family:Manrope,"DM Sans",sans-serif;font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.02em}
+.stagecard h3{font-size:16px}
+.stagelist{display:none;list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line);padding-top:10px;flex-direction:column;gap:2px}
+.stagelist button{width:100%;min-height:40px;display:grid;grid-template-columns:14px 104px 1fr;gap:8px;align-items:center;text-align:left;border:0;background:transparent;border-radius:9px;padding:4px 8px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stagelist button:hover{background:var(--soft)}
+.stagelist button i{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);justify-self:center}
+.stagelist button b{color:var(--gold);font-size:12px}
+.stagelist button[aria-current="step"]{background:var(--teal-soft);color:var(--ink);font-weight:600}
+.stagelist button[aria-current="step"] i{background:var(--teal);border-color:var(--teal)}
+@media (min-width:1000px) and (min-height:600px),(min-width:700px) and (min-aspect-ratio:3/2) and (min-height:600px){.stagelist{display:flex}}
+.stepno{font-size:12px;color:var(--muted);font-weight:600}
+.strip{transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.fcard{transition:opacity .5s,transform .7s cubic-bezier(.3,.9,.3,1);transform-box:fill-box;transform-origin:center}
+.fcard.dim{opacity:.38}
+.fcard .cbg{fill:var(--cardbg);stroke:var(--line);stroke-width:2}
+.fcard.cur .cbg{stroke:var(--teal);stroke-width:3}
+.fcard{cursor:pointer}
+.ruler text{font-family:"DM Sans",system-ui,sans-serif;fill:var(--muted);font-size:13px;font-weight:600}
+.rdot{transition:r .3s}
+.rmark{transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.lbl{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;fill:var(--txt)}
+.lblink{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;fill:var(--ink)}
+
+@media (max-width:699px){
+  .panel{padding:8px 12px 10px;gap:6px}
+  .phead h2{font-size:15px}
+  .lead,.fb,.card p{font-size:13px}
+  .card h3{font-size:15.5px}
+}
+.show-narrow{display:none}
+@media (max-width:420px){
+  .tab .lbl-long{display:none}
+  .kicker{display:none}
+  .ideas button{font-size:11.5px}
+  .hide-xs{display:none}
+}
+@media (min-width:421px){.tab .lbl-short{display:none}}
+@media (max-height:640px) and (max-width:699px){.hide-short{display:none}}
+.closecard{display:none}
+.panhint{display:none}
+@media (max-width:560px){
+  #findScene{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+  #findScene::-webkit-scrollbar{display:none}
+  #mode-find .panel{position:relative;overflow:visible;max-height:none;padding:8px 12px 10px;gap:6px}
+  #mode-find .phead h2{display:none}
+  #mode-find .phead .count{margin-right:auto}
+  #findCard{position:absolute;z-index:3;left:8px;right:8px;bottom:calc(100% + 8px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(10,25,50,.28);padding:10px 12px 12px;max-height:var(--cardmax,300px);overflow:auto;transition:transform .3s,opacity .3s,visibility .3s}
+  #findCard.closed{opacity:0;transform:translateY(18px);visibility:hidden}
+  #findCard>:nth-child(2){margin-right:34px}
+  #findCard{gap:5px;padding:8px 10px 10px}
+  #findCard .chain{font-size:12px;gap:3px}
+  #findCard .chain span{padding:3px 7px}
+  #findCard p{font-size:13px;line-height:1.32}
+  #findCard .nn{display:none}
+  #findCard .fb{padding:6px 8px}
+  #findCard.top{bottom:auto;top:calc(8px - var(--sceneh,400px))}
+  .closecard{display:inline-flex;position:absolute;top:3px;right:3px;font-size:20px;line-height:1}
+  .panhint{display:block;position:sticky;left:50%;top:8px;width:max-content;transform:translateX(-50%);z-index:2;background:rgba(16,35,69,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;pointer-events:none;transition:opacity .5s}
+  .panhint.gone{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .hs.hint .hintring{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><span class="kicker">Ancient legacies</span><h1>Ancient Ideas All Around You</h1></div>
+  <div class="tabs" role="tablist" aria-label="Activities">
+    <button class="tab" role="tab" id="tab-find" aria-controls="mode-find" data-mode="find"><span class="n">1</span><span class="lbl-long">Legacy hunt</span><span class="lbl-short">Hunt</span></button>
+    <button class="tab" role="tab" id="tab-evolve" aria-controls="mode-evolve" data-mode="evolve"><span class="n">2</span><span class="lbl-long">How an idea grows</span><span class="lbl-short">Idea grows</span></button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/>
+    </linearGradient>
+    <symbol id="i-lion" viewBox="0 0 40 40"><path d="M20 4c9 0 16 7 16 16s-7 15-16 16S4 29 4 20 11 4 20 4z" fill="var(--metal)"/><path d="M20 8c7 0 12 5 12 12s-5 12-12 12S8 27 8 20s5-12 12-12z" fill="var(--metal2)" opacity=".22"/><g fill="var(--metal2)"><circle cx="16" cy="20" r="7.5"/><circle cx="9.5" cy="20" r="3"/><circle cx="10.5" cy="14.5" r="3"/><circle cx="14.5" cy="11" r="3"/><circle cx="10.5" cy="25.5" r="3"/><circle cx="14.5" cy="29" r="3"/><circle cx="19.5" cy="28.5" r="2.6"/><path d="M19 14.5 L31.5 13.5 Q30.5 18 24.5 19 Z"/><path d="M19 23 L30.5 27.5 Q27.5 22 23.5 21 Z"/><circle cx="23.5" cy="13" r="2.2"/></g><circle cx="20.5" cy="17.2" r="1.3" fill="var(--metal)"/></symbol>
+    <symbol id="ic-write" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-num" viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Manrope,DM Sans,sans-serif" font-weight="800" font-size="12" letter-spacing="-.6" fill="currentColor">123</text></symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-gov" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- MODE 1: LEGACY HUNT -->
+<section class="mode" id="mode-find" role="tabpanel" aria-labelledby="tab-find">
+  <div class="scene" id="findScene">
+    <div class="panhint" id="panhint" aria-hidden="true">&larr; Swipe to look around &rarr;</div>
+    <svg id="town" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A Canadian town street. Ancient ideas are hiding in 14 places. Tab to each one, or tap it."></svg>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Legacy hunt</h2><span class="count" id="count" aria-live="polite">Found 0 of 14</span><button class="btn" id="hintBtn">Show me</button><button class="btn ghost" id="resetBtn" aria-label="Start the hunt again">Reset</button></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="card" id="findCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- MODE 2: HOW AN IDEA GROWS -->
+<section class="mode" id="mode-evolve" role="tabpanel" aria-labelledby="tab-evolve">
+  <div class="scene" id="evolveScene">
+    <svg id="evo" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+  <div class="panel">
+    <div class="ideas" role="group" aria-label="Pick an idea" id="ideas"></div>
+    <div class="slide">
+      <button class="btn" id="prevSt" aria-label="Earlier step">&larr;</button>
+      <input type="range" id="tslider" min="0" max="4" step="1" value="0" aria-label="Move through time">
+      <button class="btn" id="nextSt" aria-label="Later step">&rarr;</button>
+    </div>
+    <div class="card stagecard" id="stageCard" aria-live="polite"></div>
+    <ol class="stagelist" id="stageList" aria-label="All steps"></ol>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- theme ---------- */
+(function(){
+  var root=document.documentElement,mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,parentHtml=null;
+  try{ if(window.parent&&window.parent!==window){ parentHtml=window.parent.document.documentElement; } }catch(e){parentHtml=null}
+  function apply(){
+    var d=false;
+    if(parentHtml){ try{ d=parentHtml.classList.contains("dark"); }catch(e){ d=!!(mq&&mq.matches); } }
+    else d=!!(mq&&mq.matches);
+    root.classList.toggle("dark",d);
+  }
+  apply();
+  if(parentHtml){ try{ new MutationObserver(apply).observe(parentHtml,{attributes:true,attributeFilter:["class"]}); }catch(e){} }
+  else if(mq){ if(mq.addEventListener) mq.addEventListener("change",apply); else if(mq.addListener) mq.addListener(apply); }
+})();
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function T(x,y,s,size,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+(o.a||"middle")+'" class="'+(o.c||"lbl")+'"'+(o.fill?' style="fill:'+o.fill+'"':"")+(o.ls?' letter-spacing="'+o.ls+'"':"")+(o.ff?' font-family="'+o.ff+'"':"")+(o.w?' font-weight="'+o.w+'"':"")+'>'+s+'</text>'}
+
+/* ============================================================
+   MODE 1: TOWN SCENE
+   ============================================================ */
+function tree(x,y,s){s=s||1;return '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-2" y="-6" width="4" height="10" fill="var(--trunk)"/><path d="M0,-34 L11,-14 L6,-14 L14,-2 L-14,-2 L-6,-14 L-11,-14 Z" fill="var(--tree)"/><path d="M0,-34 L11,-14 L6,-14 L14,-2 L0,-2 Z" fill="var(--tree2)"/></g>'}
+function roundTree(x,y,s){s=s||1;return '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-2" y="-8" width="4" height="12" fill="var(--trunk)"/><circle cx="0" cy="-18" r="12" fill="var(--tree)"/><circle cx="5" cy="-14" r="8" fill="var(--tree2)"/></g>'}
+function windows(x,y,cols,rows,w,h,gx,gy){var s="";for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<rect x="'+(x+c*gx)+'" y="'+(y+r*gy)+'" width="'+w+'" height="'+h+'" rx="1" fill="var(--glass)"/>';return s}
+
+function townArt(){
+  var s='';
+  // sky + sun + clouds
+  s+='<rect x="-400" y="-200" width="1440" height="400" fill="url(#gsky)"/>';
+  s+='<circle cx="560" cy="48" r="20" fill="var(--sun)" opacity=".9"/>';
+  s+='<g class="cloudmove"><g fill="var(--cloud)"><ellipse cx="150" cy="44" rx="34" ry="10"/><ellipse cx="170" cy="38" rx="20" ry="10"/><ellipse cx="420" cy="66" rx="28" ry="8"/><ellipse cx="436" cy="61" rx="15" ry="8"/></g></g>';
+  // mountains (Rockies in the distance)
+  s+='<path d="M-400,180 L-10,150 L30,112 L62,140 L100,96 L140,138 L176,110 L214,150 L250,128 L300,154 L360,118 L404,150 L446,104 L490,146 L530,120 L572,152 L612,116 L1040,170 L1040,200 L-400,200 Z" fill="var(--mtn2)"/>';
+  s+='<path d="M-400,190 L0,170 L46,136 L84,170 L130,128 L170,166 L222,140 L268,172 L330,140 L380,172 L430,138 L470,170 L520,146 L560,170 L606,136 L1040,186 L1040,200 L-400,200 Z" fill="var(--mtn)"/>';
+  s+='<g fill="var(--snow)"><path d="M100,96 L91,107 L97,105 L101,110 L106,104 L111,106 Z"/><path d="M446,104 L437,114 L443,112 L448,117 L452,111 L457,113 Z"/><path d="M30,112 L22,121 L28,120 L32,124 L36,119 L40,121 Z"/><path d="M612,116 L604,125 L610,123 L614,128 L618,122 L623,124 Z"/><path d="M176,110 L169,118 L174,117 L178,121 L182,116 L186,118 Z"/></g>';
+  // hills + irrigated field (right)
+  s+='<path d="M520,176 Q560,140 640,140 L1040,140 L1040,190 L520,190 Z" fill="var(--hill)"/>';
+  s+='<path d="M566,150 L638,145 L644,166 L560,170 Z" fill="var(--field)"/>';
+  s+='<g stroke="var(--field2)" stroke-width="2"><path d="M570,154 L640,149"/><path d="M567,159 L642,154"/><path d="M564,164 L643,159"/></g>';
+  s+='<path d="M556,172 Q600,166 646,168" stroke="var(--river)" stroke-width="3" fill="none"/>';
+  s+='<g><path d="M582,151 L628,147" stroke="var(--stone3)" stroke-width="2"/><path d="M588,149 l0,5 M600,148 l0,5 M612,147 l0,5 M624,147 l0,5" stroke="var(--stone3)" stroke-width="1.5"/><path class="spray" d="M588,154 l-3,6 M600,153 l-3,6 M612,152 l-3,6 M624,152 l-3,6" stroke="var(--river2)" stroke-width="1.5" stroke-dasharray="2 3"/></g>';
+  // ground
+  s+='<rect x="-400" y="176" width="1440" height="200" fill="var(--grass)"/>';
+  s+='<path d="M-400,200 Q200,190 1040,206 L1040,300 L-400,300 Z" fill="var(--grass2)" opacity=".5"/>';
+  // river + arch bridge
+  s+='<path d="M400,206 Q470,190 540,192 Q600,193 1040,186 L1040,204 Q600,208 540,206 Q480,206 410,218 Z" fill="var(--river)"/>';
+  s+='<path d="M430,206 Q480,198 530,199" stroke="var(--river2)" stroke-width="1.5" fill="none" opacity=".8"/>';
+  s+='<path d="M440,168 H604 V198 H440 Z" fill="var(--stone2)"/>';
+  [452,500,548].forEach(function(x){s+='<path d="M'+x+',199 V188 A20,20 0 0 1 '+(x+40)+',188 V199 Z" fill="var(--river)"/><path d="M'+x+',188 A20,20 0 0 1 '+(x+40)+',188" stroke="var(--stone3)" stroke-width="2.5" fill="none"/><path d="M'+(x+18)+',168.5 h4 v4 h-4z" fill="var(--stone3)"/>'});
+  s+='<path d="M438,166 H606" stroke="var(--stone3)" stroke-width="3"/><path d="M440,160 H604" stroke="var(--stone3)" stroke-width="1.5"/>';
+  for(var i=0;i<12;i++) s+='<path d="M'+(446+i*14)+',160 v6" stroke="var(--stone3)" stroke-width="1.5"/>';
+  s+=tree(424,196,.8)+tree(616,196,.75);
+  // stadium (left)
+  s+='<path d="M10,186 L18,134 Q74,118 130,134 L138,186 Z" fill="var(--stone2)"/><path d="M18,134 Q74,118 130,134" stroke="var(--stone3)" stroke-width="3" fill="none"/>';
+  s+='<g fill="var(--stone3)" opacity=".7"><rect x="22" y="168" width="104" height="3"/><rect x="20" y="176" width="108" height="3"/></g>';
+  s+='<path d="M22,134 V102 M126,134 V102" stroke="var(--stone3)" stroke-width="2.5"/><rect x="15" y="96" width="14" height="7" rx="1.5" fill="var(--paperc)" stroke="var(--stone3)"/><rect x="119" y="96" width="14" height="7" rx="1.5" fill="var(--paperc)" stroke="var(--stone3)"/>';
+  s+='<g class="flag"><rect x="44" y="136" width="58" height="28" rx="2" fill="var(--banner)"/>'+
+     '<path d="M58,158 l-3,-10 h8 z" fill="var(--paperc)"/><path d="M59,147 q-6,-6 0,-10 q1,4 4,5 q2,4 -4,5z" fill="var(--flame)"/><path d="M59.5,146 q-2,-3 0,-5 q2,3 0,5z" fill="var(--flame2)"/>'+
+     T(82,149,"GAMES",7.5,{fill:"#fff",ls:".8"})+T(82,159,"2026",7,{fill:"#fff"})+'</g>';
+  // dome building (centre, back)
+  s+='<rect x="244" y="156" width="132" height="48" fill="var(--wall)"/><path d="M240,156 H380 L374,150 H246 Z" fill="var(--stone3)"/>';
+  s+=windows(252,166,4,2,7,10,12,18)+windows(332,166,4,2,7,10,12,18);
+  s+='<rect x="284" y="128" width="52" height="30" fill="var(--stone)"/><path d="M280,128 H340" stroke="var(--stone3)" stroke-width="3"/>';
+  for(var c=0;c<5;c++) s+='<rect x="'+(288+c*10)+'" y="132" width="4" height="24" fill="var(--stone2)"/>';
+  s+='<path d="M284,127 Q284,92 310,90 Q336,92 336,127 Z" fill="var(--stone)"/><path d="M310,90 Q330,93 336,127 H318 Q318,100 310,90Z" fill="var(--stone2)" opacity=".7"/>';
+  s+='<rect x="305" y="78" width="10" height="13" fill="var(--stone)"/><path d="M304,79 Q310,70 316,79 Z" fill="var(--stone2)"/><path d="M310,70 V62" stroke="var(--stone3)" stroke-width="1.5"/>';
+  s+=tree(238,204,.9)+tree(384,206,.95);
+  // bus shelter with calendar poster (far left)
+  s+='<rect x="4" y="234" width="56" height="6" rx="1" fill="var(--sign)"/><path d="M8,240 V292 M56,240 V292" stroke="var(--sign)" stroke-width="3"/><rect x="9" y="241" width="46" height="46" fill="var(--glass)" opacity=".45"/>';
+  s+='<rect x="14" y="246" width="34" height="34" rx="1.5" fill="var(--paperc)" stroke="var(--stone3)"/><rect x="14" y="246" width="34" height="8" fill="var(--book1)"/>'+T(31,252.5,"MAY",6,{fill:"#fff"});
+  for(var r2=0;r2<4;r2++)for(var c2=0;c2<5;c2++) s+='<rect x="'+(17+c2*6.2)+'" y="'+(257+r2*5.6)+'" width="4.4" height="3.8" fill="'+((r2===2&&c2===3)?"var(--book1)":"var(--stone2)")+'"/>';
+  // town rules stone (stele-shaped plaque)
+  s+='<path d="M68,280 V236 Q68,224 84,224 Q100,224 100,236 V280 Z" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1.5"/>'+T(84,236,"TOWN",5.5,{ls:".5"})+T(84,243,"RULES",5.5,{ls:".5"});
+  s+='<g stroke="var(--stone3)" stroke-width="1.3"><path d="M73,250 h22 M73,255 h18 M73,260 h22 M73,265 h16 M73,270 h21"/></g><rect x="64" y="280" width="40" height="5" fill="var(--stone3)"/>';
+  // courthouse with columns
+  s+='<rect x="120" y="186" width="120" height="64" fill="var(--wall)"/>';
+  s+='<rect x="169" y="214" width="22" height="36" rx="1" fill="var(--door)"/><path d="M180,214 V250" stroke="var(--wood2)" stroke-width="1"/>';
+  s+='<rect x="140" y="200" width="10" height="16" fill="var(--glass)"/><rect x="210" y="200" width="10" height="16" fill="var(--glass)"/>';
+  [124,152,196,224].forEach(function(x){s+='<rect x="'+(x-2)+'" y="186" width="16" height="4" fill="var(--stone2)"/><rect x="'+x+'" y="190" width="12" height="56" fill="var(--stone)"/><path d="M'+(x+4)+',191 V245 M'+(x+8)+',191 V245" stroke="var(--stone2)" stroke-width="1.2"/><rect x="'+(x-2)+'" y="245" width="16" height="4" fill="var(--stone2)"/>'});
+  s+='<rect x="116" y="172" width="128" height="14" fill="var(--stone)"/><path d="M116,186 H244" stroke="var(--stone3)" stroke-width="1.5"/>'+T(180,182.5,"COURTHOUSE",8,{ls:"1.5"});
+  s+='<path d="M112,172 L180,145 L248,172 Z" fill="var(--stone)"/><path d="M124,169 L180,151 L236,169 Z" fill="var(--stone2)"/><path d="M112,172 L180,145 L248,172" stroke="var(--stone3)" stroke-width="2" fill="none"/>';
+  s+='<rect x="114" y="249" width="132" height="7" fill="var(--stone2)"/><rect x="110" y="256" width="140" height="7" fill="var(--stone)"/><rect x="106" y="263" width="148" height="8" fill="var(--stone2)"/>';
+  // community hall with vote sign
+  s+='<rect x="270" y="198" width="104" height="84" fill="var(--brick)"/><rect x="266" y="194" width="112" height="6" fill="var(--brick2)"/>';
+  s+=windows(278,228,1,2,14,12,0,0)+'<rect x="346" y="228" width="14" height="12" fill="var(--glass)"/>';
+  s+='<rect x="312" y="246" width="22" height="36" fill="var(--door)"/><rect x="314" y="248" width="18" height="12" fill="var(--glass2)" opacity=".8"/>';
+  s+='<rect x="282" y="204" width="80" height="17" rx="2" fill="var(--paperc)" stroke="var(--banner)" stroke-width="1.5"/>'+T(322,216.5,"VOTE HERE",9.5,{fill:"var(--banner)",ls:"1"});
+  s+='<path d="M345,282 V268 M362,282 V268" stroke="var(--wood2)" stroke-width="2"/><rect x="341" y="264" width="26" height="5" fill="var(--wood)"/><rect x="345" y="250" width="18" height="14" rx="1.5" fill="var(--paperc)" stroke="var(--banner)" stroke-width="1.5"/><path d="M349,250.5 h10" stroke="var(--banner)" stroke-width="2"/><path d="M350,257 l3,3 l5,-6" stroke="var(--good)" stroke-width="1.8" fill="none"/>';
+  // library
+  s+='<rect x="392" y="186" width="128" height="98" fill="var(--wall)"/><path d="M388,186 H524 L518,180 H394 Z" fill="var(--roof)"/>';
+  s+='<rect x="404" y="192" width="104" height="20" rx="2" fill="var(--sign)"/>'+T(456,206.5,"LIBRARY",11.5,{fill:"#fff",ls:"2.4",ff:"Georgia,serif"});
+  s+='<rect x="418" y="230" width="72" height="40" rx="2" fill="var(--lit)" stroke="var(--stone3)" stroke-width="2"/>';
+  var bc=["var(--book1)","var(--book2)","var(--book3)","var(--book4)","var(--book5)"],bx=422;
+  for(var b=0;b<13;b++){var bw=3+(b*7%3),bh=12+(b*5%6);s+='<rect x="'+bx+'" y="'+(249-bh)+'" width="'+bw+'" height="'+bh+'" fill="'+bc[b%5]+'"/>';bx+=bw+1;}
+  bx=422;for(var b2=0;b2<12;b2++){var bw2=3+(b2*5%3),bh2=11+(b2*3%7);s+='<rect x="'+bx+'" y="'+(267-bh2)+'" width="'+bw2+'" height="'+bh2+'" fill="'+bc[(b2+2)%5]+'"/>';bx+=bw2+2;}
+  s+='<path d="M418,250 H490" stroke="var(--wood2)" stroke-width="2"/><path d="M454,230 V270" stroke="var(--stone3)" stroke-width="1.5" opacity=".5"/>';
+  s+='<rect x="496" y="246" width="18" height="38" fill="var(--door)"/><rect x="398" y="230" width="14" height="18" fill="var(--glass)"/>';
+  // trees
+  s+=roundTree(108,282,.9)+roundTree(530,282,.9);
+  // sidewalk + road
+  s+='<rect x="-400" y="284" width="1440" height="16" fill="var(--walk)"/><path d="M-400,300 H1040" stroke="var(--stone3)" stroke-width="2"/>';
+  s+='<rect x="-400" y="300" width="1440" height="300" fill="var(--road)"/>';
+  for(var d=-380;d<1040;d+=44) s+='<rect x="'+d+'" y="336" width="24" height="3" fill="var(--dash)"/>';
+  // clock post
+  s+='<rect x="253" y="236" width="6" height="52" fill="var(--sign)"/><rect x="247" y="284" width="18" height="5" rx="1" fill="var(--sign)"/>';
+  s+='<circle cx="256" cy="224" r="14" fill="var(--sign)"/><circle cx="256" cy="224" r="11" fill="var(--paperc)"/>';
+  for(var k=0;k<12;k++){var a=k*Math.PI/6;s+='<path d="M'+(256+Math.sin(a)*8.5).toFixed(1)+','+(224-Math.cos(a)*8.5).toFixed(1)+' L'+(256+Math.sin(a)*10).toFixed(1)+','+(224-Math.cos(a)*10).toFixed(1)+'" stroke="var(--sign)" stroke-width="1.2"/>';}
+  s+='<path d="M256,224 L256,217 M256,224 L261,226" stroke="var(--sign)" stroke-width="1.6" stroke-linecap="round"/>';
+  // newspaper box (paper)
+  s+='<rect x="366" y="264" width="24" height="30" rx="2" fill="var(--banner)"/><rect x="369" y="268" width="18" height="11" fill="var(--paperc)"/><path d="M371,271 h14 M371,274 h10 M371,277 h12" stroke="var(--stone3)" stroke-width="1"/>'+T(378,288,"NEWS",6,{fill:"#fff"})+'<path d="M370,294 v4 M386,294 v4" stroke="var(--sign)" stroke-width="2"/>';
+  // lemonade stand with coins
+  s+='<path d="M542,256 V298 M618,256 V298" stroke="var(--wood2)" stroke-width="3"/>';
+  s+='<path d="M536,244 H624 L620,258 H540 Z" fill="var(--paperc)"/>';
+  for(var st=0;st<6;st++) s+='<path d="M'+(536+st*16)+',244 h8 l-1,14 h-8 Z" fill="var(--book3)"/>';
+  s+='<rect x="540" y="270" width="80" height="26" fill="var(--wood)"/><rect x="538" y="266" width="84" height="5" fill="var(--wood2)"/>'+T(580,287,"LEMONADE",8,{fill:"#fff",ls:"1"});
+  s+='<path d="M552,266 V252 Q552,248 556,248 H562 Q566,248 566,252 V266 Z" fill="var(--glass)" opacity=".9"/><rect x="553" y="254" width="12" height="11" fill="var(--book3)" opacity=".8"/><path d="M566,253 q5,0 5,5 q0,4 -5,4" stroke="var(--stone3)" stroke-width="1.5" fill="none"/>';
+  s+='<path d="M598,266 l-1.5,-9 h7 l-1.5,9z" fill="var(--paperc)" stroke="var(--stone3)" stroke-width=".8"/>';
+  s+='<g><ellipse cx="582" cy="265" rx="6" ry="2.2" fill="var(--metal2)"/><ellipse cx="582" cy="263" rx="6" ry="2.2" fill="var(--metal)" stroke="var(--metal2)" stroke-width=".6"/><ellipse cx="582" cy="261" rx="6" ry="2.2" fill="var(--metal)" stroke="var(--metal2)" stroke-width=".6"/><ellipse cx="613" cy="265" rx="5" ry="2" fill="var(--silver,#c9d1da)" stroke="#8d97a3" stroke-width=".6"/><ellipse cx="572" cy="265.5" rx="4.5" ry="1.8" fill="var(--metal)" stroke="var(--metal2)" stroke-width=".6"/></g>';
+  // bus (digits)
+  s+='<g><rect x="146" y="292" width="160" height="50" rx="7" fill="var(--bus)"/><rect x="146" y="328" width="160" height="10" fill="var(--bus2)"/>';
+  s+=windows(156,302,6,1,18,18,22,0)+'<path d="M288,302 H302 Q305,302 305,306 V322 H288 Z" fill="var(--glass2)"/>';
+  s+='<rect x="262" y="295" width="40" height="6.5" rx="1" fill="#14171f"/>'+T(282,300.6,"10 CENTRE",5.6,{fill:"#ffcf4d",ls:".4"});
+  s+='<rect x="150" y="296" width="24" height="5" rx="1" fill="#14171f"/>'+T(162,300.2,"10",4.5,{fill:"#ffcf4d"});
+  s+='<circle cx="180" cy="342" r="9" fill="var(--tire)"/><circle cx="180" cy="342" r="4" fill="var(--stone2)"/><circle cx="274" cy="342" r="9" fill="var(--tire)"/><circle cx="274" cy="342" r="4" fill="var(--stone2)"/>';
+  s+='<rect x="300" y="326" width="6" height="4" rx="1" fill="var(--flame2)"/></g>';
+  return s;
+}
+
+var ITEMS=[
+ {id:"olympics",x:72,y:148,r:30,name:"The Games banner",ask:"the stadium banner",
+  tags:["Sports & culture","Ancient Greece"],
+  txt:"The first recorded Olympic Games were held at Olympia, Greece, in <b>776 BCE</b>, to honour the god Zeus. Even the word <b>stadium</b> comes from a Greek word for a running race.",
+  chain:["Olympia, Greece: 776 BCE","Modern Olympics start: 1896","Games and stadiums today"],clue:"Look at the sports stadium on the far left."},
+ {id:"dome",x:310,y:108,r:28,name:"The dome",ask:"the big dome",
+  tags:["Architecture","Ancient Rome"],
+  txt:"Roman builders used <b>concrete</b> and curved arches to make huge round roofs called <b>domes</b>. The Pantheon in Rome, finished about <b>125 CE</b>, still has its dome today.",
+  chain:["Roman concrete domes","Pantheon, Rome: about 125 CE","Domes like Alberta's Legislature"],clue:"Look up high, in the middle of the town."},
+ {id:"farm",x:602,y:156,r:22,name:"Watering the fields",ask:"the watered field",
+  tags:["Agriculture","Mesopotamia & Egypt"],
+  txt:"Farmers in Mesopotamia dug <b>canals</b> to carry river water to their fields. This is called <b>irrigation</b>. Egyptians lifted Nile water with a bucket-on-a-pole called a <b>shaduf</b>.",
+  chain:["River canals in Mesopotamia","Egypt's shaduf","Irrigation farms in southern Alberta"],clue:"Look at the far-away field on the hill, on the right."},
+ {id:"bridge",x:522,y:182,r:30,name:"The arch bridge",ask:"the bridge",
+  tags:["Architecture","Ancient Rome"],
+  txt:"An <b>arch</b> pushes weight down and out into the ground, so stone can stretch over a gap. The Romans did not invent the very first arch, but they used arches everywhere: in bridges and <b>aqueducts</b> (bridges that carry water).",
+  chain:["Roman arches and concrete","First aqueduct: 312 BCE","Arch bridges today"],clue:"Look at the river on the right."},
+ {id:"calendar",x:31,y:262,r:24,name:"The calendar",ask:"the calendar",
+  tags:["Calendars","Egypt, then Rome"],
+  txt:"Ancient Egyptians made a year of <b>365 days</b>. In <b>46 BCE</b>, Julius Caesar's Roman calendar added a <b>leap day</b> every 4 years. A fix in 1582 gave us the calendar we use now. The month July is named after Julius Caesar!",
+  chain:["Egypt: 365-day year","Julius Caesar: 46 BCE","Today's calendar (1582 fix)"],link:"calendar",clue:"Look inside the bus shelter on the far left."},
+ {id:"laws",x:84,y:252,r:24,name:"The town rules",ask:"the rules stone",
+  tags:["Laws & rights","Babylon"],
+  txt:"About <b>1754 BCE</b>, King Hammurabi of Babylon had his laws carved on a tall stone so people could know the rules. Written laws mean the same rules apply every time, not just whatever a ruler feels like that day.",
+  chain:["Hammurabi's laws: about 1754 BCE","Rome's written laws","Canada's Charter of Rights and Freedoms"],link:"government",clue:"Look for a stone with writing on it, near the courthouse."},
+ {id:"columns",x:180,y:216,r:34,name:"The columns",ask:"the columns",
+  tags:["Architecture","Ancient Greece"],
+  txt:"Greek temples, like the Parthenon in Athens, had rows of tall stone <b>columns</b>. The Romans copied the style. Today many courthouses, banks and museums use columns to look strong and important.",
+  chain:["Greek temples","Roman buildings copy them","Courthouses today"],clue:"Look at the tall pillars on the courthouse."},
+ {id:"clock",x:256,y:224,r:22,name:"The clock",ask:"the clock",
+  tags:["Math & science","Babylon (Mesopotamia)"],
+  txt:"The Babylonians counted in groups of <b>60</b> instead of 10. We still use their system for time and circles: <b>60 seconds</b> in a minute, <b>60 minutes</b> in an hour and <b>360 degrees</b> around a circle.",
+  chain:["Babylon: counting in 60s","60 seconds, 60 minutes, 360&deg;","Every clock today"],link:"numbers",clue:"Look for something that tells the time."},
+ {id:"vote",x:322,y:228,r:28,name:"Voting",ask:"the vote sign",
+  tags:["Decision making","Athens & Rome"],
+  txt:"In <b>Athens</b>, about <b>508 BCE</b>, citizens met and voted on big decisions. This was <b>democracy</b>, a Greek word meaning \"rule by the people\". But only free men born in Athens could vote. Women, foreigners and enslaved people could not.",
+  chain:["Athens democracy: about 508 BCE","Roman Republic and Senate","Canadian citizens 18+ vote"],link:"government",clue:"Look at the brick building with a banner."},
+ {id:"alphabet",x:456,y:202,r:22,name:"The letters",ask:"the LIBRARY sign",
+  tags:["Writing","Phoenicia, Greece, Rome"],
+  txt:"Every letter on this sign comes from an <b>alphabet</b> made by the Phoenicians, sea traders, about <b>1050 BCE</b>. The Greeks added vowels, and the Romans shaped the letters we use for English. <b>Alphabet</b> = <i>alpha</i> + <i>beta</i>, the first two Greek letters.",
+  chain:["Phoenician alphabet: about 1050 BCE","Greek letters add vowels","Roman letters, used for English"],link:"writing",clue:"Read the sign on the library."},
+ {id:"books",x:454,y:250,r:24,name:"The books",ask:"the library books",
+  tags:["Literature & ideas","Mesopotamia, China, Greece"],
+  txt:"Some of the oldest stories ever written, like the <b>Epic of Gilgamesh</b> from Mesopotamia, are still read today. So are the ideas of thinkers like <b>Confucius</b> in China (551&ndash;479 BCE) and <b>Socrates</b> in Greece.",
+  chain:["Stories on clay tablets","Confucius and Socrates","Library books today"],clue:"Look in the library window."},
+ {id:"paper",x:378,y:278,r:22,name:"Paper",ask:"the newspaper box",
+  tags:["Technology","Ancient China"],
+  txt:"<b>Paper</b> was invented in China about the 2nd century BCE (more than 2,000 years ago). An official named <b>Cai Lun</b> made it better about 105 CE. Paper-making later spread west along the Silk Road.",
+  chain:["Han China: paper","Cai Lun: about 105 CE","Paper spreads west by 751 CE"],clue:"Look for the newspaper box on the sidewalk."},
+ {id:"coins",x:582,y:264,r:24,name:"The coins",ask:"the coins",
+  tags:["Trade & money","Lydia (Turkey) & China"],
+  txt:"Some of the first <b>coins</b> were made in Lydia (in today's Turkey) about <b>600 BCE</b>, from a mix of gold and silver, stamped with a lion. China's Qin emperor made round coins with a square hole standard.",
+  chain:["Barter and weighed silver","Lydian coins: about 600 BCE","Coins and cards today"],link:"money",clue:"Look at the lemonade stand."},
+ {id:"digits",x:268,y:316,r:30,name:"The numbers 0 to 9",ask:"the bus number",
+  tags:["Math & science","India & Arab scholars"],
+  txt:"The digits <b>0 to 9</b> came from <b>India</b>. Indian mathematicians like Brahmagupta (628 CE) treated <b>zero</b> as a real number. Arab scholars in Baghdad spread these digits, so we call them <b>Hindu-Arabic numerals</b>.",
+  chain:["India: 0 to 9 and zero","Baghdad scholars spread them","Every number you write"],link:"numbers",clue:"Look at the sign on the front of the bus."}
+];
+
+var found={},sel=null,hintId=null;
+function buildTown(){
+  var s=townArt(),h='';
+  ITEMS.forEach(function(it){
+    var bx=it.x+it.r*.72,by=it.y-it.r*.72;
+    h+='<g class="hs" id="hs-'+it.id+'" data-id="'+it.id+'" tabindex="0" role="button" aria-label="Something here: '+esc(it.ask)+'">'+
+      '<circle class="hit" cx="'+it.x+'" cy="'+it.y+'" r="'+it.r+'"/>'+
+      '<circle class="hintring" cx="'+it.x+'" cy="'+it.y+'" r="'+(it.r+4)+'"/>'+
+      '<circle class="ring" cx="'+it.x+'" cy="'+it.y+'" r="'+it.r+'"/>'+
+      '<g class="badge"><circle cx="'+bx+'" cy="'+by+'" r="8" fill="var(--teal)" stroke="var(--paper)" stroke-width="2"/><path d="M'+(bx-3.5)+','+by+' l2.5,2.5 l4.5,-5" stroke="var(--paper)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+  });
+  $("#town").innerHTML=s+'<rect id="bgHit" x="-400" y="-200" width="1440" height="0" fill="transparent"/>'+h;
+  $$("#town .hs").forEach(function(g){
+    g.addEventListener("click",function(e){e.stopPropagation();pick(g.dataset.id)});
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}
+      else if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="ArrowUp"){
+        e.preventDefault();var all=$$("#town .hs"),i=all.indexOf(g),n=(e.key==="ArrowRight"||e.key==="ArrowDown")?1:-1;all[(i+n+all.length)%all.length].focus();
+      }
+    });
+  });
+  $("#town").addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest(".hs"))return;
+    var n=Object.keys(found).length;
+    if(n<ITEMS.length) setCard(null,"Nothing hiding there. Keep looking! Tap things you might pass every day: signs, buildings, a bus, a clock&hellip;");
+  });
+  var d='';for(var i=0;i<ITEMS.length;i++)d+='<i></i>';$("#dots").innerHTML=d;
+}
+function byId(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i]}
+function pick(id){
+  var it=byId(id),first=!found[id];found[id]=1;sel=id;
+  if(hintId===id){hintId=null}
+  renderFind(first);
+}
+function renderFind(first){
+  var n=Object.keys(found).length;
+  $$("#town .hs").forEach(function(g){var id=g.dataset.id;g.classList.toggle("found",!!found[id]);g.classList.toggle("sel",id===sel);g.classList.toggle("hint",id===hintId);
+    var it=byId(id);g.setAttribute("aria-label",found[id]?it.name+" (found). Ancient idea: "+it.tags[0]:"Something here: "+it.ask);});
+  $("#count").textContent="Found "+n+" of "+ITEMS.length;
+  $$("#dots i").forEach(function(d,i){d.classList.toggle("on",i<n)});
+  $("#hintBtn").disabled=n>=ITEMS.length;
+  if(sel)setCard(byId(sel),null,first&&n===ITEMS.length);
+  else setCard(null);
+}
+var LINKNAME={writing:"writing",numbers:"numbers",calendar:"the calendar",money:"money",government:"government"};
+var CLOSE='<button class="btn ghost closecard" id="closeCard" aria-label="Close and keep looking">&times;</button>';
+function setCard(it,msg,all){
+  var c=$("#findCard"),h='';c.classList.remove("closed");c.classList.remove("top");
+  if(!it){
+    h='<p class="lead">Ideas from <b>thousands of years ago</b> are hiding in this Canadian town. <b>Tap anything</b> you think has an ancient story. Stuck? Press <b>Show me</b>.</p>';
+    if(msg) h='<p class="fb">'+msg+'</p>'+'<p class="lead hide-short">Found ideas get a green check. Tap one again to reread it.</p>';
+    c.innerHTML=CLOSE+h;wireClose();return;
+  }
+  h='<div class="tagrow"><span class="tag t">'+it.tags[0]+'</span><span class="tag">'+it.tags[1]+'</span></div>'+
+    '<h3>'+it.name+'</h3><p>'+it.txt+'</p>'+
+    '<div class="chain" aria-label="How it changed over time">'+it.chain.map(function(x,i){return (i?'<em aria-hidden="true">&rarr;</em>':'')+'<span'+(i===it.chain.length-1?' class="now"':'')+'>'+x+'</span>'}).join("")+'</div>';
+  var acts='';
+  if(it.link) acts+='<button class="btn" data-goidea="'+it.link+'">See how '+LINKNAME[it.link]+' grew &rarr;</button>';
+  if(all){h='<p class="fb good"><b>You found all 14!</b><span class="nn"> Every one of these everyday things began as an idea thousands of years ago.</span></p>'+h; if(!it.link) acts+='<button class="btn primary" data-goidea="writing">How an idea grows &rarr;</button>';}
+  if(acts) h+='<div class="row">'+acts+'</div>';
+  c.innerHTML=CLOSE+h;wireClose();
+  $$("[data-goidea]",c).forEach(function(b){b.addEventListener("click",function(){setIdea(b.dataset.goidea,0);show("evolve")})});
+}
+function wireClose(){var b=$("#closeCard");if(b)b.addEventListener("click",function(){$("#findCard").classList.add("closed");var g=sel&&$("#hs-"+sel);if(g)g.focus({preventScroll:true});})}
+function narrow(){return window.matchMedia("(max-width:560px)").matches}
+var panned=false,progScroll=false;
+function sizeTown(){
+  var sc=$("#findScene"),t=$("#town");
+  if(narrow()){var h=sc.clientHeight;if(!h)return;var w=Math.max(sc.clientWidth,Math.round(h*16/9));t.style.width=w+"px";t.style.height=h+"px";t.style.right="auto";
+    sc.style.setProperty("--cardmax",Math.max(160,h-14)+"px");
+    $("#mode-find .panel").style.setProperty("--sceneh",h+"px");
+    if(!panned){progScroll=true;sc.scrollLeft=(w-sc.clientWidth)/2;}
+    $("#panhint").style.display=w>sc.clientWidth+20?"":"none";
+  }else{t.style.width="";t.style.height="";t.style.right="";}
+}
+function panTo(it){
+  var sc=$("#findScene"),t=$("#town");if(!narrow())return;
+  var k=t.clientWidth/640,left=it.x*k-sc.clientWidth/2;
+  try{sc.scrollTo({left:left,behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}catch(e){sc.scrollLeft=left}
+}
+$("#findScene").addEventListener("scroll",function(){if(progScroll){progScroll=false;return}panned=true;$("#panhint").classList.add("gone")},{passive:true});
+$("#hintBtn").addEventListener("click",function(){
+  var left=ITEMS.filter(function(it){return !found[it.id]});
+  if(!left.length)return;
+  var it=left[0];
+  if(hintId){var i=left.indexOf(byId(hintId));it=left[(i+1)%left.length];}
+  hintId=it.id;sel=null;renderFind();
+  setCard(null,"<b>Hint:</b> "+it.clue+" It is glowing yellow now.");if(it.y>200)$("#findCard").classList.add("top");panTo(it);
+});
+$("#resetBtn").addEventListener("click",function(){found={};sel=null;hintId=null;renderFind();});
+
+/* ============================================================
+   MODE 2: HOW AN IDEA GROWS
+   ============================================================ */
+// drawings live in a 240 x 180 box
+function tablet(x,y,w,h,rows,seed){
+  var s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="var(--clay)"/><rect x="'+(x+4)+'" y="'+(y+h-8)+'" width="'+(w-8)+'" height="5" rx="2.5" fill="var(--clay2)" opacity=".6"/>';
+  var gap=(h-16)/rows;
+  for(var r=0;r<rows;r++){
+    var yy=y+12+r*gap; s+='<path d="M'+(x+8)+','+(yy+gap-3)+' H'+(x+w-8)+'" stroke="var(--clay2)" stroke-width="1" opacity=".7"/>';
+    var xx=x+12,k=seed+r*7;
+    while(xx<x+w-16){k=(k*37+11)%97;var t=k%3;
+      if(t===0)s+='<path d="M'+xx+','+(yy+2)+' l7,0 l-3.5,'+(gap*.55)+'z" fill="var(--clay3)"/>';
+      else if(t===1)s+='<path d="M'+xx+','+(yy+gap*.3)+' l'+(gap*.55)+',-3.5 l0,7z" fill="var(--clay3)"/>';
+      else s+='<path d="M'+xx+','+(yy+2)+' l5,0 l-2.5,'+(gap*.4)+'z M'+(xx+6)+','+(yy+2)+' l5,0 l-2.5,'+(gap*.4)+'z" fill="var(--clay3)"/>';
+      xx+=t===2?16:12;}
+  }
+  return s;
+}
+function stylus(x,y){return '<path d="M'+x+','+y+' l70,-46" stroke="#c9a86a" stroke-width="7" stroke-linecap="round"/><path d="M'+x+','+y+' l70,-46" stroke="#a88648" stroke-width="2" stroke-dasharray="3 9"/><path d="M'+(x-4)+','+(y+3)+' l6,-1 l-2,-5z" fill="#8f6f36"/>'}
+function oxHead(x,y){return '<g transform="translate('+x+','+y+')"><path d="M-14,-12 Q-26,-22 -22,-32 Q-16,-20 -8,-16 M14,-12 Q26,-22 22,-32 Q16,-20 8,-16" stroke="var(--clay3)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-13,-16 Q0,-22 13,-16 Q16,4 6,16 Q0,20 -6,16 Q-16,4 -13,-16Z" fill="var(--clay2)"/><circle cx="-6" cy="-6" r="2" fill="var(--txt)"/><circle cx="6" cy="-6" r="2" fill="var(--txt)"/><ellipse cx="0" cy="10" rx="6" ry="4" fill="var(--clay)"/></g>'}
+function house(x,y){return '<g transform="translate('+x+','+y+')"><path d="M-18,-2 L0,-20 L18,-2Z" fill="var(--brick2)"/><rect x="-14" y="-3" width="28" height="22" fill="var(--clay)"/><rect x="-4" y="7" width="8" height="12" fill="var(--door)"/></g>'}
+function ship(x,y,s){return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><path d="M-40,0 Q0,14 40,0 L34,10 Q0,20 -34,10Z" fill="var(--wood2)"/><path d="M0,0 V-46" stroke="var(--wood2)" stroke-width="3"/><path d="M-22,-42 H22 V-8 H-22Z" fill="var(--paperc)" stroke="var(--stone3)"/><path d="M-22,-30 H22 M-22,-20 H22" stroke="var(--book5)" stroke-width="3" opacity=".6"/></g>'}
+function waves(y){return '<path d="M0,'+y+' q15,-6 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 V180 H0Z" fill="var(--river)" opacity=".85"/>'}
+function coin(x,y,r,fill,stroke,inner){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'+(inner||'')}
+function qin(x,y,r){return coin(x,y,r,"var(--bronze)","var(--bronze2)",'<circle cx="'+x+'" cy="'+y+'" r="'+(r-4)+'" fill="none" stroke="var(--bronze2)" stroke-width="1.5"/><rect x="'+(x-r*.3)+'" y="'+(y-r*.3)+'" width="'+(r*.6)+'" height="'+(r*.6)+'" fill="var(--cardbg)" stroke="var(--bronze2)" stroke-width="2"/>')}
+function person(x,y,c,arm){return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="-30" r="6" fill="var(--clay2)"/><path d="M-8,0 L-6,-22 Q0,-26 6,-22 L8,0Z" fill="'+c+'"/>'+(arm?'<path d="M5,-20 L10,-40" stroke="var(--clay2)" stroke-width="3.5" stroke-linecap="round"/>':'')+'</g>'}
+function column(x,y,h){return '<g><rect x="'+(x-9)+'" y="'+y+'" width="18" height="4" fill="var(--stone2)"/><rect x="'+(x-6)+'" y="'+(y+4)+'" width="12" height="'+(h-8)+'" fill="var(--stone)"/><path d="M'+(x-2)+','+(y+5)+' v'+(h-10)+' M'+(x+2)+','+(y+5)+' v'+(h-10)+'" stroke="var(--stone2)"/><rect x="'+(x-9)+'" y="'+(y+h-4)+'" width="18" height="4" fill="var(--stone2)"/></g>'}
+function calGrid(x,y,w,h,title,col,mark,blank){
+  var s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="22" rx="6" fill="'+(col||"var(--book1)")+'"/><rect x="'+x+'" y="'+(y+14)+'" width="'+w+'" height="8" fill="'+(col||"var(--book1)")+'"/>'+T(x+w/2,y+16,title,12,{fill:"#fff"});
+  var cw=(w-12)/7,ch=(h-32)/5;
+  for(var r=0;r<5;r++)for(var c=0;c<7;c++){var n=r*7+c;if(blank&&blank.indexOf(n)>=0)continue;s+='<rect x="'+(x+6+c*cw+1)+'" y="'+(y+27+r*ch+1)+'" width="'+(cw-2)+'" height="'+(ch-2)+'" rx="1.5" fill="'+(mark&&mark.indexOf(n)>=0?"#b45309":"var(--stone2)")+'" opacity="'+(mark&&mark.indexOf(n)>=0?1:.55)+'"/>';}
+  return s;
+}
+
+var IDEAS={
+ writing:{label:"Writing",short:"Writing",icon:"ic-write",stages:[
+  {yr:-3200,when:"About 3200 BCE",where:"Mesopotamia",title:"Wedges pressed into clay",
+   txt:"Scribes pressed a cut reed into wet clay to make wedge-shaped marks. This writing is called <b>cuneiform</b> (\"wedge-shaped\"). Scribes had to learn hundreds of signs. Egyptians began writing <b>hieroglyphs</b> around the same time.",
+   draw:function(){return tablet(40,22,128,140,6,3)+stylus(150,150)+T(120,176,"(marks drawn as an example)",10,{c:"lbl",fill:"var(--note)"})}},
+  {yr:-1050,when:"About 1050 BCE",where:"Phoenicia (today's Lebanon coast)",title:"An alphabet of sounds",
+   txt:"Phoenician sea traders used about <b>22 letters</b>. Each letter stood for one sound, so it was much easier to learn than hundreds of signs. Their first letter, <b>aleph</b>, meant \"ox\" and the second, <b>bet</b>, meant \"house\". There were no vowels yet.",
+   draw:function(){return waves(150)+ship(64,140,.9)+'<rect x="122" y="18" width="104" height="122" rx="10" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/>'+oxHead(150,64)+house(198,58)+T(150,100,"aleph",13)+T(150,114,"= ox",11,{fill:"var(--note)"})+T(198,100,"bet",13)+T(198,114,"= house",11,{fill:"var(--note)"})+T(174,132,"letter names",9.5,{fill:"var(--note)"})}},
+  {yr:-800,when:"About 800 BCE",where:"Ancient Greece",title:"The Greeks add vowels",
+   txt:"Greeks borrowed the Phoenician letters and added letters for <b>vowel</b> sounds (like a, e, o). Their first two letters, <b>alpha</b> and <b>beta</b>, give us the word <b>alphabet</b>.",
+   draw:function(){return '<path d="M70,30 Q60,40 62,58 Q48,90 60,130 Q70,160 120,162 Q170,160 180,130 Q192,90 178,58 Q180,40 170,30Z" fill="var(--clay2)"/><path d="M62,58 Q120,70 178,58 M60,130 Q120,140 180,130" stroke="var(--txt)" stroke-width="3" fill="none" opacity=".5"/>'+
+     T(120,112,"Α Β Γ",34,{fill:"var(--paperc)",ff:"Georgia,'Times New Roman',serif",w:"700"})+T(120,150,"α β γ",18,{fill:"var(--paperc)",ff:"Georgia,'Times New Roman',serif"})+T(120,176,"alpha, beta, gamma",11,{fill:"var(--note)"})}},
+  {yr:-300,when:"Ancient Rome",where:"Rome",title:"Roman letters",
+   txt:"The Romans shaped the letters into the <b>Latin alphabet</b> and carved them on stone monuments across their empire. Roman writers had no J, U or W yet. Those letters were added much later.",
+   draw:function(){return column(30,20,140)+column(210,20,140)+'<rect x="46" y="38" width="148" height="96" rx="3" fill="var(--stone)" stroke="var(--stone3)" stroke-width="2"/>'+T(120,82,"ABCDE",30,{ff:"Georgia,'Times New Roman',serif",w:"700",ls:"3"})+T(120,118,"FGHIK",30,{ff:"Georgia,'Times New Roman',serif",w:"700",ls:"3"})}},
+  {yr:2026,when:"Today",where:"Canada and the world",title:"Your letters",
+   txt:"English uses the Roman (Latin) alphabet with <b>26 letters</b>. When you text a friend, you use letters that grew from the Phoenician alphabet about 3,000 years ago. Chinese writing grew from a different root: the <b>oracle bones</b> of Shang China.",
+   draw:function(){var s='<rect x="72" y="8" width="96" height="164" rx="14" fill="var(--sign)"/><rect x="78" y="20" width="84" height="140" rx="4" fill="var(--paperc)"/>';
+     s+='<rect x="84" y="28" width="58" height="22" rx="10" fill="#e3ecf8" stroke="#c4d2e6"/>'+T(113,43,"Hi! Game?",10.5,{});
+     s+='<rect x="100" y="56" width="56" height="22" rx="10" fill="#0f766e"/>'+T(128,71,"Yes! 3:30",10.5,{fill:"#fff"});
+     for(var r=0;r<3;r++)for(var c=0;c<(r===2?7:(r===1?9:10));c++)s+='<rect x="'+(81+c*7.8+(r===1?4:(r===2?12:0)))+'" y="'+(104+r*12)+'" width="6.2" height="9.5" rx="1.5" fill="var(--stone2)"/>';
+     s+='<rect x="96" y="141" width="48" height="9" rx="2" fill="var(--stone2)"/>';
+     return s;}}
+ ]},
+ numbers:{label:"Numbers",short:"Numbers",icon:"ic-num",stages:[
+  {yr:-1800,when:"About 1800 BCE",where:"Babylon (Mesopotamia)",title:"Counting in 60s",
+   txt:"Babylonian scribes did math on clay tablets. They counted in groups of <b>60</b>, not 10. That is why today a minute has <b>60 seconds</b>, an hour has <b>60 minutes</b> and a circle has <b>360 degrees</b>.",
+   draw:function(){var s=tablet(14,34,96,112,4,8);s+='<circle cx="172" cy="90" r="54" fill="var(--paperc)" stroke="var(--sign)" stroke-width="5"/>';
+     for(var k=0;k<60;k++){var a=k*Math.PI/30,L=k%5===0?8:4;s+='<path d="M'+(172+Math.sin(a)*48).toFixed(1)+','+(90-Math.cos(a)*48).toFixed(1)+' L'+(172+Math.sin(a)*(48-L)).toFixed(1)+','+(90-Math.cos(a)*(48-L)).toFixed(1)+'" stroke="var(--sign)" stroke-width="'+(L>4?2:1)+'"/>';}
+     s+='<path d="M172,90 L172,58 M172,90 L194,98" stroke="var(--sign)" stroke-width="3" stroke-linecap="round"/><circle cx="172" cy="90" r="3" fill="var(--book1)"/>'+T(172,124,"60",14,{fill:"var(--book1)"});return s;}},
+  {yr:-300,when:"About 300 BCE",where:"Ancient Greece",title:"Geometry",
+   txt:"Greek thinkers studied shapes, lines and angles. A teacher named <b>Euclid</b> wrote a famous geometry book that students used for about 2,000 years. <b>Geometry</b> means \"measuring the earth\".",
+   draw:function(){return '<rect x="20" y="20" width="200" height="140" rx="8" fill="var(--clay)" opacity=".45"/><path d="M50,140 L190,140 L80,40Z" fill="none" stroke="var(--sign)" stroke-width="3"/><circle cx="135" cy="98" r="36" fill="none" stroke="#0f766e" stroke-width="3"/><path d="M50,140 a14,14 0 0 0 9,-12" stroke="var(--book1)" stroke-width="2.5" fill="none"/>'+
+     '<path d="M170,30 L150,80 M170,30 L188,80" stroke="var(--stone3)" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="30" r="5" fill="var(--stone3)"/>'}},
+  {yr:628,when:"628 CE",where:"India",title:"Zero becomes a number",
+   txt:"Mathematicians in India wrote numbers with just <b>ten digits</b> and used place value. In 628 CE, <b>Brahmagupta</b> wrote rules for using <b>zero</b> as a real number, like 5 &minus; 5 = 0.",
+   draw:function(){var s='<circle cx="120" cy="82" r="58" fill="#fbe7c4"/>'+T(120,112,"0",88,{fill:"#b45309",ff:"Manrope,DM Sans,sans-serif",w:"800"});
+     s+=T(120,170,"1 2 3 4 5 6 7 8 9",16,{ls:"1"})+T(120,150,"(shown in today's shapes)",9.5,{fill:"var(--note)"});return s;}},
+  {yr:820,when:"About 820 CE",where:"Baghdad (Arab scholars)",title:"Arab scholars spread the digits",
+   txt:"In Baghdad's House of Wisdom, scholars translated and improved Indian, Greek and Persian science. A scholar named <b>al-Khwarizmi</b> wrote about the Indian number system. The digits spread to Europe, so we call them <b>Hindu-Arabic numerals</b>.",
+   draw:function(){return '<path d="M20,150 Q120,128 220,150 L220,160 Q120,140 20,160Z" fill="var(--wood2)"/><path d="M28,148 Q74,132 118,146 V54 Q74,40 28,56Z" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/><path d="M122,146 Q166,132 212,148 V56 Q166,40 122,54Z" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/>'+
+     T(72,90,"0 1 2 3",15,{})+T(72,116,"4 5 6",15,{})+'<path d="M136,74 h62 M136,86 h56 M136,98 h62 M136,110 h48 M136,122 h58" stroke="var(--stone3)" stroke-width="2"/>'+
+     '<path d="M178,14 l5,12 l13,1 l-10,8 l3,13 l-11,-7 l-11,7 l3,-13 l-10,-8 l13,-1z" fill="#b45309" opacity=".8"/>'}},
+  {yr:2026,when:"Today",where:"Everywhere",title:"Every number you write",
+   txt:"Phones, price tags, clocks and math class all use the ten digits from India. Our clocks still count time in Babylonian 60s. Two ancient ideas, working together!",
+   draw:function(){var s='<rect x="56" y="8" width="128" height="166" rx="14" fill="var(--sign)"/><rect x="66" y="18" width="108" height="32" rx="5" fill="#d7e8c4"/>'+T(166,42,"2026",20,{a:"end",fill:"#24351b",ff:"Manrope,DM Sans,sans-serif",w:"800"});
+     var keys=["7","8","9","4","5","6","1","2","3","0"];
+     keys.forEach(function(k,i){var cx=i<9?72+(i%3)*34:106,cy=i<9?58+Math.floor(i/3)*28:142;s+='<rect x="'+cx+'" y="'+cy+'" width="28" height="22" rx="5" fill="'+(k==="0"?"#b45309":"var(--paperc)")+'"/>'+T(cx+14,cy+16,k,13,{fill:k==="0"?"#fff":"var(--txt)"});});
+     return s;}}
+ ]},
+ calendar:{label:"Calendar",short:"Calendar",icon:"ic-cal",stages:[
+  {yr:-2600,when:"Ancient Egypt",where:"Egypt, along the Nile",title:"A year of 365 days",
+   txt:"Egyptians made a year of <b>365 days</b>: 12 months of 30 days, plus 5 extra days. The year had three seasons: the Nile <b>flood</b>, the <b>growing</b> time and the <b>harvest</b>. Historians still debate exactly when it began, but it is thousands of years old.",
+   draw:function(){var s='<path d="M0,150 Q60,136 120,150 T240,148 V180 H0Z" fill="var(--river)"/>';
+     for(var m=0;m<12;m++){var x=14+(m%6)*36,y=14+Math.floor(m/6)*56;s+='<rect x="'+x+'" y="'+y+'" width="32" height="48" rx="4" fill="'+["var(--river2)","var(--field2)","var(--metal)"][Math.floor(m/4)]+'"/>'+T(x+16,y+30,"30",13,{fill:"var(--txt)"});}
+     for(var e=0;e<5;e++)s+='<circle cx="'+(88+e*16)+'" cy="132" r="6" fill="var(--book1)"/>';
+     s+=T(120,176,"flood · growing · harvest  + 5 days",10.5,{fill:"#fff"});return s;}},
+  {yr:-46,when:"46 BCE",where:"Ancient Rome",title:"Julius Caesar adds leap day",
+   txt:"A real year is about 365 and a quarter days long, so calendars slowly drifted away from the seasons. In 46 BCE, Julius Caesar made a new calendar with a <b>leap day every 4 years</b>. The month <b>July</b> is named after him.",
+   draw:function(){var s='<path d="M120,150 Q60,140 52,76 M120,150 Q180,140 188,76" stroke="var(--field2)" stroke-width="4" fill="none"/>';
+     for(var i=0;i<7;i++){var t=i/6,ax=52+(68)*0+0;}
+     [[58,90],[64,108],[74,124],[88,137],[182,90],[176,108],[166,124],[152,137],[54,72],[186,72]].forEach(function(p,i){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="9" ry="4.5" fill="var(--book4)" transform="rotate('+(p[0]<120?-55:55)+' '+p[0]+' '+p[1]+')"/>'});
+     s+=T(120,92,"365",36,{ff:"Manrope,DM Sans,sans-serif",w:"800"})+T(120,120,"+ 1 day every 4 years",12,{fill:"#b45309"})+T(120,30,"JULY",15,{ls:"3"});return s;}},
+  {yr:1582,when:"1582 CE",where:"Europe",title:"A small fix",
+   txt:"Caesar's leap days added a little too much time. In 1582 the calendar was fixed by skipping some leap years. That year, <b>October 4 was followed by October 15</b>! This is the calendar Canada uses today.",
+   draw:function(){return calGrid(16,24,96,132,"OCT 1582","var(--book2)",[1,2,3,4],[0,22,23,24,25,26,27,28,29,30,31,32,33,34])+'<path d="M118,90 h18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><path d="M134,82 l8,8 l-8,8" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+     '<rect x="148" y="46" width="76" height="88" rx="6" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/><rect x="148" y="46" width="76" height="20" rx="6" fill="var(--book2)"/>'+T(186,61,"OCT",12,{fill:"#fff"})+T(186,96,"4",22,{c:"lbl"})+T(186,124,"then 15",13,{fill:"#b45309"})}},
+  {yr:2026,when:"Today",where:"Canada",title:"Your calendar",
+   txt:"Our year has <b>365 days</b> and 12 months, with a <b>leap day</b> (February 29) almost every 4 years. The next one is in 2028. Egypt, Rome and the 1582 fix are all inside the calendar on your wall.",
+   draw:function(){return calGrid(30,10,180,160,"FEBRUARY 2028","#0f766e",[30],[0,1,31,32,33,34])}}
+ ]},
+ money:{label:"Money",short:"Money",icon:"ic-money",stages:[
+  {yr:-3400,when:"Long ago",where:"Everywhere",title:"Barter",
+   txt:"Before money, people <b>bartered</b>: they swapped goods, like a pot for some bread. But what if the baker did not want a pot? Barter only works when both people want what the other has.",
+   draw:function(){return '<path d="M30,140 h70 M140,140 h70" stroke="var(--stone3)" stroke-width="3"/><path d="M48,140 c-14,-10 -14,-40 0,-52 h28 c14,12 14,42 0,52z" fill="var(--book1)"/><rect x="52" y="78" width="20" height="10" fill="var(--book1)"/>'+
+     '<ellipse cx="175" cy="124" rx="32" ry="16" fill="var(--wood)"/><path d="M158,118 l6,8 M172,116 l6,9 M186,117 l6,8" stroke="var(--paperc)" stroke-width="3" stroke-linecap="round"/>'+
+     '<path d="M98,92 h44 M134,84 l8,8 l-8,8" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M142,112 h-44 M106,104 l-8,8 l8,8" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/>'}},
+  {yr:-2500,when:"About 3000–2000 BCE",where:"Mesopotamia",title:"Weighed silver and barley",
+   txt:"In Mesopotamia, <b>barley</b> and <b>silver</b> worked like money. Silver was weighed on a scale, using a weight called a <b>shekel</b>. Temples stored grain and silver and even made loans, like early banks.",
+   draw:function(){return '<path d="M120,30 V150 M84,160 h72" stroke="var(--wood2)" stroke-width="5" stroke-linecap="round"/><path d="M50,46 H190" stroke="var(--wood2)" stroke-width="4"/><circle cx="120" cy="30" r="5" fill="var(--wood2)"/>'+
+     '<path d="M56,46 L40,96 M56,46 L72,96 M184,46 L168,96 M184,46 L200,96" stroke="var(--stone3)" stroke-width="1.5"/><path d="M34,96 h44 q-4,14 -22,14 q-18,0 -22,-14z" fill="var(--stone2)"/><path d="M162,96 h44 q-4,14 -22,14 q-18,0 -22,-14z" fill="var(--stone2)"/>'+
+     '<g fill="#c9d1da" stroke="#8d97a3"><ellipse cx="48" cy="92" rx="6" ry="3.5"/><ellipse cx="60" cy="90" rx="7" ry="4"/><ellipse cx="54" cy="86" rx="5" ry="3"/></g><path d="M172,94 q12,-30 24,0z" fill="var(--metal)"/><path d="M178,80 l-3,-6 M184,78 l0,-7 M190,80 l3,-6" stroke="var(--metal2)" stroke-width="2"/>'}},
+  {yr:-600,when:"About 600 BCE",where:"Lydia (today's Turkey)",title:"The first coins",
+   txt:"In Lydia, lumps of gold-and-silver metal were stamped with a <b>lion</b>. The stamp showed the weight was already checked, so nobody needed a scale. These are some of the first <b>coins</b>.",
+   draw:function(){return '<use href="#i-lion" x="50" y="20" width="140" height="140"/>'}},
+  {yr:-221,when:"221 BCE",where:"Qin China",title:"Round coins, square holes",
+   txt:"China had bronze money shaped like little spades and knives. Then the first emperor, <b>Qin Shi Huang</b>, made one standard coin for his whole empire: round with a <b>square hole</b>, so coins could be strung on a cord.",
+   draw:function(){return '<path d="M20,40 Q120,70 220,40" stroke="var(--wood)" stroke-width="3" fill="none"/>'+qin(60,70,26)+qin(120,84,30)+qin(180,70,26)+'<path d="M40,130 h22 l4,-8 h10 l4,8 h22 l-4,34 h-54z" fill="var(--bronze)"/><path d="M150,160 q20,-60 60,-40 l-4,6 q-30,-10 -48,34z" fill="var(--bronze)"/>'+T(120,174,"spade, knife and round coins",10,{fill:"var(--note)"})}},
+  {yr:1050,when:"About 1000s CE",where:"Song China",title:"Paper money",
+   txt:"Heavy strings of coins were hard to carry. In China, about the 1000s CE, people began using <b>paper money</b>: a printed note that promised it was worth a set amount.",
+   draw:function(){return '<g transform="rotate(-6 120 90)"><rect x="40" y="26" width="160" height="128" rx="4" fill="var(--paperc)" stroke="var(--book1)" stroke-width="5"/><rect x="54" y="40" width="132" height="100" fill="none" stroke="var(--book1)" stroke-width="1.5" stroke-dasharray="4 3"/>'+qin(120,72,18)+'<path d="M70,104 h100 M80,116 h80 M90,128 h60" stroke="var(--stone3)" stroke-width="3"/><rect x="152" y="104" width="24" height="24" fill="var(--book1)" opacity=".8"/></g>'}},
+  {yr:2026,when:"Today",where:"Canada",title:"Coins, bills and tap cards",
+   txt:"We still use coins, paper (now polymer) money and bank cards. Tapping a card moves numbers between bank accounts, a far cry from swapping pots for bread! The ideas of coins, banks and loans are all ancient.",
+   draw:function(){return '<rect x="96" y="40" width="120" height="76" rx="9" fill="#0f766e"/><rect x="108" y="58" width="22" height="16" rx="3" fill="var(--metal)"/><path d="M110,96 h40 M110,104 h70" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M182,62 q6,8 0,16 M190,58 q10,12 0,24 M198,54 q14,16 0,32" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+     coin(56,120,26,"var(--metal)","var(--metal2)",T(56,126,"$1",16,{fill:"var(--txt)"}))+coin(100,140,20,"#c9d1da","#8d97a3",T(100,145,"25¢",12,{fill:"var(--txt)"}))}}
+ ]},
+ government:{label:"Government",short:"Laws",icon:"ic-gov",stages:[
+  {yr:-3100,when:"About 3100 BCE",where:"Ancient Egypt",title:"A ruler said to be a god",
+   txt:"In Egypt the <b>pharaoh</b> ruled everything and was seen as a living god. People did not vote. Power usually passed down in the family. Many early rulers said the gods chose them.",
+   draw:function(){return '<circle cx="190" cy="40" r="20" fill="var(--sun)"/><path d="M10,160 L80,70 L150,160Z" fill="var(--metal)" opacity=".7"/><path d="M80,70 L150,160 H110Z" fill="var(--metal2)" opacity=".5"/>'+
+     '<rect x="140" y="110" width="60" height="50" rx="4" fill="var(--wood)"/><rect x="146" y="66" width="10" height="60" fill="var(--wood)"/>'+person(170,140,"var(--paperc)")+'<path d="M162,108 l4,-14 h8 l4,14z" fill="var(--book2)"/><path d="M162,104 h16" stroke="var(--metal)" stroke-width="3"/>'}},
+  {yr:-1754,when:"About 1754 BCE",where:"Babylon",title:"Laws written in stone",
+   txt:"King <b>Hammurabi</b> had his laws carved on a tall stone pillar for everyone to see. They had rules about trade, loans, families and punishments. Punishments were often harsher for poorer people than for rich ones.",
+   draw:function(){var s='<path d="M78,168 V40 Q78,10 120,10 Q162,10 162,40 V168Z" fill="var(--mtn)"/><path d="M90,46 Q120,26 150,46 V70 H90Z" fill="var(--mtn2)"/>'+person(108,68,"var(--book5)")+person(134,68,"var(--stone)",1);
+     for(var r=0;r<9;r++)s+='<path d="M90,'+(82+r*9)+' h60" stroke="var(--snow)" stroke-width="2.5" stroke-dasharray="'+(3+r%3)+' 3" opacity=".75"/>';return s;}},
+  {yr:-509,when:"509 BCE",where:"Ancient Rome",title:"The Roman Republic",
+   txt:"Rome got rid of its kings and became a <b>republic</b>: citizens elected leaders, and a group of experienced men, the <b>Senate</b>, gave advice and made decisions. Canada has a Senate today too.",
+   draw:function(){var s='';for(var r=0;r<4;r++){s+='<path d="M'+(30+r*14)+',150 A'+(90-r*14)+','+(80-r*14)+' 0 0 1 '+(210-r*14)+',150" stroke="var(--stone2)" stroke-width="10" fill="none"/>';}
+     [[44,108],[70,82],[100,70],[140,70],[170,82],[196,108],[64,120],[90,98],[150,98],[176,120]].forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="var(--clay2)"/><path d="M'+(p[0]-6)+','+(p[1]+16)+' q6,-12 12,0" fill="'+(i%3?"var(--paperc)":"var(--book1)")+'"/>'});
+     s+=person(120,160,"var(--paperc)",1);return s;}},
+  {yr:-508,when:"About 508 BCE",where:"Athens, Greece",title:"Democracy: rule by the people",
+   txt:"In Athens, citizens met in a big assembly, argued about ideas and <b>voted</b>, often by raising their hands. But only free men born to Athenian parents counted as citizens. Women, foreigners and enslaved people could not vote.",
+   draw:function(){var s=column(24,30,130)+column(216,30,130)+'<path d="M8,30 L120,4 L232,30Z" fill="var(--stone2)"/>';
+     var cs=["var(--paperc)","var(--book2)","var(--book4)","var(--clay)","var(--book5)","var(--paperc)"];
+     for(var i=0;i<6;i++)s+=person(54+i*27,150,cs[i],i!==2);
+     s+='<g opacity=".55">'+person(66,96,"var(--stone2)")+person(174,96,"var(--stone2)")+'</g>'+T(120,80,"cannot vote",10,{fill:"var(--note)"});return s;}},
+  {yr:2026,when:"Today",where:"Canada",title:"Rights, freedoms and votes",
+   txt:"In Canada, citizens <b>18 and older</b> can vote, no matter their gender or how rich they are. Our laws are written down, and the <b>Charter of Rights and Freedoms</b> (1982) protects everyone's rights. Ideas from Babylon, Athens and Rome, made fairer.",
+   draw:function(){return '<rect x="26" y="70" width="90" height="80" rx="6" fill="var(--paperc)" stroke="var(--banner)" stroke-width="3"/><rect x="50" y="62" width="42" height="10" rx="2" fill="var(--banner)"/><path d="M58,46 h26 v22 h-26z" fill="#fff" stroke="var(--stone3)"/><path d="M63,56 l5,5 l9,-10" stroke="var(--good)" stroke-width="3" fill="none"/>'+T(71,118,"VOTE",14,{fill:"var(--banner)",ls:"1.5"})+
+     '<rect x="132" y="24" width="88" height="130" rx="4" fill="var(--paperc)" stroke="var(--stone3)" stroke-width="1.5"/>'+T(176,46,"CHARTER",10,{ls:"1"})+T(176,58,"OF RIGHTS",9,{fill:"var(--note)"})+'<path d="M144,72 h64 M144,84 h58 M144,96 h64 M144,108 h50 M144,120 h62 M144,132 h44" stroke="var(--stone2)" stroke-width="3"/>'}}
+ ]}
+};
+var ORDER=["writing","numbers","calendar","money","government"];
+var idea="writing",stage=0;
+
+(function(){
+  var h='';ORDER.forEach(function(k){var I=IDEAS[k];h+='<button aria-pressed="false" data-idea="'+k+'"><svg aria-hidden="true"><use href="#'+I.icon+'"/></svg><span class="hide-xs">'+I.label+'</span><span class="show-xs">'+I.short+'</span></button>'});
+  $("#ideas").innerHTML=h;
+  $$("#ideas button").forEach(function(b){b.addEventListener("click",function(){setIdea(b.dataset.idea,0)})});
+})();
+var xsStyle=document.createElement("style");xsStyle.textContent=".show-xs{display:none}@media (max-width:420px){.show-xs{display:inline}}";document.head.appendChild(xsStyle);
+
+var VB={x:0,w:640};
+function fitEvo(){
+  var el=$("#evolveScene"),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+  var vw=Math.max(w<560?420:600,Math.min(900,360*w/h));VB={x:320-vw/2,w:vw};
+  $("#evo").setAttribute("viewBox",VB.x.toFixed(1)+" 0 "+vw.toFixed(1)+" 360");
+  drawRuler();
+}
+var SP=290;
+function buildStrip(){
+  var I=IDEAS[idea],s='<g class="strip" id="strip">';
+  I.stages.forEach(function(st,i){
+    s+='<g transform="translate('+(i*SP)+',0)"><g class="fcard" data-i="'+i+'"><rect class="cbg" x="-6" y="-6" width="252" height="192" rx="16"/><g>'+st.draw()+'</g></g></g>';
+  });
+  s+='</g><g id="ruler" class="ruler"></g>';
+  $("#evo").innerHTML=s;
+  $$("#evo .fcard").forEach(function(g){g.addEventListener("click",function(){setStage(+g.dataset.i)})});
+  drawRuler();
+}
+var Y0=-3500,Y1=2100;
+function yx(y){var a=VB.x+34,b=VB.x+VB.w-34;return a+(y-Y0)/(Y1-Y0)*(b-a)}
+function drawRuler(){
+  var r=$("#ruler");if(!r)return;var I=IDEAS[idea],s='',yb=298;
+  var a=yx(Y0),b=yx(Y1);
+  s+='<rect x="'+a+'" y="'+(yb-3)+'" width="'+(yx(0)-a)+'" height="6" rx="3" fill="var(--gold)" opacity=".35"/><rect x="'+yx(0)+'" y="'+(yb-3)+'" width="'+(b-yx(0))+'" height="6" rx="3" fill="var(--teal)" opacity=".35"/>';
+  var ticks=VB.w<560?[[-3000,"3000 BCE"],[1,"1 CE"],[2000,"2000 CE"]]:[[-3000,"3000 BCE"],[-2000,"2000 BCE"],[-1000,"1000 BCE"],[1,"1 CE"],[1000,"1000 CE"],[2000,"2000 CE"]];
+  var fs=VB.w<560?15:13;
+  ticks.forEach(function(t){var x=yx(t[0]);s+='<path d="M'+x+','+(yb+4)+' v6" stroke="var(--muted)" stroke-width="1.5"/><text x="'+x+'" y="'+(yb+24)+'" text-anchor="middle" style="font-size:'+fs+'px">'+t[1]+'</text>'});
+  s+='<text x="'+((a+yx(0))/2)+'" y="'+(yb+46)+'" text-anchor="middle" style="font-size:'+(fs-1)+'px;fill:var(--gold)">&larr; BCE: years count down</text><text x="'+((b+yx(0))/2)+'" y="'+(yb+46)+'" text-anchor="middle" style="font-size:'+(fs-1)+'px;fill:var(--teal)">CE: up &rarr;</text>';
+  I.stages.forEach(function(st,i){var x=yx(st.yr);s+='<circle class="rdot" cx="'+x+'" cy="'+yb+'" r="'+(i===stage?0:5)+'" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>'});
+  var cx=yx(I.stages[stage].yr);
+  s+='<g class="rmark" style="transform:translateX('+cx+'px)"><path d="M0,'+(yb-12)+' l-7,-10 h14z" fill="var(--teal)"/><circle cx="0" cy="'+yb+'" r="8" fill="var(--teal)" stroke="var(--paper)" stroke-width="3"/></g>';
+  r.innerHTML=s;
+}
+function placeStrip(){
+  var st=$("#strip");if(!st)return;
+  var tx=320-stage*SP-120,ty=50;
+  st.style.transform="translate("+tx+"px,"+ty+"px)";
+  $$("#evo .fcard").forEach(function(g){var i=+g.dataset.i;g.classList.toggle("cur",i===stage);g.classList.toggle("dim",i!==stage);g.style.transform=i===stage?"scale(1.18)":"scale(.82)"});
+}
+function setIdea(k,i){
+  if(!IDEAS[k])k="writing";
+  var changed=k!==idea||!$("#strip");idea=k;
+  $$("#ideas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.idea===k?"true":"false")});
+  var sl=$("#tslider");sl.max=IDEAS[k].stages.length-1;
+  if(changed){buildStrip();
+    $("#stageList").innerHTML=IDEAS[k].stages.map(function(st,j){return '<li><button data-st="'+j+'"><i></i><b>'+st.when+'</b><span>'+st.title+'</span></button></li>'}).join("");
+    $$("#stageList button").forEach(function(b){b.addEventListener("click",function(){setStage(+b.dataset.st)})});}
+  setStage(i||0,true);
+}
+function setStage(i,silent){
+  var I=IDEAS[idea],n=I.stages.length;stage=Math.max(0,Math.min(n-1,i));
+  var st=I.stages[stage];
+  $("#tslider").value=stage;$("#tslider").setAttribute("aria-valuetext",st.when+": "+st.title);
+  $("#prevSt").disabled=stage===0;$("#nextSt").disabled=stage===n-1;
+  placeStrip();drawRuler();
+  $$("#stageList button").forEach(function(b){if(+b.dataset.st===stage)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  $("#stageCard").innerHTML='<div class="tagrow"><span class="when">'+st.when+'</span><span class="tag t">'+st.where+'</span><span class="stepno">Step '+(stage+1)+' of '+n+'</span></div><h3>'+st.title+'</h3><p>'+st.txt+'</p>';
+}
+$("#tslider").addEventListener("input",function(){setStage(+this.value)});
+$("#prevSt").addEventListener("click",function(){setStage(stage-1)});
+$("#nextSt").addEventListener("click",function(){setStage(stage+1)});
+
+/* ---------- tabs ---------- */
+var mode="find";
+function show(m){
+  mode=m==="evolve"?"evolve":"find";
+  $$(".tab").forEach(function(t){var on=t.dataset.mode===mode;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1});
+  $$(".mode").forEach(function(s){s.classList.toggle("active",s.id==="mode-"+mode)});
+  if(mode==="evolve")requestAnimationFrame(fitEvo);else requestAnimationFrame(sizeTown);
+}
+$$(".tab").forEach(function(t){
+  t.addEventListener("click",function(){show(t.dataset.mode)});
+  t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var o=mode==="find"?"evolve":"find";show(o);$("#tab-"+o).focus();}});
+});
+window.addEventListener("resize",function(){if(mode==="evolve")fitEvo();else sizeTown();});
+
+/* ---------- init ---------- */
+buildTown();renderFind();
+var q=null,qi=null;try{var p=new URLSearchParams(location.search);q=p.get("mode");qi=p.get("idea")||p.get("focus");}catch(e){}
+setIdea(qi&&IDEAS[qi]?qi:"writing",0);
+show(q==="evolve"||(qi&&IDEAS[qi])?"evolve":"find");
+})();
+</script>
+</body>
+</html>

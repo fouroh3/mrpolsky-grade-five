@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>History Detectives Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<script>
+(function(){
+  var root=document.documentElement;
+  function sys(){try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
+  function parentDark(){
+    try{ if(window.parent && window.parent!==window){ return window.parent.document.documentElement.classList.contains('dark'); } }catch(e){}
+    return null;
+  }
+  function apply(){var p=parentDark(); root.classList.toggle('dark', p===null?sys():p);}
+  apply();
+  try{
+    if(window.parent && window.parent!==window){
+      new MutationObserver(apply).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['class']});
+    }
+  }catch(e){}
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)}catch(e){}
+})();
+</script>
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--teal-soft:#e3f4f1;--sand:#e9d8b4;--sand-soft:#f7efdc;--amber:#b45309;
+  --tag:#f3e6c4;--tag-ink:#5b3d0c;--grid:rgba(20,70,140,.07);--grid2:rgba(20,70,140,.035);
+  --mat:#f8f1e1;--mat-line:#eadcb9;
+  --good:#15803d;--good-soft:#e7f6ec;--bad:#b42318;--bad-soft:#fdecea;
+  --prim:#0f766e;--prim-soft:#e3f4f1;--sec:#7c3aed;--sec-soft:#f1ebfe;
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 18px rgba(16,35,69,.08);
+  --r:14px;
+}
+.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;
+  --teal:#5eead4;--teal-soft:#123b3c;--sand:#4a3d24;--sand-soft:#2a2518;--amber:#f5b25a;
+  --tag:#3b321d;--tag-ink:#f6e3b8;--grid:rgba(150,190,255,.07);--grid2:rgba(150,190,255,.03);
+  --mat:#1a2c47;--mat-line:#2b3f60;
+  --good:#4ade80;--good-soft:#12352a;--bad:#fca5a5;--bad-soft:#3d1d22;
+  --prim:#5eead4;--prim-soft:#123b3c;--sec:#c4b5fd;--sec-soft:#2c2450;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+  font-size:15px;line-height:1.4;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:Manrope,"DM Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 10px 6px;gap:8px;max-width:1120px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.brand svg{flex:none}
+.brand h1{font-size:15px;font-weight:800;white-space:nowrap}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .txt{min-width:0}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:var(--shadow);flex:1 1 300px;max-width:470px}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--muted);padding:0 6px;white-space:nowrap}
+.tab svg{width:18px;height:18px;flex:none}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+.dark .tab[aria-selected="true"]{color:#06201e}
+.tab:hover:not([aria-selected="true"]){background:var(--soft);color:var(--ink)}
+
+.mode{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.mode[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:40px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:34px;padding:0 10px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.spacer{flex:1}
+.pill{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.icon-btn{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:inline-grid;place-items:center;padding:0 8px;font-weight:700;font-size:13px;color:var(--ink)}
+.icon-btn:hover{border-color:var(--teal)}
+.icon-btn svg{width:18px;height:18px}
+.btn{min-height:40px;border-radius:10px;border:0;background:var(--teal);color:#fff;font-weight:700;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.dark .btn{color:#06201e}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.tagl{display:inline-flex;align-items:center;gap:5px;background:var(--tag);color:var(--tag-ink);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px 3px 7px;border-radius:4px 10px 10px 4px;position:relative;white-space:nowrap}
+.tagl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px rgba(91,61,12,.45)}
+
+/* ---------- SOURCES ---------- */
+.sort{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+.navrow{display:flex;align-items:center;gap:8px}
+.dots{flex:1;display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);border:1.5px solid transparent}
+.dot.cur{border-color:var(--ink);background:var(--paper)}
+.dot.p{background:var(--prim)}.dot.s{background:var(--sec)}
+.dot.x{box-shadow:0 0 0 2px var(--bad)}
+.tray{display:none}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.card.dragging{z-index:20;box-shadow:0 18px 40px rgba(16,35,69,.25);transition:none;cursor:grabbing}
+.card.snap{transition:transform .25s ease}
+.art{flex:1 1 auto;min-height:64px;background:var(--mat);background-image:radial-gradient(var(--mat-line) 1px,transparent 1.2px);background-size:12px 12px;display:flex;align-items:center;justify-content:center;position:relative;cursor:grab;border-bottom:1px dashed var(--mat-line)}
+.art svg{width:100%;height:100%;max-height:230px;display:block}
+@media (min-width:1000px){.art svg{max-height:380px;width:92%}}
+.art .tagl{position:absolute;left:10px;top:9px}
+.art .hint{position:absolute;right:10px;top:10px;font-size:11.5px;color:var(--muted);font-weight:600}
+.ctext{padding:9px 12px 11px;flex:none}
+.ctext h2{font-size:16px;font-weight:800}
+.ctext p{margin:3px 0 0;font-size:14px;color:var(--ink)}
+.verdict{display:flex;align-items:center;gap:8px;font-weight:800;font-family:Manrope,sans-serif;font-size:15px}
+.verdict .mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.verdict.ok{color:var(--good)}.verdict.ok .mark{background:var(--good)}
+.verdict.no{color:var(--bad)}.verdict.no .mark{background:var(--bad)}
+.dark .verdict .mark{color:#0d192b}
+.fbrow{display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.stamp{position:absolute;right:12px;bottom:auto;top:40px;transform:rotate(-8deg);border:2.5px solid currentColor;border-radius:6px;padding:2px 8px;font-family:Manrope,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;pointer-events:none}
+.stamp.p{color:var(--prim)}.stamp.s{color:var(--sec)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bin{min-height:58px;border-radius:var(--r);border:2px dashed var(--line);background:var(--paper);text-align:left;padding:7px 10px;display:flex;gap:9px;align-items:center;transition:transform .15s,border-color .15s,background .15s}
+.bin b{display:block;font-family:Manrope,sans-serif;font-size:15px;font-weight:800}
+.bin span{display:block;font-size:12px;color:var(--muted);line-height:1.25}
+.bin .bi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:800;font-family:Manrope,sans-serif;font-size:16px}
+.bin.p{border-color:color-mix(in srgb,var(--prim) 45%,var(--line))}.bin.p .bi{background:var(--prim-soft);color:var(--prim)}.bin.p b{color:var(--prim)}
+.bin.s{border-color:color-mix(in srgb,var(--sec) 45%,var(--line))}.bin.s .bi{background:var(--sec-soft);color:var(--sec)}.bin.s b{color:var(--sec)}
+.bin:hover,.bin.over{transform:translateY(-2px)}
+.bin.p.over,.bin.p:hover{background:var(--prim-soft);border-style:solid}
+.bin.s.over,.bin.s:hover{background:var(--sec-soft);border-style:solid}
+.bincount{display:none}
+.done-banner{display:flex;align-items:center;gap:8px;background:var(--teal-soft);border:1px solid var(--teal);color:var(--ink);border-radius:12px;padding:6px 10px;font-size:13.5px}
+
+/* compare */
+.cmp{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.pickers{display:grid;gap:6px}
+.picker .lab{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.picker.p .lab{color:var(--prim)}.picker.s .lab{color:var(--sec)}
+.thumbs{display:flex;gap:4px;flex-wrap:wrap}
+.thumb{width:40px;height:40px;padding:2px;border-radius:9px;border:1.5px solid var(--line);background:var(--mat);display:grid;place-items:center}
+.thumb svg{width:100%;height:100%}
+.thumb[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.picker.p .thumb[aria-pressed="true"]{border-color:var(--prim);box-shadow:0 0 0 2px var(--prim)}
+.picker.s .thumb[aria-pressed="true"]{border-color:var(--sec);box-shadow:0 0 0 2px var(--sec)}
+.cpanel{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.match{font-size:13px;border-radius:10px;padding:6px 10px;background:var(--paper);border:1px solid var(--line)}
+.match b{font-weight:700}
+.match button{border:0;background:none;color:var(--blue);font-weight:700;padding:0;text-decoration:underline;min-height:0}
+.dark .match button{color:#8db8ff}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;min-height:0;overflow:auto;border-top:4px solid var(--prim)}
+.col.s{border-top-color:var(--sec)}
+.col h3{font-size:14px;font-weight:800;line-height:1.2}
+.col .kind{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--prim)}
+.col.s .kind{color:var(--sec)}
+.col .cart{display:none}
+.col ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;line-height:1.3}
+.col li{display:flex;gap:6px;margin-top:4px}
+.col li i{font-style:normal;font-weight:800;flex:none;width:14px;text-align:center}
+.col li.g i{color:var(--good)}.col li.w i{color:var(--amber)}
+.col .sub{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:6px}
+.lesson{display:none}
+.gw{display:none}
+@media (max-width:699px){.gw{display:inline-flex;align-self:flex-start}.cols.show-g .wsec{display:none}.cols.show-w .gsec{display:none}.col .kind{display:none}.match .more{display:none}.col .sub{display:none}}
+
+/* ---------- EXPERTS ---------- */
+.ex{flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px}
+.scen{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 12px;position:relative;overflow:hidden}
+.scen>.bar{position:relative;z-index:1}
+.scen .q{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(16px,2.6vw,20px);line-height:1.25;margin-top:6px;position:relative;z-index:1}
+.scen .sm{font-size:12.5px;color:var(--muted);margin-top:2px;position:relative;z-index:1}
+.experts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.expert{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 8px;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:2px 8px;align-items:center;min-height:44px;transition:transform .15s,border-color .15s}
+.expert:hover{border-color:var(--teal);transform:translateY(-1px)}
+.expert .ei{grid-row:span 2;width:34px;height:34px;border-radius:10px;background:var(--sand-soft);color:var(--amber);display:grid;place-items:center}
+.expert .ei svg{width:24px;height:24px}
+.expert b{font-family:Manrope,sans-serif;font-size:14px;font-weight:800;line-height:1.1}
+.expert span{font-size:11.5px;color:var(--muted);line-height:1.22}
+.expert.right{border-color:var(--good);background:var(--good-soft)}
+.expert.right .ei{background:var(--good);color:#fff}
+.expert.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.expert.also{border-color:var(--good);border-style:dashed}
+.exfb{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;min-height:0;overflow:auto;font-size:14px}
+.exfb p{margin:4px 0 0}
+.exfb .idle{color:var(--muted)}
+.gloss{display:grid;gap:3px;margin-top:2px;font-size:13px}
+.gloss div{display:block;font-size:12.5px;line-height:1.3}
+.gloss{gap:4px}
+.gloss b{font-weight:600;color:var(--ink)}
+.gloss .en{color:var(--amber);font-weight:800}
+
+.wideonly{display:none}
+
+/* ---------- NEW TECH ---------- */
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:11px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11.5px;font-weight:700;color:var(--muted);padding:3px 2px;line-height:1.1;text-align:center}
+.chip svg{width:20px;height:20px}
+.chip[aria-selected="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+.chip[aria-selected="true"] svg{color:var(--teal)}
+.case{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.case[hidden],.ideas[hidden],.cmp[hidden],.sort[hidden]{display:none}
+.scene{position:relative;aspect-ratio:5/3;width:100%;max-height:44vh;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:0;box-shadow:var(--shadow)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:10px;padding:2px 10px;border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.ctl input[type=range]{flex:1;accent-color:var(--teal);min-height:36px}
+.swipe{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.info{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;font-size:14px;min-height:0;overflow:auto}
+.info .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.info h2{font-size:16px;font-weight:800}
+.info p{margin:5px 0 0}
+.info .how{font-size:12.5px;color:var(--muted);margin-top:5px}
+.ba{margin-left:auto}
+.ba button{min-height:32px}
+.ideas{flex:1;min-height:0;display:grid;grid-template-rows:auto auto auto;gap:7px;align-content:start}
+.idea-list{display:grid;gap:6px}
+.idea{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 10px;display:grid;grid-template-columns:36px 1fr;gap:2px 10px;align-items:start;font-size:13px;line-height:1.3}
+.idea .ii{grid-row:span 2;width:36px;height:36px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
+.idea .ii svg{width:24px;height:24px}
+.idea b{font-family:Manrope,sans-serif;font-size:14px}
+.idea span{color:var(--muted)}
+.mine{background:var(--paper);border:1.5px dashed var(--teal);border-radius:12px;padding:7px 10px}
+.mine label{font-family:Manrope,sans-serif;font-weight:800;font-size:14px;display:block}
+.mine small{color:var(--muted);font-size:11.5px}
+.mine textarea{width:100%;min-height:44px;height:52px;resize:none;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 8px;margin-top:4px;font-size:14px}
+.credit{position:absolute;right:8px;bottom:5px;font-size:10.5px;color:var(--muted);line-height:1;font-weight:500}
+.cart{position:relative}
+
+/* narrow tweaks */
+@media (max-width:519px){
+  .brand .txt{display:none}
+  .top{flex-wrap:nowrap}
+  .expert span{display:none}
+  .expert{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 4px;gap:3px}
+  .expert .ei{width:30px;height:30px;grid-row:auto}
+  .expert b{font-size:13.5px}
+  .info{font-size:13.5px}
+  .info h2{font-size:15px}
+  .thumbs{gap:2px}
+  .idea{grid-template-columns:28px 1fr;font-size:12.5px;padding:6px 9px;gap:1px 8px}
+  .idea .ii{width:28px;height:28px}.idea .ii svg{width:20px;height:20px}
+  .idea b{font-size:13.5px}
+  #case-next h2{font-size:15px!important}
+  .mine textarea{height:44px}
+  .ba button{padding:0 9px}
+}
+@media (max-width:420px){
+  .brand small{display:none}
+  .tab span.long{display:none}
+  .tab svg{display:none}
+  .bin span{display:none}
+  .bin{min-height:52px}
+  .seg button{padding:0 8px}
+}
+@media (min-width:421px){ .tab span.short{display:none} }
+@media (max-height:600px){
+  .ctext p{font-size:13.5px}
+  .idea span{font-size:12.5px}
+}
+/* wide */
+@media (min-width:700px){
+  .app{padding:12px 16px 8px;gap:10px}
+  .brand h1{font-size:17px}
+  .sort{grid-template-columns:minmax(170px,210px) minmax(0,1fr) minmax(170px,220px);grid-template-rows:minmax(0,1fr);}
+  .navrow{display:none}
+  .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+  .tray .lab{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tray button{position:relative;aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:var(--mat);padding:3px;min-height:44px}
+  .tray button svg{width:100%;height:100%}
+  .tray button[aria-current="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+  .tray button .st{position:absolute;right:-4px;top:-4px;width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:800;display:grid;place-items:center;color:#fff;border:2px solid var(--paper)}
+  .tray button.p .st{background:var(--prim)}.tray button.s .st{background:var(--sec)}
+  .dark .tray button .st{color:#0d192b}
+  .tray button.x{border-color:var(--bad)}
+  .bins{grid-template-columns:1fr;grid-template-rows:1fr 1fr;align-content:stretch}
+  .bin{flex-direction:column;justify-content:center;text-align:center;min-height:0}
+  .bin .bi{width:46px;height:46px;font-size:22px}
+  .bincount{display:block;font-size:12px!important;font-weight:700;margin-top:4px}
+  .ctext{padding:11px 16px 13px}
+  .ctext h2{font-size:18px}
+  .ctext p{font-size:15px}
+  .pickers{grid-template-columns:1fr 1fr;gap:12px}
+  .thumb{width:44px;height:44px}
+  .col{padding:10px 14px}
+  .col .cart{display:block;height:64px;background:var(--mat);border-radius:10px;margin:6px 0}
+  .col .cart svg{width:100%;height:100%}
+  .col ul{font-size:14px}
+  .ex{grid-template-rows:auto auto minmax(0,1fr)}
+  .experts{grid-template-columns:repeat(4,1fr)}
+  .expert{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 8px}
+  .expert .ei{grid-row:auto;width:46px;height:46px}
+  .expert .ei svg{width:30px;height:30px}
+  .expert span{font-size:12.5px}
+  .scen{padding:14px 18px}
+  .ex{grid-template-rows:auto auto auto;align-content:center}
+  .expert{align-content:center;gap:6px}
+  .exfb{min-height:112px}
+  .wideonly{display:block}
+  .narrowonly{display:none}
+  .cols{flex:none;align-items:start}
+  .col{overflow:visible}
+  .lesson{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lesson div{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px}
+  .lesson b{font-family:Manrope,sans-serif}
+  .chip{flex-direction:row;gap:7px;font-size:13px;min-height:44px}
+  .case{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}
+  .scene{max-height:none}
+  .info{max-height:100%}
+  .info{overflow:auto;font-size:15px;padding:12px 16px}
+  .info h2{font-size:19px}
+  .ideas{grid-template-rows:auto auto;grid-template-columns:1fr}
+  .idea-list{grid-template-columns:repeat(3,1fr)}
+  .idea{grid-template-columns:1fr;font-size:13.5px;padding:10px 12px}
+  .idea .ii{grid-row:auto}
+}
+@media (min-width:1000px){
+  .expert{padding:22px 14px;min-height:190px}
+  .exfb{min-height:130px;font-size:15px}
+  .case{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+  .info p{font-size:15.5px}
+  .expert .ei{width:64px;height:64px;border-radius:16px}
+  .expert .ei svg{width:40px;height:40px}
+  .expert b{font-size:17px}
+  .expert span{font-size:13.5px}
+  .col .cart{height:130px}
+  .col ul{font-size:15px}
+  .col h3{font-size:17px}
+  .sort{grid-template-columns:240px minmax(0,1fr) 250px}
+  .scen .q{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:.9}}
+.stamp{animation:pop .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fade{animation:rise .25s ease-out}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="mapLand" d=""/>
+    <path id="mapRivers" d=""/>
+  </defs>
+</svg>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M19 19l6 6" stroke="#e9d8b4" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <div class="txt"><h1>History Detectives Lab</h1><small>How do we know about ancient civilizations?</small></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Lab activities">
+      <button class="tab" role="tab" id="tab-sources" aria-controls="m-sources" data-mode="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="13" height="16" rx="2"/><path d="M8 8h6M8 12h5"/><path d="M19 7v13a1 1 0 0 1-1 1H7"/></svg><span class="long">Sources</span><span class="short">Sources</span></button>
+      <button class="tab" role="tab" id="tab-experts" aria-controls="m-experts" data-mode="experts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.6c2.6-.3 4.5 1.4 5 4.4"/></svg><span class="long">Experts</span><span class="short">Experts</span></button>
+      <button class="tab" role="tab" id="tab-newtech" aria-controls="m-newtech" data-mode="newtech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></svg><span class="long">New evidence</span><span class="short">New tech</span></button>
+    </div>
+  </header>
+
+  <!-- SOURCES -->
+  <section class="mode" id="m-sources" role="tabpanel" aria-labelledby="tab-sources">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Step">
+        <button id="v-sort" aria-pressed="true">1 · Sort</button>
+        <button id="v-cmp" aria-pressed="false">2 · Compare</button>
+      </div>
+      <span class="spacer"></span>
+      <span class="pill" id="score">0 / 12 sorted</span>
+      <button class="icon-btn" id="reset-sort" title="Start sorting again" aria-label="Start sorting again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+    </div>
+
+    <div class="sort" id="sortview">
+      <div class="navrow">
+        <button class="icon-btn" id="prev" aria-label="Previous source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <button class="icon-btn" id="next" aria-label="Next source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="tray" id="tray" role="group" aria-label="Source tray"></div>
+      <div class="card" id="card" tabindex="0" aria-describedby="cardhelp">
+        <div class="art" id="art"></div>
+        <div class="ctext" id="ctext" aria-live="polite"></div>
+      </div>
+      <p class="sr" id="cardhelp">Press P for primary or S for secondary. Left and right arrows move between sources.</p>
+      <div class="bins">
+        <button class="bin p" id="bin-p" data-k="p"><div class="bi">P</div><div><b>Primary</b><span>Made at the time, by people who were there</span><span class="bincount" id="cnt-p"></span></div></button>
+        <button class="bin s" id="bin-s" data-k="s"><div class="bi">S</div><div><b>Secondary</b><span>Made later, by someone studying the past</span><span class="bincount" id="cnt-s"></span></div></button>
+      </div>
+    </div>
+
+    <div class="cmp" id="cmpview" hidden>
+      <div class="pickers">
+        <div class="picker p"><div class="lab" id="lab-p">Pick a primary source</div><div class="thumbs" id="pick-p" role="group" aria-labelledby="lab-p"></div></div>
+        <div class="picker s"><div class="lab" id="lab-s">Pick a secondary source</div><div class="thumbs" id="pick-s" role="group" aria-labelledby="lab-s"></div></div>
+      </div>
+      <div class="cpanel">
+        <div class="match" id="match" aria-live="polite"></div>
+        <div class="seg gw" role="group" aria-label="Show"><button id="gw-g" aria-pressed="true">Good at</button><button id="gw-w" aria-pressed="false">Watch out</button></div>
+        <div class="cols show-g" id="cols">
+          <div class="col" id="col-p"></div>
+          <div class="col s" id="col-s"></div>
+        </div>
+        <div class="lesson"><div><b style="color:var(--prim)">Primary sources</b> are close to the event, but show one point of view and can be hard to read.</div><div><b style="color:var(--sec)">Secondary sources</b> explain and compare many sources, but are made later and may contain mistakes.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTS -->
+  <section class="mode" id="m-experts" role="tabpanel" aria-labelledby="tab-experts" hidden>
+    <div class="ex">
+      <div class="scen">
+        <div class="bar" style="min-height:0">
+          <span class="tagl" id="ex-num">Case 1 of 10</span>
+          <span class="spacer"></span>
+          <button class="icon-btn" id="ex-prev" aria-label="Previous case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="icon-btn" id="ex-next" aria-label="Next case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="q" id="ex-q"></div>
+        <div class="sm">Who would study this? Pick an expert.</div>
+      </div>
+      <div class="experts" id="experts" role="group" aria-label="Experts"></div>
+      <div class="exfb" id="exfb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- NEW TECH -->
+  <section class="mode" id="m-newtech" role="tabpanel" aria-labelledby="tab-newtech" hidden>
+    <div class="chips" role="tablist" aria-label="Cases" id="chips"></div>
+
+    <div class="case" id="case-rosetta" role="tabpanel">
+      <div class="scene" id="sc-rosetta"></div>
+      <div class="info">
+        <div class="hd"><h2>The Rosetta Stone</h2><div class="seg ba" role="group" aria-label="Before or after"><button data-ba="b">Before</button><button data-ba="a">After</button></div></div>
+        <div class="txt" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="case" id="case-carbon" role="tabpanel" hidden>
+      <div class="scene" id="sc-carbon"></div>
+      <div class="info">
+        <div class="hd"><h2>Radiocarbon dating</h2><div class="seg ba" role="group" aria-label="Before or after"><button data-ba="b">Before</button><button data-ba="a">After</button></div></div>
+        <div class="txt" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="case" id="case-lidar" role="tabpanel" hidden>
+      <div class="scene" id="sc-lidar"></div>
+      <div class="info">
+        <div class="hd"><h2>LiDAR in Guatemala</h2><div class="seg ba" role="group" aria-label="Before or after"><button data-ba="b">Before</button><button data-ba="a">After</button></div></div>
+        <div class="txt" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="case" id="case-army" role="tabpanel" hidden>
+      <div class="scene" id="sc-army"></div>
+      <div class="info">
+        <div class="hd"><h2>The Terracotta Army</h2><div class="seg ba" role="group" aria-label="Before or after"><button data-ba="b">Before</button><button data-ba="a">After</button></div></div>
+        <div class="txt" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="ideas" id="case-next" role="tabpanel" hidden>
+      <h2 style="font-size:16px">What technology might change history next?</h2>
+      <div class="idea-list" id="idea-list"></div>
+      <div class="mine">
+        <label for="myidea">Your idea <small>(just for you: not saved or sent anywhere)</small></label>
+        <textarea id="myidea" placeholder="I think scientists could use... to find out..."></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function f(n){return Math.round(n*10)/10}
+
+/* ================= ART (200 x 140, no text) ================= */
+var ART={
+tablet:function(){var r=rng(7),s='',lines='';for(var row=0;row<7;row++){var y=33+row*13;lines+='M58 '+(y+6.5)+'H142';var x=60+r()*4;while(x<132){var w=3+r()*6;s+='M'+f(x)+' '+(y-3.2)+'l5.5 3.2-5.5 3.2z';s+='M'+f(x+5)+' '+y+'h'+f(w);if(r()>.6){s+='M'+f(x+2)+' '+(y-5)+'v'+f(3+r()*2)}x+=w+8+r()*7}}
+  return '<rect x="50" y="17" width="100" height="108" rx="16" fill="#8a6338" opacity=".35" transform="translate(3 4)"/><rect x="50" y="17" width="100" height="108" rx="16" fill="#c79d64" stroke="#8a6338" stroke-width="2"/><path d="M58 24c20-4 60-4 84 0" stroke="#e0bf8a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="'+lines+'" stroke="#a97f48" stroke-width="1"/><path d="'+s+'" fill="#5c3e1c" stroke="#5c3e1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 100l9 6-6 9" fill="none" stroke="#8a6338" stroke-width="1.5"/>'},
+coin:function(){var sp='';for(var i=0;i<18;i++){var a=i/18*Math.PI*2,a2=(i+.5)/18*Math.PI*2;sp+=(i?'L':'M')+f(92+30*Math.cos(a))+' '+f(70+28*Math.sin(a))+'L'+f(92+38*Math.cos(a2))+' '+f(70+35*Math.sin(a2))}sp+='Z';
+  return '<path d="M100 22c28 0 52 18 50 48 2 30-22 50-50 49-30 1-52-20-51-49-1-29 23-48 51-48z" fill="#8f7428" opacity=".35" transform="translate(3 4)"/><path d="M100 22c28 0 52 18 50 48 2 30-22 50-50 49-30 1-52-20-51-49-1-29 23-48 51-48z" fill="#d8bd65" stroke="#9f8231" stroke-width="2.5"/><path d="M62 52c8-18 26-26 44-25" stroke="#f1dd9a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="'+sp+'" fill="#b8963c" stroke="#8f7428" stroke-width="1.5" stroke-linejoin="round"/><circle cx="95" cy="70" r="22" fill="#cfae52" stroke="#8f7428" stroke-width="1.5"/><path d="M104 74l20 2-6 8-16-3z" fill="#8f7428"/><path d="M105 69l19 3" stroke="#8f7428" stroke-width="2"/><circle cx="102" cy="62" r="3.2" fill="#6d5518"/><path d="M84 56c3 4 3 10 0 14M88 78c4 2 8 2 12 0" stroke="#8f7428" stroke-width="1.6" fill="none"/>'},
+tomb:function(){var g='';for(var i=0;i<6;i++){var x=128+i*8;g+='<path d="M'+x+' 112 L'+(x+2)+' 62" stroke="#a58a2a" stroke-width="2"/><ellipse cx="'+(x+2.5)+'" cy="58" rx="3" ry="8" fill="#e0b83c" stroke="#a58a2a"/>'}
+  function fig(x,flip){var t=flip?' transform="translate('+(2*x)+' 0) scale(-1 1)"':'';return '<g'+t+'><circle cx="'+x+'" cy="46" r="7" fill="#9a4a24"/><path d="M'+(x-7)+' 44q7-10 14 0v-4q-7-8-14 0z" fill="#1d1d1d"/><path d="M'+(x-7)+' 55h14l-3 24h-8z" fill="#9a4a24"/><path d="M'+(x-9)+' 78h18l-3 16h-12z" fill="#f4f1e6" stroke="#b9ad8a" stroke-width="1"/><path d="M'+(x-4)+' 94l-3 19M'+(x+4)+' 94l5 19" stroke="#9a4a24" stroke-width="4" stroke-linecap="round"/><path d="M'+(x+6)+' 60l13 10" stroke="#9a4a24" stroke-width="4" stroke-linecap="round"/><path d="M'+(x+18)+' 70q10-2 10-12" stroke="#5a5a5a" stroke-width="2.4" fill="none"/></g>'}
+  return '<rect x="18" y="16" width="164" height="110" rx="3" fill="#ecd9ae" stroke="#c4a56d" stroke-width="2"/><g><rect x="18" y="16" width="164" height="9" fill="#2f5d8a"/><path d="M18 25h164" stroke="#b33b25" stroke-width="3"/>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(i){return '<rect x="'+(22+i*15)+'" y="18" width="7" height="5" fill="'+(i%2?'#e0b83c':'#b33b25')+'"/>'}).join('')+'</g><path d="M18 118q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke="#2f73a8" stroke-width="3" fill="none"/><path d="M18 113h164" stroke="#7a5a2c" stroke-width="1.5"/>'+fig(52,false)+fig(92,false)+g+'<path d="M30 50l6-8 6 8" fill="none" stroke="#2f5d8a" stroke-width="1.5" opacity=".5"/>'},
+letter:function(){var r=rng(11),p='';for(var c=0;c<2;c++){for(var l=0;l<5;l++){var x=30+c*80,y=52+l*10;p+='M'+x+' '+y;var n=6+Math.floor(r()*4);for(var k=0;k<n;k++){p+='q3 '+f(-6*r())+' 6 0t'+f(3+r()*4)+' '+f(r()*2-1)}}}
+  return '<rect x="20" y="38" width="160" height="66" rx="3" fill="#8a6a3d" opacity=".35" transform="translate(3 4)"/><rect x="20" y="38" width="160" height="66" rx="3" fill="#dcc398" stroke="#a88553" stroke-width="2"/><path d="M24 46h150M24 70h150M26 92h140" stroke="#c9ad7a" stroke-width="1" opacity=".8"/><path d="M100 38v66" stroke="#8d6c3c" stroke-width="2" stroke-dasharray="3 3"/><path d="'+p+'" fill="none" stroke="#2b2116" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="42" r="2" fill="#8d6c3c"/><circle cx="176" cy="42" r="2" fill="#8d6c3c"/><path d="M150 104l8-10 6 10z" style="fill:var(--mat)"/>'},
+rosetta:function(o){var r=rng(5),h='',d='',gk='';for(var row=0;row<3;row++){var y=36+row*9;for(var x=64;x<146;x+=8+r()*3){var t=r();if(t<.25)h+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="2.4"/>';else if(t<.5)h+='<path d="M'+f(x-3)+' '+f(y+3)+'h6M'+f(x)+' '+f(y+3)+'v-6"/>';else if(t<.75)h+='<path d="M'+f(x-3)+' '+f(y)+'l2-2 2 2 2-2"/>';else h+='<path d="M'+f(x-2)+' '+f(y+3)+'q0-6 4-6q-2 3 2 6z"/>'}}
+  for(var l=0;l<4;l++){var yy=70+l*6.5;d+='M56 '+f(yy);for(var k=0;k<14;k++)d+='q3 '+f(-3*r())+' 6 0';}
+  for(var m=0;m<4;m++){var y3=98+m*6.5;for(var x3=56;x3<146;x3+=4+r()*2)gk+='M'+f(x3)+' '+f(y3)+'v'+f(-2.5-r()*1.5)}
+  return '<path d="M48 32L66 16H148L156 28V128H44V46Z" fill="#1d2228" opacity=".35" transform="translate(3 4)"/><path d="M48 32L66 16H148L156 28V128H44V46Z" fill="#3e4650" stroke="#262b31" stroke-width="2"/><path d="M50 60H152M50 88H152" stroke="#5a636e" stroke-width="1"/><g stroke="#d7dde3" fill="none" stroke-width="1.3" stroke-linecap="round">'+h+'<path d="'+d+'"/><path d="'+gk+'"/></g><g fill="#d7dde3">'+h.replace(/<path[^>]*>/g,'')+'</g>'},
+oracle:function(){var r=rng(9),c='',ch='';for(var i=0;i<6;i++){var x=78+(i%3)*22,y=46+Math.floor(i/3)*34;c+='M'+x+' '+y+'v12M'+x+' '+(y+5)+'l7-4';ch+='M'+(x+10)+' '+(y+12)+'h7M'+(x+13)+' '+(y+9)+'v8M'+(x+11)+' '+(y+19)+'l5 3'}
+  return '<path d="M74 12C64 30 66 52 56 80C48 108 64 128 100 128C136 128 152 108 144 80C134 52 136 30 126 12Z" fill="#9c8558" opacity=".35" transform="translate(3 4)"/><path d="M74 12C64 30 66 52 56 80C48 108 64 128 100 128C136 128 152 108 144 80C134 52 136 30 126 12Z" fill="#ebdfc2" stroke="#b39d6d" stroke-width="2"/><path d="M74 12C80 18 120 18 126 12" fill="#d9c79b"/><g fill="#a5713c" opacity=".55">'+[0,1,2,3,4,5].map(function(i){return '<ellipse cx="'+(76+(i%3)*22)+'" cy="'+(58+Math.floor(i/3)*34)+'" rx="5" ry="6"/>'}).join('')+'</g><path d="'+c+'" stroke="#3b2a17" stroke-width="1.6" fill="none"/><path d="'+ch+'" stroke="#7a2f1c" stroke-width="1.6" fill="none" stroke-linecap="round"/>'},
+seal:function(){return '<rect x="54" y="22" width="92" height="92" rx="8" fill="#8a7046" opacity=".35" transform="translate(3 4)"/><rect x="54" y="22" width="92" height="92" rx="8" fill="#dcc59c" stroke="#a88b5a" stroke-width="2.5"/><rect x="61" y="29" width="78" height="78" rx="5" fill="none" stroke="#c2a874" stroke-width="1.2"/><g stroke="#5e4523" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M68 40v10M74 40l4 10M84 40h6v10M96 42a4 4 0 1 0 8 0M110 40v10M108 45h4M120 40l6 10M126 40l-6 10"/></g><g fill="#7a5a2e"><ellipse cx="102" cy="78" rx="22" ry="11"/><path d="M80 74q-4-10 2-14l6 10z"/><path d="M83 64q-12-16-4-20" stroke="#7a5a2e" stroke-width="2.6" fill="none"/><rect x="84" y="86" width="4" height="15" rx="2"/><rect x="94" y="87" width="4" height="14" rx="2"/><rect x="108" y="87" width="4" height="14" rx="2"/><rect x="117" y="85" width="4" height="15" rx="2"/><path d="M124 74q8 0 8 12" stroke="#7a5a2e" stroke-width="2" fill="none"/></g><path d="M66 100h10v-6h4v6" stroke="#7a5a2e" stroke-width="2" fill="none"/>'},
+textbook:function(){var t='';for(var i=0;i<7;i++){t+='M110 '+(36+i*9)+'h'+(52-(i%3)*8)}var t2='';for(var j=0;j<3;j++)t2+='M34 '+(96+j*8)+'h'+(56-(j%2)*12);
+  return '<path d="M100 32C80 24 50 22 24 26V120C50 116 80 118 100 126C120 118 150 116 176 120V26C150 22 120 24 100 32Z" fill="#30415e" opacity=".25" transform="translate(3 4)"/><path d="M100 32C80 24 50 22 24 26V120C50 116 80 118 100 126Z" fill="#fbfaf6" stroke="#9aa7bb" stroke-width="2"/><path d="M100 32C120 24 150 22 176 26V120C150 116 120 118 100 126Z" fill="#fff" stroke="#9aa7bb" stroke-width="2"/><rect x="32" y="34" width="60" height="9" rx="2" fill="#1464ed"/><rect x="32" y="48" width="60" height="40" rx="2" fill="#8ec5ec"/><rect x="32" y="74" width="60" height="14" fill="#e5c98a"/><path d="M48 76l14-22 14 22z" fill="#d1a85a" stroke="#a37b33"/><circle cx="82" cy="56" r="4" fill="#f5c84b"/><path d="'+t2+'" stroke="#b8c2d2" stroke-width="3" stroke-linecap="round"/><path d="'+t+'" stroke="#b8c2d2" stroke-width="3" stroke-linecap="round"/><rect x="110" y="98" width="44" height="16" rx="2" fill="#e8f3d9" stroke="#9ab57a"/><path d="M116 112v-8M122 112v-10M128 112v-7M134 112v-9M140 112v-8" stroke="#c4a33a" stroke-width="2"/><path d="M100 32v94" stroke="#9aa7bb" stroke-width="1.5"/>'},
+website:function(){var ar='';for(var i=0;i<7;i++){ar+='<path d="M'+(40+i*18)+' 76v-10a6 6 0 0 1 12 0v10z" fill="#8a6d4b"/>';ar+='<path d="M'+(40+i*18)+' 58v-6a6 6 0 0 1 12 0v6z" fill="#8a6d4b"/>'}
+  return '<rect x="18" y="18" width="164" height="108" rx="8" fill="#30415e" opacity=".25" transform="translate(3 4)"/><rect x="18" y="18" width="164" height="108" rx="8" fill="#fff" stroke="#9aa7bb" stroke-width="2"/><path d="M18 34h164" stroke="#cfd8e6" stroke-width="1.5"/><circle cx="28" cy="26" r="3" fill="#f87171"/><circle cx="38" cy="26" r="3" fill="#fbbf24"/><circle cx="48" cy="26" r="3" fill="#4ade80"/><rect x="62" y="22" width="100" height="8" rx="4" fill="#edf2f9"/><rect x="26" y="40" width="148" height="44" rx="4" fill="#bfe0f5"/><path d="M32 80V50h136v30z" fill="#d9b98c"/><path d="M32 50h136" stroke="#b89566" stroke-width="2"/><path d="M32 63h136" stroke="#b89566" stroke-width="2"/>'+ar+'<rect x="26" y="90" width="80" height="7" rx="3" fill="#102345" opacity=".75"/><path d="M26 104h120M26 112h96" stroke="#c6d0de" stroke-width="3.5" stroke-linecap="round"/><rect x="138" y="90" width="36" height="12" rx="6" fill="#1464ed"/>'},
+documentary:function(){return '<rect x="18" y="20" width="164" height="100" rx="10" fill="#101820" opacity=".3" transform="translate(3 4)"/><rect x="18" y="20" width="164" height="100" rx="10" fill="#1c2733" stroke="#0f141a" stroke-width="2"/><rect x="26" y="28" width="148" height="76" rx="4" fill="#f3b562"/><circle cx="148" cy="46" r="9" fill="#fde3a7"/><path d="M26 82q30-18 60-6t50-4 38 6v26H26z" fill="#d9893f"/><path d="M26 92q40-12 80-2t68-4v18H26z" fill="#c0702d"/><g fill="#5a3416"><ellipse cx="70" cy="76" rx="13" ry="6"/><path d="M62 72q4-12 10-4t8 2z"/><path d="M82 74q6-2 6-12h4q0 12-6 16z"/><rect x="87" y="58" width="9" height="5" rx="2"/><path d="M60 80v12M65 80v12M75 80v12M80 80v12" stroke="#5a3416" stroke-width="2.4"/></g><circle cx="100" cy="64" r="15" fill="rgba(255,255,255,.88)"/><path d="M95 56v16l13-8z" fill="#1c2733"/><rect x="26" y="110" width="148" height="4" rx="2" fill="#4a5664"/><rect x="26" y="110" width="58" height="4" rx="2" fill="#ef4444"/><circle cx="84" cy="112" r="4" fill="#fff"/>'},
+map2020:function(){
+  // real map crop: lon 24..56, lat 24..46 -> ancient coords x=(lon+20)*8, y=(55-lat)*8
+  var sx=function(lon){return (lon+20)*8},sy=function(lat){return (55-lat)*8};
+  var A=[sx(28.04),sy(38.49)],N=[sx(43.15),sy(36.36)],S=[sx(48.25),sy(32.19)];
+  return '<rect x="14" y="14" width="172" height="114" rx="3" fill="#7b6a45" opacity=".3" transform="translate(3 4)"/><rect x="14" y="14" width="172" height="114" rx="3" fill="#f5ecd7" stroke="#c9b48a" stroke-width="2"/>'+
+  '<svg x="22" y="20" width="156" height="102" viewBox="352 72 256 168" preserveAspectRatio="xMidYMid slice"><rect x="352" y="72" width="256" height="168" fill="#bcd8e8"/><use href="#mapLand" fill="#e6d3a6" stroke="#b79e6c" stroke-width="1"/><use href="#mapRivers" fill="none" stroke="#3a86c4" stroke-width="1.6"/>'+
+  '<g class="route"><path d="M'+f(A[0])+' '+f(A[1])+'Q'+f(450)+' '+f(120)+' '+f(N[0])+' '+f(N[1])+'Q'+f(530)+' '+f(160)+' '+f(S[0])+' '+f(S[1])+'" fill="none" stroke="#b42318" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="'+f(A[0])+'" cy="'+f(A[1])+'" r="5.5" fill="#102345" stroke="#fff" stroke-width="2"/><circle cx="'+f(S[0])+'" cy="'+f(S[1])+'" r="5.5" fill="#102345" stroke="#fff" stroke-width="2"/></g></svg>'+
+  '<rect x="22" y="20" width="156" height="102" fill="none" stroke="#8b7650" stroke-width="1.5"/><path d="M100 14v114" stroke="#d9c7a0" stroke-width="1" opacity=".7"/><g transform="translate(160 104)"><circle r="11" fill="#f5ecd7" stroke="#8b7650"/><path d="M0-9l3 9-3 9-3-9z" fill="#8b7650"/><path d="M0-9l3 9h-6z" fill="#b42318"/></g><rect x="28" y="104" width="38" height="13" rx="2" fill="#f5ecd7" stroke="#8b7650"/><path d="M32 110.5h10" stroke="#b42318" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M46 110.5h16" stroke="#8b7650" stroke-width="1.5"/>'},
+model:function(){var b='',r=rng(4);
+  function cube(x,y,w,h){var d=w*.5;return '<path d="M'+x+' '+y+'l'+w+' '+(-d*.5)+'l'+w+' '+(d*.5)+'l'+(-w)+' '+(d*.5)+'z" fill="#e9cf9f"/><path d="M'+x+' '+y+'l'+w+' '+(d*.5)+'v'+h+'l'+(-w)+' '+(-d*.5)+'z" fill="#b98a52"/><path d="M'+(x+w)+' '+(y+d*.5)+'l'+w+' '+(-d*.5)+'v'+h+'l'+(-w)+' '+(d*.5)+'z" fill="#a1733f"/>'}
+  var cells=[[0,0],[1,0],[3,0],[0,1],[2,1],[3,1],[0,2],[1,2],[3,2],[1,3],[2,3],[3,3]];
+  cells.sort(function(a,b){return (a[0]+a[1])-(b[0]+b[1])});cells.forEach(function(c){var x=87+(c[0]-c[1])*15,y=60+(c[0]+c[1])*7.5;b+=cube(x,y,13,6+r()*7)});
+  return '<path d="M30 92L100 128L170 92L100 58Z" fill="#30415e" opacity=".2" transform="translate(2 6)"/><path d="M30 86L100 120V132L30 96Z" fill="#46413a"/><path d="M170 86L100 120V132L170 96Z" fill="#2d2925"/><path d="M30 86L100 52L170 86L100 120Z" fill="#d6c094"/><path d="M86 81L100 74L114 81L100 88Z" fill="#5aa1d6" stroke="#8a6a3d"/>'+b+'<path d="M56 105l26 13v6l-26-13z" fill="#f5f0e4" stroke="#8b7650" stroke-width=".8"/><path d="M30 86V30L100 8L170 30V86" fill="none" stroke="#9fc3dc" stroke-width="1.5" opacity=".7"/><path d="M100 8V52" stroke="#9fc3dc" stroke-width="1" opacity=".5"/>'}
+};
+function artSVG(id,cls){return '<svg viewBox="0 0 200 140" '+(cls||'')+' aria-hidden="true" focusable="false">'+ART[id]()+'</svg>'}
+
+/* ================= DATA ================= */
+var TOPICS={meso:'Sumer',money:'Lydian coins',farm:'Egyptian farming',rome:'Roman soldiers’ lives',writing:'Egyptian writing',china:'Shang China',indus:'Indus cities',silk:'the Silk Road',persia:'the Royal Road'};
+var SRC=[
+ {id:'tablet',k:'p',t:'meso',name:'Clay tablet from Sumer',desc:'A clay tablet pressed with wedge-shaped writing called cuneiform. About 4,000 years old.',why:'A scribe pressed these marks into wet clay at the time, in Sumer. Many tablets like this are records of grain, animals and trade.',good:['Made at the time by someone who was there','Real records of everyday business'],watch:['Only experts can read cuneiform','Shows only what scribes chose to write']},
+ {id:'coin',k:'p',t:'money',name:'Lydian coin',desc:'A small coin from Lydia, stamped with a lion’s head. Made about 600 BCE from electrum (gold mixed with silver).',why:'Objects count too, not just writing! People made and used this coin at the time. Lydia made some of the first coins.',good:['A real object people used to pay','Shows Lydia’s metal skills and art'],watch:['It cannot tell its story in words','We must guess how people used it']},
+ {id:'tomb',k:'p',t:'farm',name:'Egyptian tomb painting',desc:'A painting on an Egyptian tomb wall. It shows farmers cutting grain beside the Nile.',why:'Egyptian painters made it at the time. It shows how Egyptians themselves pictured farming.',good:['Shows farm work and tools from the time','Made by Egyptians themselves'],watch:['One point of view: made for a rich person’s tomb','Shows a perfect scene, maybe not real life']},
+ {id:'letter',k:'p',t:'rome',name:'Roman soldier’s letter',desc:'A thin wooden tablet with an ink letter, from a Roman fort in Britain called Vindolanda. Written about 100 CE.',why:'A real person at the fort wrote it at the time. One Vindolanda letter tells a soldier that socks and underpants were sent to him!',good:['Everyday life in people’s own words','Small details that books often skip'],watch:['Hard to read, and pieces are missing','One person’s view of one fort']},
+ {id:'rosetta',k:'p',t:'writing',name:'The Rosetta Stone',desc:'A stone with the same message carved in three kinds of writing. Carved in 196 BCE, found in 1799.',why:'It was carved in ancient Egypt in 196 BCE. Much later, it helped people learn to read hieroglyphs.',good:['An official message from the time','Same words in 3 scripts: a code-breaking key'],watch:['It praises the king, so it is one-sided','The top part is broken off']},
+ {id:'oracle',k:'p',t:'china',name:'Shang oracle bone',desc:'An ox bone carved with questions for the king. Heat made cracks that were read as answers. Over 3,000 years old.',why:'Shang fortune-tellers carved it at the time. Oracle bones are the earliest Chinese writing we have.',good:['The earliest Chinese writing we have','Shows the king’s worries: rain, harvests, war'],watch:['Short, very old writing','About the king, not ordinary people']},
+ {id:'seal',k:'p',t:'indus',name:'Indus Valley seal',desc:'A small stone seal carved with an animal and a few signs. About 4,000 years old.',why:'Someone in an Indus city carved it at the time. Traders may have pressed seals into clay to mark goods.',good:['A real object from an Indus city','Shows their art and their writing'],watch:['No one can read the Indus script yet!','We can only guess what the signs mean']},
+ {id:'textbook',k:'s',t:'farm',name:'Textbook chapter',desc:'A chapter in a school textbook about farming in ancient Egypt, written a few years ago.',why:'A writer made it thousands of years later, by studying primary sources like tomb paintings.',good:['Explains clearly, in words you can read','Puts many sources together and compares them'],watch:['Made long after the events','Can have mistakes or leave things out']},
+ {id:'website',k:'s',t:'rome',name:'Museum website',desc:'A museum website about life in ancient Rome, with photos of objects in its collection.',why:'The museum made it recently to explain Rome. The objects in the photos are primary, but the website about them is secondary.',good:['Photos of many real objects in one place','Experts explain what they mean'],watch:['Made today, not in Roman times','The museum picks which stories to tell']},
+ {id:'documentary',k:'s',t:'silk',name:'Silk Road documentary',desc:'A documentary film about the Silk Road, with a narrator, maps and actors.',why:'A film crew made it long after the Silk Road was busy. Actors and narrators retell the past.',good:['Makes the past easy to picture','Covers the whole route in one show'],watch:['Actors and scenes are best guesses','May skip things to tell a good story']},
+ {id:'map2020',k:'s',t:'persia',name:'Royal Road map (2020)',desc:'A map of the Persian Royal Road, drawn by a historian in 2020.',why:'Tricky! The road is ancient, but this map was drawn in 2020 by someone studying it.',good:['Shows the whole route clearly','Based on lots of research'],watch:['Made about 2,500 years after the road','Parts of the exact route are best guesses']},
+ {id:'model',k:'s',t:'indus',name:'Model of Mohenjo-daro',desc:'A model of the Indus city of Mohenjo-daro, built for a museum.',why:'Tricky! It looks old, but museum makers built it recently, using what archaeologists found.',good:['See the whole city at once','Based on real digs'],watch:['Some parts are a best guess','The builders chose what to show']}
+];
+var byId={};SRC.forEach(function(s){byId[s.id]=s});
+
+var EXP={
+ hist:{name:'Historian',def:'Studies the past mostly through written records, like letters and laws.',short:'written records',icon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h15a3 3 0 0 1 0 6h-2v14a3 3 0 0 1-3 3H7a3 3 0 0 1 0-6h2z"/><path d="M9 22v3M13 11h5M13 15h5M13 19h4"/></svg>'},
+ arch:{name:'Archaeologist',def:'Digs up and studies objects and places people left behind.',short:'objects and places left behind',icon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l9 9-8 3-4-4z"/><path d="M15 14L6 23"/><path d="M4 25l3-3 3 3-3 3z" fill="currentColor"/><path d="M3 29h12" opacity=".6"/></svg>'},
+ anth:{name:'Anthropologist',def:'Studies people and cultures: how they live and what they believe.',short:'people, cultures, beliefs',icon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="4"/><path d="M4 26c.5-5 3.4-8 7-8s6.5 3 7 8"/><circle cx="22" cy="12" r="3.2"/><path d="M20 19c4-.6 7 2 8 7"/></svg>'},
+ geo:{name:'Geographer',def:'Studies places, land, water and climate, and how people use them.',short:'land, water, climate',icon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c-4 4-4 18 0 22M16 5c4 4 4 18 0 22M7 10h18M7 22h18"/></svg>'}
+};
+var EXORDER=['hist','arch','anth','geo'];
+var SCN=[
+ {q:'Digging up broken pottery at the city of Ur',ok:{arch:'Archaeologists dig carefully and study objects people left behind, like pots. Ur was a city in Sumer.'}},
+ {q:'Reading the laws King Hammurabi had carved in stone',ok:{hist:'Historians study written records, like laws, to learn how people lived and were ruled.'}},
+ {q:'Finding out why people settled beside the Nile, where floods left rich soil',ok:{geo:'Geographers study land, water and climate, and how they shape where people live.'}},
+ {q:'Learning how families in a culture lived and what they believed',ok:{anth:'Anthropologists study people and cultures: families, customs and beliefs.'}},
+ {q:'Studying old skeletons to learn what people ate and how healthy they were',ok:{arch:'Archaeologists dig up and study remains, including bones.',anth:'Some anthropologists study human bodies and health, in the past and today.'}},
+ {q:'Comparing what ancient Greek writers said about Sparta',ok:{hist:'Historians compare written sources and ask: who wrote this, and can we trust it?'}},
+ {q:'Mapping how the Yellow River’s floods changed farmland',ok:{geo:'Geographers study rivers, floods and land, and make maps of how they change.'}},
+ {q:'Using LiDAR maps made from airplanes to find buildings hidden under a jungle',ok:{arch:'Archaeologists use tools like LiDAR to find old sites before they dig.',geo:'Geographers make and study maps of the land from the air.'}},
+ {q:'Learning what Roman soldiers’ letters tell us about daily life',ok:{hist:'Historians read old letters as written records of the past.',anth:'Anthropologists want to know how people lived day to day, and letters show that.'}},
+ {q:'Comparing how different cultures, past and present, honour people who have died',ok:{anth:'Anthropologists compare customs and beliefs across cultures.'}}
+];
+
+/* ================= STATE / MODES ================= */
+var params=new URLSearchParams(location.search);
+var mode=params.get('mode');if(['sources','experts','newtech'].indexOf(mode)<0)mode='sources';
+var tabs=$$('.tab');
+function setMode(m,focus){mode=m;tabs.forEach(function(t){var on=t.dataset.mode===m;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  ['sources','experts','newtech'].forEach(function(k){$('#m-'+k).hidden=k!==m});
+  try{var u=new URL(location.href);u.searchParams.set('mode',m);history.replaceState(null,'',u)}catch(e){}
+}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){setMode(t.dataset.mode)});
+  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(e.key==='Home')d=-i;if(e.key==='End')d=tabs.length-1-i;if(d){e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];setMode(n.dataset.mode,true)}})});
+
+/* ================= SOURCES: SORT ================= */
+var order=SRC.map(function(s){return s.id});
+// mix: deterministic interleave so primary/secondary alternate unpredictably
+order=['tomb','textbook','coin','map2020','letter','oracle','model','tablet','website','rosetta','documentary','seal'];
+var cur=0,ans={};
+var art=$('#art'),ctext=$('#ctext'),card=$('#card');
+function renderDots(){$('#dots').innerHTML=order.map(function(id,i){var a=ans[id];return '<span class="dot'+(i===cur?' cur':'')+(a?' '+a:'')+(a&&a!==byId[id].k?' x':'')+'"></span>'}).join('');
+  var tr='<div class="lab">Source tray</div>'+order.map(function(id,i){var a=ans[id],s=byId[id];return '<button data-i="'+i+'" class="'+(a?a:'')+(a&&a!==s.k?' x':'')+'" aria-label="'+s.name+(a?(', sorted as '+(a==='p'?'primary':'secondary')+(a===s.k?', correct':', not quite')):', not sorted yet')+'"'+(i===cur?' aria-current="true"':'')+'>'+artSVG(id)+(a?'<span class="st">'+a.toUpperCase()+'</span>':'')+'</button>'}).join('');
+  $('#tray').innerHTML=tr;
+  var n=Object.keys(ans).length,right=order.filter(function(id){return ans[id]===byId[id].k}).length;
+  $('#score').textContent=n===12?(right+' / 12 right'):(n+' / 12 sorted');
+  var cp=0,cs=0;order.forEach(function(id){if(ans[id]==='p')cp++;if(ans[id]==='s')cs++});
+  $('#cnt-p').textContent=cp+' in this bin';$('#cnt-s').textContent=cs+' in this bin';
+}
+function renderCard(anim){var id=order[cur],s=byId[id],a=ans[id];
+  art.innerHTML=(id==='map2020'?'<small class="credit">Map data: Natural Earth</small>':'')+'<span class="tagl">No. '+String(cur+1).padStart(2,'0')+'</span>'+(a?'':'<span class="hint">Drag to a bin</span>')+artSVG(id)+(a?'<span class="stamp '+a+'">'+(a==='p'?'Primary':'Secondary')+'</span>':'');
+  if(!a){ctext.innerHTML='<h2>'+s.name+'</h2><p>'+s.desc+'</p>'}
+  else{var ok=a===s.k,kind=s.k==='p'?'primary':'secondary';
+    var n=Object.keys(ans).length;
+    ctext.innerHTML='<div class="verdict '+(ok?'ok':'no')+'"><span class="mark" aria-hidden="true">'+(ok?'✓':'!')+'</span>'+(ok?'Yes! ':'Not quite. ')+s.name+' is '+kind+'.</div><p>'+s.why+'</p><div class="fbrow">'+(n<12?'<button class="btn" id="go-next">Next source →</button>':'<button class="btn" id="go-cmp">All sorted! Compare two →</button>')+'<button class="btn ghost" id="undo">Change</button></div>'}
+  if(anim&&!reduce){ctext.classList.remove('fade');void ctext.offsetWidth;ctext.classList.add('fade')}
+  renderDots();
+  var gn=$('#go-next');if(gn)gn.onclick=function(){nextUnsorted();card.focus()};
+  var gc=$('#go-cmp');if(gc)gc.onclick=function(){setView('cmp')};
+  var un=$('#undo');if(un)un.onclick=function(){delete ans[id];renderCard(true);card.focus()};
+}
+function go(i){cur=(i+order.length)%order.length;renderCard(true)}
+function nextUnsorted(){for(var k=1;k<=order.length;k++){var j=(cur+k)%order.length;if(!ans[order[j]]){go(j);return}}go(cur+1)}
+function sortAs(k){var id=order[cur];ans[id]=k;renderCard(true);var b=$('#bin-'+k);b.classList.add('over');setTimeout(function(){b.classList.remove('over')},250)}
+$('#bin-p').onclick=function(){sortAs('p')};$('#bin-s').onclick=function(){sortAs('s')};
+$('#prev').onclick=function(){go(cur-1)};$('#next').onclick=function(){go(cur+1)};
+$('#tray').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b){go(+b.dataset.i);card.focus()}});
+$('#tray').addEventListener('keydown',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];if(d){e.preventDefault();var j=Math.max(0,Math.min(11,i+d));var nb=$('#tray button[data-i="'+j+'"]');if(nb)nb.focus()}});
+card.addEventListener('keydown',function(e){if(e.target!==card)return;var k=e.key.toLowerCase();if(k==='p'||k==='1'){e.preventDefault();sortAs('p')}else if(k==='s'||k==='2'){e.preventDefault();sortAs('s')}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('#reset-sort').onclick=function(){ans={};cur=0;setView('sort');renderCard(true)};
+// drag
+(function(){var st=null;
+  art.addEventListener('pointerdown',function(e){if(e.button>0)return;st={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false};});
+  art.addEventListener('pointermove',function(e){if(!st||e.pointerId!==st.id)return;var dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.drag&&Math.hypot(dx,dy)>8){st.drag=true;try{art.setPointerCapture(e.pointerId)}catch(_){}card.classList.add('dragging');card.classList.remove('snap');card.style.pointerEvents='none'}
+    if(st.drag){card.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(dx/40)+'deg) scale(.92)';var el=document.elementFromPoint(e.clientX,e.clientY),bin=el&&el.closest&&el.closest('.bin');$$('.bin').forEach(function(b){b.classList.toggle('over',b===bin)});st.bin=bin}});
+  function end(e){if(!st)return;var was=st.drag,bin=st.bin;st=null;card.style.pointerEvents='';card.classList.remove('dragging');$$('.bin').forEach(function(b){b.classList.remove('over')});
+    if(was){card.classList.add('snap');card.style.transform='';if(bin)sortAs(bin.dataset.k)}}
+  art.addEventListener('pointerup',end);art.addEventListener('pointercancel',end);
+})();
+
+/* ================= SOURCES: COMPARE ================= */
+var cP='tomb',cS='textbook';
+var PRIM=SRC.filter(function(s){return s.k==='p'}),SEC=SRC.filter(function(s){return s.k==='s'});
+function thumbs(list,sel){return list.map(function(s){return '<button class="thumb" data-id="'+s.id+'" aria-pressed="'+(s.id===sel)+'" aria-label="'+s.name+'" title="'+s.name+'">'+artSVG(s.id)+'</button>'}).join('')}
+function colHTML(s){var kind=s.k==='p'?'Primary':'Secondary';return '<div class="kind">'+kind+' source</div><h3>'+s.name+'</h3><div class="cart">'+artSVG(s.id)+(s.id==='map2020'?'<small class="credit">Map data: Natural Earth</small>':'')+'</div><div class="gsec"><div class="sub">Good at</div><ul>'+s.good.map(function(g){return '<li class="g"><i>+</i>'+g+'</li>'}).join('')+'</ul></div><div class="wsec"><div class="sub">Watch out</div><ul>'+s.watch.map(function(g){return '<li class="w"><i>!</i>'+g+'</li>'}).join('')+'</ul></div>'}
+var PAIRS=[['tomb','textbook'],['letter','website'],['seal','model']];
+function renderCmp(){$('#pick-p').innerHTML=thumbs(PRIM,cP);$('#pick-s').innerHTML=thumbs(SEC,cS);
+  var p=byId[cP],s=byId[cS],m=$('#match');
+  if(p.t===s.t)m.innerHTML='<b>Same topic: '+TOPICS[p.t]+'.</b><span class="more"> The primary is close to the event. The secondary explains it later.</span>';
+  else{var sug=PAIRS.filter(function(x){return x[0]===cP||x[1]===cS})[0]||PAIRS[0];m.innerHTML='These are about different topics ('+TOPICS[p.t]+' and '+TOPICS[s.t]+'). For a fair match, try <button data-pair="'+sug.join(',')+'">'+byId[sug[0]].name+' + '+byId[sug[1]].name+'</button>.'}
+  $('#col-p').innerHTML=colHTML(p);$('#col-s').innerHTML=colHTML(s)}
+function pickNav(e){var b=e.target.closest('.thumb');if(!b)return;var row=$$('.thumb',b.parentNode),i=row.indexOf(b),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();row[(i+d+row.length)%row.length].focus()}}
+$('#pick-p').addEventListener('click',function(e){var b=e.target.closest('.thumb');if(b){cP=b.dataset.id;renderCmp();$('#pick-p .thumb[data-id="'+cP+'"]').focus()}});
+$('#pick-s').addEventListener('click',function(e){var b=e.target.closest('.thumb');if(b){cS=b.dataset.id;renderCmp();$('#pick-s .thumb[data-id="'+cS+'"]').focus()}});
+$('#pick-p').addEventListener('keydown',pickNav);$('#pick-s').addEventListener('keydown',pickNav);
+$('#match').addEventListener('click',function(e){var b=e.target.closest('button[data-pair]');if(b){var pr=b.dataset.pair.split(',');cP=pr[0];cS=pr[1];renderCmp()}});
+function setView(v){$('#v-sort').setAttribute('aria-pressed',v==='sort');$('#v-cmp').setAttribute('aria-pressed',v==='cmp');$('#sortview').hidden=v!=='sort';$('#cmpview').hidden=v!=='cmp';$('#sortview').style.display=v==='sort'?'':'none';if(v==='cmp')renderCmp()}
+$('#gw-g').onclick=function(){$('#cols').className='cols show-g';this.setAttribute('aria-pressed','true');$('#gw-w').setAttribute('aria-pressed','false')};$('#gw-w').onclick=function(){$('#cols').className='cols show-w';this.setAttribute('aria-pressed','true');$('#gw-g').setAttribute('aria-pressed','false')};
+$('#v-sort').onclick=function(){setView('sort')};$('#v-cmp').onclick=function(){setView('cmp')};
+
+/* ================= EXPERTS ================= */
+var ei=0,picks={};
+$('#experts').innerHTML=EXORDER.map(function(k){var x=EXP[k];return '<button class="expert" data-k="'+k+'"><span class="ei" aria-hidden="true">'+x.icon+'</span><b>'+x.name+'</b><span>'+x.def+'</span></button>'}).join('');
+function renderEx(showAns){var s=SCN[ei],p=picks[ei],keys=Object.keys(s.ok);
+  $('#ex-num').textContent='Case '+(ei+1)+' of '+SCN.length;$('#ex-q').textContent=s.q;
+  $$('.expert').forEach(function(b){var k=b.dataset.k;b.classList.remove('right','wrong','also');b.setAttribute('aria-pressed',p===k);
+    if(p&&s.ok[p]){if(k===p)b.classList.add('right');else if(s.ok[k])b.classList.add('also')}
+    else if(p){if(k===p)b.classList.add('wrong');if(showAns&&s.ok[k])b.classList.add('right')}});
+  var fb=$('#exfb');
+  if(!p){fb.innerHTML='<p class="idle wideonly">Think: is this about <b>written records</b>, <b>objects in the ground</b>, <b>how people live</b>, or <b>land and climate</b>?</p><div class="gloss narrowonly">'+EXORDER.map(function(k){return '<div><b>'+art_(EXP[k].name).replace(/ \w+$/," ")+'<span class="en">'+EXP[k].name.toLowerCase()+'</span></b> '+EXP[k].def.charAt(0).toLowerCase()+EXP[k].def.slice(1)+'</div>'}).join('')+'</div>'+(keys.length>1?'<p class="idle">Hint: more than one expert could fit this one.</p>':'')}
+  else if(s.ok[p]){var others=keys.filter(function(k){return k!==p});
+    fb.innerHTML='<div class="verdict ok"><span class="mark" aria-hidden="true">✓</span>Yes, '+art_(EXP[p].name).toLowerCase()+'!</div><p>'+s.ok[p]+'</p>'+others.map(function(k){return '<p><b>'+art_(EXP[k].name)+' works too.</b> '+s.ok[k]+'</p>'}).join('')+navBtn()}
+  else{fb.innerHTML='<div class="verdict no"><span class="mark" aria-hidden="true">!</span>Not the best fit.</div><p>'+art_(EXP[p].name)+' '+EXP[p].def.charAt(0).toLowerCase()+EXP[p].def.slice(1)+' Try another one, or '+(showAns?'':'<button class="btn ghost" id="show-ans" style="min-height:36px">show the answer</button>')+'</p>'+(showAns?keys.map(function(k){return '<p><b>Answer: '+EXP[k].name+'.</b> '+s.ok[k]+'</p>'}).join('')+navBtn():'')}
+  var sa=$('#show-ans');if(sa)sa.onclick=function(){renderEx(true);var n=$('#ex-go');if(n)n.focus()};
+  var g=$('#ex-go');if(g)g.onclick=function(){exGo(ei+1);$('.expert').focus()};
+}
+function art_(n){return /^[AEIOU]/.test(n)?'An '+n.toLowerCase():'A '+n.toLowerCase()}
+function navBtn(){return '<div class="fbrow"><button class="btn" id="ex-go">'+(ei<SCN.length-1?'Next case →':'Start again ↺')+'</button></div>'}
+function exGo(i){ei=(i+SCN.length)%SCN.length;renderEx()}
+$('#experts').addEventListener('click',function(e){var b=e.target.closest('.expert');if(!b)return;picks[ei]=b.dataset.k;renderEx()});
+$('#experts').addEventListener('keydown',function(e){var b=e.target.closest('.expert');if(!b)return;var all=$$('.expert'),i=all.indexOf(b),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();all[(i+d+4)%4].focus()}});
+$('#ex-prev').onclick=function(){exGo(ei-1)};$('#ex-next').onclick=function(){exGo(ei+1)};
+
+/* ================= NEW TECH ================= */
+var CASES=[
+ {id:'rosetta',label:'Rosetta',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 6l3-3h9l1 2v16H5V8z"/><path d="M8 10h8M8 14h8M8 18h6"/></svg>'},
+ {id:'carbon',label:'Carbon',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>'},
+ {id:'lidar',label:'LiDAR',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h7l2-2h3l-2 2h5"/><path d="M8 7l-4 13M11 7l1 13M14 7l5 13" stroke-dasharray="2 2"/></svg>'},
+ {id:'army',label:'Army',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M7 21v-8l2-3h6l2 3v8"/><path d="M10 21v-5h4v5"/></svg>'},
+ {id:'next',label:'Next?',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></svg>'}
+];
+var TXT={
+ rosetta:{b:'<p>For more than 1,000 years, no one could read hieroglyphs. Temple walls and scrolls were full of words nobody understood. People could only guess.</p><p class="how">Hieroglyphs = Egyptian picture-writing, used from about 3200 BCE.</p>',
+          a:'<p>The stone has <b>one message in three scripts</b>: hieroglyphs, Demotic (everyday Egyptian writing) and Greek. Scholars could read the Greek. In <b>1822</b>, Jean-François Champollion used it, and royal names in ovals called <b>cartouches</b>, to crack hieroglyphs.</p><p class="how">Now we can read Egypt’s records in its own words.</p>'},
+ carbon:{b:'<p>Archaeologists could tell which things were <b>older</b>, because deeper soil layers are usually older. But they could not tell <b>how many years</b> old something was.</p><p class="how">Tap <b>After</b> to try the carbon clock.</p>',
+         a:'<p>Living things take in carbon, including a tiny bit of a special kind called <b style="white-space:nowrap">carbon-14</b>. After they die, it slowly disappears: <b>about half is gone every 5,730 years</b>. Scientists measure what is left to find the age.</p><p class="how">Works for once-living things like wood, seeds, bone and cloth. Not for stone or metal. Invented by Willard Libby around 1950.</p>'},
+ lidar:{b:'<p>In northern Guatemala, thick jungle hid everything. From an airplane you saw only treetops. Finding ruins meant cutting through the forest on foot, one small area at a time.</p><p class="how">Drag across the picture to scan.</p>',
+        a:'<p>In <b>2018</b>, airplanes scanned the jungle with <b>LiDAR</b> (lasers fired from an airplane). Some beams slip between the leaves and bounce off the ground, so computers can draw the land with the trees removed. Researchers found <b>more than 60,000</b> hidden Maya houses, pyramids, raised roads and farm fields.</p><p class="how">Maya cities were bigger than anyone thought.</p>'},
+ army:{b:'<p>In <b>1974</b>, farmers near Xi’an, China, were digging a well in their field. Nobody knew what was under the ground.</p><p class="how">Drag the slider to dig deeper.</p>',
+       a:'<p>The farmers found pieces of clay figures. Archaeologists then uncovered pits with about <b>8,000 life-size clay soldiers</b> (an estimate), plus horses and chariots. They guard the tomb of <b>Qin Shi Huang</b>, China’s first emperor (died 210 BCE).</p><p class="how">They were once painted in bright colours. Much of the site is still not dug up.</p>'}
+};
+var IDEAS=[
+ {t:'Better DNA tests',d:'Tiny bits of DNA in old bones can show where people came from and who they were related to.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6"/><path d="M17 3c0 6-10 6-10 12s10 3 10 6"/><path d="M8 7h8M8 17h8M10 12h4"/></svg>'},
+ {t:'Computers reading burned scrolls',d:'In 2023–2024, researchers used computers to read parts of burned scrolls from Herculaneum (buried by Vesuvius in 79 CE) without unrolling them.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>'},
+ {t:'Seeing inside without digging',d:'In 2017, scientists used tiny particles from space (muons) to find a hidden empty space inside the Great Pyramid.',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M10 13h4" stroke-width="2.6"/><path d="M5 2l3 6M12 1v5M19 2l-3 6" stroke-dasharray="1.5 2"/></svg>'}
+];
+$('#idea-list').innerHTML=IDEAS.map(function(x){return '<div class="idea"><span class="ii" aria-hidden="true">'+x.i+'</span><b>'+x.t+'</b><span>'+x.d+'</span></div>'}).join('');
+var chips=$('#chips');chips.innerHTML=CASES.map(function(c){return '<button class="chip" role="tab" data-c="'+c.id+'" aria-controls="case-'+c.id+'"><span aria-hidden="true">'+c.icon+'</span>'+c.label+'</button>'}).join('');
+var curCase='rosetta',ba={rosetta:'b',carbon:'b',lidar:'b',army:'b'};
+function setCase(id,focus){curCase=id;$$('.chip').forEach(function(b){var on=b.dataset.c===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});CASES.forEach(function(c){$('#case-'+c.id).hidden=c.id!==id});if(TXT[id])renderBA(id)}
+chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)setCase(b.dataset.c)});
+chips.addEventListener('keydown',function(e){var all=$$('.chip'),i=all.indexOf(e.target),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(i>=0&&d){e.preventDefault();setCase(all[(i+d+all.length)%all.length].dataset.c,true)}});
+$$('.case .ba').forEach(function(g){var id=g.closest('.case').id.slice(5);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ba[id]=b.dataset.ba;renderBA(id,true)})});
+function renderBA(id,fromToggle){var c=$('#case-'+id),v=ba[id];$$('.ba button',c).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ba===v)});$('.txt',c).innerHTML=TXT[id][v];
+  if(id==='rosetta')drawRosetta();if(id==='carbon')drawCarbon();
+  if(fromToggle){if(id==='lidar')setLidar(v==='a'?100:0,true);if(id==='army')setDig(v==='a'?100:0,true)}}
+
+/* Rosetta scene */
+function drawRosetta(){var a=ba.rosetta==='a',r=rng(21),h='',d='',g='';
+  for(var row=0;row<4;row++){var y=46+row*16;for(var x=110;x<290;x+=15+r()*5){var t=r();if(t<.22)h+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="3.5"/>';else if(t<.44)h+='<path d="M'+f(x-5)+' '+f(y+5)+'h10M'+f(x)+' '+f(y+5)+'v-10"/>';else if(t<.66)h+='<path d="M'+f(x-6)+' '+f(y)+'l3-3 3 3 3-3 3 3"/>';else h+='<path d="M'+f(x-4)+' '+f(y+5)+'q0-11 8-10q-4 5 3 10z"/>'}}
+  for(var l=0;l<4;l++){var yy=122+l*12;d+='M100 '+yy;for(var k=0;k<16;k++)d+='q6 '+f(-5*r())+' 12 0'}
+  for(var m=0;m<4;m++){var y3=182+m*11;for(var x3=100;x3<296;x3+=7+r()*3)g+='M'+f(x3)+' '+f(y3)+'v'+f(-5-r()*3)}
+  var q=a?'':'<g font-family="Manrope,sans-serif" font-weight="800" font-size="22" fill="#fbbf24"><text x="130" y="62">?</text><text x="200" y="82">?</text><text x="260" y="58">?</text></g>';
+  var hl=a?'<rect x="226" y="60" width="62" height="22" rx="11" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="222" y="168" width="70" height="18" rx="4" fill="none" stroke="#fbbf24" stroke-width="3"/><path d="M257 84V166" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4"/>':'';
+  var lab=function(y,t,on){return '<g><rect x="304" y="'+(y-12)+'" width="88" height="22" rx="11" fill="'+(on?'#0f766e':'#e9d8b4')+'"/><text x="348" y="'+(y+3)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="700" fill="'+(on?'#fff':'#5b3d0c')+'">'+t+'</text></g>'};
+  $('#sc-rosetta').innerHTML='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Rosetta Stone with three bands of writing: hieroglyphs on top, Demotic in the middle, Greek at the bottom.'+(a?' A royal name in a cartouche is linked to the same name in the Greek.':' Question marks over the hieroglyphs.')+'"><rect width="400" height="240" style="fill:var(--mat)"/><path d="M98 34L130 12H284L298 30V228H88V58Z" fill="#000" opacity=".2" transform="translate(4 5)"/><path d="M98 34L130 12H284L298 30V228H88V58Z" fill="#3e4650" stroke="#262b31" stroke-width="2"/><path d="M92 106H296M92 166H296" stroke="#5a636e" stroke-width="1.5"/><g stroke="#d7dde3" stroke-width="2" fill="none" stroke-linecap="round" opacity="'+(a?1:.75)+'">'+h+'<path d="'+d+'"/><path d="'+g+'"/></g>'+q+hl+lab(70,'Hieroglyphs',a)+lab(138,'Demotic',a)+lab(196,'Greek',true)+(a?'':'<text x="348" y="222" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" style="fill:var(--muted)">only this was readable</text>')+'</svg>'}
+
+/* Carbon scene */
+var age=5730;
+function drawCarbon(){var el=$('#sc-carbon');
+  if(ba.carbon==='b'){var lay=[['#c9a873',''],['#b88f56',''],['#a17744',''],['#8a6236',''],['#734f2b','']];
+    var s='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Soil layers: deeper layers are usually older."><rect width="400" height="240" fill="#cfe6f3"/><rect y="30" width="400" height="10" fill="#6b9a4a"/>';
+    lay.forEach(function(c,i){var y=40+i*40;s+='<path d="M0 '+y+'Q100 '+(y+6)+' 200 '+(y+2)+'T400 '+(y+4)+'V'+(y+44)+'H0Z" fill="'+c[0]+'"/>'});
+    s+='<g fill="#f2ead8" stroke="#5a4020" stroke-width="1.5"><path d="M70 66l14-4 4 10-14 4z"/><circle cx="250" cy="104" r="7"/><path d="M150 148h26l-4 10h-18z"/><path d="M300 186l20 6-6 8-18-4z"/></g>';
+    s+='<g font-family="DM Sans,sans-serif" font-weight="700" font-size="13"><rect x="296" y="46" width="94" height="24" rx="12" fill="#fff" opacity=".9"/><text x="343" y="62" text-anchor="middle" fill="#102345">newer</text><rect x="296" y="200" width="94" height="24" rx="12" fill="#fff" opacity=".9"/><text x="343" y="216" text-anchor="middle" fill="#102345">older</text></g><path d="M343 74V196" stroke="#fff" stroke-width="3"/><path d="M336 188l7 10 7-10" fill="none" stroke="#fff" stroke-width="3"/><g font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#fff"><text x="96" y="70">?</text><text x="262" y="110">?</text><text x="182" y="160">?</text></g></svg>';
+    el.innerHTML=s;return}
+  if(!$('#c-age',el)){el.innerHTML='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="400" height="240" style="fill:var(--mat)"/><g id="c-dots"></g><g transform="translate(46 36)"><path d="M0 70q-6-40 26-64 20 26 10 56-14 26-36 8z" fill="#c6913d" stroke="#7a5320" stroke-width="2"/><path d="M4 70Q16 40 26 8" stroke="#7a5320" stroke-width="2" fill="none"/></g><text id="c-pct" x="70" y="146" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="30" style="fill:var(--teal)"></text><text x="70" y="164" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="700" style="fill:var(--muted)">carbon-14 left</text><text x="70" y="24" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="700" style="fill:var(--muted)">a seed</text></svg><div class="ctl"><label for="c-age" id="c-lab" style="white-space:nowrap"></label><input id="c-age" type="range" min="0" max="50000" step="10" value="'+age+'"></div>';
+    $('#c-age').addEventListener('input',function(){age=+this.value;updCarbon()})}
+  updCarbon()}
+function updCarbon(){var left=Math.pow(.5,age/5730),n=Math.round(left*100),s='';
+  for(var i=0;i<100;i++){var c=i%10,r=Math.floor(i/10),x=170+c*21,y=18+r*15;var on=i<n;s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" style="'+(on?'fill:var(--teal);stroke:none':'fill:none;stroke:var(--line)')+'" stroke-width="1.5"/>'}
+  $('#c-dots').innerHTML=s;var pct=left*100;$('#c-pct').textContent=(pct>=10?Math.round(pct):pct>=1?pct.toFixed(1):pct.toFixed(2))+'%';
+  $('#c-lab').textContent='Died '+(age===0?'today':'about '+age.toLocaleString('en-CA')+' years ago');
+  $('#c-age').setAttribute('aria-valuetext','Died about '+age+' years ago. About '+Math.round(pct*10)/10+' percent of its carbon-14 is left.')}
+
+/* LiDAR scene */
+(function(){var r=rng(33),can='',grd='';
+  // ground (bare earth, LiDAR-style hillshade)
+  grd+='<rect width="400" height="240" fill="#d9ddd2"/><path d="M0 170Q80 140 160 160T400 150V240H0Z" fill="#c7ccbf"/><path d="M0 60Q120 40 220 70T400 50" stroke="#bfc5b6" stroke-width="10" fill="none"/>';
+  for(var t=0;t<6;t++)grd+='<path d="M'+(20+t*6)+' '+(185+t*8)+'Q120 '+(170+t*8)+' 180 '+(190+t*8)+'" stroke="#aab19f" stroke-width="2" fill="none"/>';
+  grd+='<path d="M40 120L360 96" stroke="#eef0e8" stroke-width="9" stroke-linecap="round"/><path d="M40 120L360 96" stroke="#b7bdaa" stroke-width="1.5" stroke-dasharray="4 5"/>';
+  grd+='<path d="M210 140L280 50L350 140Z" fill="#000" opacity="0"/>';
+  // pyramid stepped
+  [[160,130,120,16],[170,114,100,16],[180,98,80,16],[190,82,60,16],[202,66,36,16]].forEach(function(p,i){grd+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+['#a3a998','#b3b9a8','#c3c8b8','#d3d7c9','#e3e6db'][i]+'" stroke="#8b9180" stroke-width="1"/>'});
+  grd+='<rect x="60" y="134" width="70" height="30" fill="#b8bead" stroke="#8b9180"/><rect x="300" y="128" width="64" height="26" fill="#b8bead" stroke="#8b9180"/>';
+  for(var i=0;i<26;i++){var x=20+r()*360,y=24+r()*200;if(x>150&&x<290&&y>60&&y<150)continue;grd+='<ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(5+r()*5)+'" ry="'+f(3+r()*3)+'" fill="#a9af9c" stroke="#8b9180" stroke-width=".8"/>'}
+  var greens=['#1f5f35','#2a7240','#348a4b','#225c33','#3f9a55','#2d6a3a'];
+  can+='<rect width="400" height="240" fill="#1d4f2d"/>';
+  for(var j=0;j<190;j++){can+='<circle cx="'+f(r()*420-10)+'" cy="'+f(r()*260-10)+'" r="'+f(12+r()*16)+'" fill="'+greens[Math.floor(r()*greens.length)]+'"/>'}
+  for(var k=0;k<70;k++){can+='<circle cx="'+f(r()*400)+'" cy="'+f(r()*240)+'" r="'+f(4+r()*6)+'" fill="#4fb066" opacity=".55"/>'}
+  $('#sc-lidar').innerHTML='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="lclip"><rect id="lrect" x="0" y="0" width="400" height="240"/></clipPath></defs>'+grd+'<g clip-path="url(#lclip)">'+can+'</g><g id="lline"><path d="M0 0V240" stroke="#fff" stroke-width="3"/><circle cy="120" r="15" fill="#fff" stroke="#0f766e" stroke-width="3"/><path d="M-5 114l-6 6 6 6M5 114l6 6-6 6" stroke="#0f766e" stroke-width="2.5" fill="none"/></g><g font-family="DM Sans,sans-serif" font-weight="700" font-size="12"><rect x="8" y="8" width="84" height="22" rx="11" fill="#fff" opacity=".9"/><text x="50" y="23" text-anchor="middle" fill="#102345">jungle view</text><rect x="304" y="8" width="88" height="22" rx="11" fill="#fff" opacity=".9"/><text x="348" y="23" text-anchor="middle" fill="#102345">LiDAR view</text></g></svg><input class="swipe" id="lrange" type="range" min="0" max="100" value="100" aria-label="Scan with LiDAR: move to remove the trees">';
+  $('#lrange').addEventListener('input',function(){setLidar(+this.value)});
+})();
+function setLidar(v,silent){ // v = % of canopy shown from left
+  var w=v*4;$('#lrect').setAttribute('width',w);$('#lline').setAttribute('transform','translate('+w+' 0)');$('#lrange').value=v;
+  $('#lrange').setAttribute('aria-valuetext',v>=99?'All jungle':v<=1?'All LiDAR: buildings revealed':Math.round(100-v)+' percent scanned');
+  if(!silent){var nb=v<50?'a':'b';if(nb!==ba.lidar){ba.lidar=nb;renderBA('lidar')}}}
+
+/* Terracotta scene */
+(function(){var sold='';
+  for(var row=0;row<3;row++)for(var c=0;c<9;c++){var x=70+c*32+(row%2)*8,y=114+row*23;sold+='<g transform="translate('+x+' '+y+')"><rect x="-6" y="-2" width="12" height="16" rx="3" fill="#a9785a"/><circle cy="-7" r="5.5" fill="#b88a6a"/><path d="M-5-11h10l-2-3h-6z" fill="#7d5640"/><rect x="-5" y="14" width="4" height="8" fill="#8e6247"/><rect x="1" y="14" width="4" height="8" fill="#8e6247"/></g>'}
+  var s='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="dclip"><rect id="drect" x="0" y="70" width="400" height="170"/></clipPath></defs>'+
+  '<rect width="400" height="70" fill="#cfe6f3"/><circle cx="350" cy="28" r="14" fill="#fde68a"/>'+
+  '<rect y="62" width="400" height="10" fill="#7aa35a"/>'+
+  '<rect y="70" width="400" height="170" fill="#9c7a52"/><rect x="40" y="96" width="330" height="100" fill="#7d5d3c"/><path d="M40 96h330" stroke="#5e4428" stroke-width="2"/>'+
+  '<g>'+sold+'</g>'+
+  '<g clip-path="url(#dclip)"><rect y="70" width="400" height="170" fill="#b8925f"/><path d="M0 110Q100 104 200 112T400 106M0 160Q120 152 220 162T400 156M0 200Q100 196 200 204T400 198" stroke="#a5804f" stroke-width="3" fill="none"/><g fill="#a07a4c">'+[[30,90],[120,130],[210,96],[300,140],[80,186],[260,190],[350,214]].map(function(p){return '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="6" ry="3.5"/>'}).join('')+'</g></g>'+
+  '<rect x="52" y="70" width="14" height="40" fill="#4a3620"/><path d="M48 70h22" stroke="#4a3620" stroke-width="3"/><path d="M45 52l14-6 14 6" stroke="#6b4a26" stroke-width="3" fill="none"/>'+
+  '<g transform="translate(96 46)"><circle r="5" fill="#7d5640"/><path d="M-4 5h8l2 12h-12z" fill="#3b82c4"/><path d="M4 8l10 6" stroke="#7d5640" stroke-width="3"/><path d="M14 14v8" stroke="#5e4428" stroke-width="2"/></g>'+
+  '<g transform="translate(120 48)"><circle r="5" fill="#7d5640"/><path d="M-4 5h8l2 10h-12z" fill="#b42318"/></g>'+
+  '<g font-family="DM Sans,sans-serif" font-weight="700" font-size="12"><rect x="8" y="8" width="104" height="22" rx="11" fill="#fff" opacity=".9"/><text x="60" y="23" text-anchor="middle" fill="#102345">farmers’ well</text></g></svg>'+
+  '<div class="ctl"><label for="drange" style="white-space:nowrap">Dig</label><input id="drange" type="range" min="0" max="100" value="0" aria-valuetext="Not dug yet"></div>';
+  $('#sc-army').innerHTML=s;
+  $('#drange').addEventListener('input',function(){setDig(+this.value)});
+})();
+function setDig(v,silent){var y=70+v*1.3;$('#drect').setAttribute('y',y);$('#drect').setAttribute('height',240-y);$('#drange').value=v;
+  $('#drange').setAttribute('aria-valuetext',v<30?'Just the field':v<70?'Digging: clay figures appear':'Pits uncovered: rows of clay soldiers');
+  if(!silent){var nb=v>=45?'a':'b';if(nb!==ba.army){ba.army=nb;renderBA('army')}}}
+
+/* ================= MAP DATA ================= */
+fetch('../../assets/units/ancient-civilizations/map-data.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var a=d.ancient;$('#mapLand').setAttribute('d',a.land);$('#mapRivers').setAttribute('d',[a.rivers.Tigris,a.rivers.Euphrates,a.rivers['Shatt al-Arab']].join(' '));document.documentElement.classList.add('map-ok')}).catch(function(){});
+var mapCss=document.createElement('style');mapCss.textContent='html:not(.map-ok) .route{display:none}';document.head.appendChild(mapCss);
+
+/* ================= INIT ================= */
+renderCard();setView('sort');renderEx();setCase('rosetta');setLidar(100,true);setDig(0,true);setMode(mode);
+var focusP=params.get('focus');if(focusP==='compare'&&mode==='sources')setView('cmp');if(focusP&&mode==='newtech'&&TXT[focusP]||focusP==='next')setCase(focusP);
+})();
+</script>
+</body>
+</html>
