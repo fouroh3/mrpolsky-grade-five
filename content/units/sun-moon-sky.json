@@ -1,0 +1,1833 @@
+{
+ "id": "sun-moon-sky",
+ "subject": "science",
+ "title": "Sun, Moon & Sky",
+ "path": "science/sun-moon-sky/index.html",
+ "symbol": "☾",
+ "mark": "violet",
+ "accent": "#6d28d9",
+ "art": "assets/units/sun-moon-sky/hero.svg",
+ "description": "Grade 5 science: day and night, the seasons, the phases of the Moon, eclipses, and stars and constellations over Alberta. Five interactive labs.",
+ "intro": "Earth is spinning and flying around the Sun, with the Moon in tow. Spin it, tilt it, light the Moon and line up an eclipse in five hands-on labs. Then look up at the real night sky.",
+ "goals": [
+  "I can explain how Earth's spin causes day and night.",
+  "I can explain how Earth's tilt and orbit cause the seasons.",
+  "I can name the phases of the Moon and explain why they happen.",
+  "I can explain how solar and lunar eclipses happen, and watch them safely.",
+  "I can describe stars and constellations, and find Polaris."
+ ],
+ "centrepiece": {
+  "nav": "Night Sky Lab",
+  "kicker": "Start here: look up",
+  "heading": "Night Sky Lab: the real sky over Alberta",
+  "text": "Slide through the night and the year. Find the Big Dipper, follow its pointer stars to Polaris, and watch the whole sky turn. Everything you see is where the real stars are.",
+  "name": "sky-lab",
+  "title": "Night Sky Lab",
+  "height": 640,
+  "dark": true
+ },
+ "keywords": [
+  "why do we have day and night",
+  "why do we have seasons grade 5",
+  "phases of the moon",
+  "solar eclipse for kids",
+  "lunar eclipse",
+  "how to find the north star",
+  "Big Dipper and Polaris",
+  "constellations for kids",
+  "Alberta grade 5 science sun moon earth"
+ ],
+ "activities": [
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Night Sky Observation Assignment (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Night%20Sky%20Observation%20Assignment.pdf",
+   "desc": "Go outside at night. Record the date, time, Moon phase and the constellations you can spot, and sketch what you see."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Sky Science Study Notes (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Study%20Guide.pdf",
+   "desc": "Notes on the Sun, Earth's rotation, seasons, Moon phases and eclipses."
+  },
+  {
+   "type": "interactive",
+   "provider": "Stellarium",
+   "title": "Stellarium Web: a free planetarium",
+   "url": "https://stellarium-web.org/",
+   "desc": "Type in your town and see the real sky at any time and date, from your browser."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Space Place",
+   "title": "NASA Space Place",
+   "url": "https://spaceplace.nasa.gov/",
+   "desc": "NASA's website for kids: games, videos and short explanations about space."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Planet Research Project (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Planet%20Research%20Project.pdf",
+   "desc": "Pick a planet and compare it to Earth in a slideshow."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Sky Science Project (PDF)",
+   "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Project.pdf",
+   "desc": "A research project template: choose a space topic and answer your own questions."
+  },
+  {
+   "type": "website",
+   "provider": "Canadian Space Agency",
+   "title": "Canadian Space Agency",
+   "url": "https://www.asc-csa.gc.ca/eng/",
+   "desc": "Canada's space agency: astronauts, the Canadarm and Canadian space science."
+  },
+  {
+   "type": "website",
+   "provider": "Royal Astronomical Society of Canada",
+   "title": "RASC: find a star party",
+   "url": "https://rasc.ca/",
+   "desc": "Canada's astronomy club. Find telescope nights near you (ask an adult)."
+  }
+ ],
+ "hub_review": [
+  {
+   "q": "What causes day and night?",
+   "choices": [
+    "Earth spins",
+    "The Sun circles Earth",
+    "Earth tilts",
+    "The Moon moves"
+   ],
+   "answer": 0,
+   "explain": "Earth's 24-hour spin turns each place toward and away from the Sun.",
+   "feedback": [
+    null,
+    "The Sun does not go around Earth.",
+    "Tilt causes the seasons.",
+    "The Moon does not cause day and night."
+   ]
+  },
+  {
+   "q": "What causes the seasons?",
+   "choices": [
+    "Earth's tilted axis as it orbits the Sun",
+    "Earth's distance from the Sun",
+    "The Moon",
+    "Earth's spin"
+   ],
+   "answer": 0,
+   "explain": "The tilt changes how high the Sun is and how long the days are.",
+   "feedback": [
+    null,
+    "Earth is actually closest to the Sun in winter in Alberta.",
+    "The Moon does not cause seasons.",
+    "Spin gives day and night, not seasons."
+   ]
+  },
+  {
+   "q": "Which day has the most daylight in Alberta?",
+   "choices": [
+    "June 21",
+    "December 21",
+    "March 20",
+    "September 22"
+   ],
+   "answer": 0,
+   "explain": "June 21 is the summer solstice.",
+   "feedback": [
+    null,
+    "December 21 has the least daylight.",
+    "March 20 is an equinox.",
+    "September 22 is an equinox."
+   ]
+  },
+  {
+   "q": "The Moon shines because it…",
+   "choices": [
+    "reflects sunlight",
+    "makes its own light",
+    "is hot",
+    "reflects Earth's ocean"
+   ],
+   "answer": 0,
+   "explain": "The Moon is a rock that reflects the Sun's light.",
+   "feedback": [
+    null,
+    "The Moon does not make its own light.",
+    "The Moon is not a hot glowing ball.",
+    "It reflects sunlight, mostly."
+   ]
+  },
+  {
+   "q": "Which phase comes right after a waxing crescent?",
+   "choices": [
+    "First quarter",
+    "Full moon",
+    "New moon",
+    "Last quarter"
+   ],
+   "answer": 0,
+   "explain": "Order: new, waxing crescent, first quarter, waxing gibbous, full.",
+   "feedback": [
+    null,
+    "Full is after waxing gibbous.",
+    "New moon is before the waxing crescent.",
+    "Last quarter comes after full."
+   ]
+  },
+  {
+   "q": "In a lunar eclipse, the Moon moves into…",
+   "choices": [
+    "Earth's shadow",
+    "The Sun's shadow",
+    "Mars' shadow",
+    "The Milky Way"
+   ],
+   "answer": 0,
+   "explain": "Earth is between the Sun and Moon.",
+   "feedback": [
+    null,
+    "The Sun makes the light, not the shadow.",
+    "Mars is not involved.",
+    "The Milky Way is our galaxy."
+   ]
+  },
+  {
+   "q": "How can you safely watch a solar eclipse?",
+   "choices": [
+    "Certified eclipse glasses or a pinhole viewer",
+    "Sunglasses",
+    "A short look at the Sun",
+    "Binoculars"
+   ],
+   "answer": 0,
+   "explain": "Only proper solar filters protect your eyes.",
+   "feedback": [
+    null,
+    "Sunglasses are not dark enough.",
+    "Even a short look can damage your eyes.",
+    "Binoculars make it even worse without proper solar filters."
+   ]
+  },
+  {
+   "q": "Which star is almost directly above Earth's North Pole?",
+   "choices": [
+    "Polaris",
+    "Sirius",
+    "Betelgeuse",
+    "The Sun"
+   ],
+   "answer": 0,
+   "explain": "Polaris is the North Star.",
+   "feedback": [
+    null,
+    "Sirius is the brightest star, but it is not at the North Pole.",
+    "Betelgeuse is in Orion.",
+    "The Sun is not at the pole."
+   ]
+  },
+  {
+   "q": "Why do stars seem to move across the sky?",
+   "choices": [
+    "Earth spins",
+    "They orbit Polaris",
+    "The wind pushes them",
+    "They fall"
+   ],
+   "answer": 0,
+   "explain": "Earth's spin turns our view of the sky.",
+   "feedback": [
+    null,
+    "Stars do not orbit Polaris. It only looks that way.",
+    "Wind is not involved in space.",
+    "Stars do not fall."
+   ]
+  },
+  {
+   "q": "Think harder: it is June in Alberta. What season is it in New Zealand?",
+   "choices": [
+    "Winter",
+    "Summer",
+    "Spring",
+    "Fall"
+   ],
+   "answer": 0,
+   "explain": "The seasons are opposite in the Southern Hemisphere.",
+   "feedback": [
+    null,
+    "That would be right in Alberta.",
+    "Spring is in September in the south.",
+    "It is the middle of their winter."
+   ]
+  }
+ ],
+ "challenge": {
+  "title": "Unit challenge: one night under the sky",
+  "text": "Plan and carry out your own night-sky investigation with an adult.",
+  "steps": [
+   "Pick a clear night. Look up the Moon phase and decide where to watch.",
+   "Predict: what phase will the Moon be? Which way is north? Draw the Moon you expect.",
+   "Go out and observe for 20 minutes. Find the Moon, the Big Dipper and Polaris.",
+   "Compare your prediction to what you saw. What was right?",
+   "Explain to someone why the sky seems to move, using the words Earth, spin and orbit.",
+   "Share a sketch or a photo with your class."
+  ]
+ },
+ "helping": {
+  "parents": "This unit is best learned outdoors: watch the Moon, find the Big Dipper and look at shadows. Ask your child to predict the Moon's shape for tomorrow night. Dinner-table question: why is it summer in Australia when it is winter in Alberta?",
+  "teachers": "This unit covers the Alberta Grade 5 Science outcomes on the Sun, Moon and Earth: day and night, seasons, Moon phases, eclipses and stars. Every lesson has its own lab for a projector or Chromebook. Classroom idea: set a daily shadow-stick or Moon-journal routine and let students predict the next day."
+ },
+ "lessons": [
+  {
+   "slug": "day-and-night",
+   "card": "assets/units/sun-moon-sky/lesson-1.svg",
+   "title": "Day and Night: Earth Spins",
+   "nav_title": "Day & night",
+   "intro": "The Sun rises in the east and sets in the west. But the Sun is not moving around you. You are moving! Find out how Earth's spin makes day and night.",
+   "description": "Grade 5 science: Earth's rotation, day and night, why the Sun seems to cross the sky, and how shadows change during the day, with a spinning Earth lab.",
+   "teaches": "Explain that Earth spins once every 24 hours, which causes day and night and makes the Sun seem to move across the sky.",
+   "learn_heading": "Why do we have day and night?",
+   "learn": [
+    {
+     "title": "The Sun is a star, and it lights half of Earth",
+     "body": "The Sun is a huge, glowing star. Its light shines on Earth, but it can only light up the half that faces it. On that half it is day. On the other half, turned away from the Sun, it is night."
+    },
+    {
+     "title": "Earth spins like a top",
+     "body": "Earth turns around an invisible line called its axis. One full spin takes 24 hours. That is one day. Seen from above the North Pole, Earth spins counter-clockwise, so places move from night into day, then back into night.",
+     "visual": "<svg viewBox=\"0 0 720 250\" width=\"720\" role=\"img\" aria-label=\"Earth seen from above the North Pole with the Sun on the left. The half facing the Sun has day and the other half has night. Earth spins counter-clockwise once every 24 hours, so a place on Earth moves from day into night and back.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"720\" height=\"250\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M105.0 130.0L115.0 130.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M100.3 147.5L109.0 152.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M87.5 160.3L92.5 169.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70.0 165.0L70.0 175.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M52.5 160.3L47.5 169.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.7 147.5L31.0 152.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M35.0 130.0L25.0 130.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.7 112.5L31.0 107.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M52.5 99.7L47.5 91.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70.0 95.0L70.0 85.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M87.5 99.7L92.5 91.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M100.3 112.5L109.0 107.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"130\" r=\"30\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><path d=\"M110.0 70.0L244.0 70.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M250.0 70.0L244.0 73.3L244.0 66.7Z\" fill=\"#fbbf24\"/><path d=\"M110.0 100.0L244.0 100.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M250.0 100.0L244.0 103.3L244.0 96.7Z\" fill=\"#fbbf24\"/><path d=\"M110.0 130.0L244.0 130.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M250.0 130.0L244.0 133.3L244.0 126.7Z\" fill=\"#fbbf24\"/><path d=\"M110.0 160.0L244.0 160.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M250.0 160.0L244.0 163.3L244.0 156.7Z\" fill=\"#fbbf24\"/><path d=\"M110.0 190.0L244.0 190.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M250.0 190.0L244.0 193.3L244.0 186.7Z\" fill=\"#fbbf24\"/><g transform=\"rotate(0 380 130)\"><circle cx=\"380\" cy=\"130\" r=\"80\" fill=\"url(#ea)\"/><path d=\"M340.0 106.0q24.0 -24.0 48.0 -4.0t16.0 40.0q-32.0 24.0 -56.0 4.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180 380 130)\"><path d=\"M380 50A80 80 0 0 0 380 210A12.0 80 0 0 0 380 50Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M380 36a94 94 0 0 0 -92 40\" stroke=\"#dc2626\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M282 88l2 -16l13 9z\" fill=\"#dc2626\"/><circle cx=\"320\" cy=\"122\" r=\"6\" fill=\"#f43f5e\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"300\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#be123c\">You</text><text x=\"325\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">Day side</text><text x=\"448\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#334155\">Night side</text><text x=\"520\" y=\"100\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#dc2626\">Earth spins</text><text x=\"520\" y=\"120\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">once every 24 hours</text><text x=\"520\" y=\"150\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Seen from above the North Pole</text><text x=\"520\" y=\"168\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">it spins counter-clockwise.</text></svg>"
+    },
+    {
+     "title": "The Sun only seems to move",
+     "body": "In the morning the Sun is low in the east. At noon it is high. In the evening it sinks in the west. It looks like the Sun is travelling across the sky, but it is you who is travelling, because Earth is spinning west to east."
+    },
+    {
+     "title": "Shadows change during the day",
+     "body": "A shadow is made when something blocks sunlight. When the Sun is low, shadows are long. At noon the Sun is highest and shadows are shortest. Long ago, people used the length and direction of shadows to tell the time.",
+     "visual": "<svg viewBox=\"0 0 720 256\" width=\"720\" role=\"img\" aria-label=\"A stick and its shadow in the morning, at noon and in the evening. In the morning the Sun is low in the east and the shadow is long and points west. At noon the shadow is shortest. In the evening the Sun is low in the west and the shadow is long and points east.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"720\" height=\"256\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M20 190H700\" stroke=\"#64748b\" stroke-width=\"3\"/><path d=\"M130 190V130\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M130 190H40\" stroke=\"#0f172a\" stroke-opacity=\".55\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M91.0 52.0L101.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M88.2 62.5L96.8 67.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M80.5 70.2L85.5 78.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70.0 73.0L70.0 83.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M59.5 70.2L54.5 78.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M51.8 62.5L43.2 67.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M49.0 52.0L39.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M51.8 41.5L43.2 36.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M59.5 33.8L54.5 25.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M70.0 31.0L70.0 21.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M80.5 33.8L85.5 25.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M88.2 41.5L96.8 36.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"52\" r=\"16\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"130\" y=\"224\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Morning</text><path d=\"M360 190V130\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M360 190H374\" stroke=\"#0f172a\" stroke-opacity=\".55\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M381.0 40.0L391.0 40.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M378.2 50.5L386.8 55.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M370.5 58.2L375.5 66.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M360.0 61.0L360.0 71.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M349.5 58.2L344.5 66.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M341.8 50.5L333.2 55.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M339.0 40.0L329.0 40.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M341.8 29.5L333.2 24.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M349.5 21.8L344.5 13.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M360.0 19.0L360.0 9.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M370.5 21.8L375.5 13.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M378.2 29.5L386.8 24.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"360\" cy=\"40\" r=\"16\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"360\" y=\"224\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Noon</text><path d=\"M590 190V130\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M590 190H690\" stroke=\"#0f172a\" stroke-opacity=\".55\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M671.0 52.0L681.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M668.2 62.5L676.8 67.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M660.5 70.2L665.5 78.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M650.0 73.0L650.0 83.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M639.5 70.2L634.5 78.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M631.8 62.5L623.2 67.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M629.0 52.0L619.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M631.8 41.5L623.2 36.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M639.5 33.8L634.5 25.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M650.0 31.0L650.0 21.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M660.5 33.8L665.5 25.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M668.2 41.5L676.8 36.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"650\" cy=\"52\" r=\"16\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"590\" y=\"224\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Evening</text><text x=\"130\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">long shadow, points west</text><text x=\"360\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">shortest shadow</text><text x=\"590\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">long shadow, points east</text><text x=\"360\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">The Sun seems to move east to west because Earth spins west to east</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What causes day and night?",
+     "choices": [
+      "Earth spins on its axis",
+      "The Sun moves around Earth",
+      "Earth moves closer to and farther from the Sun"
+     ],
+     "answer": 0,
+     "explain": "Earth spins once in 24 hours, so each place faces the Sun, then faces away.",
+     "feedback": [
+      null,
+      "The Sun does not circle Earth. It only looks that way because Earth spins.",
+      "Earth's distance from the Sun does not change from day to night."
+     ]
+    },
+    {
+     "q": "When is your shadow shortest?",
+     "choices": [
+      "At noon",
+      "At sunrise",
+      "At sunset"
+     ],
+     "answer": 0,
+     "explain": "At noon the Sun is highest, so shadows are shortest.",
+     "feedback": [
+      null,
+      "At sunrise the Sun is low, so shadows are long.",
+      "At sunset the Sun is low again, so shadows are long."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Rotation",
+     "One spin of Earth on its axis. It takes 24 hours.",
+     "roh-TAY-shun"
+    ],
+    [
+     "Axis",
+     "The invisible line through Earth from the North Pole to the South Pole. Earth spins around it.",
+     "AK-sis"
+    ],
+    [
+     "Day",
+     "The time when your side of Earth faces the Sun. Also, one full spin of Earth: 24 hours."
+    ],
+    [
+     "Night",
+     "The time when your side of Earth faces away from the Sun."
+    ],
+    [
+     "Shadow",
+     "A dark shape made when something blocks light."
+    ],
+    [
+     "Sunrise and sunset",
+     "The times when the Sun first appears above the horizon, and when it disappears below it."
+    ]
+   ],
+   "explore": {
+    "heading": "Spinning Earth Lab",
+    "type": "interactive",
+    "name": "day-night-lab",
+    "title": "Spinning Earth Lab: day, night and shadows",
+    "height": 600,
+    "text": "Drag the clock to spin Earth. Watch the pin in Alberta ride from night into day, and watch the stick's shadow shrink and grow. Try summer and winter too!",
+    "description": "Sun positions use real formulas for Alberta (51 degrees north)."
+   },
+   "examples": [
+    {
+     "title": "Why can't it be day everywhere?",
+     "steps": [
+      "Look at Earth from space. The Sun lights one half.",
+      "You can only be on one side at a time, so when it is noon in Alberta it is night in Asia.",
+      "As Earth spins, our side turns away from the Sun and it gets dark."
+     ]
+    },
+    {
+     "title": "Telling time with a stick",
+     "steps": [
+      "Push a stick straight up in the ground on a sunny day.",
+      "Mark the end of its shadow every hour.",
+      "The shadow is shortest at solar noon and swings around from west to east as the day goes on."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"The Sun goes around Earth every day.\"",
+    "why": "For a long time, people thought so, because that is what we see. But it is Earth that spins. The Sun only seems to move, like trees seem to move past a car window."
+   },
+   "guided": {
+    "problem": "It is noon in Alberta. Your cousin lives in Japan, on the other side of the world. Let's figure out what time of day it is for them.",
+    "steps": [
+     {
+      "q": "Is the Sun lighting your cousin's side of Earth? (yes or no)",
+      "answers": [
+       "no"
+      ],
+      "hint": "Alberta is facing the Sun. What about the opposite side?",
+      "explain": "The other side of Earth is turned away from the Sun."
+     },
+     {
+      "q": "Is it day or night in Japan?",
+      "answers": [
+       "night"
+      ],
+      "hint": "No sunlight means...",
+      "explain": "It is night in Japan."
+     },
+     {
+      "q": "What makes the Sun seem to move across the sky? (Earth's ___)",
+      "answers": [
+       "spin",
+       "rotation",
+       "spinning",
+       "rotating"
+      ],
+      "hint": "Earth turns on its axis.",
+      "explain": "Earth's spin makes the Sun seem to move."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "How long does it take Earth to spin once?",
+     "choices": [
+      "24 hours",
+      "1 hour",
+      "1 week",
+      "1 year"
+     ],
+     "answer": 0,
+     "explain": "One spin is one day: 24 hours.",
+     "feedback": [
+      null,
+      "1 hour is far too short.",
+      "A week is 7 days. Earth spins every day.",
+      "A year is how long Earth takes to orbit the Sun."
+     ]
+    },
+    {
+     "q": "Why does the Sun seem to rise in the east?",
+     "choices": [
+      "Earth spins toward the east",
+      "The Sun starts in the east and moves west",
+      "The Moon pushes the Sun",
+      "Earth spins toward the west"
+     ],
+     "answer": 0,
+     "explain": "Earth spins west to east, so we turn toward the Sun in the east each morning.",
+     "feedback": [
+      null,
+      "The Sun does not move across the sky. We do.",
+      "The Moon does not push the Sun.",
+      "Earth spins west to east, not east to west."
+     ]
+    },
+    {
+     "q": "At sunrise, your shadow is…",
+     "choices": [
+      "long",
+      "short",
+      "gone",
+      "on top of you"
+     ],
+     "answer": 0,
+     "explain": "A low Sun makes a long shadow.",
+     "feedback": [
+      null,
+      "Short shadows happen at noon.",
+      "A shadow is only gone when there is no sunlight.",
+      "A shadow falls on the ground opposite the Sun."
+     ]
+    },
+    {
+     "q": "Which statement is true?",
+     "choices": [
+      "Night happens when your side of Earth faces away from the Sun",
+      "Night happens when the Sun goes out",
+      "Night happens when Earth moves behind the Moon",
+      "Night happens when clouds cover the Sun"
+     ],
+     "answer": 0,
+     "explain": "Facing away from the Sun means no direct sunlight.",
+     "feedback": [
+      null,
+      "The Sun does not turn off.",
+      "The Moon is not what makes night.",
+      "Clouds can make it dark in the day, but they do not cause night."
+     ]
+    },
+    {
+     "q": "A student says \"the Sun goes around Earth\". What is the best reply?",
+     "choices": [
+      "\"Earth spins, so the Sun only looks like it moves.\"",
+      "\"You are right.\"",
+      "\"The Moon is moving the Sun.\"",
+      "\"The Sun moves, but only in summer.\""
+     ],
+     "answer": 0,
+     "explain": "The best explanation is Earth's rotation.",
+     "feedback": [
+      null,
+      "People believed this for a long time, but it is not correct.",
+      "The Moon does not move the Sun.",
+      "The Sun does not move that way in any season."
+     ]
+    },
+    {
+     "q": "Think harder: when it is noon in Alberta, which place is most likely in the middle of the night?",
+     "choices": [
+      "A place on the far side of Earth",
+      "A place next door",
+      "Calgary",
+      "Every place on Earth"
+     ],
+     "answer": 0,
+     "explain": "The far side faces away from the Sun, so it is night there.",
+     "feedback": [
+      null,
+      "Next door is the same side of Earth, so it is daytime there too.",
+      "Calgary is in Alberta, so it is also day.",
+      "Only half of Earth is in night at a time."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Because Earth spins, the world is divided into time zones. When you wake up in Alberta, friends in Ontario have already had two more hours of daylight. Sunrise and sunset are also why we have a calendar of days, and why astronauts on the space station see 16 sunrises every day.",
+    "think": "Why do you think it is cold at night, even in summer?"
+   },
+   "challenge": {
+    "title": "Go further: build a sundial",
+    "text": "On a sunny day, push a pencil straight into a lump of modelling clay and set it on a piece of paper outside.",
+    "steps": [
+     "Every hour, trace the shadow's tip with a pencil and write the time.",
+     "Which way does the shadow move? Which hour has the shortest shadow?",
+     "Explain what Earth is doing that makes the shadow move."
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Sky Science Study Notes (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Study%20Guide.pdf",
+     "desc": "Notes on the Sun, Earth's rotation, seasons, Moon phases and eclipses."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Space Place",
+     "title": "NASA Space Place",
+     "url": "https://spaceplace.nasa.gov/",
+     "desc": "NASA's website for kids: games, videos and short explanations about space."
+    },
+    {
+     "type": "interactive",
+     "provider": "Stellarium",
+     "title": "Stellarium Web: a free planetarium",
+     "url": "https://stellarium-web.org/",
+     "desc": "Type in your town and see the real sky at any time and date, from your browser."
+    }
+   ],
+   "grownups": "This lesson explains day and night as Earth's daily spin. A shadow stick in the yard is a great way to watch it happen. Ask your child why the Sun looks like it is moving.",
+   "path": "science/sun-moon-sky/day-and-night.html"
+  },
+  {
+   "slug": "seasons",
+   "card": "assets/units/sun-moon-sky/lesson-2.svg",
+   "title": "The Seasons: Earth's Tilt",
+   "nav_title": "Seasons",
+   "intro": "Why is Alberta warm and bright in July and cold and dark in December? The surprising answer is not about distance. It is all about a tilt.",
+   "description": "Grade 5 science: why Earth has seasons, Earth's tilted axis, daylight hours in Alberta, solstices and equinoxes, with a seasons orbit lab.",
+   "teaches": "Explain that the seasons are caused by Earth's tilted axis as it orbits the Sun, not by Earth's distance from the Sun.",
+   "learn_heading": "What causes the seasons?",
+   "learn": [
+    {
+     "title": "Earth travels around the Sun",
+     "body": "While Earth spins, it also travels in a big loop around the Sun. This path is called its orbit. One trip around takes a year, about 365 days. Earth's orbit is almost a perfect circle."
+    },
+    {
+     "title": "Earth's axis is tilted",
+     "body": "Earth's axis is not straight up and down. It is tilted 23.4 degrees. And it always points the same way in space, toward the North Star. So at some times of year the north tilts toward the Sun, and at other times it tilts away.",
+     "visual": "<svg viewBox=\"0 0 620 336\" width=\"620\" role=\"img\" aria-label=\"Earth at four points on its orbit around the Sun. The axis is tilted 23.4 degrees and always points the same way in space. On June 21 the north tilts toward the Sun, giving summer in Alberta. On December 21 it tilts away, giving winter. In March and September neither half tilts toward the Sun.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"620\" height=\"336\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M343.0 150.0L353.0 150.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M338.6 166.5L347.2 171.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M326.5 178.6L331.5 187.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M310.0 183.0L310.0 193.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M293.5 178.6L288.5 187.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M281.4 166.5L272.8 171.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M277.0 150.0L267.0 150.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M281.4 133.5L272.8 128.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M293.5 121.4L288.5 112.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M310.0 117.0L310.0 107.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M326.5 121.4L331.5 112.8\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M338.6 133.5L347.2 128.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"310\" cy=\"150\" r=\"28\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><ellipse cx=\"310\" cy=\"150\" rx=\"250\" ry=\"88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 7\"/><g transform=\"rotate(0 310 62)\"><circle cx=\"310\" cy=\"62\" r=\"20\" fill=\"url(#ea)\"/><path d=\"M300.0 56.0q6.0 -6.0 12.0 -1.0t4.0 10.0q-8.0 6.0 -14.0 1.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(90.0 310 62)\"><path d=\"M310 42A20 20 0 0 0 310 82A3.0 20 0 0 0 310 42Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M302 96L318 28\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><g transform=\"rotate(0 560 150)\"><circle cx=\"560\" cy=\"150\" r=\"20\" fill=\"url(#ea)\"/><path d=\"M550.0 144.0q6.0 -6.0 12.0 -1.0t4.0 10.0q-8.0 6.0 -14.0 1.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180.0 560 150)\"><path d=\"M560 130A20 20 0 0 0 560 170A3.0 20 0 0 0 560 130Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M552 184L568 116\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><g transform=\"rotate(0 310 238)\"><circle cx=\"310\" cy=\"238\" r=\"20\" fill=\"url(#ea)\"/><path d=\"M300.0 232.0q6.0 -6.0 12.0 -1.0t4.0 10.0q-8.0 6.0 -14.0 1.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(-90.0 310 238)\"><path d=\"M310 218A20 20 0 0 0 310 258A3.0 20 0 0 0 310 218Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M302 272L318 204\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><g transform=\"rotate(0 60 150)\"><circle cx=\"60\" cy=\"150\" r=\"20\" fill=\"url(#ea)\"/><path d=\"M50.0 144.0q6.0 -6.0 12.0 -1.0t4.0 10.0q-8.0 6.0 -14.0 1.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(0.0 60 150)\"><path d=\"M60 130A20 20 0 0 0 60 170A3.0 20 0 0 0 60 130Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M52 184L68 116\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"310\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Mar 20</text><text x=\"375\" y=\"62\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">equinox</text><text x=\"610\" y=\"200\" text-anchor=\"end\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Jun 21</text><text x=\"610\" y=\"216\" text-anchor=\"end\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">North tilts toward</text><text x=\"610\" y=\"231\" text-anchor=\"end\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">the Sun: summer</text><text x=\"310\" y=\"284\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Sep 22</text><text x=\"375\" y=\"268\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">equinox</text><text x=\"10\" y=\"200\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Dec 21</text><text x=\"10\" y=\"216\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">North tilts away</text><text x=\"10\" y=\"231\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">from the Sun: winter</text><text x=\"310\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b91c1c\">The axis always points to the same place in space (toward Polaris).</text></svg>"
+    },
+    {
+     "title": "Tilt changes how strong sunlight is",
+     "body": "When the north tilts toward the Sun, the Sun is high in Alberta's sky. Its light is packed into a small patch of ground, so it warms more. The days are also longer. When the north tilts away, the Sun is low, the light is spread out, and days are short.",
+     "visual": "<svg viewBox=\"0 0 640 256\" width=\"640\" role=\"img\" aria-label=\"Sunlight hitting the ground. When the Sun is high, as in summer, the beam covers a small patch of ground, so the ground heats up more. When the Sun is low, as in winter, the same beam is spread over a much bigger patch, so the ground heats up less.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"640\" height=\"256\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M40 190H310\" stroke=\"#334155\" stroke-width=\"4\"/><path d=\"M95.0 75.2L156.0 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M129.0 75.2L190.0 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M162.9 75.2L224.0 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><rect x=\"156.0\" y=\"184\" width=\"68.0\" height=\"8\" rx=\"2\" fill=\"#ef4444\"/><path d=\"M138.6 57.6L148.6 57.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M136.0 67.1L144.7 72.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M129.1 74.0L134.1 82.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M119.6 76.6L119.6 86.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M110.1 74.0L105.1 82.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M103.1 67.1L94.5 72.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M100.6 57.6L90.6 57.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M103.1 48.1L94.5 43.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M110.1 41.1L105.1 32.4\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M119.6 38.6L119.6 28.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M129.1 41.1L134.1 32.4\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M136.0 48.1L144.7 43.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"119.57926558211638\" cy=\"57.55786107116097\" r=\"14\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"175\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Summer: Sun high</text><text x=\"175\" y=\"242\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">rays are packed into a small patch: hotter</text><path d=\"M350 190H620\" stroke=\"#334155\" stroke-width=\"4\"/><path d=\"M258.5 156.4L384.1 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M374.4 156.4L500.0 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M490.3 156.4L615.9 190\" stroke=\"#f59e0b\" stroke-width=\"3\"/><rect x=\"384.1\" y=\"184\" width=\"231.8\" height=\"8\" rx=\"2\" fill=\"#ef4444\"/><path d=\"M374.1 151.2L384.1 151.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M371.6 160.7L380.2 165.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M364.6 167.6L369.6 176.3\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M355.1 170.2L355.1 180.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M345.6 167.6L340.6 176.3\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M338.7 160.7L330.0 165.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M336.1 151.2L326.1 151.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M338.7 141.7L330.0 136.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M345.6 134.7L340.6 126.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M355.1 132.2L355.1 122.2\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M364.6 134.7L369.6 126.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M371.6 141.7L380.2 136.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"355.11112605663976\" cy=\"151.1771432346219\" r=\"14\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"485\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Winter: Sun low</text><text x=\"485\" y=\"242\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">the same rays spread over a big patch: cooler</text></svg>"
+    },
+    {
+     "title": "Alberta's long days and short days",
+     "body": "On the summer solstice (June 21) Calgary gets about 16 hours of daylight. On the winter solstice (December 21) it gets only about 7 and a half. On the equinoxes (March 20 and September 22) day and night are almost equal. Southern places have the opposite seasons."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What causes the seasons?",
+     "choices": [
+      "Earth's tilted axis",
+      "Earth getting closer to the Sun",
+      "The Moon blocking sunlight"
+     ],
+     "answer": 0,
+     "explain": "The tilt changes how directly sunlight hits Alberta through the year.",
+     "feedback": [
+      null,
+      "Earth is actually closest to the Sun in January, when it is winter in Alberta.",
+      "The Moon does not cause seasons."
+     ]
+    },
+    {
+     "q": "When is the day longest in Alberta?",
+     "choices": [
+      "June 21",
+      "December 21",
+      "March 20"
+     ],
+     "answer": 0,
+     "explain": "June 21 is the summer solstice, the longest day.",
+     "feedback": [
+      null,
+      "December 21 is the shortest day.",
+      "March 20 is an equinox: day and night are about equal."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Orbit",
+     "The curved path one object takes around another, like Earth around the Sun.",
+     "OR-bit"
+    ],
+    [
+     "Tilt",
+     "Earth's axis leans 23.4 degrees away from straight up and down."
+    ],
+    [
+     "Season",
+     "A part of the year with its own typical weather and day length: spring, summer, fall and winter."
+    ],
+    [
+     "Solstice",
+     "The day with the most daylight (summer) or the least (winter) in a year.",
+     "SOL-stiss"
+    ],
+    [
+     "Equinox",
+     "A day when day and night are almost equal, in March and September.",
+     "EE-kwi-noks"
+    ],
+    [
+     "Hemisphere",
+     "Half of Earth. The north is the Northern Hemisphere, and the south is the Southern Hemisphere.",
+     "HEM-iss-feer"
+    ]
+   ],
+   "explore": {
+    "heading": "Seasons Lab",
+    "type": "interactive",
+    "name": "seasons-lab",
+    "title": "Seasons Lab: Earth's orbit, tilt and sunlight over Alberta",
+    "height": 600,
+    "text": "Slide through the year and watch Earth travel around the Sun with its tilt locked in place. See how the Sun's height and the number of daylight hours in Alberta change. Then peek at Australia!",
+    "description": "Day length and noon Sun height use real formulas for Alberta (51 degrees north)."
+   },
+   "examples": [
+    {
+     "title": "Summer in Alberta, winter in Australia",
+     "steps": [
+      "In June, the north tilts toward the Sun, so Alberta has summer.",
+      "At the same time, the south tilts away, so Australia is in winter.",
+      "Santa-in-shorts on a beach in December makes sense now: it is summer there!"
+     ]
+    },
+    {
+     "title": "Why is it hotter in the afternoon than at noon?",
+     "steps": [
+      "Seasons are about the whole year, but the same idea works for a day.",
+      "The Sun is highest at noon, but the ground and air keep warming for a few hours.",
+      "So the hottest part of the day is usually mid-afternoon."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"It is summer because Earth is closer to the Sun.\"",
+    "why": "Earth is actually closest to the Sun in early January, in the middle of Alberta's winter! The distance changes by only about 3 percent. The seasons come from Earth's tilt."
+   },
+   "guided": {
+    "problem": "It is December 21 in Calgary. Let's use tilt to explain the weather.",
+    "steps": [
+     {
+      "q": "Is the north tilted toward or away from the Sun? (toward or away)",
+      "answers": [
+       "away"
+      ],
+      "hint": "It is winter in the north.",
+      "explain": "In December the north tilts away from the Sun."
+     },
+     {
+      "q": "Is the Sun high or low in the sky at noon?",
+      "answers": [
+       "low"
+      ],
+      "hint": "Think about long shadows.",
+      "explain": "The Sun stays low, so its light is spread out."
+     },
+     {
+      "q": "Are the days long or short?",
+      "answers": [
+       "short"
+      ],
+      "hint": "It gets dark early in winter.",
+      "explain": "Short days mean less time for the Sun to warm the ground."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "How long does Earth take to orbit the Sun once?",
+     "choices": [
+      "One year",
+      "One day",
+      "One month",
+      "One week"
+     ],
+     "answer": 0,
+     "explain": "One trip around the Sun is one year.",
+     "feedback": [
+      null,
+      "A day is one spin of Earth.",
+      "A month is about one orbit of the Moon around Earth.",
+      "A week is 7 days. It is a way to count days."
+     ]
+    },
+    {
+     "q": "In June, the Northern Hemisphere is tilted…",
+     "choices": [
+      "toward the Sun",
+      "away from the Sun",
+      "sideways to the Sun",
+      "it is not tilted"
+     ],
+     "answer": 0,
+     "explain": "The north tilts toward the Sun in June, so it is summer.",
+     "feedback": [
+      null,
+      "Away from the Sun would give winter.",
+      "Earth's tilt is always the same direction in space.",
+      "Earth is always tilted by 23.4 degrees."
+     ]
+    },
+    {
+     "q": "Why are summer days warmer than winter days in Alberta?",
+     "choices": [
+      "The Sun is higher, and days are longer",
+      "Earth is closer to the Sun",
+      "There is more wind",
+      "The Moon is brighter"
+     ],
+     "answer": 0,
+     "explain": "High Sun and long days give much more heating.",
+     "feedback": [
+      null,
+      "Earth is closer to the Sun in January.",
+      "Wind does not cause seasons.",
+      "The Moon does not warm the Earth."
+     ]
+    },
+    {
+     "q": "It is winter in Canada. What season is it in Australia?",
+     "choices": [
+      "Summer",
+      "Winter",
+      "Spring only",
+      "There are no seasons"
+     ],
+     "answer": 0,
+     "explain": "The seasons are opposite in the Southern Hemisphere.",
+     "feedback": [
+      null,
+      "They would be in winter only if it were not tilted the opposite way.",
+      "It is summer there, not spring.",
+      "Australia has seasons too."
+     ]
+    },
+    {
+     "q": "What is special about the equinox?",
+     "choices": [
+      "Day and night are about equal",
+      "It is the hottest day",
+      "The Sun does not rise",
+      "Earth stops tilting"
+     ],
+     "answer": 0,
+     "explain": "Equinox means \"equal night\".",
+     "feedback": [
+      null,
+      "The hottest days are in July and August.",
+      "The Sun rises every day in Alberta.",
+      "Earth's tilt never changes."
+     ]
+    },
+    {
+     "q": "Think harder: if Earth had NO tilt, what would happen to the seasons?",
+     "choices": [
+      "Alberta would have almost no seasons",
+      "Summers would be even hotter",
+      "It would always be night",
+      "The Moon would disappear"
+     ],
+     "answer": 0,
+     "explain": "Without a tilt, Alberta would get about the same sunlight all year.",
+     "feedback": [
+      null,
+      "Summers come from the tilt toward the Sun.",
+      "Earth would still spin, so there would still be day and night.",
+      "The Moon would still orbit Earth."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Farmers in Alberta plant in spring and harvest in fall because of the seasons. Many animals migrate or hibernate when days get short. People living near the Arctic Circle see the Sun stay up for weeks in summer, the \"midnight sun\", and stay down for weeks in winter.",
+    "think": "Why do you think the coldest part of winter in Alberta is usually in January or February, not on December 21?"
+   },
+   "challenge": {
+    "title": "Go further: sunlight and a flashlight",
+    "text": "In a dark room, shine a flashlight straight down at a sheet of paper, then tilt it so the beam hits at a slant.",
+    "steps": [
+     "Trace the lit patch each time. Which is bigger?",
+     "The light is the same. Where is it brighter and more concentrated?",
+     "Use your results to explain why the low winter Sun warms less."
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "NASA Space Place",
+     "title": "What causes the seasons?",
+     "url": "https://spaceplace.nasa.gov/seasons/en/",
+     "desc": "A short, clear explanation of Earth's tilt and the seasons, with pictures."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Sky Science Study Notes (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Study%20Guide.pdf",
+     "desc": "Notes on the Sun, Earth's rotation, seasons, Moon phases and eclipses."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Space Place",
+     "title": "NASA Space Place",
+     "url": "https://spaceplace.nasa.gov/",
+     "desc": "NASA's website for kids: games, videos and short explanations about space."
+    },
+    {
+     "type": "interactive",
+     "provider": "Stellarium",
+     "title": "Stellarium Web: a free planetarium",
+     "url": "https://stellarium-web.org/",
+     "desc": "Type in your town and see the real sky at any time and date, from your browser."
+    }
+   ],
+   "grownups": "This lesson explains that the seasons come from Earth's tilt as it orbits the Sun, not from its distance. Ask your child where the Sun is at noon in winter and in summer.",
+   "video": {
+    "provider": "youtube",
+    "id": "WgHmqv_-UbQ",
+    "title": "Why Do We Have Different Seasons?",
+    "channel": "California Academy of Sciences",
+    "minutes": 4,
+    "notice": "Watch for the one thing that causes the seasons.",
+    "watch_for": [
+     "Find the tilt of Earth's axis.",
+     "Notice which hemisphere tilts toward the Sun in June.",
+     "Listen for what the video says about the distance."
+    ],
+    "after": {
+     "q": "What causes the seasons?",
+     "choices": [
+      "Earth's tilted axis",
+      "Earth's distance from the Sun",
+      "The Moon"
+     ],
+     "answer": 0,
+     "explain": "Tilt changes how directly sunlight hits each part of Earth.",
+     "feedback": [
+      null,
+      "Distance changes only a little and does not cause seasons.",
+      "The Moon does not cause seasons."
+     ]
+    }
+   },
+   "path": "science/sun-moon-sky/seasons.html"
+  },
+  {
+   "slug": "moon-phases",
+   "card": "assets/units/sun-moon-sky/lesson-3.svg",
+   "title": "Phases of the Moon",
+   "nav_title": "Moon phases",
+   "intro": "Some nights the Moon is a thin curve. Some nights it is a glowing disc. The Moon is the same ball all month, so why does it change shape?",
+   "description": "Grade 5 science: the phases of the Moon, why the Moon changes shape over about 29.5 days, waxing and waning, with a Moon phases lab.",
+   "teaches": "Explain that the Moon shines by reflecting sunlight and that its phases depend on where it is in its orbit around Earth.",
+   "learn_heading": "Why does the Moon change shape?",
+   "learn": [
+    {
+     "title": "The Moon does not make its own light",
+     "body": "The Moon is a ball of rock about one quarter as wide as Earth. It does not glow. It shines because it reflects sunlight, like a mirror. Always, exactly half of the Moon is lit by the Sun, and the other half is dark."
+    },
+    {
+     "title": "The Moon orbits Earth",
+     "body": "The Moon travels around Earth once in about 29.5 days. As it goes around, we see it from different angles. Sometimes we see its lit half, sometimes its dark half, and sometimes a bit of both. That is why it seems to change shape.",
+     "visual": "<svg viewBox=\"0 0 760 270\" width=\"760\" role=\"img\" aria-label=\"The Moon on its orbit around Earth, seen from above. Sunlight from the left always lights the half of the Moon facing the Sun. At new moon the lit half faces away from Earth. At full moon the lit half faces Earth. At the quarters we see half of the lit half. Distances are not to scale.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"760\" height=\"270\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M85.0 140.0L95.0 140.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M80.8 155.5L89.5 160.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M69.5 166.8L74.5 175.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M54.0 171.0L54.0 181.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M38.5 166.8L33.5 175.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M27.2 155.5L18.5 160.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M23.0 140.0L13.0 140.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M27.2 124.5L18.5 119.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M38.5 113.2L33.5 104.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M54.0 109.0L54.0 99.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M69.5 113.2L74.5 104.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M80.8 124.5L89.5 119.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"140\" r=\"26\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><path d=\"M100.0 70.0L164.0 70.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 70.0L164.0 73.3L164.0 66.7Z\" fill=\"#fbbf24\"/><path d=\"M100.0 105.0L164.0 105.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 105.0L164.0 108.3L164.0 101.7Z\" fill=\"#fbbf24\"/><path d=\"M100.0 140.0L164.0 140.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 140.0L164.0 143.3L164.0 136.7Z\" fill=\"#fbbf24\"/><path d=\"M100.0 175.0L164.0 175.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 175.0L164.0 178.3L164.0 171.7Z\" fill=\"#fbbf24\"/><path d=\"M100.0 210.0L164.0 210.0\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 210.0L164.0 213.3L164.0 206.7Z\" fill=\"#fbbf24\"/><circle cx=\"360\" cy=\"140\" r=\"98\" fill=\"none\" stroke=\"#94a3b8\" stroke-dasharray=\"4 6\" stroke-width=\"2\"/><g transform=\"rotate(0 360 140)\"><circle cx=\"360\" cy=\"140\" r=\"26\" fill=\"url(#ea)\"/><path d=\"M347.0 132.2q7.8 -7.8 15.6 -1.3t5.2 13.0q-10.4 7.8 -18.2 1.3z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180 360 140)\"><path d=\"M360 114A26 26 0 0 0 360 166A3.9 26 0 0 0 360 114Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><circle cx=\"262.0\" cy=\"140.0\" r=\"13\" fill=\"#475569\"/><path d=\"M262.0 127.0A13 13 0 0 0 262.0 153.0Z\" fill=\"#f8fafc\" transform=\"rotate(0 262.0 140.0)\"/><text x=\"262.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">New</text><circle cx=\"290.7\" cy=\"209.3\" r=\"13\" fill=\"#475569\"/><path d=\"M290.7 196.3A13 13 0 0 0 290.7 222.3Z\" fill=\"#f8fafc\" transform=\"rotate(0 290.7 209.3)\"/><text x=\"290.70353544371835\" y=\"189.29646455628165\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\"></text><circle cx=\"360.0\" cy=\"238.0\" r=\"13\" fill=\"#475569\"/><path d=\"M360.0 225.0A13 13 0 0 0 360.0 251.0Z\" fill=\"#f8fafc\" transform=\"rotate(0 360.0 238.0)\"/><text x=\"360.0\" y=\"268.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">First quarter</text><circle cx=\"429.3\" cy=\"209.3\" r=\"13\" fill=\"#475569\"/><path d=\"M429.3 196.3A13 13 0 0 0 429.3 222.3Z\" fill=\"#f8fafc\" transform=\"rotate(0 429.3 209.3)\"/><text x=\"429.29646455628165\" y=\"189.29646455628168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\"></text><circle cx=\"458.0\" cy=\"140.0\" r=\"13\" fill=\"#475569\"/><path d=\"M458.0 127.0A13 13 0 0 0 458.0 153.0Z\" fill=\"#f8fafc\" transform=\"rotate(0 458.0 140.0)\"/><text x=\"458.0\" y=\"120.00000000000003\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">Full</text><circle cx=\"429.3\" cy=\"70.7\" r=\"13\" fill=\"#475569\"/><path d=\"M429.3 57.7A13 13 0 0 0 429.3 83.7Z\" fill=\"#f8fafc\" transform=\"rotate(0 429.3 70.7)\"/><text x=\"429.29646455628165\" y=\"50.703535443718366\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\"></text><circle cx=\"360.0\" cy=\"42.0\" r=\"13\" fill=\"#475569\"/><path d=\"M360.0 29.0A13 13 0 0 0 360.0 55.0Z\" fill=\"#f8fafc\" transform=\"rotate(0 360.0 42.0)\"/><text x=\"360.00000000000006\" y=\"22.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">Last quarter</text><circle cx=\"290.7\" cy=\"70.7\" r=\"13\" fill=\"#475569\"/><path d=\"M290.7 57.7A13 13 0 0 0 290.7 83.7Z\" fill=\"#f8fafc\" transform=\"rotate(0 290.7 70.7)\"/><text x=\"290.7035354437183\" y=\"50.70353544371838\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\"></text><text x=\"545\" y=\"100\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">Half of the Moon is</text><text x=\"545\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">ALWAYS lit by the Sun.</text><text x=\"560\" y=\"150\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Where the Moon is on its</text><text x=\"560\" y=\"168\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">orbit decides how much of</text><text x=\"560\" y=\"186\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">the lit half we can see.</text></svg>"
+    },
+    {
+     "title": "Eight phases, one cycle",
+     "body": "The eight phases always come in the same order. New moon means the lit half faces away from us, so we cannot see it. Then the lit part grows (waxing) to a full moon, and then shrinks (waning) back to new. In Alberta, a waxing Moon is lit on its right side.",
+     "visual": "<svg viewBox=\"0 0 640 216\" width=\"640\" role=\"img\" aria-label=\"The eight phases of the Moon in order: new, waxing crescent, first quarter, waxing gibbous, full, waning gibbous, last quarter and waning crescent. The cycle takes about 29.5 days.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"640\" height=\"216\" rx=\"14\" fill=\"#f1f6fc\"/><g transform=\"translate(45 60)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A28.00 28 0 0 0 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"45\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">New</text><g transform=\"translate(122 60)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A19.80 28 0 0 0 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"122\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Waxing</text><text x=\"122\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">crescent</text><g transform=\"translate(199 60)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A0.00 28 0 0 0 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"199\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">First</text><text x=\"199\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">quarter</text><g transform=\"translate(276 60)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A19.80 28 0 0 1 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"276\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Waxing</text><text x=\"276\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">gibbous</text><g transform=\"translate(353 60)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A28.00 28 0 0 1 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"353\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">Full</text><g transform=\"translate(430 60) scale(-1 1)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A19.80 28 0 0 1 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"430\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Waning</text><text x=\"430\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">gibbous</text><g transform=\"translate(507 60) scale(-1 1)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A0.00 28 0 0 0 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"507\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Last</text><text x=\"507\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">quarter</text><g transform=\"translate(584 60) scale(-1 1)\"><circle r=\"28\" fill=\"#475569\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M0 -28A28 28 0 0 1 0 28A19.80 28 0 0 0 0 -28Z\" fill=\"url(#mo)\"/></g><text x=\"584\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Waning</text><text x=\"584\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f1f33\">crescent</text><path d=\"M45 150H600\" stroke=\"#94a3b8\" stroke-width=\"3\"/><path d=\"M590 143l12 7l-12 7\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\"/><text x=\"320\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">About 29.5 days from one new moon to the next</text><text x=\"180\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0369a1\">Waxing: lit side grows (right side lit in Alberta)</text><text x=\"480\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#b45309\">Waning: lit side shrinks (left side lit)</text></svg>"
+    },
+    {
+     "title": "Earth's shadow is NOT the cause",
+     "body": "Many people think the dark part of the Moon is Earth's shadow. It is not! Earth's shadow only touches the Moon during a lunar eclipse. The dark part of the Moon is just the half the Sun is not lighting, the same way night is the half of Earth the Sun is not lighting."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Where does the Moon's light come from?",
+     "choices": [
+      "It reflects sunlight",
+      "It makes its own light",
+      "It reflects Earthlight only"
+     ],
+     "answer": 0,
+     "explain": "The Moon is a rock. It shines by reflecting light from the Sun.",
+     "feedback": [
+      null,
+      "The Moon does not glow by itself.",
+      "Most of its light is sunlight."
+     ]
+    },
+    {
+     "q": "How long does it take to go from one full moon to the next?",
+     "choices": [
+      "About 29.5 days",
+      "About 7 days",
+      "One year"
+     ],
+     "answer": 0,
+     "explain": "The Moon's cycle takes about 29.5 days, which is where \"month\" comes from.",
+     "feedback": [
+      null,
+      "Seven days is about one quarter of the cycle.",
+      "A year is how long Earth takes to orbit the Sun."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Phase",
+     "How much of the Moon's lit half we can see from Earth.",
+     "fayz"
+    ],
+    [
+     "New moon",
+     "The phase when the lit half faces away from Earth, so we cannot see it."
+    ],
+    [
+     "Full moon",
+     "The phase when the whole lit half faces Earth, so we see a complete disc."
+    ],
+    [
+     "Waxing",
+     "Growing. The lit part we can see is getting bigger each night.",
+     "WAK-sing"
+    ],
+    [
+     "Waning",
+     "Shrinking. The lit part we can see is getting smaller each night.",
+     "WAY-ning"
+    ],
+    [
+     "Crescent and gibbous",
+     "A crescent is a thin curve of light. Gibbous is more than half lit but not yet full.",
+     "KRES-ent, GIB-us"
+    ],
+    [
+     "Orbit",
+     "The curved path the Moon takes around Earth.",
+     "OR-bit"
+    ]
+   ],
+   "explore": {
+    "heading": "Moon Phases Lab",
+    "type": "interactive",
+    "name": "moon-phases-lab",
+    "title": "Moon Phases Lab: the Moon's orbit and what we see from Earth",
+    "height": 600,
+    "text": "Drag the Moon around its orbit. See which half the Sun lights, and then see what a person on Earth sees. Can you find all eight phases?",
+    "description": "The Moon takes about 29.5 days to go through all phases. Sizes and distances are not to scale."
+   },
+   "examples": [
+    {
+     "title": "The Moon in the daytime",
+     "steps": [
+      "Have you seen the Moon in the sky at noon? That is normal!",
+      "The Moon is up in the day about half of the time.",
+      "At first quarter it rises near noon, so you can see it in the afternoon sky."
+     ]
+    },
+    {
+     "title": "Counting a month",
+     "steps": [
+      "Look for a thin crescent just after sunset on the right side of the sky.",
+      "A week later it is a half Moon (first quarter), and a week after that it is full.",
+      "Two more weeks and it is a new moon again, ready to start over."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"The phases are caused by Earth's shadow on the Moon.\"",
+    "why": "Earth's shadow only falls on the Moon during a lunar eclipse. Phases happen every month because we see different amounts of the Moon's lit half as it orbits."
+   },
+   "guided": {
+    "problem": "You look up and see a Moon shaped like a thin crescent, lit on its RIGHT side, just after sunset.",
+    "steps": [
+     {
+      "q": "Is the lit part growing or shrinking? (growing or shrinking)",
+      "answers": [
+       "growing"
+      ],
+      "hint": "Lit on the right means waxing in Alberta.",
+      "explain": "A Moon lit on the right is waxing, which means growing."
+     },
+     {
+      "q": "Is the Moon waxing or waning?",
+      "answers": [
+       "waxing"
+      ],
+      "hint": "Growing = waxing.",
+      "explain": "It is waxing."
+     },
+     {
+      "q": "In about a week, what phase will it be? (first quarter or full)",
+      "answers": [
+       "firstquarter",
+       "first"
+      ],
+      "hint": "It goes crescent, first quarter, gibbous, full.",
+      "explain": "It will be at first quarter, a half Moon, in about a week."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "How much of the Moon is lit by the Sun at any time?",
+     "choices": [
+      "Half",
+      "None",
+      "All of it",
+      "A quarter"
+     ],
+     "answer": 0,
+     "explain": "The Sun always lights half of the Moon, just like half of Earth is in daylight.",
+     "feedback": [
+      null,
+      "Half is always lit. At new moon, it faces away from us.",
+      "If all of it were lit, we would not have phases.",
+      "It is half, not a quarter."
+     ]
+    },
+    {
+     "q": "At a full moon, the Moon is…",
+     "choices": [
+      "on the opposite side of Earth from the Sun",
+      "between Earth and the Sun",
+      "in Earth's shadow",
+      "closest to the Sun"
+     ],
+     "answer": 0,
+     "explain": "At full moon, the Sun lights the side of the Moon that faces Earth.",
+     "feedback": [
+      null,
+      "Between Earth and the Sun is new moon.",
+      "Moving into Earth's shadow is a lunar eclipse.",
+      "It is on the far side of Earth from the Sun."
+     ]
+    },
+    {
+     "q": "The Moon is changing from full to new. It is…",
+     "choices": [
+      "waning",
+      "waxing",
+      "new",
+      "a quarter"
+     ],
+     "answer": 0,
+     "explain": "Waning means the visible lit part is shrinking.",
+     "feedback": [
+      null,
+      "Waxing means growing.",
+      "It has not reached new moon yet.",
+      "It is passing through the quarter on the way."
+     ]
+    },
+    {
+     "q": "What phase can you NOT see in the night sky?",
+     "choices": [
+      "New moon",
+      "Full moon",
+      "First quarter",
+      "Waxing gibbous"
+     ],
+     "answer": 0,
+     "explain": "At new moon, the lit half faces away from Earth.",
+     "feedback": [
+      null,
+      "Full moon is bright and easy to see.",
+      "First quarter is a half Moon.",
+      "Waxing gibbous is nearly full."
+     ]
+    },
+    {
+     "q": "Why does the Moon look the same size all month?",
+     "choices": [
+      "Its distance from Earth changes only a little",
+      "It is attached to the Sun",
+      "It grows and shrinks",
+      "Phases change its size"
+     ],
+     "answer": 0,
+     "explain": "The Moon is about the same distance all month, so it looks the same size.",
+     "feedback": [
+      null,
+      "It does not touch the Sun.",
+      "The Moon's size does not change.",
+      "Phases change the lit shape, not the size."
+     ]
+    },
+    {
+     "q": "Think harder: a friend says a crescent Moon is lit on its left side in the evening. What could be wrong?",
+     "choices": [
+      "In Alberta, an evening crescent is waxing and lit on the right",
+      "Nothing is wrong",
+      "Crescents are always lit on the left",
+      "It must be a full moon"
+     ],
+     "answer": 0,
+     "explain": "A waxing crescent appears in the evening sky after sunset and is lit on its right.",
+     "feedback": [
+      null,
+      "In Alberta the evening crescent is on the right. A left-lit crescent is waning and is seen in the morning.",
+      "Crescents can be lit on either side depending on whether it is waxing or waning.",
+      "A full moon is a complete disc."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Our word \"month\" comes from \"moon\". Many Indigenous peoples and cultures around the world follow the Moon's phases, and name each full moon. The tides in the ocean also follow the Moon, and astronauts have walked on its surface. NASA plans to return soon.",
+    "think": "If you stood on the Moon during a full moon, what would you see Earth looking like?"
+   },
+   "challenge": {
+    "title": "Go further: Oreo Moon phases",
+    "text": "Use sandwich cookies to model the eight phases. Scrape away the cream so it makes each shape.",
+    "steps": [
+     "Make the new moon, first quarter, full moon and last quarter.",
+     "Arrange them in order. Which way is the lit part growing?",
+     "Then observe the real Moon every night for a week and record its shape."
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Night Sky Observation Assignment (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Night%20Sky%20Observation%20Assignment.pdf",
+     "desc": "Go outside at night. Record the date, time, Moon phase and the constellations you can spot, and sketch what you see."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science",
+     "title": "Moon phases",
+     "url": "https://science.nasa.gov/moon/moon-phases/",
+     "desc": "See all eight phases and learn why the Moon changes shape."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Sky Science Study Notes (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Study%20Guide.pdf",
+     "desc": "Notes on the Sun, Earth's rotation, seasons, Moon phases and eclipses."
+    },
+    {
+     "type": "interactive",
+     "provider": "Stellarium",
+     "title": "Stellarium Web: a free planetarium",
+     "url": "https://stellarium-web.org/",
+     "desc": "Type in your town and see the real sky at any time and date, from your browser."
+    }
+   ],
+   "grownups": "This lesson explains why the Moon changes shape over about 29.5 days. Look at the Moon together on a few nights and ask whether it is waxing or waning.",
+   "path": "science/sun-moon-sky/moon-phases.html"
+  },
+  {
+   "slug": "eclipses",
+   "card": "assets/units/sun-moon-sky/lesson-4.svg",
+   "title": "Eclipses: When Shadows Line Up",
+   "nav_title": "Eclipses",
+   "intro": "In the middle of the day, the sky goes dark and the Sun becomes a black circle with a glowing ring. How can the Moon block the Sun?",
+   "description": "Grade 5 science: solar and lunar eclipses, how the Sun, Earth and Moon line up, why eclipses do not happen every month, and how to watch them safely, with an eclipse lab.",
+   "teaches": "Explain how a solar eclipse and a lunar eclipse happen, and why they are rare.",
+   "learn_heading": "What is an eclipse?",
+   "learn": [
+    {
+     "title": "An eclipse is a shadow on a moving world",
+     "body": "An eclipse happens when the Sun, Earth and Moon line up so that one casts a shadow on another. Every object lit by the Sun has a shadow behind it. Normally the shadows miss. During an eclipse they do not."
+    },
+    {
+     "title": "Two kinds of eclipse",
+     "body": "In a solar eclipse, the Moon moves between the Sun and Earth, and the Moon's shadow falls on part of Earth. For people in that shadow, the Sun is covered. In a lunar eclipse, Earth is between the Sun and the Moon, and Earth's shadow falls on the Moon.",
+     "visual": "<svg viewBox=\"0 0 640 264\" width=\"640\" role=\"img\" aria-label=\"Two kinds of eclipse. In a solar eclipse at new moon, the Moon is between the Sun and Earth, and its shadow falls on part of Earth. In a lunar eclipse at full moon, Earth is between the Sun and the Moon, and Earth's shadow falls on the Moon. Not to scale.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"640\" height=\"264\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"20\" y=\"26\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Solar eclipse (at new moon): the Moon is between the Sun and Earth</text><path d=\"M77.0 80.0L87.0 80.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M73.4 93.5L82.0 98.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M63.5 103.4L68.5 112.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 107.0L50.0 117.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M36.5 103.4L31.5 112.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.6 93.5L18.0 98.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M23.0 80.0L13.0 80.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.6 66.5L18.0 61.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M36.5 56.6L31.5 48.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 53.0L50.0 43.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M63.5 56.6L68.5 48.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M73.4 66.5L82.0 61.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"80\" r=\"22\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><path d=\"M372 66L500 72V92L372 98Z\" fill=\"#0f172a\" fill-opacity=\".3\"/><path d=\"M372 72L500 82L372 90Z\" fill=\"#0f172a\" fill-opacity=\".6\"/><circle cx=\"372\" cy=\"82\" r=\"10\" fill=\"url(#mo)\" stroke=\"#94a3b8\"/><g transform=\"rotate(0 520 82)\"><circle cx=\"520\" cy=\"82\" r=\"28\" fill=\"url(#ea)\"/><path d=\"M506.0 73.6q8.4 -8.4 16.8 -1.4t5.6 14.0q-11.2 8.4 -19.6 1.4z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180 520 82)\"><path d=\"M520 54A28 28 0 0 0 520 110A4.2 28 0 0 0 520 54Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><text x=\"372\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Moon</text><text x=\"520\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Earth</text><text x=\"50\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Sun</text><text x=\"20\" y=\"156\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Lunar eclipse (at full moon): Earth is between the Sun and the Moon</text><path d=\"M77.0 208.0L87.0 208.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M73.4 221.5L82.0 226.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M63.5 231.4L68.5 240.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 235.0L50.0 245.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M36.5 231.4L31.5 240.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.6 221.5L18.0 226.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M23.0 208.0L13.0 208.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M26.6 194.5L18.0 189.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M36.5 184.6L31.5 176.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 181.0L50.0 171.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M63.5 184.6L68.5 176.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M73.4 194.5L82.0 189.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"208\" r=\"22\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><g transform=\"rotate(0 300 208)\"><circle cx=\"300\" cy=\"208\" r=\"28\" fill=\"url(#ea)\"/><path d=\"M286.0 199.6q8.4 -8.4 16.8 -1.4t5.6 14.0q-11.2 8.4 -19.6 1.4z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180 300 208)\"><path d=\"M300 180A28 28 0 0 0 300 236A4.2 28 0 0 0 300 180Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><path d=\"M326 190L530 200V216L326 226Z\" fill=\"#0f172a\" fill-opacity=\".5\"/><circle cx=\"560\" cy=\"208\" r=\"16\" fill=\"#92400e\" stroke=\"#7c2d12\"/><text x=\"300\" y=\"250\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Earth</text><text x=\"560\" y=\"242\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Moon (dim and red)</text><text x=\"50\" y=\"246\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Sun</text></svg>"
+    },
+    {
+     "title": "Why not every month?",
+     "body": "The Moon passes new moon and full moon every month, so why no eclipse each time? The Moon's orbit is tilted about 5 degrees. Most months the Moon passes above or below the line between the Sun and Earth, so the shadows miss.",
+     "visual": "<svg viewBox=\"0 0 640 252\" width=\"640\" role=\"img\" aria-label=\"A side view showing that the Moon's orbit is tilted about 5 degrees compared to Earth's orbit, with the tilt exaggerated. Most months the Moon passes above or below the line between the Sun and Earth, so there is no eclipse. An eclipse happens only when the Moon crosses Earth's orbit plane at new or full moon.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"640\" height=\"252\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">The Moon's orbit is tilted about 5 degrees</text><path d=\"M30 130H610\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"610\" y=\"150\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"#2563eb\">Earth's orbit plane</text><path d=\"M30 160L610 100\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><text x=\"610\" y=\"82\" text-anchor=\"end\" font-size=\"12\" font-weight=\"600\" fill=\"#7c3aed\">Moon's orbit plane (tilt exaggerated)</text><path d=\"M83.0 130.0L93.0 130.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M79.9 141.5L88.6 146.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M71.5 149.9L76.5 158.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 153.0L60.0 163.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M48.5 149.9L43.5 158.6\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M40.1 141.5L31.4 146.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M37.0 130.0L27.0 130.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M40.1 118.5L31.4 113.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M48.5 110.1L43.5 101.4\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 107.0L60.0 97.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M71.5 110.1L76.5 101.4\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M79.9 118.5L88.6 113.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"130\" r=\"18\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><g transform=\"rotate(0 320 130)\"><circle cx=\"320\" cy=\"130\" r=\"20\" fill=\"url(#ea)\"/><path d=\"M310.0 124.0q6.0 -6.0 12.0 -1.0t4.0 10.0q-8.0 6.0 -14.0 1.0z\" fill=\"#4ade80\" fill-opacity=\".85\"/></g><g transform=\"rotate(180 320 130)\"><path d=\"M320 110A20 20 0 0 0 320 150A3.0 20 0 0 0 320 110Z\" fill=\"#0b1226\" fill-opacity=\".62\"/></g><circle cx=\"140\" cy=\"151\" r=\"8\" fill=\"url(#mo)\" stroke=\"#94a3b8\"/><circle cx=\"500\" cy=\"113\" r=\"8\" fill=\"url(#mo)\" stroke=\"#94a3b8\"/><text x=\"150\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">New moon: just below the line,</text><text x=\"150\" y=\"197\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">so the shadow misses Earth</text><text x=\"320\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Only when the Moon crosses Earth's plane at new or full moon do the three line up.</text></svg>"
+    },
+    {
+     "title": "A strange coincidence",
+     "body": "The Sun is about 400 times wider than the Moon. It is also about 400 times farther away. So from Earth the Sun and Moon look almost the same size, and the Moon can just cover the Sun in a total solar eclipse. A total solar eclipse crossed parts of eastern Canada on April 8, 2024."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "In a solar eclipse, which object is in the middle?",
+     "choices": [
+      "The Moon",
+      "Earth",
+      "The Sun"
+     ],
+     "answer": 0,
+     "explain": "The Moon passes between the Sun and Earth.",
+     "feedback": [
+      null,
+      "Earth is in the middle during a lunar eclipse.",
+      "The Sun is the light source. It is never in the middle."
+     ]
+    },
+    {
+     "q": "How should you watch a solar eclipse?",
+     "choices": [
+      "With certified eclipse glasses or a pinhole viewer",
+      "Looking right at it for a short time",
+      "With sunglasses"
+     ],
+     "answer": 0,
+     "explain": "Only certified solar filters protect your eyes.",
+     "feedback": [
+      null,
+      "Looking at the Sun can permanently damage your eyes, even for a short time.",
+      "Regular sunglasses are not nearly dark enough."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Eclipse",
+     "When one object blocks light so that its shadow falls on another.",
+     "ee-KLIPS"
+    ],
+    [
+     "Solar eclipse",
+     "The Moon moves between the Sun and Earth and blocks the Sun for people in its shadow."
+    ],
+    [
+     "Lunar eclipse",
+     "Earth moves between the Sun and the Moon, and Earth's shadow falls on the Moon."
+    ],
+    [
+     "Umbra",
+     "The darkest part of a shadow, where the light is completely blocked.",
+     "UM-bra"
+    ],
+    [
+     "Total eclipse",
+     "An eclipse where the Sun or the Moon is completely covered."
+    ],
+    [
+     "Corona",
+     "The Sun's glowing outer layer, visible during a total solar eclipse.",
+     "ko-ROH-na"
+    ]
+   ],
+   "explore": {
+    "heading": "Eclipse Lab",
+    "type": "interactive",
+    "name": "eclipse-lab",
+    "title": "Eclipse Lab: line up the Sun, Moon and Earth",
+    "height": 600,
+    "text": "Slide the Moon around its orbit. When do the shadows line up? Turn the Moon's orbit tilt on and off to see why eclipses are rare. Then see what each eclipse looks like from Earth.",
+    "description": "The tilt and distances are exaggerated so you can see them. Never look at the Sun without proper eclipse glasses."
+   },
+   "examples": [
+    {
+     "title": "Which eclipse is it?",
+     "steps": [
+      "The Moon is a full moon and slowly turns dim and red.",
+      "Full moon means the Moon is on the far side of Earth from the Sun.",
+      "That is a lunar eclipse. It is safe to watch with your eyes."
+     ]
+    },
+    {
+     "title": "Pinhole viewer",
+     "steps": [
+      "Poke a small hole in a piece of card.",
+      "Stand with your back to the Sun and hold the card so sunlight passes through the hole onto a second card.",
+      "You will see a small image of the Sun, which shows the eclipse safely."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"There is an eclipse every month.\"",
+    "why": "The Moon's orbit is tilted about 5 degrees, so most months its shadow misses Earth, and Earth's shadow misses the Moon. Eclipses only happen when the Moon crosses Earth's orbit plane at new or full moon."
+   },
+   "guided": {
+    "problem": "You see a total lunar eclipse. Let's work out where everything is.",
+    "steps": [
+     {
+      "q": "What is the Moon's phase during a lunar eclipse?",
+      "answers": [
+       "full",
+       "fullmoon"
+      ],
+      "hint": "Earth is between the Sun and the Moon.",
+      "explain": "A lunar eclipse always happens at full moon."
+     },
+     {
+      "q": "Whose shadow falls on the Moon? (Earth's or the Sun's)",
+      "answers": [
+       "earths",
+       "earth",
+       "earthsshadow"
+      ],
+      "hint": "The Moon enters a shadow made by something.",
+      "explain": "Earth's shadow falls on the Moon."
+     },
+     {
+      "q": "Is it safe to watch with your eyes? (yes or no)",
+      "answers": [
+       "yes"
+      ],
+      "hint": "The Moon is not bright like the Sun.",
+      "explain": "Yes. A lunar eclipse is safe to watch, but never stare at the Sun."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "During a solar eclipse, the Moon is between…",
+     "choices": [
+      "The Sun and Earth",
+      "Earth and a star",
+      "The Sun and Mars",
+      "Earth and the Sun's shadow"
+     ],
+     "answer": 0,
+     "explain": "The Moon blocks sunlight from reaching part of Earth.",
+     "feedback": [
+      null,
+      "It is not about stars.",
+      "Mars is not involved.",
+      "The Moon makes the shadow. It is not between Earth and a shadow."
+     ]
+    },
+    {
+     "q": "A solar eclipse can only happen at…",
+     "choices": [
+      "New moon",
+      "Full moon",
+      "First quarter",
+      "Any phase"
+     ],
+     "answer": 0,
+     "explain": "The Moon is between the Sun and Earth only at new moon.",
+     "feedback": [
+      null,
+      "A solar eclipse cannot happen at full moon, when the Moon is on the far side of Earth.",
+      "At first quarter, the Moon is off to the side.",
+      "It needs a perfect line-up at new moon."
+     ]
+    },
+    {
+     "q": "Why do we not get an eclipse every month?",
+     "choices": [
+      "The Moon's orbit is tilted",
+      "The Moon is too small",
+      "The Sun moves away",
+      "Earth stops spinning"
+     ],
+     "answer": 0,
+     "explain": "The tilt makes the Moon usually miss the line-up.",
+     "feedback": [
+      null,
+      "Size is not the reason. The Moon can cover the Sun.",
+      "The Sun stays put.",
+      "Earth spins all the time."
+     ]
+    },
+    {
+     "q": "What should you NEVER do during a solar eclipse?",
+     "choices": [
+      "Look at the Sun without proper eclipse glasses",
+      "Use a pinhole viewer",
+      "Watch the shadows on the ground",
+      "Wear certified glasses"
+     ],
+     "answer": 0,
+     "explain": "The Sun is so bright it can burn your eyes, even during an eclipse.",
+     "feedback": [
+      null,
+      "A pinhole viewer is a safe way to watch.",
+      "Shadows on the ground are safe to watch.",
+      "Certified eclipse glasses are safe."
+     ]
+    },
+    {
+     "q": "During a lunar eclipse, the Moon often turns…",
+     "choices": [
+      "Dim and red",
+      "Bright blue",
+      "Green",
+      "Black and gone"
+     ],
+     "answer": 0,
+     "explain": "Earth's atmosphere bends a little red light onto the Moon.",
+     "feedback": [
+      null,
+      "The Moon does not get brighter in Earth's shadow.",
+      "Green is not what we see.",
+      "It becomes dim and reddish, so we can still see it."
+     ]
+    },
+    {
+     "q": "Think harder: why can the Moon almost exactly cover the Sun?",
+     "choices": [
+      "The Sun is about 400 times wider but about 400 times farther away",
+      "The Moon is the same size as the Sun",
+      "The Moon is closer than the Sun and bigger",
+      "The Sun gets smaller"
+     ],
+     "answer": 0,
+     "explain": "Sun and Moon both look about half a degree wide from Earth.",
+     "feedback": [
+      null,
+      "The Moon is much smaller than the Sun.",
+      "The Moon is closer, but it is much smaller, not bigger.",
+      "The Sun does not shrink."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "For thousands of years, people have recorded eclipses. Many cultures had stories to explain them, and some astronomers could predict them. Today scientists use total solar eclipses to study the Sun's corona, which is hard to see at other times.",
+    "think": "How would it feel to stand in the Moon's shadow in the middle of the day? What would change around you?"
+   },
+   "challenge": {
+    "title": "Go further: model an eclipse",
+    "text": "In a dark room, use a lamp (the Sun), a tennis ball (the Moon) and a basketball or globe (Earth).",
+    "steps": [
+     "Place the lamp on one side. Hold the tennis ball between the lamp and the globe so its shadow falls on the globe: that is a solar eclipse.",
+     "Now put Earth between the lamp and the tennis ball. What happens to the ball? That is a lunar eclipse.",
+     "Hold the tennis ball slightly higher. Does it still make an eclipse? Why not?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Sky Science Study Notes (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Sky%20Science%20Study%20Guide.pdf",
+     "desc": "Notes on the Sun, Earth's rotation, seasons, Moon phases and eclipses."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Space Place",
+     "title": "NASA Space Place",
+     "url": "https://spaceplace.nasa.gov/",
+     "desc": "NASA's website for kids: games, videos and short explanations about space."
+    },
+    {
+     "type": "website",
+     "provider": "Canadian Space Agency",
+     "title": "Canadian Space Agency",
+     "url": "https://www.asc-csa.gc.ca/eng/",
+     "desc": "Canada's space agency: astronauts, the Canadarm and Canadian space science."
+    },
+    {
+     "type": "interactive",
+     "provider": "Stellarium",
+     "title": "Stellarium Web: a free planetarium",
+     "url": "https://stellarium-web.org/",
+     "desc": "Type in your town and see the real sky at any time and date, from your browser."
+    }
+   ],
+   "grownups": "This lesson explains solar and lunar eclipses and why they are rare. If an eclipse is coming, plan to watch together with certified eclipse glasses or a pinhole viewer. Never look at the Sun directly.",
+   "path": "science/sun-moon-sky/eclipses.html"
+  },
+  {
+   "slug": "stars-and-constellations",
+   "card": "assets/units/sun-moon-sky/lesson-5.svg",
+   "title": "Stars and Constellations",
+   "nav_title": "Stars",
+   "intro": "On a clear night in Alberta you can see thousands of stars. People have connected them into pictures for thousands of years. Learn to find Polaris, the star that does not move.",
+   "description": "Grade 5 science: stars as distant suns, constellations, the Big Dipper and Polaris, why stars seem to move, and how to read the night sky, with a night sky lab.",
+   "teaches": "Explain that stars are distant suns, that constellations are patterns, and that the sky seems to turn around Polaris because Earth spins.",
+   "learn_heading": "What are stars and constellations?",
+   "learn": [
+    {
+     "title": "Stars are suns, very far away",
+     "body": "A star is a giant ball of hot, glowing gas that makes its own light. Our Sun is a star. Other stars look tiny only because they are so far away. Even the closest ones are millions of times farther than the Sun, so their light takes years to reach us."
+    },
+    {
+     "title": "Constellations are connect-the-dots",
+     "body": "A constellation is a pattern of stars that people have imagined as a picture, like a hunter, a bear or a W. The stars in a constellation are usually not close together. They only look that way from Earth. Different cultures see different pictures in the same stars.",
+     "visual": "<svg viewBox=\"0 0 600 204\" width=\"600\" role=\"img\" aria-label=\"Three constellations drawn as connect-the-dots. The Big Dipper looks like a pot with a handle. Cassiopeia looks like a W or an M. Orion looks like a hunter with a belt of three stars.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"600\" height=\"204\" rx=\"14\" fill=\"#e8eefc\"/><path d=\"M30 90L60 80\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M60 80L88 86\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M88 86L112 70\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M112 70L118 40\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M118 40L160 36\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M160 36L166 66\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M166 66L112 70\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"90\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"60\" cy=\"80\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"88\" cy=\"86\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"112\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"118\" cy=\"40\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"160\" cy=\"36\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"166\" cy=\"66\" r=\"5\" fill=\"#0f172a\"/><text x=\"104.85714285714286\" y=\"168\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Big Dipper</text><path d=\"M250 40L275 80\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M275 80L300 56\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M300 56L325 90\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M325 90L350 50\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"40\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"275\" cy=\"80\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"300\" cy=\"56\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"325\" cy=\"90\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"350\" cy=\"50\" r=\"5\" fill=\"#0f172a\"/><text x=\"300.0\" y=\"168\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Cassiopeia</text><path d=\"M470 30L487 80\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M540 36L523 72\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M487 80L505 76\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M505 76L523 72\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M487 80L470 130\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M523 72L545 126\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M470 30L540 36\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"30\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"540\" cy=\"36\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"487\" cy=\"80\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"505\" cy=\"76\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"523\" cy=\"72\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"470\" cy=\"130\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"545\" cy=\"126\" r=\"5\" fill=\"#0f172a\"/><text x=\"505.7142857142857\" y=\"168\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Orion</text><text x=\"98\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">looks like a pot with a handle</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">looks like a W or an M</text><text x=\"505\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">a hunter with a belt of 3 stars</text></svg>"
+    },
+    {
+     "title": "Find the North Star",
+     "body": "The Big Dipper is easy to spot in Alberta. Follow the two stars at the end of its bowl, Dubhe and Merak, and keep going about five times as far. You will reach Polaris, the North Star. It sits almost exactly above Earth's North Pole, so it barely moves.",
+     "visual": "<svg viewBox=\"0 0 620 262\" width=\"620\" role=\"img\" aria-label=\"The Big Dipper with a line drawn through the two stars at the end of its bowl, Dubhe and Merak, pointing up to Polaris, the North Star.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"620\" height=\"262\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M60 190L120 176L175 184L230 158L240 106L320 98L334 152L230 158\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 106L320 98\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M240 106L180 22\" stroke=\"none\"/><path d=\"M240 106L330 46\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><circle cx=\"330\" cy=\"46\" r=\"8\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"354\" y=\"40\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#b45309\">Polaris, the North Star</text><circle cx=\"60\" cy=\"190\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"120\" cy=\"176\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"175\" cy=\"184\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"230\" cy=\"158\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"240\" cy=\"106\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"320\" cy=\"98\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"334\" cy=\"152\" r=\"6\" fill=\"#0f172a\"/><text x=\"240\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#334155\">Dubhe</text><text x=\"322\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#334155\">Merak</text><text x=\"150\" y=\"228\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">The Big Dipper</text><text x=\"150\" y=\"246\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Follow the two end stars of the bowl to find Polaris</text></svg>"
+    },
+    {
+     "title": "The whole sky turns around Polaris",
+     "body": "If you watch the stars for hours, they seem to travel in circles around Polaris. They are not moving. Earth is spinning. Because of Earth's orbit, the stars you see in the evening also change from season to season. Orion, for example, is a winter constellation.",
+     "visual": "<svg viewBox=\"0 0 660 290\" width=\"660\" role=\"img\" aria-label=\"A long-exposure style drawing of stars tracing circles around Polaris during the night. The stars seem to move because Earth is spinning. Stars near Polaris never set in Alberta.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mo\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#cbd5e1\"/></radialGradient><radialGradient id=\"ea\" cx=\".35\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#7dd3fc\"/><stop offset=\".5\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></radialGradient></defs><rect width=\"660\" height=\"290\" rx=\"14\" fill=\"#f1f6fc\"/><circle cx=\"190\" cy=\"150\" r=\"30\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"190\" cy=\"150\" r=\"60\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"190\" cy=\"150\" r=\"90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"190\" cy=\"150\" r=\"120\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><path d=\"M228.8 179.3A48.6 48.6 0 0 1 191.1 198.6\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.3 203.4A64.6 64.6 0 0 1 170.8 211.7\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M164.2 168.4A31.7 31.7 0 0 1 159.6 141.2\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.1 38.9A116.8 116.8 0 0 1 299.5 109.3\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M207.9 249.9A101.5 101.5 0 0 1 122.8 226.1\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M176.9 227.6A78.7 78.7 0 0 1 121.1 188.0\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M223.2 176.1A42.3 42.3 0 0 1 190.2 192.3\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M231.6 129.4A46.4 46.4 0 0 1 232.0 169.8\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M227.3 48.8A107.9 107.9 0 0 1 292.5 116.3\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.6 248.5A105.0 105.0 0 0 1 135.6 239.9\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M150.8 110.0A56.0 56.0 0 0 1 197.0 94.5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M249.8 72.1A98.2 98.2 0 0 1 288.2 148.4\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M286.7 208.5A113.0 113.0 0 0 1 204.2 262.1\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M149.4 74.7A85.6 85.6 0 0 1 223.8 71.4\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M223.2 217.9A75.6 75.6 0 0 1 157.4 218.2\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M251.3 188.5A72.4 72.4 0 0 1 197.9 221.9\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M268.4 61.2A118.5 118.5 0 0 1 308.3 156.2\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M165.3 225.8A79.8 79.8 0 0 1 115.2 177.8\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M85.8 99.3A115.9 115.9 0 0 1 164.9 36.9\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M255.2 57.4A113.2 113.2 0 0 1 303.0 143.5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M125.0 189.1A75.8 75.8 0 0 1 119.0 123.4\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M113.0 185.7A84.9 84.9 0 0 1 114.1 111.9\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M176.1 188.7A41.1 41.1 0 0 1 151.0 163.2\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M292.4 178.5A106.3 106.3 0 0 1 231.3 247.9\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M169.2 128.9A29.6 29.6 0 0 1 193.6 120.6\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M138.2 138.6A53.0 53.0 0 0 1 166.7 102.4\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"190\" cy=\"150\" r=\"6\" fill=\"#f59e0b\"/><text x=\"202\" y=\"142\" text-anchor=\"start\" font-size=\"12\" font-weight=\"800\" fill=\"#b45309\">Polaris</text><text x=\"420\" y=\"100\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">All night, the stars trace</text><text x=\"420\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">circles around Polaris.</text><text x=\"420\" y=\"152\" text-anchor=\"start\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">It is not the stars that move.</text><text x=\"420\" y=\"170\" text-anchor=\"start\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">It is Earth spinning.</text><text x=\"420\" y=\"202\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Stars in the far north, like the</text><text x=\"420\" y=\"218\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Big Dipper, never set in Alberta.</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What is a star?",
+     "choices": [
+      "A giant ball of hot glowing gas that makes its own light",
+      "A small hole in the sky",
+      "A planet that reflects light"
+     ],
+     "answer": 0,
+     "explain": "Stars are suns: they make their own light.",
+     "feedback": [
+      null,
+      "Stars are huge balls of gas, not holes.",
+      "Planets reflect light. Stars make their own."
+     ]
+    },
+    {
+     "q": "Which star hardly moves in the night sky?",
+     "choices": [
+      "Polaris",
+      "Sirius",
+      "The Moon"
+     ],
+     "answer": 0,
+     "explain": "Polaris is almost directly above Earth's North Pole.",
+     "feedback": [
+      null,
+      "Sirius moves across the sky like most stars.",
+      "The Moon moves across the sky too."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Star",
+     "A giant ball of hot gas that makes its own light. The Sun is a star."
+    ],
+    [
+     "Constellation",
+     "A pattern of stars that people see as a picture.",
+     "kon-stuh-LAY-shun"
+    ],
+    [
+     "Polaris",
+     "The North Star. It sits almost directly above Earth's North Pole.",
+     "po-LAIR-iss"
+    ],
+    [
+     "Big Dipper",
+     "Seven bright stars that look like a pot with a handle. Part of the constellation Ursa Major, the Great Bear."
+    ],
+    [
+     "Light-year",
+     "The distance light travels in one year, about 9.5 million million kilometres."
+    ],
+    [
+     "Planet",
+     "A world that circles a star. Planets reflect starlight and look like bright stars that move slowly."
+    ]
+   ],
+   "explore": {
+    "heading": "Night Sky Lab",
+    "type": "interactive",
+    "name": "sky-lab",
+    "title": "Night Sky Lab: the real sky over Alberta",
+    "height": 600,
+    "text": "Slide through the night and through the year to see which stars are up over Alberta. Switch on the constellation lines, tap a star to learn its name, and complete the mission: find Polaris!",
+    "description": "Star positions come from real star catalogues for Calgary (51 degrees north)."
+   },
+   "examples": [
+    {
+     "title": "Finding north at night",
+     "steps": [
+      "Find the Big Dipper. It is the biggest, brightest pattern in the north.",
+      "Draw a line through the two stars on the end of the bowl and go up about five times that distance.",
+      "The bright star you reach is Polaris. Face it, and you are looking north."
+     ]
+    },
+    {
+     "title": "Why can't you see Orion in summer?",
+     "steps": [
+      "In summer evenings, Orion is in the same direction as the Sun, so it is up during the day.",
+      "In winter, Earth is on the other side of the Sun, so Orion is up at night.",
+      "As Earth orbits, we see different stars at night through the year."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"The stars move across the sky every night.\"",
+    "why": "The stars are not going anywhere. Earth spins, so the stars seem to turn around Polaris, just like the Sun seems to move across the sky in the day."
+   },
+   "guided": {
+    "problem": "Aiyana wants to find north using the stars.",
+    "steps": [
+     {
+      "q": "Which easy-to-find pattern should she start with?",
+      "answers": [
+       "bigdipper",
+       "thebigdipper",
+       "dipper"
+      ],
+      "hint": "It looks like a pot with a handle.",
+      "explain": "The Big Dipper is easy to find."
+     },
+     {
+      "q": "Which star is she looking for at the end of the line?",
+      "answers": [
+       "polaris",
+       "northstar",
+       "thenorthstar"
+      ],
+      "hint": "It is also called the North Star.",
+      "explain": "Polaris is the North Star."
+     },
+     {
+      "q": "When she faces Polaris, which direction is she facing?",
+      "answers": [
+       "north"
+      ],
+      "hint": "It is called the North Star.",
+      "explain": "She is facing north."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Why do stars look so tiny?",
+     "choices": [
+      "They are very far away",
+      "They are very small",
+      "They are cold",
+      "They are behind the Moon"
+     ],
+     "answer": 0,
+     "explain": "Stars are huge, but they are so far away they look like points.",
+     "feedback": [
+      null,
+      "Most stars are bigger than the Sun.",
+      "Stars are very hot, not cold.",
+      "The Moon does not hide them."
+     ]
+    },
+    {
+     "q": "The Sun is…",
+     "choices": [
+      "a star",
+      "a planet",
+      "a moon",
+      "a comet"
+     ],
+     "answer": 0,
+     "explain": "The Sun is the closest star to Earth.",
+     "feedback": [
+      null,
+      "Planets do not make their own light.",
+      "Moons circle planets.",
+      "Comets are icy objects."
+     ]
+    },
+    {
+     "q": "What is a constellation?",
+     "choices": [
+      "A pattern of stars people have imagined as a picture",
+      "A kind of planet",
+      "A group of stars that are close together in space",
+      "A telescope"
+     ],
+     "answer": 0,
+     "explain": "Constellations are patterns we see from Earth.",
+     "feedback": [
+      null,
+      "A planet is a different kind of object.",
+      "Constellation stars are usually far from each other. They only look close.",
+      "A telescope is a tool for looking at stars."
+     ]
+    },
+    {
+     "q": "Why does Polaris stay in almost the same place?",
+     "choices": [
+      "It is almost directly above Earth's North Pole",
+      "It is the biggest star",
+      "It is stuck to the Moon",
+      "It is the closest star"
+     ],
+     "answer": 0,
+     "explain": "Earth spins around an axis that points almost right at Polaris.",
+     "feedback": [
+      null,
+      "It is not the biggest star.",
+      "It has nothing to do with the Moon.",
+      "It is not the closest star."
+     ]
+    },
+    {
+     "q": "Why do the stars seem to travel across the sky during the night?",
+     "choices": [
+      "Earth spins",
+      "The stars orbit the Sun every night",
+      "The Moon pushes them",
+      "The Sun pulls them"
+     ],
+     "answer": 0,
+     "explain": "As Earth turns, our view of the sky turns too.",
+     "feedback": [
+      null,
+      "Stars do not orbit the Sun every night.",
+      "The Moon does not push stars.",
+      "The Sun does not pull them across the sky."
+     ]
+    },
+    {
+     "q": "Think harder: why can we see different constellations in winter than in summer?",
+     "choices": [
+      "Earth is on the other side of the Sun, so we face different stars at night",
+      "Stars die and are born each season",
+      "The Moon covers them",
+      "Stars only shine in winter"
+     ],
+     "answer": 0,
+     "explain": "As Earth orbits, the night side faces different parts of the sky.",
+     "feedback": [
+      null,
+      "Stars last for millions of years.",
+      "The Moon cannot cover most of the sky.",
+      "Stars shine all year. We just cannot see some during the day."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Indigenous peoples across Canada, including the Plains nations of Alberta, have their own rich sky knowledge and stories, often different from the Greek names. Sailors and travellers have used the North Star to find their way for thousands of years. Today, astronomers in Alberta study the sky at the University of Calgary's Rothney Astrophysical Observatory.",
+    "think": "If you had to invent your own constellation from the Big Dipper's stars, what picture would you see?"
+   },
+   "challenge": {
+    "title": "Go further: your own sky journal",
+    "text": "Pick a clear night. Go outside with an adult, once your eyes get used to the dark (about 15 minutes).",
+    "steps": [
+     "Find the Big Dipper and Polaris. Draw what you see.",
+     "Come back an hour later. Did the stars move? In which direction?",
+     "Find a star that did not move much. Which one is it, and why?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Night Sky Observation Assignment (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Night%20Sky%20Observation%20Assignment.pdf",
+     "desc": "Go outside at night. Record the date, time, Moon phase and the constellations you can spot, and sketch what you see."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Constellation Assignment (PDF)",
+     "url": "https://gradesix.mrpolsky.com/ewExternalFiles/Constellation%20Assignment.pdf",
+     "desc": "Research and draw a constellation, then build a model of it."
+    },
+    {
+     "type": "interactive",
+     "provider": "Stellarium",
+     "title": "Stellarium Web: a free planetarium",
+     "url": "https://stellarium-web.org/",
+     "desc": "Type in your town and see the real sky at any time and date, from your browser."
+    },
+    {
+     "type": "website",
+     "provider": "Royal Astronomical Society of Canada",
+     "title": "RASC: find a star party",
+     "url": "https://rasc.ca/",
+     "desc": "Canada's astronomy club. Find telescope nights near you (ask an adult)."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Space Place",
+     "title": "NASA Space Place",
+     "url": "https://spaceplace.nasa.gov/",
+     "desc": "NASA's website for kids: games, videos and short explanations about space."
+    }
+   ],
+   "grownups": "This lesson introduces stars, constellations and finding the North Star. A clear, dark evening and a printed star map or a free app makes a wonderful family project. Check the date and time for the best view.",
+   "path": "science/sun-moon-sky/stars-and-constellations.html"
+  }
+ ]
+}
