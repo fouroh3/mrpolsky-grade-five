@@ -1,0 +1,39 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Polygon Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+
+</style></head><body><div class="app">
+<div class="top"><h1>Name that shape</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Name it</button><button class="btn" id="m2" aria-pressed="false">Regular?</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,S,ans;
+function reg(n,r,rot){var p=[];for(var i=0;i<n;i++){var a=(rot||-90)*Math.PI/180+i*2*Math.PI/n;p.push([100+r*Math.cos(a),80+r*Math.sin(a)])}return p}
+var NAMES={3:'Triangle',4:'Quadrilateral',5:'Pentagon',6:'Hexagon',7:'Heptagon',8:'Octagon'};
+var SH=[
+ {p:reg(3,70),n:3,r:1,l:'equilateral triangle'},{p:[[40,130],[160,130],[120,30]],n:3,r:0,l:'triangle'},{p:[[40,40],[160,40],[160,120],[40,120]],n:4,r:0,l:'rectangle'},
+ {p:[[50,30],[150,30],[150,130],[50,130]],n:4,r:1,l:'square'},{p:[[60,30],[170,30],[140,130],[30,130]],n:4,r:0,l:'parallelogram'},{p:[[70,30],[130,30],[170,130],[30,130]],n:4,r:0,l:'trapezoid'},
+ {p:reg(5,68),n:5,r:1,l:'regular pentagon'},{p:[[40,110],[60,35],[120,25],[170,70],[130,130]],n:5,r:0,l:'pentagon'},{p:reg(6,68,0),n:6,r:1,l:'regular hexagon'},{p:[[30,80],[70,30],[140,30],[170,80],[140,130],[70,130]],n:6,r:0,l:'hexagon'},
+ {p:reg(7,68),n:7,r:1,l:'regular heptagon'},{p:reg(8,68,-67.5),n:8,r:1,l:'regular octagon'},{p:[[40,40],[100,25],[170,50],[160,100],[120,130],[60,120],[30,90],[35,60]],n:8,r:0,l:'octagon'},
+ {curve:1,n:0,l:'circle (curved, so not a polygon)'},{open:1,n:0,l:'open shape (not closed, so not a polygon)'}];
+function svg(s){var h='<svg class="fig" viewBox="0 0 200 160" role="img" aria-label="A shape">';
+ if(s.curve)h+='<circle cx="100" cy="80" r="62" fill="#1464ed" fill-opacity=".25" stroke="#1464ed" stroke-width="4"/>';
+ else if(s.open)h+='<polyline points="40,130 60,40 120,30 170,70 130,130" fill="none" stroke="#1464ed" stroke-width="4" stroke-linejoin="round"/>';
+ else h+='<polygon points="'+s.p.map(function(q){return q.join(',')}).join(' ')+'" fill="#1464ed" fill-opacity=".25" stroke="#1464ed" stroke-width="4" stroke-linejoin="round"/>'+s.p.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="#0f172a"/>'}).join('');
+ return h+'</svg>'}
+function nx(){S=SH[Math.floor(Math.random()*SH.length)];if(mode===2){var pl=SH.filter(function(x){return x.n>0});S=pl[Math.floor(Math.random()*pl.length)]}draw()}
+function draw(){var opts,right;
+ if(mode===1){opts=['Triangle','Quadrilateral','Pentagon','Hexagon','Heptagon','Octagon','Not a polygon'];right=S.n?NAMES[S.n]:'Not a polygon'}else{opts=['Regular','Irregular'];right=S.r?'Regular':'Irregular'}
+ $('pane').innerHTML=svg(S)+'<div class="q">'+(mode===1?'What is this shape?':'Are all the sides and all the angles equal?')+'</div><div class="ch" id="ch">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><p id="f" role="status" style="margin:6px 0"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=b.textContent===right;b.classList.add(ok?'good':'bad');$('f').innerHTML=ok?'<b>Yes!</b> '+(S.n?'It has '+S.n+' straight sides, all closed in: a '+S.l+'.':'It is a '+S.l+'. A polygon needs straight sides and must be closed.'):'Count the straight sides, and check that the shape is closed with no curves.';if(ok)$('nx').hidden=false}});$('nx').onclick=nx}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);nx()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};nx();
+
+})();
+</script></body></html>

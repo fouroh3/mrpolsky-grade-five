@@ -1,0 +1,40 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Triangle Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+.sl{display:grid;grid-template-columns:70px 1fr 28px;gap:6px;align-items:center;font-size:14px;margin:2px 0}.sl input{width:100%}
+</style></head><body><div class="app">
+<div class="top"><h1>Build a triangle</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Challenge</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,a=5,b=5,c=5,T=null;
+function cls(a,b,c){var s=[a,b,c].sort(function(x,y){return x-y}),sides=s[0]===s[2]?'equilateral':(s[0]===s[1]||s[1]===s[2])?'isosceles':'scalene';
+ var l=s[2]*s[2],o=s[0]*s[0]+s[1]*s[1],ang=l===o?'right':l>o?'obtuse':'acute';return {sides:sides,ang:ang,ok:s[0]+s[1]>s[2]}}
+function fig(){var k=cls(a,b,c),h='<svg class="fig" viewBox="0 0 220 130" style="max-height:30vh" role="img" aria-label="Your triangle">';
+ if(k.ok){var x=(a*a+c*c-b*b)/(2*c),y=Math.sqrt(Math.max(0,a*a-x*x)),sc=Math.min(190/c,100/Math.max(y,.1),20),ox=110-c*sc/2,oy=120;
+  var P=[[ox,oy],[ox+c*sc,oy],[ox+x*sc,oy-y*sc]];h+='<polygon points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="#0f766e" fill-opacity=".25" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>';
+  var mid=function(p,q){return [(p[0]+q[0])/2,(p[1]+q[1])/2]};var m1=mid(P[0],P[2]),m2=mid(P[1],P[2]),m3=mid(P[0],P[1]);
+  h+='<text x="'+(m1[0]-8)+'" y="'+m1[1]+'" font-size="12" font-weight="700" text-anchor="end">'+a+'</text><text x="'+(m2[0]+8)+'" y="'+m2[1]+'" font-size="12" font-weight="700">'+b+'</text><text x="'+m3[0]+'" y="'+(oy+11)+'" font-size="12" font-weight="700" text-anchor="middle">'+c+'</text>'}
+ else h+='<text x="110" y="70" text-anchor="middle" font-size="14" fill="#be123c" font-weight="700">These sides cannot close up.</text>';
+ return h+'</svg>'}
+function upd(){var k=cls(a,b,c),s=[a,b,c].sort(function(x,y){return x-y});$('sv').innerHTML=fig();
+ $('rs').innerHTML=k.ok?'<b>By sides:</b> '+k.sides+'. <b>By angles:</b> '+k.ang+'.':'The two short sides must add up to more than the long side. '+s[0]+' + '+s[1]+' is not more than '+s[2]+'.';
+ $('va').textContent=a;$('vb').textContent=b;$('vc').textContent=c}
+function newT(){var ok=[['scalene','acute'],['scalene','right'],['scalene','obtuse'],['isosceles','acute'],['isosceles','obtuse'],['equilateral','acute']];var t=ok[Math.floor(Math.random()*ok.length)];T={sides:t[0],ang:t[1]}}
+function draw(){var sl=function(id,v,l,o){return '<div class="sl"><label for="'+id+'">'+l+'</label><input type="range" id="'+id+'" min="1" max="10" value="'+v+'"><b id="'+o+'"></b></div>'};
+ var h='<div id="sv"></div>'+sl('sa',a,'Side 1','va')+sl('sb',b,'Side 2','vb')+sl('sc',c,'Base','vc')+'<p style="margin:6px 0" id="rs"></p>';
+ if(mode===2){if(!T)newT();h+='<div class="q">Challenge: build a <b>'+T.sides+'</b>, <b>'+T.ang+'</b> triangle.</div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nt">New challenge</button></div><p id="f" role="status"></p>'}
+ $('pane').innerHTML=h;upd();
+ ['sa','sb','sc'].forEach(function(id){$(id).oninput=function(){a=+$('sa').value;b=+$('sb').value;c=+$('sc').value;upd();if($('f'))$('f').textContent=''}});
+ if(mode===2){$('ck').onclick=function(){var k=cls(a,b,c);$('f').innerHTML=(k.ok&&k.sides===T.sides&&k.ang===T.ang)?'<b>Yes!</b> That is a '+k.sides+' '+k.ang+' triangle.':(!k.ok?'First make a triangle that closes.':'Yours is '+k.sides+' and '+k.ang+'. Try again.')};$('nt').onclick=function(){newT();draw()}}}
+function go(m){mode=m;T=null;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);draw()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};draw();
+
+})();
+</script></body></html>
