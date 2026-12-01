@@ -1,0 +1,1863 @@
+{
+ "id": "weather-climate",
+ "subject": "science",
+ "title": "Weather & Climate",
+ "path": "science/weather-climate/index.html",
+ "symbol": "☁",
+ "mark": "blue",
+ "accent": "#0369a1",
+ "art": "assets/units/weather-climate/hero.svg",
+ "description": "Grade 5 science: measuring the weather, the water cycle, clouds, air pressure, wind and fronts, and the difference between weather and climate. Five interactive labs.",
+ "intro": "Read the instruments, follow a drop of water, build a thunderstorm, move a cold front across Alberta and compare the climates of five Canadian cities. Five hands-on labs, then forecast the weather yourself.",
+ "goals": [
+  "I can measure weather with instruments and read weather symbols.",
+  "I can describe the water cycle and explain how the Sun powers it.",
+  "I can name the main cloud types and say what weather they bring.",
+  "I can explain how pressure makes wind, and how fronts change the weather.",
+  "I can tell weather from climate and explain what shapes a place's climate."
+ ],
+ "centrepiece": {
+  "nav": "Weather Station Lab",
+  "kicker": "Start here: read the weather",
+  "heading": "Weather Station Lab: be the meteorologist",
+  "text": "Pick a kind of Alberta weather and watch six instruments respond. Then take the Weather Reporter challenge: use only the numbers to work out what the weather is.",
+  "name": "weather-station-lab",
+  "title": "Weather Station Lab",
+  "height": 600,
+  "dark": false
+ },
+ "keywords": [
+  "weather instruments for kids",
+  "water cycle grade 5",
+  "types of clouds for kids",
+  "what are cold fronts and warm fronts",
+  "weather vs climate",
+  "what is a Chinook",
+  "high and low pressure explained",
+  "Alberta grade 5 science weather",
+  "weather watch grade 5"
+ ],
+ "activities": [
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Weather Vocabulary (PDF)",
+   "url": "/ewExternalFiles/Weather%20Vocabulary.pdf",
+   "desc": "Mr. Polsky's weather word list."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Weather Task (PDF)",
+   "url": "/ewExternalFiles/Weather%20Task.pdf",
+   "desc": "The weather project: observe, record and report on the weather."
+  },
+  {
+   "type": "printable",
+   "provider": "Mr. Polsky",
+   "title": "Water Cycle diagram (picture)",
+   "url": "/ewExternalFiles/Water%20Cycle.jpg",
+   "desc": "A labelled water cycle picture to print and colour."
+  },
+  {
+   "type": "website",
+   "provider": "Environment Canada",
+   "title": "Canada's weather forecast",
+   "url": "https://weather.gc.ca/",
+   "desc": "The official forecast, radar and warnings for every town in Canada. Compare it with your own readings."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Climate Kids",
+   "title": "NASA Kids: weather and climate",
+   "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+   "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Science for Kids",
+   "title": "What is the water cycle?",
+   "url": "https://science.nasa.gov/kids/earth/what-is-the-water-cycle/",
+   "desc": "A kid-friendly explanation of how water moves around Earth."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Science for Kids",
+   "title": "NASA Kids videos",
+   "url": "https://science.nasa.gov/kids/videos/",
+   "desc": "Short videos about Earth, weather and climate."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Science for Kids",
+   "title": "Video: What is the greenhouse effect?",
+   "url": "https://science.nasa.gov/kids/videos/video-what-is-the-greenhouse-effect/",
+   "desc": "A 2 minute NASA video on why Earth is warm and what greenhouse gases do."
+  }
+ ],
+ "hub_review": [
+  {
+   "q": "What does a barometer measure?",
+   "choices": [
+    "Air pressure",
+    "Wind speed",
+    "Rainfall",
+    "Humidity"
+   ],
+   "answer": 0,
+   "explain": "A barometer measures how hard the air pushes.",
+   "feedback": [
+    null,
+    "An anemometer measures wind speed.",
+    "A rain gauge measures rainfall.",
+    "A hygrometer measures humidity."
+   ]
+  },
+  {
+   "q": "The Sun heats a lake and the water becomes vapour. This is…",
+   "choices": [
+    "evaporation",
+    "condensation",
+    "precipitation",
+    "collection"
+   ],
+   "answer": 0,
+   "explain": "Liquid to gas is evaporation.",
+   "feedback": [
+    null,
+    "Condensation is vapour to liquid.",
+    "Precipitation is falling water.",
+    "Collection is gathering."
+   ]
+  },
+  {
+   "q": "Which clouds are thin, wispy and made of ice?",
+   "choices": [
+    "Cirrus",
+    "Cumulus",
+    "Stratus",
+    "Cumulonimbus"
+   ],
+   "answer": 0,
+   "explain": "Cirrus are high and icy.",
+   "feedback": [
+    null,
+    "Cumulus are puffy.",
+    "Stratus are flat layers.",
+    "Cumulonimbus are tall storm clouds."
+   ]
+  },
+  {
+   "q": "Wind blows from…",
+   "choices": [
+    "high pressure to low pressure",
+    "low pressure to high pressure",
+    "cold to hot only",
+    "the ground upward only"
+   ],
+   "answer": 0,
+   "explain": "Air flows toward lower pressure.",
+   "feedback": [
+    null,
+    "It is the other way round.",
+    "Temperature differences help create pressure differences, but the key idea is pressure.",
+    "Wind is mainly sideways."
+   ]
+  },
+  {
+   "q": "A cold front usually brings…",
+   "choices": [
+    "a short, heavy shower and cooler air",
+    "a week of steady drizzle",
+    "warmer weather",
+    "no change"
+   ],
+   "answer": 0,
+   "explain": "Cold air wedges up the warm air fast.",
+   "feedback": [
+    null,
+    "Steady drizzle is more typical of a warm front.",
+    "It makes the air colder.",
+    "Fronts change the weather."
+   ]
+  },
+  {
+   "q": "Which one is climate?",
+   "choices": [
+    "Edmonton has long, cold winters",
+    "It is -5 °C right now",
+    "It rained on Friday",
+    "Today is cloudy"
+   ],
+   "answer": 0,
+   "explain": "Climate is the long-term pattern.",
+   "feedback": [
+    null,
+    "That is today's weather.",
+    "Friday's rain is weather.",
+    "Today's clouds are weather."
+   ]
+  },
+  {
+   "q": "A Chinook is…",
+   "choices": [
+    "a warm dry wind down the Rockies",
+    "a cold wind from the north",
+    "a type of cloud only",
+    "a kind of snow"
+   ],
+   "answer": 0,
+   "explain": "Sinking air warms as it descends.",
+   "feedback": [
+    null,
+    "It is warm, not cold.",
+    "A Chinook arch is a cloud, but the Chinook is the wind.",
+    "It is a wind, not snow."
+   ]
+  },
+  {
+   "q": "The higher you go in the air, the temperature usually…",
+   "choices": [
+    "drops",
+    "rises",
+    "stays exactly the same",
+    "is always 0 °C"
+   ],
+   "answer": 0,
+   "explain": "About 6.5 °C colder for every kilometre.",
+   "feedback": [
+    null,
+    "It does not rise with height here.",
+    "It changes.",
+    "It is not always 0 °C."
+   ]
+  },
+  {
+   "q": "Why do high-pressure areas bring clear skies?",
+   "choices": [
+    "Air sinks, so clouds do not form",
+    "Air rises quickly",
+    "They have more water",
+    "They block the Sun"
+   ],
+   "answer": 0,
+   "explain": "Sinking air warms and dries.",
+   "feedback": [
+    null,
+    "Rising air is low pressure.",
+    "They are not wetter.",
+    "They do not block the Sun."
+   ]
+  },
+  {
+   "q": "Think harder: a barometer falls quickly, the wind turns to the southeast and cirrus thickens into a grey sheet. What is likely coming?",
+   "choices": [
+    "A warm front with steady rain or snow",
+    "A clear, sunny day",
+    "A Chinook only",
+    "A change in climate"
+   ],
+   "answer": 0,
+   "explain": "Falling pressure plus thickening layers is the classic warm-front sign.",
+   "feedback": [
+    null,
+    "Clear days come with rising pressure.",
+    "A Chinook is a warm dry wind.",
+    "Climate does not change in a day."
+   ]
+  }
+ ],
+ "challenge": {
+  "title": "Unit challenge: the Weather Watch",
+  "text": "Be a meteorologist for one week.",
+  "steps": [
+   "Each day, record temperature, wind direction, cloud type and rain.",
+   "Write a forecast for the next day, using what you know about pressure and clouds.",
+   "Check it against the Environment Canada forecast and your own observation.",
+   "Find a pattern: which clues predicted best?",
+   "Explain the water cycle step that explains your rainiest day.",
+   "Present your weather report to the class."
+  ]
+ },
+ "helping": {
+  "parents": "This unit is best learned by looking outside. Put a thermometer in the shade, check the clouds on the way to school and ask what tomorrow will bring. Dinner question: why does a Chinook feel so warm?",
+  "teachers": "This unit follows the Alberta Grade 5 Science weather outcomes (the old Weather Watch unit is kept and extended): measuring weather, the water cycle, clouds, air pressure, wind and fronts, and an introduction to climate. Every lesson has its own lab. Classroom idea: run a daily weather station and compare student forecasts with the real forecast."
+ },
+ "lessons": [
+  {
+   "slug": "measuring-weather",
+   "card": "assets/units/weather-climate/lesson-1.svg",
+   "title": "Measuring the Weather",
+   "nav_title": "Measuring weather",
+   "intro": "Is it hot or cold? Windy or calm? Wet or dry? Meteorologists measure the weather with real tools. Read the instruments in a weather station and report the weather like a pro.",
+   "description": "Grade 5 science: what weather is, how to measure temperature, wind, rain and air pressure with weather instruments, and how to read weather symbols, with a weather station lab.",
+   "teaches": "Describe weather using measurements of temperature, wind, precipitation, humidity and air pressure, and name the instrument for each.",
+   "learn_heading": "What is weather and how do we measure it?",
+   "learn": [
+    {
+     "title": "Weather is what the air is doing right now",
+     "body": "Weather is the condition of the air outside at a certain place and time: how hot or cold it is, how much the wind blows, and whether clouds, rain or snow are around. Weather can change from hour to hour."
+    },
+    {
+     "title": "Meteorologists use instruments",
+     "body": "Our senses can be fooled, so scientists measure the weather. A thermometer measures temperature in degrees Celsius (°C). A rain gauge measures rain in millimetres (mm). An anemometer measures wind speed in kilometres per hour (km/h). A wind vane shows where the wind comes from. A barometer measures air pressure in kilopascals (kPa).",
+     "visual": "<svg viewBox=\"0 0 690 232\" width=\"690\" role=\"img\" aria-label=\"Five weather instruments: a thermometer measures temperature in degrees Celsius, a rain gauge measures rainfall in millimetres, an anemometer measures wind speed in kilometres per hour, a wind vane shows the direction the wind comes from, and a barometer measures air pressure in kilopascals.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"690\" height=\"232\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"61\" y=\"40\" width=\"18\" height=\"110\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"160\" r=\"15\" fill=\"#ef4444\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"66\" y=\"80\" width=\"8\" height=\"80\" rx=\"4\" fill=\"#ef4444\"/><path d=\"M82 52h8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M82 72h8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M82 92h8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M82 112h8\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M82 132h8\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"70\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Thermometer</text><text x=\"70\" y=\"213\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">temperature (°C)</text><path d=\"M181 60h48l-5 100a8 8 0 0 1 -8 8h-22a8 8 0 0 1 -8 -8z\" fill=\"#e0f2fe\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><path d=\"M183 120h44l-2 40a8 8 0 0 1 -8 8h-24a8 8 0 0 1 -8 -8z\" fill=\"#38bdf8\"/><path d=\"M184 75h12\" stroke=\"#64748b\" stroke-width=\"1.5\"/><path d=\"M184 91h12\" stroke=\"#64748b\" stroke-width=\"1.5\"/><path d=\"M184 107h12\" stroke=\"#64748b\" stroke-width=\"1.5\"/><path d=\"M184 123h12\" stroke=\"#64748b\" stroke-width=\"1.5\"/><path d=\"M184 139h12\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"205\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Rain gauge</text><text x=\"205\" y=\"213\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">rainfall (mm)</text><path d=\"M340 70V165\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M340 70L381.3 77.5\" stroke=\"#64748b\" stroke-width=\"4\"/><path d=\"M370.3 77.5a11 11 0 0 0 22 0z\" fill=\"#f43f5e\"/><path d=\"M340 70L306.3 84.1\" stroke=\"#64748b\" stroke-width=\"4\"/><path d=\"M295.3 84.1a11 11 0 0 0 22 0z\" fill=\"#f43f5e\"/><path d=\"M340 70L332.4 48.3\" stroke=\"#64748b\" stroke-width=\"4\"/><path d=\"M321.4 48.3a11 11 0 0 0 22 0z\" fill=\"#f43f5e\"/><circle cx=\"340\" cy=\"70\" r=\"6\" fill=\"#64748b\"/><text x=\"340\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Anemometer</text><text x=\"340\" y=\"213\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">wind speed (km/h)</text><path d=\"M480 70V165\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M438 74h70\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M438 74l-4 -12l22 12l-22 12z\" fill=\"#7c3aed\"/><path d=\"M508 74l-16 -14v28z\" fill=\"#7c3aed\"/><text x=\"480\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Wind vane</text><text x=\"480\" y=\"213\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">wind direction</text><circle cx=\"620\" cy=\"105\" r=\"52\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"4\"/><path d=\"M583.6 126.0L578.4 129.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M578.2 109.4L572.3 110.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M580.1 92.0L574.3 90.2\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M588.8 76.9L584.3 72.9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M602.9 66.6L600.5 61.1\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M620.0 63.0L620.0 57.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M637.1 66.6L639.5 61.1\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M651.2 76.9L655.7 72.9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M659.9 92.0L665.7 90.2\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M661.8 109.4L667.7 110.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M656.4 126.0L661.6 129.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M620 105L650 82\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"620\" cy=\"105\" r=\"5\" fill=\"#dc2626\"/><text x=\"620\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Barometer</text><text x=\"620\" y=\"213\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">air pressure (kPa)</text></svg>"
+    },
+    {
+     "title": "Pressure and humidity are clues about what is coming",
+     "body": "Air has weight, and a barometer measures how hard it pushes. Falling pressure often means clouds and storms are coming. Rising pressure often means clearer skies. Humidity is how much water vapour is in the air. A hygrometer measures it. When humidity is very high, fog, clouds or rain can form."
+    },
+    {
+     "title": "Weather symbols tell the story fast",
+     "body": "On a forecast, a small picture can tell you the weather at a glance. A sun means clear. A cloud means cloudy. Add rain drops, snow dots, a lightning bolt, fog lines or wind curls to say more. A good forecast uses both symbols and numbers.",
+     "visual": "<svg viewBox=\"0 0 650 126\" width=\"650\" role=\"img\" aria-label=\"Seven simple weather symbols: sunny, cloudy, rain, snow, thunder, fog and windy.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"650\" height=\"126\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M72.0 52.0L82.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M69.1 63.0L77.7 68.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M61.0 71.1L66.0 79.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 74.0L50.0 84.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.0 71.1L34.0 79.7\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M30.9 63.0L22.3 68.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M28.0 52.0L18.0 52.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M30.9 41.0L22.3 36.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.0 32.9L34.0 24.3\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.0 30.0L50.0 20.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M61.0 32.9L66.0 24.3\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M69.1 41.0L77.7 36.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"52\" r=\"17\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"50\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Sunny</text><g fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"116.0\" cy=\"49.2\" r=\"13.6\"/><circle cx=\"130.8\" cy=\"42.8\" r=\"16.8\"/><circle cx=\"147.6\" cy=\"45.2\" r=\"15.2\"/><circle cx=\"161.2\" cy=\"50.0\" r=\"12.0\"/><circle cx=\"138.0\" cy=\"51.6\" r=\"17.6\"/></g><rect x=\"106.8\" y=\"50.8\" width=\"62.4\" height=\"9.6\" rx=\"4.8\" fill=\"#fff\"/><text x=\"138\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Cloudy</text><g fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"204.0\" cy=\"41.2\" r=\"13.6\"/><circle cx=\"218.8\" cy=\"34.8\" r=\"16.8\"/><circle cx=\"235.6\" cy=\"37.2\" r=\"15.2\"/><circle cx=\"249.2\" cy=\"42.0\" r=\"12.0\"/><circle cx=\"226.0\" cy=\"43.6\" r=\"17.6\"/></g><rect x=\"194.8\" y=\"42.8\" width=\"62.4\" height=\"9.6\" rx=\"4.8\" fill=\"#fff\"/><path d=\"M212 66l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M226 66l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240 66l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"226\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Rain</text><g fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"292.0\" cy=\"41.2\" r=\"13.6\"/><circle cx=\"306.8\" cy=\"34.8\" r=\"16.8\"/><circle cx=\"323.6\" cy=\"37.2\" r=\"15.2\"/><circle cx=\"337.2\" cy=\"42.0\" r=\"12.0\"/><circle cx=\"314.0\" cy=\"43.6\" r=\"17.6\"/></g><rect x=\"282.8\" y=\"42.8\" width=\"62.4\" height=\"9.6\" rx=\"4.8\" fill=\"#fff\"/><circle cx=\"300\" cy=\"74\" r=\"3\" fill=\"#7dd3fc\"/><circle cx=\"314\" cy=\"74\" r=\"3\" fill=\"#7dd3fc\"/><circle cx=\"328\" cy=\"74\" r=\"3\" fill=\"#7dd3fc\"/><text x=\"314\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Snow</text><g fill=\"#94a3b8\" stroke=\"#64748b\" stroke-width=\"1.5\"><circle cx=\"380.0\" cy=\"41.2\" r=\"13.6\"/><circle cx=\"394.8\" cy=\"34.8\" r=\"16.8\"/><circle cx=\"411.6\" cy=\"37.2\" r=\"15.2\"/><circle cx=\"425.2\" cy=\"42.0\" r=\"12.0\"/><circle cx=\"402.0\" cy=\"43.6\" r=\"17.6\"/></g><rect x=\"370.8\" y=\"42.8\" width=\"62.4\" height=\"9.6\" rx=\"4.8\" fill=\"#94a3b8\"/><path d=\"M404 58l-10 18h8l-6 16l18 -22h-9l7 -12z\" fill=\"#fde047\" stroke=\"#f59e0b\"/><text x=\"402\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Thunder</text><path d=\"M464 40h52\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M464 52h52\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M464 64h52\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"490\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Fog</text><path d=\"M554 42h34a8 8 0 1 0 -8 -8\" stroke=\"#64748b\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M554 56h34a8 8 0 1 0 -8 -8\" stroke=\"#64748b\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"578\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f1f33\">Windy</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Which instrument measures wind speed?",
+     "choices": [
+      "Anemometer",
+      "Thermometer",
+      "Barometer"
+     ],
+     "answer": 0,
+     "explain": "An anemometer has spinning cups. The faster they spin, the faster the wind.",
+     "feedback": [
+      null,
+      "A thermometer measures temperature.",
+      "A barometer measures air pressure."
+     ]
+    },
+    {
+     "q": "A wind vane points toward the west. The wind is coming from the…",
+     "choices": [
+      "west",
+      "east",
+      "north"
+     ],
+     "answer": 0,
+     "explain": "A wind vane points INTO the wind, so the wind comes from the west.",
+     "feedback": [
+      null,
+      "East would make the vane point east.",
+      "North would make the vane point north."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Weather",
+     "What the air is like right now in one place: temperature, wind, clouds and precipitation."
+    ],
+    [
+     "Temperature",
+     "How hot or cold something is. We measure it in degrees Celsius (°C)."
+    ],
+    [
+     "Precipitation",
+     "Water that falls from clouds: rain, snow, sleet or hail.",
+     "pre-sip-ih-TAY-shun"
+    ],
+    [
+     "Air pressure",
+     "The push of the air on everything. We measure it in kilopascals (kPa)."
+    ],
+    [
+     "Humidity",
+     "How much water vapour is in the air.",
+     "hyoo-MID-ih-tee"
+    ],
+    [
+     "Meteorologist",
+     "A scientist who studies and forecasts the weather.",
+     "mee-tee-or-OL-oh-jist"
+    ],
+    [
+     "Instrument",
+     "A tool for measuring something exactly."
+    ]
+   ],
+   "explore": {
+    "heading": "Weather Station Lab",
+    "type": "interactive",
+    "name": "weather-station-lab",
+    "title": "Weather Station Lab: read the instruments",
+    "height": 600,
+    "text": "Pick a weather scenario and watch six instruments move. Tap an instrument to learn how to read it. Then try the Weather Reporter challenge: use only the readings to work out the weather!",
+    "description": "Instrument values are typical for each kind of Alberta weather."
+   },
+   "examples": [
+    {
+     "title": "Reading a rain gauge",
+     "steps": [
+      "Place the gauge in an open spot, away from trees and roofs.",
+      "Look at the level of the water at eye level. Read the line at the bottom of the curve.",
+      "A reading of 12 mm means the rain would be 12 millimetres deep if it stayed where it fell."
+     ]
+    },
+    {
+     "title": "Using pressure to predict",
+     "steps": [
+      "At 8 a.m. the barometer reads 101.6 kPa. At noon it reads 100.9 kPa. At 4 p.m. it reads 100.2 kPa.",
+      "The pressure keeps falling.",
+      "Prediction: clouds are building and rain or snow is likely soon."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"A thermometer in the sun tells you the air temperature.\"",
+    "why": "Sunlight heats the thermometer itself, so it reads too high. Real weather stations keep thermometers in the shade, in a white box with air slats, so the reading is the temperature of the air."
+   },
+   "guided": {
+    "problem": "A weather station reports: 4 °C, wind 3 km/h, humidity 100%, no rain. Let's work out the weather.",
+    "steps": [
+     {
+      "q": "Is the wind strong or light?",
+      "answers": [
+       "light",
+       "weak",
+       "calm"
+      ],
+      "hint": "3 km/h is slower than walking.",
+      "explain": "Only 3 km/h: a very light breeze."
+     },
+     {
+      "q": "With humidity at 100%, the air is full of water vapour. What can form near the ground? (fog or snow)",
+      "answers": [
+       "fog"
+      ],
+      "hint": "It is a cloud on the ground.",
+      "explain": "Very humid, calm, cool air makes fog."
+     },
+     {
+      "q": "Which symbol fits best? (sun, fog or thunder)",
+      "answers": [
+       "fog"
+      ],
+      "hint": "Look back at your answer.",
+      "explain": "Fog lines are the right symbol."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which tool measures how much rain has fallen?",
+     "choices": [
+      "Rain gauge",
+      "Anemometer",
+      "Thermometer",
+      "Barometer"
+     ],
+     "answer": 0,
+     "explain": "A rain gauge collects the rain and measures its depth in mm.",
+     "feedback": [
+      null,
+      "An anemometer measures wind speed.",
+      "A thermometer measures temperature.",
+      "A barometer measures air pressure."
+     ]
+    },
+    {
+     "q": "What unit is used to measure temperature on a Canadian forecast?",
+     "choices": [
+      "Degrees Celsius (°C)",
+      "Millimetres (mm)",
+      "Kilometres per hour (km/h)",
+      "Kilopascals (kPa)"
+     ],
+     "answer": 0,
+     "explain": "Canada uses degrees Celsius.",
+     "feedback": [
+      null,
+      "Millimetres measure rain or snow depth.",
+      "Kilometres per hour measure speed.",
+      "Kilopascals measure pressure."
+     ]
+    },
+    {
+     "q": "The barometer reading keeps falling. What is likely coming?",
+     "choices": [
+      "Clouds and stormy weather",
+      "A clear, calm day",
+      "Warmer air for sure",
+      "Nothing will change"
+     ],
+     "answer": 0,
+     "explain": "Falling pressure usually means a low-pressure area is arriving.",
+     "feedback": [
+      null,
+      "Rising pressure usually means clear skies.",
+      "Pressure does not tell us the temperature for sure.",
+      "Falling pressure means change is coming."
+     ]
+    },
+    {
+     "q": "Why is a weather thermometer kept in the shade?",
+     "choices": [
+      "Sunlight would heat the thermometer and give a false reading",
+      "It is too cold in the sun",
+      "Shade makes the weather colder",
+      "The sun would break it"
+     ],
+     "answer": 0,
+     "explain": "We want the temperature of the AIR, not of the thermometer.",
+     "feedback": [
+      null,
+      "It is not about being cold.",
+      "Shade does not change the air temperature that much.",
+      "Sunlight will not break it."
+     ]
+    },
+    {
+     "q": "The wind blows FROM the north. A wind vane will point…",
+     "choices": [
+      "north",
+      "south",
+      "east",
+      "west"
+     ],
+     "answer": 0,
+     "explain": "A vane points into the wind.",
+     "feedback": [
+      null,
+      "That would be a wind from the south.",
+      "That would be a wind from the east.",
+      "That would be a wind from the west."
+     ]
+    },
+    {
+     "q": "Think harder: a weather station reports -22 °C, wind 60 km/h and snow. Which weather symbol fits best?",
+     "choices": [
+      "Snow with wind (a blizzard)",
+      "Sunny",
+      "Fog",
+      "Thunder"
+     ],
+     "answer": 0,
+     "explain": "Strong wind and snow together make blowing snow, a blizzard.",
+     "feedback": [
+      null,
+      "Sunny is not likely in a snowstorm.",
+      "Fog needs calm air.",
+      "Thunder needs warm, rising air."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Environment Canada has hundreds of weather stations. Farmers, pilots, builders and hockey parents all check the readings. The numbers are also stored for decades, and those records are how scientists study climate.",
+    "think": "Why would a farmer in Alberta want to know the rainfall and the temperature every day?"
+   },
+   "challenge": {
+    "title": "Go further: build a rain gauge",
+    "text": "Cut the top off a clear plastic bottle, turn it upside down in the bottle as a funnel and stick a ruler or a tape scale on the side.",
+    "steps": [
+     "Set it outside in an open place.",
+     "Read it at the same time each day for a week.",
+     "Compare it with the official rainfall for your town. How close are you?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Vocabulary (PDF)",
+     "url": "/ewExternalFiles/Weather%20Vocabulary.pdf",
+     "desc": "Mr. Polsky's weather word list."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Task (PDF)",
+     "url": "/ewExternalFiles/Weather%20Task.pdf",
+     "desc": "The weather project: observe, record and report on the weather."
+    },
+    {
+     "type": "website",
+     "provider": "Environment Canada",
+     "title": "Canada's weather forecast",
+     "url": "https://weather.gc.ca/",
+     "desc": "The official forecast, radar and warnings for every town in Canada. Compare it with your own readings."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Climate Kids",
+     "title": "NASA Kids: weather and climate",
+     "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+     "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    }
+   ],
+   "grownups": "This lesson introduces weather instruments and what the readings mean. A kitchen thermometer in the shade and a daily look at the forecast turns it into a habit. Ask: what does the sky tell us that the number does not?",
+   "path": "science/weather-climate/measuring-weather.html"
+  },
+  {
+   "slug": "water-cycle",
+   "card": "assets/units/weather-climate/lesson-2.svg",
+   "title": "The Water Cycle",
+   "nav_title": "Water cycle",
+   "intro": "The water in your glass is very old. It has been rain, snow, ice and clouds many times. Follow one drop around the whole water cycle.",
+   "description": "Grade 5 science: the water cycle, with evaporation, condensation, precipitation and collection, how the Sun powers it, and a water cycle lab.",
+   "teaches": "Describe the water cycle and explain how the Sun's energy and changes of state move water between Earth's surface and the air.",
+   "learn_heading": "How does water travel around Earth?",
+   "learn": [
+    {
+     "title": "The Sun powers the cycle",
+     "body": "The Sun heats oceans, lakes and rivers. Heat gives water particles energy. Liquid water changes into water vapour, an invisible gas. This is evaporation. Plants also release water vapour from their leaves. That is transpiration."
+    },
+    {
+     "title": "Four main steps",
+     "body": "Water evaporates. The vapour rises and cools. It condenses into tiny droplets that make clouds. When droplets join and get heavy, they fall as precipitation: rain, snow, sleet or hail. The water collects in rivers, lakes, soil and the ocean, and the cycle begins again.",
+     "visual": "<svg viewBox=\"0 0 640 340\" width=\"640\" role=\"img\" aria-label=\"The water cycle. 1: the Sun heats ocean water and it evaporates into vapour. 2: the vapour rises, cools and condenses into cloud droplets. 3: water falls as precipitation, rain or snow. 4: it collects in rivers, lakes and the ocean, and the cycle starts again.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"340\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"0\" y=\"190\" width=\"640\" height=\"150\" fill=\"#e2e8f0\" fill-opacity=\"0\"/><path d=\"M0 250Q110 238 230 252T400 250V320H0Z\" fill=\"#38bdf8\" fill-opacity=\".8\"/><path d=\"M400 250L470 150L520 190L575 110L640 230V320H400Z\" fill=\"#64748b\"/><path d=\"M552 128l23 -18l22 30l-22 -6z\" fill=\"#f8fafc\"/><path d=\"M97.0 56.0L107.0 56.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M92.8 71.5L101.5 76.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M81.5 82.8L86.5 91.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M66.0 87.0L66.0 97.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.5 82.8L45.5 91.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.2 71.5L30.5 76.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M35.0 56.0L25.0 56.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39.2 40.5L30.5 35.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50.5 29.2L45.5 20.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M66.0 25.0L66.0 15.0\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M81.5 29.2L86.5 20.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M92.8 40.5L101.5 35.5\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"56\" r=\"26\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"2\"/><path d=\"M80 244c-9 -22 9 -34 0 -60\" stroke=\"#0369a1\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"1 7\"/><path d=\"M130 244c-9 -22 9 -34 0 -60\" stroke=\"#0369a1\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"1 7\"/><path d=\"M180 244c-9 -22 9 -34 0 -60\" stroke=\"#0369a1\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"1 7\"/><path d=\"M190.0 186.0L210.0 146.0\" stroke=\"#0369a1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M214.0 138.0L214.4 148.3L205.5 143.8Z\" fill=\"#0369a1\"/><g fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"245.0\" cy=\"82.0\" r=\"34.0\"/><circle cx=\"282.0\" cy=\"66.0\" r=\"42.0\"/><circle cx=\"324.0\" cy=\"72.0\" r=\"38.0\"/><circle cx=\"358.0\" cy=\"84.0\" r=\"30.0\"/><circle cx=\"300.0\" cy=\"88.0\" r=\"44.0\"/></g><rect x=\"222.0\" y=\"86.0\" width=\"156.0\" height=\"24.0\" rx=\"12.0\" fill=\"#f8fafc\"/><path d=\"M260 140l-5 14\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M290 140l-5 14\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M320 140l-5 14\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M350 140l-5 14\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M470 205Q420 238 380 250\" stroke=\"#0369a1\" stroke-width=\"3.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M430.0 228.0L408.2 238.2\" stroke=\"#0369a1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M400.0 242.0L406.1 233.7L410.2 242.7Z\" fill=\"#0369a1\"/><text x=\"10\" y=\"292\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">1. Evaporation</text><text x=\"10\" y=\"310\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">The Sun heats water. It</text><text x=\"10\" y=\"326\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">becomes invisible vapour.</text><text x=\"300\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#475569\">2. Condensation</text><text x=\"430\" y=\"44\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Rising vapour cools and</text><text x=\"430\" y=\"60\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">turns into tiny droplets.</text><text x=\"260\" y=\"176\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0284c7\">3. Precipitation</text><text x=\"250\" y=\"192\" text-anchor=\"start\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Rain or snow falls.</text><text x=\"330\" y=\"292\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">4. Collection</text><text x=\"330\" y=\"310\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Water runs back to</text><text x=\"330\" y=\"326\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">lakes and oceans.</text></svg>"
+    },
+    {
+     "title": "Cooling air makes clouds",
+     "body": "The higher you go, the colder the air gets. About 6.5 °C colder for every kilometre up. When rising vapour cools enough, it condenses. Clouds are not vapour. They are millions of tiny water droplets or ice crystals."
+    },
+    {
+     "title": "The water is never used up",
+     "body": "Earth has about the same amount of water now as when dinosaurs lived. It only changes place and changes state. A drop might spend a few days in a cloud, a few years in a lake or thousands of years frozen in a glacier."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What do we call water vapour turning into liquid droplets?",
+     "choices": [
+      "Condensation",
+      "Evaporation",
+      "Precipitation"
+     ],
+     "answer": 0,
+     "explain": "Vapour cooling into droplets is condensation.",
+     "feedback": [
+      null,
+      "Evaporation is liquid becoming vapour.",
+      "Precipitation is water falling from the sky."
+     ]
+    },
+    {
+     "q": "What gives the water cycle its energy?",
+     "choices": [
+      "The Sun",
+      "The Moon",
+      "The wind"
+     ],
+     "answer": 0,
+     "explain": "The Sun's heat makes water evaporate.",
+     "feedback": [
+      null,
+      "The Moon pulls the tides but does not run the cycle.",
+      "Wind moves clouds, but the Sun supplies the energy."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Evaporation",
+     "Liquid water changing into water vapour when it is heated.",
+     "ee-vap-or-AY-shun"
+    ],
+    [
+     "Condensation",
+     "Water vapour cooling and changing into liquid droplets.",
+     "kon-den-SAY-shun"
+    ],
+    [
+     "Precipitation",
+     "Water falling from clouds as rain, snow, sleet or hail.",
+     "pre-sip-ih-TAY-shun"
+    ],
+    [
+     "Collection",
+     "Water gathering in rivers, lakes, oceans, soil and ice."
+    ],
+    [
+     "Water vapour",
+     "Water as an invisible gas in the air."
+    ],
+    [
+     "Transpiration",
+     "Plants releasing water vapour through their leaves.",
+     "tran-spih-RAY-shun"
+    ],
+    [
+     "Runoff",
+     "Rain or melted snow flowing over the ground toward streams and lakes."
+    ]
+   ],
+   "explore": {
+    "heading": "Water Cycle Lab",
+    "type": "interactive",
+    "name": "water-cycle-lab",
+    "title": "Water Cycle Lab: follow a drop",
+    "height": 600,
+    "text": "Turn up the Sun, add mountains and plants, and watch the cycle speed up. Use Trace a Drop to follow one drop all the way around.",
+    "description": "Evaporation rises with temperature, and air cools about 6.5 degrees Celsius per kilometre."
+   },
+   "examples": [
+    {
+     "title": "A puddle disappears",
+     "steps": [
+      "After rain, a puddle sits on the road.",
+      "The Sun warms the water. The liquid evaporates into vapour.",
+      "The puddle is gone, but the water is in the air."
+     ]
+    },
+    {
+     "title": "Why a cold glass \"sweats\"",
+     "steps": [
+      "A glass of ice water cools the air around it.",
+      "Water vapour in the air touches the cold glass and condenses into drops.",
+      "The water did not leak out of the glass. It came from the air."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Clouds are made of water vapour.\"",
+    "why": "Water vapour is an invisible gas. You cannot see it. A cloud is made of millions of tiny liquid water droplets or ice crystals, which are visible."
+   },
+   "guided": {
+    "problem": "A lake warms up on a hot July day. Trace the water through the cycle.",
+    "steps": [
+     {
+      "q": "The Sun heats the lake. What is the first step called?",
+      "answers": [
+       "evaporation",
+       "evaporate",
+       "evaporating"
+      ],
+      "hint": "Liquid turning into vapour.",
+      "explain": "Evaporation."
+     },
+     {
+      "q": "The vapour rises high and cools. It turns back into droplets. What is that called?",
+      "answers": [
+       "condensation",
+       "condense",
+       "condensing"
+      ],
+      "hint": "Cooling vapour.",
+      "explain": "Condensation."
+     },
+     {
+      "q": "Droplets get heavy and fall. What is that called?",
+      "answers": [
+       "precipitation",
+       "rain"
+      ],
+      "hint": "Rain, snow, sleet or hail.",
+      "explain": "Precipitation."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which step comes right after condensation?",
+     "choices": [
+      "Precipitation",
+      "Evaporation",
+      "Collection",
+      "Transpiration"
+     ],
+     "answer": 0,
+     "explain": "Droplets form clouds, then fall as precipitation.",
+     "feedback": [
+      null,
+      "Evaporation comes before condensation.",
+      "Collection comes after the water falls.",
+      "Transpiration is plants releasing water vapour."
+     ]
+    },
+    {
+     "q": "What happens to water vapour as it rises into colder air?",
+     "choices": [
+      "It condenses into droplets",
+      "It evaporates",
+      "It disappears",
+      "It freezes into a rock"
+     ],
+     "answer": 0,
+     "explain": "Cooling vapour condenses.",
+     "feedback": [
+      null,
+      "Evaporation is the opposite change.",
+      "Water cannot disappear. It changes state.",
+      "It would need to be far colder to make a solid, and not a rock."
+     ]
+    },
+    {
+     "q": "Which is NOT a kind of precipitation?",
+     "choices": [
+      "Fog on the ground",
+      "Rain",
+      "Snow",
+      "Hail"
+     ],
+     "answer": 0,
+     "explain": "Fog is a cloud at ground level. It does not fall.",
+     "feedback": [
+      null,
+      "Rain is precipitation.",
+      "Snow is precipitation.",
+      "Hail is precipitation."
+     ]
+    },
+    {
+     "q": "What is the best word for plants releasing water vapour?",
+     "choices": [
+      "Transpiration",
+      "Condensation",
+      "Collection",
+      "Runoff"
+     ],
+     "answer": 0,
+     "explain": "Transpiration moves water from plants to the air.",
+     "feedback": [
+      null,
+      "Condensation turns vapour to liquid.",
+      "Collection is gathering of water.",
+      "Runoff flows over the ground."
+     ]
+    },
+    {
+     "q": "On a hot day, a puddle dries up faster than on a cold day because…",
+     "choices": [
+      "more heat means faster evaporation",
+      "the puddle sinks into the Sun",
+      "cold water cannot evaporate at all",
+      "wind creates new puddles"
+     ],
+     "answer": 0,
+     "explain": "Higher temperature gives particles more energy, so evaporation is faster.",
+     "feedback": [
+      null,
+      "Water does not move into the Sun.",
+      "Cold water still evaporates, just more slowly.",
+      "Wind helps dry puddles, not make them."
+     ]
+    },
+    {
+     "q": "Think harder: Is the water in a cloud over Alberta new water?",
+     "choices": [
+      "No, it is old water that has been recycled",
+      "Yes, clouds create new water",
+      "Yes, rain makes new water",
+      "No, it came from space this week"
+     ],
+     "answer": 0,
+     "explain": "Water is constantly recycled through the cycle.",
+     "feedback": [
+      null,
+      "Clouds do not create water.",
+      "Rain returns water, it does not make it.",
+      "Earth's water has been here a very long time."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's rivers get much of their water from snow and glaciers in the Rocky Mountains. Meltwater feeds the Bow, North Saskatchewan and Athabasca rivers. Farms and cities downstream depend on that water, so the water cycle is also a big part of our economy.",
+    "think": "How would the water cycle change if Earth's temperature rose a few degrees?"
+   },
+   "challenge": {
+    "title": "Go further: a cloud in a jar",
+    "text": "Ask an adult to help with a jar of hot water.",
+    "steps": [
+     "Pour about 3 cm of hot tap water into a jar and set a plate with ice cubes on top.",
+     "Watch the top of the jar for 2 minutes. What forms?",
+     "Label evaporation, condensation and precipitation on your drawing."
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Water Cycle diagram (picture)",
+     "url": "/ewExternalFiles/Water%20Cycle.jpg",
+     "desc": "A labelled water cycle picture to print and colour."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Vocabulary (PDF)",
+     "url": "/ewExternalFiles/Weather%20Vocabulary.pdf",
+     "desc": "Mr. Polsky's weather word list."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Task (PDF)",
+     "url": "/ewExternalFiles/Weather%20Task.pdf",
+     "desc": "The weather project: observe, record and report on the weather."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "What is the water cycle?",
+     "url": "https://science.nasa.gov/kids/earth/what-is-the-water-cycle/",
+     "desc": "A kid-friendly explanation of how water moves around Earth."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Climate Kids",
+     "title": "NASA Kids: weather and climate",
+     "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+     "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    }
+   ],
+   "grownups": "This lesson explains the four steps of the water cycle and the role of the Sun. A jar with hot water and ice on top makes a quick demonstration at home.",
+   "path": "science/weather-climate/water-cycle.html"
+  },
+  {
+   "slug": "clouds",
+   "card": "assets/units/weather-climate/lesson-3.svg",
+   "title": "Clouds",
+   "nav_title": "Clouds",
+   "intro": "Look up. Clouds are the sky's weather reports. Their shape, height and colour can tell you what is coming. Learn to read the sky.",
+   "description": "Grade 5 science: the types of clouds (cumulus, stratus, cirrus, cumulonimbus and more), how clouds form and what weather each one brings, with a cloud lab.",
+   "teaches": "Name the main types of clouds, say how they form and at what height, and predict the weather each type brings.",
+   "learn_heading": "How do we read the clouds?",
+   "learn": [
+    {
+     "title": "How a cloud forms",
+     "body": "A cloud forms when air that holds water vapour rises and cools. Air can rise when the Sun heats the ground, when air is pushed up a mountain or when warm air meets cold air. Cooling makes the vapour condense onto tiny specks of dust and salt."
+    },
+    {
+     "title": "Three names to remember",
+     "body": "Cumulus means \"heap\" and is puffy. Stratus means \"layer\" and is flat. Cirrus means \"curl of hair\" and is thin and wispy. Add \"alto\" for middle height. Add \"nimbus\" for rain. Cumulonimbus is a heap that makes rain: the thunderstorm cloud."
+    },
+    {
+     "title": "Height matters",
+     "body": "Low clouds are below 2 km and are made of water droplets. Middle clouds are from 2 to 6 km. High clouds are above 6 km. The air up there is so cold that high clouds are made of ice crystals. Cumulonimbus clouds are so tall they stretch through all three layers.",
+     "visual": "<svg viewBox=\"0 0 660 306\" width=\"660\" role=\"img\" aria-label=\"Clouds by height. High clouds above 6 kilometres: cirrus and cirrostratus. Middle clouds from 2 to 6 kilometres: altocumulus and altostratus. Low clouds below 2 kilometres: cumulus and stratus. Cumulonimbus is a tall storm cloud that reaches from low to high.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"306\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"0\" y=\"30\" width=\"660\" height=\"78\" fill=\"#dbeafe\"/><text x=\"12\" y=\"48\" text-anchor=\"start\" font-size=\"12\" font-weight=\"800\" fill=\"#475569\">HIGH  (above 6 km)</text><rect x=\"0\" y=\"108\" width=\"660\" height=\"80\" fill=\"#e0ecfa\"/><text x=\"12\" y=\"126\" text-anchor=\"start\" font-size=\"12\" font-weight=\"800\" fill=\"#475569\">MIDDLE  (2 to 6 km)</text><rect x=\"0\" y=\"188\" width=\"660\" height=\"80\" fill=\"#eaf2fb\"/><text x=\"12\" y=\"206\" text-anchor=\"start\" font-size=\"12\" font-weight=\"800\" fill=\"#475569\">LOW  (below 2 km)</text><rect x=\"0\" y=\"268\" width=\"660\" height=\"38\" fill=\"#86efac\"/><text x=\"330\" y=\"292\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#166534\">Ground</text><path d=\"M70 60q40 -16 80 4\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M90 63q40 -16 80 4\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M110 66q40 -16 80 4\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"130\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Cirrus: thin, wispy ice</text><rect x=\"260\" y=\"56\" width=\"150\" height=\"16\" rx=\"8\" fill=\"#fff\" fill-opacity=\".85\"/><text x=\"335\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Cirrostratus: thin veil</text><circle cx=\"90\" cy=\"148\" r=\"11\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"116\" cy=\"154\" r=\"11\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"142\" cy=\"148\" r=\"11\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"168\" cy=\"154\" r=\"11\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"194\" cy=\"148\" r=\"11\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"150\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Altocumulus: small puffs</text><rect x=\"290\" y=\"130\" width=\"160\" height=\"26\" rx=\"13\" fill=\"#94a3b8\" fill-opacity=\".8\"/><text x=\"370\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Altostratus: grey sheet</text><g fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"152.5\" cy=\"224.0\" r=\"17.0\"/><circle cx=\"171.0\" cy=\"216.0\" r=\"21.0\"/><circle cx=\"192.0\" cy=\"219.0\" r=\"19.0\"/><circle cx=\"209.0\" cy=\"225.0\" r=\"15.0\"/><circle cx=\"180.0\" cy=\"227.0\" r=\"22.0\"/></g><rect x=\"141.0\" y=\"226.0\" width=\"78.0\" height=\"12.0\" rx=\"6.0\" fill=\"#fff\"/><text x=\"180\" y=\"262\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Cumulus: puffy, flat base</text><rect x=\"300\" y=\"226\" width=\"140\" height=\"22\" rx=\"11\" fill=\"#94a3b8\"/><text x=\"370\" y=\"262\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Stratus: flat grey layer</text><g fill=\"#64748b\" stroke=\"#475569\" stroke-width=\"1.5\"><circle cx=\"529.8\" cy=\"219.4\" r=\"18.7\"/><circle cx=\"550.1\" cy=\"210.6\" r=\"23.1\"/><circle cx=\"573.2\" cy=\"213.9\" r=\"20.9\"/><circle cx=\"591.9\" cy=\"220.5\" r=\"16.5\"/><circle cx=\"560.0\" cy=\"222.7\" r=\"24.2\"/></g><rect x=\"517.1\" y=\"221.6\" width=\"85.8\" height=\"13.2\" rx=\"6.6\" fill=\"#64748b\"/><path d=\"M530 70h60l8 120h-76z\" fill=\"#cbd5e1\" stroke=\"#94a3b8\"/><path d=\"M515 66h92a6 6 0 0 1 0 12h-92a6 6 0 0 1 0 -12z\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><text x=\"560\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7c2d12\">Cumulonimbus</text><text x=\"560\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">tall storm cloud</text><path d=\"M540 240l-4 10\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M556 240l-4 10\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M572 240l-4 10\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M588 240l-4 10\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+     "title": "What the clouds say",
+     "body": "Puffy white cumulus clouds mean fair weather. Cumulonimbus clouds mean thunderstorms, heavy rain and sometimes hail. Thin, wispy cirrus clouds can be the first sign of a change in a day or so. A thick, dark, grey layer (nimbostratus) brings steady rain or snow."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Which cloud is tall and brings thunderstorms?",
+     "choices": [
+      "Cumulonimbus",
+      "Cirrus",
+      "Stratus"
+     ],
+     "answer": 0,
+     "explain": "Cumulonimbus clouds grow tall in rising warm air.",
+     "feedback": [
+      null,
+      "Cirrus clouds are thin and wispy.",
+      "Stratus clouds are flat layers."
+     ]
+    },
+    {
+     "q": "High clouds like cirrus are made of…",
+     "choices": [
+      "ice crystals",
+      "water droplets only",
+      "smoke"
+     ],
+     "answer": 0,
+     "explain": "The air high up is far below 0 °C.",
+     "feedback": [
+      null,
+      "Droplets are in low clouds.",
+      "Clouds are not smoke."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Cumulus",
+     "A puffy cloud with a flat base. It often means fair weather.",
+     "KYOO-myoo-lus"
+    ],
+    [
+     "Stratus",
+     "A flat, grey layer of low cloud.",
+     "STRAY-tus"
+    ],
+    [
+     "Cirrus",
+     "A thin, wispy cloud high in the sky, made of ice.",
+     "SIR-us"
+    ],
+    [
+     "Cumulonimbus",
+     "A tall storm cloud with an anvil top.",
+     "kyoo-myoo-loh-NIM-bus"
+    ],
+    [
+     "Nimbus",
+     "A word meaning \"rain-bearing\".",
+     "NIM-bus"
+    ],
+    [
+     "Altitude",
+     "How high something is above the ground or sea level."
+    ],
+    [
+     "Fog",
+     "A cloud that touches the ground."
+    ]
+   ],
+   "explore": {
+    "heading": "Cloud Lab",
+    "type": "interactive",
+    "name": "cloud-lab",
+    "title": "Cloud Lab: build and spot clouds",
+    "height": 600,
+    "text": "Fly each cloud to its height, then make your own clouds by changing the moisture and how fast the air rises. Finish with the Cloud Spotter quiz!",
+    "description": "Heights and temperatures are typical for mid-latitudes such as Alberta."
+   },
+   "examples": [
+    {
+     "title": "Reading the sky at a soccer game",
+     "steps": [
+      "Morning: small puffy cumulus. Good weather.",
+      "Afternoon: the cumulus grows taller with a dark base and a flat top.",
+      "That is cumulonimbus. Time to get everyone inside before the thunderstorm."
+     ]
+    },
+    {
+     "title": "Cirrus then rain",
+     "steps": [
+      "You see thin cirrus streaks in the evening.",
+      "Over the night they thicken into a grey sheet (altostratus).",
+      "By morning, nimbostratus brings steady rain. This is a warm front arriving."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"All dark clouds bring rain.\"",
+    "why": "A cloud looks dark when it is thick and little sunlight passes through. Thick clouds are more likely to make rain, but not every dark cloud does. Look at the shape and height too."
+   },
+   "guided": {
+    "problem": "You spot a flat, grey layer that covers the whole sky and is low. Let's decide what it is.",
+    "steps": [
+     {
+      "q": "Is it a heap (puffy) or a layer? (heap or layer)",
+      "answers": [
+       "layer"
+      ],
+      "hint": "It is flat.",
+      "explain": "It is a layer, so \"stratus\"."
+     },
+     {
+      "q": "The word for layer cloud is…",
+      "answers": [
+       "stratus"
+      ],
+      "hint": "Starts with s.",
+      "explain": "Stratus."
+     },
+     {
+      "q": "It is low, grey and may bring drizzle. Is a thunderstorm likely? (yes or no)",
+      "answers": [
+       "no"
+      ],
+      "hint": "Thunderstorms need tall clouds.",
+      "explain": "Stratus brings gloomy, drizzly weather, not thunder."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "\"Cumulus\" means…",
+     "choices": [
+      "heap",
+      "layer",
+      "curl of hair",
+      "rain"
+     ],
+     "answer": 0,
+     "explain": "Cumulus clouds are piled up like heaps.",
+     "feedback": [
+      null,
+      "Layer is stratus.",
+      "Curl of hair is cirrus.",
+      "Rain is nimbus."
+     ]
+    },
+    {
+     "q": "Which cloud is the highest?",
+     "choices": [
+      "Cirrus",
+      "Cumulus",
+      "Stratus",
+      "Fog"
+     ],
+     "answer": 0,
+     "explain": "Cirrus clouds float above 6 km.",
+     "feedback": [
+      null,
+      "Cumulus is low.",
+      "Stratus is low.",
+      "Fog is at ground level."
+     ]
+    },
+    {
+     "q": "Which clouds are most likely to bring a thunderstorm?",
+     "choices": [
+      "Cumulonimbus",
+      "Cirrus",
+      "Stratus",
+      "Altocumulus"
+     ],
+     "answer": 0,
+     "explain": "They have strong rising air and grow very tall.",
+     "feedback": [
+      null,
+      "Cirrus is thin and high.",
+      "Stratus is flat.",
+      "Altocumulus is small, middle-level puffs."
+     ]
+    },
+    {
+     "q": "How do clouds form?",
+     "choices": [
+      "Rising air cools and water vapour condenses",
+      "Smoke goes up and joins",
+      "The Sun makes cotton",
+      "Wind pushes snow upward"
+     ],
+     "answer": 0,
+     "explain": "Cooling vapour condenses on tiny specks.",
+     "feedback": [
+      null,
+      "Clouds are made of water, not smoke.",
+      "Clouds are not cotton.",
+      "Clouds start as vapour, not as snow."
+     ]
+    },
+    {
+     "q": "What is fog?",
+     "choices": [
+      "A cloud touching the ground",
+      "Smoke",
+      "A kind of rain",
+      "Very high ice"
+     ],
+     "answer": 0,
+     "explain": "Fog is a cloud at ground level.",
+     "feedback": [
+      null,
+      "Fog is water droplets.",
+      "It is not rain.",
+      "Very high ice clouds are cirrus."
+     ]
+    },
+    {
+     "q": "Think harder: at the start of the day, cumulus clouds are small. By afternoon they are towering. What does this tell you?",
+     "choices": [
+      "Air is rising strongly. A storm may form",
+      "The weather is clearing",
+      "A warm front is moving in with steady rain",
+      "The clouds are turning into snow"
+     ],
+     "answer": 0,
+     "explain": "Strong sunshine heats the ground, so the air rises and clouds grow tall.",
+     "feedback": [
+      null,
+      "Growing clouds are not clearing clouds.",
+      "Warm fronts bring layered clouds, not towers.",
+      "Towering clouds mean storms, not snow."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Pilots must know cloud types, because cumulonimbus clouds make dangerous turbulence and hail. Alberta has some of Canada's most violent hailstorms, and farmers and insurance companies watch the clouds closely each summer. Photographers love cloud shapes as well.",
+    "think": "Which cloud would you want to see on the morning of a school picnic, and which would you not?"
+   },
+   "challenge": {
+    "title": "Go further: a cloud journal",
+    "text": "Look at the sky every day for two weeks and keep a log.",
+    "steps": [
+     "Draw the clouds, name the type and note how much of the sky is covered.",
+     "Write what the weather did over the next few hours.",
+     "Which cloud types helped you predict well?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Vocabulary (PDF)",
+     "url": "/ewExternalFiles/Weather%20Vocabulary.pdf",
+     "desc": "Mr. Polsky's weather word list."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Task (PDF)",
+     "url": "/ewExternalFiles/Weather%20Task.pdf",
+     "desc": "The weather project: observe, record and report on the weather."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Climate Kids",
+     "title": "NASA Kids: weather and climate",
+     "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+     "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    },
+    {
+     "type": "website",
+     "provider": "Environment Canada",
+     "title": "Canada's weather forecast",
+     "url": "https://weather.gc.ca/",
+     "desc": "The official forecast, radar and warnings for every town in Canada. Compare it with your own readings."
+    }
+   ],
+   "grownups": "This lesson names cloud types and what they bring. A weekly cloud-spotting walk is a lovely family routine. Ask: is it a heap, a layer, or a curl?",
+   "path": "science/weather-climate/clouds.html"
+  },
+  {
+   "slug": "wind-and-fronts",
+   "card": "assets/units/weather-climate/lesson-4.svg",
+   "title": "Wind, Pressure and Fronts",
+   "nav_title": "Wind & fronts",
+   "intro": "Why does a warm Alberta afternoon suddenly turn into a cool, stormy evening? The answer is air masses and fronts. Learn how to read a weather map.",
+   "description": "Grade 5 science: air pressure, high and low pressure, why wind blows, warm and cold fronts, and how to read a simple weather map and predict the weather.",
+   "teaches": "Explain that wind blows from high to low pressure, describe cold and warm fronts, and use pressure and fronts to predict simple weather changes.",
+   "learn_heading": "What makes the wind blow and the weather change?",
+   "learn": [
+    {
+     "title": "Wind is moving air",
+     "body": "Air has weight, and it pushes on everything. That push is air pressure. Warm air is lighter and rises. Cold air is heavier and sinks. Air always flows from a place with higher pressure toward a place with lower pressure. That flow is wind. The bigger the difference, the stronger the wind."
+    },
+    {
+     "title": "Highs and Lows on the map",
+     "body": "A high-pressure area (H) has sinking air, which stops clouds forming. It usually brings clear skies. A low-pressure area (L) has rising air, which cools and makes clouds. It brings cloudy, wet, windy weather. In our hemisphere, wind turns clockwise around a high and counter-clockwise around a low, because Earth is spinning.",
+     "visual": "<svg viewBox=\"0 0 660 268\" width=\"660\" role=\"img\" aria-label=\"Wind around a high pressure centre blows clockwise and outward and brings clear skies. Wind around a low pressure centre blows counter-clockwise and inward and brings clouds and rain. Wind blows from high toward low pressure.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"268\" rx=\"14\" fill=\"#f1f6fc\"/><circle cx=\"170\" cy=\"120\" r=\"30\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"170\" cy=\"120\" r=\"60\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"170\" cy=\"120\" r=\"90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><text x=\"170\" y=\"134\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#2563eb\">H</text><path d=\"M220.2 133.5L222.1 154.4\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M222.8 163.3L217.1 154.8L227.0 153.9Z\" fill=\"#0891b2\"/><path d=\"M183.5 170.2L166.3 182.3\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M158.9 187.4L163.4 178.2L169.1 186.3Z\" fill=\"#0891b2\"/><path d=\"M133.2 156.8L114.2 147.9\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M106.0 144.1L116.3 143.4L112.1 152.4Z\" fill=\"#0891b2\"/><path d=\"M119.8 106.5L117.9 85.6\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M117.2 76.7L122.9 85.2L113.0 86.1Z\" fill=\"#0891b2\"/><path d=\"M156.5 69.8L173.7 57.7\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M181.1 52.6L176.6 61.8L170.9 53.7Z\" fill=\"#0891b2\"/><path d=\"M206.8 83.2L225.8 92.1\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M234.0 95.9L223.7 96.6L227.9 87.6Z\" fill=\"#0891b2\"/><text x=\"170\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">High pressure: air sinks, sky is clear</text><circle cx=\"490\" cy=\"120\" r=\"30\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"490\" cy=\"120\" r=\"60\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><circle cx=\"490\" cy=\"120\" r=\"90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\"/><text x=\"490\" y=\"134\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#dc2626\">L</text><path d=\"M578.9 143.8L577.0 122.9\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M576.3 113.9L582.0 122.5L572.1 123.3Z\" fill=\"#0891b2\"/><path d=\"M513.8 208.9L531.0 196.8\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M538.4 191.7L533.9 200.9L528.2 192.8Z\" fill=\"#0891b2\"/><path d=\"M424.9 185.1L444.0 193.9\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M452.1 197.7L441.9 198.4L446.1 189.4Z\" fill=\"#0891b2\"/><path d=\"M401.1 96.2L403.0 117.1\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M403.7 126.1L398.0 117.5L407.9 116.7Z\" fill=\"#0891b2\"/><path d=\"M466.2 31.1L449.0 43.2\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M441.6 48.3L446.1 39.1L451.8 47.2Z\" fill=\"#0891b2\"/><path d=\"M555.1 54.9L536.0 46.1\" stroke=\"#0891b2\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M527.9 42.3L538.1 41.6L533.9 50.6Z\" fill=\"#0891b2\"/><text x=\"490\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">Low pressure: air rises, clouds and rain</text><text x=\"330\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Wind blows from high pressure toward low pressure.</text><text x=\"330\" y=\"254\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"500\" fill=\"#334155\">Earth's spin bends the wind: clockwise around H, counter-clockwise around L.</text></svg>"
+    },
+    {
+     "title": "Air masses and fronts",
+     "body": "A large body of air with the same temperature and moisture is an air mass. The edge where two different air masses meet is a front. At a cold front, cold air pushes under warm air and forces it up quickly. That makes tall storm clouds and short, heavy rain, then cooler, clear air. At a warm front, warm air slides gently over cold air. That makes long layers of cloud and steady rain, then warmer weather.",
+     "visual": "<svg viewBox=\"0 0 660 226\" width=\"660\" role=\"img\" aria-label=\"Side views of two fronts. At a cold front, cold air pushes in steeply, shoves warm air up quickly and makes tall storm clouds with short heavy rain. At a warm front, warm air slides gently up over cold air and makes long layers of cloud with steady rain.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"226\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"165\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">Cold front</text><text x=\"165\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">cold air pushes in, warm air is shoved up fast</text><text x=\"495\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">Warm front</text><text x=\"495\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"500\" fill=\"#334155\">warm air slides gently up over cold air</text><rect x=\"10\" y=\"50\" width=\"310\" height=\"150\" fill=\"#fee2e2\"/><path d=\"M10 200V50H100Q110 130 190 200Z\" fill=\"#bfdbfe\"/><path d=\"M10 200H190Q110 130 100 50\" stroke=\"#1d4ed8\" stroke-width=\"3\" fill=\"none\"/><path d=\"M50.0 190.0L96.0 190.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M105.0 190.0L96.0 194.9L96.0 185.1Z\" fill=\"#2563eb\"/><text x=\"60\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#2563eb\">COLD</text><text x=\"250\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">WARM</text><g><circle cx=\"130\" cy=\"90\" r=\"20\" fill=\"#64748b\"/><circle cx=\"150\" cy=\"72\" r=\"22\" fill=\"#64748b\"/><circle cx=\"172\" cy=\"88\" r=\"20\" fill=\"#64748b\"/><circle cx=\"152\" cy=\"100\" r=\"18\" fill=\"#64748b\"/></g><path d=\"M120 112l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M140 112l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M160 112l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M180 112l-4 12\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"190\" y=\"215\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#334155\">tall storm clouds, short heavy rain</text><rect x=\"340\" y=\"50\" width=\"310\" height=\"150\" fill=\"#fee2e2\"/><path d=\"M340 200V150L650 200Z\" fill=\"#bfdbfe\" fill-opacity=\"0\"/><path d=\"M340 200H650V200Q560 195 470 130Q420 95 340 80V200Z\" fill=\"#bfdbfe\" fill-opacity=\"0\"/><path d=\"M340 200H650V200L410 200Z\" fill=\"#bfdbfe\"/><path d=\"M650 200H340V50\" fill=\"none\"/><path d=\"M340 200L650 200L650 112Q500 130 430 200Z\" fill=\"#bfdbfe\" fill-opacity=\"0\"/><path d=\"M650 200H430Q500 150 650 112Z\" fill=\"#bfdbfe\" fill-opacity=\"0\"/><path d=\"M340 200H650V150Q500 120 340 200Z\" fill=\"#bfdbfe\" fill-opacity=\"0\"/><path d=\"M650 200V120Q540 125 470 200Z\" fill=\"#bfdbfe\"/><path d=\"M650 120Q540 125 470 200\" stroke=\"#b91c1c\" stroke-width=\"3\" fill=\"none\"/><text x=\"600\" y=\"175\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#2563eb\">COLD</text><text x=\"400\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">WARM</text><rect x=\"440\" y=\"75\" width=\"170\" height=\"14\" rx=\"7\" fill=\"#94a3b8\"/><rect x=\"480\" y=\"100\" width=\"150\" height=\"14\" rx=\"7\" fill=\"#64748b\"/><path d=\"M500 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M520 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M540 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M560 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M580 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"500\" y=\"215\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#334155\">long layers of cloud, steady rain</text></svg>"
+    },
+    {
+     "title": "Weather moves west to east",
+     "body": "Over Canada, most weather systems move from west to east. So the weather you see over the Rockies today often arrives in Alberta tomorrow. That is why forecasters watch the weather west of us."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Wind blows from…",
+     "choices": [
+      "high pressure to low pressure",
+      "low pressure to high pressure",
+      "north to south always"
+     ],
+     "answer": 0,
+     "explain": "Air flows from high pressure toward low pressure.",
+     "feedback": [
+      null,
+      "It is the opposite way.",
+      "Wind direction depends on the pressure pattern, not always north to south."
+     ]
+    },
+    {
+     "q": "Which front brings a quick, heavy shower then cooler air?",
+     "choices": [
+      "Cold front",
+      "Warm front",
+      "High pressure"
+     ],
+     "answer": 0,
+     "explain": "Cold air shoves warm air up fast.",
+     "feedback": [
+      null,
+      "A warm front brings steady rain and warmer air.",
+      "A high brings clear weather."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Air pressure",
+     "How hard the weight of the air pushes. Measured in kPa."
+    ],
+    [
+     "High pressure",
+     "A region of sinking air. Usually clear skies."
+    ],
+    [
+     "Low pressure",
+     "A region of rising air. Usually clouds and rain."
+    ],
+    [
+     "Wind",
+     "Air moving from high pressure to low pressure."
+    ],
+    [
+     "Air mass",
+     "A big body of air with similar temperature and moisture."
+    ],
+    [
+     "Front",
+     "The edge between two air masses."
+    ],
+    [
+     "Cold front",
+     "Cold air pushing under warm air."
+    ],
+    [
+     "Warm front",
+     "Warm air sliding over cold air."
+    ]
+   ],
+   "explore": {
+    "heading": "Pressure and Fronts Lab",
+    "type": "interactive",
+    "name": "fronts-lab",
+    "title": "Pressure and Fronts Lab: make the weather move",
+    "height": 600,
+    "text": "Drag the High and the Low and see how the wind changes. Then send a cold front or a warm front across Alberta and watch the weather in Calgary change. Try the Forecaster challenge!",
+    "description": "A simple model: real weather maps are more complicated."
+   },
+   "examples": [
+    {
+     "title": "Reading a map",
+     "steps": [
+      "Alberta has an L to the west and an H to the east.",
+      "Wind flows from H toward L, so it blows from the east here. Wind speeds are higher where the pressure changes quickly.",
+      "L means clouds are likely to move in."
+     ]
+    },
+    {
+     "title": "After the front",
+     "steps": [
+      "At 3 p.m. it is 22 °C and the wind is from the southwest.",
+      "A cold front passes. The sky fills with towering clouds and heavy showers for 30 minutes.",
+      "By 6 p.m. it is 12 °C and the wind is from the northwest. The sky is clearing."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Wind is made by trees moving.\"",
+    "why": "It is the other way around. Wind is moving air, caused by differences in air pressure, mostly from the Sun heating different places unevenly. Trees only show you where the wind is."
+   },
+   "guided": {
+    "problem": "A map shows an H over Saskatchewan and an L over British Columbia. What will happen in Alberta?",
+    "steps": [
+     {
+      "q": "Wind blows from high to low. It blows from (east or west) to (west or east)? Give the direction it comes FROM.",
+      "answers": [
+       "east"
+      ],
+      "hint": "Saskatchewan is east of Alberta.",
+      "explain": "The wind comes from the east."
+     },
+     {
+      "q": "The low is moving toward Alberta. What does low pressure bring? (clear or clouds)",
+      "answers": [
+       "clouds",
+       "cloudy",
+       "rain"
+      ],
+      "hint": "Rising air makes clouds.",
+      "explain": "Clouds and maybe rain or snow."
+     },
+     {
+      "q": "Where will the clouds probably come from? (east or west)",
+      "answers": [
+       "west"
+      ],
+      "hint": "Weather moves west to east.",
+      "explain": "The system moves in from the west."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "A high-pressure area usually brings…",
+     "choices": [
+      "clear, dry weather",
+      "storms",
+      "a warm front",
+      "fog every time"
+     ],
+     "answer": 0,
+     "explain": "Sinking air stops clouds from forming.",
+     "feedback": [
+      null,
+      "Low pressure brings storms.",
+      "A front is a boundary, not a high.",
+      "Fog needs calm, humid air and does not happen with every high."
+     ]
+    },
+    {
+     "q": "Air rises and cools in a…",
+     "choices": [
+      "low-pressure area",
+      "high-pressure area",
+      "desert only",
+      "thermometer"
+     ],
+     "answer": 0,
+     "explain": "Rising air makes clouds.",
+     "feedback": [
+      null,
+      "Highs have sinking air.",
+      "Rising air is not only in deserts.",
+      "A thermometer is a tool."
+     ]
+    },
+    {
+     "q": "A front is…",
+     "choices": [
+      "the boundary between two air masses",
+      "the first cloud of the day",
+      "a type of wind instrument",
+      "the front of a hurricane only"
+     ],
+     "answer": 0,
+     "explain": "Warm and cold air meet along a front.",
+     "feedback": [
+      null,
+      "A front is not a single cloud.",
+      "It is not an instrument.",
+      "Fronts are not only hurricanes."
+     ]
+    },
+    {
+     "q": "After a cold front passes, the temperature usually…",
+     "choices": [
+      "drops",
+      "rises a lot",
+      "stays exactly the same",
+      "cannot be measured"
+     ],
+     "answer": 0,
+     "explain": "Cold air replaces warm air.",
+     "feedback": [
+      null,
+      "A warm front brings warmer air.",
+      "It usually changes.",
+      "Temperature can be measured."
+     ]
+    },
+    {
+     "q": "Why does steady rain often come with a warm front?",
+     "choices": [
+      "Warm air rises slowly over cold air, making wide layers of cloud",
+      "Warm air forces cold air up quickly",
+      "There are no clouds",
+      "It has strong thunder"
+     ],
+     "answer": 0,
+     "explain": "A gentle slope means a slow lift and long cloud layers.",
+     "feedback": [
+      null,
+      "That describes a cold front.",
+      "Warm fronts have lots of cloud.",
+      "Thunder is more common on cold fronts."
+     ]
+    },
+    {
+     "q": "Think harder: weather systems in Canada move west to east. A big storm is over the Pacific. Who will get it first?",
+     "choices": [
+      "British Columbia",
+      "Alberta",
+      "Saskatchewan",
+      "Manitoba"
+     ],
+     "answer": 0,
+     "explain": "BC is farthest west, so it is hit first.",
+     "feedback": [
+      null,
+      "Alberta is next after BC.",
+      "Saskatchewan is farther east.",
+      "Manitoba is even farther east."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's weather is famously changeable because of fronts crossing the Rockies. A cold front can drop the temperature 20 °C in an hour. Meteorologists use satellites, radar and weather balloons to track highs, lows and fronts, then computers predict where they will go.",
+    "think": "How could you use a barometer and a wind vane together to predict tomorrow's weather?"
+   },
+   "challenge": {
+    "title": "Go further: be the forecaster",
+    "text": "For one week, write a forecast every evening for the next morning.",
+    "steps": [
+     "Record pressure (use an online reading), wind direction and cloud type.",
+     "Predict tomorrow's weather.",
+     "Score yourself next day. What rules worked best?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Vocabulary (PDF)",
+     "url": "/ewExternalFiles/Weather%20Vocabulary.pdf",
+     "desc": "Mr. Polsky's weather word list."
+    },
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Task (PDF)",
+     "url": "/ewExternalFiles/Weather%20Task.pdf",
+     "desc": "The weather project: observe, record and report on the weather."
+    },
+    {
+     "type": "website",
+     "provider": "Environment Canada",
+     "title": "Canada's weather forecast",
+     "url": "https://weather.gc.ca/",
+     "desc": "The official forecast, radar and warnings for every town in Canada. Compare it with your own readings."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Climate Kids",
+     "title": "NASA Kids: weather and climate",
+     "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+     "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    }
+   ],
+   "grownups": "This lesson explains why the wind blows and how fronts change the weather. Look at a weather map from the forecast and ask your child where the high and low are.",
+   "path": "science/weather-climate/wind-and-fronts.html"
+  },
+  {
+   "slug": "climate",
+   "card": "assets/units/weather-climate/lesson-5.svg",
+   "title": "Weather and Climate",
+   "nav_title": "Climate",
+   "intro": "Weather is what happens today. Climate is the pattern over many years. Find out why Calgary and Vancouver are so different, what a Chinook is, and how Earth's climate is changing.",
+   "description": "Grade 5 science: the difference between weather and climate, what shapes a place's climate (latitude, height, ocean, mountains), the Chinook, and a simple introduction to climate change in Alberta.",
+   "teaches": "Tell weather from climate, explain what shapes the climate of a place, and describe how human activity is changing Earth's climate.",
+   "learn_heading": "Why is the climate different in different places?",
+   "learn": [
+    {
+     "title": "Weather is today. Climate is the pattern.",
+     "body": "Weather is what the air is doing now. Climate is the average weather of a place over 30 years or more. One cold day in July is weather. Hot, dry summers year after year are climate. A single year can be strange, but the long-term average shows the true pattern.",
+     "visual": "<svg viewBox=\"0 0 660 240\" width=\"660\" role=\"img\" aria-label=\"A chart of monthly temperature. Scattered dots show the weather in single years, which vary a lot. A smooth line shows the climate, the average over 30 or more years.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Weather changes every day. Climate is the long-term pattern.</text><path d=\"M50 204H610M50 44V204\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"158\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"70\" cy=\"151\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"70\" cy=\"167\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"117\" cy=\"148\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"117\" cy=\"143\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"117\" cy=\"160\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"165\" cy=\"170\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"165\" cy=\"164\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"165\" cy=\"162\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"212\" cy=\"110\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"212\" cy=\"126\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"212\" cy=\"112\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"259\" cy=\"83\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"259\" cy=\"80\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"259\" cy=\"85\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"306\" cy=\"105\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"306\" cy=\"100\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"306\" cy=\"98\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"354\" cy=\"92\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"354\" cy=\"60\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"354\" cy=\"66\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"401\" cy=\"89\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"401\" cy=\"94\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"401\" cy=\"101\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"448\" cy=\"120\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"448\" cy=\"79\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"448\" cy=\"106\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"495\" cy=\"133\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"495\" cy=\"124\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"495\" cy=\"107\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"543\" cy=\"147\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"543\" cy=\"127\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"543\" cy=\"171\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"590\" cy=\"185\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"590\" cy=\"168\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><circle cx=\"590\" cy=\"155\" r=\"4.5\" fill=\"#f87171\" fill-opacity=\".55\"/><polyline points=\"70,172 117,166 165,148 212,124 259,100 306,82 354,76 401,82 448,100 495,124 543,148 590,166\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"222\" r=\"5\" fill=\"#f87171\"/><text x=\"92\" y=\"226\" text-anchor=\"start\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Weather: one day or one year</text><path d=\"M330 222h26\" stroke=\"#b91c1c\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"364\" y=\"226\" text-anchor=\"start\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Climate: the average of 30 or more years</text></svg>"
+    },
+    {
+     "title": "What shapes a place's climate?",
+     "body": "Latitude: places closer to the poles get less direct sunlight and are colder. Height: air gets about 6.5 °C colder for every kilometre up. Water: oceans warm and cool slowly, so places near the coast have milder winters and cooler summers than inland places. Mountains: they force air up, so the windward side gets lots of rain and the leeward side is dry."
+    },
+    {
+     "title": "Alberta's Chinook",
+     "body": "Moist Pacific air rises over the Rocky Mountains, cooling and dropping its rain and snow. Then the dry air sinks down the east side and warms up fast. This warm, dry wind is called a Chinook. It can raise the temperature by 20 degrees or more in a few hours and melt snow in a day. Its name comes from a word for \"snow eater\".",
+     "visual": "<svg viewBox=\"0 0 660 260\" width=\"660\" role=\"img\" aria-label=\"A cross-section of the Rocky Mountains. Moist air from the Pacific rises up the west side and drops rain and snow. The dry air then sinks down the east side, warming as it goes. This warm wind is called a Chinook.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"260\" rx=\"14\" fill=\"#f1f6fc\"/><path d=\"M0 250H660V200H470Q410 90 350 50L300 120Q200 175 0 200Z\" fill=\"#fff\" fill-opacity=\"0\"/><path d=\"M0 250V200Q120 180 190 120L290 40L380 110Q440 190 660 205V250Z\" fill=\"#64748b\"/><path d=\"M262 66l28 -26l26 22l-24 -2l-14 14z\" fill=\"#f8fafc\"/><path d=\"M20.0 175.0L118.4 148.2\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M130.0 145.0L120.2 154.5L116.7 141.8Z\" fill=\"#2563eb\"/><text x=\"14\" y=\"160\" text-anchor=\"start\" font-size=\"12\" font-weight=\"700\" fill=\"#1d4ed8\">Moist Pacific air</text><g fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"><circle cx=\"196.5\" cy=\"95.6\" r=\"23.8\"/><circle cx=\"222.4\" cy=\"84.4\" r=\"29.4\"/><circle cx=\"251.8\" cy=\"88.6\" r=\"26.6\"/><circle cx=\"275.6\" cy=\"97.0\" r=\"21.0\"/><circle cx=\"235.0\" cy=\"99.8\" r=\"30.8\"/></g><rect x=\"180.4\" y=\"98.4\" width=\"109.2\" height=\"16.8\" rx=\"8.4\" fill=\"#fff\"/><path d=\"M205 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M225 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M245 128l-4 12\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"150\" y=\"205\" text-anchor=\"start\" font-size=\"11.5\" font-weight=\"600\" fill=\"#f1f5f9\">Rain and snow fall on the</text><text x=\"150\" y=\"220\" text-anchor=\"start\" font-size=\"11.5\" font-weight=\"600\" fill=\"#f1f5f9\">windward (west) side</text><path d=\"M400.0 70.0L510.0 143.3\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M520.0 150.0L506.4 148.8L513.7 137.9Z\" fill=\"#dc2626\"/><text x=\"470\" y=\"62\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">Chinook: dry air sinks</text><text x=\"470\" y=\"78\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">and warms quickly</text><text x=\"520\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#f1f5f9\">Calgary side</text></svg>"
+    },
+    {
+     "title": "Earth's climate is changing",
+     "body": "Gases like carbon dioxide trap heat in the air, like a blanket. This greenhouse effect keeps Earth warm enough for life. But burning coal, oil and gas adds extra carbon dioxide, so Earth is getting warmer. Earth's average temperature has risen by about 1.1 °C since the late 1800s, and Canada is warming about twice as fast. People can help by using less energy, wasting less and using clean energy."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Which one is climate?",
+     "choices": [
+      "Calgary has cold, dry winters",
+      "It rained yesterday",
+      "It is windy this morning"
+     ],
+     "answer": 0,
+     "explain": "Climate describes the typical pattern over many years.",
+     "feedback": [
+      null,
+      "Yesterday's rain is weather.",
+      "This morning's wind is weather."
+     ]
+    },
+    {
+     "q": "A Chinook is…",
+     "choices": [
+      "a warm, dry wind that comes down the Rocky Mountains",
+      "a type of snowstorm",
+      "a cold front"
+     ],
+     "answer": 0,
+     "explain": "Sinking air warms as it comes down the east side.",
+     "feedback": [
+      null,
+      "A Chinook is warm, not a snowstorm.",
+      "A cold front is a different thing."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Climate",
+     "The average weather of a place over 30 or more years."
+    ],
+    [
+     "Latitude",
+     "How far north or south of the equator a place is.",
+     "LAT-ih-tood"
+    ],
+    [
+     "Chinook",
+     "A warm, dry wind that blows down the east side of the Rockies.",
+     "shih-NOOK"
+    ],
+    [
+     "Windward",
+     "The side of a mountain that faces the wind."
+    ],
+    [
+     "Leeward",
+     "The sheltered side of a mountain, away from the wind.",
+     "LEE-word"
+    ],
+    [
+     "Greenhouse gas",
+     "A gas, such as carbon dioxide, that traps heat in the air."
+    ],
+    [
+     "Climate change",
+     "A long-term change in Earth's average weather and temperature."
+    ]
+   ],
+   "explore": {
+    "heading": "Weather vs Climate Lab",
+    "type": "interactive",
+    "name": "climate-lab",
+    "title": "Weather vs Climate Lab: compare five Canadian places",
+    "height": 600,
+    "text": "Pick a city. Add more years of data and watch the climate line steady. Then explore what shapes each place: latitude, height, the ocean and the Chinook mountain wave.",
+    "description": "City values are typical monthly averages, rounded."
+   },
+   "examples": [
+    {
+     "title": "Why Vancouver is milder than Calgary",
+     "steps": [
+      "Both are about the same distance from the equator.",
+      "Vancouver is next to the Pacific Ocean, which warms and cools slowly.",
+      "Calgary is far inland and 1,000 m higher, so its winters are colder and its summers are cooler at night."
+     ]
+    },
+    {
+     "title": "A Chinook day",
+     "steps": [
+      "It is -15 °C in Calgary at 8 a.m.",
+      "A Chinook arch of cloud appears in the west, and the wind picks up.",
+      "By afternoon it is +8 °C and the snow is melting. The air came down the mountains and warmed on the way."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"One very cold winter proves the climate is not changing.\"",
+    "why": "One winter is weather. Climate is the average over 30 or more years. Scientists look at the long-term trend, and the long-term trend shows warming."
+   },
+   "guided": {
+    "problem": "You are comparing Iqaluit (far north) and Calgary.",
+    "steps": [
+     {
+      "q": "Which is closer to the North Pole? (Iqaluit or Calgary)",
+      "answers": [
+       "iqaluit"
+      ],
+      "hint": "It is farther north.",
+      "explain": "Iqaluit is farther north."
+     },
+     {
+      "q": "Will Iqaluit be colder or warmer on average?",
+      "answers": [
+       "colder",
+       "cold"
+      ],
+      "hint": "Less direct sunlight.",
+      "explain": "It gets less direct sunlight."
+     },
+     {
+      "q": "The name of the factor that explains this is…",
+      "answers": [
+       "latitude"
+      ],
+      "hint": "Distance north or south of the equator.",
+      "explain": "Latitude."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Climate is the average weather over…",
+     "choices": [
+      "30 or more years",
+      "one day",
+      "one week",
+      "one month"
+     ],
+     "answer": 0,
+     "explain": "Scientists average at least 30 years.",
+     "feedback": [
+      null,
+      "One day is weather.",
+      "One week is weather.",
+      "One month is not long enough."
+     ]
+    },
+    {
+     "q": "Why do coastal cities have milder winters?",
+     "choices": [
+      "The ocean warms and cools slowly",
+      "They are closer to the equator",
+      "They are lower in altitude only",
+      "They have more wind"
+     ],
+     "answer": 0,
+     "explain": "Water holds heat, so it keeps coasts moderate.",
+     "feedback": [
+      null,
+      "Coastal cities are not always closer to the equator.",
+      "Height matters, but the ocean is the main reason.",
+      "Wind is not the main reason."
+     ]
+    },
+    {
+     "q": "The higher up you go, the…",
+     "choices": [
+      "colder it gets",
+      "warmer it gets",
+      "wetter it gets",
+      "more humid it gets"
+     ],
+     "answer": 0,
+     "explain": "About 6.5 °C colder per kilometre.",
+     "feedback": [
+      null,
+      "Air gets colder with height.",
+      "Not necessarily wetter.",
+      "Not necessarily more humid."
+     ]
+    },
+    {
+     "q": "A Chinook warms up because…",
+     "choices": [
+      "sinking air is squeezed and warms",
+      "the Sun is closer",
+      "warm ocean water flows over",
+      "a volcano erupts"
+     ],
+     "answer": 0,
+     "explain": "Air sinking down the mountain compresses and warms.",
+     "feedback": [
+      null,
+      "The Sun's distance does not change.",
+      "Chinook air comes from the mountains.",
+      "Volcanoes are not involved."
+     ]
+    },
+    {
+     "q": "Which gas is a main cause of the extra greenhouse effect?",
+     "choices": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Helium",
+      "Nitrogen"
+     ],
+     "answer": 0,
+     "explain": "Burning fossil fuels adds carbon dioxide.",
+     "feedback": [
+      null,
+      "Oxygen does not trap much heat.",
+      "Helium is not a greenhouse gas.",
+      "Nitrogen does not trap heat."
+     ]
+    },
+    {
+     "q": "Think harder: \"It snowed in May, so global warming is fake.\" What is the best response?",
+     "choices": [
+      "One snowy day is weather. Climate is a 30-year pattern",
+      "You are right",
+      "Snow only falls when it is warm",
+      "May is always snowy"
+     ],
+     "answer": 0,
+     "explain": "Weather varies, climate shows the long-term trend.",
+     "feedback": [
+      null,
+      "A single event does not prove the trend.",
+      "Snow needs cold air.",
+      "May is not always snowy."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's farms, rivers, forests and ski hills all depend on climate. Warmer winters mean more wildfires and shrinking glaciers. Canadians, including many First Nations and Inuit communities, are among the first to notice these changes, and many are leading the way in clean energy and land protection.",
+    "think": "What is one thing your family or class could do to use less energy?"
+   },
+   "challenge": {
+    "title": "Go further: your town's climate",
+    "text": "Find your town's climate \"normals\" on the Environment Canada site (ask an adult).",
+    "steps": [
+     "Record the average temperature for each month.",
+     "Make a line graph. What is the warmest and coolest month?",
+     "Compare it with weather you have seen this year. Where does it match?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "printable",
+     "provider": "Mr. Polsky",
+     "title": "Weather Task (PDF)",
+     "url": "/ewExternalFiles/Weather%20Task.pdf",
+     "desc": "The weather project: observe, record and report on the weather."
+    },
+    {
+     "type": "website",
+     "provider": "Environment Canada",
+     "title": "Canada's weather forecast",
+     "url": "https://weather.gc.ca/",
+     "desc": "The official forecast, radar and warnings for every town in Canada. Compare it with your own readings."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "Video: What is the greenhouse effect?",
+     "url": "https://science.nasa.gov/kids/videos/video-what-is-the-greenhouse-effect/",
+     "desc": "A 2 minute NASA video on why Earth is warm and what greenhouse gases do."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Climate Kids",
+     "title": "NASA Kids: weather and climate",
+     "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
+     "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "NASA Kids videos",
+     "url": "https://science.nasa.gov/kids/videos/",
+     "desc": "Short videos about Earth, weather and climate."
+    }
+   ],
+   "grownups": "This lesson separates weather from climate and introduces climate change at a Grade 5 level. A good dinner question: how is the weather different from the climate where our family used to live?",
+   "video": {
+    "provider": "youtube",
+    "id": "vH298zSCQzY",
+    "title": "What's the Difference Between Weather and Climate?",
+    "channel": "NASA Climate Change",
+    "minutes": 2,
+    "notice": "Watch for the difference between weather and climate.",
+    "watch_for": [
+     "Listen for how long \"climate\" is averaged.",
+     "Notice the difference between a day and a trend.",
+     "Find the examples they give."
+    ],
+    "after": {
+     "q": "Which is climate?",
+     "choices": [
+      "The 30-year average",
+      "Today's temperature",
+      "This week's forecast"
+     ],
+     "answer": 0,
+     "explain": "Climate is the long-term average.",
+     "feedback": [
+      null,
+      "Today's temperature is weather.",
+      "A forecast is about weather."
+     ]
+    },
+    "note": "This NASA video is from an archived channel and a few years old. Its ideas are still correct."
+   },
+   "path": "science/weather-climate/climate.html"
+  }
+ ]
+}
