@@ -4,7 +4,7 @@
 
 Sources used (Daniel's Google Drive, read through the Drive connector):
 
-- **"Study Guide with Vocabulary Tuck Everlastinting"** (Google Doc): the chapter-by-chapter questions (Prologue, Chapters 1 to 25, Epilogue), vocabulary lists and enrichment ideas. Questions are kept in his wording (a few typos fixed). Vocabulary words are his; every meaning is our own. **Note:** the doc's footer carries a copyright line from its original creator ("Brian Thornton, Capo Creations", 2001, "not to be used or copied without consent"). Daniel to confirm he is happy to publish these question lists, or to give permission or swap in his own wording.
+- **"Study Guide with Vocabulary Tuck Everlastinting"** (Google Doc): used only to see which skills and chapters the teacher covers and which vocabulary words he chose. Its footer carries a third-party copyright line (Capo Creations, 2001), so **none of its question wording is used**: every chapter question on the site is an original rewrite in our own words, written from the skills in the teacher's guide, in the same order and covering the same ground. Vocabulary words are his; every meaning is our own.
 - **"Tuck Chapter Goals"** (Google Doc): Chapters 9 to 12 goals and figurative language focus. Used for the Chapter 9 to 12 questions, the summary task and the Figurative language lab idea.
 - **"Imagery Tuck Everlasting"** (Google Doc): the Prologue imagery and metaphor lesson. Inspired Lesson 1 and the Setting detective. No text from the novel is reproduced; all sample sentences are our own.
 - **"Tuck Vocabulary Activity"** and **"Tuck chptr4 Vocabulary"** (Google Sheets): the predict, find in the sentence, say what it means, then look it up routine. Used as the model for the word work; Chapter 4 words match his study guide.
@@ -18,7 +18,7 @@ New home: `la/tuck-everlasting/` (hub + 7 lessons).
 
 | # | Old item | Old location | Where it lives now |
 |---|---|---|---|
-| 1 | Tuck Everlasting chapter questions (Daniel's study guide) | old LA page, Tuck block (PDF or page, URL unknown) | **Daniel to confirm** the old PDF name and URL, then add it to "Activities & extra help". All questions are already on the new pages, chapter by chapter, in his wording, with writing boxes and strong-answer guides (lessons 1 to 6, plus whole-book questions in lesson 7). |
+| 1 | Tuck Everlasting chapter questions (Daniel's study guide) | old LA page, Tuck block (PDF or page, URL unknown) | **Daniel to confirm** the old PDF name and URL, then add it to "Activities & extra help". All questions are already on the new pages, chapter by chapter, as original rewrites of the skills in his guide, with writing boxes and strong-answer guides (lessons 1 to 6, plus whole-book questions in lesson 7). |
 | 2 | Vocabulary lists per chapter | Daniel's study guide | Every chapter card has his word list with our own meanings. Each lesson also has 8 key terms (56 on the hub word wall). |
 | 3 | Chapter goals (Chapters 9 to 12) and figurative language | Daniel's Drive doc | Lessons 3 and 4 (Learn It, Figurative language lab, Turning or stuck), Chapter 9 to 12 questions. |
 | 4 | Imagery and metaphor lesson (Prologue) | Daniel's Drive doc | Lesson 1 and the Setting detective. |
@@ -56,7 +56,7 @@ Old Tuck section: unknown until Daniel confirms (items 1, 5, 7, 8, 10, 11). New 
 ## Decisions for Daniel
 
 - His study guide does not group chapters, so the six reading groups (Prologue to 3, 4 to 8, 9 to 11, 12 to 16, 17 to 21, 22 to Epilogue) are our grouping. Tell us if you want different groups.
-- The copyright footer on the source study guide (see above).
+- Chapter questions are our own rewrites because of the source guide's copyright footer. Tell us if you want any of his own wording restored.
 - "gypsies" (Chapter 7 vocabulary) is left out because it is an outdated and often offensive term. Tell us if you want it back with a teaching note.
 - Lesson 5 has no video yet (no suitable verified video found). Lesson 1, 2, 3, 4, 6, 7 videos are general explainers, not about the book.
 - Hub video is Natalie Babbitt reading from the book. Length not confirmed, and it may reveal some of the story: preview it first.
