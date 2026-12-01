@@ -9,6 +9,16 @@
   "art": "assets/art/place-value.svg",
   "description": "Grade 5 place value: read and write numbers up to 10 million, decimals to thousandths, the ten-times pattern, number lines, comparing and rounding. Lessons, videos and hands-on models.",
   "intro": "Every digit has a job, and its place tells you what that job is. Build huge numbers, zoom into tiny decimals, and discover the pattern that ties them all together.",
+  "centrepiece": {
+    "nav": "Ten-Times Zoom",
+    "kicker": "Start here: zoom out",
+    "heading": "From a speck to a giant cube",
+    "text": "Every place is worth 10 times the place to its right. Zoom out and watch ten blocks join to make the next one. Zoom in and watch one block split into ten. Can you guess how big one million is?",
+    "name": "ten-times-zoom",
+    "title": "The Ten-Times Zoom: base-ten blocks from one thousandth to one million",
+    "height": 620,
+    "dark": true
+  },
   "goals": [
     "I can read and write numbers up to 10 000 000 in standard form, expanded form and word form.",
     "I can explain that each place is worth 10 times the place to its right.",
@@ -43,7 +53,12 @@
     "title": "Place value all the way to the millions",
     "channel": "Numberock",
     "minutes": 4,
-    "notice": "Every time the song names a new place, say how many times bigger it is than the place before it."
+    "notice": "Every time the song names a new place, say how many times bigger it is than the place before it.",
+    "watch_for": [
+      "Every time the song names a new place, say how many times bigger it is than the place before it.",
+      "Count the periods in each big number.",
+      "Listen for the word “thousand” and the word “million”. What do they tell you?"
+    ]
   },
   "hub_explore": {
     "heading": "Mind-blowing number facts",
@@ -58,15 +73,15 @@
     {
       "q": "What is the value of the 7 in 4 075 235?",
       "choices": [
-        "70 000",
         "7 000",
+        "70 000",
         "700",
         "7"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The 7 is in the ten thousands place, so it is worth 7 ten thousands, or 70 000.",
       "feedback": {
-        "1": "Count the places from the right: ones, tens, hundreds, thousands, ten thousands. The 7 is one place further left than thousands.",
+        "0": "Count the places from the right: ones, tens, hundreds, thousands, ten thousands. The 7 is one place further left than thousands.",
         "2": "The 7 is in the thousands group, not the ones group.",
         "3": "That would be the 7 in the ones place. Look at where this 7 sits."
       }
@@ -90,15 +105,15 @@
     {
       "q": "How does 2.5 change when you multiply it by 10?",
       "choices": [
-        "Each digit moves one place left: 25",
         "A zero is added to the end: 2.50",
+        "Each digit moves one place left: 25",
         "Each digit moves one place right: 0.25",
         "It stays the same"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Multiplying by 10 makes each digit worth ten times as much, so each digit moves one place to the left: 2.5 × 10 = 25.",
       "feedback": {
-        "1": "2.50 is equal to 2.5, so it has not changed at all. Adding a zero at the end of a decimal does not multiply it.",
+        "0": "2.50 is equal to 2.5, so it has not changed at all. Adding a zero at the end of a decimal does not multiply it.",
         "2": "That is what happens when you divide by 10.",
         "3": "Multiplying by 10 always makes a number (other than zero) bigger."
       }
@@ -106,31 +121,31 @@
     {
       "q": "Which decimal means “six and fifty-four thousandths”?",
       "choices": [
-        "6.054",
-        "6.54",
         "6.540",
+        "6.54",
+        "6.054",
         "654"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "“And” is the decimal point. Fifty-four thousandths needs three decimal places: 0.054. So the number is 6.054.",
       "feedback": {
+        "0": "6.540 is equal to 6.54: fifty-four hundredths.",
         "1": "6.54 is six and fifty-four hundredths. Thousandths need three decimal places.",
-        "2": "6.540 is equal to 6.54: fifty-four hundredths.",
         "3": "“And” tells you where the decimal point goes."
       }
     },
     {
       "q": "Which number is between 4.7 and 4.8?",
       "choices": [
-        "4.75",
         "4.08",
+        "4.75",
         "4.9",
         "47.5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "4.7 = 4.70 and 4.8 = 4.80. 4.75 is more than 4.70 and less than 4.80.",
       "feedback": {
-        "1": "4.08 has 0 tenths, so it is less than 4.7.",
+        "0": "4.08 has 0 tenths, so it is less than 4.7.",
         "2": "4.9 is more than 4.8.",
         "3": "47.5 is almost 48. Check the ones place."
       }
@@ -138,31 +153,31 @@
     {
       "q": "Which is true?",
       "choices": [
-        "0.6 > 0.58",
+        "You cannot compare them",
         "0.6 < 0.58",
         "0.6 = 0.58",
-        "You cannot compare them"
+        "0.6 > 0.58"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Compare the tenths first: 6 tenths is more than 5 tenths, so 0.6 > 0.58. More digits does not mean a bigger number.",
       "feedback": {
+        "0": "Line up the decimal points and compare place by place.",
         "1": "0.58 has more digits, but compare the tenths place first: 6 tenths or 5 tenths?",
-        "2": "0.6 is the same as 0.60, and 60 hundredths is not 58 hundredths.",
-        "3": "Line up the decimal points and compare place by place."
+        "2": "0.6 is the same as 0.60, and 60 hundredths is not 58 hundredths."
       }
     },
     {
       "q": "Mia's jump was 2.46 m. What is that to the nearest tenth of a metre?",
       "choices": [
-        "2.5 m",
         "2.4 m",
+        "2.5 m",
         "2 m",
         "3 m"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "2.46 is between 2.4 and 2.5. The halfway point is 2.45, and 2.46 is past it, so it rounds up to 2.5.",
       "feedback": {
-        "1": "Look at the hundredths digit: 6 hundredths is more than halfway to the next tenth.",
+        "0": "Look at the hundredths digit: 6 hundredths is more than halfway to the next tenth.",
         "2": "That is rounded to the nearest whole metre. The question asks for tenths.",
         "3": "That is rounded the wrong way to a whole number."
       }
@@ -170,16 +185,16 @@
     {
       "q": "How do you write 279¢ in dollars?",
       "choices": [
-        "$2.79",
-        "$27.90",
         "$0.279",
+        "$27.90",
+        "$2.79",
         "$279"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "100 cents make a dollar, so 279¢ is 2 dollars and 79 cents: $2.79.",
       "feedback": {
+        "0": "Cents fill two decimal places: dimes (tenths) and cents (hundredths).",
         "1": "That would be 2 790 cents.",
-        "2": "Cents fill two decimal places: dimes (tenths) and cents (hundredths).",
         "3": "That is 279 dollars, which is 27 900 cents!"
       }
     }
@@ -237,16 +252,51 @@
       "title": "Math Dictionary, Part 5 (Proper Fraction to Standard Form)",
       "url": "/ewExternalFiles/Math%20Dictionary%20-%20Part%205.pdf",
       "desc": "Look up rounding, standard form and more."
+    },
+    {
+      "type": "game",
+      "provider": "Toy Theater",
+      "title": "Place value games",
+      "url": "https://toytheater.com/category/math-games/place-value/",
+      "desc": "A set of free place value games to play in the browser."
+    },
+    {
+      "type": "explanation",
+      "provider": "Math is Fun",
+      "title": "Estimation",
+      "url": "https://www.mathsisfun.com/numbers/estimation.html",
+      "desc": "What estimating is, and when a close answer is good enough."
+    },
+    {
+      "type": "game",
+      "provider": "Toy Theater",
+      "title": "Estimation games",
+      "url": "https://toytheater.com/category/math-games/estimation/",
+      "desc": "Free games for practising quick, smart guesses."
+    },
+    {
+      "type": "printable",
+      "provider": "Math is Fun",
+      "title": "Decimal worksheets",
+      "url": "https://www.mathsisfun.com/worksheets/decimals.php",
+      "desc": "Printable decimal practice sheets you can make and print."
+    },
+    {
+      "type": "practice",
+      "provider": "Khan Academy",
+      "title": "Rounding decimals word problems",
+      "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-place-value-and-decimals/imp-rounding-decimals/e/round-decimals-word-problems",
+      "desc": "Practise rounding decimals in real situations, with hints."
     }
   ],
   "helping": {
-    "parents": "Ask your child to read numbers they see every day: prices, distances on road signs, sports stats and the odometer in the car. Ask “What is the 5 worth?” and “How would you say that number?” For decimals, money is the best model: $3.45 is 3 dollars, 4 dimes and 5 cents. If your child says 0.45 is bigger than 0.5 because 45 is bigger than 5, have them write 0.5 as 0.50 and compare again.",
-    "teachers": "This unit follows Alberta's Grade 5 Number outcome “Students analyze patterns in place value” (numbers within 10 000 000, decimals to thousandths, the number line, comparing, ordering and rounding to context). Lessons 3 and 4 also review Grade 4 work with tenths, hundredths and money. Every lesson has an interactive model that projects well. The ten-times relationship in Lesson 2 connects to multiplying and dividing by 10, 100 and 1 000 in the operations units."
+    "parents": "Ask your child to read numbers they see every day: prices, distances on road signs, sports stats and the odometer in the car. Ask “What is the 5 worth?” and “How would you say that number?” For decimals, money is the best model: $3.45 is 3 dollars, 4 dimes and 5 cents. If your child says 0.45 is bigger than 0.5 because 45 is bigger than 5, have them write 0.5 as 0.50 and compare again. Dinner-table question: “What is the biggest number you can think of that you could actually count to?”",
+    "teachers": "This unit follows Alberta's Grade 5 Number outcome “Students analyze patterns in place value” (numbers within 10 000 000, decimals to thousandths, the number line, comparing, ordering and rounding to context). Lessons 3 and 4 also review Grade 4 work with tenths, hundredths and money. Every lesson has an interactive model that projects well. The ten-times relationship in Lesson 2 connects to multiplying and dividing by 10, 100 and 1 000 in the operations units. Classroom idea: project the Ten-Times Zoom at the top of the hub, stop at one million, and ask students to estimate how many 1 cm cubes would fill your classroom."
   },
   "lessons": [
     {
       "path": "math/place-value/read-and-write-big-numbers.html",
-      "card": "assets/units/place-value/periods.svg",
+      "card": "assets/units/place-value/card-big-numbers.svg",
       "title": "Read and Write Big Numbers",
       "intro": "Read any number up to 10 million and write it three ways.",
       "description": "Grade 5 lesson: read and write whole numbers up to 10 000 000 in standard, expanded and word form, using periods and place value. Interactive builder, video and practice.",
@@ -255,7 +305,7 @@
       "learn": [
         {
           "title": "Groups of three make big numbers easy",
-          "body": "Big numbers are split into groups of three digits called periods: the ones period, the thousands period and the millions period. To read a number, read each group like a small number, then say the group’s name. 4 075 235 is “four million, seventy-five thousand, two hundred thirty-five.” In Canada we usually leave a small space between groups. You might also see commas: 4,075,235.",
+          "body": "Big numbers are split into groups of three digits called periods: ones, thousands and millions. Read each group like a small number, then say its name. 4 075 235 is “four million, seventy-five thousand, two hundred thirty-five.” In Canada we leave a small space between groups. You might also see commas: 4,075,235.",
           "visual": "<img src=\"{ROOT}assets/units/place-value/periods.svg\" alt=\"Place value chart showing 4 075 235 split into the millions, thousands and ones groups\" loading=\"lazy\" width=\"760\" height=\"340\">"
         },
         {
@@ -280,7 +330,8 @@
         ],
         [
           "Period",
-          "A group of three places: ones, thousands or millions."
+          "A group of three places: ones, thousands or millions.",
+          "PEER-ee-ud"
         ],
         [
           "Standard form",
@@ -297,11 +348,32 @@
       ],
       "video": {
         "provider": "youtube",
-        "id": "T5Qf0qSSJFI",
-        "title": "What is place value?",
-        "channel": "Math Antics",
-        "minutes": 9,
-        "notice": "Pause when the video shows a number in a place value chart. Say the value of each digit before the video does."
+        "id": "G1BLq9HWbPo",
+        "title": "Place value and expanded form to the millions",
+        "channel": "Numberock",
+        "minutes": 4,
+        "notice": "This song builds big numbers one period at a time.",
+        "watch_for": [
+          "Count the periods in each big number before the song says it.",
+          "Say each number in expanded form before the singers do.",
+          "Spot a number that has a zero in it. What place is the zero holding?"
+        ],
+        "after": {
+          "q": "What is 3 000 000 + 400 000 + 2 000 + 50 in standard form?",
+          "choices": [
+            "3 402 500",
+            "3 420 050",
+            "342 050",
+            "3 402 050"
+          ],
+          "answer": 3,
+          "explain": "3 millions, 4 hundred thousands, 2 thousands and 5 tens. Zeros hold the empty places.",
+          "feedback": {
+            "0": "50 is 5 tens, so the 5 goes in the tens place.",
+            "1": "The 2 thousand goes in the thousands place, not the ten thousands.",
+            "2": "3 000 000 is three million. The answer needs seven digits."
+          }
+        }
       },
       "explore": {
         "heading": "Build a big number",
@@ -397,33 +469,33 @@
         {
           "q": "Which is 3 040 600 in expanded form?",
           "choices": [
-            "3 000 000 + 40 000 + 600",
-            "3 000 000 + 400 000 + 600",
             "300 000 + 40 000 + 600",
+            "3 000 000 + 400 000 + 600",
+            "3 000 000 + 40 000 + 600",
             "3 000 000 + 4 000 + 60"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "3 is in the millions, 4 is in the ten thousands and 6 is in the hundreds. Zeros are left out of expanded form.",
           "feedback": {
+            "0": "3 040 600 has seven digits, so the 3 is in the millions place.",
             "1": "The 4 is in the ten thousands place, not the hundred thousands place.",
-            "2": "3 040 600 has seven digits, so the 3 is in the millions place.",
             "3": "Check where the 4 and the 6 are."
           }
         },
         {
           "q": "How do you write 53 291 in word form?",
           "choices": [
-            "fifty-three thousand, two hundred ninety-one",
+            "five thousand, three hundred twenty-nine",
             "five hundred thirty-two thousand, ninety-one",
             "fifty-three thousand, twenty-nine one",
-            "five thousand, three hundred twenty-nine"
+            "fifty-three thousand, two hundred ninety-one"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "53 is in the thousands period, then 291 is in the ones period.",
           "feedback": {
+            "0": "That has one digit too few.",
             "1": "Split 53 291 into periods from the right: 53 | 291.",
-            "2": "Read 291 as one small number: two hundred ninety-one.",
-            "3": "That has one digit too few."
+            "2": "Read 291 as one small number: two hundred ninety-one."
           }
         },
         {
@@ -445,17 +517,17 @@
         {
           "q": "Which is the largest number you can make with the digits 3, 0, 9, 1, 5, 7, 2?",
           "choices": [
-            "9 753 210",
+            "7 953 210",
             "9 753 201",
             "1 023 579",
-            "7 953 210"
+            "9 753 210"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Put the largest digits in the places that are worth the most: 9 millions, 7 hundred thousands and so on, with 0 in the ones place.",
           "feedback": {
+            "0": "9 should go in the millions place because it is worth the most there.",
             "1": "1 is worth more in the tens place than 0. Swap the last two digits.",
-            "2": "That is the smallest number you can make (with 1 first).",
-            "3": "9 should go in the millions place because it is worth the most there."
+            "2": "That is the smallest number you can make (with 1 first)."
           }
         }
       ],
@@ -486,17 +558,70 @@
           "desc": "Class notes on turning words and expanded form into digits."
         },
         {
+          "type": "reference",
+          "provider": "iCoachMath",
+          "title": "Word form of a number",
+          "url": "https://www.icoachmath.com/math_dictionary/word-form-of-a-number.html",
+          "desc": "A dictionary page with examples of writing numbers in words."
+        },
+        {
           "type": "interactive",
           "provider": "Toy Theater",
           "title": "Place value chart",
           "url": "https://toytheater.com/place-value-chart/",
           "desc": "Another online chart to build and read numbers."
+        },
+        {
+          "type": "game",
+          "provider": "Toy Theater",
+          "title": "Place Value Challenge",
+          "url": "https://toytheater.com/place-value-challenge/",
+          "desc": "Build the number shown with blocks. Free, no sign-in."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "What is the value of the 3 in 6 302 418?",
+          "choices": [
+            "300 000",
+            "30 000",
+            "3 000",
+            "300"
+          ],
+          "answer": 0,
+          "explain": "The 3 is the first digit of the thousands period, the hundred thousands place. It is worth 300 000.",
+          "feedback": {
+            "1": "Count the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. Which one is the 3 in?",
+            "2": "The 3 is in the thousands period, but it is the first of the three digits there.",
+            "3": "That would be a 3 in the hundreds place. Look at which period the 3 is in."
+          }
+        },
+        {
+          "q": "Which number is “forty thousand, sixty”?",
+          "choices": [
+            "40 600",
+            "4 060",
+            "40 060",
+            "400 060"
+          ],
+          "answer": 2,
+          "explain": "40 thousand is 40 000. Add 60: 40 060. Zeros hold the hundreds and ones places.",
+          "feedback": {
+            "0": "40 600 is forty thousand, six hundred. Sixty goes in the tens place.",
+            "1": "4 060 is four thousand, sixty. You need forty thousand.",
+            "3": "400 060 is four hundred thousand, sixty."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "The biggest number you can say",
+        "text": "Write the biggest number you can using each of the digits 0 to 6 exactly once. Then write the smallest seven-digit number. Read both out loud, and write each one in expanded form."
+      },
+      "grownups": "This lesson is about reading and writing numbers up to 10 million. Ask your child to read a big number from a news story or a sports stat, then ask: what is the 5 worth?"
     },
     {
       "path": "math/place-value/the-ten-times-pattern.html",
-      "card": "assets/units/place-value/ten-times-blocks.svg",
+      "card": "assets/units/place-value/card-ten-times.svg",
       "title": "The Ten-Times Pattern",
       "intro": "Discover why every place is worth 10 times the place to its right.",
       "description": "Grade 5 lesson: each place is worth ten times the place to its right. See what multiplying and dividing by 10 does to the digits, with base-ten blocks and an interactive place value machine.",
@@ -530,6 +655,14 @@
         [
           "One tenth as much",
           "The amount split into 10 equal parts, keeping one. One tenth of 300 is 30."
+        ],
+        [
+          "Multiply by 10",
+          "Make a number 10 times as big. Every digit moves one place to the left."
+        ],
+        [
+          "Divide by 10",
+          "Split a number into 10 equal parts. Every digit moves one place to the right."
         ]
       ],
       "video": {
@@ -538,7 +671,28 @@
         "title": "Understanding the place value system",
         "channel": "Math with Mr. J",
         "minutes": 6,
-        "notice": "Each time Mr. J moves a digit, predict whether it is becoming worth 10 times as much or one tenth as much."
+        "notice": "Each time Mr. J moves a digit, predict whether it is becoming worth 10 times as much or one tenth as much.",
+        "watch_for": [
+          "Each time a digit moves left, say “ten times as much.”",
+          "Each time a digit moves right, say “one tenth as much.”",
+          "Notice what happens to the decimal point. Does it move, or do the digits?"
+        ],
+        "after": {
+          "q": "In 7.7, how does the left 7 compare to the right 7?",
+          "choices": [
+            "It is 10 times as much",
+            "It is one tenth as much",
+            "They are worth the same",
+            "It is 100 times as much"
+          ],
+          "answer": 0,
+          "explain": "The left 7 is 7 ones. The right 7 is 7 tenths. 7 is 10 times 0.7.",
+          "feedback": {
+            "1": "The left 7 is in the bigger place.",
+            "2": "Same digit, different place, different value.",
+            "3": "The two 7s are only one place apart."
+          }
+        }
       },
       "explore": {
         "heading": "The Ten-Times Machine",
@@ -616,31 +770,31 @@
         {
           "q": "In 77 000, the left 7 is worth how many times as much as the right 7?",
           "choices": [
-            "10 times",
-            "100 times",
             "7 times",
+            "100 times",
+            "10 times",
             "The same"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "The left 7 is in the ten thousands place (70 000) and the right 7 is in the thousands place (7 000). 70 000 is 10 times 7 000.",
           "feedback": {
+            "0": "The digit is the same, but the place changes the value.",
             "1": "The two 7s are only one place apart.",
-            "2": "The digit is the same, but the place changes the value.",
             "3": "Look at which place each 7 is in."
           }
         },
         {
           "q": "What is 63 × 1 000?",
           "choices": [
-            "63 000",
             "6 300",
+            "63 000",
             "630 000",
             "6 3000"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "× 1 000 moves every digit three places to the left: 63 000.",
           "feedback": {
-            "1": "That is 63 × 100. One thousand moves the digits three places.",
+            "0": "That is 63 × 100. One thousand moves the digits three places.",
             "2": "That is 63 × 10 000.",
             "3": "Check the spacing: 63 000 is sixty-three thousand."
           }
@@ -648,15 +802,15 @@
         {
           "q": "What is 4 600 ÷ 10?",
           "choices": [
-            "460",
             "46",
+            "460",
             "46 000",
             "4 60"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "÷ 10 moves every digit one place to the right: 460.",
           "feedback": {
-            "1": "That is ÷ 100.",
+            "0": "That is ÷ 100.",
             "2": "Dividing makes the number smaller, not bigger.",
             "3": "Look at the spacing: four hundred sixty is written 460."
           }
@@ -664,15 +818,15 @@
         {
           "q": "Which is one tenth of 9 000?",
           "choices": [
-            "900",
             "90",
+            "900",
             "90 000",
             "9"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "One tenth of 9 000 is 9 000 ÷ 10 = 900. The 9 moves one place to the right.",
           "feedback": {
-            "1": "That is one hundredth of 9 000.",
+            "0": "That is one hundredth of 9 000.",
             "2": "One tenth is smaller, not bigger.",
             "3": "That is one thousandth of 9 000."
           }
@@ -680,15 +834,15 @@
         {
           "q": "What is 3.7 × 10?",
           "choices": [
-            "37",
             "3.70",
+            "37",
             "0.37",
             "370"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Every digit moves one place left: 3 ones become 3 tens and 7 tenths become 7 ones. 3.7 × 10 = 37.",
           "feedback": {
-            "1": "3.70 has the same value as 3.7. Adding a zero to the end of a decimal does not multiply it.",
+            "0": "3.70 has the same value as 3.7. Adding a zero to the end of a decimal does not multiply it.",
             "2": "That is what ÷ 10 does.",
             "3": "That is 3.7 × 100."
           }
@@ -720,11 +874,50 @@
           "url": "https://www.mathsisfun.com/place-value.html",
           "desc": "See the pattern of tens, from big numbers down to decimals."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "How many times greater is the 5 in 520 than the 5 in 52?",
+          "choices": [
+            "5 times",
+            "100 times",
+            "10 times",
+            "2 times"
+          ],
+          "answer": 2,
+          "explain": "In 520 the 5 means 500. In 52 it means 50. 500 is 10 times 50.",
+          "feedback": {
+            "0": "Compare the values 500 and 50, not the digit itself.",
+            "1": "Moving one place to the left multiplies by 10, not 100.",
+            "3": "Look at the place each 5 is in: hundreds and tens."
+          }
+        },
+        {
+          "q": "What is 47 × 10?",
+          "choices": [
+            "407",
+            "4 700",
+            "4.7",
+            "470"
+          ],
+          "answer": 3,
+          "explain": "Every digit moves one place left and a zero holds the ones place: 470.",
+          "feedback": {
+            "0": "The 4 and the 7 both move left. The zero goes at the end, in the ones place.",
+            "1": "That is 47 × 100. Times 10 moves digits one place.",
+            "2": "That is 47 ÷ 10. Multiplying makes the number bigger."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Ten times a day",
+        "text": "Start with 7. Multiply by 10 again and again, writing each answer, until you pass one million. How many steps did it take? Now start with 7 and divide by 10 until you reach thousandths."
+      },
+      "grownups": "This lesson shows that each place is worth 10 times the place to its right. Ask: if a pack of gum costs $1, what do 10 packs cost? 100 packs?"
     },
     {
       "path": "math/place-value/tenths-hundredths-thousandths.html",
-      "card": "assets/units/place-value/decimal-parts.svg",
+      "card": "assets/units/place-value/card-decimal-parts.svg",
       "title": "Tenths, Hundredths and Thousandths",
       "intro": "Zoom into one whole to see the tiny parts decimals describe.",
       "description": "Grade 5 lesson: decimals are numbers between whole numbers. Model tenths, hundredths and thousandths, connect them to fractions, and explore with an interactive decimal zoom.",
@@ -738,7 +931,8 @@
         },
         {
           "title": "Decimals are fractions in disguise",
-          "body": "A decimal is a fraction with a denominator of 10, 100 or 1 000. 0.7 = 7/10. 0.07 = 7/100. 0.375 = 375/1000. The number of decimal places tells you the denominator: one place is tenths, two places is hundredths, three places is thousandths."
+          "body": "A decimal is a fraction with a denominator of 10, 100 or 1 000. 0.7 = 7/10. 0.07 = 7/100. 0.375 = 375/1000. The number of decimal places tells you the denominator: one place is tenths, two places is hundredths, three places is thousandths.",
+          "visual": "<div class=\"pv-vis pv-disguise\" role=\"group\" aria-label=\"Decimals and the fractions they stand for\"><div><b>0.7</b><i>=</i><span class=\"pv-frac\"><span>7</span><span>10</span></span><small>7 tenths</small></div><div><b>0.07</b><i>=</i><span class=\"pv-frac\"><span>7</span><span>100</span></span><small>7 hundredths</small></div><div><b>0.375</b><i>=</i><span class=\"pv-frac\"><span>375</span><span>1000</span></span><small>375 thousandths</small></div></div>"
         },
         {
           "title": "The decimal point separates wholes and parts",
@@ -764,16 +958,38 @@
         ],
         [
           "Thousandth",
-          "One of 1 000 equal parts of a whole: 0.001 or 1/1000."
+          "One part when a whole is split into 1 000 equal parts. Written 0.001.",
+          "one thousandth"
         ]
       ],
       "video": {
         "provider": "youtube",
-        "id": "KG6ILNOiMgM",
-        "title": "Decimal place value",
-        "channel": "Math Antics",
-        "minutes": 12,
-        "notice": "Listen for what happens to the size of each place as you move right from the ones place."
+        "id": "ztlnoJLe7_s",
+        "title": "Tenths, hundredths and thousandths",
+        "channel": "Math Notes with Rocko",
+        "minutes": 2,
+        "notice": "A short song about the three places after the decimal point.",
+        "watch_for": [
+          "Point to where the decimal point goes each time it comes up.",
+          "Say the place name before the song does: tenths, hundredths or thousandths.",
+          "Listen for the “th” at the end of every decimal place name."
+        ],
+        "after": {
+          "q": "Which place is three places to the right of the decimal point?",
+          "choices": [
+            "Tenths",
+            "Hundredths",
+            "Thousands",
+            "Thousandths"
+          ],
+          "answer": 3,
+          "explain": "Tenths, hundredths, then thousandths.",
+          "feedback": {
+            "0": "Tenths is the first place after the point.",
+            "1": "Hundredths is two places after the point.",
+            "2": "Thousands is a whole-number place, to the left. Listen for the “th”."
+          }
+        }
       },
       "explore": {
         "heading": "Decimal Zoom",
@@ -904,16 +1120,16 @@
         {
           "q": "Which number is between 4 and 5?",
           "choices": [
-            "4.8",
-            "48",
             "0.48",
+            "48",
+            "4.8",
             "5.4"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "4.8 is 4 wholes and 8 tenths, so it is more than 4 but less than 5.",
           "feedback": {
+            "0": "0.48 is less than 1.",
             "1": "48 is much larger than 5.",
-            "2": "0.48 is less than 1.",
             "3": "5.4 is more than 5."
           }
         }
@@ -944,11 +1160,50 @@
           "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-place-value-and-decimals/imp-decimal-place-value-intro/e/value-of-a-decimal-digit",
           "desc": "Find what each decimal digit is worth."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "Which decimal means 9 hundredths?",
+          "choices": [
+            "9.00",
+            "0.9",
+            "0.009",
+            "0.09"
+          ],
+          "answer": 3,
+          "explain": "Hundredths is the second place after the decimal point: 0.09.",
+          "feedback": {
+            "0": "9.00 is 9 wholes.",
+            "1": "0.9 is 9 tenths. Hundredths is two places after the point.",
+            "2": "0.009 is 9 thousandths, three places after the point."
+          }
+        },
+        {
+          "q": "0.375 is the same as which fraction?",
+          "choices": [
+            "3/75",
+            "375/100",
+            "375/1000",
+            "37/5"
+          ],
+          "answer": 2,
+          "explain": "Three decimal places means thousandths: 375/1000.",
+          "feedback": {
+            "0": "The digits after the point become the numerator. The denominator is 10, 100 or 1 000.",
+            "1": "Count the decimal places: three places means thousandths.",
+            "3": "The denominator of a decimal fraction is always 10, 100 or 1 000."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Make a thousandths grid",
+        "text": "Draw a 10 by 10 grid. Colour 37 squares. What decimal is that? Now imagine each square split into 10 thin strips. How many strips would 37 squares be? Write it as thousandths."
+      },
+      "grownups": "This lesson splits one whole into tenths, hundredths and thousandths. Cut a paper strip into 10 equal parts together, then cut one part into 10 again."
     },
     {
       "path": "math/place-value/read-and-write-decimals.html",
-      "card": "assets/units/place-value/place-value-mirror.svg",
+      "card": "assets/units/place-value/card-decimal-mirror.svg",
       "title": "Read and Write Decimals",
       "intro": "Say decimals with “and”, write them three ways, and turn cents into dollars.",
       "description": "Grade 5 lesson: read and write decimals to thousandths in words, expanded form and standard form, the place value mirror, equivalent decimals, French decimal commas and money.",
@@ -986,6 +1241,14 @@
         [
           "Decimal comma",
           "In French and many other languages, a comma is used instead of a decimal point: 3,25."
+        ],
+        [
+          "Place value mirror",
+          "The pattern of place names that match on each side of the ones place: tens and tenths, hundreds and hundredths."
+        ],
+        [
+          "Word form (decimals)",
+          "A decimal written in words, using “and” for the decimal point: six and fifty-four thousandths."
         ]
       ],
       "video": {
@@ -994,7 +1257,28 @@
         "title": "Decimals as words",
         "channel": "Khan Academy",
         "minutes": 6,
-        "notice": "Try to say each decimal in words before the video does. Where does the word “and” go?"
+        "notice": "Try to say each decimal in words before the video does. Where does the word “and” go?",
+        "watch_for": [
+          "Say each decimal in words before the video does.",
+          "Notice where the word “and” goes every time.",
+          "Listen for the name of the last place. That is the word the decimal ends with."
+        ],
+        "after": {
+          "q": "How do you write “twelve and five thousandths”?",
+          "choices": [
+            "12.005",
+            "12.5",
+            "12.05",
+            "12.500"
+          ],
+          "answer": 0,
+          "explain": "Thousandths needs three decimal places, so the 5 goes in the third place: 12.005.",
+          "feedback": {
+            "1": "12.5 is twelve and five tenths.",
+            "2": "12.05 is twelve and five hundredths.",
+            "3": "12.500 is twelve and five hundred thousandths, the same as 12.5."
+          }
+        }
       },
       "explore": {
         "heading": "Decimal Builder",
@@ -1065,15 +1349,15 @@
         {
           "q": "How do you read 15.06?",
           "choices": [
-            "fifteen and six hundredths",
             "fifteen and six tenths",
+            "fifteen and six hundredths",
             "fifteen point sixty",
             "one hundred fifty-six"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "There are two decimal places, so the last place is hundredths: fifteen and six hundredths.",
           "feedback": {
-            "1": "Six tenths would be 15.6.",
+            "0": "Six tenths would be 15.6.",
             "2": "The 0 holds the tenths place, so this is not sixty.",
             "3": "Say “and” for the decimal point."
           }
@@ -1081,32 +1365,32 @@
         {
           "q": "Which decimal is equivalent to 0.7?",
           "choices": [
-            "0.70",
-            "0.07",
             "7.0",
+            "0.07",
+            "0.70",
             "0.007"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "7 tenths = 70 hundredths, so 0.7 = 0.70.",
           "feedback": {
+            "0": "7.0 is seven wholes.",
             "1": "0.07 is 7 hundredths.",
-            "2": "7.0 is seven wholes.",
             "3": "0.007 is 7 thousandths."
           }
         },
         {
           "q": "Which place is the mirror match of the hundreds place?",
           "choices": [
-            "Hundredths",
-            "Tenths",
             "Thousandths",
+            "Tenths",
+            "Hundredths",
             "Ones"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Hundreds is two places left of the ones place. Two places right is hundredths.",
           "feedback": {
+            "0": "Thousandths matches thousands.",
             "1": "Tenths matches tens.",
-            "2": "Thousandths matches thousands.",
             "3": "Ones is the centre of the mirror."
           }
         },
@@ -1145,15 +1429,15 @@
         {
           "q": "In a French textbook you see 4,5. What does it mean?",
           "choices": [
-            "Four and five tenths",
             "Forty-five",
+            "Four and five tenths",
             "Four thousand five hundred",
             "Four and five hundredths"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "In French the comma is the decimal separator, so 4,5 is 4.5.",
           "feedback": {
-            "1": "The comma is not a group separator here.",
+            "0": "The comma is not a group separator here.",
             "2": "In French, groups of three are separated with spaces, not commas.",
             "3": "There is only one decimal place."
           }
@@ -1185,11 +1469,50 @@
           "url": "https://www.mathsisfun.com/decimals-menu.html",
           "desc": "Every decimal topic in one place, with pictures and examples."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "How do you say 4.06?",
+          "choices": [
+            "four and six tenths",
+            "four and six hundredths",
+            "four point sixty",
+            "four hundred six"
+          ],
+          "answer": 1,
+          "explain": "The last digit is in the hundredths place, so it is “four and six hundredths.”",
+          "feedback": {
+            "0": "Six tenths would be 4.6. The 6 here is two places after the point.",
+            "2": "Say “and” for the decimal point, then name the last place.",
+            "3": "4.06 has a decimal point, so it is a little more than 4, not 406."
+          }
+        },
+        {
+          "q": "Which is equal to 0.3?",
+          "choices": [
+            "0.003",
+            "0.03",
+            "3.0",
+            "0.30"
+          ],
+          "answer": 3,
+          "explain": "0.3 = 3 tenths = 30 hundredths = 0.30. A zero at the end does not change the value.",
+          "feedback": {
+            "0": "0.003 is 3 thousandths.",
+            "1": "0.03 is 3 hundredths, ten times smaller.",
+            "2": "3.0 is three wholes."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Decimal detective at the store",
+        "text": "Find five prices on a flyer or receipt. Write each in words, using “and” for the decimal point. Then write each price in cents."
+      },
+      "grownups": "This lesson is about reading decimals aloud. Have your child read prices at the store using “and”: $4.59 is “four and fifty-nine hundredths of a dollar.”"
     },
     {
       "path": "math/place-value/decimals-on-a-number-line.html",
-      "card": "assets/units/place-value/zoom-number-line.svg",
+      "card": "assets/units/place-value/card-number-line.svg",
       "title": "Decimals on a Number Line",
       "intro": "Find where decimals live, and discover there is always another number in between.",
       "description": "Grade 5 lesson: place decimals to thousandths on a number line, zoom in between two decimals, and find a decimal between any two decimals. Interactive zooming number line.",
@@ -1203,7 +1526,8 @@
         },
         {
           "title": "There is always another number in between",
-          "body": "To find a number between 2.3 and 2.4, write them as 2.30 and 2.40. Now any number of hundredths in between works: 2.31, 2.35, 2.39. To find one between 2.35 and 2.36, write 2.350 and 2.360, and try 2.355. You can keep going forever, so there are infinitely many numbers between any two decimals."
+          "body": "To find a number between 2.3 and 2.4, write them as 2.30 and 2.40. Now any number of hundredths in between works: 2.31, 2.35, 2.39. To find one between 2.35 and 2.36, write 2.350 and 2.360, and try 2.355. You can keep going forever, so there are infinitely many numbers between any two decimals.",
+          "visual": "<div class=\"pv-vis pv-between\" role=\"group\" aria-label=\"The hundredths from 2.30 to 2.40, with 2.35 halfway\"><p>2.3 and 2.4 written as hundredths:</p><div class=\"pv-chips\"><span class=\"end\">2.30</span><span class=\"\">2.31</span><span class=\"\">2.32</span><span class=\"\">2.33</span><span class=\"\">2.34</span><span class=\"hit\">2.35</span><span class=\"\">2.36</span><span class=\"\">2.37</span><span class=\"\">2.38</span><span class=\"\">2.39</span><span class=\"end\">2.40</span></div><p>Nine hundredths fit between them. <strong>2.35</strong> is right in the middle.</p></div>"
         },
         {
           "title": "Read the jumps first",
@@ -1222,6 +1546,14 @@
         [
           "Infinitely many",
           "More than you could ever count. There is no last one."
+        ],
+        [
+          "Tick mark",
+          "A short line on a number line that marks a number."
+        ],
+        [
+          "Between",
+          "Greater than one number and less than another. 2.35 is between 2.3 and 2.4."
         ]
       ],
       "video": {
@@ -1230,7 +1562,28 @@
         "title": "Plotting decimals on a number line",
         "channel": "Khan Academy",
         "minutes": 4,
-        "notice": "For each number line, work out what one jump is worth before Sal places the decimal."
+        "notice": "For each number line, work out what one jump is worth before Sal places the decimal.",
+        "watch_for": [
+          "Before each number is placed, work out what one jump is worth.",
+          "Point to where you think the dot goes, then check.",
+          "Notice which two tick marks each decimal sits between."
+        ],
+        "after": {
+          "q": "On a line from 0 to 1 with 10 jumps, where is 0.7?",
+          "choices": [
+            "Halfway",
+            "On the 3rd tick after 0",
+            "On the 7th tick after 0",
+            "Just past 1"
+          ],
+          "answer": 2,
+          "explain": "Each jump is 0.1, so 0.7 is 7 jumps from 0.",
+          "feedback": {
+            "0": "Halfway is 0.5.",
+            "1": "0.3 is on the 3rd tick. 0.7 is seven jumps from 0.",
+            "3": "0.7 is less than 1."
+          }
+        }
       },
       "explore": {
         "heading": "Number Line Zoom",
@@ -1340,31 +1693,31 @@
         {
           "q": "On a number line, which is closest to 6?",
           "choices": [
-            "5.98",
+            "6.09",
             "6.2",
             "5.8",
-            "6.09"
+            "5.98"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "5.98 is only 0.02 away from 6. The others are 0.2, 0.2 and 0.09 away.",
           "feedback": {
+            "0": "6.09 is 9 hundredths away. Can you find one that is closer?",
             "1": "6.2 is 2 tenths away.",
-            "2": "5.8 is 2 tenths away.",
-            "3": "6.09 is 9 hundredths away. Can you find one that is closer?"
+            "2": "5.8 is 2 tenths away."
           }
         },
         {
           "q": "How many numbers are there between 1.1 and 1.2?",
           "choices": [
-            "Infinitely many",
             "9",
+            "Infinitely many",
             "0",
             "10"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "There are 9 hundredths in between, but also thousandths, ten-thousandths and so on. You can always zoom in and find more.",
           "feedback": {
-            "1": "There are 9 hundredths in between, but what about thousandths?",
+            "0": "There are 9 hundredths in between, but what about thousandths?",
             "2": "Write them as 1.10 and 1.20 and look again.",
             "3": "Keep zooming: the numbers never run out."
           }
@@ -1412,11 +1765,50 @@
           "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-place-value-and-decimals/decimals-on-the-number-line-thousandths/e/decimals-on-the-number-line--thousandths-",
           "desc": "Practise placing decimals to thousandths."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "A number line goes from 5 to 6 with 10 equal jumps. What is each jump worth?",
+          "choices": [
+            "0.1",
+            "1",
+            "0.01",
+            "10"
+          ],
+          "answer": 0,
+          "explain": "The space from 5 to 6 is one whole. Ten jumps split it into tenths.",
+          "feedback": {
+            "1": "Ten jumps fit between 5 and 6, so each one is much less than 1.",
+            "2": "That would need 100 jumps between 5 and 6.",
+            "3": "The whole line is only 1 long."
+          }
+        },
+        {
+          "q": "Which number is between 3.7 and 3.8?",
+          "choices": [
+            "3.07",
+            "3.85",
+            "3.75",
+            "3.8"
+          ],
+          "answer": 2,
+          "explain": "Write them as 3.70 and 3.80. 3.75 is in between.",
+          "feedback": {
+            "0": "3.07 is less than 3.7. Compare the tenths: 0 tenths is less than 7 tenths.",
+            "1": "3.85 is past 3.8.",
+            "3": "3.8 is an end point, not between."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Squeeze in a number",
+        "text": "Find a number between 0.1 and 0.2. Then find one between your number and 0.2. Keep squeezing in numbers until you need four decimal places. Can you ever run out?"
+      },
+      "grownups": "This lesson is about placing decimals on a number line. Use a metre stick or ruler: where is 0.5 m? 0.25 m?"
     },
     {
       "path": "math/place-value/compare-and-order-numbers.html",
-      "card": "assets/units/place-value/compare-decimals.svg",
+      "card": "assets/units/place-value/card-compare.svg",
       "title": "Compare and Order Numbers",
       "intro": "Line up the places, compare from the left, and use <, > and = like a pro.",
       "description": "Grade 5 lesson: compare and order whole numbers and decimals using place value and the symbols <, > and =. Includes the Decimal Duel game.",
@@ -1430,7 +1822,8 @@
         },
         {
           "title": "More digits doesn’t mean bigger",
-          "body": "With whole numbers, the number with more digits is greater: 100 000 > 99 999. That shortcut does not work after the decimal point. 0.7 has fewer digits than 0.65, but 0.7 is greater, because 7 tenths is more than 6 tenths. Fill empty places with zeros if it helps: 0.70 and 0.65."
+          "body": "With whole numbers, the number with more digits is greater: 100 000 > 99 999. That shortcut does not work after the decimal point. 0.7 has fewer digits than 0.65, but 0.7 is greater, because 7 tenths is more than 6 tenths. Fill empty places with zeros if it helps: 0.70 and 0.65.",
+          "visual": "<div class=\"pv-vis pv-bars\" role=\"group\" aria-label=\"Bars showing 0.7 is longer than 0.65\"><div class=\"pv-bar\"><span>0.7 = 0.70</span><i style=\"--w:70%\"></i></div><div class=\"pv-bar\"><span>0.65</span><i style=\"--w:65%\"></i></div><p>Both bars use the same whole. 0.7 has fewer digits, but its bar is longer.</p></div>"
         },
         {
           "title": "The symbols",
@@ -1453,6 +1846,10 @@
         [
           "Less than (<)",
           "Has a smaller value."
+        ],
+        [
+          "Equal to (=)",
+          "Having exactly the same value. 0.5 = 0.50."
         ]
       ],
       "video": {
@@ -1461,7 +1858,28 @@
         "title": "Comparing decimal numbers",
         "channel": "Math Antics",
         "minutes": 5,
-        "notice": "Watch how the numbers are lined up before they are compared. Which place does the video look at first?"
+        "notice": "Watch how the numbers are lined up before they are compared. Which place does the video look at first?",
+        "watch_for": [
+          "Watch how the numbers are lined up before they are compared.",
+          "Find the first place where the digits are different.",
+          "Notice when the video adds zeros to make the numbers the same length."
+        ],
+        "after": {
+          "q": "Order from least to greatest: 0.4, 0.38, 0.405",
+          "choices": [
+            "0.38, 0.405, 0.4",
+            "0.4, 0.38, 0.405",
+            "0.405, 0.4, 0.38",
+            "0.38, 0.4, 0.405"
+          ],
+          "answer": 3,
+          "explain": "Write them as 0.380, 0.400, 0.405. Then compare like whole numbers: 380, 400, 405.",
+          "feedback": {
+            "0": "0.405 is a little more than 0.4, not less.",
+            "1": "0.38 has more digits but is less than 0.4. Compare the tenths first.",
+            "2": "That is greatest to least."
+          }
+        }
       },
       "explore": {
         "heading": "Decimal Duel",
@@ -1531,32 +1949,32 @@
         {
           "q": "Which is true?",
           "choices": [
-            "1 000 001 > 999 999",
+            "They cannot be compared",
             "1 000 001 < 999 999",
             "1 000 001 = 999 999",
-            "They cannot be compared"
+            "1 000 001 > 999 999"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "1 000 001 has seven digits and 999 999 has only six, so 1 000 001 is greater.",
           "feedback": {
+            "0": "Any two numbers can be compared.",
             "1": "Count the digits in each number.",
-            "2": "These numbers are not equal.",
-            "3": "Any two numbers can be compared."
+            "2": "These numbers are not equal."
           }
         },
         {
           "q": "Which symbol makes this true? 2.40 __ 2.4",
           "choices": [
-            "=",
-            "<",
             ">",
+            "<",
+            "=",
             "None of them"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "A zero at the end of a decimal does not change its value. 2.40 = 2.4.",
           "feedback": {
+            "0": "The extra zero does not make 2.40 bigger.",
             "1": "2.40 is 40 hundredths and 2.4 is 4 tenths. Are they different?",
-            "2": "The extra zero does not make 2.40 bigger.",
             "3": "One of the symbols works."
           }
         },
@@ -1635,11 +2053,46 @@
           "url": "https://www.mathsisfun.com/ordering_decimals.html",
           "desc": "A step-by-step method for putting decimals in order."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "Which is greater: 0.6 or 0.59?",
+          "choices": [
+            "0.59",
+            "0.6",
+            "They are equal"
+          ],
+          "answer": 1,
+          "explain": "Line them up: 0.60 and 0.59. 6 tenths is more than 5 tenths.",
+          "feedback": {
+            "0": "More digits does not mean bigger. Compare the tenths first.",
+            "2": "Write 0.6 as 0.60 and compare 60 hundredths with 59 hundredths."
+          }
+        },
+        {
+          "q": "Which sign makes this true? 2 340 512 ___ 2 304 999",
+          "choices": [
+            "<",
+            ">",
+            "="
+          ],
+          "answer": 1,
+          "explain": "Line up the places. The ten thousands digits are 4 and 0, and 4 is more.",
+          "feedback": {
+            "0": "Look at the first place where the digits are different: the ten thousands.",
+            "2": "The numbers are different. Find the first place where they differ."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Olympic podium",
+        "text": "Look up the times for a real race (like the men’s or women’s 100 m at the last Olympics). Order the times from fastest to slowest. Who won by the smallest amount, and how small was it?"
+      },
+      "grownups": "This lesson is about comparing and ordering numbers and decimals. Compare two prices at the store: which is less, and by how much?"
     },
     {
       "path": "math/place-value/round-numbers.html",
-      "card": "assets/units/place-value/rounding-line.svg",
+      "card": "assets/units/place-value/card-rounding.svg",
       "title": "Round Numbers to Fit the Situation",
       "intro": "Round whole numbers and decimals, and choose the place that makes sense.",
       "description": "Grade 5 lesson: round whole numbers and decimals to different places on a number line, and choose a rounding place that fits the situation. Interactive rounding number line with real data.",
@@ -1653,7 +2106,8 @@
         },
         {
           "title": "The digit to the right decides",
-          "body": "Look at the digit just to the right of the place you are rounding to. If it is 0, 1, 2, 3 or 4, round down (keep the digit). If it is 5, 6, 7, 8 or 9, round up (add one to the digit). Every place after the rounding place becomes zero, or disappears after the decimal point. 2.45 rounded to the nearest tenth is 2.5, because exactly halfway rounds up."
+          "body": "Look at the digit just to the right of the rounding place. If it is 0, 1, 2, 3 or 4, round down: keep the digit. If it is 5, 6, 7, 8 or 9, round up: add one to it. The places after it become zeros, or drop off after the decimal point. So 2.45 to the nearest tenth is 2.5.",
+          "visual": "<div class=\"pv-vis pv-decide\" role=\"group\" aria-label=\"Rounding 347.89 to the nearest whole number\"><p>Round <strong>347.89</strong> to the nearest whole number (the ones place):</p><div class=\"pv-digits\"><span>3</span><span>4</span><span class=\"place\">7</span><span class=\"pt\">.</span><span class=\"look\">8</span><span class=\"dim\">9</span></div><p class=\"pv-steps\"><span><b class=\"tag place\">7</b> is in the rounding place.</span><span><b class=\"tag look\">8</b> is the digit to its right. 8 is 5 or more, so round up.</span><span><b>347.89 → 348</b></span></p></div>"
         },
         {
           "title": "Choose the place that fits the job",
@@ -1676,15 +2130,40 @@
         [
           "Estimate",
           "A close answer that is good enough for the situation."
+        ],
+        [
+          "Nearest",
+          "The closest. 347.89 is nearest to 348."
         ]
       ],
       "video": {
         "provider": "youtube",
-        "id": "fd-E18EqSVk",
-        "title": "Rounding",
-        "channel": "Math Antics",
-        "minutes": 11,
-        "notice": "Notice how the video uses a number line to show which number is closer. Try each example before it is solved."
+        "id": "lw-z4AGhzgU",
+        "title": "How do you round decimals?",
+        "channel": "Twinkl",
+        "minutes": 3,
+        "notice": "A short explainer that rounds decimals step by step.",
+        "watch_for": [
+          "Find the rounding place before the video does.",
+          "Look at the digit just to its right. Round up or down?",
+          "Check: is the answer closer than the other choice?"
+        ],
+        "after": {
+          "q": "Round 4.25 to the nearest tenth.",
+          "choices": [
+            "4.25",
+            "4.2",
+            "4",
+            "4.3"
+          ],
+          "answer": 3,
+          "explain": "The hundredths digit is 5, so round up: 4.3.",
+          "feedback": {
+            "0": "Rounding to tenths means one decimal place.",
+            "1": "When the digit to the right is exactly 5, we round up.",
+            "2": "That is the nearest whole number."
+          }
+        }
       },
       "explore": {
         "heading": "Rounding on the Line",
@@ -1760,15 +2239,15 @@
         {
           "q": "Round 2 857 to the nearest hundred.",
           "choices": [
-            "2 900",
             "2 800",
+            "2 900",
             "3 000",
             "2 860"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The tens digit is 5, so round the hundreds up: 2 900.",
           "feedback": {
-            "1": "Look at the tens digit: 5 means round up.",
+            "0": "Look at the tens digit: 5 means round up.",
             "2": "That is rounded to the nearest thousand.",
             "3": "That is rounded to the nearest ten."
           }
@@ -1776,47 +2255,47 @@
         {
           "q": "Round 9.58 to the nearest tenth.",
           "choices": [
-            "9.6",
+            "9.58",
             "9.5",
             "10",
-            "9.58"
+            "9.6"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The hundredths digit is 8, so round up: 9.6.",
           "feedback": {
+            "0": "That is not rounded at all.",
             "1": "8 hundredths is past halfway, so round up.",
-            "2": "That is the nearest whole number.",
-            "3": "That is not rounded at all."
+            "2": "That is the nearest whole number."
           }
         },
         {
           "q": "Round 4.999 to the nearest whole number.",
           "choices": [
-            "5",
+            "4.10",
             "4",
             "4.9",
-            "4.10"
+            "5"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "4.999 is past 4.5, so it rounds up to 5.",
           "feedback": {
+            "0": "Rounding up from 4 gives 5.",
             "1": "4.999 is much closer to 5 than to 4.",
-            "2": "That is not a whole number.",
-            "3": "Rounding up from 4 gives 5."
+            "2": "That is not a whole number."
           }
         },
         {
           "q": "Which number rounds to 15 when rounded to the nearest whole number?",
           "choices": [
-            "14.75",
             "14.25",
+            "14.75",
             "15.5",
             "16.04"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "14.75 is past 14.5, so it rounds up to 15.",
           "feedback": {
-            "1": "14.25 is closer to 14.",
+            "0": "14.25 is closer to 14.",
             "2": "15.5 is exactly halfway, so it rounds up to 16.",
             "3": "16.04 is closer to 16."
           }
@@ -1824,32 +2303,32 @@
         {
           "q": "A news story says “about 4.3 million people live in Alberta.” The 2021 census counted 4 262 635. What did the writer round to?",
           "choices": [
-            "The nearest hundred thousand",
-            "The nearest million",
             "The nearest thousand",
+            "The nearest million",
+            "The nearest hundred thousand",
             "The nearest ten"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "4 262 635 rounded to the nearest hundred thousand is 4 300 000, which is 4.3 million.",
           "feedback": {
+            "0": "To the nearest thousand it would be 4 263 000.",
             "1": "To the nearest million it would be 4 million.",
-            "2": "To the nearest thousand it would be 4 263 000.",
             "3": "That would be 4 262 640."
           }
         },
         {
           "q": "You are buying gas and want to know about how much it costs. The pump says $52.87. Which rounding makes the most sense?",
           "choices": [
-            "About $53 (nearest dollar)",
-            "About $52.9 (nearest tenth)",
             "About $100 (nearest hundred)",
+            "About $52.9 (nearest tenth)",
+            "About $53 (nearest dollar)",
             "About $52.870 (nearest thousandth)"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "For a quick idea of a price, the nearest dollar is close enough and easy to remember.",
           "feedback": {
+            "0": "That is too rough to be useful.",
             "1": "Money isn't usually rounded to dimes.",
-            "2": "That is too rough to be useful.",
             "3": "That is not rounding at all."
           }
         }
@@ -1888,13 +2367,59 @@
           "desc": "Rounding whole numbers and decimals, with clear pictures."
         },
         {
-          "type": "practice",
-          "provider": "Khan Academy",
-          "title": "Round decimals word problems",
-          "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-place-value-and-decimals/imp-rounding-decimals/e/round-decimals-word-problems",
-          "desc": "Round decimals in real situations."
+          "type": "explanation",
+          "provider": "Basic Mathematics",
+          "title": "Front-end estimation",
+          "url": "https://www.basic-mathematics.com/front-end-estimation.html",
+          "desc": "Estimate a sum by using only the first digit of each number."
+        },
+        {
+          "type": "explanation",
+          "provider": "Basic Mathematics",
+          "title": "Compatible numbers",
+          "url": "https://www.basic-mathematics.com/what-are-compatible-numbers.html",
+          "desc": "Swap hard numbers for friendly ones that are easy to work with."
         }
-      ]
+      ],
+      "quick_check": [
+        {
+          "q": "Round 6.48 to the nearest tenth.",
+          "choices": [
+            "6.5",
+            "6.4",
+            "6",
+            "7"
+          ],
+          "answer": 0,
+          "explain": "Look at the hundredths digit: 8 is 5 or more, so the 4 tenths round up to 5 tenths.",
+          "feedback": {
+            "1": "The digit to the right is 8. 8 means round up.",
+            "2": "That is rounding to the nearest whole number.",
+            "3": "That is rounding to the nearest whole number, and 6.48 is closer to 6."
+          }
+        },
+        {
+          "q": "Round 1 306 784 to the nearest hundred thousand.",
+          "choices": [
+            "1 400 000",
+            "1 310 000",
+            "1 300 000",
+            "1 000 000"
+          ],
+          "answer": 2,
+          "explain": "The hundred thousands digit is 3. The digit to its right is 0, so round down: 1 300 000.",
+          "feedback": {
+            "0": "The digit after the 3 is 0, so you keep the 3.",
+            "1": "That is rounding to the nearest ten thousand.",
+            "3": "That is rounding to the nearest million."
+          }
+        }
+      ],
+      "challenge": {
+        "title": "Round it three ways",
+        "text": "Find the population of your town or city. Round it to the nearest thousand, ten thousand and hundred thousand. Which rounded number would a news reporter use? Why?"
+      },
+      "grownups": "This lesson is about rounding to a place that fits the job. While shopping, ask your child to round prices to the nearest dollar and estimate the total."
     }
   ]
 }
