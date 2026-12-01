@@ -16,7 +16,15 @@
     "I can explain how the land and climate affect where people live and the work they do.",
     "I can compare two regions and say how they are alike and different."
   ],
-  "keywords": ["physical regions of Canada", "Canadian Shield", "Cordillera", "Interior Plains", "Great Lakes-St. Lawrence Lowlands", "Atlantic region", "Arctic region"],
+  "keywords": [
+    "physical regions of Canada",
+    "Canadian Shield",
+    "Cordillera",
+    "Interior Plains",
+    "Great Lakes-St. Lawrence Lowlands",
+    "Atlantic region",
+    "Arctic region"
+  ],
   "hub_video": {
     "provider": "youtube",
     "id": "Q_VFQUZ9oo4",
@@ -27,14 +35,102 @@
     "note": "This video splits Canada into seven regions. On our map, the Arctic region includes both the Arctic Lowlands and the Innuitian Mountains, and the Hudson Bay Lowlands are shown with the Canadian Shield."
   },
   "hub_review": [
-    {"q": "Which region has the most people living in it?", "choices": ["Great Lakes–St. Lawrence Lowlands", "Canadian Shield", "Arctic", "Interior Plains"], "answer": 0, "explain": "About half of all Canadians live in the Great Lakes–St. Lawrence Lowlands. The land is flat, the soil is rich and the lakes and river make travel and shipping easy.", "feedback": {"1": "The Shield is the biggest region, but its rocky land and thin soil mean fewer people live there.", "2": "The Arctic is very cold, and only a small number of people live there.", "3": "Lots of people live on the Plains, but even more live in the Lowlands around Toronto and Montreal."}},
-    {"q": "Which region is the biggest?", "choices": ["Interior Plains", "Canadian Shield", "Cordillera", "Atlantic"], "answer": 1, "explain": "The Canadian Shield wraps around Hudson Bay like a giant horseshoe and covers almost half of Canada."},
-    {"q": "You see tall, snowy mountains in long rows and a rainforest by the ocean. Where are you?", "choices": ["Atlantic", "Arctic", "Cordillera", "Canadian Shield"], "answer": 2, "explain": "The Cordillera is on Canada's west coast. It has long chains of high mountains, and the wet coast has rainforests.", "feedback": {"0": "The Atlantic region has mountains too, but they are old and rounded, not tall and snowy."}},
-    {"q": "Flat land, big skies and fields of wheat and canola belong to which region?", "choices": ["Interior Plains", "Great Lakes–St. Lawrence Lowlands", "Arctic", "Cordillera"], "answer": 0, "explain": "The Interior Plains are flat to gently rolling. Rich soil makes them one of the best farming areas in the world."},
-    {"q": "Which region has permafrost, the midnight sun and almost no trees?", "choices": ["Canadian Shield", "Arctic", "Cordillera", "Atlantic"], "answer": 1, "explain": "The Arctic is so cold that the ground stays frozen all year (permafrost). It is north of the tree line, so trees can't grow."},
-    {"q": "Fishing for lobster, rocky coastlines and the highest tides in the world are part of which region?", "choices": ["Atlantic", "Great Lakes–St. Lawrence Lowlands", "Arctic", "Interior Plains"], "answer": 0, "explain": "The Atlantic region is surrounded by ocean. The Bay of Fundy, between New Brunswick and Nova Scotia, has the highest tides in the world."},
-    {"q": "Thousands of lakes, very old rock and mines for gold and nickel describe which region?", "choices": ["Interior Plains", "Cordillera", "Canadian Shield", "Atlantic"], "answer": 2, "explain": "Glaciers scraped the Canadian Shield down to its ancient rock and left thousands of lakes behind. The rock holds many valuable minerals."},
-    {"q": "Why do so few people live in the Canadian Shield and the Arctic?", "choices": ["The land is too flat", "The land is rocky, the soil is poor and winters are long and cold", "There is no water", "It is too hot"], "answer": 1, "explain": "Farming is very hard on rocky land with thin soil, and long cold winters make life harder. People usually settle where they can grow food, find work and travel easily."}
+    {
+      "q": "Which region has the most people living in it?",
+      "choices": [
+        "Great Lakes–St. Lawrence Lowlands",
+        "Canadian Shield",
+        "Arctic",
+        "Interior Plains"
+      ],
+      "answer": 0,
+      "explain": "About half of all Canadians live in the Great Lakes–St. Lawrence Lowlands. The land is flat, the soil is rich and the lakes and river make travel and shipping easy.",
+      "feedback": {
+        "1": "The Shield is the biggest region, but its rocky land and thin soil mean fewer people live there.",
+        "2": "The Arctic is very cold, and only a small number of people live there.",
+        "3": "Lots of people live on the Plains, but even more live in the Lowlands around Toronto and Montreal."
+      }
+    },
+    {
+      "q": "Which region is the biggest?",
+      "choices": [
+        "Interior Plains",
+        "Canadian Shield",
+        "Cordillera",
+        "Atlantic"
+      ],
+      "answer": 1,
+      "explain": "The Canadian Shield wraps around Hudson Bay like a giant horseshoe and covers almost half of Canada."
+    },
+    {
+      "q": "You see tall, snowy mountains in long rows and a rainforest by the ocean. Where are you?",
+      "choices": [
+        "Atlantic",
+        "Arctic",
+        "Cordillera",
+        "Canadian Shield"
+      ],
+      "answer": 2,
+      "explain": "The Cordillera is on Canada's west coast. It has long chains of high mountains, and the wet coast has rainforests.",
+      "feedback": {
+        "0": "The Atlantic region has mountains too, but they are old and rounded, not tall and snowy."
+      }
+    },
+    {
+      "q": "Flat land, big skies and fields of wheat and canola belong to which region?",
+      "choices": [
+        "Interior Plains",
+        "Great Lakes–St. Lawrence Lowlands",
+        "Arctic",
+        "Cordillera"
+      ],
+      "answer": 0,
+      "explain": "The Interior Plains are flat to gently rolling. Rich soil makes them one of the best farming areas in the world."
+    },
+    {
+      "q": "Which region has permafrost, the midnight sun and almost no trees?",
+      "choices": [
+        "Canadian Shield",
+        "Arctic",
+        "Cordillera",
+        "Atlantic"
+      ],
+      "answer": 1,
+      "explain": "The Arctic is so cold that the ground stays frozen all year (permafrost). It is north of the tree line, so trees can't grow."
+    },
+    {
+      "q": "Fishing for lobster, rocky coastlines and the highest tides in the world are part of which region?",
+      "choices": [
+        "Atlantic",
+        "Great Lakes–St. Lawrence Lowlands",
+        "Arctic",
+        "Interior Plains"
+      ],
+      "answer": 0,
+      "explain": "The Atlantic region is surrounded by ocean. The Bay of Fundy, between New Brunswick and Nova Scotia, has the highest tides in the world."
+    },
+    {
+      "q": "Thousands of lakes, very old rock and mines for gold and nickel describe which region?",
+      "choices": [
+        "Interior Plains",
+        "Cordillera",
+        "Canadian Shield",
+        "Atlantic"
+      ],
+      "answer": 2,
+      "explain": "Glaciers scraped the Canadian Shield down to its ancient rock and left thousands of lakes behind. The rock holds many valuable minerals."
+    },
+    {
+      "q": "Why do so few people live in the Canadian Shield and the Arctic?",
+      "choices": [
+        "The land is too flat",
+        "The land is rocky, the soil is poor and winters are long and cold",
+        "There is no water",
+        "It is too hot"
+      ],
+      "answer": 1,
+      "explain": "Farming is very hard on rocky land with thin soil, and long cold winters make life harder. People usually settle where they can grow food, find work and travel easily."
+    }
   ],
   "challenge": {
     "title": "Plan a cross-Canada road trip",
@@ -47,11 +143,49 @@
     ]
   },
   "activities": [
-    {"type": "printable", "provider": "Mr. Polsky", "title": "Regions of Canada study guide", "url": "/ewExternalFiles/StudyGuide.pdf", "desc": "A one-page review of all six regions. Great before a quiz."},
-    {"type": "printable", "provider": "Mr. Polsky", "title": "Regions Postcard Project", "url": "/ewExternalFiles/Postcard%20Project.pdf", "desc": "Design a postcard that shows off one region's land, climate and resources."},
-    {"type": "printable", "provider": "Mr. Polsky", "title": "Regions Song Project", "url": "/ewExternalFiles/Regions%20Song%20Project.pdf", "desc": "Write a song or rap that teaches the facts of a region."},
-    {"type": "printable", "provider": "Mr. Polsky", "title": "Maps & Atlas reference", "url": "/ewExternalFiles/Maps%20%26%20Atlas.pdf", "desc": "Maps of Canada's provinces, territories and regions from the class textbook."},
-    {"type": "interactive", "provider": "Native Land Digital", "title": "Native Land map", "url": "https://native-land.ca/", "desc": "Find out which Indigenous Nations have lived on the land in each region for thousands of years.", "external": true}
+    {
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Regions of Canada study guide",
+      "url": "/ewExternalFiles/StudyGuide.pdf",
+      "desc": "A one-page review of all six regions. Great before a quiz."
+    },
+    {
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Regions Postcard Project",
+      "url": "/ewExternalFiles/Postcard%20Project.pdf",
+      "desc": "Design a postcard that shows off one region's land, climate and resources."
+    },
+    {
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Regions Song Project",
+      "url": "/ewExternalFiles/Regions%20Song%20Project.pdf",
+      "desc": "Write a song or rap that teaches the facts of a region."
+    },
+    {
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Maps & Atlas reference",
+      "url": "/ewExternalFiles/Maps%20%26%20Atlas.pdf",
+      "desc": "Maps of Canada's provinces, territories and regions from the class textbook."
+    },
+    {
+      "type": "interactive",
+      "provider": "Native Land Digital",
+      "title": "Native Land map",
+      "url": "https://native-land.ca/",
+      "desc": "Find out which Indigenous Nations have lived on the land in each region for thousands of years.",
+      "external": true
+    },
+    {
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Voices of Canada: Chapter 1, Exploring Canada",
+      "url": "/ewExternalFiles/Ch%201%20Exploring%20Canada.pdf",
+      "desc": "The textbook chapter that introduces Canada's land and regions."
+    }
   ],
   "helping": {
     "parents": "Pull up a map together and ask your child to point to where your family lives, where relatives live, or where you have travelled. Ask: which region is that in, and what is the land like there?",
@@ -67,28 +201,144 @@
       "tagline": "Life by the mountains",
       "intro": "Canada's west coast region of tall mountains, deep valleys, rainforests and the Pacific Ocean.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Cordillera region of Canada.",
-      "facts": [["Where", "British Columbia, Yukon, and the western edges of Alberta and the Northwest Territories"], ["Land", "Long chains of high, rugged mountains"], ["Climate", "Mild and wet on the coast, colder and drier inland"], ["Big cities", "Vancouver, Victoria, Kelowna, Whitehorse"]],
-      "learn": [
-        {"title": "Where is it?", "body": "The Cordillera runs along Canada's west coast, beside the Pacific Ocean. It includes British Columbia and the Yukon, plus the mountain edges of Alberta and the Northwest Territories."},
-        {"title": "The land: mountains in long rows", "body": "The Cordillera has long chains of tall, sharp mountains, like the Rocky Mountains and the Coast Mountains. Between them are deep valleys, high flat areas called plateaus, and lots of forest. Canada's highest mountain, Mount Logan (5,959 m), is in the Yukon."},
-        {"title": "The climate: it depends where you are", "body": "Air from the Pacific Ocean keeps the coast mild and wet. Vancouver gets lots of rain but little snow that stays. The mountains block that wet air, so places on the other side, like the Okanagan Valley, are drier. Inland, winters are colder and snowier."},
-        {"title": "Natural resources", "body": "Forestry is the biggest industry, because the Cordillera has huge forests. People also mine metals like copper and zinc, catch salmon and other fish, grow fruit in warm valleys, and use fast mountain rivers to make electricity."},
-        {"title": "Where people live", "body": "Building on steep mountains is hard, so most people live in the south, on flatter land near the coast and in the valleys. Vancouver is the biggest city in the region."}
+      "facts": [
+        [
+          "Where",
+          "British Columbia, Yukon, and the western edges of Alberta and the Northwest Territories"
+        ],
+        [
+          "Land",
+          "Long chains of high, rugged mountains"
+        ],
+        [
+          "Climate",
+          "Mild and wet on the coast, colder and drier inland"
+        ],
+        [
+          "Big cities",
+          "Vancouver, Victoria, Kelowna, Whitehorse"
+        ]
       ],
-      "vocab": [["Cordillera", "A long system of mountain chains. The word comes from Spanish."], ["Plateau", "A high area of land that is mostly flat on top."], ["Rain shadow", "The dry side of a mountain range, where clouds have already dropped their rain."], ["Forestry", "Growing, cutting and using trees for wood and paper."]],
-      "video": {"provider": "youtube", "id": "ln-IihG2qGA", "title": "The Western Cordillera", "channel": "Super Simple Sheets", "minutes": 4, "notice": "Listen for two natural resources and one reason the coast is so rainy."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "The Cordillera runs along Canada's west coast, beside the Pacific Ocean. It includes British Columbia and the Yukon, plus the mountain edges of Alberta and the Northwest Territories."
+        },
+        {
+          "title": "The land: mountains in long rows",
+          "body": "The Cordillera has long chains of tall, sharp mountains, like the Rocky Mountains and the Coast Mountains. Between them are deep valleys, high flat areas called plateaus, and lots of forest. Canada's highest mountain, Mount Logan (5,959 m), is in the Yukon."
+        },
+        {
+          "title": "The climate: it depends where you are",
+          "body": "Air from the Pacific Ocean keeps the coast mild and wet. Vancouver gets lots of rain but little snow that stays. The mountains block that wet air, so places on the other side, like the Okanagan Valley, are drier. Inland, winters are colder and snowier."
+        },
+        {
+          "title": "Natural resources",
+          "body": "Forestry is the biggest industry, because the Cordillera has huge forests. People also mine metals like copper and zinc, catch salmon and other fish, grow fruit in warm valleys, and use fast mountain rivers to make electricity."
+        },
+        {
+          "title": "Where people live",
+          "body": "Building on steep mountains is hard, so most people live in the south, on flatter land near the coast and in the valleys. Vancouver is the biggest city in the region."
+        }
+      ],
+      "vocab": [
+        [
+          "Cordillera",
+          "A long system of mountain chains. The word comes from Spanish."
+        ],
+        [
+          "Plateau",
+          "A high area of land that is mostly flat on top."
+        ],
+        [
+          "Rain shadow",
+          "The dry side of a mountain range, where clouds have already dropped their rain."
+        ],
+        [
+          "Forestry",
+          "Growing, cutting and using trees for wood and paper."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "ln-IihG2qGA",
+        "title": "The Western Cordillera",
+        "channel": "Super Simple Sheets",
+        "minutes": 4,
+        "notice": "Listen for two natural resources and one reason the coast is so rainy."
+      },
       "explore_prompt": "Find the Cordillera on the map. Which provinces and territories does it touch? Which region is its neighbour to the east?",
       "check": [
-        {"q": "Why is the coast of British Columbia so rainy?", "choices": ["Wet air from the Pacific Ocean drops rain when it hits the mountains", "It is close to the North Pole", "The land is very flat", "There are no trees"], "answer": 0, "explain": "Air from the ocean is full of water. When it is pushed up the mountains, it cools and drops rain on the coast."},
-        {"q": "What is the biggest industry in the Cordillera?", "choices": ["Fishing", "Forestry", "Oil", "Wheat farming"], "answer": 1, "explain": "The Cordillera has huge forests, so forestry is its biggest industry.", "feedback": {"0": "Fishing is important, especially for salmon, but forestry is bigger.", "3": "Wheat grows mostly on the Interior Plains, not in the mountains."}},
-        {"q": "Where is Canada's highest mountain, Mount Logan?", "choices": ["Alberta", "British Columbia", "Yukon", "Nunavut"], "answer": 2, "explain": "Mount Logan is in the St. Elias Mountains in the Yukon. It is 5,959 m tall."},
-        {"q": "Why do most people in the Cordillera live in the south and in valleys?", "choices": ["Those places are flatter and warmer", "Those places have the most snow", "It is against the law to live in the mountains", "The valleys have no rivers"], "answer": 0, "explain": "Flat land is easier to build on and farm, and the south has a milder climate."}
+        {
+          "q": "Why is the coast of British Columbia so rainy?",
+          "choices": [
+            "Wet air from the Pacific Ocean drops rain when it hits the mountains",
+            "It is close to the North Pole",
+            "The land is very flat",
+            "There are no trees"
+          ],
+          "answer": 0,
+          "explain": "Air from the ocean is full of water. When it is pushed up the mountains, it cools and drops rain on the coast."
+        },
+        {
+          "q": "What is the biggest industry in the Cordillera?",
+          "choices": [
+            "Fishing",
+            "Forestry",
+            "Oil",
+            "Wheat farming"
+          ],
+          "answer": 1,
+          "explain": "The Cordillera has huge forests, so forestry is its biggest industry.",
+          "feedback": {
+            "0": "Fishing is important, especially for salmon, but forestry is bigger.",
+            "3": "Wheat grows mostly on the Interior Plains, not in the mountains."
+          }
+        },
+        {
+          "q": "Where is Canada's highest mountain, Mount Logan?",
+          "choices": [
+            "Alberta",
+            "British Columbia",
+            "Yukon",
+            "Nunavut"
+          ],
+          "answer": 2,
+          "explain": "Mount Logan is in the St. Elias Mountains in the Yukon. It is 5,959 m tall."
+        },
+        {
+          "q": "Why do most people in the Cordillera live in the south and in valleys?",
+          "choices": [
+            "Those places are flatter and warmer",
+            "Those places have the most snow",
+            "It is against the law to live in the mountains",
+            "The valleys have no rivers"
+          ],
+          "answer": 0,
+          "explain": "Flat land is easier to build on and farm, and the south has a milder climate."
+        }
       ],
-      "connections": {"real_world": "The Okanagan Valley is one of the warmest, driest places in Canada because it sits in a rain shadow. Farmers there grow apples, cherries and peaches, but they have to water (irrigate) their orchards.", "think": "Compare: the Cordillera and the Atlantic region both have mountains. How are they different?"},
+      "connections": {
+        "real_world": "The Okanagan Valley is one of the warmest, driest places in Canada because it sits in a rain shadow. Farmers there grow apples, cherries and peaches, but they have to water (irrigate) their orchards.",
+        "think": "Compare: the Cordillera and the Atlantic region both have mountains. How are they different?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "The Cordillera: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour.pdf", "desc": "Race through Cordillera challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 6, Cordillera", "url": "/ewExternalFiles/Ch%206%20Cordillera.pdf", "desc": "The textbook chapter for this region."}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "The Cordillera: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour.pdf",
+          "desc": "Race through Cordillera challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 6, Cordillera",
+          "url": "/ewExternalFiles/Ch%206%20Cordillera.pdf",
+          "desc": "The textbook chapter for this region."
+        }
+      ],
+      "seo_title": "The Cordillera Region of Canada: Mountains, Climate and Resources"
     },
     {
       "slug": "interior-plains",
@@ -99,28 +349,140 @@
       "tagline": "Big skies and wide-open land",
       "intro": "Canada's flat to rolling heartland of farms, ranches, oil and big prairie skies.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Interior Plains region of Canada.",
-      "facts": [["Where", "Most of Alberta, southern Saskatchewan and Manitoba, northeastern B.C., and the Mackenzie River valley in the N.W.T."], ["Land", "Flat to gently rolling plains, with river valleys and badlands"], ["Climate", "Hot summers, cold winters, not much rain"], ["Big cities", "Calgary, Edmonton, Saskatoon, Regina, Winnipeg"]],
-      "learn": [
-        {"title": "Where is it?", "body": "The Interior Plains sit between the mountains of the Cordillera and the rocky Canadian Shield. They stretch from the U.S. border all the way north to the Arctic Ocean along the Mackenzie River."},
-        {"title": "The land: flat, then rolling", "body": "The south is mostly flat grassland called prairie. Farther north, the land becomes rolling hills and forest. Rivers carved deep valleys, and in places like Drumheller, Alberta, wind and water carved strange shapes called badlands and hoodoos."},
-        {"title": "The climate: big changes", "body": "The Plains are far from any ocean, so summers are hot, winters are very cold and there isn't much rain. In southern Alberta, warm winds called chinooks can melt snow in a few hours."},
-        {"title": "Natural resources", "body": "The rich soil makes the Plains one of the best farming areas in the world: wheat, canola, barley and cattle. Under the ground there is oil and natural gas, especially in Alberta. Saskatchewan mines potash, which is used to help crops grow."},
-        {"title": "Where people live", "body": "Many people live in cities like Calgary, Edmonton, Saskatoon, Regina and Winnipeg. Farm families spread out across the countryside, often far from their neighbours."}
+      "facts": [
+        [
+          "Where",
+          "Most of Alberta, southern Saskatchewan and Manitoba, northeastern B.C., and the Mackenzie River valley in the N.W.T."
+        ],
+        [
+          "Land",
+          "Flat to gently rolling plains, with river valleys and badlands"
+        ],
+        [
+          "Climate",
+          "Hot summers, cold winters, not much rain"
+        ],
+        [
+          "Big cities",
+          "Calgary, Edmonton, Saskatoon, Regina, Winnipeg"
+        ]
       ],
-      "vocab": [["Prairie", "Flat or rolling grassland with few trees."], ["Chinook", "A warm, dry wind that blows down the Rocky Mountains into southern Alberta in winter."], ["Badlands", "Dry land where wind and water have worn the rock into hills, gullies and odd shapes."], ["Fossil fuel", "A fuel like oil, gas or coal, made from plants and animals that lived long ago."]],
-      "video": {"provider": "youtube", "id": "qEfTlvn32so", "title": "The Interior Plains", "channel": "Super Simple Sheets", "minutes": 5, "notice": "Listen for two things farmers grow and one resource found underground."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "The Interior Plains sit between the mountains of the Cordillera and the rocky Canadian Shield. They stretch from the U.S. border all the way north to the Arctic Ocean along the Mackenzie River."
+        },
+        {
+          "title": "The land: flat, then rolling",
+          "body": "The south is mostly flat grassland called prairie. Farther north, the land becomes rolling hills and forest. Rivers carved deep valleys, and in places like Drumheller, Alberta, wind and water carved strange shapes called badlands and hoodoos."
+        },
+        {
+          "title": "The climate: big changes",
+          "body": "The Plains are far from any ocean, so summers are hot, winters are very cold and there isn't much rain. In southern Alberta, warm winds called chinooks can melt snow in a few hours."
+        },
+        {
+          "title": "Natural resources",
+          "body": "The rich soil makes the Plains one of the best farming areas in the world: wheat, canola, barley and cattle. Under the ground there is oil and natural gas, especially in Alberta. Saskatchewan mines potash, which is used to help crops grow."
+        },
+        {
+          "title": "Where people live",
+          "body": "Many people live in cities like Calgary, Edmonton, Saskatoon, Regina and Winnipeg. Farm families spread out across the countryside, often far from their neighbours."
+        }
+      ],
+      "vocab": [
+        [
+          "Prairie",
+          "Flat or rolling grassland with few trees."
+        ],
+        [
+          "Chinook",
+          "A warm, dry wind that blows down the Rocky Mountains into southern Alberta in winter."
+        ],
+        [
+          "Badlands",
+          "Dry land where wind and water have worn the rock into hills, gullies and odd shapes."
+        ],
+        [
+          "Fossil fuel",
+          "A fuel like oil, gas or coal, made from plants and animals that lived long ago."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "qEfTlvn32so",
+        "title": "The Interior Plains",
+        "channel": "Super Simple Sheets",
+        "minutes": 5,
+        "notice": "Listen for two things farmers grow and one resource found underground."
+      },
       "explore_prompt": "Find the Interior Plains on the map. Which two regions are its neighbours to the west and east? Find where you live if you are in Alberta.",
       "check": [
-        {"q": "Why are the Interior Plains so good for farming?", "choices": ["Rich soil and flat land", "Lots of mountains", "Rocky land with thin soil", "It is warm all year"], "answer": 0, "explain": "Flat land with rich soil is easy to plant and harvest with big machines."},
-        {"q": "What is a chinook?", "choices": ["A kind of wheat", "A warm wind that can melt snow quickly", "A river in Saskatchewan", "A type of oil"], "answer": 1, "explain": "A chinook is a warm, dry wind that comes down the Rocky Mountains into southern Alberta."},
-        {"q": "Which resource does Alberta get from under the ground?", "choices": ["Lobster", "Oil and natural gas", "Diamonds", "Salmon"], "answer": 1, "explain": "Alberta has large amounts of oil and natural gas, which are fossil fuels."},
-        {"q": "The Plains have hot summers and very cold winters. Why?", "choices": ["They are far from any ocean", "They are high in the mountains", "They are on an island", "They are near the equator"], "answer": 0, "explain": "Oceans keep places milder. The Plains are in the middle of the continent, far from the ocean, so temperatures change a lot between seasons."}
+        {
+          "q": "Why are the Interior Plains so good for farming?",
+          "choices": [
+            "Rich soil and flat land",
+            "Lots of mountains",
+            "Rocky land with thin soil",
+            "It is warm all year"
+          ],
+          "answer": 0,
+          "explain": "Flat land with rich soil is easy to plant and harvest with big machines."
+        },
+        {
+          "q": "What is a chinook?",
+          "choices": [
+            "A kind of wheat",
+            "A warm wind that can melt snow quickly",
+            "A river in Saskatchewan",
+            "A type of oil"
+          ],
+          "answer": 1,
+          "explain": "A chinook is a warm, dry wind that comes down the Rocky Mountains into southern Alberta."
+        },
+        {
+          "q": "Which resource does Alberta get from under the ground?",
+          "choices": [
+            "Lobster",
+            "Oil and natural gas",
+            "Diamonds",
+            "Salmon"
+          ],
+          "answer": 1,
+          "explain": "Alberta has large amounts of oil and natural gas, which are fossil fuels."
+        },
+        {
+          "q": "The Plains have hot summers and very cold winters. Why?",
+          "choices": [
+            "They are far from any ocean",
+            "They are high in the mountains",
+            "They are on an island",
+            "They are near the equator"
+          ],
+          "answer": 0,
+          "explain": "Oceans keep places milder. The Plains are in the middle of the continent, far from the ocean, so temperatures change a lot between seasons."
+        }
       ],
-      "connections": {"real_world": "Dinosaur Provincial Park in southern Alberta is one of the best places in the world to find dinosaur fossils. The badlands there were carved by melting glaciers and rivers.", "think": "Compare: why do more people live on the Interior Plains than in the Canadian Shield next door?"},
+      "connections": {
+        "real_world": "Dinosaur Provincial Park in southern Alberta is one of the best places in the world to find dinosaur fossils. The badlands there were carved by melting glaciers and rivers.",
+        "think": "Compare: why do more people live on the Interior Plains than in the Canadian Shield next door?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Interior Plains: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/Interior%20Plains%20Roadblock%20%26%20Detour-1.pdf", "desc": "Race through Interior Plains challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 5, Interior Plains", "url": "/ewExternalFiles/Ch%205%20Interior%20Plains.pdf", "desc": "The textbook chapter for this region."}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Interior Plains: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/Interior%20Plains%20Roadblock%20%26%20Detour-1.pdf",
+          "desc": "Race through Interior Plains challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 5, Interior Plains",
+          "url": "/ewExternalFiles/Ch%205%20Interior%20Plains.pdf",
+          "desc": "The textbook chapter for this region."
+        }
+      ],
+      "seo_title": "The Interior Plains of Canada: Land, Climate and Resources"
     },
     {
       "slug": "canadian-shield",
@@ -131,28 +493,140 @@
       "tagline": "Ancient rock and thousands of lakes",
       "intro": "Canada's biggest region: a giant horseshoe of very old rock, forests and lakes around Hudson Bay.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Canadian Shield region.",
-      "facts": [["Where", "A horseshoe around Hudson Bay: northern Ontario and Quebec, Labrador, northern Manitoba and Saskatchewan, and parts of the N.W.T. and Nunavut"], ["Land", "Rocky hills, thin soil, forests and thousands of lakes"], ["Climate", "Long, cold winters and short, warm summers"], ["Towns and cities", "Sudbury, Thunder Bay, Yellowknife, Flin Flon"]],
-      "learn": [
-        {"title": "Where is it?", "body": "The Canadian Shield is shaped like a giant horseshoe around Hudson Bay. It covers almost half of Canada, which makes it the biggest region."},
-        {"title": "The land: very old rock", "body": "The Shield is made of some of the oldest rock on Earth. Long ago, huge sheets of ice called glaciers scraped across it, pushing away soil and digging out holes that filled with water. That is why it has rocky hills, thin soil and thousands of lakes."},
-        {"title": "The climate", "body": "Winters are long and cold, and summers are short and warm. The farther north you go, the colder it gets."},
-        {"title": "Natural resources", "body": "The old rock holds valuable minerals like gold, nickel, copper, iron and even diamonds, so mining is a big industry. Forests are cut for lumber and paper, and fast rivers are used to make hydroelectricity, especially in Quebec and Manitoba. Lakes and forests also bring tourists for fishing, canoeing and camping."},
-        {"title": "Where people live", "body": "It is hard to farm on rocky land with thin soil, so not many people live here. Most live in towns built near mines, forests or rivers, like Sudbury, Ontario, and Yellowknife in the Northwest Territories."}
+      "facts": [
+        [
+          "Where",
+          "A horseshoe around Hudson Bay: northern Ontario and Quebec, Labrador, northern Manitoba and Saskatchewan, and parts of the N.W.T. and Nunavut"
+        ],
+        [
+          "Land",
+          "Rocky hills, thin soil, forests and thousands of lakes"
+        ],
+        [
+          "Climate",
+          "Long, cold winters and short, warm summers"
+        ],
+        [
+          "Towns and cities",
+          "Sudbury, Thunder Bay, Yellowknife, Flin Flon"
+        ]
       ],
-      "vocab": [["Glacier", "A huge, slow-moving sheet of ice."], ["Mineral", "A natural solid found in rock, like gold, copper or iron."], ["Hydroelectricity", "Electricity made by the force of moving water."], ["Boreal forest", "The large northern forest of evergreen trees that stretches across Canada."]],
-      "video": {"provider": "youtube", "id": "lQ0VSa6XLlo", "title": "The Canadian Shield", "channel": "Super Simple Sheets", "minutes": 5, "notice": "Listen for what glaciers did to the land, and name two minerals."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "The Canadian Shield is shaped like a giant horseshoe around Hudson Bay. It covers almost half of Canada, which makes it the biggest region."
+        },
+        {
+          "title": "The land: very old rock",
+          "body": "The Shield is made of some of the oldest rock on Earth. Long ago, huge sheets of ice called glaciers scraped across it, pushing away soil and digging out holes that filled with water. That is why it has rocky hills, thin soil and thousands of lakes."
+        },
+        {
+          "title": "The climate",
+          "body": "Winters are long and cold, and summers are short and warm. The farther north you go, the colder it gets."
+        },
+        {
+          "title": "Natural resources",
+          "body": "The old rock holds valuable minerals like gold, nickel, copper, iron and even diamonds, so mining is a big industry. Forests are cut for lumber and paper, and fast rivers are used to make hydroelectricity, especially in Quebec and Manitoba. Lakes and forests also bring tourists for fishing, canoeing and camping."
+        },
+        {
+          "title": "Where people live",
+          "body": "It is hard to farm on rocky land with thin soil, so not many people live here. Most live in towns built near mines, forests or rivers, like Sudbury, Ontario, and Yellowknife in the Northwest Territories."
+        }
+      ],
+      "vocab": [
+        [
+          "Glacier",
+          "A huge, slow-moving sheet of ice."
+        ],
+        [
+          "Mineral",
+          "A natural solid found in rock, like gold, copper or iron."
+        ],
+        [
+          "Hydroelectricity",
+          "Electricity made by the force of moving water."
+        ],
+        [
+          "Boreal forest",
+          "The large northern forest of evergreen trees that stretches across Canada."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "lQ0VSa6XLlo",
+        "title": "The Canadian Shield",
+        "channel": "Super Simple Sheets",
+        "minutes": 5,
+        "notice": "Listen for what glaciers did to the land, and name two minerals."
+      },
       "explore_prompt": "Find the Canadian Shield on the map. Trace its horseshoe shape around Hudson Bay. How many provinces and territories does it touch?",
       "check": [
-        {"q": "Why does the Canadian Shield have so many lakes?", "choices": ["Glaciers dug holes in the rock that filled with water", "It rains every day", "People built them", "The ocean flooded it"], "answer": 0, "explain": "Glaciers scraped and dug the rock. When they melted, water filled the holes they left behind."},
-        {"q": "Why is it hard to farm in the Canadian Shield?", "choices": ["The land is too flat", "The soil is thin and rocky", "There is too much sunshine", "There is no rain"], "answer": 1, "explain": "Glaciers scraped away most of the soil, leaving bare rock and thin soil that is hard to farm."},
-        {"q": "Which of these is a big industry in the Shield?", "choices": ["Mining", "Lobster fishing", "Growing oranges", "Building ships"], "answer": 0, "explain": "The ancient rock holds gold, nickel, copper, iron and diamonds, so mining is very important."},
-        {"q": "What shape does the Shield make around Hudson Bay?", "choices": ["A straight line", "A horseshoe", "A circle in the middle of the bay", "A triangle"], "answer": 1, "explain": "The Shield curves around Hudson Bay in a horseshoe (or U) shape."}
+        {
+          "q": "Why does the Canadian Shield have so many lakes?",
+          "choices": [
+            "Glaciers dug holes in the rock that filled with water",
+            "It rains every day",
+            "People built them",
+            "The ocean flooded it"
+          ],
+          "answer": 0,
+          "explain": "Glaciers scraped and dug the rock. When they melted, water filled the holes they left behind."
+        },
+        {
+          "q": "Why is it hard to farm in the Canadian Shield?",
+          "choices": [
+            "The land is too flat",
+            "The soil is thin and rocky",
+            "There is too much sunshine",
+            "There is no rain"
+          ],
+          "answer": 1,
+          "explain": "Glaciers scraped away most of the soil, leaving bare rock and thin soil that is hard to farm."
+        },
+        {
+          "q": "Which of these is a big industry in the Shield?",
+          "choices": [
+            "Mining",
+            "Lobster fishing",
+            "Growing oranges",
+            "Building ships"
+          ],
+          "answer": 0,
+          "explain": "The ancient rock holds gold, nickel, copper, iron and diamonds, so mining is very important."
+        },
+        {
+          "q": "What shape does the Shield make around Hudson Bay?",
+          "choices": [
+            "A straight line",
+            "A horseshoe",
+            "A circle in the middle of the bay",
+            "A triangle"
+          ],
+          "answer": 1,
+          "explain": "The Shield curves around Hudson Bay in a horseshoe (or U) shape."
+        }
       ],
-      "connections": {"real_world": "Sudbury, Ontario, is one of the biggest nickel-mining areas in the world. Nickel is used in coins, batteries and stainless steel.", "think": "Compare: the Shield is huge but has few people, and the Lowlands are tiny but have the most people. Why?"},
+      "connections": {
+        "real_world": "Sudbury, Ontario, is one of the biggest nickel-mining areas in the world. Nickel is used in coins, batteries and stainless steel.",
+        "think": "Compare: the Shield is huge but has few people, and the Lowlands are tiny but have the most people. Why?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Canadian Shield: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour-2.pdf", "desc": "Race through Canadian Shield challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 4, Canadian Shield", "url": "/ewExternalFiles/Ch%204%20Canadian%20Shield.pdf", "desc": "The textbook chapter for this region."}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Canadian Shield: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour-2.pdf",
+          "desc": "Race through Canadian Shield challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 4, Canadian Shield",
+          "url": "/ewExternalFiles/Ch%204%20Canadian%20Shield.pdf",
+          "desc": "The textbook chapter for this region."
+        }
+      ],
+      "seo_title": "The Canadian Shield: Rock, Lakes, Climate and Resources"
     },
     {
       "slug": "great-lakes",
@@ -163,29 +637,151 @@
       "tagline": "Small region, lots of people",
       "intro": "Canada's smallest region and its busiest, with rich farmland, giant lakes and Canada's biggest cities.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Great Lakes-St. Lawrence Lowlands region of Canada.",
-      "facts": [["Where", "Southern Ontario and the St. Lawrence River valley in Quebec"], ["Land", "Flat to gently rolling land with rich soil"], ["Climate", "Hot, humid summers and cold, snowy winters"], ["Big cities", "Toronto, Montreal, Ottawa, Quebec City, Hamilton"]],
-      "learn": [
-        {"title": "Where is it?", "body": "This region is in southern Ontario and along the St. Lawrence River in Quebec. It is the smallest region, but about half of all Canadians live here."},
-        {"title": "The land: low and fertile", "body": "The land is low, flat or gently rolling, with very rich soil. It is beside four of the five Great Lakes and the St. Lawrence River. A long ridge of rock called the Niagara Escarpment runs through it, and Niagara Falls pours over it."},
-        {"title": "The climate", "body": "Summers are hot and humid, and winters are cold and snowy. It is the most southern part of Canada, so its growing season is longer than in most other regions. The big lakes keep nearby areas a bit milder."},
-        {"title": "Natural resources and work", "body": "Farms grow fruit, vegetables and corn, and raise dairy cows. Many factories make cars and other products. Ships carry goods through the Great Lakes and the St. Lawrence Seaway to the Atlantic Ocean, and Niagara Falls helps make electricity."},
-        {"title": "Where people live", "body": "Flat land, good soil, a mild climate and easy travel by water drew people here for hundreds of years. Today it has Canada's biggest cities, including Toronto, Montreal and Ottawa, our capital."}
+      "facts": [
+        [
+          "Where",
+          "Southern Ontario and the St. Lawrence River valley in Quebec"
+        ],
+        [
+          "Land",
+          "Flat to gently rolling land with rich soil"
+        ],
+        [
+          "Climate",
+          "Hot, humid summers and cold, snowy winters"
+        ],
+        [
+          "Big cities",
+          "Toronto, Montreal, Ottawa, Quebec City, Hamilton"
+        ]
       ],
-      "vocab": [["Lowlands", "Land that is low and mostly flat."], ["Fertile", "Rich soil that is good for growing crops."], ["Seaway", "A path of rivers, lakes and canals that ships use to travel inland from the ocean."], ["Manufacturing", "Making products in factories."]],
-      "video": {"provider": "youtube", "id": "ynCxYFTWig4", "title": "The Great Lakes–St. Lawrence Lowlands", "channel": "Super Simple Sheets", "minutes": 4, "notice": "Listen for two reasons so many people live in this small region."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "This region is in southern Ontario and along the St. Lawrence River in Quebec. It is the smallest region, but about half of all Canadians live here."
+        },
+        {
+          "title": "The land: low and fertile",
+          "body": "The land is low, flat or gently rolling, with very rich soil. It is beside four of the five Great Lakes and the St. Lawrence River. A long ridge of rock called the Niagara Escarpment runs through it, and Niagara Falls pours over it."
+        },
+        {
+          "title": "The climate",
+          "body": "Summers are hot and humid, and winters are cold and snowy. It is the most southern part of Canada, so its growing season is longer than in most other regions. The big lakes keep nearby areas a bit milder."
+        },
+        {
+          "title": "Natural resources and work",
+          "body": "Farms grow fruit, vegetables and corn, and raise dairy cows. Many factories make cars and other products. Ships carry goods through the Great Lakes and the St. Lawrence Seaway to the Atlantic Ocean, and Niagara Falls helps make electricity."
+        },
+        {
+          "title": "Where people live",
+          "body": "Flat land, good soil, a mild climate and easy travel by water drew people here for hundreds of years. Today it has Canada's biggest cities, including Toronto, Montreal and Ottawa, our capital."
+        }
+      ],
+      "vocab": [
+        [
+          "Lowlands",
+          "Land that is low and mostly flat."
+        ],
+        [
+          "Fertile",
+          "Rich soil that is good for growing crops."
+        ],
+        [
+          "Seaway",
+          "A path of rivers, lakes and canals that ships use to travel inland from the ocean."
+        ],
+        [
+          "Manufacturing",
+          "Making products in factories."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "ynCxYFTWig4",
+        "title": "The Great Lakes–St. Lawrence Lowlands",
+        "channel": "Super Simple Sheets",
+        "minutes": 4,
+        "notice": "Listen for two reasons so many people live in this small region."
+      },
       "explore_prompt": "Find the Great Lakes–St. Lawrence Lowlands on the map. It is small. Which big region wraps around it to the north?",
       "check": [
-        {"q": "About how many Canadians live in the Great Lakes–St. Lawrence Lowlands?", "choices": ["Almost none", "About one out of ten", "About half", "Everyone"], "answer": 2, "explain": "About half of all Canadians live in this small region."},
-        {"q": "Which is NOT a reason people settled here?", "choices": ["Rich soil for farming", "Lakes and a river for travel and shipping", "A mild climate compared to the rest of Canada", "Permafrost and polar nights"], "answer": 3, "explain": "Permafrost and polar nights are part of the Arctic. The Lowlands have rich soil, water routes and a milder climate."},
-        {"q": "What do ships use to travel from the Great Lakes to the Atlantic Ocean?", "choices": ["The St. Lawrence Seaway", "The Mackenzie River", "Hudson Bay", "The Rocky Mountains"], "answer": 0, "explain": "The St. Lawrence Seaway connects the Great Lakes to the Atlantic Ocean."},
-        {"q": "What is Canada's capital city, found in this region?", "choices": ["Toronto", "Montreal", "Ottawa", "Quebec City"], "answer": 2, "explain": "Ottawa, Ontario, is Canada's capital. Toronto is the biggest city, but it is not the capital.", "feedback": {"0": "Toronto is Canada's biggest city, but the capital is Ottawa."}}
+        {
+          "q": "About how many Canadians live in the Great Lakes–St. Lawrence Lowlands?",
+          "choices": [
+            "Almost none",
+            "About one out of ten",
+            "About half",
+            "Everyone"
+          ],
+          "answer": 2,
+          "explain": "About half of all Canadians live in this small region."
+        },
+        {
+          "q": "Which is NOT a reason people settled here?",
+          "choices": [
+            "Rich soil for farming",
+            "Lakes and a river for travel and shipping",
+            "A mild climate compared to the rest of Canada",
+            "Permafrost and polar nights"
+          ],
+          "answer": 3,
+          "explain": "Permafrost and polar nights are part of the Arctic. The Lowlands have rich soil, water routes and a milder climate."
+        },
+        {
+          "q": "What do ships use to travel from the Great Lakes to the Atlantic Ocean?",
+          "choices": [
+            "The St. Lawrence Seaway",
+            "The Mackenzie River",
+            "Hudson Bay",
+            "The Rocky Mountains"
+          ],
+          "answer": 0,
+          "explain": "The St. Lawrence Seaway connects the Great Lakes to the Atlantic Ocean."
+        },
+        {
+          "q": "What is Canada's capital city, found in this region?",
+          "choices": [
+            "Toronto",
+            "Montreal",
+            "Ottawa",
+            "Quebec City"
+          ],
+          "answer": 2,
+          "explain": "Ottawa, Ontario, is Canada's capital. Toronto is the biggest city, but it is not the capital.",
+          "feedback": {
+            "0": "Toronto is Canada's biggest city, but the capital is Ottawa."
+          }
+        }
       ],
-      "connections": {"real_world": "Niagara Falls is on the border between Ontario and New York. The water that rushes over the falls is also used to make hydroelectricity for millions of homes.", "think": "Compare: the Lowlands and the Interior Plains both have good farmland. What else does the Lowlands region have that helped big cities grow?"},
+      "connections": {
+        "real_world": "Niagara Falls is on the border between Ontario and New York. The water that rushes over the falls is also used to make hydroelectricity for millions of homes.",
+        "think": "Compare: the Lowlands and the Interior Plains both have good farmland. What else does the Lowlands region have that helped big cities grow?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "St. Lawrence Lowlands: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/St%20Lawrence%20Roadblock%20%26%20Detour.pdf", "desc": "Race through Lowlands challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 3, Great Lakes–St. Lawrence", "url": "/ewExternalFiles/Ch%203%20Great%20Lakes.pdf", "desc": "The textbook chapter for this region."},
-        {"type": "video", "provider": "TED-Ed", "title": "What's so great about the Great Lakes?", "url": "https://www.youtube.com/watch?v=gBRcOLcEwF0", "desc": "A short animated video about how the Great Lakes formed and why they matter.", "external": true}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "St. Lawrence Lowlands: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/St%20Lawrence%20Roadblock%20%26%20Detour.pdf",
+          "desc": "Race through Lowlands challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 3, Great Lakes–St. Lawrence",
+          "url": "/ewExternalFiles/Ch%203%20Great%20Lakes.pdf",
+          "desc": "The textbook chapter for this region."
+        },
+        {
+          "type": "video",
+          "provider": "TED-Ed",
+          "title": "What's so great about the Great Lakes?",
+          "url": "https://www.youtube.com/watch?v=gBRcOLcEwF0",
+          "desc": "A short animated video about how the Great Lakes formed and why they matter.",
+          "external": true
+        }
+      ],
+      "seo_title": "The Great Lakes–St. Lawrence Lowlands: Land, Climate and Resources"
     },
     {
       "slug": "atlantic",
@@ -196,28 +792,143 @@
       "tagline": "Life by the ocean",
       "intro": "Canada's east coast of old, rounded mountains, rocky shores, fishing villages and the highest tides in the world.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Atlantic (Appalachian) region of Canada.",
-      "facts": [["Where", "New Brunswick, Nova Scotia, Prince Edward Island, the island of Newfoundland and Quebec's Gaspé Peninsula"], ["Land", "Old, rounded mountains, hills and rocky coasts with many bays"], ["Climate", "Cooler summers and milder winters, with lots of fog, rain and storms"], ["Big cities", "Halifax, St. John's, Moncton, Saint John, Charlottetown"]],
-      "learn": [
-        {"title": "Where is it?", "body": "The Atlantic region is on Canada's east coast. It includes New Brunswick, Nova Scotia, Prince Edward Island, the island of Newfoundland and the Gaspé Peninsula of Quebec. (Labrador, the mainland part of Newfoundland and Labrador, is in the Canadian Shield.)"},
-        {"title": "The land: old mountains and rocky coasts", "body": "This region is part of the Appalachian Mountains. They are very old, so wind, rain and ice have worn them down into rounded hills. The coast has rocky cliffs, sandy beaches, bays and islands. Prince Edward Island is famous for its red soil."},
-        {"title": "The climate: the ocean is in charge", "body": "The Atlantic Ocean keeps summers cooler and winters milder than inland. The weather changes quickly, with lots of fog, rain, snow and strong storms."},
-        {"title": "Natural resources", "body": "For hundreds of years, fishing has been the most important work here: lobster, crab, scallops and fish. People also cut forests, farm (Prince Edward Island grows lots of potatoes) and drill for oil under the ocean off Newfoundland. Tourists visit for the beaches, lighthouses and seafood."},
-        {"title": "Where people live", "body": "Most people live near the coast, because the ocean gives them food, work and a way to travel. Halifax and St. John's are the biggest cities."}
+      "facts": [
+        [
+          "Where",
+          "New Brunswick, Nova Scotia, Prince Edward Island, the island of Newfoundland and Quebec's Gaspé Peninsula"
+        ],
+        [
+          "Land",
+          "Old, rounded mountains, hills and rocky coasts with many bays"
+        ],
+        [
+          "Climate",
+          "Cooler summers and milder winters, with lots of fog, rain and storms"
+        ],
+        [
+          "Big cities",
+          "Halifax, St. John's, Moncton, Saint John, Charlottetown"
+        ]
       ],
-      "vocab": [["Appalachian Mountains", "An old mountain range that runs from Newfoundland down into the United States."], ["Erosion", "The slow wearing away of land by water, wind and ice."], ["Tide", "The daily rise and fall of the ocean's water level."], ["Offshore", "In the ocean, away from the shore."]],
-      "video": {"provider": "youtube", "id": "9PmTTOaNqO4", "title": "Canada's Appalachian Mountains", "channel": "Super Simple Sheets", "minutes": 6, "notice": "This video calls the region the Appalachian region. Listen for why the mountains are rounded instead of sharp."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "The Atlantic region is on Canada's east coast. It includes New Brunswick, Nova Scotia, Prince Edward Island, the island of Newfoundland and the Gaspé Peninsula of Quebec. (Labrador, the mainland part of Newfoundland and Labrador, is in the Canadian Shield.)"
+        },
+        {
+          "title": "The land: old mountains and rocky coasts",
+          "body": "This region is part of the Appalachian Mountains. They are very old, so wind, rain and ice have worn them down into rounded hills. The coast has rocky cliffs, sandy beaches, bays and islands. Prince Edward Island is famous for its red soil."
+        },
+        {
+          "title": "The climate: the ocean is in charge",
+          "body": "The Atlantic Ocean keeps summers cooler and winters milder than inland. The weather changes quickly, with lots of fog, rain, snow and strong storms."
+        },
+        {
+          "title": "Natural resources",
+          "body": "For hundreds of years, fishing has been the most important work here: lobster, crab, scallops and fish. People also cut forests, farm (Prince Edward Island grows lots of potatoes) and drill for oil under the ocean off Newfoundland. Tourists visit for the beaches, lighthouses and seafood."
+        },
+        {
+          "title": "Where people live",
+          "body": "Most people live near the coast, because the ocean gives them food, work and a way to travel. Halifax and St. John's are the biggest cities."
+        }
+      ],
+      "vocab": [
+        [
+          "Appalachian Mountains",
+          "An old mountain range that runs from Newfoundland down into the United States."
+        ],
+        [
+          "Erosion",
+          "The slow wearing away of land by water, wind and ice."
+        ],
+        [
+          "Tide",
+          "The daily rise and fall of the ocean's water level."
+        ],
+        [
+          "Offshore",
+          "In the ocean, away from the shore."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "9PmTTOaNqO4",
+        "title": "Canada's Appalachian Mountains",
+        "channel": "Super Simple Sheets",
+        "minutes": 6,
+        "notice": "This video calls the region the Appalachian region. Listen for why the mountains are rounded instead of sharp."
+      },
       "explore_prompt": "Find the Atlantic region on the map. Which four provinces are part of it? Which part of Quebec is too?",
       "check": [
-        {"q": "Why are the Appalachian Mountains rounded instead of tall and sharp?", "choices": ["They are very old and have been worn down", "They are made of sand", "They are brand new", "People flattened them"], "answer": 0, "explain": "Over millions of years, wind, rain and ice wore the old Appalachian Mountains down into rounded hills. This is called erosion."},
-        {"q": "What has been the most important work in the Atlantic region for hundreds of years?", "choices": ["Mining diamonds", "Fishing", "Growing wheat", "Making cars"], "answer": 1, "explain": "The ocean is full of lobster, crab and fish, so fishing has been the main way of life."},
-        {"q": "Where are the highest tides in the world?", "choices": ["Hudson Bay", "Lake Ontario", "The Bay of Fundy", "The Pacific coast"], "answer": 2, "explain": "The Bay of Fundy, between New Brunswick and Nova Scotia, has tides that rise and fall more than 15 metres."},
-        {"q": "Labrador is part of Newfoundland and Labrador. Which region is Labrador in?", "choices": ["Atlantic", "Canadian Shield", "Arctic", "Cordillera"], "answer": 1, "explain": "Only the island of Newfoundland is in the Atlantic region. Labrador, on the mainland, is part of the Canadian Shield.", "feedback": {"0": "Careful! Only the island of Newfoundland is in the Atlantic region. Labrador is part of the Canadian Shield."}}
+        {
+          "q": "Why are the Appalachian Mountains rounded instead of tall and sharp?",
+          "choices": [
+            "They are very old and have been worn down",
+            "They are made of sand",
+            "They are brand new",
+            "People flattened them"
+          ],
+          "answer": 0,
+          "explain": "Over millions of years, wind, rain and ice wore the old Appalachian Mountains down into rounded hills. This is called erosion."
+        },
+        {
+          "q": "What has been the most important work in the Atlantic region for hundreds of years?",
+          "choices": [
+            "Mining diamonds",
+            "Fishing",
+            "Growing wheat",
+            "Making cars"
+          ],
+          "answer": 1,
+          "explain": "The ocean is full of lobster, crab and fish, so fishing has been the main way of life."
+        },
+        {
+          "q": "Where are the highest tides in the world?",
+          "choices": [
+            "Hudson Bay",
+            "Lake Ontario",
+            "The Bay of Fundy",
+            "The Pacific coast"
+          ],
+          "answer": 2,
+          "explain": "The Bay of Fundy, between New Brunswick and Nova Scotia, has tides that rise and fall more than 15 metres."
+        },
+        {
+          "q": "Labrador is part of Newfoundland and Labrador. Which region is Labrador in?",
+          "choices": [
+            "Atlantic",
+            "Canadian Shield",
+            "Arctic",
+            "Cordillera"
+          ],
+          "answer": 1,
+          "explain": "Only the island of Newfoundland is in the Atlantic region. Labrador, on the mainland, is part of the Canadian Shield.",
+          "feedback": {
+            "0": "Careful! Only the island of Newfoundland is in the Atlantic region. Labrador is part of the Canadian Shield."
+          }
+        }
       ],
-      "connections": {"real_world": "At the Hopewell Rocks in New Brunswick, you can walk on the ocean floor at low tide. A few hours later, the same spot is under water deep enough to kayak over.", "think": "Compare: how does living next to the ocean change people's lives in the Atlantic region and in the Cordillera?"},
+      "connections": {
+        "real_world": "At the Hopewell Rocks in New Brunswick, you can walk on the ocean floor at low tide. A few hours later, the same spot is under water deep enough to kayak over.",
+        "think": "Compare: how does living next to the ocean change people's lives in the Atlantic region and in the Cordillera?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Atlantic Region: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/Atlantic%20Region%20Roadblock%20%26%20Detour.pdf", "desc": "Race through Atlantic region challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 2, Atlantic Region", "url": "/ewExternalFiles/Ch%202%20Atlantic%20Region.pdf", "desc": "The textbook chapter for this region."}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Atlantic Region: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/Atlantic%20Region%20Roadblock%20%26%20Detour.pdf",
+          "desc": "Race through Atlantic region challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 2, Atlantic Region",
+          "url": "/ewExternalFiles/Ch%202%20Atlantic%20Region.pdf",
+          "desc": "The textbook chapter for this region."
+        }
+      ],
+      "seo_title": "The Atlantic Region of Canada: Land, Climate and Resources"
     },
     {
       "slug": "arctic",
@@ -228,28 +939,142 @@
       "tagline": "Land of ice, snow and the midnight sun",
       "intro": "Canada's far north of islands, tundra, permafrost and glaciers, and the homeland of the Inuit.",
       "teaches": "Describe the location, landforms, climate, natural resources and population of the Arctic region of Canada.",
-      "facts": [["Where", "The Arctic islands and the far northern mainland of Nunavut and the Northwest Territories"], ["Land", "Flat, treeless tundra, islands, and icy mountains in the far north"], ["Climate", "Very long, very cold winters and short, cool summers"], ["Communities", "Iqaluit, Cambridge Bay, Rankin Inlet, Inuvik"]],
-      "learn": [
-        {"title": "Where is it?", "body": "The Arctic is Canada's most northern region. It includes the many islands of the Arctic Ocean, like Baffin Island and Ellesmere Island, and the far northern mainland of Nunavut and the Northwest Territories."},
-        {"title": "The land: tundra and ice", "body": "Much of the Arctic is tundra: flat, treeless land covered with moss, small plants and rocks. The ground stays frozen all year (permafrost), so only the top layer thaws in summer. In the far north are mountains covered with glaciers."},
-        {"title": "The climate: the coldest region", "body": "Winters are very long and very cold, and summers are short and cool. The Arctic gets very little rain or snow, so parts of it are called a polar desert. In summer the sun stays up all night (the midnight sun), and in winter it can stay dark all day."},
-        {"title": "Natural resources", "body": "There are minerals like iron ore, and oil and natural gas under the land and sea, but the cold makes them hard and expensive to reach. Many people hunt and fish for caribou, seals and Arctic char, and artists are famous for carvings and prints."},
-        {"title": "Where people live", "body": "The Arctic is the homeland of the Inuit, who have lived here for thousands of years. Communities are small and far apart, and many can only be reached by plane or by boat in summer. Iqaluit, on Baffin Island, is the capital of Nunavut."}
+      "facts": [
+        [
+          "Where",
+          "The Arctic islands and the far northern mainland of Nunavut and the Northwest Territories"
+        ],
+        [
+          "Land",
+          "Flat, treeless tundra, islands, and icy mountains in the far north"
+        ],
+        [
+          "Climate",
+          "Very long, very cold winters and short, cool summers"
+        ],
+        [
+          "Communities",
+          "Iqaluit, Cambridge Bay, Rankin Inlet, Inuvik"
+        ]
       ],
-      "vocab": [["Tundra", "Flat, cold land in the far north where trees can't grow."], ["Permafrost", "Ground that stays frozen all year round."], ["Tree line", "The imaginary line north of which it is too cold for trees to grow."], ["Inuit", "The Indigenous people of the Arctic. One person is an Inuk."]],
-      "video": {"provider": "youtube", "id": "n-buTJDwyuI", "title": "Arctic Lowlands", "channel": "Super Simple Sheets", "minutes": 5, "note": "This video talks about the Arctic Lowlands. On our map, the Arctic region also includes the icy Innuitian Mountains in the far north.", "notice": "Listen for what permafrost is, and one way people get food."},
+      "learn": [
+        {
+          "title": "Where is it?",
+          "body": "The Arctic is Canada's most northern region. It includes the many islands of the Arctic Ocean, like Baffin Island and Ellesmere Island, and the far northern mainland of Nunavut and the Northwest Territories."
+        },
+        {
+          "title": "The land: tundra and ice",
+          "body": "Much of the Arctic is tundra: flat, treeless land covered with moss, small plants and rocks. The ground stays frozen all year (permafrost), so only the top layer thaws in summer. In the far north are mountains covered with glaciers."
+        },
+        {
+          "title": "The climate: the coldest region",
+          "body": "Winters are very long and very cold, and summers are short and cool. The Arctic gets very little rain or snow, so parts of it are called a polar desert. In summer the sun stays up all night (the midnight sun), and in winter it can stay dark all day."
+        },
+        {
+          "title": "Natural resources",
+          "body": "There are minerals like iron ore, and oil and natural gas under the land and sea, but the cold makes them hard and expensive to reach. Many people hunt and fish for caribou, seals and Arctic char, and artists are famous for carvings and prints."
+        },
+        {
+          "title": "Where people live",
+          "body": "The Arctic is the homeland of the Inuit, who have lived here for thousands of years. Communities are small and far apart, and many can only be reached by plane or by boat in summer. Iqaluit, on Baffin Island, is the capital of Nunavut."
+        }
+      ],
+      "vocab": [
+        [
+          "Tundra",
+          "Flat, cold land in the far north where trees can't grow."
+        ],
+        [
+          "Permafrost",
+          "Ground that stays frozen all year round."
+        ],
+        [
+          "Tree line",
+          "The imaginary line north of which it is too cold for trees to grow."
+        ],
+        [
+          "Inuit",
+          "The Indigenous people of the Arctic. One person is an Inuk."
+        ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "n-buTJDwyuI",
+        "title": "Arctic Lowlands",
+        "channel": "Super Simple Sheets",
+        "minutes": 5,
+        "note": "This video talks about the Arctic Lowlands. On our map, the Arctic region also includes the icy Innuitian Mountains in the far north.",
+        "notice": "Listen for what permafrost is, and one way people get food."
+      },
       "explore_prompt": "Find the Arctic on the map. Most of it is islands! Find Baffin Island, the biggest island in Canada.",
       "check": [
-        {"q": "What is permafrost?", "choices": ["Ground that stays frozen all year", "A type of Arctic fish", "Snow that falls in summer", "A kind of tree"], "answer": 0, "explain": "Permafrost is ground that stays frozen all year. Only the top layer thaws in summer."},
-        {"q": "Why don't trees grow on the tundra?", "choices": ["It is too cold and the growing season is too short", "There is too much rain", "The soil is too rich", "People cut them all down"], "answer": 0, "explain": "The Arctic is north of the tree line. It is too cold, and summers are too short, for trees to grow."},
-        {"q": "Who has lived in the Arctic for thousands of years?", "choices": ["The Inuit", "Nobody", "Only scientists", "Fur traders from Europe"], "answer": 0, "explain": "The Arctic is the homeland of the Inuit."},
-        {"q": "What is the midnight sun?", "choices": ["The moon", "When the sun stays up all night in summer", "Northern lights", "A sunset at noon"], "answer": 1, "explain": "Near the North Pole in summer, the sun doesn't set, so it is light even at midnight."}
+        {
+          "q": "What is permafrost?",
+          "choices": [
+            "Ground that stays frozen all year",
+            "A type of Arctic fish",
+            "Snow that falls in summer",
+            "A kind of tree"
+          ],
+          "answer": 0,
+          "explain": "Permafrost is ground that stays frozen all year. Only the top layer thaws in summer."
+        },
+        {
+          "q": "Why don't trees grow on the tundra?",
+          "choices": [
+            "It is too cold and the growing season is too short",
+            "There is too much rain",
+            "The soil is too rich",
+            "People cut them all down"
+          ],
+          "answer": 0,
+          "explain": "The Arctic is north of the tree line. It is too cold, and summers are too short, for trees to grow."
+        },
+        {
+          "q": "Who has lived in the Arctic for thousands of years?",
+          "choices": [
+            "The Inuit",
+            "Nobody",
+            "Only scientists",
+            "Fur traders from Europe"
+          ],
+          "answer": 0,
+          "explain": "The Arctic is the homeland of the Inuit."
+        },
+        {
+          "q": "What is the midnight sun?",
+          "choices": [
+            "The moon",
+            "When the sun stays up all night in summer",
+            "Northern lights",
+            "A sunset at noon"
+          ],
+          "answer": 1,
+          "explain": "Near the North Pole in summer, the sun doesn't set, so it is light even at midnight."
+        }
       ],
-      "connections": {"real_world": "Nunavut became Canada's newest territory on April 1, 1999. Its name means 'our land' in Inuktitut, the language of the Inuit.", "think": "Compare: the Arctic and the Canadian Shield both have few people. What makes life in each one challenging?"},
+      "connections": {
+        "real_world": "Nunavut became Canada's newest territory on April 1, 1999. Its name means 'our land' in Inuktitut, the language of the Inuit.",
+        "think": "Compare: the Arctic and the Canadian Shield both have few people. What makes life in each one challenging?"
+      },
       "activities": [
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Arctic Region: Amazing Race Roadblock & Detour", "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour-1.pdf", "desc": "Race through Arctic challenges with your team."},
-        {"type": "printable", "provider": "Mr. Polsky", "title": "Voices of Canada: Chapter 7, Arctic Region", "url": "/ewExternalFiles/Ch%207%20Arctic%20Region.pdf", "desc": "The textbook chapter for this region."}
-      ]
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Arctic Region: Amazing Race Roadblock & Detour",
+          "url": "/regionsofcanada/ewExternalFiles/Roadblock%20%26%20Detour-1.pdf",
+          "desc": "Race through Arctic challenges with your team."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Voices of Canada: Chapter 7, Arctic Region",
+          "url": "/ewExternalFiles/Ch%207%20Arctic%20Region.pdf",
+          "desc": "The textbook chapter for this region."
+        }
+      ],
+      "seo_title": "The Arctic Region of Canada: Land, Climate and Resources"
     }
-  ]
+  ],
+  "seo_title": "Regions of Canada: Map and Guide to the 6 Physical Regions"
 }

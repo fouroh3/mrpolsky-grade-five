@@ -46,7 +46,12 @@ $('#dialog-query')?.addEventListener('input', e => search(e.target.value));
 $$('[data-lesson-picker]').forEach(s => s.addEventListener('change', () => { location.href = s.value; }));
 
 /* Videos load only when a student presses play (faster pages, no tracking until then) */
+// Inside the private Claude preview (a sandboxed frame) YouTube cannot embed, so videos open in a new tab there.
+const REVIEW = window.self !== window.top && !!document.querySelector('meta[name="g5-mode"][content="review"]');
+$$('.video-frame img').forEach(img => img.addEventListener('error', () => img.remove()));
 $$('.video-frame').forEach(f => f.querySelector('.video-play')?.addEventListener('click', () => {
+  // The private review copy can't embed YouTube, so it opens the video in a new tab instead.
+  if (REVIEW) { window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(f.dataset.youtube)}`, '_blank', 'noopener'); return; }
   const i = document.createElement('iframe');
   i.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.dataset.youtube)}?autoplay=1&rel=0`;
   i.title = f.dataset.title; i.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen = true;
@@ -174,5 +179,21 @@ $$('[data-pv-explorer]').forEach(root => {
   $('[data-pv-random]', root)?.addEventListener('click', () => { digits = digits.map(() => Math.floor(Math.random() * 10)); digits[0] = 1 + Math.floor(Math.random() * 9); render('New number'); });
   $('[data-pv-clear]', root)?.addEventListener('click', () => { digits = digits.map(() => 0); render('Cleared'); });
   render();
+});
+
+/* Regions hub explorer: tapping a region (map or chip) shows its snapshot; the card links into the lesson */
+$$('[data-region-explorer]').forEach(rx => {
+  rx.dataset.ready = '';
+  const show = r => {
+    $$('[data-card]', rx).forEach(c => { c.hidden = c.dataset.card !== r; });
+    $$('.region-link', rx).forEach(a => a.classList.toggle('is-on', a.dataset.region === r));
+    $$('.rx-chip', rx).forEach(a => a.setAttribute('aria-current', a.dataset.region === r ? 'true' : 'false'));
+  };
+  $$('.region-link, .rx-chip', rx).forEach(a => a.addEventListener('click', ev => {
+    const card = $('[data-card="' + a.dataset.region + '"]', rx);
+    if (card && card.hidden) { ev.preventDefault(); show(a.dataset.region); }
+  }));
+  $$('.region-link', rx).forEach(a => a.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) show(a.dataset.region); }));
+  show($('[data-card]:not([hidden])', rx)?.dataset.card);
 });
 })();
