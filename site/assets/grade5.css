@@ -762,3 +762,101 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .dig-card{border-top:1px solid var(--g5-line);padding:.2rem 0}
 .dig-card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 .dig-card p{margin:.2rem 0 .8rem;line-height:1.6}
+
+/* =====================================================================
+   LAYOUT SYSTEM v2 (deliberate pass, Dec 2026)
+   Grid:   page = left rail 185 / reading column / right rail 220 (unchanged)
+           reading column max ~ 744px, text measure <= 68ch
+   Rhythm: one spacing scale (--sp-1..6) for gaps; sections are separated by
+           space, not by hairlines; headings sit close to what they introduce
+   Forms:  each section type has its own composition: lesson cards (feature +
+           pairs), video = dark stage, workbench panels for practice, paired
+           callouts for Connections, full-width feature for a lone card
+   ===================================================================== */
+:root{--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2.5rem;--sp-7:4rem}
+
+/* Kickers: quiet, sentence case, tied to the heading below them */
+.section-kicker{font-size:.84rem!important;font-weight:700!important;letter-spacing:.01em!important;text-transform:none!important;margin:0 0 var(--sp-1)!important}
+.topic-section>.section-kicker+h2,.topic-section>.section-kicker+h2+p{margin-top:0}
+.reference-content>.topic-section,.reference-content>section{padding-top:var(--sp-6);padding-bottom:0;margin:0;border-top:0}
+.reference-content>.topic-section+.topic-section{margin-top:var(--sp-5)}
+.reference-content .topic-section>h2{margin:0 0 var(--sp-3);line-height:1.2}
+.reference-content .topic-section>p{max-width:68ch}
+.idea p{max-width:66ch}
+
+/* Hero: the breadcrumb is part of the flow, never touching the title */
+.unit-hub .reference-unit .topic-heading.immersive-heading .breadcrumb{position:static!important;margin:0 0 var(--sp-4)!important}
+.reference-unit .topic-heading.immersive-heading{padding-top:var(--sp-5)}
+.reference-unit .topic-heading .breadcrumb{margin-bottom:var(--sp-4)}
+
+/* Lesson cards on hubs: a lone last card becomes a wide feature; group headings get weight */
+.lesson-group{margin:var(--sp-6) 0 0}
+.lesson-group h3{font:800 1.45rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 var(--sp-1);padding-left:.8rem;border-left:5px solid var(--unit-accent,#2563c5)}
+.lesson-group>p{margin:0 0 var(--sp-3);padding-left:calc(.8rem + 5px);max-width:62ch}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd) .lesson-card-art{flex:0 0 46%;padding:10px}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd) .lesson-card-art img{height:100%;object-fit:cover;border-radius:10px}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd) .lesson-card-body{justify-content:center;padding:var(--sp-5)}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd) .lesson-card-body strong{font-size:1.3rem}
+.lesson-card-grid>.lesson-card:last-child:nth-child(odd):first-child{flex-direction:column}
+@media(max-width:700px){.lesson-card-grid>.lesson-card:last-child:nth-child(odd){flex-direction:column}.lesson-card-grid>.lesson-card:last-child:nth-child(odd) .lesson-card-art{flex:none}}
+.lesson-card-body small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Landing pages: unboxed sections with generous space; a lone unit card is a wide feature */
+.home-landing .topic-section,.subject-landing .topic-section{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:var(--sp-7) 0 0}
+.home-landing .topic-section>h2,.subject-landing .topic-section>h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 var(--sp-2);letter-spacing:-.02em}
+.home-landing .audience-row{margin-bottom:0}
+.home-landing .continue-card{margin-top:var(--sp-5)}
+.unit-card-grid>.unit-card:only-child{grid-column:1/-1;flex-direction:row}
+.unit-card-grid>.unit-card:only-child .unit-card-art{flex:0 0 48%;aspect-ratio:auto;min-height:260px}
+.unit-card-grid>.unit-card:only-child .unit-card-body{justify-content:center;padding:var(--sp-6);border-top:0;border-left:5px solid var(--accent)}
+.unit-card-grid>.unit-card:only-child strong{font-size:1.7rem}
+.unit-card-grid>.unit-card:only-child .unit-card-desc{-webkit-line-clamp:5;font-size:1rem}
+@media(max-width:760px){.unit-card-grid>.unit-card:only-child{flex-direction:column}.unit-card-grid>.unit-card:only-child .unit-card-art{flex:none;aspect-ratio:16/9;min-height:0}.unit-card-grid>.unit-card:only-child .unit-card-body{padding:var(--sp-4) var(--sp-5) var(--sp-5);border-left:0;border-top:4px solid var(--accent)}.home-landing .topic-section,.subject-landing .topic-section{margin-top:var(--sp-6)}}
+
+/* Video: a dark stage, with the notice and jobs on it */
+.video-section{margin-top:var(--sp-6)!important;padding:var(--sp-5)!important;border-radius:22px;background:linear-gradient(160deg,#0c1d33,#12304f);color:#e9f1fb}
+.video-section .section-kicker{color:#9ec4f5!important}
+.video-section h2{color:#fff}
+.video-section .video-notice,.video-section .video-note{background:#ffffff14;color:#e9f1fb;max-width:none}
+.video-section .watch-for{background:#ffffff0d;border-color:#ffffff40;color:#e9f1fb}
+.video-section .watch-for strong{color:#9ec4f5}
+.video-section .video-credit,.video-section .video-credit a{color:#b8cce6}
+.video-section .video-frame{box-shadow:0 14px 40px #00000066;margin-top:var(--sp-4)}
+.video-section .read-btn,.video-section .read-btn-mini{color:#cfe3ff}
+.video-after{margin-top:var(--sp-5)}
+.video-section .video-after{background:var(--g5-card);color:var(--g5-ink);border-radius:16px;padding:var(--sp-4)}
+@media(max-width:760px){.video-section{padding:var(--sp-4)!important;border-radius:18px;margin-left:-4px;margin-right:-4px}}
+
+/* Connections: the two callouts sit side by side */
+#connections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-4);align-items:stretch}
+#connections>.section-kicker,#connections>h2{grid-column:1/-1}
+#connections .context-callout{margin:0;height:100%}
+#connections .context-callout:only-of-type{grid-column:1/-1}
+@media(max-width:760px){#connections{grid-template-columns:1fr;row-gap:var(--sp-3)}}
+
+/* Workbench: practice and checks share one calm look */
+.quiz-section .quiz-card{border-radius:18px;box-shadow:0 6px 24px #1a2f4a14;padding:var(--sp-5)}
+.go-further,.challenge-section{padding:var(--sp-5)!important;border-left:5px solid var(--unit-accent,#2563c5);border-radius:0 16px 16px 0;background:var(--g5-soft)}
+.activities-section .activity-grid{gap:var(--sp-3)}
+.grownups{margin-top:var(--sp-5)}
+.lesson-steps{margin-top:var(--sp-6)}
+
+.unit-card-grid[data-n="2"],.unit-card-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unit-card-grid[data-n="3"],.unit-card-grid[data-n="5"],.unit-card-grid[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.unit-card-grid[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.unit-card-grid[data-n]{grid-template-columns:1fr}}
+
+/* Specificity bridge: the older unit rule is `.reference-unit .reference-content>.topic-section` */
+.reference-unit .reference-content>.topic-section{border-top:0;padding:var(--sp-6) 0 0}
+.reference-unit .reference-content>.topic-section:first-child{padding-top:0}
+.reference-unit .reference-content>.video-section.topic-section{background:linear-gradient(160deg,#0c1d33,#12304f);padding:var(--sp-5);margin-top:var(--sp-6);border-radius:22px;color:#e9f1fb}
+.reference-unit .reference-content>.video-section.topic-section h2{color:#fff}
+.reference-unit .reference-content>.go-further.topic-section,.reference-unit .reference-content>.challenge-section.topic-section{background:var(--g5-soft);padding:var(--sp-5);margin-top:var(--sp-6);border-left:5px solid var(--unit-accent,#2563c5);border-radius:0 16px 16px 0}
+.reference-unit .reference-content>.activities-section.topic-section,.reference-unit .reference-content>.quiz-section.topic-section{padding-top:var(--sp-6)}
+.unit-card-art img{object-position:right center}
+@media(max-width:760px){.reference-unit .reference-content>.video-section.topic-section{padding:var(--sp-4);border-radius:18px}}
+.video-section .video-after .section-kicker{color:var(--g5-muted)!important}
+.video-section .video-after .read-btn,.video-section .video-after .read-btn-mini,.video-section .video-after .read-btn-small{color:#1d5bc4}
+.dark .video-section .video-after .read-btn,.dark .video-section .video-after .read-btn-small{color:#9dc7ff}
+.home-subject{gap:var(--sp-2)}.home-subject small{margin-top:0}
