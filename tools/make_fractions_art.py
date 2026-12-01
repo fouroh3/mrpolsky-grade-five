@@ -26,4 +26,5 @@ def cards():
     card('mixed-numbers.svg', fbar(40, 80, 130, 50, 4, 4, C[2]) + fbar(180, 80, 130, 50, 4, 4, C[2]) + fbar(320, 80, 130, 50, 3, 4, C[0]), sky=('#14315c', '#1464ed'))
     card('improper-fractions.svg', ''.join(fbar(40 + (i % 3) * 145, 40 + (i // 3) * 70, 130, 50, 4 if i < 5 else 2, 4, C[3]) for i in range(6)), sky=('#241a46', '#4c1d95'))
     card('compare-and-order.svg', '<path d="M60 150h360" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' + ''.join(f'<circle cx="{x}" cy="150" r="14" fill="{c}" stroke="#fff" stroke-width="4"/>' for x, c in [(110, C[0]), (200, C[1]), (290, C[4]), (370, C[3])]) + '<path d="M170 80l60 30l-60 30" stroke="#fde047" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', sky=('#0f2a44', '#0e7490'))
+    card('add-subtract-fractions.svg', fbar(60, 40, 360, 40, 3, 8, C[0]) + '<path d="M225 100v28M211 114h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/>' + fbar(60, 140, 360, 40, 2, 8, C[1]), sky=('#14315c', '#0f766e'))
 hero(); cards(); print('ok')

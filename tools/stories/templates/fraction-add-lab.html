@@ -1,0 +1,39 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Add and Subtract Fractions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.fb{display:flex;height:30px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0;background:var(--paper)}.fb i{flex:1;border-right:1.5px solid var(--ink)}.fb i:last-child{border-right:0}.fb i.on{background:var(--c,#1464ed)}.fb i.sub{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--c) 3px,var(--c) 6px)}
+.fr{display:inline-grid;text-align:center;font:800 20px/1.05 Manrope,sans-serif;vertical-align:middle}.fr b{border-bottom:3px solid currentColor;padding:0 4px}.fr span{padding:0 4px}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.in{width:62px;min-height:42px;font:800 19px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.st{border-left:5px solid var(--blue);padding:4px 10px;margin:8px 0;border-radius:4px;background:color-mix(in srgb,var(--blue) 6%,var(--paper))}.st.ok{border-color:var(--teal)}.st b{display:block;font-size:14px}
+</style></head><body><div class="app">
+<div class="top"><h1>Add and subtract fractions</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Same denominator</button><button class="btn" id="m2" aria-pressed="false">Different denominators</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,mode=1,P;
+function fr(n,d){return '<span class="fr"><b>'+n+'</b><span>'+d+'</span></span>'}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bar(n,d,c,sub){var h='<div class="fb" style="--c:'+c+'">';for(var i=0;i<d;i++)h+='<i class="'+(i<n?(sub?'sub':'on'):'')+'"></i>';return h+'</div>'}
+function mk(){var sub=Math.random()<.5,d,a,b,d2;
+ if(mode===1){d=[3,4,5,6,8,10,12][rnd(0,6)];if(sub){a=rnd(2,d-1);b=rnd(1,a-1)}else{a=rnd(1,d-1);b=rnd(1,d-1)}P={sub:sub,a:a,d1:d,b:b,d2:d,cd:d,an:a,bn:b}}
+ else{var pairs=[[2,4],[2,6],[3,6],[2,8],[4,8],[5,10],[3,12],[4,12],[2,10],[6,12]],pr=pairs[rnd(0,pairs.length-1)],m=pr[1]/pr[0];var small=pr[0],big=pr[1];
+  var swap=Math.random()<.5;var d1=swap?big:small,d2b=swap?small:big;a=rnd(1,d1-1);b=rnd(1,d2b-1);
+  if(sub){ // make first >= second
+   if(a/d1<b/d2b){var t=a;a=b;b=t;t=d1;d1=d2b;d2b=t}
+   if(a/d1===b/d2b){a=Math.min(a+1,d1-1)}if(a/d1<=b/d2b){a=d1-1;b=Math.max(1,Math.min(b,d2b-1))}if(a/d1<=b/d2b){P=null;return mk()}}
+  var cd=big;P={sub:sub,a:a,d1:d1,b:b,d2:d2b,cd:cd,an:a*cd/d1,bn:b*cd/d2b}}
+ draw()}
+function draw(){var s=P.sub,op=s?' − ':' + ',res=s?P.an-P.bn:P.an+P.bn,diff=P.d1!==P.d2;
+ var h='<div class="q">'+fr(P.a,P.d1)+op+fr(P.b,P.d2)+' = ?</div>'+bar(P.a,P.d1,'#1464ed')+bar(P.b,P.d2,s?'#be123c':'#0f766e');
+ if(diff)h+='<div class="st" id="s1"><b>Step 1. Give both fractions the same denominator.</b><div class="q" style="margin:2px 0">'+fr(P.a,P.d1)+' = '+fr('<input class="in" id="a1" inputmode="numeric" aria-label="numerator 1">',P.cd)+' &nbsp; '+fr(P.b,P.d2)+' = '+fr('<input class="in" id="a2" inputmode="numeric" aria-label="numerator 2">',P.cd)+' <button class="btn" id="c1">Check</button></div></div>';
+ h+='<div class="st" id="s2"'+(diff?' hidden':'')+'><b>Step '+(diff?2:1)+'. '+(s?'Subtract':'Add')+' the numerators. The denominator stays '+P.cd+'.</b><div class="q" style="margin:2px 0">'+fr(P.an,P.cd)+op+fr(P.bn,P.cd)+' = '+fr('<input class="in" id="r" inputmode="numeric" aria-label="answer numerator">',P.cd)+' <button class="btn" id="c2">Check</button></div></div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('pane').innerHTML=h;
+ if(diff)$('c1').onclick=function(){var ok1=+$('a1').value===P.an,ok2=+$('a2').value===P.bn;if(ok1&&ok2){$('s1').classList.add('ok');$('s2').hidden=false;$('f').textContent='Now both are in '+(P.cd===12?'twelfths':P.cd===10?'tenths':P.cd===8?'eighths':P.cd===6?'sixths':'parts of size 1/'+P.cd)+'. They can be added or subtracted.'}else $('f').textContent='Multiply the top and bottom by the same number. '+(ok1?'':P.d1+' × '+P.cd/P.d1+' = '+P.cd+', so '+P.a+' × '+P.cd/P.d1+'. ')+(ok2?'':P.d2+' × '+P.cd/P.d2+' = '+P.cd+', so '+P.b+' × '+P.cd/P.d2+'.')};
+ $('c2').onclick=function(){if(+$('r').value===res){var whole=Math.floor(res/P.cd),rem=res%P.cd,extra='';if(res>=P.cd)extra=' That is more than 1: '+(rem?whole+' '+rem+'/'+P.cd:whole)+'.';else if(res===P.cd)extra=' That is 1 whole.';else{var g=function(a,b){return b?g(b,a%b):a},k=g(res,P.cd);if(k>1)extra=' Simplify: '+res/k+'/'+P.cd/k+'.'}$('f').innerHTML='<b>Yes!</b> '+P.an+(s?' − ':' + ')+P.bn+' = '+res+', so the answer is '+res+'/'+P.cd+'.'+extra+' Estimate check: '+Math.round(P.a/P.d1*10)/10+(s?' − ':' + ')+Math.round(P.b/P.d2*10)/10+' is about '+Math.round(res/P.cd*10)/10+'.';$('nx').hidden=false}else $('f').textContent=(s?'Subtract':'Add')+' only the numerators: '+P.an+(s?' − ':' + ')+P.bn+'. Do not '+(s?'subtract':'add')+' the denominators. They name the size of the pieces and do not change.'};
+ $('nx').onclick=mk}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);mk()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};mk();
+})();
+</script></body></html>
