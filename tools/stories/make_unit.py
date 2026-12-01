@@ -4,6 +4,7 @@ import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content_lib import *
 import r1_lessons as R1
+import r2_lessons as R2
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 U = 'social/stories-of-canada/'
 A = 'assets/units/stories-of-canada/'
@@ -300,6 +301,22 @@ L[0]['activities'] += R1.CONF_ACT
 L[1]['learn'] = L[1]['learn'][:1] + R1.CPR_EXTRA[:2] + L[1]['learn'][1:3] + R1.CPR_EXTRA[2:4] + L[1]['learn'][3:] + R1.CPR_EXTRA[4:]
 L[1]['activities'] += R1.CPR_ACT
 L.insert(1, R1.ALMOST); L.insert(2, R1.PIG)
+# ---- round 2 splice
+def by(slug): return [l for l in L if l['slug'] == slug][0]
+m = by('the-march-west')
+m['title'] = 'The Great March West of the Mounties'
+m['seo_title'] = 'The Great March West of 1874: Why the NWMP Marched, the Struggle and What It Meant'
+m['intro'] = 'In 1874, about 300 police marched 1,300 km across the prairie with horses, cannons and cattle, and nobody had been there before. Why did they go, how hard was it, and what changed?'
+m['learn'] = R2.MARCH_LEARN
+m['explore'] = {'heading': 'Fix the plan', 'text': 'You are Commissioner French. Six problems, six choices. Then try the trail game.', 'type': 'interactive', 'name': 'march-fix', 'title': 'Fix the March West plan', 'height': 600, 'description': 'The problems are real. They come from the Galt Museum’s March West chapter.'}
+m['activities'] = R2.MARCH_ACT + [a for a in m['activities'] if a['title'].startswith('NWMP') or a['title'].startswith('Stories of Canada vocab')]
+m['activities'].insert(0, {'type': 'interactive', 'provider': 'Mr. Polsky', 'title': 'March West trail game', 'url': '/interactives/march-west-lab/index.html', 'desc': 'Follow the real route and make three decisions on the way.'})
+i = L.index(m) + 1
+L.insert(i, R2.THEN)
+n = by('settling-the-west')
+n['learn'] = n['learn'][:3] + R2.NEW_EXTRA[:3] + n['learn'][3:] + R2.NEW_EXTRA[3:]
+n['activities'] += R2.NEW_ACT
+n['challenge'] = {'title': 'What’s in a name? project', 'text': 'Pick your town, a nearby river or a street. Find out where its name comes from. Who named it, and what language is it from? Draw a map poster with five names and their stories.'}
 hub_review = [
  mc('Which event came first?', ['The last spike of the CPR', 'Confederation', 'The Persons Case'], 1, 'Confederation was in 1867.', {0: 'The last spike was in 1885.', 2: 'The Persons Case was in 1929.'}),
  mc('Why did BC join Canada in 1871?', ['A promised railway', 'A gold rush', 'A war'], 0, 'Canada promised a railway to the coast.', {1: 'The gold rush was earlier.', 2: 'There was no war.'}),
@@ -318,7 +335,7 @@ unit = {
  'goals': ['I can explain how Canada grew from four provinces to ten provinces and three territories, and how close it came to not happening.', 'I can describe why the Canadian Pacific Railway was built and who built it.', 'I can tell the story of the North-West Mounted Police and the March West.', 'I can explain why newcomers came to the West and what homesteading was like.', 'I can describe how the Famous Five changed the law.', 'I can explain how the right to vote grew and who was left out.'],
  'keywords': ['hiStories of Canada', 'Stories of Canada', 'Pig War', 'Confederation close calls', 'Canadian Pacific Railway', 'CPR', 'NWMP', 'March West', 'Famous Five', 'Persons Case', 'homesteading', 'Confederation', 'Grade 5 Social Studies'],
  'lesson_groups': [{'title': 'Building a country', 'text': 'How the country began, how close it came to not happening, a war over a pig, and a railway that tied it together.', 'lessons': ['canada-becomes-a-country', 'almost-not-canada', 'the-pig-war', 'building-the-railway']},
-                   {'title': 'People of the West', 'text': 'Police, treaties, newcomers and the land they all shared.', 'lessons': ['the-march-west', 'settling-the-west']},
+                   {'title': 'People of the West', 'text': 'Police, treaties, newcomers and the land they all shared.', 'lessons': ['the-march-west', 'mounties-then-and-now', 'settling-the-west']},
                    {'title': 'The fight for fairness', 'text': 'Who counted as a person, and who could vote?', 'lessons': ['the-famous-five', 'votes-for-everyone']}],
  'centrepiece': {'kicker': 'Watch it grow', 'nav': 'Map', 'heading': 'Watch Canada grow', 'text': 'Slide through the years from 1867 to 1999. See provinces and territories join, and watch the huge North-West Territories shrink as new places are carved out of it.', 'name': 'canada-grows', 'title': 'Canada grows on the map', 'height': 620},
  'hub_review': hub_review,
