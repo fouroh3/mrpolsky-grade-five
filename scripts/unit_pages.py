@@ -114,8 +114,8 @@ def build_lesson(b, subj, unit, i, l):
     ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
-    parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
-             + extras.vocab_list(l.get('vocab'))
+    parts = [extras.big_picture(l, secs), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
+             + extras.vocab_list(l.get('vocab')) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
@@ -208,7 +208,7 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
-    parts = [f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+    parts = [extras.unit_big_picture(unit, L, journey=False), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
              extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
              extras.word_wall(unit, L)]

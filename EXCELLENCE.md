@@ -24,6 +24,31 @@ Mr. Polsky's older Grade 6 site, https://gradesix.mrpolsky.com/, is also approve
 
 Old PDFs and printables that are still useful stay linked (they live on GoDaddy; see CONTRIBUTING.md). Mr. Polsky's own material always comes first in Activities & extra help.
 
+## 1a. Teach it like a great Grade 5 teacher (Daniel, 1 Dec 2026)
+
+Daniel: "Think like a Grade 5 teacher. Scaffold the lesson with background and language, then build the content up in a clear, logical, engaging, visual, interesting way so students build understanding and connections as they work through it. Multi-modal, multiple entry points, extension built in for anyone who is interested. A big picture, then a clear progression from concept to concept, skill to skill. Find resources and combine them in a deeply authentic, meaningful way. Be the teacher students wish they had. Clear voice, a clear throughline to the core content and learning outcomes. Don't overwhelm the page. Images that support, never distract. Clear, appealing, helpful titles."
+
+This is how **every** unit and lesson is structured. Check each lesson against it before it goes to review.
+
+| # | Requirement | How to check |
+|---|---|---|
+| T1 | **Big picture first.** Each lesson opens with `big_picture`: a hook (a question, a mystery or a surprising fact, under 30 words), what you will be able to do by the end, and where this lesson fits in the unit. Each unit hub opens with a unit `big_picture` and a "Your journey" path that shows how the lessons build on each other. | The first screen under the banner answers "why am I here and where is this going?" |
+| T2 | **Scaffold before you teach.** `big_picture.know` lists 2-3 things the student should already know (with a quick reminder), and the words they are about to meet are tappable word pills. Name the language before it is needed: define a term the first time it appears. | A student with no background can still start. |
+| T3 | **One clear progression.** Ideas go from the concrete to the abstract, from the whole to the parts and back: see it, name it, explain it, use it, connect it. Each idea's title says what it adds and the next idea visibly builds on it. No idea needs something that comes later. | Read only the idea titles in order: they tell the story of the lesson. |
+| T4 | **A throughline.** Every lesson names the question it answers (`big_picture.question`), and the practice, the quick check and the Go further all circle back to it. The unit's learning goals ("I can...") each map to a lesson. | Each lesson ends by answering its question. |
+| T5 | **Multiple entry points.** The same idea is reachable by reading, listening, watching, touching an interactive and looking at a picture or map. A student who skips the reading still gets the point. | Cover the text: the visuals and interactive still teach the idea. |
+| T6 | **Extension built in.** `dig_deeper` gives 1-3 optional "If you're curious" paths inside Learn It (a surprising fact, a harder question, a link to an authentic source), plus Go further at the end. Nobody has to open them; anybody who wants to can. | Open each: it adds something new, not more of the same. |
+| T7 | **Don't overwhelm.** Under 40 words per idea, 3-5 ideas, one new thing at a time, space around everything. If it needs more, split the lesson. Facts that are only reference (tables, long lists) live in "At a glance", not in the flow. | Scroll at 375px: no screen is a wall of text. |
+| T8 | **Images that earn their place.** Every picture, photo or map either explains something or is the thing being studied. Decoration that does not teach is cut. Each has alt text that says what to notice. | For each image, finish "this helps me understand ___". |
+| T9 | **Titles that help and invite.** Lesson and idea titles are plain, specific and curious ("Why do prairie farmers love flat land?"), never labels ("Overview") or jargon. A title tells the student what they will get from the section. | Read the titles aloud as a table of contents: you'd want to click. |
+| T10 | **Authentic, combined resources.** Real maps, real people, real places, real data, real video, Mr. Polsky's own material, woven into the lesson where they teach best rather than listed at the bottom. The old site's resources are kept and placed where they help. | Each resource has a job in the lesson. |
+
+Shared components that enforce this (all optional JSON keys):
+
+- Lesson `big_picture: {hook, question, outcome, know[], fits}` renders "The big picture" under the banner.
+- Lesson `dig_deeper: [{title, text, href?, link_text?}]` renders optional "If you're curious" openers at the end of Learn It.
+- Unit `big_picture: {hook, question, journey[{title?, builds}]?}` renders the hub opener and a "Your journey" list built from the lessons in order, using each lesson's `builds` line (falling back to its tagline or intro).
+
 ## 1b. Immersive, creative and text-light (the real bar)
 
 Mr. Polsky (Dec 1 2026): "There is so much text. Social studies is filled with incredible humans. Let's meet them, talk to them, explore their worlds, cultures, mindsets, maps and buildings." And then: "It doesn't always need to be built around people. That was just an example of how to make this amazing."

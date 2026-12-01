@@ -369,11 +369,11 @@ def build_region_lesson(unit, i, l):
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs)}'
             f'<section class="region-snapshot" aria-label="{e(l["title"])} at a glance"><div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
             f'<div><span class="section-kicker">At a glance</span><h2>{e(l["tagline"])}</h2><dl class="fact-list">{facts}</dl></div></section>'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
-            f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}</section>'
+            f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
             f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
             f'{ad(frm, "early")}'
             f'{region_visit(frm, l)}{region_lab(frm, l)}'
@@ -400,7 +400,7 @@ def build_regions_hub(unit):
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{region_explorer(frm, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L)}{region_explorer(frm, unit)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')

@@ -146,3 +146,59 @@ def meet(l):
             '<h2>Talk to someone who was there</h2>'
             '<p>Tap a question and listen to the answer. Notice how they think, what they care about, and what their day is like.</p>'
             f'<div class="meet-grid">{cards}</div></section>')
+
+
+# ---- Lesson design: big picture, path, extension (EXCELLENCE.md 1a) -------------------------------------------------
+
+def big_picture(l, secs=()):
+    """Lesson opener. l['big_picture'] = {hook, question, outcome, know[], fits}. All keys optional.
+    secs = [(id, label)] of the page's sections, shown as 'Your path' so the progression is visible."""
+    b = l.get('big_picture')
+    if not b:
+        return ''
+    out = '<section id="big-picture" class="big-picture" aria-label="The big picture"><div class="section-kicker">The big picture</div>'
+    if b.get('hook'):
+        out += f'<p class="bp-hook">{e(b["hook"])}</p>'
+    if b.get('question'):
+        out += f'<p class="bp-question"><span>Today\'s question</span><strong>{e(b["question"])}</strong></p>'
+    rows = ''
+    if b.get('outcome'):
+        rows += f'<div><dt>By the end you can</dt><dd>{e(b["outcome"])}</dd></div>'
+    if b.get('know'):
+        rows += '<div><dt>Good to know first</dt><dd><ul>' + ''.join(f'<li>{e(k)}</li>' for k in b['know']) + '</ul></dd></div>'
+    if b.get('fits'):
+        rows += f'<div><dt>Where it fits</dt><dd>{e(b["fits"])}</dd></div>'
+    if rows:
+        out += f'<dl class="bp-rows">{rows}</dl>'
+    return out + '</section>'
+
+def dig_deeper(l):
+    """Optional 'If you're curious' extensions at the end of Learn It. l['dig_deeper'] = [{title, text, href?, link_text?}]."""
+    items = l.get('dig_deeper')
+    if not items:
+        return ''
+    cards = ''
+    for d in items:
+        a = f' <a href="{e(d["href"])}" target="_blank" rel="noopener">{e(d.get("link_text", "Take a look"))} ↗</a>' if d.get('href') else ''
+        cards += f'<details class="dig-card"><summary>{e(d["title"])}</summary><p>{e(d["text"])}{a}</p></details>'
+    return f'<div class="dig-deeper"><h3>If you\'re curious</h3><p class="dig-tip">Optional. Open one if you want to go further.</p>{cards}</div>'
+
+def unit_big_picture(unit, link_to, journey=True):
+    """Hub opener. unit['big_picture'] = {hook, question}; the 'Your journey' list is built from the lessons in order,
+    using each lesson's 'builds' line (falling back to tagline, then intro)."""
+    b = unit.get('big_picture')
+    if not b:
+        return ''
+    out = '<section id="big-picture" class="big-picture unit-bp" aria-label="The big picture"><div class="section-kicker">The big picture</div>'
+    if b.get('hook'):
+        out += f'<p class="bp-hook">{e(b["hook"])}</p>'
+    if b.get('question'):
+        out += f'<p class="bp-question"><span>The big question</span><strong>{e(b["question"])}</strong></p>'
+    steps = ''
+    for n, l in enumerate(unit.get('lessons', []) if journey else [], 1):
+        text = l.get('builds') or l.get('tagline') or l.get('intro', '')
+        steps += (f'<li><a href="{e(link_to(l["path"]))}"><b>{n}</b><span><strong>{e(l.get("nav_title", l["title"]))}</strong>'
+                  f'<small>{e(text)}</small></span></a></li>')
+    if steps:
+        out += f'<h3 class="bp-journey-h">Your journey</h3><ol class="bp-journey">{steps}</ol>'
+    return out + '</section>'
