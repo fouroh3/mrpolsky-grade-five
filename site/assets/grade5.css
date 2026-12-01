@@ -430,3 +430,8 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .chapter-questions .write-q{counter-increment:cq}
 .chapter-questions .write-q label::before{content:counter(cq) ". ";color:#c2410c;font-weight:800}
 
+
+/* Lesson diagrams: lift dark-on-dark heading colours in dark mode */
+.dark .idea-visual b[style*="color:#0f766e"]{color:#5eead4!important}
+.dark .idea-visual b[style*="color:#b45309"]{color:#fbbf24!important}
+.dark .idea-visual b[style*="color:#2563eb"]{color:#93c5fd!important}

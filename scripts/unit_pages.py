@@ -139,6 +139,13 @@ def build_lesson(b, subj, unit, i, l):
         parts.append(f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                      f'<div class="context-callout"><strong>Where you see it</strong><p>{e(c["real_world"])}</p></div>'
                      + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>')
+    if l.get('write_prompt'):
+        wp = l['write_prompt']
+        wid = f'{unit["id"]}-{l["slug"]}-write'
+        parts.append(f'<section id="write" class="topic-section"><div class="section-kicker">In your own words</div><h2>{e(wp["q"])}</h2>'
+                     f'<div class="write-q"><textarea id="{wid}" class="write-box" data-save="answer:{wid}" rows="4" placeholder="Type your answer in full sentences…" aria-label="{e(wp["q"])}"></textarea>'
+                     '<span class="write-saved" aria-live="polite"></span>'
+                     f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>')
     parts.append(extras.challenge(l))
     if l.get('activities'):
         parts.append(b.activities_section(frm, l['activities']))
