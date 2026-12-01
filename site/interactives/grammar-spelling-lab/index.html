@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spelling Lab: word machine and Spell it</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.mach{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:12px}
+.slot{text-align:center}
+.slot .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.big{font-size:32px;font-weight:900;line-height:1.2}
+.plus{font-size:26px;font-weight:900;color:var(--muted)}
+.out{border:2px dashed var(--line);border-radius:12px;padding:6px;min-height:56px;display:flex;align-items:center;justify-content:center}
+.out.ok{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.out.no{border-style:solid;border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mv{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;box-shadow:var(--shadow);padding:6px 10px}
+.mv:hover:not(:disabled){border-color:var(--accent)}
+.mv.ok{border-color:var(--good);background:var(--good-soft)}
+.mv.no{border-color:var(--bad);background:var(--bad-soft)}
+.mv:disabled{cursor:default;opacity:.7}
+.clue{text-align:center;font-size:18px;font-weight:700;padding:12px;line-height:1.5}
+.clue .bl{display:inline-block;min-width:90px;border-bottom:4px dashed var(--accent)}
+.entry{display:flex;gap:8px}
+.entry input{flex:1;min-width:0;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 14px;font-size:22px;font-weight:800;letter-spacing:.04em}
+.entry input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.diff{font-size:26px;font-weight:900;letter-spacing:.06em}
+.diff mark{background:var(--bad-soft);color:var(--bad);border-radius:4px;padding:0 2px}
+.diff.good{color:var(--good)}
+.chip{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:520px){.mach{grid-template-columns:1fr;justify-items:center}.big{font-size:28px}.entry input{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Spelling Lab</span><h1 id="h1">Spin the word machine</h1>
+<p class="sub" id="sub">Pick the spelling move and watch the new word appear.</p></div><div class="hud" id="hud"></div></div>
+<div class="tabs" role="tablist" aria-label="Lab">
+ <button role="tab" id="t-a" aria-controls="p-a">Word machine</button>
+ <button role="tab" id="t-b" aria-controls="p-b">Spell it</button>
+</div>
+<div class="stage">
+ <section class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+  <div class="card mach"><div class="slot"><div class="lbl">Start word</div><div class="big" id="rootA"></div></div>
+   <div class="plus" id="plusA" aria-hidden="true">+</div>
+   <div class="slot"><div class="lbl" id="endLbl">Ending</div><div class="big" id="endA"></div></div></div>
+  <div class="out" id="outA" aria-live="polite"><span class="big" id="resA">?</span></div>
+  <div class="moves" id="movesA"></div>
+  <div class="fb" id="fbA"></div>
+  <div class="row"><button class="btn" data-hear>🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextA" disabled>Next word</button></div>
+ </section>
+ <section class="panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+  <div class="row"><span class="count" id="cntB"></span><span class="spacer"></span><button class="chip" id="onlyB" aria-pressed="false">My tricky words (<span id="nTricky">0</span>)</button></div>
+  <div class="card clue" id="clueB"></div>
+  <div class="entry"><input id="inB" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><button class="btn primary" id="chkB">Check</button></div>
+  <div class="fb" id="fbB"></div>
+  <div class="row"><button class="btn" id="hearB">🔊 Say the word</button><button class="btn" id="hintB">First letter</button><span class="spacer"></span><button class="btn primary" id="nextB" disabled>Next word</button></div>
+ </section>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+const sc=Score($('#hud'));
+const HEAD={a:['Spin the word machine','Pick the spelling move and watch the new word appear.'],b:['Spell it','Listen, read the clue and type the word. Missed words come back!']};
+let lastSay='';$$('[data-hear]').forEach(b=>b.addEventListener('click',()=>say(lastSay)));
+/* ---- A: word machine. cat s=suffix, p=plural. m = correct move ---- */
+const SM=[['add','Just add the ending'],['dbl','Double the last letter'],['drop','Drop the silent e'],['yi','Change y to i']];
+const PM=[['add','Add -s'],['es','Add -es'],['ves','Change f to v, add -es'],['ies','Change y to i, add -es']];
+const W=[
+ ['s','hop','ing','dbl','Short word, one vowel, one end consonant: double the last letter before -ing, so the vowel stays short. Hopping, not “hoping” (that is hope + ing).'],
+ ['s','hope','ing','drop','Drop the silent e before an ending that starts with a vowel: hope → hoping.'],
+ ['s','jump','ing','add','Jump ends in TWO consonants, so just add -ing: jumping.'],
+ ['s','cry','ed','yi','A consonant + y changes to i before -ed: cried.'],
+ ['s','play','ed','add','A vowel (a) comes before the y, so keep the y: played.'],
+ ['s','stop','ed','dbl','One vowel + one consonant at the end: double it. Stopped.'],
+ ['s','bake','ed','drop','Drop the silent e, then add -ed: baked.'],
+ ['s','happy','ly','yi','Consonant + y changes to i: happily.'],
+ ['s','run','er','dbl','Short vowel + one consonant: double it. Runner.'],
+ ['s','big','est','dbl','Short vowel + one consonant: double it. Biggest.'],
+ ['s','carry','ed','yi','Consonant + y changes to i: carried.'],
+ ['s','snow','y','add','Nothing special: snowy.'],
+ ['s','shine','y','drop','Drop the silent e before the ending: shiny.'],
+ ['s','visit','ing','add','The stress is on the FIRST part (VIS-it), so don’t double the t: visiting.'],
+ ['s','begin','ing','dbl','The stress is on the LAST part (be-GIN), so double the n: beginning.'],
+ ['s','open','ed','add','The stress is on the first part (O-pen), so no doubling: opened.'],
+ ['s','ride','ing','drop','Drop the silent e before -ing: riding.'],
+ ['p','box','es','es','Words ending in x, s, sh, ch or z take -es: boxes.'],
+ ['p','dish','es','es','Words ending in sh take -es: dishes.'],
+ ['p','bus','es','es','Words ending in s take -es: buses.'],
+ ['p','baby','ies','ies','A consonant + y changes to i, then add -es: babies.'],
+ ['p','puppy','ies','ies','Consonant + y: change y to i, add -es: puppies.'],
+ ['p','key','s','add','A vowel (e) comes before the y, so just add -s: keys.'],
+ ['p','toy','s','add','A vowel (o) comes before the y, so just add -s: toys.'],
+ ['p','wolf','ves','ves','Many f words change f to v and add -es: wolves.'],
+ ['p','leaf','ves','ves','Leaf changes f to v and adds -es: leaves.'],
+ ['p','shelf','ves','ves','Shelf changes f to v and adds -es: shelves.'],
+ ['p','roof','s','add','Roof is an exception. It just adds -s: roofs.'],
+ ['p','cat','s','add','Most words just add -s: cats.']];
+function make(it,mv){const [c,r,e]=it;
+ if(c==='s'){
+  if(mv==='add')return r+e;
+  if(mv==='dbl')return r+r.slice(-1)+e;
+  if(mv==='drop')return /e$/.test(r)?r.slice(0,-1)+e:null;
+  if(mv==='yi')return /y$/.test(r)?r.slice(0,-1)+'i'+e:null}
+ else{
+  const stem=r;
+  if(mv==='add')return r+'s';
+  if(mv==='es')return r+'es';
+  if(mv==='ves')return /fe?$/.test(r)?r.replace(/fe?$/,'ves'):null;
+  if(mv==='ies')return /y$/.test(r)?r.slice(0,-1)+'ies':null}}
+const answer=it=>{const [c,r,e,m]=it;return make(it,m)};
+let wa=shuffle(W),ai=0,adone=false,atried=false,wit;
+function showA(){wit=wa[ai%wa.length];adone=false;atried=false;const p=wit[0]==='p';
+ $('#rootA').textContent=wit[1];$('#plusA').textContent=p?'→':'+';$('#endA').textContent=p?'plural':'-'+wit[2];$('#endLbl').textContent=p?'Goal':'Ending';
+ $('#resA').textContent='?';$('#outA').className='out';
+ $('#movesA').innerHTML=(p?PM:SM).map(m=>`<button class="mv" data-m="${m[0]}">${m[1]}</button>`).join('');
+ $$('#movesA .mv').forEach(b=>b.addEventListener('click',()=>pickA(b)));
+ $('#nextA').disabled=true;lastSay=answer(wit);fb($('#fbA'),'',p?'Pick the plural move for this word.':'Which spelling move does this word need?')}
+function pickA(b){if(adone)return;const mv=b.dataset.m,out=make(wit,mv),p=wit[0]==='p';
+ if(mv===wit[3]){adone=true;sc.right(atried?3:10);b.classList.add('ok');$$('#movesA .mv').forEach(x=>x.disabled=true);$('#resA').textContent=out;$('#outA').className='out ok';
+  fb($('#fbA'),'good',`<b>${esc(out)}</b>. ${esc(wit[4])}`);say(out);$('#nextA').disabled=false;$('#nextA').focus()}
+ else{atried=true;sc.wrong();b.classList.add('no');anim(b,'shake');
+  if(out===null){$('#resA').textContent='✗';$('#outA').className='out no';fb($('#fbA'),'bad',`That move needs ${mv==='drop'?'a silent e':mv==='ves'?'an f':'a y'} at the end, and “${esc(wit[1])}” doesn’t have one. Try another move.`)}
+  else{$('#resA').textContent=out;$('#outA').className='out no';fb($('#fbA'),'bad',`That makes “${esc(out)}”, which isn’t the spelling we want. Think about the end of “${esc(wit[1])}”: what letters come last?`)}}}
+$('#nextA').addEventListener('click',()=>{ai++;showA()});
+/* ---- B: Spell it. [word, clue sentence, pattern note] ---- */
+const SP=[
+ ['knife','Please cut the apple with a ___.','Silent k: kn- says n.'],['knight','The ___ rode a white horse.','Silent k and silent gh: kn-, -ight.'],['wrist','A watch goes on your ___.','Silent w: wr- says r.'],['gnat','A tiny ___ buzzed by my ear.','Silent g: gn- says n.'],['castle','The king lived in a big ___.','Silent t: cas-tle.'],['climb','We will ___ the mountain.','Silent b at the end.'],['lamb','A baby sheep is called a ___.','Silent b at the end.'],['listen','Please ___ to the story.','Silent t: lis-ten.'],['honest','An ___ person tells the truth.','Silent h: the word starts with a vowel sound.'],['island','A boat took us to the ___.','Silent s: is-land.'],
+ ['unhappy','He was ___ about losing.','Prefix un- (not) + happy: the spelling doesn’t change.'],['rewrite','Please ___ your story neatly.','Prefix re- (again) + write.'],['disagree','I ___ with that idea.','Prefix dis- + agree: just join them. No letters change.'],['misspell','Don’t ___ the word again.','Prefix mis- + spell: two s’s, because both parts keep their letters.'],['preview','We watched a movie ___.','Prefix pre- (before) + view.'],['impossible','It seemed ___ at first.','Prefix im- before p: impossible.'],
+ ['careful','Be ___ with the hot cocoa.','-ful has one l: care + ful.'],['happiness','Her ___ lit up the room.','Change y to i: happy → happiness.'],['quickly','She ran ___ to the bus.','Just add -ly to quick.'],
+ ['receive','I hope to ___ a letter.','I before e except after c: receive.'],['believe','I ___ in you!','I before e: believe.'],['necessary','Sleep is ___ for good health.','One collar (c), two sleeves (s): necessary.'],['separate','Please ___ the red socks from the white.','There’s “a rat” in sep-a-rate.'],['because','We stayed in ___ it rained.','Big Elephants Can Always Understand Small Elephants.'],['friend','My best ___ lives next door.','A friend is a “fri-END”: it ends with end.'],['beautiful','What a ___ sunset!','beau-ti-ful: beau + ti + ful.'],['favourite','Blue is my ___ colour.','Canadian spelling keeps the u: favourite.'],['neighbour','Our ___ waved hello.','Canadian spelling: neighbour. Silent gh: -eigh- says ay.'],['colour','Red is a bright ___.','Canadian spelling keeps the u: colour.'],['rhythm','The drummer kept a steady ___.','No vowel except y: rhy-thm.'],['Wednesday','We have gym on ___.','Say it Wed-nes-day: the d is silent when we speak, but it’s there.'],['February','My birthday is in ___.','Fe-BRU-ary: there’s an r after the b.'],['library','We borrowed books at the ___.','Li-BRAR-y: bra, then ry.'],['definitely','I will ___ be there.','There’s “finite” in the middle: de-fin-ite-ly.'],['different','My sister’s shoes are ___ from mine.','dif-fer-ent: two f’s.'],['interesting','That book is very ___.','in-ter-est-ing.'],['especially','I love winter, ___ skating.','es-pe-cial-ly.'],['probably','It will ___ snow tonight.','prob-a-bly: three syllables.'],['surprise','We planned a ___ party.','sur-prise: the r before the p.'],['government','The ___ makes laws.','Don’t forget the n: govern-ment.'],['answer','Raise your hand to ___.','Silent w: an-swer.'],['thought','I ___ it was Tuesday.','-ought: th + ought.'],['through','We walked ___ the forest.','through: th + rough… but sounds like “threw”.'],['enough','I have had ___ pizza.','-ough says “uff”: enough.'],['laugh','The joke made everyone ___.','-augh says “af”: laugh.']];
+let sp=[],bi=0,bdone=false,btried=false,bcur,hinted=false,firsts=0,only=false,tricky=load('tricky',[]);
+const inB=$('#inB');
+function updTricky(){$('#nTricky').textContent=tricky.length}
+function buildB(){let list=SP.filter(x=>!only||tricky.includes(x[0]));if(!list.length){only=false;$('#onlyB').setAttribute('aria-pressed','false');list=SP}
+ sp=shuffle(list).slice(0,8);bi=0;firsts=0;showB()}
+function showB(){
+ if(bi>=sp.length){$('#clueB').innerHTML=`<b>${firsts} of ${sp.length}</b> right the first time.<br>${tricky.length?'Missed words are saved in “My tricky words”.':'Perfect round!'}`;
+  fb($('#fbB'),'good','Round complete. Press Next for a new set of words.');$('#nextB').disabled=false;$('#chkB').disabled=true;inB.disabled=true;$('#cntB').textContent='Done';return}
+ bcur=sp[bi];bdone=false;btried=false;hinted=false;inB.disabled=false;inB.value='';$('#chkB').disabled=false;
+ $('#clueB').innerHTML=bcur[1].replace('___','<span class="bl">&nbsp;</span>');$('#cntB').textContent=`Word ${bi+1} of ${sp.length}`;
+ $('#nextB').disabled=true;fb($('#fbB'),'','Press “Say the word”, then type it.');lastSay=bcur[0];inB.focus()}
+function diff(a,b){a=a.toLowerCase();let p=0;while(p<a.length&&p<b.length&&a[p]===b[p].toLowerCase())p++;let q=0;while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q].toLowerCase())q++;
+ return esc(b.slice(0,p))+(b.length-p-q>0?'<mark>'+esc(b.slice(p,b.length-q))+'</mark>':'<mark>&nbsp;</mark>')+esc(b.slice(b.length-q))}
+function checkB(){if(bdone||bi>=sp.length)return;const v=inB.value.trim();if(!v){fb($('#fbB'),'','Type the word first.');return}
+ if(v.toLowerCase()===bcur[0].toLowerCase()&&(bcur[0][0]===bcur[0][0].toLowerCase()||v[0]===bcur[0][0])){bdone=true;if(!btried)firsts++;sc.right(btried?3:(hinted?6:10));
+  tricky=tricky.filter(w=>w!==bcur[0]);save('tricky',tricky);updTricky();
+  fb($('#fbB'),'good',`<span class="diff good">${esc(bcur[0])}</span><br>${esc(bcur[2])}`);say(bcur[0]);$('#nextB').disabled=false;$('#chkB').disabled=true;inB.disabled=true;$('#nextB').focus()}
+ else{btried=true;sc.wrong();anim(inB,'shake');if(!tricky.includes(bcur[0])){tricky.push(bcur[0]);save('tricky',tricky);updTricky()}
+  const capOnly=v.toLowerCase()===bcur[0].toLowerCase();
+  fb($('#fbB'),'bad',capOnly?`Check the capital letter: <b>${esc(bcur[0])}</b> starts with a capital because it is a proper noun.`:`You wrote <b>${esc(v)}</b>. The tricky part is highlighted:<br><span class="diff">${diff(v,bcur[0])}</span><br>${esc(bcur[2])} Try again!`)}}
+$('#chkB').addEventListener('click',checkB);inB.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkB()}});
+$('#hearB').addEventListener('click',()=>{say(bcur&&bcur[0]);inB.focus()});
+$('#hintB').addEventListener('click',()=>{if(bdone||bi>=sp.length)return;hinted=true;fb($('#fbB'),'',`It starts with <b>${esc(bcur[0][0])}</b> and has ${bcur[0].length} letters.`);inB.focus()});
+$('#nextB').addEventListener('click',()=>{if(bi>=sp.length){buildB()}else{bi++;showB()}});
+$('#onlyB').addEventListener('click',()=>{only=!only;$('#onlyB').setAttribute('aria-pressed',only);buildB()});
+updTricky();showA();buildB();setupTabs();
+function sh(k){$('#h1').textContent=HEAD[k][0];$('#sub').textContent=HEAD[k][1]}
+$$('.tabs [role=tab]').forEach((t,k)=>t.addEventListener('click',()=>{sh('ab'[k]);if(k===1)inB.focus()}));sh('ab'[Math.min(1,+(new URLSearchParams(location.search).get('tab')||0))]);
+
+</script>
+</body>
+</html>
