@@ -661,3 +661,18 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .search-form input:focus-visible{outline:none}
 .search-form:focus-within{outline:3px solid #f59e0b;outline-offset:2px;border-radius:999px}
 .unit-hub .topic-heading .hero-actions{margin-top:1.4rem}
+
+/* Contrast fixes (AA) found by a computed-contrast sweep of light and dark pages */
+.idea>span{color:#4a6385}
+.dark .idea>span{color:#9db4d3}
+.section-kicker{color:#4a6482}
+.misconception .section-kicker{color:#6b4a14}
+.dark .section-kicker,.dark .misconception .section-kicker{color:#a9bdd8}
+.progress-panel strong{color:var(--g5-ink)}
+.meet-role,.meet-mindset strong{color:color-mix(in srgb,var(--meet-accent) 65%,var(--g5-ink))}
+.dark .unit-card-body em{color:color-mix(in srgb,var(--accent) 40%,#fff);filter:none}
+.dark .subject-nav-trigger.active{color:#93c5fd}
+.dark .lesson-card-body b{color:#93c5fd}
+.dark .home-subject em{color:var(--tile)}
+.dark .audience-card em{color:var(--a)}
+.dark .pv-digits .pt{color:#edf4ff}
