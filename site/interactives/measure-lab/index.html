@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Measuring Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--stage:#eaf1f9;--metal:#7b8ba1;--metal-d:#4f5f75;--good:#15803d;--warn:#b45309}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--stage:#0d1a2d;--metal:#8fa1b8;--metal-d:#c2cfdf;--good:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,36vw,300px);grid-template-rows:auto minmax(0,1fr);gap:10px 12px;padding:12px}
+.tabs{grid-column:1/-1;display:flex;gap:6px}
+.tabs button{flex:1;max-width:240px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .tabs button[aria-selected=true]{color:#061428}
+.stage{min-height:0;border-radius:14px;background:var(--stage);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.stage svg{width:100%;height:100%;display:block}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+h2{font-size:16px;margin:0 0 6px}
+p{margin:0;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid button,.row button,select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
+select{width:100%;padding:0 8px;font-weight:500}
+.row{display:flex;gap:6px;margin-top:8px}
+.row button{flex:1}
+.row .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .row .primary{color:#061428}
+.status{font-size:15px;color:var(--ink);font-weight:600}
+.status.good{color:var(--good)}
+.answer{display:flex;gap:6px;align-items:center;margin-top:8px}
+.answer input{width:90px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 10px;font-weight:600}
+.answer span{color:var(--muted)}
+[hidden]{display:none!important}
+.mass-piece{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,.mass-piece:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:340px){.app{gap:6px!important}.card{padding:7px 9px!important}}
+@media (max-width:720px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(190px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:9px 11px}.tabs button{max-width:none;min-height:38px;font-size:14px}.hide-sm{display:none}.grid button,.row button,select{min-height:36px}.row{margin-top:6px}#vHelp{font-size:13px}.answer{margin-top:4px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="tabs" role="tablist" aria-label="Measuring tools">
+    <button role="tab" id="tabM" aria-selected="true" aria-controls="sideM">⚖ Mass: balance</button>
+    <button role="tab" id="tabV" aria-selected="false" aria-controls="sideV">🧪 Volume: cylinder</button>
+  </div>
+  <div class="stage"><svg id="svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Measuring tool"></svg></div>
+
+  <div class="side" id="sideM" role="tabpanel" aria-labelledby="tabM">
+    <div class="card"><h2 class="hide-sm">Find the mass</h2><p class="hide-sm">Put the object on the left pan. Add gram masses to the right pan until the beam is level.</p>
+      <label class="hide-sm" for="obj" style="display:block;font-weight:600;margin:8px 0 4px;font-size:14px">Object</label>
+      <select id="obj" aria-label="Object to measure"></select></div>
+    <div class="card"><h2 class="hide-sm">Add masses</h2>
+      <div class="grid" role="group" aria-label="Add a mass to the right pan" id="weights"></div>
+      <div class="row"><button type="button" id="undo">Take one off</button><button type="button" id="clear">Clear</button></div></div>
+    <div class="card" aria-live="polite"><p class="status" id="mStatus"></p><p id="mSub" style="margin-top:4px"></p></div>
+  </div>
+
+  <div class="side" id="sideV" role="tabpanel" aria-labelledby="tabV" hidden>
+    <div class="card"><h2 id="vTitle">Read the cylinder</h2><p id="vHelp">Look at the bottom of the curved water surface (the meniscus). Each small line is 1 mL.</p>
+      <div class="answer"><input id="vIn" type="number" inputmode="numeric" min="0" max="50" aria-label="Your reading in millilitres"><span>mL</span><button type="button" class="primary" id="vCheck" style="min-height:40px;border-radius:10px;border:0;padding:0 14px;font-weight:700;background:var(--accent);color:#fff">Check</button></div></div>
+    <div class="card"><h2 class="hide-sm">Drop something in</h2>
+      <select id="sink" aria-label="Object to drop in the water"></select>
+      <div class="row"><button type="button" class="primary" id="drop">Drop it in</button><button type="button" id="newV">New cylinder</button></div></div>
+    <div class="card" aria-live="polite"><p class="status" id="vStatus"></p><p id="vSub" style="margin-top:4px"></p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id),svg=$('svg'),NS='http://www.w3.org/2000/svg';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+// ---------- Mass: an equal-arm pan balance ----------
+// Real, typical masses. The two balls are the same ball: pumping air in adds about 5 g, because air has mass.
+const OBJECTS=[
+ {id:'eraser',name:'Eraser',m:()=>23,draw:'<rect x="-30" y="-22" width="60" height="22" rx="5" fill="#f9a8d4" stroke="#be185d" stroke-width="2"/><rect x="-30" y="-22" width="22" height="22" rx="5" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>'},
+ {id:'apple',name:'Apple',m:()=>rnd(140,190),draw:'<circle cx="-11" cy="-30" r="26" fill="#ef4444"/><circle cx="11" cy="-30" r="26" fill="#dc2626"/><path d="M0-54q2-12 8-16" stroke="#6b3d1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4-62q14-8 20 2q-12 6-20-2z" fill="#22c55e"/>'},
+ {id:'rock',name:'Rock',m:()=>rnd(60,99),draw:'<path d="M-34 0l-6-20 14-20 26-6 24 10 8 22-6 14z" fill="#94a3b8" stroke="#475569" stroke-width="2"/><path d="M-14-26l10 6M10-30l8 10" stroke="#64748b" stroke-width="2"/>'},
+ {id:'car',name:'Toy car',m:()=>47,draw:'<rect x="-38" y="-26" width="76" height="16" rx="5" fill="#2563eb"/><path d="M-20-26l8-14h26l10 14z" fill="#3b82f6"/><path d="M-10-28l5-9h9v9zM8-28v-9h6l6 9z" fill="#dbeafe"/><circle cx="-22" cy="-8" r="8" fill="#1f2937"/><circle cx="22" cy="-8" r="8" fill="#1f2937"/><circle cx="-22" cy="-8" r="3" fill="#cbd5e1"/><circle cx="22" cy="-8" r="3" fill="#cbd5e1"/>'},
+ {id:'flat',name:'Soccer ball (flat)',m:()=>420,draw:'<ellipse cx="0" cy="-18" rx="44" ry="18" fill="#f1f5f9" stroke="#334155" stroke-width="2"/><path d="M-8-26l8-5 8 5-3 8h-10z" fill="#1f2937"/>'},
+ {id:'full',name:'Soccer ball (pumped up)',m:()=>425,draw:'<circle cx="0" cy="-42" r="42" fill="#f8fafc" stroke="#334155" stroke-width="2"/><path d="M0-58l15 11-6 18H-9l-6-18z" fill="#1f2937"/><path d="M0-58v-26M15-47l24-8M9-29l15 19M-9-29l-15 19M-15-47l-24-8" stroke="#334155" stroke-width="2"/>'}];
+const WEIGHTS=[100,50,20,10,5,2,1,200];
+let obj,objMass,pans=[],angle=0;
+OBJECTS.forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.name;$('obj').appendChild(op)});
+[200,100,50,20,10,5,2,1].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w+' g';b.setAttribute('aria-label','Add '+w+' grams');b.onclick=()=>{if(pans.length<24){pans.push(w);upd()}};$('weights').appendChild(b)});
+function setObj(id){obj=OBJECTS.find(o=>o.id===id);objMass=obj.m();pans=[];upd()}
+$('obj').onchange=e=>setObj(e.target.value);$('undo').onclick=()=>{pans.pop();upd()};$('clear').onclick=()=>{pans=[];upd()};
+const total=()=>pans.reduce((a,b)=>a+b,0);
+function piece(w,x,y,k){const s=w>=200?1.2:w>=100?1:w>=50?.86:w>=20?.72:w>=10?.62:.5;const h=34*s,r=15*s;
+ return `<g class="mass-piece" data-k="${k}" tabindex="0" role="button" aria-label="Remove ${w} gram mass"><rect x="${x-r}" y="${y-h}" width="${2*r}" height="${h}" rx="${4*s}" fill="url(#brass)" stroke="#8a5a12" stroke-width="1.5"/><rect x="${x-r*.45}" y="${y-h-7*s}" width="${r*.9}" height="${7*s}" rx="2" fill="#c08a2c" stroke="#8a5a12"/><text x="${x}" y="${y-h/2+4}" text-anchor="middle" font-size="${Math.max(9,11*s)}" font-weight="700" fill="#4a2d05">${w}</text></g>`}
+function drawBalance(){const diff=total()-objMass;const target=diff===0?0:Math.sign(diff)*Math.min(14,2.5+Math.abs(diff)*.3);angle+=(target-angle)*.18;
+ const cx=300,cy=150,L=200,a=angle*Math.PI/180,lx=cx-L*Math.cos(a),ly=cy-L*Math.sin(a)*-1,rx=cx+L*Math.cos(a),ry=cy+L*Math.sin(a)*-1;
+ // a positive diff (right heavier) tips the right side down
+ const Ly=cy-Math.sin(a)*L*-1,Ry=cy+Math.sin(a)*L*-1;
+ const ly2=cy+Math.sin(-a)*L, ry2=cy-Math.sin(-a)*L;
+ let stack='';let px=rx-56,row=0,cnt=0;const sorted=pans.map((w,k)=>[w,k]).sort((p,q)=>q[0]-p[0]);
+ sorted.forEach(([w,k],i)=>{const col=i%5,rw=Math.floor(i/5);stack+=piece(w,rx-48+col*24,ry2+100-rw*44,k)});
+ svg.setAttribute('viewBox','10 60 580 350');svg.innerHTML=`<defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset=".5" stop-color="#e3a93a"/><stop offset="1" stop-color="#b67d1f"/></linearGradient></defs>
+ <rect x="230" y="380" width="140" height="18" rx="6" fill="var(--metal-d)"/><rect x="292" y="${cy}" width="16" height="232" fill="var(--metal)"/>
+ <g transform="rotate(${angle} ${cx} ${cy})"><rect x="${cx-L-6}" y="${cy-6}" width="${2*L+12}" height="12" rx="6" fill="var(--metal-d)"/><path d="M${cx} ${cy-2}v-26" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></g>
+ <circle cx="${cx}" cy="${cy}" r="11" fill="var(--metal)" stroke="var(--metal-d)" stroke-width="3"/>
+ <path d="M${cx-34} ${cy-40}a40 40 0 0 1 68 0" fill="none" stroke="var(--metal)" stroke-width="3"/><path d="M${cx} ${cy-46}v8" stroke="var(--ink)" stroke-width="2"/>
+ ${pan(lx,ly2)}${pan(rx,ry2)}
+ <g transform="translate(${lx} ${ly2+100})">${obj.draw}</g>${stack}`;
+ svg.querySelectorAll('.mass-piece').forEach(g=>{const rm=()=>{pans.splice(+g.dataset.k,1);upd()};g.onclick=rm;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rm()}}})}
+function pan(x,y){return `<path d="M${x} ${y}l-62 96M${x} ${y}l62 96" stroke="var(--metal)" stroke-width="2"/><path d="M${x-74} ${y+98}h148l-14 12h-120z" fill="var(--metal-d)"/><circle cx="${x}" cy="${y}" r="5" fill="var(--metal-d)"/>`}
+function upd(){const t=total(),d=t-objMass,st=$('mStatus'),sb=$('mSub');st.className='status';
+ if(!pans.length){st.textContent='The left side is heavier.';sb.textContent='Add masses to the right pan.'}
+ else if(d<0){st.textContent=`Right pan: ${t} g. Still too light.`;sb.textContent='The left side is heavier. Add more mass.'}
+ else if(d>0){st.textContent=`Right pan: ${t} g. Too heavy!`;sb.textContent='The right side is heavier. Take a mass off (tap it), then try a smaller one.'}
+ else{st.className='status good';st.textContent=`Balanced! The ${obj.name.toLowerCase()} has a mass of ${t} g.`;
+  sb.textContent=obj.id==='flat'?'Now try the same ball pumped up with air. Is there a difference?':obj.id==='full'?'The pumped-up ball is 5 g more than the flat ball. The only thing added was air, so air has mass. Air is matter!':`Add up the masses on the right pan to check: ${pans.slice().sort((a,b)=>b-a).join(' + ')} = ${t} g.`}}
+
+// ---------- Volume: a 50 mL graduated cylinder ----------
+const SINKERS=[{name:'Marble',v:2},{name:'Small rock',v:7},{name:'Toy dinosaur',v:9},{name:'Big bolt',v:4},{name:'3 marbles',v:6}];
+SINKERS.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.name;$('sink').appendChild(o)});
+let level=0,shown=0,inside=null,phase='read',startLevel=0;
+function newCyl(){level=rnd(14,36);shown=level;inside=null;phase='read';$('vTitle').textContent='Read the cylinder';$('vHelp').textContent='Look at the bottom of the curved water surface (the meniscus). Each small line is 1 mL.';$('vIn').value='';$('vStatus').textContent='How much water is in the cylinder?';$('vStatus').className='status';$('vSub').textContent='';$('drop').disabled=false}
+function drawCyl(){shown+=(level-shown)*.15;if(Math.abs(level-shown)<.01)shown=level;
+ const x0=250,w=100,top=40,bot=390,cap=50,yOf=v=>bot-12-(v/cap)*(bot-12-top-20);
+ let ticks='';for(let v=0;v<=cap;v++){const y=yOf(v),big=v%5===0;ticks+=`<path d="M${x0+w-2} ${y}h${big?-30:-16}" stroke="var(--ink)" stroke-width="${big?2:1.2}"/>`;if(v%5===0&&v)ticks+=`<text x="${x0+w-36}" y="${y+4}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${v}</text>`}
+ const wy=yOf(shown)-4.5; // edges of the curve; the bottom of the meniscus sits exactly on the true level
+ const obj=inside!==null?`<g transform="translate(${x0+w/2} ${bot-16})">${sinkerArt(SINKERS[inside])}</g>`:'';
+ svg.setAttribute('viewBox','150 0 440 420');svg.innerHTML=`<defs><linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".35"/></linearGradient><linearGradient id="wat" x1="0" x2="1"><stop offset="0" stop-color="#3b8fe0"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+ <ellipse cx="${x0+w/2}" cy="${bot+6}" rx="${w*.95}" ry="10" fill="var(--metal-d)" opacity=".5"/>
+ <path d="M${x0} ${wy}q${w/2} 9 ${w} 0V${bot}H${x0}z" fill="url(#wat)" opacity=".8"/>
+ ${obj}
+ <path d="M${x0} ${wy}q${w/2} 9 ${w} 0" fill="none" stroke="#1e40af" stroke-width="2"/>
+ <rect x="${x0}" y="${top}" width="${w}" height="${bot-top}" fill="url(#glass)" stroke="var(--metal-d)" stroke-width="3" rx="4"/>
+ <path d="M${x0-8} ${top}h${w+16}" stroke="var(--metal-d)" stroke-width="4" stroke-linecap="round"/>${ticks}
+ <text x="${x0+w/2}" y="${top-12}" text-anchor="middle" font-size="13" fill="var(--muted)">mL</text>
+ ${lensView(wy,yOf)}`}
+function sinkerArt(s){if(s.name==='Marble')return '<circle cx="0" cy="-8" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>';if(s.name==='3 marbles')return '<circle cx="-12" cy="-8" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="8" cy="-8" r="9" fill="#a78bfa" stroke="#6d28d9" stroke-width="2"/><circle cx="-2" cy="-24" r="9" fill="#f472b6" stroke="#be185d" stroke-width="2"/>';
+ if(s.name==='Small rock')return '<path d="M-26 0l-6-14 12-14 20-4 18 8 6 16-4 8z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>';if(s.name==='Big bolt')return '<rect x="-5" y="-40" width="10" height="40" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><rect x="-14" y="-48" width="28" height="10" rx="2" fill="#6b7280"/>';
+ return '<path d="M-30 0v-16q0-14 16-16h10l6-14 8-2 4 10-6 6v16l14-6 10 4-10 8 4 10z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>'}
+// A magnified side view of the meniscus, so the reading is fair at any screen size.
+function lensView(wy,yOf){const cx=478,cy=170,R=86,base=Math.floor(shown),scale=4.2;let t='';
+ for(let v=base-3;v<=base+4;v++){if(v<0||v>50)continue;const y=cy+(yOf(v)-wy)*scale;t+=`<path d="M${cx-R} ${y}h${v%5===0?70:42}" stroke="var(--ink)" stroke-width="${v%5===0?3:2}"/>`;if(v%5===0)t+=`<text x="${cx-R+76}" y="${y+5}" font-size="16" font-weight="700" fill="var(--ink)">${v}</text>`}
+ return `<defs><clipPath id="lc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><g clip-path="url(#lc)"><rect x="${cx-R}" y="${cy-R}" width="${2*R}" height="${2*R}" fill="var(--panel)"/>
+ <path d="M${cx-R} ${cy}Q${cx} ${cy+9*scale} ${cx+R} ${cy}V${cy+R}H${cx-R}z" fill="#60a5fa" opacity=".75"/><path d="M${cx-R} ${cy}Q${cx} ${cy+9*scale} ${cx+R} ${cy}" stroke="#1e40af" stroke-width="3" fill="none"/>${t}
+ <path d="M${cx-R} ${cy+4.5*scale}H${cx+R}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/></g>
+ <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#f59e0b" stroke-width="5"/><text x="${cx}" y="${cy+R+22}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--muted)">Zoomed in at eye level</text>
+ <text x="${cx}" y="${cy+R+40}" text-anchor="middle" font-size="12" fill="var(--muted)">Read the bottom of the curve</text>`}
+// The meniscus bottom sits exactly at the true level: curve dips 4.5 units, so shift drawing so the dashed line = level.
+$('vCheck').onclick=()=>{const g=+$('vIn').value,st=$('vStatus'),sb=$('vSub');if($('vIn').value===''){st.textContent='Type your reading first.';return}
+ if(phase==='read'){if(g===level){st.className='status good';st.textContent=`Yes! There are ${level} mL of water.`;sb.textContent='Now choose an object and drop it in. What happens to the water level?'}else{st.className='status';st.textContent='Not quite. Try again.';sb.textContent=Math.abs(g-level)<=2?'Close! Count the small lines from the nearest number. Each one is 1 mL.':'Find the nearest numbered line under the water, then count the small lines up to the bottom of the curve.'}}
+ else{const vol=level-startLevel;if(g===level){st.className='status';st.textContent=`Right, the water is now at ${level} mL.`;sb.textContent=`So what is the volume of the ${SINKERS[inside].name.toLowerCase()}? Subtract: ${level} − ${startLevel} = ?`;phase='vol';$('vTitle').textContent='Find the volume of the object';$('vHelp').textContent='New level minus old level.';$('vIn').value=''}
+  else if(phase==='vol'&&g===vol){st.className='status good';st.textContent=`Yes! The ${SINKERS[inside].name.toLowerCase()} has a volume of ${vol} mL.`;sb.textContent='It pushed aside (displaced) exactly its own volume of water. This trick works for any object that sinks, even odd shapes.'}
+  else{st.className='status';st.textContent='Not quite.';sb.textContent=phase==='vol'?`Subtract the starting level (${startLevel} mL) from the new level.`:'Read the new water level first. Look at the bottom of the curve.'}}};
+$('vIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('vCheck').click()});
+$('drop').onclick=()=>{if(inside!==null)return;inside=+$('sink').value;startLevel=level;level+=SINKERS[inside].v;phase='after';$('drop').disabled=true;$('vTitle').textContent='Read the new level';$('vHelp').textContent=`It started at ${startLevel} mL. Where is the bottom of the curve now?`;$('vIn').value='';$('vStatus').className='status';$('vStatus').textContent='The water went up!';$('vSub').textContent='Why? The object takes up space, so it pushes the water out of the way.'};
+$('newV').onclick=newCyl;
+
+// ---------- tabs + loop ----------
+let tab='M';
+function setTab(t){tab=t;$('tabM').setAttribute('aria-selected',String(t==='M'));$('tabV').setAttribute('aria-selected',String(t==='V'));$('sideM').hidden=t!=='M';$('sideV').hidden=t!=='V';svg.setAttribute('aria-label',t==='M'?'A pan balance':'A 50 mL graduated cylinder with a zoomed-in view of the water surface')}
+$('tabM').onclick=()=>setTab('M');$('tabV').onclick=()=>setTab('V');
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=tab==='M'?'V':'M';setTab(t);$('tab'+t).focus()}});
+let lastKey='';function loop(){const k=tab==='M'?`M${total()}${obj.id}${angle.toFixed(2)}`:`V${shown.toFixed(3)}${inside}`;if(k!==lastKey){lastKey=k;tab==='M'?drawBalance():drawCyl()}requestAnimationFrame(loop)}
+setObj('apple');$('obj').value='apple';newCyl();
+if(new URLSearchParams(location.search).get('tool')==='volume')setTab('V');
+loop();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hatchet: Brian's Hope Graph</title>
+<style>
+:root{
+  --ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#f7f9fc;
+  --accent:#2563c5;--warm:#c2410c;--warm-ink:#fff;--warm-soft:#fff3ea;--green:#15803d;--green-soft:#eaf7ef;
+  --grid:#e7edf5;--dot-ring:#fff;
+  --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+  --accent:#7fb0ff;--warm:#fb923c;--warm-ink:#1c0d02;--warm-soft:#2a2120;--green:#4ade80;--green-soft:#11301f;
+  --grid:#1d3050;--dot-ring:#13233a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{height:100%;display:flex;flex-direction:column;padding:12px 16px;gap:10px}
+.top{display:flex;align-items:flex-start;gap:12px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h1 .kick{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);margin-right:6px;vertical-align:2px}
+.sub{margin:3px 0 0;color:var(--muted);font-size:13px}
+.sub b{color:var(--ink)}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.gcard{display:flex;flex-direction:column;min-height:0;padding:10px 12px 8px}
+.gbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.legend{display:flex;gap:12px;flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{width:26px;height:10px}
+.legend .mrp{opacity:.45}
+.legend .mrp.on{opacity:1}
+.primary{min-height:38px;border-radius:10px;border:0;background:var(--warm);color:var(--warm-ink);font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--warm) 60%,#000);white-space:nowrap}
+.primary:hover{filter:brightness(1.06)}
+.primary[aria-pressed="true"]{background:var(--green-soft);color:var(--green);box-shadow:none;border:1px solid var(--green)}
+
+.plot{flex:1;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.plot svg.g{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pt{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;cursor:ns-resize;z-index:3;touch-action:none}
+.pt::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--warm);border:3px solid var(--dot-ring);box-shadow:0 1px 4px rgba(16,38,64,.35),0 0 0 1px var(--warm);transition:transform .12s}
+.pt:hover::after,.pt.sel::after{transform:scale(1.18)}
+.pt.sel::after{box-shadow:0 0 0 5px color-mix(in srgb,var(--warm) 25%,transparent),0 0 0 1px var(--warm)}
+.pt:focus-visible{outline:none}
+.pt:focus-visible::after{box-shadow:0 0 0 3px var(--dot-ring),0 0 0 6px var(--accent)}
+.bub{position:absolute;z-index:4;transform:translate(-50%,-100%);margin-top:-16px;background:var(--ink);color:var(--card);font-size:12px;font-weight:800;padding:2px 7px;border-radius:7px;pointer-events:none;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.bub[hidden]{display:none}
+.xl{position:absolute;bottom:0;white-space:nowrap;transform:translateX(-50%);text-align:center;font-size:11px;line-height:1.15;color:var(--muted);cursor:pointer;padding:3px 1px;border-radius:6px}
+.xl b{display:block;color:var(--ink);font-weight:800}
+.xl.sel{background:var(--warm-soft);color:var(--warm)}
+.xl.sel b{color:var(--warm)}
+.xl .star{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:1px}
+
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tabs{display:none}
+.ev{flex:1;min-height:0;overflow:auto;padding:12px 14px}
+.ev-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ev-top .k{flex:1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warm)}
+.nav{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;cursor:pointer;padding:0}
+.nav:disabled{opacity:.4;cursor:default}
+.nav svg{width:14px;height:14px}
+.ev h2{margin:0 0 8px;font-size:17px;line-height:1.25}
+.meters{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:5px 8px;align-items:center;font-size:12.5px;margin:2px 0}
+.meter{display:contents}
+.meter .lab{color:var(--muted);font-weight:700;white-space:nowrap}
+.meter .bar{height:8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:99px;background:var(--warm)}
+.meter.m .bar i{background:var(--green)}
+.meter .v{flex:none;white-space:nowrap;min-width:20px;font-weight:800;font-size:12px;text-align:right}
+.evbox{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--green-soft);border-left:4px solid var(--green);font-size:13px}
+.evbox b{display:block;color:var(--green);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+.tip{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.ev{display:flex;flex-direction:column}
+.bigq{display:none;margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.bigq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.bigq p{margin:0}
+.ev .spacer{flex:1 0 10px}
+.talk{margin:8px 0 0;font-size:13px;font-weight:700}
+.talk em{color:var(--warm);font-style:normal}
+
+.tp{padding:10px 14px 12px;flex:none}
+.tp-h{display:flex;align-items:baseline;gap:8px}
+.tp h2{margin:0;font-size:15px}
+.hint{margin:2px 0 5px;font-size:12.5px;color:var(--muted)}
+.hint b{color:var(--green)}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px}
+.chip{min-height:30px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:12px;font-weight:800;cursor:pointer;padding:0 2px}
+.chip[aria-pressed="true"]{background:var(--warm);border-color:var(--warm);color:var(--warm-ink)}
+.picked{margin:0 0 6px;font-size:12.5px;font-weight:700;min-height:1.3em}
+.picked span{color:var(--muted);font-weight:600}
+label.ex{display:block;font-size:12.5px;font-weight:800;margin-bottom:3px}
+textarea{width:100%;resize:none;border:1px solid var(--line);border-radius:10px;background:var(--page);padding:7px 9px;font-size:13.5px;line-height:1.3}
+textarea:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:transparent}
+
+@media (max-width:719px){
+  .app{padding:10px 12px;gap:8px}
+  h1{font-size:17px}
+  .sub{font-size:12px}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(190px,1fr) auto;gap:8px}
+  .gcard{padding:8px 8px 6px}
+  .legend{gap:8px;font-size:11px}
+  .legend svg{width:20px}
+  .primary{min-height:34px;font-size:12.5px;padding:5px 10px}
+  .side{gap:0;height:276px;flex:none}
+  .q1{display:none}
+  .evbox b{display:none}
+  .nav{width:28px;height:28px}
+  .ev-top{margin-bottom:2px}
+  .tabs{display:flex;gap:4px;margin-bottom:6px}
+  .tabs button{flex:1;min-height:32px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);border-color:var(--warm);box-shadow:inset 0 -3px 0 var(--warm)}
+  .side .panel{flex:1;min-height:0;min-width:0}
+  .side{min-width:0}
+  .side .panel[hidden]{display:none}
+  .ev,.tp{padding:9px 11px 6px;overflow:auto}
+  .ev h2{font-size:14.5px;margin-bottom:4px}
+  .tp h2{display:none}
+  .chips{grid-template-columns:repeat(10,1fr);gap:3px}
+  .chip{font-size:11.5px;min-height:30px}
+  .chip .w{display:none}
+  .mo{display:none}
+  .meters{grid-template-columns:1fr 1fr;gap:2px 10px;margin:0}
+  .meter{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .meter .lab{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .meter .bar{height:6px;width:100%}
+  .meter .v{text-align:left}
+  .meters .meter:only-child{grid-column:1/3;flex-direction:row;align-items:center;gap:8px}
+  .meters .meter:only-child .bar{flex:1}
+  .ev .spacer{display:none}
+  .evbox{font-size:12.5px;padding:6px 9px;margin-top:6px}
+  .talk{margin-top:6px;font-size:12.5px}
+  .tip{margin-top:6px;font-size:12.5px}
+  .hint{margin:0 0 4px;font-size:12px}
+  .picked{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+  .chips{margin-bottom:4px}
+}
+@media (min-width:720px){
+  .side .panel[hidden]{display:block}
+  .main{grid-template-rows:minmax(0,1fr) auto}
+  .side{display:contents}
+  .gcard{grid-area:1/1}
+  .ev{grid-area:1/2/3/3}
+  .tp{grid-area:2/1;padding:10px 14px 12px}
+  .tp h2{display:inline;font-size:14px;margin-right:6px}
+  .tp-a .hint:first-of-type{display:inline}
+  .tp-a #tpQ{margin-top:4px}
+  .chips{grid-template-columns:repeat(10,1fr);gap:4px}
+  .picked{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:720px){ .bigq{display:block} }
+@media (min-width:960px){
+  .tp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:end}
+  .tp-a .chips{margin-bottom:0}
+}
+@media (min-width:720px) and (max-width:899px){ .main{grid-template-columns:minmax(0,1fr) 280px} }
+@media (min-width:900px){ .main{grid-template-columns:minmax(0,1fr) 320px} }
+@media (max-width:359px){ .sub .long{display:none} h1 .kick{display:none} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="t">
+      <h1><span class="kick">Themes</span>Brian's Hope Graph</h1>
+      <p class="sub"><span class="q1">How full of hope is Brian? </span><b>0</b> = gave up, <b>10</b> = full of hope. Drag each dot<span class="long"> up or down, or focus it and use the arrow keys</span>.</p>
+    </div>
+    <button class="ghost" id="reset" type="button">Start over</button>
+  </header>
+
+  <div class="main">
+    <section class="card gcard" aria-labelledby="gTitle">
+      <h2 id="gTitle" class="vh">Hope graph with 10 story moments</h2>
+      <div class="gbar">
+        <div class="legend" aria-hidden="true">
+          <span><svg viewBox="0 0 26 10"><path d="M1 5h24" stroke="var(--warm)" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="5" r="3.5" fill="var(--warm)"/></svg>You</span>
+          <span class="mrp" id="lgM"><svg viewBox="0 0 26 10"><path d="M1 5h24" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M13 1.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="var(--green)"/></svg>Mr. Polsky</span>
+        </div>
+        <button class="primary" id="cmp" type="button" aria-pressed="false">Compare with the evidence</button>
+      </div>
+      <div class="plot" id="plot">
+        <svg class="g" id="svg" aria-hidden="true" focusable="false"></svg>
+        <div class="bub" id="bub" hidden></div>
+      </div>
+    </section>
+
+    <div class="side">
+      <div class="tabs" role="tablist" aria-label="Panels">
+        <button type="button" role="tab" id="tabEv" aria-controls="ev" aria-selected="true">Evidence</button>
+        <button type="button" role="tab" id="tabTp" aria-controls="tp" aria-selected="false" tabindex="-1">Turning point</button>
+      </div>
+      <section class="card panel ev" id="ev" role="region" aria-label="Story moment" tabindex="-1"></section>
+      <section class="card panel tp" id="tp" aria-labelledby="tpTitle">
+        <div class="tp-a">
+        <h2 id="tpTitle">Turning point</h2>
+        <p class="hint"><b>Hint:</b> A turning point is the moment a character changes for good.</p>
+        <p class="hint" id="tpQ" style="color:var(--ink);font-weight:700">Tap the moment you think is the <span style="white-space:nowrap">biggest turning point.</span></p>
+        <div class="chips" id="chips" role="group" aria-labelledby="tpQ"></div>
+        </div>
+        <div class="tp-b">
+        <p class="picked" id="picked"></p>
+        <label class="ex" for="tpWhy">Explain with evidence</label>
+        <textarea id="tpWhy" rows="2" style="height:52px" placeholder="I think this is the turning point because…"></textarea>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div id="live" class="vh" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- theme ---------- */
+function apply(d){document.documentElement.classList.toggle('dark',!!d);}
+try{
+  var pd=parent.document.documentElement;
+  if(pd===document.documentElement) throw new Error('top');
+  apply(pd.classList.contains('dark'));
+  new MutationObserver(function(){apply(pd.classList.contains('dark'));}).observe(pd,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(mq&&mq.matches);
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(ev.matches);});
+}
+
+/* ---------- data (paraphrased, no quotes from the novel) ---------- */
+var M=[
+ {ch:1,short:'Heart attack',title:'The pilot has a heart attack.',est:2,
+  ev:'Brian is alone in a small plane high above the forest, and the pilot cannot fly anymore. Brian does not know how to fly. He is terrified and can hardly think.'},
+ {ch:3,short:'Crash',title:'Brian survives the crash landing.',est:4,
+  ev:'Brian steers the plane down into a lake. He fights his way out of the sinking plane and drags himself to shore. He is hurt and worn out, but he is alive.'},
+ {ch:5,short:'Positive',title:'He remembers his teacher saying to stay positive. He expects a rescue soon.',est:6,
+  ev:'Brian remembers his English teacher telling the class to stay positive. He feels sure searchers will find him in a day or two.'},
+ {ch:7,short:'Berries',title:'He gets sick from berries, then finds raspberries.',est:4,
+  ev:'Brian eats too many wild cherries and gets very sick. Then he finds sweet raspberries that are safe to eat. He is learning.'},
+ {ch:9,short:'Fire',title:'He makes fire.',est:8,
+  ev:'After many tries, sparks from the hatchet catch and grow into flames. The fire feels like a friend. It keeps him warm and keeps animals away.'},
+ {ch:12,short:'Plane leaves',title:'A search plane flies over and does not see him.',est:1,
+  ev:'Brian waves at a search plane, but it flies away without seeing him. This is his lowest point. He feels no one is coming, and he nearly gives up.'},
+ {ch:13,short:'New Brian',title:'He decides never to give up. He becomes a "new Brian."',est:6,
+  ev:'Brian chooses to keep going. He feels like a new, tougher person. He decides that feeling sorry for himself will not help.'},
+ {ch:15,short:'Foolbird',title:'He hunts and cooks his first foolbird.',est:8,
+  ev:'After lots of misses, Brian finally gets a foolbird and cooks it over his fire. It is the best meal he has had in a long time. He feels proud.'},
+ {ch:16,short:'Tornado',title:'A tornado wrecks his camp, but he sees the plane’s tail.',est:6,
+  ev:'A tornado wrecks his shelter, and he has to start over. But now the plane’s tail sticks up out of the lake. He remembers the survival pack inside.'},
+ {ch:19,short:'Rescue',title:'He gets the survival pack. Then he is rescued.',est:10,
+  ev:'Brian works hard to get the survival pack out of the plane. Soon after, a pilot lands on the lake and comes to take him home.'}
+];
+var N=M.length;
+function word(v){return v===0?'gave up':v<=2?'very low':v<=4?'low':v===5?'in the middle':v<=7?'hopeful':v<=9?'very hopeful':'full of hope';}
+
+var KEY='hatchet-hope-graph-v1';
+var state={vals:M.map(function(){return 5;}),revealed:false,tp:null,tpWhy:''};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(sv&&Array.isArray(sv.vals)&&sv.vals.length===N){state.vals=sv.vals.map(function(v){return Math.max(0,Math.min(10,Math.round(+v||0)));});state.revealed=!!sv.revealed;state.tp=(typeof sv.tp==='number'&&sv.tp>=0&&sv.tp<N)?sv.tp:null;state.tpWhy=String(sv.tpWhy||'');}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+var plot=$('plot'),svg=$('svg'),bub=$('bub'),live=$('live'),evEl=$('ev');
+var narrowMQ=window.matchMedia('(max-width:719px)');
+var sel=0;
+function say(t){live.textContent='';setTimeout(function(){live.textContent=t;},30);}
+
+/* ---------- build handles + labels ---------- */
+var pts=[],xls=[];
+var STAR='<svg class="star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
+M.forEach(function(m,i){
+  var p=document.createElement('div');
+  p.className='pt';p.tabIndex=0;p.setAttribute('role','slider');
+  p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax','10');
+  p.setAttribute('aria-label','Chapter '+m.ch+': '+m.title+' Brian’s hope');
+  p.dataset.i=i;plot.appendChild(p);pts.push(p);
+  var x=document.createElement('div');x.className='xl';x.setAttribute('aria-hidden','true');x.dataset.i=i;plot.appendChild(x);xls.push(x);
+});
+
+/* ---------- geometry ---------- */
+var G={W:0,H:0,x0:0,x1:0,y0:0,y1:0,step:0};
+function layout(){
+  var r=plot.getBoundingClientRect();
+  var narrow=r.width<460;
+  G.W=r.width;G.H=r.height;
+  G.x0=narrow?24:34;G.x1=G.W-6;G.y0=14;
+  G.step=(G.x1-G.x0)/N;G.names=G.step>=62;G.y1=G.H-(G.names?36:24);G.narrow=narrow;
+}
+function X(i){return G.x0+G.step*(i+.5);}
+function Y(v){return G.y1-(G.y1-G.y0)*v/10;}
+
+/* monotone cubic (Fritsch-Carlson) path through points */
+function smooth(P){
+  var n=P.length;if(n<2)return '';
+  var dx=[],dy=[],m=[],t=[];
+  for(var i=0;i<n-1;i++){dx[i]=P[i+1][0]-P[i][0];dy[i]=P[i+1][1]-P[i][1];m[i]=dy[i]/dx[i];}
+  t[0]=m[0];t[n-1]=m[n-2];
+  for(i=1;i<n-1;i++){t[i]=(m[i-1]*m[i]<=0)?0:(m[i-1]+m[i])/2;}
+  for(i=0;i<n-1;i++){
+    if(m[i]===0){t[i]=0;t[i+1]=0;continue;}
+    var a=t[i]/m[i],b=t[i+1]/m[i],h=a*a+b*b;
+    if(h>9){var s=3/Math.sqrt(h);t[i]=s*a*m[i];t[i+1]=s*b*m[i];}
+  }
+  var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(i=0;i<n-1;i++){
+    var h3=dx[i]/3;
+    d+=' C'+(P[i][0]+h3).toFixed(1)+' '+(P[i][1]+t[i]*h3).toFixed(1)+' '+(P[i+1][0]-h3).toFixed(1)+' '+(P[i+1][1]-t[i+1]*h3).toFixed(1)+' '+P[i+1][0].toFixed(1)+' '+P[i+1][1].toFixed(1);
+  }
+  return d;
+}
+
+function draw(){
+  if(!G.W)return;
+  var s='';
+  s+='<defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--warm)" stop-opacity=".34"/><stop offset="1" stop-color="var(--warm)" stop-opacity="0"/></linearGradient>'+
+     '<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".07"/><stop offset=".5" stop-color="var(--green)" stop-opacity="0"/><stop offset="1" stop-color="var(--warm)" stop-opacity=".06"/></linearGradient></defs>';
+  s+='<rect x="'+G.x0+'" y="'+G.y0+'" width="'+(G.x1-G.x0)+'" height="'+(G.y1-G.y0)+'" fill="url(#gBg)" rx="6"/>';
+  // selected column
+  s+='<rect x="'+(X(sel)-G.step/2+1).toFixed(1)+'" y="'+G.y0+'" width="'+(G.step-2).toFixed(1)+'" height="'+(G.y1-G.y0)+'" rx="6" fill="var(--warm)" fill-opacity=".07"/>';
+  // grid
+  for(var v=0;v<=10;v+=G.narrow?5:2){
+    var y=Y(v).toFixed(1);
+    s+='<line x1="'+G.x0+'" x2="'+G.x1+'" y1="'+y+'" y2="'+y+'" stroke="var(--grid)" stroke-width="1"'+(v===0||v===10?'':' stroke-dasharray="3 4"')+'/>';
+    s+='<text x="'+(G.x0-7)+'" y="'+(+y+4)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">'+v+'</text>';
+  }
+  if(!G.narrow){
+    s+='<text x="'+(G.x0+6)+'" y="'+(G.y0+12)+'" font-size="10.5" font-weight="800" fill="var(--green)" letter-spacing=".04em">FULL OF HOPE</text>';
+    s+='<text x="'+(G.x0+6)+'" y="'+(G.y1-5)+'" font-size="10.5" font-weight="800" fill="var(--warm)" letter-spacing=".04em">GAVE UP</text>';
+  }
+  // student area + line
+  var P=state.vals.map(function(v,i){return [X(i),Y(v)];});
+  var d=smooth(P);
+  s+='<path d="'+d+' L'+X(N-1).toFixed(1)+' '+G.y1+' L'+X(0).toFixed(1)+' '+G.y1+' Z" fill="url(#gF)"/>';
+  // Mr P line
+  if(state.revealed){
+    var Q=M.map(function(m,i){return [X(i),Y(m.est)];});
+    s+='<path d="'+smooth(Q)+'" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>';
+    Q.forEach(function(q){s+='<path d="M'+q[0].toFixed(1)+' '+(q[1]-5.5).toFixed(1)+'l5.5 5.5-5.5 5.5-5.5-5.5z" fill="var(--green)" stroke="var(--card)" stroke-width="1.5"/>';});
+  }
+  s+='<path d="'+d+'" fill="none" stroke="var(--warm)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  svg.innerHTML=s;
+
+  // handles
+  var hs=Math.max(22,Math.min(34,G.step));
+  pts.forEach(function(p,i){
+    p.style.left=X(i)+'px';p.style.top=Y(state.vals[i])+'px';
+    p.style.width=p.style.height=hs+'px';p.style.margin=(-hs/2)+'px 0 0 '+(-hs/2)+'px';
+    p.classList.toggle('sel',i===sel);
+  });
+  // labels
+  xls.forEach(function(x,i){
+    x.style.left=X(i)+'px';x.style.width=Math.max(26,G.step-2)+'px';
+    x.innerHTML=G.names?'<b>'+(state.tp===i?STAR:'')+'Ch '+M[i].ch+'</b>'+M[i].short:'<b>'+(state.tp===i?STAR:'')+(G.step>=40?'Ch ':'')+M[i].ch+'</b>';
+    x.classList.toggle('sel',i===sel);
+  });
+  if(G.narrow){xls.forEach(function(x){x.style.bottom='2px';});}
+}
+
+function updateAria(i){
+  var p=pts[i],v=state.vals[i];
+  p.setAttribute('aria-valuenow',v);
+  p.setAttribute('aria-valuetext',v+' out of 10, '+word(v));
+}
+
+/* ---------- evidence card ---------- */
+var CL='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function renderCard(){
+  var m=M[sel],v=state.vals[sel];
+  var h='<div class="ev-top"><span class="k"><span class="mo">Moment '+(sel+1)+' of '+N+' \u00b7 </span>Chapter '+m.ch+'</span>'+
+    '<button type="button" class="nav" id="prv" aria-label="Previous moment"'+(sel===0?' disabled':'')+'>'+CL+'</button>'+
+    '<button type="button" class="nav" id="nxt" aria-label="Next moment"'+(sel===N-1?' disabled':'')+'>'+CR+'</button></div>'+
+    '<h2>'+esc(m.title)+'</h2>'+
+    '<div class="meters"><div class="meter"><span class="lab">You</span><span class="bar"><i style="width:'+(v*10)+'%"></i></span><span class="v">'+v+' \u00b7 '+word(v)+'</span></div>';
+  if(state.revealed){
+    h+='<div class="meter m"><span class="lab">Mr. Polsky</span><span class="bar"><i style="width:'+(m.est*10)+'%"></i></span><span class="v">'+m.est+' \u00b7 '+word(m.est)+'</span></div></div>'+
+       '<p class="evbox"><b>Evidence from the story</b>'+esc(m.ev)+'</p>';
+    var diff=Math.abs(v-m.est);
+    if(diff>=3)h+='<p class="talk"><em>Talk about it:</em> You are '+diff+' apart here. What clues made you pick '+v+'?</p>';
+  }else{
+    h+='</div><p class="tip">Drag the dot for this moment to show how Brian feels. When every dot is set, press <b>Compare with the evidence</b>.</p>';
+  }
+  h+='<div class="spacer"></div><div class="bigq"><b>Big question</b><p>How does Brian change from the start of the book to the end? Point to the part of your line that shows the change.</p></div>';
+  evEl.innerHTML=h;
+  $('prv').addEventListener('click',function(){select(sel-1,true);});
+  $('nxt').addEventListener('click',function(){select(sel+1,true);});
+}
+function select(i,focusPt){
+  if(i<0||i>=N)return;sel=i;draw();renderCard();
+  if(focusPt)pts[i].focus({preventScroll:true});
+}
+
+/* ---------- set value ---------- */
+function setVal(i,v,announce){
+  v=Math.max(0,Math.min(10,Math.round(v)));
+  if(state.vals[i]===v)return false;
+  state.vals[i]=v;save();updateAria(i);
+  if(i!==sel)sel=i;
+  draw();renderCard();
+  if(announce)say('Chapter '+M[i].ch+': '+v+' out of 10, '+word(v)+'.');
+  return true;
+}
+function showBub(i){
+  bub.hidden=false;bub.textContent=state.vals[i]+' · '+word(state.vals[i]);
+  bub.style.left=Math.max(40,Math.min(G.W-40,X(i)))+'px';bub.style.top=Y(state.vals[i])+'px';
+}
+
+/* keyboard */
+pts.forEach(function(p,i){
+  p.addEventListener('focus',function(){if(sel!==i){sel=i;draw();renderCard();}showBub(i);});
+  p.addEventListener('blur',function(){bub.hidden=true;});
+  p.addEventListener('keydown',function(e){
+    var v=state.vals[i],nv=null;
+    switch(e.key){
+      case 'ArrowUp':case 'ArrowRight':nv=v+1;break;
+      case 'ArrowDown':case 'ArrowLeft':nv=v-1;break;
+      case 'PageUp':nv=v+2;break;case 'PageDown':nv=v-2;break;
+      case 'Home':nv=0;break;case 'End':nv=10;break;
+      default:return;
+    }
+    e.preventDefault();
+    setVal(i,nv,true);showBub(i);
+  });
+});
+
+/* pointer: grab a dot, or press anywhere in a column */
+var drag=null;
+function valFromY(cy){var r=plot.getBoundingClientRect();return (G.y1-(cy-r.top))/(G.y1-G.y0)*10;}
+plot.addEventListener('pointerdown',function(e){
+  if(e.button!==0&&e.pointerType==='mouse')return;
+  var r=plot.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  var lbl=e.target.closest('.xl');
+  if(lbl){select(+lbl.dataset.i,false);say('Chapter '+M[sel].ch+': '+M[sel].title);return;}
+  if(x<G.x0-6||y>G.y1+12)return;
+  var i=Math.max(0,Math.min(N-1,Math.floor((x-G.x0)/G.step)));
+  e.preventDefault();
+  drag={i:i,pid:e.pointerId};
+  try{plot.setPointerCapture(e.pointerId);}catch(_){}
+  sel=i;
+  if(!setVal(i,valFromY(e.clientY),false)){draw();renderCard();}
+  pts[i].focus({preventScroll:true});showBub(i);
+});
+plot.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  e.preventDefault();
+  if(setVal(drag.i,valFromY(e.clientY),false))showBub(drag.i);
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  var i=drag.i;drag=null;
+  say('Chapter '+M[i].ch+': '+state.vals[i]+' out of 10, '+word(state.vals[i])+'.');
+}
+plot.addEventListener('pointerup',endDrag);
+plot.addEventListener('pointercancel',endDrag);
+
+/* ---------- compare ---------- */
+function setReveal(on,announce){
+  state.revealed=on;save();
+  $('cmp').setAttribute('aria-pressed',String(on));
+  $('cmp').textContent=on?'Hide Mr. Polsky’s line':'Compare with the evidence';
+  $('lgM').classList.toggle('on',on);
+  draw();renderCard();
+  if(narrowMQ.matches&&on)showTab('ev');
+  if(announce)say(on?'Mr. Polsky’s estimates are showing as a dashed green line. Each moment now shows evidence from the story. Use the arrows on the card to read each one.':'Mr. Polsky’s line is hidden.');
+}
+$('cmp').addEventListener('click',function(){setReveal(!state.revealed,true);});
+
+/* ---------- turning point ---------- */
+var chips=$('chips');
+M.forEach(function(m,i){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;
+  b.textContent=m.ch;
+  b.setAttribute('aria-label','Chapter '+m.ch+': '+m.title);
+  b.addEventListener('click',function(){
+    state.tp=(state.tp===i)?null:i;save();renderTP();draw();
+    say(state.tp===null?'Turning point cleared.':'Turning point: chapter '+m.ch+'. '+m.title+' Now explain with evidence.');
+  });
+  chips.appendChild(b);
+});
+function renderTP(){
+  Array.prototype.forEach.call(chips.children,function(b,i){b.setAttribute('aria-pressed',String(state.tp===i));});
+  $('picked').innerHTML=state.tp===null?'<span>No moment picked yet.</span>':'Ch '+M[state.tp].ch+': <span>'+esc(M[state.tp].title)+'</span>';
+}
+$('tpWhy').value=state.tpWhy;
+$('tpWhy').addEventListener('input',function(){state.tpWhy=this.value;save();});
+
+/* ---------- tabs (narrow) ---------- */
+function showTab(which){
+  var ev=which==='ev';
+  $('tabEv').setAttribute('aria-selected',String(ev));$('tabTp').setAttribute('aria-selected',String(!ev));
+  $('tabEv').tabIndex=ev?0:-1;$('tabTp').tabIndex=ev?-1:0;
+  $('ev').hidden=!ev;$('tp').hidden=ev;
+}
+$('tabEv').addEventListener('click',function(){showTab('ev');});
+$('tabTp').addEventListener('click',function(){showTab('tp');});
+$('tabEv').parentNode.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var to=document.activeElement===$('tabEv')?'tp':'ev';showTab(to);$(to==='ev'?'tabEv':'tabTp').focus();}
+});
+function syncMode(){
+  if(narrowMQ.matches){$('ev').setAttribute('role','tabpanel');$('tp').setAttribute('role','tabpanel');$('ev').setAttribute('aria-labelledby','tabEv');$('tp').setAttribute('aria-labelledby','tabTp');showTab($('tp').hidden?'ev':'tp');}
+  else{$('ev').setAttribute('role','region');$('tp').removeAttribute('role');$('ev').removeAttribute('aria-labelledby');$('tp').setAttribute('aria-labelledby','tpTitle');$('ev').hidden=false;$('tp').hidden=false;}
+}
+narrowMQ.addEventListener('change',syncMode);
+
+/* ---------- reset ---------- */
+$('reset').addEventListener('click',function(){
+  var rb=$('reset');
+  if(!rb.dataset.armed){rb.dataset.armed='1';rb.textContent='Tap again to clear';say('Press Start over again to clear everything.');
+    clearTimeout(rb._t);rb._t=setTimeout(function(){delete rb.dataset.armed;rb.textContent='Start over';},3500);return;}
+  delete rb.dataset.armed;clearTimeout(rb._t);rb.textContent='Start over';
+  state={vals:M.map(function(){return 5;}),revealed:false,tp:null,tpWhy:''};save();
+  $('tpWhy').value='';pts.forEach(function(p,i){updateAria(i);});sel=0;setReveal(false,false);renderTP();say('Started over.');
+});
+
+/* ---------- init ---------- */
+$('tp').hidden=true;
+syncMode();
+pts.forEach(function(p,i){updateAria(i);});
+layout();
+$('cmp').setAttribute('aria-pressed',String(state.revealed));
+$('cmp').textContent=state.revealed?'Hide Mr. Polsky’s line':'Compare with the evidence';
+$('lgM').classList.toggle('on',state.revealed);
+draw();renderCard();renderTP();
+if(window.ResizeObserver){new ResizeObserver(function(){layout();draw();if(!bub.hidden&&document.activeElement&&document.activeElement.classList.contains('pt'))showBub(+document.activeElement.dataset.i);}).observe(plot);}
+else window.addEventListener('resize',function(){layout();draw();});
+})();
+</script>
+</body>
+</html>

@@ -142,9 +142,66 @@
       "path": "science.html",
       "eyebrow": "Grade 5 Science",
       "icon": "flask",
-      "description": "Grade 5 science lessons and investigations.",
-      "intro": "Science is being rebuilt next.",
-      "units": [],
+      "description": "Grade 5 science lessons with hands-on simulations, videos and practice: matter, flight and floating, energy, weather and climate, space, body systems and coding.",
+      "intro": "Zoom in on particles, launch things into the air, track the Moon and look inside your own body. Every unit has hands-on simulations you can't do on paper.",
+      "units": [
+        {
+          "id": "matter",
+          "title": "Matter & Particles",
+          "symbol": "●",
+          "mark": "blue",
+          "status": "building"
+        },
+        {
+          "id": "flight-floating",
+          "title": "Flight & Floating",
+          "symbol": "✈",
+          "mark": "teal",
+          "status": "planned"
+        },
+        {
+          "id": "energy-resources",
+          "title": "Energy Resources",
+          "symbol": "ϟ",
+          "mark": "amber",
+          "status": "planned"
+        },
+        {
+          "id": "weather-climate",
+          "title": "Weather & Climate",
+          "symbol": "☁",
+          "mark": "blue",
+          "status": "planned"
+        },
+        {
+          "id": "sun-moon-sky",
+          "title": "Sun, Moon & Sky",
+          "symbol": "☾",
+          "mark": "violet",
+          "status": "planned"
+        },
+        {
+          "id": "body-systems",
+          "title": "Body & Plant Systems",
+          "symbol": "♥",
+          "mark": "coral",
+          "status": "planned"
+        },
+        {
+          "id": "coding-design",
+          "title": "Coding & Design",
+          "symbol": "⌘",
+          "mark": "teal",
+          "status": "planned"
+        },
+        {
+          "id": "investigations",
+          "title": "Investigating Like a Scientist",
+          "symbol": "⌕",
+          "mark": "amber",
+          "status": "planned"
+        }
+      ],
       "publish": false
     },
     {
@@ -153,9 +210,24 @@
       "path": "languagearts.html",
       "eyebrow": "Grade 5 Language Arts",
       "icon": "book",
-      "description": "Grade 5 reading, writing and grammar.",
-      "intro": "Language Arts is being rebuilt next.",
-      "units": [],
+      "description": "Grade 5 Language Arts: novel studies, reading, writing and grammar. Start with the Hatchet novel study: chapter questions, vocabulary and activities.",
+      "intro": "Read great books, grow your vocabulary, and write stories people want to read. Start with Hatchet, then explore writing and grammar as they are rebuilt.",
+      "units": [
+        {
+          "id": "hatchet",
+          "title": "Hatchet Novel Study",
+          "symbol": "H",
+          "mark": "amber",
+          "status": "building"
+        },
+        {
+          "id": "story-writing",
+          "title": "Story Writing",
+          "symbol": "✎",
+          "mark": "violet",
+          "status": "building"
+        }
+      ],
       "publish": false
     }
   ]
