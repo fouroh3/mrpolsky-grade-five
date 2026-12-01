@@ -98,7 +98,7 @@ def build_lesson(b, subj, unit, i, l):
     ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
-    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l.get('vocab', []))
+    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd, *_ in l.get('vocab', []))
     parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
              + (f'<details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details>' if vocab else '')
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>']
