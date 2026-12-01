@@ -494,3 +494,24 @@ document.querySelectorAll('textarea[data-save]').forEach(box => {
   if (note && box.value) note.textContent = 'Saved on this device';
 });
 })();
+
+/* Meet the people: tap a question, the person answers (imagined conversation built from evidence) */
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
+  let qa = []; try { qa = JSON.parse(card.dataset.meet); } catch { return; }
+  const chat = card.querySelector('.meet-chat'), asks = card.querySelector('.meet-asks');
+  const name = card.querySelector('h3').textContent, asked = new Set();
+  const bubble = (cls, who, text) => { const b = document.createElement('div'); b.className = 'meet-bubble ' + cls;
+    const w = document.createElement('b'); w.textContent = who; const p = document.createElement('p'); p.textContent = text; b.append(w, p); chat.append(b); return b; };
+  const render = () => { asks.replaceChildren(); qa.forEach((x, i) => { if (asked.has(i)) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'meet-ask'; b.textContent = x.q;
+    b.addEventListener('click', () => { asked.add(i); bubble('is-you', 'You', x.q);
+      const reply = bubble('is-them', name, '…'); reply.classList.add('is-typing');
+      setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a; chat.scrollTop = chat.scrollHeight; render();
+        if (asked.size === qa.length) { const d = document.createElement('p'); d.className = 'meet-done'; d.textContent = `You asked ${name} everything. What else would you want to know?`; asks.append(d); } }, reduce ? 0 : 650);
+      chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(x => x.disabled = true); });
+    asks.append(b); }); };
+  render();
+});
+})();

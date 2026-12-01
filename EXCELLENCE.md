@@ -24,6 +24,24 @@ Mr. Polsky's older Grade 6 site, https://gradesix.mrpolsky.com/, is also approve
 
 Old PDFs and printables that are still useful stay linked (they live on GoDaddy; see CONTRIBUTING.md). Mr. Polsky's own material always comes first in Activities & extra help.
 
+## 1b. People, places and less text (Social Studies first, every unit where it fits)
+
+Mr. Polsky (Dec 1 2026): "There is so much text. Social studies is filled with incredible humans. Let's meet them. Talk to them. Explore their worlds, their cultures, their mindsets, maps and buildings."
+
+The test: **a student who reads nothing but the headings, pictures and the things they tap should still learn the big ideas and want to know more.**
+
+| # | Requirement | How to check |
+|---|---|---|
+| P1 | **Text-light.** A Learn It idea is at most ~40 words and sits beside or under a picture, map, diagram, timeline or scene. No two text-only ideas in a row. A lesson's reading (not counting questions) fits on about two phone screens. | Scroll the lesson at 375px: you see something to look at or tap every screen. |
+| P2 | **Meet the people.** Every social studies lesson has at least one real person (or a named, evidence-based typical person, such as a Sumerian scribe or an Inuit hunter) with the shared `meet` component: portrait, role, place and time, "how they saw the world" line, and 3+ tappable questions they answer in the first person. Use real, named people wherever the evidence allows; pick a range of genders, ages, jobs and cultures. | The lesson has a Meet section. Questions are real questions a 10-year-old would ask ("What did you eat?", "Were you scared?"). |
+| P3 | **Honest voices.** Every conversation is labelled as imagined and built from evidence (the component adds the label). Never invent a quotation and present it as real. Cite the source, and have sensitive histories (slavery, residential schools, war) reviewed with extra care and dignity. | Each `meet` person has a `source`. |
+| P4 | **Explorable places and buildings.** Each unit has at least one place a student can walk around or take apart: a hotspot-labelled building cross-section (ziggurat, longhouse, pyramid), a city or camp map with tappable spots, a 360-style scene, a then-and-now slider. Labels are real HTML. | A student taps 6+ hotspots and learns something from each. |
+| P5 | **Cultures and mindsets.** Show what people believed, valued and made: food, clothing, tools, art, music, stories, sayings, a day in their life. A "What mattered to them" element on at least one lesson per unit. | |
+| P6 | **Maps that move.** Real map data, with routes, rivers, borders or regions the student can reveal or build. Not a static picture. | |
+| P7 | **Media first.** Where a good short video, recording, painting, artifact photo (Wikimedia Commons, museum open access, with credit) or audio clip exists, use it ahead of a paragraph. | |
+
+Shared component: add a lesson `meet` list (see `scripts/extras.py: meet`) with `{name, role, where, when, accent?, portrait?, intro, mindset, world[], qa[{q, a}], source}`. It renders between the video and Explore.
+
 ## 1. The feel we are going for
 
 - **A place, not a document.** Each unit hub feels like walking into a museum room or a science centre: a big, beautiful scene at the top, one irresistible thing to play with, then clear doors into the lessons.
