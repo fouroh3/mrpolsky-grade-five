@@ -14,6 +14,8 @@ Last review: Dec 1 2026, 07:40 UTC (before the shared tools in PR #8 and each un
 
 ## New requirement (Daniel, Dec 1 2026)
 Immersive, creative and text-light (EXCELLENCE.md section 1b). People are one option, not a rule: each lesson uses the experience that best fits its topic. Ancient Civilizations and Regions of Canada start at ✗.
+| Grammar and Spelling | ◐ (2 PDFs kept; other old links to confirm) | ✓ | ✓ Fix-It Factory | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (Playwright at 375 and 1366; dark mode via ?dark=1) |
+| Ancient Civilizations | — not on preview yet | | | | | | | | | | | | |
 
 ## Fixes sent
 - **Place Value**: real centrepiece on a dark stage (Place Value Studio), richer hero, larger picture cards, all round-2 fields, parity audit vs old math.html.

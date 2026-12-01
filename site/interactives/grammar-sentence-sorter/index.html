@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sentence Sorter: types, fragments, subjects and joiners</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.deck{display:flex;align-items:center;justify-content:center;min-height:84px}
+.scard{max-width:100%;min-height:72px;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:19px;font-weight:800;line-height:1.3;padding:12px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.scard .end{display:inline-block;min-width:16px;color:var(--accent);font-size:24px}
+.scard.lifted{opacity:.35}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.bins.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bin{--c:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 11px;border-radius:14px;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--card));cursor:pointer;text-align:left;min-height:62px;position:relative;overflow:hidden}
+.bin.over{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,transparent)}
+.bin .nm{font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px}
+.bin .mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c);color:var(--card);font-size:17px;font-weight:900}
+.bin .d{font-size:12px;color:var(--muted)}
+.bin .n{position:absolute;right:10px;bottom:6px;font-size:12px;font-weight:900;color:var(--c)}
+.bin .last{font-size:12px;padding-right:18px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.b-st{--c:var(--noun)}.b-q{--c:var(--adv)}.b-c{--c:var(--verb)}.b-ex{--c:var(--conj)}.b-ok{--c:var(--adj)}.b-fr{--c:var(--prep)}.b-ru{--c:var(--conj)}
+.done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;font-weight:800}
+.done .big{font-size:28px;color:var(--accent)}
+.split{display:flex;flex-wrap:wrap;gap:6px 0;justify-content:center;align-items:center;padding:14px 10px;min-height:96px}
+.sw{font-size:19px;font-weight:800;padding:0 4px;min-height:44px;display:inline-flex;align-items:center}
+.sw.subj{color:var(--noun);border-bottom:4px solid var(--noun)}.sw.pred{color:var(--verb);border-bottom:4px solid var(--verb)}
+.gap{width:22px;min-height:44px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.gap:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.gap:hover:before,.gap:focus-visible:before{background:var(--accent);width:4px;left:9px}
+.gap.cut:before{background:var(--good);width:4px;left:9px}
+.gap:disabled{cursor:default}
+.joins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.joins .btn{font-size:16px}
+.clause{padding:10px 12px;font-size:17px;font-weight:800;text-align:center;line-height:1.5}
+.clause .j{color:var(--accent);border-bottom:3px solid var(--accent)}
+.task{font-weight:800;text-align:center}
+@media (max-width:520px){.scard{font-size:16px;padding:10px 12px;min-height:60px}.bin{padding:7px 8px;min-height:54px}.bins.three{grid-template-columns:1fr}.bin .nm{font-size:13px}.bin .d{font-size:11px}.deck{min-height:64px}.sw{font-size:17px}.joins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Sentence Sorter</span><h1 id="h1">What kind of sentence is it?</h1>
+<p class="sub" id="sub">Drag each sentence into the right box, or tap a box.</p></div><div class="hud" id="hud"></div></div>
+<div class="tabs" role="tablist" aria-label="Game">
+ <button role="tab" id="t-a" aria-controls="p-a">Four types</button>
+ <button role="tab" id="t-b" aria-controls="p-b">Whole or broken?</button>
+ <button role="tab" id="t-c" aria-controls="p-c">Split it</button>
+ <button role="tab" id="t-d" aria-controls="p-d">Join it</button>
+</div>
+<div class="stage">
+ <section class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+  <div class="deck" id="deckA"></div>
+  <div class="bins" id="binsA">
+   <button class="bin b-st" data-k="st"><span class="nm"><span class="mark">.</span>Statement</span><span class="d">tells something</span><span class="n"></span><span class="last"></span></button>
+   <button class="bin b-q" data-k="q"><span class="nm"><span class="mark">?</span>Question</span><span class="d">asks something</span><span class="n"></span><span class="last"></span></button>
+   <button class="bin b-c" data-k="c"><span class="nm"><span class="mark">.</span>Command</span><span class="d">tells someone to do it</span><span class="n"></span><span class="last"></span></button>
+   <button class="bin b-ex" data-k="ex"><span class="nm"><span class="mark">!</span>Exclamation</span><span class="d">shows strong feeling</span><span class="n"></span><span class="last"></span></button>
+  </div>
+  <div class="fb" id="fbA"></div>
+  <div class="row"><button class="btn" data-hear="A">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextA" disabled>Next sentence</button></div>
+ </section>
+ <section class="panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+  <div class="deck" id="deckB"></div>
+  <div class="bins three" id="binsB">
+   <button class="bin b-ok" data-k="ok"><span class="nm"><span class="mark">✓</span>Complete</span><span class="d">who + what happens, one idea</span><span class="n"></span></button>
+   <button class="bin b-fr" data-k="fr"><span class="nm"><span class="mark">…</span>Fragment</span><span class="d">a piece is missing</span><span class="n"></span></button>
+   <button class="bin b-ru" data-k="ru"><span class="nm"><span class="mark">⇉</span>Run-on</span><span class="d">ideas crashed together</span><span class="n"></span></button>
+  </div>
+  <div class="fb" id="fbB"></div>
+  <div class="row"><button class="btn" data-hear="B">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextB" disabled>Next</button></div>
+ </section>
+ <section class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden>
+  <p class="task" id="taskC">Tap the line between the subject (who or what) and the predicate (what it does).</p>
+  <div class="card split" id="splitC"></div>
+  <div class="fb" id="fbC"></div>
+  <div class="row"><button class="btn" data-hear="C">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextC" disabled>Next</button></div>
+ </section>
+ <section class="panel" id="p-d" role="tabpanel" aria-labelledby="t-d" hidden>
+  <p class="task" id="taskD"></p>
+  <div class="card clause" id="clauseD"></div>
+  <div class="joins" id="joinsD"></div>
+  <div class="fb" id="fbD"></div>
+  <div class="row"><button class="btn" data-hear="D">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextD" disabled>Next</button></div>
+ </section>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+const sc=Score($('#hud'));
+const HEAD={a:['What kind of sentence is it?','Drag each sentence into the right box, or tap a box.'],b:['Is it a whole sentence?','Sort: complete, fragment (missing a piece) or run-on (too many ideas).'],c:['Find the split','Every sentence has a subject and a predicate.'],d:['Join two ideas','Compound = equal halves. Complex = one half depends on the other.']};
+function setHead(k){$('#h1').textContent=HEAD[k][0];$('#sub').textContent=HEAD[k][1]}
+let lastSay='';
+$$('[data-hear]').forEach(b=>b.addEventListener('click',()=>say(lastSay)));
+/* generic bin sorter */
+function sorter(o){
+ let order=shuffle(o.items),i=0,tried=false,sorted=false,counts={},first=0,cur;
+ const deck=$(o.deck),fbEl=$(o.fb),nextB=$(o.next);
+ function show(){tried=false;sorted=false;nextB.disabled=true;
+  if(i>=order.length){deck.innerHTML=`<div class="done"><span class="big">${first} / ${order.length}</span><span>right on the first try</span><button class="btn" id="again${o.id}">Sort again</button></div>`;
+   $('#again'+o.id).addEventListener('click',()=>{order=shuffle(o.items);i=0;first=0;counts={};$$(o.bins+' .n,'+o.bins+' .last').forEach(e=>e.textContent='');show()});
+   fb(fbEl,'good',o.endMsg);return}
+  cur=order[i];lastSay=cur.s;
+  deck.innerHTML=`<div class="scard" id="card${o.id}" tabindex="0" role="button" aria-label="Sentence: ${esc(cur.s)}. Choose a box below."><span>${esc(cur.s)}</span>${o.mark?'<span class="end" aria-hidden="true">▢</span>':''}</div>`;
+  draggable($('#card'+o.id),{targets:o.bins+' .bin',onDrop:b=>choose(b.dataset.k),onTap:()=>{fb(fbEl,'','Now tap the box where this belongs.');$(o.bins+' .bin').focus()}});
+  fb(fbEl,'',o.prompt)}
+ function choose(k){if(sorted||i>=order.length)return;const card=$('#card'+o.id);
+  if(k===cur.k){sorted=true;sc.right(tried?3:10);if(!tried)first++;counts[k]=(counts[k]||0)+1;const b=$(`${o.bins} .bin[data-k="${k}"]`);b.querySelector('.n').textContent=counts[k];const l=b.querySelector('.last');if(l)l.textContent=cur.s+(cur.m||'');anim(b,'pop');
+   if(o.mark){const e=card.querySelector('.end');e.textContent=cur.m;e.removeAttribute('aria-hidden')}
+   fb(fbEl,'good',o.good(cur,k));say(cur.s+(cur.m||''));nextB.disabled=false;nextB.focus()}
+  else{tried=true;sc.wrong();anim(card,'shake');fb(fbEl,'bad',(cur.w&&cur.w[k])||o.gen[cur.k]+' Try another box.')}}
+ $$(o.bins+' .bin').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.k)));
+ nextB.addEventListener('click',()=>{i++;show();const c=$('#card'+o.id);c&&c.focus()});
+ show();
+}
+/* ---- A: four types ---- */
+const NAMES={st:'statement',q:'question',c:'command',ex:'exclamation'};
+sorter({id:'A',deck:'#deckA',bins:'#binsA',fb:'#fbA',next:'#nextA',mark:1,
+ prompt:'Read the sentence. Does it tell, ask, command or show strong feeling?',
+ endMsg:'You sorted every sentence. The end mark tells the reader how to say it.',
+ gen:{st:'A statement just tells a fact or an idea.',q:'A question asks something and wants an answer.',c:'A command tells someone to do something. The “you” is hidden: (You) put on your mittens.',ex:'An exclamation shows a strong feeling, like surprise, joy or fear.'},
+ good:(c,k)=>`It is ${aOrAn(NAMES[k])} <b>${NAMES[k]}</b>, so it ends with <b>${c.m==='.'?'a period':c.m==='?'?'a question mark':'an exclamation mark'}</b>.`+(k==='c'?' A very strong command, like “Watch out!”, can end with an exclamation mark.':''),
+ items:[
+ {s:'Canada has ten provinces and three territories',k:'st',m:'.'},
+ {s:'Did the Oilers win last night',k:'q',m:'?'},
+ {s:'Put on your mittens before recess',k:'c',m:'.',w:{st:'It sounds like it tells something, but it really tells someone to do something. Who should put on mittens? You!'}},
+ {s:'Wow, that moose is enormous',k:'ex',m:'!',w:{st:'“Wow” is a clue. This shows surprise, so it is more than a plain statement.'}},
+ {s:'I wonder why the sky is blue',k:'st',m:'.',w:{q:'It talks about a question, but it does not ask one. It tells what someone wonders, so it ends with a period.'}},
+ {s:'How tall is the Calgary Tower',k:'q',m:'?',w:{ex:'“How” can start an exclamation, but here it asks for an answer: how many metres?'}},
+ {s:'Please pass the maple syrup',k:'c',m:'.',w:{st:'“Please” is a polite clue. It asks someone to do something, so it is a command.',q:'It is polite, but it does not ask a question. It tells someone what to do.'}},
+ {s:'What a huge snowstorm that was',k:'ex',m:'!',w:{q:'It starts with “What”, but it is not asking anything. It shows amazement.'}},
+ {s:'Tell me where you found the fossil',k:'c',m:'.',w:{q:'It has the word “where”, but it tells someone to do something: tell me! That makes it a command.'}},
+ {s:'The Rocky Mountains are in western Alberta',k:'st',m:'.'},
+ {s:'Are you coming to the hockey game on Saturday',k:'q',m:'?'},
+ {s:'Hooray, it’s a snow day',k:'ex',m:'!'}]});
+/* ---- B: whole or broken ---- */
+const WB={ok:'complete sentence',fr:'fragment',ru:'run-on'};
+sorter({id:'B',deck:'#deckB',bins:'#binsB',fb:'#fbB',next:'#nextB',
+ prompt:'Does it have a subject, a predicate and ONE finished idea?',
+ endMsg:'Great checking! A real sentence has a subject, a predicate and one finished idea.',
+ gen:{ok:'Check: is there a subject (who) and a predicate (what they do), with one finished idea?',fr:'A fragment is missing a piece, like the subject, the verb or the rest of the idea.',ru:'A run-on pushes two ideas together without the right joiner or punctuation.'},
+ good:(c,k)=>`It is ${aOrAn(WB[k])} <b>${WB[k]}</b>. ${c.why}${c.fix?' <br>Fix: <i>'+esc(c.fix)+'</i>':''}`,
+ items:[
+ {s:'The goalie blocked the shot.',k:'ok',why:'Subject: the goalie. Predicate: blocked the shot. One finished idea.'},
+ {s:'After the storm, we cleaned the yard.',k:'ok',why:'It starts with a clue phrase, but “we cleaned the yard” finishes the idea.',w:{fr:'It begins with “After the storm”, but the second half has a subject (we) and a verb (cleaned). It is whole.'}},
+ {s:'Running down the hill.',k:'fr',why:'Who is running? There is no subject and no full verb.',fix:'Maya was running down the hill.'},
+ {s:'Because it started to snow.',k:'fr',why:'“Because” makes you wait for the rest. It leaves the idea unfinished.',fix:'Because it started to snow, we stayed inside.',w:{ok:'It has a subject (it) and a verb (started), but “Because” leaves us hanging. What happened because of the snow?'}},
+ {s:'The tall girl with the red backpack.',k:'fr',why:'We know who, but not what she did. The predicate is missing.',fix:'The tall girl with the red backpack waved.'},
+ {s:'Under the bridge by the river.',k:'fr',why:'It tells where, but there is no subject or verb.',fix:'A troll lives under the bridge by the river.'},
+ {s:'I love hockey my brother loves soccer.',k:'ru',why:'Two complete ideas are stuck together with no joiner.',fix:'I love hockey, but my brother loves soccer.',w:{ok:'It has two subjects and two verbs. Two full ideas are jammed together, so it is a run-on.'}},
+ {s:'We went to the lake it was cold we swam anyway.',k:'ru',why:'Three ideas are running into each other.',fix:'We went to the lake. It was cold, but we swam anyway.'},
+ {s:'The bus was late, we waited in the cold.',k:'ru',why:'A comma alone cannot join two full sentences. This mistake is called a comma splice.',fix:'The bus was late, so we waited in the cold.',w:{ok:'There are two full ideas joined by only a comma. A comma alone is too weak a joiner.'}},
+ {s:'My cousin plays the drums, and she is really loud.',k:'ok',why:'Two ideas joined correctly with a comma AND the joiner “and”.',w:{ru:'It has two ideas, but they are joined properly: a comma plus the word “and”.'}}]});
+/* ---- C: split it ---- */
+const SP=[
+ ['The tiny puppy','chased the red ball.','Who chased the ball? The tiny puppy. That is the subject.'],
+ ['Mia and her cousin','built a snow fort.','Who built it? Mia and her cousin. Both are the subject together.'],
+ ['My favourite hockey team','won the championship.','Ask “who won?” The whole group of words, My favourite hockey team, is the subject.'],
+ ['The cold wind','howled all night.','What howled? The cold wind. “Howled all night” says what it did.'],
+ ['Grandpa','makes the best bannock.','Who makes it? Grandpa. A subject can be one word.'],
+ ['Three hungry bears','crossed the river.','Who crossed? Three hungry bears. Adjectives that describe the noun stay in the subject.'],
+ ['The librarian with the purple scarf','smiled at us.','Who smiled? The librarian with the purple scarf. The describing phrase belongs to the subject.'],
+ ['Our class','visited the museum on Friday.','Who visited? Our class. The rest tells what they did, when and where.']];
+let spo=shuffle(SP),si=0,splitDone=false,spTried=false;
+function showC(){splitDone=false;spTried=false;const [a,b]=spo[si%spo.length];const w=(a+' '+b).split(' '),n=a.split(' ').length;lastSay=a+' '+b;
+ $('#splitC').innerHTML=w.map((x,k)=>`<span class="sw" data-k="${k}">${esc(x)}</span>`+(k<w.length-1?`<button class="gap" data-g="${k+1}" aria-label="Split after ${esc(x)}"></button>`:'')).join('');
+ $$('#splitC .gap').forEach(g=>g.addEventListener('click',()=>{if(splitDone)return;const at=+g.dataset.g;
+  if(at===n){splitDone=true;sc.right(spTried?3:10);$$('#splitC .sw').forEach((s,k)=>s.classList.add(k<n?'subj':'pred'));$$('#splitC .gap').forEach(x=>x.disabled=true);g.classList.add('cut');
+   fb($('#fbC'),'good',`<span style="color:var(--noun);font-weight:800">Subject:</span> ${esc(a)} · <span style="color:var(--verb);font-weight:800">Predicate:</span> ${esc(b)}<br>${esc(spo[si%spo.length][2])}`);$('#nextC').disabled=false;$('#nextC').focus();say(lastSay)}
+  else{spTried=true;sc.wrong();anim($('#splitC'),'shake');fb($('#fbC'),'bad',at<n?'That cuts the subject in half. Ask: <b>who or what</b> is the sentence about? Keep that whole group together.':'The subject is bigger than that, or the cut is too late. The predicate starts at the verb (what the subject does).')}}));
+ $('#nextC').disabled=true;fb($('#fbC'),'','Ask: who or what is this about? The split comes right after that part.')}
+$('#nextC').addEventListener('click',()=>{si++;showC()});
+/* ---- D: join it ---- */
+const JD=[
+ {a:'We stayed inside',b:'it was snowing hard',j:[['and','compound'],['but','compound'],['because','complex'],['so','compound']],bad:{but:'“But” shows a surprise, and staying in is not a surprise when it snows.',so:'“So” shows a result. Snowing is the reason we stayed in, not the result.'}},
+ {a:'Leo wanted to swim',b:'the lake was freezing',j:[['and','compound'],['but','compound'],['because','complex'],['although','complex']],bad:{and:'“And” adds an idea, but here the second idea is a problem. It does not fit well.',because:'“Because” makes the freezing lake the reason he wanted to swim. That is silly!'}},
+ {a:'I packed an extra jacket',b:'the night might be cold',j:[['and','compound'],['but','compound'],['because','complex'],['unless','complex']],bad:{but:'“But” shows a contrast. Packing a jacket for the cold is not a contrast.',unless:'“Unless” would mean “except if”. It does not make sense here.'}},
+ {a:'Zoe studied all week',b:'she still felt nervous',j:[['and','compound'],['but','compound'],['because','complex'],['although','complex']],bad:{because:'Studying does not cause nervousness, so “because” makes a silly reason.'}},
+ {a:'The bears stayed away',b:'we made lots of noise',j:[['and','compound'],['because','complex'],['but','compound'],['when','complex']],bad:{but:'“But” would signal a surprise. Making noise is the reason, not a surprise.',when:'It would say the bears stayed away at the time we made noise. “Because” fits better.'}}];
+const KIND={compound:'compound',complex:'complex'};
+let jo=shuffle(JD),ji=0,jdone=false,jtried=false,jtarget='compound';
+function showD(){jdone=false;jtried=false;const it=jo[ji%jo.length];jtarget=ji%2===0?'compound':'complex';
+ $('#taskD').innerHTML=`Make a <b>${jtarget}</b> sentence ${jtarget==='compound'?'(two equal halves joined by a comma + and, but or so)':'(one half starts with a joiner like because or although and cannot stand alone)'}.`;
+ $('#clauseD').innerHTML=`${esc(it.a)}. <span class="j">___</span> ${esc(it.b)}.`;
+ $('#joinsD').innerHTML=shuffle(it.j).map(x=>`<button class="btn" data-j="${x[0]}" data-t="${x[1]}">${x[0]}</button>`).join('');
+ $$('#joinsD .btn').forEach(b=>b.addEventListener('click',()=>joinPick(b,it)));
+ $('#nextD').disabled=true;fb($('#fbD'),'','Pick a joiner. Does it make sense, and is it the right kind?');lastSay=it.a+'. '+it.b+'.'}
+function joinPick(b,it){if(jdone)return;const w=b.dataset.j,t=b.dataset.t;
+ const comp=t==='compound';const text=comp?`${it.a}, ${w} ${it.b}.`:`${it.a} ${w} ${it.b}.`;
+ const mk=(c)=>`<i>${esc(text)}</i><br>`;
+ if(it.bad[w]){jtried=true;sc.wrong();anim(b,'shake');fb($('#fbD'),'bad',mk()+it.bad[w]+' Try another joiner.');return}
+ if(t!==jtarget){jtried=true;sc.wrong();anim(b,'shake');fb($('#fbD'),'bad',mk()+`That works, but it makes a <b>${t}</b> sentence. ${comp?'Compound: two full sentences joined by a comma and and/but/so.':'Complex: “'+w+'” starts a part that cannot stand alone.'} We wanted ${jtarget}.`);return}
+ jdone=true;sc.right(jtried?3:10);$$('#joinsD .btn').forEach(x=>x.disabled=true);
+ $('#clauseD').innerHTML=`${esc(it.a)}${comp?',':''} <span class="j">${w}</span> ${esc(it.b)}.`;
+ fb($('#fbD'),'good',jtarget==='compound'?`Compound: both halves could be sentences alone, joined by a comma and “${w}”.`:`Complex: “${w} ${esc(it.b)}” cannot stand alone. It depends on the first part.`);say(text);$('#nextD').disabled=false;$('#nextD').focus()}
+$('#nextD').addEventListener('click',()=>{ji++;showD()});
+showC();showD();
+setupTabs();
+$$('.tabs [role=tab]').forEach((t,k)=>t.addEventListener('click',()=>setHead('abcd'[k])));
+setHead('abcd'[Math.max(0,Math.min(3,+(new URLSearchParams(location.search).get('tab')||0)))]);
+
+</script>
+</body>
+</html>
