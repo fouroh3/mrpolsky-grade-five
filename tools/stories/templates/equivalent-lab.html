@@ -1,0 +1,29 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Equivalent Fractions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.fb{display:flex;height:34px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0;background:var(--paper)}.fb i{flex:1;border-right:1.5px solid var(--ink);cursor:pointer}.fb i:last-child{border-right:0}.fb i.on{background:var(--c,#1464ed)}
+.fr{display:inline-grid;text-align:center;font:800 22px/1.05 Manrope,sans-serif;vertical-align:middle}.fr b{border-bottom:3px solid currentColor;padding:0 4px}.fr span{padding:0 4px}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.nl{position:relative;height:36px;margin:12px 8px 20px}.nl:before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;background:var(--ink);border-radius:2px}.nl u{position:absolute;top:8px;width:2px;height:20px;background:var(--ink);text-decoration:none}.nl em{position:absolute;top:26px;font:700 11px "DM Sans";transform:translateX(-50%);font-style:normal}.nl s{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--c,#dc2626);transform:translateX(-8px);text-decoration:none;border:2px solid #fff}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 18px "DM Sans"}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:64px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+</style></head><body><div class="app">
+<div class="top"><h1>Same size, different names</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Fill the gap</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;function fr(n,d){return "<span class=\"fr\"><b>"+n+"</b><span>"+d+"</span></span>"}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bar(n,d,c,click){var h="<div class=\"fb\" style=\"--c:"+c+"\">";for(var i=0;i<d;i++)h+="<i data-i=\""+i+"\" class=\""+(i<n?"on":"")+"\"></i>";return h+"</div>"}
+var mode=1,B=[[1,2],[2,3],[3,4],[2,5],[3,5],[1,4]],bi=1,k=2,Q;
+function explore(){var b=B[bi],n=b[0],d=b[1];$('pane').innerHTML='<p style="margin:0">Cut every part into the same number of smaller parts. The shaded amount stays the same.</p><div class="row"><label>Start with <select class="sel" id="sb">'+B.map(function(x,i){return '<option value="'+i+'"'+(i===bi?' selected':'')+'>'+x[0]+'/'+x[1]+'</option>'}).join('')+'</select></label><label>Cut each part into <select class="sel" id="sk">'+[1,2,3,4,5,6].map(function(x){return '<option'+(x===k?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label></div>'+bar(n,d,'#1464ed')+bar(n*k,d*k,'#0f766e')+'<div style="margin:8px 0">'+fr(n,d)+' = '+fr(n+' × '+k,d+' × '+k)+' = '+fr(n*k,d*k)+'</div><p class="note">Multiply the top and the bottom by the same number. The fraction names a new size of pieces, not a new amount.</p>';
+ $('sb').onchange=function(){bi=+$('sb').value;explore()};$('sk').onchange=function(){k=+$('sk').value;explore()}}
+function gap(){var b=B[rnd(0,B.length-1)],m=rnd(2,5),miss=rnd(0,1);Q={n:b[0],d:b[1],m:m,miss:miss};var tn=b[0]*m,td=b[1]*m;$('pane').innerHTML='<div class="q">Find the missing number.</div><div style="margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+fr(b[0],b[1])+' = '+(miss?fr(tn,'<input class="in" id="a" inputmode="numeric" aria-label="missing denominator">'):fr('<input class="in" id="a" inputmode="numeric" aria-label="missing numerator">',td))+'</div>'+bar(b[0],b[1],'#1464ed')+'<div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div><p id="f" role="status"></p>';
+ $('ck').onclick=function(){var v=+$('a').value,ok=v===(miss?td:tn);$('f').innerHTML=ok?'<b>Yes!</b> You multiply by '+m+' on the top and on the bottom: '+fr(b[0]+' × '+m,b[1]+' × '+m)+' = '+fr(tn,td)+'.':'Look at the two numbers you can see: '+(miss?tn+' ÷ '+b[0]:td+' ÷ '+b[1])+' tells you what the fraction was multiplied by.'};$('nx').onclick=gap}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?explore():gap()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};explore();
+})();
+</script></body></html>
