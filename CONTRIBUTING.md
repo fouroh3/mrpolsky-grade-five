@@ -6,6 +6,12 @@ Several build threads work on this repo at once. This page is the shared contrac
 
 - `claude/grade5-base` is the integration branch. It holds the shell, design system, shared components and the Regions of Canada unit.
 - Branch from it, work on your own branch, and open your PR **into `claude/grade5-base`**, not `main`.
+- **Ship to the preview often.** Mr. Polsky watches https://fouroh3.github.io/mrpolsky-grade-five/, which rebuilds from `claude/grade5-base` about 2 minutes after every push. Whenever your branch is in a good state, merge your own PR into `claude/grade5-base` (`gh api -X PUT repos/fouroh3/mrpolsky-grade-five/pulls/<n>/merge -f merge_method=merge`), then start a new PR for your next round. Your branch must first:
+  - build cleanly with `python3 scripts/build.py`
+  - pass a Playwright check of your pages at 375 and 1366px: no JS errors and no sideways scroll
+  - leave other units' pages unbroken
+
+  Before merging, pull `claude/grade5-base` into your branch and resolve any conflicts there.
 - Nobody merges into `main`. Merging to `main` is reserved for Mr. Polsky's explicit approval, and nothing reaches the live GoDaddy site without it.
 
 ## Build
@@ -33,6 +39,13 @@ python3 -m http.server -d dist 8000   # look at it
 
 Anything in `site/` is copied to `dist/` as-is. Keep your own files inside your own unit folders so threads do not collide. If you must change a shared file (`build.py`, `unit_pages.py`, `grade5.css/js`), keep the change small and say so in your PR.
 
+## Publishing (when Mr. Polsky approves a launch)
+
+- Upload only the files listed in `dist/publish-manifest.json`.
+- Never delete files on the server that are outside the manifest. About 150 old PDFs and images live only on GoDaddy, and the new pages link to them.
+- `dist/.htaccess` is generated from `content/redirects.json`. It writes a redirect only once its target page is published.
+- Files on the "review" rows of `content/old-site/inventory.csv` are not linked until Mr. Polsky decides. That includes the scanned Voices of Canada chapters and the Apple and LEGO documents.
+
 ## URLs
 
 - An old page that already exists on gradefive.mrpolsky.com keeps its exact old URL (the old-URL inventory thread owns that map).
@@ -56,7 +69,7 @@ Lesson fields (every section except Learn It is optional and appears only if pre
 7. `connections{real_world, think?}`: **Connections**
 8. `activities[{type, provider, title, url, desc}]`: **Activities & extra help** (all non-video resources go here)
 
-Also: `path, title, intro, description, teaches`.
+Also: `path, title, intro, description, teaches`, and optional `seo_title` (hub or lesson) for the browser/search title. Lead it with the topic name searchers type, for example "The Interior Plains of Canada: Land, Climate and Resources".
 
 ## House rules
 
