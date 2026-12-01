@@ -860,3 +860,14 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .video-section .video-after .read-btn,.video-section .video-after .read-btn-mini,.video-section .video-after .read-btn-small{color:#1d5bc4}
 .dark .video-section .video-after .read-btn,.dark .video-section .video-after .read-btn-small{color:#9dc7ff}
 .home-subject{gap:var(--sp-2)}.home-subject small{margin-top:0}
+
+/* Learn It: when an idea has a picture, text and picture sit side by side and swap sides down the page */
+@media(min-width:1151px){
+ .idea>div:has(>.idea-visual){display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);column-gap:var(--sp-5);align-items:start}
+ .idea>div:has(>.idea-visual)>:not(.idea-visual){grid-column:1}
+ .idea>div:has(>.idea-visual)>.idea-visual{grid-column:2;grid-row:1/span 6;margin:0;align-self:center}
+ .idea:nth-of-type(even)>div:has(>.idea-visual){grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+ .idea:nth-of-type(even)>div:has(>.idea-visual)>:not(.idea-visual){grid-column:2}
+ .idea:nth-of-type(even)>div:has(>.idea-visual)>.idea-visual{grid-column:1}
+}
+.rx-open{white-space:normal}.rx-card .rx-open{display:flex;width:100%;justify-content:space-between}
