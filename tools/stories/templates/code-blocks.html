@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Robot Coding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(100px,1fr) minmax(0,max-content)}
+.stage{min-height:0;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px}
+.stage svg{max-width:100%;max-height:100%}
+.prog{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;padding:4px;border:2px dashed var(--line);border-radius:10px;margin:4px 0}
+.blk{min-height:40px;min-width:40px;padding:4px 10px;border-radius:10px;border:0;font-weight:800;color:#fff;font-size:15px}
+.blk.f{background:#1464ed}.blk.l{background:#b45309}.blk.r{background:#0f766e}.blk.rep{background:#7c3aed}
+html.dark .blk{color:#0d192b}html.dark .blk.f{background:#7fb0ff}html.dark .blk.l{background:#fbbf24}html.dark .blk.r{background:#5eead4}html.dark .blk.rep{background:#c4b5fd}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.cell{fill:var(--soft);stroke:var(--line)}.wall{fill:var(--ink);opacity:.8}
+.sel{display:flex;gap:6px;flex-wrap:wrap}.sel .btn{min-height:40px;padding:4px 10px}
+</style></head><body><div class="app">
+<div class="top"><h1>Program the robot</h1><p class="hint" id="goal"></p></div>
+<div class="stage"><svg id="g" viewBox="0 0 300 300" role="img" aria-label="Grid with a robot and a star"></svg></div>
+<div class="panel"><div class="sel" id="lv"></div>
+<div class="prog" id="prog" aria-label="Your program"></div>
+<div class="pal"><button class="blk f" data-b="F">▲ Forward</button><button class="blk l" data-b="L">↶ Turn left</button><button class="blk r" data-b="R">↷ Turn right</button><button class="blk rep" data-b="X">Repeat ×3 ↓</button></div>
+<div class="row" style="margin-top:6px"><button class="btn pri" id="run">▶ Run</button><button class="btn" id="undo">Undo</button><button class="btn" id="clr">Clear</button></div><p id="msg" class="note" role="status"></p></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;var N=5;
+// level: start {x,y,d}, star, walls, par, hint, preset (for debug)
+var LV=[
+{n:'1',goal:'Reach the star.',s:[0,4,1],t:[3,4],w:[],tip:'Forward moves one square.',p:[]},
+{n:'2',goal:'Turn the corner to the star.',s:[0,4,1],t:[3,1],w:[],tip:'Go forward, turn left, go forward.',p:[]},
+{n:'3',goal:'Use Repeat to move 3 squares.',s:[0,4,1],t:[3,4],w:[],tip:'Repeat ×3 repeats the NEXT block three times.',p:[]},
+{n:'4',goal:'Walk around the wall.',s:[0,4,1],t:[4,4],w:[[2,4]],tip:'Go up, across, and back down.',p:[]},
+{n:'Fix it',goal:'This program has a bug. Fix it so the robot reaches the star.',s:[0,4,1],t:[3,1],w:[],tip:'The robot turned the wrong way. Find the bug.',p:['F','F','F','R','F','F','F'],dbg:1}];
+var cur=0,prog=[],run=null,DX=[0,1,0,-1],DY=[-1,0,1,0]; // d: 0 up,1 right,2 down,3 left
+function lv(){return LV[cur]}
+function reset(){prog=(lv().p||[]).slice();draw(lv().s);list();$('goal').textContent=lv().goal;$('msg').textContent=lv().tip}
+function list(){$('prog').innerHTML=prog.map(function(b,i){return '<button class="blk '+({F:'f',L:'l',R:'r',X:'rep'}[b])+'" data-i="'+i+'" aria-label="Remove block">'+({F:'▲',L:'↶',R:'↷',X:'×3'}[b])+'</button>'}).join('')||'<span class="note">Tap blocks below to build your program.</span>';
+ $('prog').querySelectorAll('button').forEach(function(b){b.onclick=function(){prog.splice(+b.dataset.i,1);list()}})}
+function draw(st){var c=300/N,h='';for(var y=0;y<N;y++)for(var x=0;x<N;x++)h+='<rect class="cell" x="'+x*c+'" y="'+y*c+'" width="'+c+'" height="'+c+'" rx="6"/>';
+ lv().w.forEach(function(w){h+='<rect class="wall" x="'+(w[0]*c+4)+'" y="'+(w[1]*c+4)+'" width="'+(c-8)+'" height="'+(c-8)+'" rx="8"/>'});
+ var t=lv().t;h+='<text x="'+(t[0]*c+c/2)+'" y="'+(t[1]*c+c/2+12)+'" font-size="38" text-anchor="middle" fill="#f59e0b">★</text>';
+ h+='<g transform="translate('+(st[0]*c+c/2)+' '+(st[1]*c+c/2)+') rotate('+(st[2]*90)+')"><rect x="-17" y="-17" width="34" height="34" rx="8" fill="#1464ed"/><path d="M0 -14l9 11h-18z" fill="#fff"/><circle cx="-7" cy="5" r="3" fill="#fff"/><circle cx="7" cy="5" r="3" fill="#fff"/></g>';$('g').innerHTML=h}
+function expand(){var o=[];for(var i=0;i<prog.length;i++){if(prog[i]==='X'){var nx=prog[i+1];if(nx&&nx!=='X'){o.push(nx,nx,nx);i++}}else o.push(prog[i])}return o}
+$('run').onclick=function(){if(run)return;var steps=expand(),s=lv().s.slice(),i=0,L=lv();draw(s);$('msg').textContent='';
+ run=setInterval(function(){if(i>=steps.length){clearInterval(run);run=null;var win=s[0]===L.t[0]&&s[1]===L.t[1];$('msg').textContent=win?'You did it! '+steps.length+' steps run.'+(prog.length<steps.length?' Repeat saved you '+(steps.length-prog.length)+' blocks.':''):'Not at the star yet. The robot ended at square '+(s[0]+1)+', '+(s[1]+1)+'. Look at your program and try again.';return}
+  var b=steps[i++];if(b==='L')s[2]=(s[2]+3)%4;else if(b==='R')s[2]=(s[2]+1)%4;else{var nx=s[0]+DX[s[2]],ny=s[1]+DY[s[2]];var wall=L.w.some(function(w){return w[0]===nx&&w[1]===ny});if(nx<0||ny<0||nx>=N||ny>=N||wall){clearInterval(run);run=null;$('msg').textContent='Bump! The robot hit a wall or the edge. Change your program.';return}s[0]=nx;s[1]=ny}draw(s)},450)};
+document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){if(prog.length<20){prog.push(b.dataset.b);list()}}});
+$('undo').onclick=function(){prog.pop();list()};$('clr').onclick=function(){prog=[];list()};
+$('lv').innerHTML=LV.map(function(l,i){return '<button class="btn" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+(l.dbg?'🐞 '+l.n:'Level '+l.n)+'</button>'}).join('');
+$('lv').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(run){clearInterval(run);run=null}cur=+b.dataset.l;$('lv').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});reset()}});
+var m=location.search.match(/level=(\d)/);cur=m?Math.min(4,+m[1]):0;$('lv').querySelectorAll('button').forEach(function(x,i){x.setAttribute('aria-pressed',i===cur)});reset();
+})();
+</script></body></html>
