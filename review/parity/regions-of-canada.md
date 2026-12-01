@@ -24,3 +24,4 @@ Count: 35 old files and 7 old pages. 32 files are now linked (all but the three 
 1. Tap-to-explore drawn scenes of each region with a person to meet (Dani, Sam, Marc, Elisapee and others, each labelled imagined).
 2. A region explorer on a real map plus picture cards for each lesson.
 3. Checks that explain every wrong answer, and read-aloud on every idea.
+4. A slider lab in every lesson (rain shadow, a Prairie year, the ice sheet, the Welland locks, Fundy tides, midnight sun), round 5.

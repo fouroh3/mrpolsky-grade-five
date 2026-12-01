@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Region lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#102345;--muted:#52627d;--line:#dbe4f0;--accent:#c2410c;--chip:#eef3fb;color-scheme:light}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#fb923c;--chip:#18243a;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}
+.stage{min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b1730}
+.stage svg{display:block;width:100%;height:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;border-left:6px solid var(--accent);display:grid;gap:6px}
+.card h2{margin:0;font:800 16px/1.2 Manrope,sans-serif}
+.card p{margin:0;font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--chip);border-radius:10px;padding:4px 10px;font-size:12.5px;color:var(--muted)}
+.stat b{display:block;font:800 17px Manrope,sans-serif;color:var(--ink)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.ctl label{font-weight:700;font-size:13px}.ctl output{font:800 14px Manrope,sans-serif;min-width:4.2em;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btns button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-weight:700;font-size:13px}
+.btns button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note{font-size:11.5px;color:var(--muted)}
+@media (min-width:760px){.app{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}.card{align-content:start;overflow:auto}}
+@media (max-width:759px){.stage{min-height:30vh}.card p{font-size:13px}.note{display:none}.app{gap:6px;padding:6px}.card{padding:8px 12px;gap:4px}}
+@media (max-width:420px){.card p{font-size:12.5px}.stat b{font-size:15px}.stat{padding:2px 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="stage"><svg id="svg" viewBox="40 0 520 450" role="img" aria-label="" preserveAspectRatio="xMidYMid slice"></svg></div>
+<div class="card">
+<h2 id="h"></h2><p id="p" aria-live="polite"></p><div class="stats" id="stats"></div>
+<div class="ctl"><label for="r" id="lab"></label><input type="range" id="r"><output id="o"></output></div>
+<div class="btns" id="btns" role="group"></div><div class="note" id="note"></div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var N=function(x,d){return x.toFixed(d||0)};
+var R=Math.PI/180;
+var LABS={};
+
+/* 1. CORDILLERA: rain shadow */
+LABS.cordillera={accent:'#c2410c',label:'Mountain height',min:0,max:4000,step:100,val:2400,fmt:function(v){return N(v)+' m'},
+ presets:[['Flat land',0],['Hills',800],['Coast Mountains',2400],['Rockies',3500]],
+ aria:'Wet air blows from the Pacific on the left, rises over a mountain and drops rain on the windward side. The far side is dry.',
+ note:'A teaching model. Real rain depends on many things. Real numbers: Vancouver gets about 1,200 mm of rain a year, Kamloops about 280 mm.',
+ svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5d92"/><stop offset="1" stop-color="#9ccbe8"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><rect x="-100" y="250" width="230" height="150" fill="#1f6fa8"/><text x="48" y="278" fill="#e8f4fb" font-size="13" font-weight="700">Pacific</text><path id="mt" fill="#6f8798"/><path id="cap" fill="#fff"/><g id="cl"></g><g id="rain" stroke="#bfe3ff" stroke-width="2.5"></g><g id="dry" fill="#d4a24a" opacity="0"><circle cx="500" cy="262" r="5"/><circle cx="530" cy="268" r="4"/><circle cx="470" cy="270" r="4"/></g><g id="arr" fill="#0b2a4a" font-size="12" font-weight="700"><text x="150" y="42">wet ocean air →</text></g><text id="wl" x="130" y="282" fill="#fff" font-size="12" font-weight="700">Windward: wet</text><text id="ll" x="400" y="282" fill="#fff" font-size="12" font-weight="700">Leeward: dry</text></g>',
+ upd:function(v){var h=v/4000*190,px=300,py=250-h;
+  $('mt').setAttribute('d','M130,250 L'+px+','+py+' L470,250 L700,250 L700,400 L130,400Z');
+  $('cap').setAttribute('d',v>2800?'M'+(px-20)+','+(py+22)+' L'+px+','+py+' L'+(px+20)+','+(py+22)+' L'+(px+8)+','+(py+17)+' L'+px+','+(py+26)+' L'+(px-8)+','+(py+17)+'Z':'');
+  var c='';for(var i=0;i<4;i++){c+='<ellipse cx="'+(150+i*28)+'" cy="'+(95+(i%2)*14-Math.min(60,h*0.25))+'" rx="34" ry="14" fill="#fff" opacity=".9"/>'}
+  $('cl').innerHTML=c;
+  var rn=v/4000,drops='',n=Math.round(rn*16);for(var j=0;j<n;j++){var x=150+j*(150/Math.max(n,1))+ (j%3)*4,y0=py+30+(j%4)*8;drops+='<line x1="'+x+'" y1="'+(y0)+'" x2="'+(x-4)+'" y2="'+(y0+18)+'"/>'}
+  $('rain').innerHTML=drops;$('dry').setAttribute('opacity',v>800?1:0);
+  var wet=Math.round(250+rn*1100),dry=Math.round(250-rn*60+20);return {t:v<600?'Flat land: rain falls evenly':'The mountain squeezes out the rain',
+  b:v<600?'With no mountain, the wet air keeps moving. Raise the mountains.':'Wet air is pushed up, cools, and drops its rain on the coast side. Over the top, the air is dry, so the valley behind is a desert-like “rain shadow”.',
+  s:[['Windward side',wet+' mm/yr*'],['Leeward side',dry+' mm/yr*']],x:'*model numbers'};}};
+
+/* 2. PLAINS: a Prairie year (Regina-like, approximate) */
+var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var HI=[-11,-8,-1,11,18,23,26,25,19,11,0,-8],LO=[-22,-19,-11,-2,5,10,13,12,6,-1,-10,-18];
+var FARM=['Machines rest. Snow protects the soil.','Farmers fix equipment and plan.','Snow melts. Fields thaw and get muddy.','Seeding starts when the soil warms.','Wheat and canola seeds sprout.','Crops grow fast in long days.','Canola blooms yellow. Wheat turns gold.','Harvest begins: combines roll.','Harvest finishes before frost.','Fields are tilled or left stubbly. Geese pass over.','First snow. The ground freezes.','Cold nights below −20 °C are common.'];
+LABS.plains={accent:'#a16207',label:'Month',min:0,max:11,step:1,val:6,fmt:function(v){return M[v]},
+ presets:[['Winter',0],['Seeding',3],['Summer',6],['Harvest',8]],aria:'A wheat field that changes with the months of the year.',
+ note:'Temperatures are rounded averages for a Prairie city like Regina. Daylight is for 50° north.',
+ svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><circle id="sun" r="22" fill="#ffe27a"/><rect id="gr" x="-100" y="190" width="800" height="210"/><g id="snow" fill="#fff"></g><g id="crop"></g><g id="elev"><rect x="500" y="110" width="30" height="80" fill="#f3efe4"/><path d="M495,110 l20,-24 l20,24z" fill="#b91c1c"/></g></g>',
+ upd:function(m){var t=(HI[m]+LO[m])/2,sum=m>=4&&m<=8,snow=t<0;
+  var sk=snow?['#7a8fa8','#dfe8f2']:['#4a9be0','#fde9b8'];$('s1').setAttribute('stop-color',sk[0]);$('s2').setAttribute('stop-color',sk[1]);
+  var dl=12+Math.sin((m-2.2)*Math.PI/6)*3.6;$('sun').setAttribute('cx',60+(dl-8)*40);$('sun').setAttribute('cy',110-(dl-8)*8);
+  $('gr').setAttribute('fill',snow?'#f4f7fb':(m<4?'#8a6a3c':(m>=7?'#c9a227':'#5a9a2e')));
+  var h=m<4?0:m==4?10:m==5?30:m==6?50:m==7?58:m==8?40:m==9?6:0,c='';if(h>0)for(var i=0;i<60;i++){var x=5+i*10,col=m>=7?'#e2b93a':(m==6?'#d9c24a':'#6ab04c');c+='<line x1="'+x+'" y1="'+(230+(i%3)*14)+'" x2="'+(x+(i%2?3:-3))+'" y2="'+(230+(i%3)*14-h)+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/>'}
+  if(m==6){for(var k=0;k<20;k++)c+='<circle cx="'+(20+k*30)+'" cy="'+(205+(k%2)*10)+'" r="4" fill="#fde047"/>'}
+  $('crop').innerHTML=c;$('snow').innerHTML=snow?'<ellipse cx="150" cy="200" rx="160" ry="8"/><ellipse cx="420" cy="215" rx="200" ry="10"/>':'';
+  
+  return {t:M[m]+': '+FARM[m].split('.')[0],b:FARM[m],s:[['Average high',HI[m]+' °C'],['Average low',LO[m]+' °C'],['Daylight','about '+N(dl,1)+' h']]};}};
+
+/* 3. SHIELD: ice sheet carves the land */
+var SH=['Before the ice: soil and hills','The ice sheet grows: up to 3 km thick','The ice scrapes the land bare','The ice melts: lakes fill the holes'];
+var SHB=['About 100,000 years ago, the Shield was covered in soil, with rivers and low hills.','Ice built up over thousands of years and began to flow like a very slow river.','Moving ice carried away soil and ground bumps and basins into the hard, ancient rock.','Meltwater filled the basins. Today the Shield has thousands of lakes and thin soil.'];
+LABS.shield={accent:'#be123c',label:'Time',min:0,max:3,step:1,val:3,fmt:function(v){return ['then','ice grows','scraping','today'][v]},
+ presets:[['Before ice',0],['Ice',1],['Scraping',2],['Today',3]],aria:'A cross-section of land that is covered by ice, scraped bare, and then filled with lakes as the ice melts.',
+ note:'The Shield is some of the oldest rock on Earth, over 2.5 billion years old. The ice ages came much later.',
+ svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3d9"/><stop offset="1" stop-color="#e8f3fa"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><rect x="-100" y="200" width="800" height="200" fill="#8d7d78"/><path id="soil" fill="#6b4f2a"/><path id="water" fill="#2b86b5"/><g id="trees"></g><g id="ice"><path id="icep" fill="#eaf6ff" stroke="#bcdcf0" stroke-width="3"/></g><g id="arrows" fill="#1e3a8a" font-weight="800"><text x="260" y="80" font-size="20">→ → →</text></g></g>',
+ upd:function(v){var ice=v==1||v==2,soil=v<2;
+  $('soil').setAttribute('d',v==0?'M0,200 Q150,170 300,190 T600,185 V215 H0Z':v==1?'M0,200 Q150,170 300,190 T600,185 V215 H0Z':'');
+  $('water').setAttribute('d',v==3?'M60,200 q40,34 80,0z M210,200 q60,50 120,0z M400,200 q40,28 90,0z':'');
+  $('icep').setAttribute('d',ice?(v==1?'M0,40 Q300,0 600,40 V200 H0Z':'M0,90 Q300,60 600,90 V200 H0Z'):'');$('arrows').style.display=ice?'':'none';
+  var t='';if(v==0||v==3)for(var i=0;i<14;i++){var x=20+i*42;if(v==3&&((x>60&&x<150)||(x>200&&x<340)||(x>390&&x<490)))continue;t+='<path d="M'+x+','+(v==0?185:198)+' l10,-34 l10,34z" fill="#1d4d3a"/>'}
+  $('trees').innerHTML=t;return {t:SH[v],b:SHB[v],s:[['Soil',soil?'thick':'thin'],['Lakes',v==3?'thousands':'few']]};}};
+
+/* 4. GREAT LAKES: the Welland Canal locks */
+LABS.greatlakes={accent:'#15803d',label:'Lock',min:0,max:7,step:1,val:0,fmt:function(v){return v+' of 7'},
+ presets:[['Lake Ontario',0],['Midway',4],['Lake Erie',7]],aria:'A ship climbing a staircase of locks from Lake Ontario up to Lake Erie.',
+ note:'The Welland Canal has 8 locks. Seven of them move ships about 14 m each. Lake Erie is about 99 m higher than Lake Ontario.',
+ svg:'<g transform="translate(0,120)"><rect x="-100" y="-150" width="800" height="450" fill="#bfe0f3"/><g id="steps"></g><g id="ship"><path d="M0,0 h70 l-12,16 h-52z" fill="#b91c1c"/><rect x="14" y="-18" width="38" height="18" fill="#f1f5f9"/><rect x="40" y="-30" width="9" height="14" fill="#334155"/></g><text x="48" y="274" fill="#fff" font-size="12" font-weight="800">Lake Ontario</text><text x="470" y="26" fill="#0f3a2a" font-size="12" font-weight="800">Lake Erie</text></g>',
+ upd:function(v){var s='',i,W=62;for(i=0;i<8;i++){var top=262-Math.min(i,7)*29,x=40+i*W-(i==0?200:0);s+='<rect x="'+x+'" y="'+top+'" width="'+(W+1+(i==0?200:0)+(i==7?200:0))+'" height="'+(400-top)+'" fill="'+(i<=v?'#2d7fb8':'#8fbfdc')+'" stroke="#fff" stroke-width="2"/>'}
+  $('steps').innerHTML=s;var sx=44+v*W,sy=262-v*29-6;$('ship').setAttribute('transform','translate('+sx+','+sy+')');
+  var el=75+v*14.2;return {t:v==0?'Start: Lake Ontario':v==7?'Top: Lake Erie':'Lock '+v+': lifted '+N(v*14.2)+' m',
+  b:v==7?'Ships have climbed higher than a 30-storey building, without a hill.':'The lock fills with water from the higher level, so the ship floats up. Then the gates open and it sails on.',
+  s:[['Water level','about '+N(el)+' m'],['Lifted so far','about '+N(v*14.2)+' m']]};}};
+
+/* 5. ATLANTIC: Bay of Fundy tides */
+LABS.atlantic={accent:'#6d28d9',label:'Time',min:0,max:12,step:.2,val:0,fmt:function(v){return N(v,1)+' h'},
+ presets:[['Fundy',0,'bay'],['Halifax',0,'open']],toggle:true,aria:'A fishing boat on a shore where the tide rises and falls.',
+ note:'A full tide cycle takes about 12 hours 25 minutes. The biggest Fundy range is about 16 m; Halifax is about 2 m.',
+ svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90b8d1"/><stop offset="1" stop-color="#f4e3cf"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><path d="M0,300 V120 Q40,110 80,150 T200,260 H300 V400Z" fill="#8c6e54"/><path d="M0,125 Q60,120 90,160" stroke="#6a4f3a" stroke-width="6" fill="none"/><rect id="wt" x="-100" width="800" fill="#2a7aa6" opacity=".9"/><g id="bt"><path d="M0,0 h60 l-10,18 h-40z" fill="#1d4ed8"/><rect x="22" y="-18" width="18" height="18" fill="#f1f5f9"/></g><g id="ruler" stroke="#fff" font-size="11" font-weight="700" fill="#fff"></g></g>',
+ upd:function(v,mode){var open=mode=='open',range=open?2:16,lvl=(1-Math.cos(v/12.4*2*Math.PI))/2*range,Y0=270,scale=open?9:1.0*13.5;
+  var y=Y0-(lvl/16*220)-(open?0:0);if(open)y=Y0-(lvl/16*220);$('wt').setAttribute('y',y);$('wt').setAttribute('height',400-y);
+  $('bt').setAttribute('transform','translate('+(open?300:310)+','+(y-6)+')');
+  var r='<line x1="530" y1="50" x2="530" y2="270" stroke-width="3"/>';for(var m=0;m<=16;m+=4)r+='<line x1="518" y1="'+(270-m/16*220)+'" x2="542" y2="'+(270-m/16*220)+'"/><text x="486" y="'+(274-m/16*220)+'" stroke="none">'+m+' m</text>';
+  $('ruler').innerHTML=r;var phase=lvl/range;return {t:(open?'Halifax':'Bay of Fundy')+': '+(phase>.8?'high tide':phase<.2?'low tide':phase>.5?'tide coming in or going out':'water is low')+'',
+  b:open?'Along most of the open coast the tide changes by about 2 m. Switch back to see Fundy.':'The funnel-shaped bay makes the sloshing water pile up. Boats can sit on the mud at low tide, then float 16 m higher six hours later.',
+  s:[['Water height',N(lvl,1)+' m'],['Tide range','about '+range+' m']]};}};
+
+/* 6. ARCTIC: daylight through the year */
+var PL={iqaluit:['Iqaluit, Nunavut',63.7],inuvik:['Inuvik, N.W.T.',68.4],calgary:['Calgary, Alberta',51],alert:['Alert, Nunavut',82.5]};
+function dayl(lat,d){var dec=23.44*Math.sin(2*Math.PI*(d-81)/365)*R,x=-Math.tan(lat*R)*Math.tan(dec);if(x<=-1)return 24;if(x>=1)return 0;return 2*Math.acos(x)/R/15}
+var MD=[0,31,59,90,120,151,181,212,243,273,304,334];
+LABS.arctic={accent:'#0369a1',label:'Date',min:1,max:365,step:1,val:172,fmt:function(v){var m=11;while(MD[m]>=v)m--;return M[m]+' '+(v-MD[m])},
+ presets:[['Calgary','calgary'],['Iqaluit','iqaluit'],['Inuvik','inuvik'],['Alert','alert']],place:true,aria:'A bar showing how many hours of daylight a place gets on the chosen day of the year.',
+ note:'Daylight hours come from the date and latitude (sunrise to sunset, rounded). Alert is the northernmost settlement in Canada.',
+ svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><g id="st" fill="#fff"></g><circle id="sun" r="26" fill="#ffe27a"/><path id="arc" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="6 6" stroke-width="2"/><rect x="-100" y="230" width="800" height="170" fill="#e8f1f8"/><rect x="50" y="258" width="500" height="16" rx="8" fill="#0b1730" opacity=".5"/><rect id="bar" x="50" y="258" height="16" rx="8" fill="#ffe27a"/><text x="50" y="250" fill="#102345" font-size="12" font-weight="800">hours of daylight (0 to 24)</text></g>',
+ upd:function(d,pl){var p=PL[pl||'iqaluit'],h=dayl(p[1],d),n=h/24;
+  $('bar').setAttribute('width',Math.max(0,500*n));
+  $('s1').setAttribute('stop-color',h<1?'#0a1a3c':'#2a6cb0');$('s2').setAttribute('stop-color',h<1?'#142d5a':'#bfe0f3');
+  var up=h>0;$('sun').style.display=up?'':'none';var ang=Math.PI*(0.5+0.5*(1-Math.min(1,h/24)*0)),dec=23.44*Math.sin(2*Math.PI*(d-81)/365),alt=Math.max(3,Math.min(80,90-p[1]+dec));
+  $('sun').setAttribute('cx',300);$('sun').setAttribute('cy',230-alt*2.4);$('arc').setAttribute('d','M60,230 Q300,'+(230-alt*4.8)+' 540,230');
+  var st='';if(h<6)for(var i=0;i<30;i++)st+='<circle cx="'+((i*97)%600)+'" cy="'+((i*53)%180+10)+'" r="1.6"/>';$('st').innerHTML=st;
+  var hh=Math.floor(h),mm=Math.round((h-hh)*60);return {t:p[0]+(h>=24?': the sun never sets':h<=0?': the sun never rises':''),
+  b:h>=24?'This is the “midnight sun”. In summer, the Sun stays above the horizon all day and night.':h<=0?'This is polar night. In winter, the Sun stays below the horizon all day.':'Tilt the Earth, and the days stretch and shrink. The farther north you are, the bigger the change.',
+  s:[['Daylight',h>=24?'24 h':h<=0?'0 h':hh+' h '+mm+' min']]};}};
+
+var key=new URLSearchParams(location.search).get('r')||'cordillera',L=LABS[key]||LABS.cordillera,mode=null,place='iqaluit';
+document.documentElement.style.setProperty('--accent',L.accent);
+var svg=$('svg');svg.innerHTML=L.svg;svg.setAttribute('aria-label',L.aria);
+var rg=$('r');rg.min=L.min;rg.max=L.max;rg.step=L.step;rg.value=L.val;$('lab').textContent=L.label;$('note').textContent=L.note||'';
+rg.setAttribute('aria-label',L.label);
+var bt=$('btns');
+function draw(){var v=+rg.value,res=L.upd(v,L.place?place:mode);$('o').textContent=L.fmt(v);$('h').textContent=res.t;$('p').textContent=res.b;
+ $('stats').innerHTML=res.s.map(function(s){return '<div class="stat"><span>'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('');
+ rg.setAttribute('aria-valuetext',L.fmt(v)+'. '+res.t);
+ Array.prototype.forEach.call(bt.children,function(b){var on=L.place?b.dataset.k===place:L.toggle?b.dataset.k===mode:+b.dataset.k===v;b.setAttribute('aria-pressed',on)})}
+if(L.toggle)mode='bay';if(L.place)place='iqaluit';
+L.presets.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.dataset.k=L.toggle?p[2]:p[1];
+ b.addEventListener('click',function(){if(L.toggle)mode=p[2];else if(L.place){place=p[1];if(!rg._t){}}else rg.value=p[1];draw()});bt.appendChild(b)});
+draw();rg.addEventListener('input',draw);
+if(L.toggle){var go=document.createElement('button');go.type='button';go.textContent='▶ Play';var tm=null;go.addEventListener('click',function(){if(tm){clearInterval(tm);tm=null;go.textContent='▶ Play';return}go.textContent='❚❚ Pause';tm=setInterval(function(){rg.value=(+rg.value+.2)%12.4;draw()},60)});bt.appendChild(go)}
+})();
+</script>
+</body>
+</html>
