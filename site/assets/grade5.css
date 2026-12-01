@@ -209,3 +209,7 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 @media (max-width:860px){.rx-stage{grid-template-columns:1fr}.rx{padding:1.1rem}}
 @media (max-width:560px){.rx-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1.1rem;padding-inline:1.1rem;scroll-snap-type:x mandatory}.rx-chip{flex:none;scroll-snap-align:start}.rx-facts div{grid-template-columns:1fr;gap:.1rem}}
 @media (prefers-reduced-motion:no-preference){.rx .region-shape{transition:opacity .2s,filter .2s}}
+
+/* Hero art as an image (works at any folder depth) */
+.reference-unit .topic-heading .hero-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;pointer-events:none}
+@media(max-width:760px){.reference-unit .topic-heading .hero-art{object-position:70% center}}

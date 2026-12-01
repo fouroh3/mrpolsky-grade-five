@@ -195,8 +195,10 @@ def companion(frm, sections, tools):
 def hero(frm, title, intro, crumbs, unit):
     L = lambda p: link(frm, p)
     trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
-    art = f'--unit-art:url({L(unit["art"])});' if unit.get('art') else ''
-    return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
+    # The art is an <img>, not a CSS url() variable: a url() inside a custom property resolves against the
+    # stylesheet in Chrome, which broke the art on pages two folders deep.
+    art = f'<img class="hero-art" src="{L(unit["art"])}" alt="" aria-hidden="true">' if unit.get('art') else ''
+    return (f'<header class="topic-heading immersive-heading" style="--unit-accent:{unit.get("accent", "#2563c5")}">{art}'
             f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p></header>')
 
 def lesson_picker(frm, unit, current_path):
