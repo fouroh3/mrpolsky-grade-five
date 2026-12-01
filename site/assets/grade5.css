@@ -471,3 +471,22 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .idea-big{display:inline-flex;align-items:baseline;gap:.6rem;margin-top:.6rem;padding:.35rem .9rem;border-radius:999px;background:var(--accent-soft,rgba(0,0,0,.06))}
 .idea-big strong{font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
 .idea-big span{font-size:.9rem;opacity:.8}
+
+/* ---- Layout pass: flatter, wider, compact (Dec 2026) ---- */
+/* No card inside a card: the page column is a plain surface and each section uses its full width. */
+.reference-unit .reference-content{background:transparent;border:0;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
+.reference-unit .reference-content>.topic-section{background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0;margin:0;border-top:1px solid var(--line)}
+.reference-unit .reference-content>.topic-section:first-child{border-top:0}
+.reference-unit .reference-content>.topic-section>h2{margin-top:.2rem}
+.video-section .video-frame{border-radius:14px;margin:.8rem 0 .4rem;box-shadow:0 6px 22px rgb(10 25 45 / .18)}
+.video-frame iframe{display:block}
+/* Compact in-page buttons on unit hubs: a tidy row of chips instead of big tiles. */
+.unit-hub .learning-tabs{display:flex!important;flex-wrap:wrap;gap:6px!important;padding:8px 10px;margin:0 0 10px}
+.unit-hub .learning-tabs a{flex:0 1 auto;min-height:34px!important;padding:5px 13px!important;font-size:13px!important;border-radius:999px;width:auto}
+.unit-hub .reference-unit .topic-heading.immersive-heading{min-height:280px;padding-bottom:44px}
+@media(max-width:760px){.reference-unit .reference-content>.topic-section{padding:18px 0}}
+.unit-section-nav{display:flex!important;flex-wrap:wrap;gap:6px!important;padding:6px 0!important;margin:10px 0 4px!important;background:transparent!important;border:0!important}
+.unit-section-nav a{flex:0 1 auto!important;width:auto!important;min-height:32px!important;padding:4px 12px!important;font-size:13px!important;border-radius:999px!important}
+@media(min-width:1151px){.unit-section-nav{display:none!important}} /* the sticky "On This Page" rail already does this job */
+.reference-unit .reference-columns{margin-top:14px!important}
+.reference-unit .reference-content>.topic-section:first-child{padding-top:10px}

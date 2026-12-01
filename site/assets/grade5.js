@@ -49,14 +49,17 @@ $$('[data-lesson-picker]').forEach(s => s.addEventListener('change', () => { loc
 // Inside the private Claude preview (a sandboxed frame) YouTube cannot embed, so videos open in a new tab there.
 const REVIEW = window.self !== window.top && !!document.querySelector('meta[name="g5-mode"][content="review"]');
 $$('.video-frame img').forEach(img => img.addEventListener('error', () => img.remove()));
-$$('.video-frame').forEach(f => f.querySelector('.video-play')?.addEventListener('click', () => {
-  // The private review copy can't embed YouTube, so it opens the video in a new tab instead.
-  if (REVIEW) { window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(f.dataset.youtube)}`, '_blank', 'noopener'); return; }
+// The real player is placed in the frame at page load: lazy, and it never autoplays.
+$$('.video-frame').forEach(f => {
+  const btn = f.querySelector('.video-play');
+  if (!btn) return;
+  if (REVIEW) { btn.addEventListener('click', () => window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(f.dataset.youtube)}`, '_blank', 'noopener')); return; }
   const i = document.createElement('iframe');
-  i.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.dataset.youtube)}?autoplay=1&rel=0`;
-  i.title = f.dataset.title; i.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen = true;
-  f.replaceChildren(i); i.focus();
-}));
+  i.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.dataset.youtube)}?rel=0&playsinline=1`;
+  i.title = f.dataset.title; i.loading = 'lazy'; i.width = '100%'; i.height = '100%';
+  i.allow = 'accelerometer; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true;
+  f.replaceChildren(i);
+});
 
 /* Worked examples: reveal one step at a time */
 $$('.worked-card').forEach(card => {
