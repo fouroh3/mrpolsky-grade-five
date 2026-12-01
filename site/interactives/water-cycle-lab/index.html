@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Water Cycle Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--warm:#b45309;--sun:#f59e0b;--water:#0284c7}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--warm:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,32vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#5aa9e6}
+html.dark .stage{background:#0c1c3a}
+canvas{display:block;width:100%;height:100%}
+.side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:24px}
+.head b{font-size:15px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid transparent;line-height:1.5}
+.pill.liquid{background:#0284c7;color:#fff}
+.pill.gas{background:#cbd5e1;color:#1e293b}
+.pill.solid{background:#fff;color:#1e293b;border-color:#94a3b8}
+.arr{font-size:12px;color:var(--muted);font-weight:700}
+#why{margin:4px 0 0;color:var(--ink);font-size:13.5px}
+.status{font-weight:700;font-size:13.5px;margin:4px 0 0;color:var(--accent)}
+p{margin:4px 0 0;color:var(--muted);font-size:13px}
+p:empty{display:none}
+.reads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px}
+.reads div{background:var(--chip);border-radius:10px;padding:5px 4px;text-align:center;min-width:0}
+.reads b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.reads small{display:block;font-size:11px;line-height:1.2;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:14px}
+label.row small{font-weight:700;color:var(--warm);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--sun);height:26px;margin:2px 0 0}
+.grid3,.grid2,.grid2s{display:grid;gap:6px;margin-top:6px}
+.grid3,.grid3p{grid-template-columns:repeat(3,1fr)}
+.grid3p{display:grid;gap:6px;margin-top:6px}
+.grid2{grid-template-columns:1fr 1fr}
+.grid2s{grid-template-columns:1fr 1fr}
+.card button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 4px;font-size:13px}
+.card button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .card button[aria-pressed=true]{color:#061428}
+.card button.now{outline:2px dashed var(--sun);outline-offset:1px}
+.long{display:none}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+.note p{color:var(--ink);margin:0 0 4px}
+.note small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (min-width:440px){.long{display:inline}.short{display:none}}
+@media (max-width:439px){.reads small .hide-sm{display:none}}
+@media (min-width:621px){.short{display:none}.grid3{grid-template-columns:1fr 1fr}.grid3p button{font-size:12.5px;padding:0 2px}.grid3 button:nth-child(3){grid-column:span 2}.long{display:inline}}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:5px;display:grid;grid-template-columns:1fr}
+ .card{padding:6px 9px}.hide-sm{display:none}
+ #why,.status,p{font-size:12.2px;line-height:1.3;margin-top:2px}
+ .head{min-height:22px}
+ .info.act .status{display:none}
+ .sl{display:flex;align-items:center;gap:8px}.sl label{flex:none}.sl input{flex:1;min-width:0}
+ .reads{padding:5px}.reads b{font-size:14px}
+ input[type=range]{margin:0;height:22px}
+ .grid3,.grid2,.grid2s,.grid3p{margin-top:4px}
+ .card button{font-size:12.5px}
+ .lbl{display:none}
+}
+@media (min-width:440px) and (max-width:620px){
+ .side{grid-template-columns:1fr 1.05fr;grid-template-rows:auto auto 1fr;align-items:start}
+ .side .info{grid-column:1;grid-row:1}.side .reads{grid-column:1;grid-row:2}.side .ctrl{grid-column:2;grid-row:1/4}
+ .hide-sm{display:none}
+}
+@media (min-width:621px) and (max-height:620px){.card{padding:6px 10px}.info p,#why,.status{font-size:12.5px}.side{gap:5px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:720px){.side{gap:6px}.card{padding:8px 10px}.lbl{margin-top:5px}.note small{display:none}.info p{margin-top:2px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Side view of a landscape. A lake on the left, land and a mountain on the right, the Sun, clouds and plants. Moving dots show water evaporating, forming clouds, falling as rain or snow, and running back to the lake."></canvas>
+  </div>
+  <div class="side">
+    <div class="card info" id="info" aria-live="polite">
+      <div class="head"><b id="stg">The water cycle</b><span id="chip"></span></div>
+      <p id="why"></p>
+      <p class="status" id="st"></p>
+    </div>
+    <div class="card reads">
+      <div><b id="rQ">0%</b><small>Water in air<span class="hide-sm"> (relative)</span></small></div>
+      <div><b id="rZ">1 km</b><small>Cloud height</small></div>
+      <div><b id="rP">None</b><small id="rPl">Rain / Snow</small></div>
+    </div>
+    <div class="card ctrl">
+      <div class="sl"><label class="row" for="temp"><span>Sun heat<span class="hide-sm">: air temperature</span></span> <small id="tempT">14 °C</small></label>
+      <input id="temp" type="range" min="0" max="35" step="1" value="14" aria-label="Sun heat, air temperature in degrees Celsius"></div>
+      <div class="grid3" role="group" aria-label="Scene options">
+        <button type="button" id="bMt" aria-pressed="true">Mountain</button>
+        <button type="button" id="bPl" aria-pressed="true">Plants<span class="long"> (transpiration)</span></button>
+        <button type="button" id="bLb" aria-pressed="true"><span class="long">Show labels</span><span class="short">Labels</span></button>
+      </div>
+      
+      <div class="grid2" role="group" aria-label="Stages of the water cycle">
+        <button type="button" data-s="evap" aria-pressed="false">Evaporation</button>
+        <button type="button" data-s="cond" aria-pressed="false">Condensation</button>
+        <button type="button" data-s="prec" aria-pressed="false">Precipitation</button>
+        <button type="button" data-s="coll" aria-pressed="false">Collection</button>
+      </div>
+      <div class="grid3p" role="group" aria-label="Playback">
+        <button type="button" id="bPlay" aria-label="Pause">Pause</button>
+        <button type="button" id="bSpd" aria-label="Speed 1 times">Speed 1×</button>
+        <button type="button" id="bTr" aria-pressed="false">Trace a drop</button>
+      </div>
+    </div>
+    <div class="card note hide-sm">
+      <p><b>Water is never used up, it just changes place.</b></p>
+      <small id="ev">Evaporation doubles about every 10 °C of warming.</small>
+      <small id="zz">Cloud base: z = 125 m × (air temp − dew point). Air cools 6.5 °C per km up.</small>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (a cartoon of real physics; heights in km, x runs 0 to 1 across the scene)
+   Air temperature at the ground is T (the slider). Air cools 6.5 C for every km of height: T(h) = T - 6.5 h  (environmental lapse rate).
+   Evaporation rate doubles about every 10 C:  E = E20 * 2^((T-20)/10)  (a simple fit of the Clausius-Clapeyron curve; real saturation vapour pressure rises about 6-7% per C).
+   Plants add transpiration vapour, each with a smaller rate that follows the same 2^((T-20)/10) rule.
+   Dew point Td = T - D. D (the "gap") gets smaller as the air fills with vapour (relative water in air q, 0 to 1), so wetter air means a lower cloud.
+   Condensation level (cloud base):  z = 125 m x (T - Td)  (a rising parcel cools about 8 C per km dry, its dew point falls about 1.8 C per km, so they meet after 1 km per 8 - 1.8 = 6.2 C... roughly 125 m per C of gap).
+   Vapour that rises above z turns into cloud drops (gas to liquid). Cloud drops that sink below z evaporate again (rain shadow on the lee side).
+   Mountain: wind pushes air up the windward slope (vertical speed = wind x slope, strongest near the ground) and down the lee slope. Wind also slows in front of the mountain,
+   so cloud piles up there. Cloud water per patch of sky (cloud drop count) above a threshold means drops join up and fall: precipitation.
+   Where air is below 0 C at the height the drops form, they fall as snow (solid). Snow melts into rain when it falls below the 0 C height. Snow that lands where the ground is below 0 C builds the snow cap.
+   Runoff runs downhill (gravity); some soaks in and flows as groundwater back toward the lake. Every particle is conserved: water is never used up, it just changes place (state and location). */
+const VAP=0,CLD=1,RAIN=2,SNOW=3,RUN=4,GW=5,MAXP=800;
+const SH=.36,LAKE_END=SH-.012,XP=.74,HMAX=3.5;
+const PLANTX=[.45,.52,.59,.9,.96];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=Math.random;
+let temp=14,mtOn=true,plOn=true,lbOn=true,playing=true,speed=1,sel=null,mCur=1,wBlend=0;
+let P=[],accE=0,accT=[0,0,0,0,0],qS=.4,zS=1,S=.5,rate=0,convAcc=0,landAcc=0,simT=0,hp=2.6,Wd=0,Ht=0;
+const land=[0,0,0];let trace=null,traceMsg='',traceMsgT=0;
+const bins=new Float32Array(20);
+// ---------- terrain ----------
+const NT=200,TH_=new Float32Array(NT+1),TS=new Float32Array(NT+1);
+function baseH(x){return .03+.35*(x-SH)/(1-SH)}
+function hgtF(x){if(x<SH-.05)return-.28;if(x<SH){const t=(x-(SH-.05))/.05,s=t*t*(3-2*t);return-.28+.31*s}
+ const u=(x-XP)/.26;return baseH(x)+mCur*2.4*Math.exp(-2.2*Math.pow(Math.abs(u),1.5))}
+function buildTerrain(){for(let i=0;i<=NT;i++)TH_[i]=hgtF(i/NT);for(let i=0;i<=NT;i++){const a=Math.max(0,i-1),b=Math.min(NT,i+1);TS[i]=(TH_[b]-TH_[a])/((b-a)/NT)}hp=baseH(XP)+mCur*2.4}
+function hgt(x){const f=clamp(x,0,1)*NT,i=Math.floor(f),k=f-i;return TH_[i]*(1-k)+TH_[Math.min(NT,i+1)]*k}
+function slope(x){const f=clamp(x,0,1)*NT,i=Math.floor(f),k=f-i;return TS[i]*(1-k)+TS[Math.min(NT,i+1)]*k}
+function wt(x){return-.12+.1*clamp((x-SH)/(1-SH),0,1)}
+buildTerrain();
+const tAt=h=>temp-6.5*h;
+// ---------- particles ----------
+function mk(t,x,h,o){const p={t,x,h,vx:0,vy:0,a:0,ph:rnd()*6.28,tr:0,sk:0,dead:0};if(o)Object.assign(p,o);P.push(p);return p}
+function windAt(x){return .05*(1-.5*mCur*Math.exp(-Math.pow((x-.6)/.14,2)))}
+function lift(p){const s=slope(p.x),g=hgt(p.x),infl=Math.exp(-Math.max(0,p.h-g)/1);return clamp(.6*.05*s*infl,-.3,.35)}
+function kill(p,why){p.dead=1;if(p.tr&&trace===p){trace=null;traceMsg=why==='lake'?'Back in the lake! The journey can start again.':'';traceMsgT=6;$('bTr').setAttribute('aria-pressed','false')}}
+function toRun(p,melt){p.t=RUN;p.h=hgt(p.x);p.vy=0;p.a=0;p.sk=0}
+function step(dt){
+ simT+=dt;
+ const ev=Math.pow(2,(temp-20)/10);
+ // mountain grows or shrinks
+ const mt=mtOn?1:0;if(Math.abs(mCur-mt)>1e-3){mCur+=clamp(mt-mCur,-.8*dt,.8*dt);buildTerrain()}
+ // evaporation from the lake and transpiration from plants
+ accE+=6*ev*dt;let n=Math.min(12,Math.floor(accE));accE-=n;
+ for(let i=0;i<n&&P.length<MAXP;i++)mk(VAP,.02+rnd()*(LAKE_END-.04),.01,{vy:.05});
+ if(plOn)PLANTX.forEach((px,k)=>{const g=hgt(px);if(g>1.2)return;accT[k]+=.5*ev*dt;if(accT[k]>=1&&P.length<MAXP){accT[k]-=1;mk(VAP,px+(rnd()-.5)*.02,g+.14,{vy:.05})}else if(accT[k]>=1)accT[k]=0});
+ // counts
+ let nV=0;bins.fill(0);
+ for(const p of P){if(p.t===VAP)nV++;else if(p.t===CLD)bins[Math.min(19,Math.floor(clamp(p.x,0,.999)*20))]++}
+ const q=1-Math.exp(-nV/45);qS+=(q-qS)*Math.min(1,dt/2);
+ const D=1+14*(1-qS),zT=Math.max(.3,.125*D);zS+=(zT-zS)*Math.min(1,dt/1.5);
+ const TH=8;
+ // snow cap
+ const Tpk=tAt(hp);
+ if(Tpk>0&&S>0){const m=.004*Tpk*dt;const was=S;S=Math.max(0,S-m);const spill=(was-S)*90;landAcc+=0;for(let i=0;i<Math.floor(spill+rnd())&&P.length<MAXP;i++){const xs=snowLineX();mk(RUN,xs+rnd()*.02,hgt(xs),{})}}
+ let conv=0;
+ for(const p of P){if(p.dead)continue;p.a+=dt;
+  const w=windAt(p.x);
+  if(p.t===VAP){
+   const tv=.07+.004*temp+lift(p);p.vy+=(tv-p.vy)*Math.min(1,3*dt);
+   p.x+=(w+(rnd()-.5)*.02)*dt;p.h+=p.vy*dt;
+   const g=hgt(p.x)+.03;if(p.h<g)p.h=g;if(p.h>HMAX)p.h=HMAX;
+   if(p.h>zS){p.t=CLD;p.a=0;p.vy=0}
+  }else if(p.t===CLD){
+   p.vy+=(lift(p)+.01-p.vy)*Math.min(1,3*dt);
+   p.x+=(w*1.05+(rnd()-.5)*.015)*dt;p.h+=p.vy*dt+(rnd()-.5)*.01*dt*10;
+   const g=hgt(p.x)+.03;if(p.h<g)p.h=g;if(p.h>HMAX)p.h=HMAX;
+   if(p.h<zS-.08){p.t=VAP;p.a=0;p.vy=0}
+   else{const bi=Math.min(19,Math.floor(clamp(p.x,0,.999)*20)),cnt=bins[bi];
+    let go=false;
+    if(p.a>1.5&&cnt>TH){const r=Math.min(1.8,.35*(cnt-TH)/TH*(1+8*Math.max(0,lift(p))));if(rnd()<r*dt)go=true}
+    if(p.tr&&p.a>6)go=true;
+    if(go){bins[bi]--;conv++;p.t=tAt(p.h)<0?SNOW:RAIN;p.vy=p.t===SNOW?-.2:-.55;p.a=0}}
+  }else if(p.t===RAIN){
+   p.vy=-.55;p.x+=.012*dt;p.h+=p.vy*dt;
+   if(p.x<LAKE_END){if(p.h<=0){landAcc++;land[0]++;kill(p,'lake')}}
+   else{const g=hgt(p.x);if(p.h<=g){landAcc++;land[p.x<XP?1:2]++;toRun(p)}}
+   if(p.x>1)p.x-=1;
+  }else if(p.t===SNOW){
+   p.vy=-.2;p.x+=(.012+.01*Math.sin(simT*2+p.ph))*dt;p.h+=p.vy*dt;
+   if(tAt(p.h)>0)p.t=RAIN;
+   if(p.x<LAKE_END){if(p.h<=0){landAcc++;kill(p,'lake')}}
+   else{const g=hgt(p.x);if(p.h<=g){landAcc++;if(tAt(g)<0){if(p.tr){toRun(p);p.sk=1}else{S=Math.min(1,S+.015);kill(p,'snow')}}else toRun(p)}}
+   if(p.x>1)p.x-=1;
+  }else if(p.t===RUN){
+   const s=slope(p.x),dir=s>0.02?-1:s<-0.02?1:-1,mag=clamp(Math.abs(s)*.012,.04,.16);
+   p.x+=dir*mag*dt;p.h=hgt(p.x);
+   if(p.x<=LAKE_END){kill(p,'lake')}
+   else if((p.x>.985&&dir>0)||(p.h<1&&rnd()<.22*dt)){p.t=GW;p.vy=0;p.a=0}
+  }else if(p.t===GW){
+   const tw=wt(p.x);
+   if(p.x<SH-.03){p.h+=.12*dt;if(p.h>=-.01)kill(p,'lake')}
+   else{if(p.h>tw+.02)p.h-=.15*dt;else p.h=tw;p.x-=.045*dt}
+  }
+ }
+ if(conv)convAcc+=conv;
+ rate+=((conv/dt)-rate)*Math.min(1,dt/2.5);
+ // trail
+ if(trace&&!trace.dead){trace.trail=trace.trail||[];if(!trace.lastT||simT-trace.lastT>.07){trace.lastT=simT;trace.trail.push([trace.x,trace.h]);if(trace.trail.length>110)trace.trail.shift()}}
+ if(traceMsgT>0)traceMsgT-=dt;
+ P=P.filter(p=>!p.dead);
+}
+function snowLineX(){const hs=Math.max(tAt(0)/6.5,0);const target=Math.max(.3,hp*(1-.5*S));let best=XP;for(let i=0;i<=NT;i++){const x=i/NT;if(x>XP)break;if(x>SH&&TH_[i]>=target){best=x;break}}return best}
+function advance(sdt){const n=Math.max(1,Math.ceil(sdt/.04));for(let i=0;i<n;i++)step(sdt/n)}
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);try{new ResizeObserver(size).observe(cv)}catch(e){}
+const blob=document.createElement('canvas');blob.width=blob.height=48;{const b=blob.getContext('2d'),g=b.createRadialGradient(24,24,2,24,24,24);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.5,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=g;b.fillRect(0,0,48,48)}
+const STG={evap:'Evaporation',cond:'Condensation',prec:'Precipitation',coll:'Collection'};
+const SET={evap:[VAP],cond:[VAP,CLD],prec:[RAIN,SNOW],coll:[RUN,GW]};
+function tag(t,x,y,al,fs,dark){ctx.font=`700 ${fs}px system-ui`;ctx.textAlign=al;ctx.textBaseline='middle';const w=ctx.measureText(t).width,pad=4;let bx=al==='left'?x:al==='right'?x-w:x-w/2;bx=clamp(bx,3+pad,Wd-w-3-pad);
+ ctx.fillStyle=dark?'rgba(8,16,34,.72)':'rgba(255,255,255,.78)';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx-pad,y-fs*.7,w+pad*2,fs*1.4,5):ctx.rect(bx-pad,y-fs*.7,w+pad*2,fs*1.4);ctx.fill();
+ ctx.fillStyle=dark?'#e8eef8':'#0f1f33';ctx.textAlign='left';ctx.fillText(t,bx,y+.5)}
+function stageOf(p){return p.t===VAP?'evap':p.t===CLD?'cond':p.t===RAIN||p.t===SNOW?'prec':'coll'}
+function draw(){
+ const dark=document.documentElement.classList.contains('dark'),W=Wd,H=Ht,seaY=H*.8,K=(seaY-H*.05)/3.6,Y=h=>seaY-h*K,X=x=>x*W,now=performance.now()/1000;
+ const small=W<420,fs=small?10:12;
+ // sky
+ const sg=ctx.createLinearGradient(0,0,0,seaY);if(dark){sg.addColorStop(0,'#0a1630');sg.addColorStop(1,'#2b5384')}else{sg.addColorStop(0,'#4f9fe0');sg.addColorStop(1,'#cfe9f8')}
+ ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+ // sun (bigger and brighter with heat)
+ const heat=temp/35,sr=Math.max(10,Math.min(W*.07,H*.09))*(.8+.35*heat),sx=Math.max(sr+8,W*.09),sy=Math.max(sr+8,H*.12);
+ let g=ctx.createRadialGradient(sx,sy,sr*.4,sx,sy,sr*(2.4+2*heat));g.addColorStop(0,`rgba(255,196,60,${.45+.35*heat})`);g.addColorStop(1,'rgba(255,170,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,sr*(2.4+2*heat),0,7);ctx.fill();
+ ctx.strokeStyle='rgba(245,158,11,.8)';ctx.lineWidth=2;for(let i=0;i<12;i++){const a=i*Math.PI/6+now*.2,r1=sr*1.2,r2=sr*(1.35+.3*heat+.1*Math.sin(now*3+i));ctx.beginPath();ctx.moveTo(sx+Math.cos(a)*r1,sy+Math.sin(a)*r1);ctx.lineTo(sx+Math.cos(a)*r2,sy+Math.sin(a)*r2);ctx.stroke()}
+ g=ctx.createRadialGradient(sx-sr*.3,sy-sr*.3,sr*.1,sx,sy,sr);g.addColorStop(0,'#fff3b0');g.addColorStop(.6,'#fbbf24');g.addColorStop(1,'#f59e0b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fill();
+ // energy rays to the lake
+ ctx.save();ctx.strokeStyle=`rgba(245,158,11,${.25+.5*heat})`;ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.lineDashOffset=-now*20;
+ [.08,.18,.28].forEach(lx=>{ctx.beginPath();ctx.moveTo(sx+sr*.7,sy+sr*.7);ctx.lineTo(X(lx),seaY-3);ctx.stroke()});ctx.restore();
+ // height scale and condensation level
+ if(lbOn&&!small){ctx.save();ctx.font=`600 ${small?9:11}px system-ui`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=dark?'rgba(220,235,255,.8)':'rgba(15,31,51,.75)';ctx.strokeStyle=dark?'rgba(220,235,255,.3)':'rgba(15,31,51,.25)';ctx.lineWidth=1;
+  for(let k=1;k<=3;k++){if(Y(k)<sy+sr*2.2&&small)continue;ctx.beginPath();ctx.moveTo(0,Y(k));ctx.lineTo(10,Y(k));ctx.stroke();ctx.fillText(small?`${k}km ${Math.round(tAt(k))}°`:`${k} km, ${Math.round(tAt(k))} °C`,13,Y(k)-(small?0:0))}
+  ctx.restore()}
+ ctx.save();ctx.strokeStyle=dark?'rgba(255,255,255,.55)':'rgba(255,255,255,.9)';ctx.lineWidth=1.5;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(0,Y(zS));ctx.lineTo(W,Y(zS));ctx.stroke();ctx.restore();
+ // mountain forces air up (arrows)
+ if(mCur>.3){ctx.save();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.globalAlpha=Math.min(1,mCur);[.46,.56,.65].forEach(ax=>{const hh=hgt(ax)+.35,s=slope(ax),L=22,dx=L/Math.hypot(1,s*K/W),dy=s*K/W*dx;const px=X(ax),py=Y(hh);ctx.beginPath();ctx.moveTo(px-dx/2,py+dy/2);ctx.lineTo(px+dx/2,py-dy/2);ctx.stroke();const a=Math.atan2(-dy,dx);ctx.beginPath();ctx.moveTo(px+dx/2,py-dy/2);ctx.lineTo(px+dx/2-7*Math.cos(a-.5),py-dy/2+7*Math.sin(a-.5)*-1);ctx.moveTo(px+dx/2,py-dy/2);ctx.lineTo(px+dx/2-7*Math.cos(a+.5),py-dy/2+7*Math.sin(a+.5)*-1);ctx.stroke()});ctx.restore()}
+ // ground
+ const y0=Y(Math.max(hp,1)+.1);
+ let gg=ctx.createLinearGradient(0,y0,0,H);const rt=h=>clamp((Y(h)-y0)/(H-y0),0,1);
+ const stops=dark?[[3,'#7b8294'],[1.6,'#5b6272'],[.9,'#3c5a3a'],[0,'#35693a'],[-.14,'#5b4630'],[-1,'#3d2f20']]:[[3,'#c9ced8'],[1.6,'#9097a4'],[.9,'#6f9d57'],[0,'#5f9a4a'],[-.14,'#8a6b4a'],[-1,'#5a4330']];
+ let lastp=-1;stops.forEach(([h,c])=>{let p=h<-.9?1:rt(h);p=Math.max(p,lastp+.001);if(p>1)p=1;lastp=p;gg.addColorStop(p,c)});
+ ctx.fillStyle=gg;ctx.beginPath();ctx.moveTo(0,H);for(let i=0;i<=NT;i++)ctx.lineTo(X(i/NT),Y(TH_[i]));ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+ // water table band
+ ctx.fillStyle=dark?'rgba(2,132,199,.28)':'rgba(2,132,199,.25)';ctx.beginPath();ctx.moveTo(X(SH),Y(wt(SH)+.05));for(let x=SH;x<=1.0001;x+=.04)ctx.lineTo(X(x),Y(wt(x)+.05));for(let x=1;x>=SH-.0001;x-=.04)ctx.lineTo(X(x),Y(wt(x)-.07));ctx.closePath();ctx.fill();
+ // grass line
+ ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle=dark?'#3d8f4a':'#4ea03f';ctx.beginPath();let pen=false;for(let i=0;i<=NT;i++){const x=i/NT;if(x<SH-.01)continue;if(TH_[i]<1.3){const px=X(x),py=Y(TH_[i]);if(pen)ctx.lineTo(px,py);else{ctx.moveTo(px,py);pen=true}}else pen=false}ctx.stroke();
+ // lake
+ {const wv=Math.max(1.2,H*.004);ctx.beginPath();ctx.moveTo(0,seaY);for(let px=0;px<=X(LAKE_END);px+=6)ctx.lineTo(px,seaY+Math.sin(px*.06+now*2)*wv);const xe=X(LAKE_END);ctx.lineTo(xe,seaY);
+  for(let i=Math.floor(LAKE_END*NT);i>=0;i--){ctx.lineTo(X(i/NT),Y(Math.min(0,TH_[i])))}ctx.closePath();
+  const lg=ctx.createLinearGradient(0,seaY,0,seaY+K*.3);lg.addColorStop(0,dark?'#1488c4':'#38a8e0');lg.addColorStop(1,dark?'#075985':'#0369a1');ctx.fillStyle=lg;ctx.fill()}
+ // snow cap
+ {const hs=Math.max(tAt(0)/6.5,hp*(1-.55*S)),has=S>.001&&hs<hp;if(has){ctx.fillStyle='#fff';ctx.strokeStyle=dark?'#cfd8e6':'#dbe4f0';ctx.lineWidth=1;ctx.beginPath();let first=true,arr=[];for(let i=0;i<=NT;i++){if(TH_[i]>hs)arr.push(i)}
+   if(arr.length>1){ctx.moveTo(X(arr[0]/NT),Y(TH_[arr[0]]));arr.forEach(i=>ctx.lineTo(X(i/NT),Y(TH_[i])));for(let k=arr.length-1;k>=0;k--){const i=arr[k],th=Math.min(1,(TH_[i]-hs)/.25)*(3+11*S)*(H/400+.4);ctx.lineTo(X(i/NT),Y(TH_[i])+th)}ctx.closePath();ctx.fill();ctx.stroke()}}}
+ // stream shine
+ {const nr=P.reduce((a,p)=>a+(p.t===RUN?1:0),0);if(nr>2){ctx.strokeStyle=`rgba(56,189,248,${Math.min(.8,nr/20)})`;ctx.lineWidth=2.5;ctx.beginPath();let pn=false;for(let i=0;i<=NT;i++){const x=i/NT;if(x<SH||x>XP){pn=false;continue}if(TH_[i]<1.6){const py=Y(TH_[i])+1;if(pn)ctx.lineTo(X(x),py);else{ctx.moveTo(X(x),py);pn=true}}else pn=false}ctx.stroke()}}
+ // plants
+ const ts=Math.max(10,Math.min(H*.07,W*.05));
+ PLANTX.forEach((px,k)=>{const gh=hgt(px);if(gh>1.25)return;const bx=X(px),by=Y(gh);ctx.fillStyle=dark?'#6b4a2e':'#7a5230';ctx.fillRect(bx-ts*.08,by-ts*.7,ts*.16,ts*.72);
+  ctx.fillStyle=plOn?(dark?'#2f8f56':'#2f9e44'):(dark?'#4a6b55':'#8aa385');ctx.beginPath();ctx.arc(bx,by-ts*.85,ts*.42,0,7);ctx.arc(bx-ts*.28,by-ts*.62,ts*.3,0,7);ctx.arc(bx+ts*.28,by-ts*.62,ts*.3,0,7);ctx.fill()});
+ // highlight for selected / traced stage
+ const hl=sel||(trace?stageOf(trace):null),pulse=.5+.5*Math.sin(now*4);
+ if(hl){ctx.save();ctx.strokeStyle=`rgba(245,158,11,${.6+.4*pulse})`;ctx.fillStyle=`rgba(245,158,11,${.10+.08*pulse})`;ctx.lineWidth=3;ctx.setLineDash([9,6]);
+  let rx,ry,rw,rh;
+  if(hl==='evap'){rx=2;ry=Y(.9);rw=X(LAKE_END)-4;rh=seaY-ry+4}
+  else if(hl==='cond'){rx=2;ry=Y(zS+.25);rw=W-4;rh=.45*K}
+  else if(hl==='prec'){let a=P.filter(p=>p.t===RAIN||p.t===SNOW);if(a.length){let x1=1,x2=0,h2=0;a.forEach(p=>{x1=Math.min(x1,p.x);x2=Math.max(x2,p.x);h2=Math.max(h2,p.h)});rx=X(x1)-10;rw=X(x2)-X(x1)+20;ry=Y(h2+.1);rh=seaY-ry}else{rx=X(.3);rw=X(.65);ry=Y(zS);rh=seaY-ry}}
+  else{rx=2;ry=Y(.5);rw=W-4;rh=seaY-ry+(H-seaY)*.55}
+  if(hl==='coll'){ctx.beginPath();ctx.moveTo(X(SH),Y(TH_[Math.floor(SH*NT)]));for(let i=Math.floor(SH*NT);i<=NT;i++)ctx.lineTo(X(i/NT),Y(TH_[i]));ctx.stroke();ctx.strokeRect(2,seaY-3,X(LAKE_END)-4,(H-seaY)*.5)}
+  else{ctx.beginPath();ctx.rect(rx,ry,rw,rh);ctx.fill();ctx.stroke()}ctx.restore()}
+ // particles
+ const pr=Math.max(2,Math.min(W,H*1.6)*.0055),dimSet=sel?SET[sel]:null;
+ for(const p of P){const px=X(p.x),py=Y(p.h);ctx.globalAlpha=dimSet&&dimSet.indexOf(p.t)<0?.25:1;
+  if(p.t===VAP){ctx.fillStyle=dark?'rgba(214,226,242,.95)':'rgba(236,243,250,.96)';ctx.strokeStyle=dark?'rgba(150,175,210,.7)':'rgba(80,110,150,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(px,py,pr*(.9+.3*Math.sin(now*5+p.ph)),0,7);ctx.fill();ctx.stroke()}
+  else if(p.t===CLD){ctx.drawImage(blob,px-pr*3.4,py-pr*3.4,pr*6.8,pr*6.8);ctx.globalAlpha*=.8;ctx.fillStyle=dark?'#dbe7f6':'#fff';ctx.beginPath();ctx.arc(px,py,pr*.8,0,7);ctx.fill()}
+  else if(p.t===RAIN){ctx.strokeStyle=dark?'#38bdf8':'#0284c7';ctx.lineWidth=Math.max(1.6,pr*.7);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-1,py-pr*3.2);ctx.stroke()}
+  else if(p.t===SNOW){ctx.fillStyle='#fff';ctx.strokeStyle=dark?'#9fb5d4':'#5d7ea8';ctx.lineWidth=1;ctx.beginPath();ctx.arc(px,py,pr*1.1,0,7);ctx.fill();ctx.stroke()}
+  else if(p.t===RUN){ctx.fillStyle=dark?'#38bdf8':'#0284c7';ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,py-pr*.5,pr*1.1,pr*.7,0,0,7);ctx.fill();ctx.stroke()}
+  else{ctx.fillStyle=dark?'#0ea5e9':'#075985';ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(px,py,pr*.85,0,7);ctx.fill();ctx.stroke()}}
+ ctx.globalAlpha=1;
+ // tracer
+ if(trace&&!trace.dead){const tr=trace.trail||[];if(tr.length>1){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+   for(let i=1;i<tr.length;i++){const a=i/tr.length;ctx.strokeStyle=`rgba(255,255,255,${.9*a})`;ctx.lineWidth=5.5*a+1;ctx.beginPath();ctx.moveTo(X(tr[i-1][0]),Y(tr[i-1][1]));ctx.lineTo(X(tr[i][0]),Y(tr[i][1]));ctx.stroke()}
+   for(let i=1;i<tr.length;i++){const a=i/tr.length;ctx.strokeStyle=`rgba(249,115,22,${a})`;ctx.lineWidth=3*a+.5;ctx.beginPath();ctx.moveTo(X(tr[i-1][0]),Y(tr[i-1][1]));ctx.lineTo(X(tr[i][0]),Y(tr[i][1]));ctx.stroke()}ctx.restore()}
+  const px=X(trace.x),py=Y(trace.h),r=pr*2.2+2*pulse;ctx.fillStyle=trace.t===VAP?'#e2e8f0':trace.t===SNOW?'#fff':trace.t===CLD?'#f1f5f9':'#0284c7';ctx.strokeStyle='#f97316';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px,py,r+4,0,7);ctx.stroke();
+  const nm=trace.t===VAP?'Evaporation':trace.t===CLD?'Condensation':trace.t===RAIN?'Precipitation: rain':trace.t===SNOW?'Precipitation: snow':trace.t===RUN?(trace.sk?'Collection: snow melts':'Collection: runoff'):'Collection: groundwater';
+  tag(nm,px,py-r-12<10?py+r+14:py-r-12,'center',fs+1,dark)}
+ else if(traceMsgT>0&&traceMsg){tag(traceMsg,W/2,seaY+(H-seaY)*.4,'center',fs+1,dark)}
+ // labels
+ if(lbOn){if(!small)tag('Sun adds energy',sx,sy+sr*1.9+6,'center',fs,dark);
+  if(!small||W>300){tag('1 Evaporation',X(.02),Y(.6),'left',fs,dark)}
+  tag(small?'2 Condensation':`2 Condensation level, ${zS.toFixed(1)} km`,small?X(.3):X(.2),Y(zS)-(small?9:11),small?'center':'left',fs,dark);
+  let sxp=0,syp=0,np=0;for(const p of P){if((p.t===RAIN||p.t===SNOW)&&p.x>SH){sxp+=p.x;syp+=p.h;np++}}
+  if(np>3)tag('3 Precipitation',X(sxp/np)+10,Y(syp/np*.7),'left',fs,dark);else tag('3 Precipitation',X(.62),Y(Math.max(.6,zS*.6)),'left',fs,dark);
+  tag('4 Collection',X(.17),seaY+(H-seaY)*.45,'center',fs,dark);
+  if(!small){tag('Lake or ocean',X(.17),seaY+(H-seaY)*.75,'center',fs,dark);tag('Groundwater',X(.62),Y(wt(.62))+K*.04+8,'center',fs,dark)}
+  if(mCur>.5){const t0=tAt(hp);tag(small?'Mountain':`Mountain, ${Math.round(t0)} °C at the top`,X(XP),Y(hp)-(small?10:14),'center',fs,dark)}
+  if(plOn&&!small){const g0=hgt(.93);tag('Plants release vapour',X(.9),Y(g0)-ts*1.6,'center',fs,dark)}}
+}
+// ---------- UI ----------
+const cache={};function setT(id,t){if(cache[id]!==t){cache[id]=t;$(id).textContent=t}}
+const STXT={evap:"The Sun's energy changes liquid water into a gas, vapour, and it rises. Plants let out vapour too.",
+ cond:"Air cools 6.5 °C per km going up. Cool air holds less vapour, so vapour changes into liquid drops: a cloud.",
+ prec:"Cloud drops join and get heavy. Gravity pulls them down as rain, or snow if the air is below 0 °C.",
+ coll:"Gravity pulls water downhill. It runs in streams or soaks in as groundwater, then flows back to the lake."};
+const CHIP={evap:['liquid','gas'],cond:['gas','liquid'],prec:['liquid'],coll:['liquid']};
+function chipHtml(a){return a.map((s,i)=>(i?'<span class="arr"> to </span>':'')+`<span class="pill ${s}">${s}</span>`).join('')}
+function ui(){
+ const ev=Math.pow(2,(temp-20)/10),dew=temp-zS/.125,pk=tAt(hp);
+ setT('rQ',Math.round(qS*100)+'%');setT('rZ',zS.toFixed(1)+' km');
+ const mm=rate*.4,snowing=P.some(p=>p.t===SNOW),raining=P.some(p=>p.t===RAIN);
+ if(rate<.15&&!(snowing||raining)){setT('rP','None');setT('rPl','Rain / Snow')}
+ else{const sn=snowing&&(!raining||P.filter(p=>p.t===SNOW).length>P.filter(p=>p.t===RAIN).length);setT('rP',Math.max(.1,mm).toFixed(1)+' mm/h');setT('rPl',sn?'Snow':'Rain')}
+ setT('tempT',temp+' °C');
+ setT('ev',`Evaporation now: ${ev.toFixed(1)}× the 20 °C rate. It doubles about every 10 °C.`);
+ setT('zz',`Cloud base z = 125 m × (${Math.round(temp)} − ${dew.toFixed(0)}) = ${Math.round(zS*1000)} m. Air cools 6.5 °C per km.`);
+ const nC=P.reduce((a,p)=>a+(p.t===CLD?1:0),0);let s;
+ const tg=sel||(trace?stageOf(trace):null);
+ if(rate>.6&&snowing&&!raining||(snowing&&rate>.6&&pk<0))s='The air up high is below 0 °C, so gravity pulls the cloud down as snow.';
+ else if(rate>.6)s=mtOn?'The mountain pushes air up. It cools, clouds get heavy, and gravity pulls rain down.':'Cloud drops joined up and got heavy, so gravity pulls them down as rain.';
+ else if(nC>8)s=`Rising air cools 6.5 °C each km. At ${zS.toFixed(1)} km vapour turns into cloud drops.`;
+ else if(temp<4)s='It is cold, so little water evaporates and not much vapour rises.';
+ else s='The Sun gives energy, so lake water turns into vapour. Warmer air means faster evaporation.';
+ setT('st',s);
+ const info=$('info');info.classList.toggle('act',!!tg);
+ setT('stg',tg?(sel?STG[sel]:'Tracing a drop: '+STG[tg]):'The water cycle');
+ setT('why',tg?STXT[tg]:'');
+ let ch=tg?CHIP[tg]:null;if(trace)ch=trace.t===VAP?['gas']:trace.t===SNOW?['solid']:['liquid'];else if(sel==='prec'&&(pk<0||snowing))ch=['liquid','solid'];
+ const chs=ch?chipHtml(ch):'';if(cache.chip!==chs){cache.chip=chs;$('chip').innerHTML=chs}
+ document.querySelectorAll('[data-s]').forEach(b=>{const v=String(sel===b.dataset.s);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v);b.classList.toggle('now',!sel&&!!trace&&stageOf(trace)===b.dataset.s)})}
+$('temp').oninput=e=>{temp=+e.target.value;ui()};
+$('bMt').onclick=()=>{mtOn=!mtOn;$('bMt').setAttribute('aria-pressed',String(mtOn))};
+$('bPl').onclick=()=>{plOn=!plOn;$('bPl').setAttribute('aria-pressed',String(plOn))};
+$('bLb').onclick=()=>{lbOn=!lbOn;$('bLb').setAttribute('aria-pressed',String(lbOn))};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.s?null:b.dataset.s;ui()});
+$('bPlay').onclick=()=>{playing=!playing;$('bPlay').textContent=playing?'Pause':'Play';$('bPlay').setAttribute('aria-label',playing?'Pause':'Play')};
+$('bSpd').onclick=()=>{speed=speed===1?2:speed===2?.5:1;$('bSpd').textContent='Speed '+(speed===.5?'½':speed)+'×';$('bSpd').setAttribute('aria-label','Speed '+(speed===.5?'one half':speed)+' times')};
+$('bTr').onclick=()=>{if(trace){trace.dead=1;trace=null;traceMsg='';$('bTr').setAttribute('aria-pressed','false');return}
+ P=P.filter(p=>!p.dead);const p=mk(VAP,.04+rnd()*.2,.01,{vy:.05,tr:1});p.trail=[];trace=p;traceMsgT=0;$('bTr').setAttribute('aria-pressed','true');if(!playing)$('bPlay').click()};
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!document.hidden){if(playing)advance(dt*speed);draw();ui()}
+ requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+size();
+// warm up so the scene starts alive
+for(let i=0;i<450;i++)step(.04);
+window.waterLab={step:s=>advance(s),set:o=>{if('temp'in o){temp=o.temp;$('temp').value=temp}if('mt'in o){mtOn=o.mt;$('bMt').setAttribute('aria-pressed',String(mtOn))}if('pl'in o){plOn=o.pl;$('bPl').setAttribute('aria-pressed',String(plOn))}},
+ get:()=>{const c=[0,0,0,0,0,0];P.forEach(p=>c[p.t]++);return{n:P.length,c,q:qS,z:zS,rate,S,hp,pk:tAt(hp),trace:trace?trace.t:null,nP:P.length}},
+ land:()=>land.slice(),bins:()=>Array.from(bins),snowFallX:()=>P.filter(p=>p.t===SNOW).map(p=>[+p.x.toFixed(2),+p.h.toFixed(2)]).slice(0,30)};
+ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
