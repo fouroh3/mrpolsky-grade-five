@@ -1,0 +1,26 @@
+t=Prism Lab
+h=Volume of a prism
+tabs=Build|Check
+css=.sl{display:grid;grid-template-columns:62px 1fr 24px;gap:6px;align-items:center;font-size:14px;margin:1px 0}.sl input{width:100%}
+---
+var l=4,w=3,h=2,layers=2,mode=1,Q;
+function prism(){var u=22,dx=.55*u,dy=.35*u,W=w*dx,X0=14,Y0=14+w*dy,svg='<svg class="fig" viewBox="0 0 '+(X0+l*u+w*dx+12)+' '+(Y0+h*u+12)+'" style="max-height:34vh" role="img" aria-label="A rectangular prism '+l+' by '+w+' by '+h+'">';
+ var F=function(ptsA,fill){return '<polygon points="'+ptsA.map(function(p){return p.join(',')}).join(' ')+'" fill="'+fill+'" stroke="#0f172a" stroke-width="1.2"/>'};
+ // front face grid (l x h), layers shaded
+ for(var j=0;j<h;j++)for(var i=0;i<l;i++){var x=X0+i*u,y=Y0+(h-1-j)*u;svg+=F([[x,y],[x+u,y],[x+u,y+u],[x,y+u]],j<layers?'#1464ed':'#cbd5e1')}
+ // right face (w x h)
+ for(var j=0;j<h;j++)for(var k=0;k<w;k++){var x=X0+l*u+k*dx,y=Y0+(h-1-j)*u-k*dy;svg+=F([[x,y],[x+dx,y-dy],[x+dx,y-dy+u],[x,y+u]],j<layers?'#0f4fc4':'#94a3b8')}
+ // top face (l x w)
+ for(var k=0;k<w;k++)for(var i=0;i<l;i++){var x=X0+i*u+k*dx,y=Y0-k*dy;svg+=F([[x,y],[x+u,y],[x+u+dx,y-dy],[x+dx,y-dy]],layers===h?'#60a5fa':'#e2e8f0')}
+ return svg+'</svg>'}
+function sl(id,lab,v,mx){return '<div class="sl"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="1" max="'+mx+'" value="'+v+'"><b id="v'+id+'">'+v+'</b></div>'}
+function build(){$('pane').innerHTML='<div id="pv"></div>'+sl('sl','Length',l,8)+sl('sw','Width',w,6)+sl('sh','Height',h,6)+sl('sy','Layers',layers,h)+'<p id="rs" style="margin:6px 0"></p>';upd();
+ ['sl','sw','sh','sy'].forEach(function(id){$(id).oninput=function(){l=+$('sl').value;w=+$('sw').value;h=+$('sh').value;$('sy').max=h;layers=Math.min(+$('sy').value,h);if(id==='sh')layers=h;$('sy').value=layers;upd()}})}
+function upd(){$('pv').innerHTML=prism();$('vsl').textContent=l;$('vsw').textContent=w;$('vsh').textContent=h;$('vsy').textContent=layers;var base=l*w;
+ $('rs').innerHTML='One layer: '+l+' × '+w+' = <b>'+base+'</b> cubes. '+layers+' layer'+(layers>1?'s':'')+': '+base+' × '+layers+' = <b>'+base*layers+'</b> cubes.'+(layers===h?' Volume = '+l+' × '+w+' × '+h+' = <b>'+l*w*h+' cubic units</b>.':' Slide Layers to fill the box.')}
+function chk(){var a=[2,3,4,5,6][Math.floor(Math.random()*5)],b=[2,3,4,5][Math.floor(Math.random()*4)],c=[2,3,4,5][Math.floor(Math.random()*4)],v=a*b*c;Q={a:a,b:b,c:c,v:v};
+ var o=[v,v+a*b,Math.max(2,v-b*c),a+b+c].filter(function(x,i,r){return r.indexOf(x)===i}).sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<div class="q">A box is '+a+' cm long, '+b+' cm wide and '+c+' cm tall. What is its volume?</div><div class="ch" id="ch">'+o.map(function(x){return '<button>'+x+' cm³</button>'}).join('')+'</div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(bt){bt.onclick=function(){var ok=parseInt(bt.textContent)===v;bt.classList.add(ok?'good':'bad');$('f').innerHTML=ok?'<b>Yes!</b> '+a+' × '+b+' × '+c+' = '+v+' cm³. One layer is '+a*b+' cubes, and there are '+c+' layers.':'Volume is length × width × height. Find the cubes in one layer first.';if(ok)$('nx').hidden=false}});$('nx').onclick=chk}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?build():chk()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};build();
