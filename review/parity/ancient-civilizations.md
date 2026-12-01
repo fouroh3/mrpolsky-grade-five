@@ -38,3 +38,25 @@ The old site had no Ancient Civilizations unit. It covered Canada (Regions of Ca
 - BBC Bitesize links could not be machine-checked from here. They should be clicked once by a person.
 - Dates are approximate and written as "about". Where historians disagree, the text says so.
 - Black Gold's Grade 5 Google Sites (CC BY-NC-SA): nothing was copied.
+
+## Experience chosen for each lesson (text-light, one idea per device)
+
+| Lesson | Main experience |
+|---|---|
+| 1 What makes a civilization | Scrub a real BCE/CE timeline |
+| 2 History detectives | Investigate: sort and compare sources, match experts, new evidence |
+| 3 Rivers and coasts | Explore a real map layer by layer |
+| 4 Latitude and longitude | Find ancient cities by coordinates on a real map |
+| 5 When nature changes everything | Build a Roman aqueduct (slope), then decide: adapt or move |
+| 6 Farms to cities | Play a village into a town |
+| 7 Markets, money and taxes | Play market day: barter, money, taxes |
+| 8 Trade routes | Travel the Silk Road, Royal Road, Sahara and sea routes on a map |
+| 9 Rulers and power | Compare how rulers got and kept power |
+| 10 Social classes | Build and compare social pyramids |
+| 11 Rise and fall of empires | Scrub empires on a timeline |
+| 12 Ancient ideas we still use | Hunt for legacies in a Canadian town; watch ideas evolve |
+| Meet the people (12) | Talk to a person, walk through their building, see their mindset and dilemma, find them on a map |
+
+Learn It text was cut by more than half (about 2,500 to 1,000 words) and no two text-only ideas sit side by side.
+
+People are real where evidence exists (Enheduanna, Hammurabi, Hatshepsut, Qin Shi Huang, Ashoka, Pericles, Terentius Neo, Claudia Severa, Cyrus, Amanirenas, Mansa Musa). The bead-maker is imagined from evidence and labelled so. All spoken answers are labelled "Imagined from evidence" and carry a "How we know" line. Facts were written from memory without web access: a person should check the flagged items (Terentius Neo's identity, Ashoka's edict languages, Amanirenas's dates, Mansa Musa's reign dates, the Ur ziggurat's later date) before launch.
