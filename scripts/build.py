@@ -195,7 +195,9 @@ def companion(frm, sections, tools):
 def hero(frm, title, intro, crumbs, unit):
     L = lambda p: link(frm, p)
     trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
-    art = f'--unit-art:url({L(unit["art"])});' if unit.get('art') else ''
+    # The url() sits in a custom property that the stylesheet in assets/ uses, so the browser resolves it
+    # against assets/, not the page. Write it relative to assets/ so it works at every page depth.
+    art = f'--unit-art:url({relpath(unit["art"].lstrip("/"), "assets")});' if unit.get('art') else ''
     return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
             f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p></header>')
 
