@@ -728,3 +728,8 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
  .reference-unit .topic-heading:after,.dark .reference-unit .topic-heading:after{background:linear-gradient(180deg,#051526f4 0%,#051526ee 58%,#051526a0 76%,#05152620 100%)}
 }
 .word-slot{flex:0 0 100%;list-style:none}.word-slot[hidden]{display:none}.word-slot .word-panel{margin:.2rem 0 .4rem}
+/* Hubs on phones: keep the banner short so the lessons are reached fast */
+@media(max-width:760px){
+ .unit-hub .reference-unit .topic-heading.immersive-heading,.reference-unit .topic-heading.immersive-heading{padding-bottom:96px;min-height:0}
+ .unit-hub .reference-unit .topic-heading.immersive-heading>p:not(.hero-actions){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
