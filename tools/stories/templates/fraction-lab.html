@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fraction Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.fb{display:flex;height:34px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0;background:var(--paper)}.fb i{flex:1;border-right:1.5px solid var(--ink);cursor:pointer}.fb i:last-child{border-right:0}.fb i.on{background:var(--c,#1464ed)}
+.fr{display:inline-grid;text-align:center;font:800 22px/1.05 Manrope,sans-serif;vertical-align:middle}.fr b{border-bottom:3px solid currentColor;padding:0 4px}.fr span{padding:0 4px}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.nl{position:relative;height:36px;margin:12px 8px 20px}.nl:before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;background:var(--ink);border-radius:2px}.nl u{position:absolute;top:8px;width:2px;height:20px;background:var(--ink);text-decoration:none}.nl em{position:absolute;top:26px;font:700 11px "DM Sans";transform:translateX(-50%);font-style:normal}.nl s{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--c,#dc2626);transform:translateX(-8px);text-decoration:none;border:2px solid #fff}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 18px "DM Sans"}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:64px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+</style></head><body><div class="app">
+<div class="top"><h1>Fraction lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Show me</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;function fr(n,d){return "<span class=\"fr\"><b>"+n+"</b><span>"+d+"</span></span>"}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bar(n,d,c,click){var h="<div class=\"fb\" style=\"--c:"+c+"\">";for(var i=0;i<d;i++)h+="<i data-i=\""+i+"\" class=\""+(i<n?"on":"")+"\"></i>";return h+"</div>"}
+var mode=1,d=4,n=3,T,sel;
+function nl(n,d){var h='<div class="nl">';for(var i=0;i<=d;i++)h+='<u style="left:'+(i/d*100)+'%"></u>'+(d<=8||i%2===0?'<em style="left:'+(i/d*100)+'%">'+(i===0?'0':i===d?'1':i+'/'+d)+'</em>':'');return h+'<s style="left:'+(n/d*100)+'%"></s></div>'}
+function explore(){$('pane').innerHTML='<p style="margin:0">The bottom number says how many equal parts. The top number says how many you have.</p><div class="row"><label>Parts <select class="sel" id="sd">'+[2,3,4,5,6,8,10,12].map(function(x){return '<option'+(x===d?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Shaded <select class="sel" id="sn">'+Array.apply(null,Array(d+1)).map(function(_,i){return '<option'+(i===n?' selected':'')+'>'+i+'</option>'}).join('')+'</select></label></div><div style="margin:8px 0">'+fr(n,d)+' <span style="font-size:15px">'+n+' of '+d+' equal parts</span></div>'+bar(n,d,'#1464ed')+nl(n,d)+'<p class="note">'+(n===0?'0 parts is 0.':n===d?'All the parts make 1 whole.':n*2<d?'Less than one half.':n*2===d?'Exactly one half.':'More than one half.')+'</p>';
+ $('sd').onchange=function(){d=+$('sd').value;if(n>d)n=d;explore()};$('sn').onchange=function(){n=+$('sn').value;explore()}}
+function show(){var dd=[2,3,4,5,6,8,10,12][rnd(0,7)];T={n:rnd(1,dd-1),d:dd};sel=0;var h='<div class="q">Click parts to shade '+fr(T.n,T.d)+'</div><div class="fb" style="--c:#0f766e" id="b">';for(var i=0;i<T.d;i++)h+='<i data-i="'+i+'"></i>';h+='</div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New fraction</button></div><p id="f" role="status"></p>';$('pane').innerHTML=h;
+ $('b').querySelectorAll('i').forEach(function(x){x.onclick=function(){x.classList.toggle('on');sel=$('b').querySelectorAll('.on').length}});
+ $('ck').onclick=function(){$('f').innerHTML=sel===T.n?'<b>Yes!</b> '+T.n+' of '+T.d+' parts is '+fr(T.n,T.d)+'.':sel>T.n?'Too many parts shaded. You shaded '+sel+'. You need '+T.n+'.':'Not enough shaded. You shaded '+sel+'. You need '+T.n+'.'};$('nx').onclick=show}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?explore():show()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};explore();
+})();
+</script></body></html>
