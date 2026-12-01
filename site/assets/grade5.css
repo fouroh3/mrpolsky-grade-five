@@ -871,3 +871,32 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
  .idea:nth-of-type(even)>div:has(>.idea-visual)>.idea-visual{grid-column:1}
 }
 .rx-open{white-space:normal}.rx-card .rx-open{display:flex;width:100%;justify-content:space-between}
+
+/* ---- Lesson flow, round 3: purposeful asides and split workbenches (video stays full width) ---- */
+/* Video: notice and jobs share a row above the full-width player */
+@media(min-width:900px){
+ .video-section.topic-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-4);align-items:stretch}
+ .video-section.topic-section>*{grid-column:1/-1}
+ .video-section.topic-section>.video-notice:not(.video-note){grid-column:1;grid-row:3;margin:var(--sp-2) 0 0}
+ .video-section.topic-section>.watch-for{grid-column:2;grid-row:3;margin:var(--sp-2) 0 0}
+ .video-section.topic-section>.video-notice:not(.video-note):last-of-type{grid-column:1/-1}
+}
+.video-section .watch-for ul{gap:0}.video-section .watch-for label{min-height:40px;padding:.3rem 0}
+
+/* If you're curious: a tucked-away aside, title on the left, optional cards on the right */
+.dig-deeper{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);column-gap:var(--sp-5);align-items:start;margin:var(--sp-5) 0 0;padding:var(--sp-4) var(--sp-5);border:1.5px dashed var(--g5-line);border-radius:16px;background:transparent}
+.dig-deeper h3{grid-column:1;font-size:1.05rem}
+.dig-deeper .dig-tip{grid-column:1;margin:var(--sp-1) 0 0;font-size:.88rem;color:var(--g5-muted)}
+.dig-deeper .dig-card{grid-column:2}
+.dig-deeper h3,.dig-deeper .dig-tip{grid-row:auto}
+.dig-deeper .dig-card:first-of-type{grid-row:1/span 3}
+@media(max-width:760px){.dig-deeper{display:block;padding:var(--sp-4)}}
+
+/* Quick check and Practice: the heading sits beside the question card, so the card is the hero */
+@media(min-width:1151px){
+ .reference-unit .reference-content>.quiz-section.topic-section[data-quiz]:not(#review){display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:var(--sp-5);align-items:start}
+ .quiz-section.topic-section[data-quiz]:not(#review)>.section-kicker,.quiz-section.topic-section[data-quiz]:not(#review)>h2,.quiz-section.topic-section[data-quiz]:not(#review)>p{grid-column:1}
+ .quiz-section.topic-section[data-quiz]:not(#review)>.quiz-card{grid-column:2;grid-row:1/span 4}
+ .quiz-section.topic-section[data-quiz]:not(#review)>h2{font-size:1.5rem}
+ .quiz-section.topic-section[data-quiz]:not(#review)>p{font-size:.92rem;color:var(--g5-muted)}
+}
