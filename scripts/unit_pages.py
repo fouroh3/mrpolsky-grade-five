@@ -184,7 +184,7 @@ def build_hub(b, subj, unit):
     if all(l.get('card') for l in unit['lessons']):
         # optional visual lesson cards: each lesson gives a picture ('card') drawn in code
         cards = ''.join(f'<a class="lesson-card" href="{L(l["path"])}"><span class="lesson-card-art"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></span>'
-                        f'<span class="lesson-card-body"><b>Lesson {n}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>'
+                        f'<span class="lesson-card-body"><b>{"Meet" if l.get("person") else f"Lesson {n}"}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>'
                         for n, l in enumerate(unit['lessons'], 1))
         lesson_list = f'<div class="lesson-card-grid">{cards}</div>'
     else:
@@ -196,7 +196,7 @@ def build_hub(b, subj, unit):
         num = {l['path']: n for n, l in enumerate(unit['lessons'], 1)}
         by = {l['slug']: l for l in unit['lessons']}
         card = lambda l: (f'<a class="lesson-card" href="{L(l["path"])}"><span class="lesson-card-art"><img src="{L(l["card"])}" alt="" loading="lazy" width="480" height="270"></span>'
-                          f'<span class="lesson-card-body"><b>Lesson {num[l["path"]]}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>')
+                          f'<span class="lesson-card-body"><b>{"Meet" if l.get("person") else "Lesson " + str(num[l["path"]])}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>')
         lesson_list = ''.join(f'<div class="lesson-group"><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p>'
                               f'<div class="lesson-card-grid">{"".join(card(by[x]) for x in g["lessons"])}</div></div>' for g in unit['lesson_groups'])
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])

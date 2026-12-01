@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4de"/><stop offset=".75" stop-color="#fbeccb"/><stop offset="1" stop-color="#fdf1d6"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae6e"/><stop offset="1" stop-color="#b98348"/></linearGradient>
+<linearGradient id="pil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a76a"/><stop offset=".35" stop-color="#f0d9a6"/><stop offset="1" stop-color="#b8935a"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8a68a"/><stop offset="1" stop-color="#7d6c58"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b0c" stop-opacity="0"/><stop offset="1" stop-color="#2d1b0c" stop-opacity=".35"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="90" cy="60" r="26" fill="#fff6d0"/>
+<g fill="#fff" opacity=".7"><ellipse cx="300" cy="50" rx="80" ry="8"/><ellipse cx="520" cy="78" rx="60" ry="6"/></g>
+<path d="M0 240 Q150 190 300 235 T600 225 T800 240 V340 H0Z" fill="#a9c0a0" opacity=".7"/>
+<path d="M0 270 Q200 235 400 268 T800 262 V340 H0Z" fill="#86a97a"/>
+<!-- ground -->
+<rect y="330" width="800" height="120" fill="url(#road)"/>
+<path d="M0 330 Q200 322 400 330 T800 326 V340 Q600 346 400 340 T0 342Z" fill="#8aa95e"/>
+<path d="M0 395 Q250 384 500 398 T800 390" fill="none" stroke="#a8743c" stroke-width="2" opacity=".5"/>
+
+<!-- STUPA -->
+<g transform="translate(130 0)">
+<ellipse cx="0" cy="336" rx="110" ry="8" fill="#2d1b0c" opacity=".2"/>
+<rect x="-98" y="316" width="196" height="16" fill="#d9c9a0"/>
+<rect x="-90" y="300" width="180" height="16" fill="#e8dbb8"/>
+<path d="M-80 300 Q-80 200 0 200 Q80 200 80 300Z" fill="#f6edd6"/>
+<path d="M-80 300 Q-80 200 0 200 Q80 200 80 300" fill="none" stroke="#d3c39b" stroke-width="3"/>
+<path d="M-50 296 Q-52 230 -20 208" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/>
+<rect x="-24" y="184" width="48" height="16" fill="#e6d7b0"/>
+<g stroke="#b69a60" stroke-width="2"><path d="M-24 192H24M-12 184v16M0 184v16M12 184v16"/></g>
+<path d="M0 184V140" stroke="#a88c4c" stroke-width="4"/>
+<path d="M-26 156 H26 M-18 148 H18 M-10 140 H10" stroke="#a88c4c" stroke-width="5" stroke-linecap="round"/>
+<!-- railing -->
+<g stroke="#b8985c" stroke-width="4"><path d="M-96 330V300M-76 330V300M-56 330V300M-36 330V300M-16 330V300M4 330V300M24 330V300M44 330V300M64 330V300M84 330V300"/></g>
+<path d="M-98 300H98" stroke="#b8985c" stroke-width="5"/>
+<!-- door niche -->
+<path d="M-12 300 V284 Q0 274 12 284 V300Z" fill="#6a4c24" opacity=".8"/>
+</g>
+
+<!-- REST HOUSE -->
+<g transform="translate(250 0)">
+<ellipse cx="70" cy="336" rx="86" ry="6" fill="#2d1b0c" opacity=".2"/>
+<rect x="4" y="260" width="12" height="76" fill="#8a5a38"/><rect x="124" y="260" width="12" height="76" fill="#8a5a38"/>
+<rect x="60" y="260" width="12" height="76" fill="#8a5a38" opacity=".7"/>
+<path d="M-12 262 L70 214 L152 262Z" fill="#c9a24c"/>
+<path d="M-12 262 L70 214 L152 262" fill="none" stroke="#8a6a2c" stroke-width="4"/>
+<g stroke="#a88540" stroke-width="2"><path d="M10 252L60 224M30 256L66 222M100 222L130 252M80 220L112 254"/></g>
+<rect x="8" y="310" width="124" height="8" fill="#a8734a"/>
+<!-- travelers resting -->
+<g><circle cx="40" cy="288" r="8" fill="#a46a44"/><path d="M30 318 Q30 296 40 296 Q50 296 50 318Z" fill="#1f6f5c"/><circle cx="40" cy="282" r="9" fill="#f4ecd6" opacity="0"/><path d="M30 284 Q40 274 50 284 Q44 282 30 284Z" fill="#f4ecd6"/></g>
+<g><circle cx="98" cy="290" r="8" fill="#9a6440"/><path d="M88 318 Q88 298 98 298 Q108 298 108 318Z" fill="#b3411f"/><path d="M88 286 Q98 276 108 286 Q102 284 88 286Z" fill="#241710"/></g>
+</g>
+
+<!-- WELL -->
+<g transform="translate(430 0)">
+<ellipse cx="22" cy="338" rx="44" ry="6" fill="#2d1b0c" opacity=".2"/>
+<path d="M0 332 V304 Q0 296 22 296 Q44 296 44 304 V332Z" fill="#c9a06a"/>
+<path d="M0 304 Q22 312 44 304" fill="none" stroke="#8a6a3a" stroke-width="3"/>
+<ellipse cx="22" cy="298" rx="22" ry="6" fill="#3a2a18"/><ellipse cx="22" cy="300" rx="16" ry="3.5" fill="#4f93a8"/>
+<g stroke="#8a6a3a" stroke-width="2" opacity=".6"><path d="M0 316H44M8 304V332M24 316V332M38 304V332"/></g>
+<!-- sweep pole -->
+<path d="M-6 332 V270" stroke="#5a3a20" stroke-width="5"/><path d="M-30 276 L56 262" stroke="#5a3a20" stroke-width="4"/>
+<path d="M52 263 V290" stroke="#8a6a3a" stroke-width="1.5"/><path d="M46 290 H58 L56 300 H48Z" fill="#8a5a38"/>
+<!-- woman with pot -->
+<g transform="translate(-34 0)"><circle cx="0" cy="300" r="8" fill="#a46a44"/><path d="M-8 296 Q0 286 8 296 L8 300 Q0 292 -8 300Z" fill="#241710"/><path d="M-10 336 Q-10 310 0 308 Q10 310 10 336Z" fill="#b3411f"/><path d="M-6 292 q0 -12 6 -12 q6 0 6 12z" fill="#b8532e"/></g>
+</g>
+
+<!-- BIG TREE -->
+<g transform="translate(520 342)">
+<path d="M-8 0 Q-6 -50 -4 -80 H4 Q6 -50 8 0Z" fill="#5a3d24"/>
+<ellipse cx="0" cy="-112" rx="62" ry="44" fill="#3f6e38"/><ellipse cx="-22" cy="-124" rx="34" ry="24" fill="#559048"/><ellipse cx="26" cy="-100" rx="30" ry="20" fill="#4a7a3e"/>
+<ellipse cx="0" cy="4" rx="46" ry="6" fill="#2d1b0c" opacity=".2"/>
+</g>
+
+<!-- LION PILLAR -->
+<g transform="translate(610 0)">
+<ellipse cx="0" cy="352" rx="60" ry="8" fill="#2d1b0c" opacity=".28"/>
+<path d="M-16 350 L-12 150 H12 L16 350Z" fill="url(#pil)"/>
+<path d="M-8 350 L-6 150" stroke="#fff6dc" stroke-width="3" opacity=".6"/>
+<rect x="-32" y="340" width="64" height="12" fill="#cdb078"/><rect x="-40" y="350" width="80" height="8" fill="#b8985c"/>
+<path d="M-12 150 Q-14 132 -26 124 Q0 116 26 124 Q14 132 12 150Z" fill="#d8b878"/>
+<rect x="-36" y="106" width="72" height="18" fill="#e6c98e"/><rect x="-36" y="106" width="72" height="3" fill="#fff0c8"/>
+<circle cx="0" cy="115" r="7" fill="none" stroke="#a88548" stroke-width="2"/>
+<path d="M0 108v14M-7 115h14M-5 110l10 10M5 110l-10 10" stroke="#a88548" stroke-width="1"/>
+<g fill="#a88548"><circle cx="-24" cy="115" r="3"/><circle cx="24" cy="115" r="3"/></g>
+<path d="M-34 106 Q-36 82 -24 76 Q-16 64 -4 68 L0 106Z" fill="#e0c086"/>
+<path d="M34 106 Q36 82 24 76 Q16 64 4 68 L0 106Z" fill="#d4b278"/>
+<path d="M-18 106 Q-14 62 0 58 Q14 62 18 106Z" fill="#ecd29c"/>
+<circle cx="0" cy="72" r="15" fill="#d9b874"/><ellipse cx="0" cy="76" rx="8" ry="9" fill="#ecd29c"/>
+<circle cx="-4" cy="74" r="1.6" fill="#6a4c24"/><circle cx="4" cy="74" r="1.6" fill="#6a4c24"/>
+<path d="M-3 81 Q0 84 3 81" fill="none" stroke="#6a4c24" stroke-width="1.5"/>
+</g>
+
+<!-- ROCK with carved edict -->
+<g transform="translate(690 0)">
+<ellipse cx="40" cy="350" rx="80" ry="8" fill="#2d1b0c" opacity=".25"/>
+<path d="M-20 350 Q-26 290 0 256 Q40 226 86 252 Q116 290 104 350Z" fill="url(#rock)"/>
+<path d="M4 336 Q0 292 20 270 Q48 252 78 270 Q92 296 86 336Z" fill="#d9c6a2"/>
+<g stroke="#8a7658" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3 6 3 3 3">
+<path d="M18 284H76M16 294H80M16 304H82M16 314H82M18 324H80"/>
+</g>
+</g>
+
+<!-- road figures: ox cart -->
+<g transform="translate(300 392)">
+<ellipse cx="40" cy="12" rx="80" ry="6" fill="#2d1b0c" opacity=".2"/>
+<rect x="20" y="-30" width="64" height="22" fill="#a8734a"/><rect x="20" y="-30" width="64" height="4" fill="#c99a68"/>
+<path d="M30 -30 Q52 -52 74 -30Z" fill="#d9bf7a"/>
+<circle cx="40" cy="0" r="16" fill="none" stroke="#6a4624" stroke-width="4"/><circle cx="40" cy="0" r="3" fill="#6a4624"/>
+<path d="M40 -16V16M24 0H56" stroke="#6a4624" stroke-width="2"/>
+<path d="M2 -12 H20" stroke="#6a4624" stroke-width="4"/>
+<ellipse cx="-14" cy="-10" rx="22" ry="12" fill="#efe6d0"/><rect x="-32" y="-2" width="5" height="16" fill="#d8ccb0"/><rect x="-8" y="-2" width="5" height="16" fill="#d8ccb0"/>
+<path d="M-32 -16 q-8 -6 -14 2 q4 8 12 6" fill="#efe6d0"/><path d="M-40 -20 q-6 -4 -8 -10" stroke="#d8ccb0" stroke-width="3" fill="none"/>
+</g>
+<g stroke="#6f8a3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 446q6-20 12-26M30 446q0-18-8-30M760 444q4-16 10-20"/></g>
+<rect y="390" width="800" height="60" fill="url(#shade)"/>
+</svg>
