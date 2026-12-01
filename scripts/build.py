@@ -98,20 +98,36 @@ def header(frm, active):
             f'<button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">{icon("sun")}</button>'
             '</div></header>')
 
+def sitemap_cols(frm):
+    """Every subject with its ready units: used in the footer and the search dialog so any page is two taps from anywhere."""
+    L = lambda p: link(frm, p)
+    cols = ''
+    for s in SITE['subjects']:
+        ready = [u for u in s['units'] if u['id'] in UNITS]
+        if not ready:
+            continue
+        items = ''.join(f'<li><a href="{L(UNITS[u["id"]]["path"])}">{e(u["title"])}</a></li>' for u in ready)
+        cols += f'<div><h3><a href="{L(s["path"])}">{e(s["title"])}</a></h3><ul>{items}</ul></div>'
+    return cols
+
 def footer(frm, active):
     L = lambda p: link(frm, p)
     url = BASE + frm.replace('index.html', '') if frm != 'index.html' else BASE
     bottom = [('index.html', 'home', 'Home', 'home')] + [
         (s['path'], s['icon'], s['title'] if s['id'] != 'social' else 'Social', s['id'])
         for s in SITE['subjects'] if s['units']]
-    nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}">{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
-    return (f'<footer class="site-footer"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
-            f'<div><a href="https://gradeeight.mrpolsky.com/about.html">About Mr. Polsky</a><a href="mailto:{e(SITE["contact"])}">Contact</a></div></footer>'
+    nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
+    quick = (f'<div class="search-quick"><p class="muted">Or jump straight in:</p><div class="search-quick-grid">{sitemap_cols(frm)}</div>'
+             f'<p class="search-quick-links"><a href="{L("start-here.html")}">Start here (students)</a><a href="{L("grown-ups.html")}">Parents and teachers</a></p></div>')
+    return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
+            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li>'
+            f'<li><a href="https://gradeeight.mrpolsky.com/about.html">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
+            f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span><a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
-            '<dialog id="search-dialog" class="dialog"><div class="dialog-head"><h2>What are you curious about?</h2>'
+            '<dialog id="search-dialog" class="dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">What are you curious about?</h2>'
             '<button class="icon-button" data-close-dialog aria-label="Close search">✕</button></div><div class="dialog-body">'
-            f'<form class="search-form" id="dialog-search">{icon("search")}<input id="dialog-query" type="search" aria-label="Search all topics" placeholder="Try regions, Arctic, place value…" autocomplete="off"><button class="primary">Search</button></form>'
-            '<div class="results" id="search-results" aria-live="polite"><p class="muted">Search lessons and units.</p></div></div></dialog>')
+            f'<form class="search-form" id="dialog-search" role="search">{icon("search")}<input id="dialog-query" type="search" aria-label="Search all topics" placeholder="Try regions, Arctic, place value…" autocomplete="off"><button class="primary">Search</button></form>'
+            f'<div class="results" id="search-results" aria-live="polite"><p class="muted">Search lessons and units.</p></div>{quick}</div></dialog>')
 
 def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=()):
     """Write one complete HTML page."""
@@ -194,14 +210,30 @@ def companion(frm, sections, tools):
             '<section class="unit-tools"><h2>Unit Tools</h2><nav aria-label="Unit tools">'
             + ''.join(f'<a href="{L(p)}">{e(t)}</a>' for t, p in tools) + '</nav></section></aside>')
 
-def hero(frm, title, intro, crumbs, unit):
+def hero(frm, title, intro, crumbs, unit, actions=''):
     L = lambda p: link(frm, p)
     trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
     # The url() sits in a custom property that the stylesheet in assets/ uses, so the browser resolves it
     # against assets/, not the page. Write it relative to assets/ so it works at every page depth.
     art = f'--unit-art:url({relpath(unit["art"].lstrip("/"), "assets")});' if unit.get('art') else ''
     return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
-            f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p></header>')
+            f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p>{actions}</header>')
+
+def hub_actions(frm, unit):
+    """Hub hero buttons: one clear first step for students, one door for grown-ups."""
+    L = lambda p: link(frm, p)
+    first = unit['lessons'][0]
+    return (f'<div class="hero-actions"><a class="primary hero-start" href="{L(first["path"])}">Start with lesson 1 <span aria-hidden="true">→</span></a>'
+            f'<a class="hero-ghost" href="#helping">Helping at home or in class?</a></div>')
+
+def lesson_steps(frm, unit, i, title_key='title'):
+    """Where am I? A row of numbered dots, one per lesson, with the current one marked. Sits above the previous/next buttons."""
+    L = lambda p: link(frm, p)
+    n = len(unit['lessons'])
+    dots = ''.join(f'<a href="{L(l["path"])}" data-lesson-path="{e(l["path"])}"{" aria-current=\"page\"" if k == i else ""} aria-label="Lesson {k + 1}: {e(l.get(title_key) or l["title"])}" title="{e(l.get(title_key) or l["title"])}">{k + 1}</a>'
+                   for k, l in enumerate(unit['lessons']))
+    return (f'<nav class="lesson-steps" aria-label="Lessons in {e(unit["title"])}"><p>Lesson {i + 1} of {n} in <a href="{L(unit["path"])}">{e(unit["title"])}</a></p>'
+            f'<div class="step-dots">{dots}</div></nav>')
 
 def lesson_picker(frm, unit, current_path):
     L = lambda p: link(frm, p)
@@ -352,7 +384,7 @@ def build_region_lesson(unit, i, l):
             f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
             f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
             f'{extras.challenge(l)}{ad(frm, "reading-break")}'
-            f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{pager}{extras.lexicon(unit)}</div>'
+            f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
@@ -367,7 +399,7 @@ def build_regions_hub(unit):
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit)}'
+            f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{region_explorer(frm, unit)}'
             f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>'
             f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p></section>'
@@ -382,45 +414,136 @@ def build_regions_hub(unit):
             '</div></div></div></div>')
     page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
 
+def unit_card(frm, u, subj):
+    """A picture card for one unit: used on the home page, subject pages and the audience pages."""
+    L = lambda p: link(frm, p)
+    data = UNITS[u['id']]
+    n = len(data.get('lessons', []))
+    art = f'<span class="unit-card-art"><img src="{L(data["art"])}" alt="" loading="lazy" width="640" height="360"></span>' if data.get('art') else ''
+    return (f'<a class="unit-card" href="{L(data["path"])}" style="--accent:{data.get("accent", "#2563c5")}">{art}'
+            f'<span class="unit-card-body"><small>{e(subj["title"])} · {n} lessons</small><strong>{e(u["title"])}</strong>'
+            f'<span class="unit-card-desc">{e(data["description"])}</span><em>Open the unit <span aria-hidden="true">→</span></em></span></a>')
+
+def soon_list(subj):
+    soon = [u for u in subj['units'] if u['id'] not in UNITS]
+    if not soon:
+        return ''
+    return ('<section class="topic-section soon-section"><div class="section-kicker">On the way</div><h2>Coming soon</h2>'
+            '<ul class="soon-list">' + ''.join(f'<li><b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b>{e(u["title"])}</li>' for u in soon) + '</ul>'
+            '<p class="muted">These units are still being rebuilt. The older pages stay on the website until they are ready.</p></section>')
+
 def build_subject(subj):
     frm = subj['path']
     L = lambda p: link(frm, p)
     publish = subj.get('publish', True)
-    def card(u):
-        data = UNITS.get(u['id'])
-        mark = f'<b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b>'
-        if data:
-            n = len(data.get('lessons', []))
-            return (f'<a class="subject-unit-card" href="{L(data["path"])}">{mark}<span><strong>{e(u["title"])}</strong>'
-                    f'<small>{e(data["description"])}</small><em>{n} lessons →</em></span></a>')
-        return f'<div class="subject-unit-card is-soon">{mark}<span><strong>{e(u["title"])}</strong><small>Coming soon</small></span></div>'
+    ready = [u for u in subj['units'] if u['id'] in UNITS]
+    total = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
     if subj.get('collections'):
         groups = ''
         for ci, c in enumerate(subj['collections']):
-            cards = ''.join(card(u) for u in subj['units'] if u.get('collection') == ci)
-            groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="subject-unit-grid">{cards}</div></section>'
-    elif subj['units']:
-        groups = f'<section class="topic-section"><h2>Units</h2><div class="subject-unit-grid">{"".join(card(u) for u in subj["units"])}</div></section>'
+            cards = ''.join(unit_card(frm, u, subj) for u in ready if u.get('collection') == ci)
+            if cards:
+                groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid">{cards}</div></section>'
+    elif ready:
+        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid">{"".join(unit_card(frm, u, subj) for u in ready)}</div></section>'
     else:
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
-    body = (f'<div class="subject-landing"><header class="subject-hero"><p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p></header>'
-            f'{groups}{ad(frm, "subject")}</div>')
+    stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''
+    help_link = f'<a class="hero-ghost" href="{L("grown-ups.html")}#{subj["id"]}">Helping at home or in class? <span aria-hidden="true">→</span></a>'
+    body = (f'<div class="subject-landing"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
+            f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
+            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}</div></header>'
+            f'{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
 def build_home():
     frm = 'index.html'
     L = lambda p: link(frm, p)
     h = SITE['home']
-    tiles = ''.join(
-        f'<a class="home-subject" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{e(s["description"])}</small></a>'
-        for s in SITE['subjects'] if s['units'])
+    def tile(s):
+        ready = [u for u in s['units'] if u['id'] in UNITS]
+        n = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
+        return (f'<a class="home-subject subj-{s["id"]}" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong>'
+                f'<small>{e(s["description"])}</small><em>{len(ready)} {"unit" if len(ready) == 1 else "units"} · {n} lessons <span aria-hidden="true">→</span></em></a>')
+    tiles = ''.join(tile(s) for s in SITE['subjects'] if any(u['id'] in UNITS for u in s['units']))
+    feats = ''.join(unit_card(frm, u, s) for s in SITE['subjects'] for u in s['units'] if u['id'] in UNITS and u['id'] in FEATURED)
+    paths = [('Students', 'I am learning', 'Start here: how a lesson works, and where to begin.', 'start-here.html', 'student'),
+             ('Parents', 'I am helping at home', 'What each unit covers, and a question to ask at the dinner table.', 'grown-ups.html#parents', 'parent'),
+             ('Teachers', 'I am teaching a class', 'Lessons you can project, review questions and ideas for class.', 'grown-ups.html#teachers', 'teacher')]
+    audience = ''.join(f'<a class="audience-card aud-{k}" href="{L(href)}"><span class="aud-tag">{who}</span><strong>{e(t)}</strong><small>{e(d)}</small><em aria-hidden="true">→</em></a>' for who, t, d, href, k in paths)
     body = (f'<div class="home-landing"><header class="subject-hero home-hero"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
-            f'<button class="primary hero-search" data-open-search>{icon("search")} Search lessons</button></header>'
-            f'<section class="topic-section"><h2>Choose a subject</h2><div class="home-subjects">{tiles}</div></section>'
-            f'<section class="topic-section"><div class="section-kicker">Popular</div><h2>Explore the regions of Canada</h2>'
+            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button></header>'
+            f'<section class="audience-row" aria-label="Choose your path">{audience}</section>'
+            f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
+            f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>Choose a subject</h2><div class="home-subjects">{tiles}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Popular right now</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
             f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region to start.</p>{region_map(frm)}</section>'
             f'{ad(frm, "home")}</div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True))
+
+FEATURED = {'regions-of-canada', 'ancient-civilizations', 'place-value', 'weather-climate', 'hatchet', 'sun-moon-sky'}
+
+def build_student_start():
+    frm = 'start-here.html'
+    L = lambda p: link(frm, p)
+    flow = [('Learn It', 'Short ideas with pictures. Press Listen to hear any idea read out loud.'), ('Video', 'A short video with a job to do while you watch.'),
+            ('Explore', 'Touch it, drag it, change it. See how it works.'), ('Examples', 'See the thinking, one step at a time.'),
+            ('Guided Practice', 'Try it with hints beside you.'), ('Practice', 'Questions that explain every mistake.'),
+            ('Connections', 'Spot it in the real world.'), ('Activities & extra help', 'Games, printables and more help.')]
+    steps = ''.join(f'<li><b>{i}</b><span><strong>{t}</strong>{d}</span></li>' for i, (t, d) in enumerate(flow, 1))
+    subj = ''.join(f'<a class="home-subject subj-{s["id"]}" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{e(s["intro"])}</small></a>'
+                   for s in SITE['subjects'] if any(u['id'] in UNITS for u in s['units']))
+    tools = [('🔊', 'Listen', 'Press the Listen button on a page to hear it read aloud.'), ('🔍', 'Search', 'Tap the magnifier, or press / on a keyboard, and type what you want to learn.'),
+             ('🌙', 'Dark mode', 'The sun and moon button switches to an easier-on-the-eyes dark theme.'), ('✅', 'Your progress', 'Finish a practice set and the lesson gets a check mark. It is saved on this device only.'),
+             ('📚', 'Word wall', 'Every unit has a word wall. Tap a word to hear it and see what it means.'), ('↩', 'Stuck?', 'Use the Previous lesson button, or the lessons list in the unit, to go back and try again.')]
+    tl = ''.join(f'<li><span aria-hidden="true">{i}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in tools)
+    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Start here</span></nav>'
+            '<p class="eyebrow">For students</p><h1>Start here</h1><p>Every lesson works the same way, so once you learn one you know them all. Pick a subject, pick a unit, and follow the steps.</p></header>'
+            f'<section class="topic-section"><div class="section-kicker">Every lesson</div><h2>Eight steps, always in this order</h2><ol class="flow-steps">{steps}</ol>'
+            '<p class="muted">You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
+            f'<section class="topic-section"><div class="section-kicker">Pick one</div><h2>Where do you want to go?</h2><div class="home-subjects">{subj}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Helpful buttons</div><h2>Things that make learning easier</h2><ul class="tool-list">{tl}</ul></section></div>')
+    page(frm, 'Start here: how to use this site', 'A quick guide for students: how Grade 5 lessons work, where to begin and what the Listen, search and progress buttons do.', body, active='home', crumbs=[('Start here', frm)], publish=True)
+
+def build_grownups():
+    frm = 'grown-ups.html'
+    L = lambda p: link(frm, p)
+    groups = ''
+    for s in SITE['subjects']:
+        ready = [u for u in s['units'] if u['id'] in UNITS]
+        if not ready:
+            continue
+        items = ''
+        for u in ready:
+            d = UNITS[u['id']]
+            hp = d.get('helping', {})
+            items += (f'<details class="helping-item"><summary><b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b><span><strong>{e(u["title"])}</strong>'
+                      f'<small>{len(d.get("lessons", []))} lessons</small></span></summary><div class="helping-body">'
+                      f'<p class="helping-what">{e(d["description"])}</p>'
+                      f'<h4 class="aud-h-parent">At home</h4><p>{e(hp.get("parents", ""))}</p><h4 class="aud-h-teacher">In class</h4><p>{e(hp.get("teachers", ""))}</p>'
+                      f'<a class="rx-open" href="{L(d["path"])}">Open the unit <span aria-hidden="true">→</span></a></div></details>')
+        groups += f'<section class="topic-section" id="{s["id"]}"><div class="section-kicker">{e(s["eyebrow"])}</div><h2>{e(s["title"])}</h2><div class="helping-list">{items}</div></section>'
+    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Parents and teachers</span></nav>'
+            '<p class="eyebrow">For parents and teachers</p><h1>Helping a Grade 5 learner</h1><p>Everything here is free, with no accounts and no sign-ups. Find a unit below to see what it covers and how to help.</p>'
+            '<p class="hero-jumps"><a href="#parents">Parents</a><a href="#teachers">Teachers</a><a href="#units">Unit by unit</a></p></header>'
+            '<div class="two-col-tips"><section class="topic-section tips-card" id="parents"><div class="section-kicker">Parents</div><h2>Helping at home</h2><ul>'
+            '<li><strong>Let them lead.</strong> Ask them to show you a lesson. Explaining it is the best practice.</li>'
+            '<li><strong>Use the dinner-table questions.</strong> Each unit below has a question to talk about together.</li>'
+            '<li><strong>Press Listen.</strong> Every idea can be read aloud, which helps readers who are still building confidence.</li>'
+            '<li><strong>Mistakes are useful.</strong> Practice questions explain every wrong answer, so a miss is a clue, not a failure.</li>'
+            '<li><strong>Short and often.</strong> One lesson, ten to twenty minutes, is plenty.</li></ul></section>'
+            '<section class="topic-section tips-card" id="teachers"><div class="section-kicker">Teachers</div><h2>Using it in class</h2><ul>'
+            '<li><strong>Project a lesson.</strong> Learn It, a video and an Explore interactive make a ready-to-go mini-lesson.</li>'
+            '<li><strong>Use the Mixed review.</strong> Every unit ends with questions that mix all its lessons: a handy exit ticket.</li>'
+            '<li><strong>Assign Practice.</strong> Students get instant feedback, and progress stays on their own device.</li>'
+            '<li><strong>Word walls.</strong> Each unit has a word wall with audio for vocabulary routines.</li>'
+            '<li><strong>Printables.</strong> Look for “Activities & extra help” at the bottom of each lesson.</li></ul></section></div>'
+            f'<div id="units"></div>{groups}'
+            '<section class="topic-section"><div class="section-kicker">About this site</div><h2>What to know</h2><p>The site is free to use, and no student accounts are needed. '
+            'Answers and progress are saved only on the device being used and are never sent anywhere. The live site is paid for by a few small ads placed between sections.</p>'
+            f'<p>Questions or ideas? <a href="mailto:{e(SITE["contact"])}">Email Mr. Polsky</a>.</p></section></div>')
+    page(frm, 'For parents and teachers', 'How parents and teachers can use the free Grade 5 lessons, plus what every unit covers and how to help at home or in class.', body, active='home', crumbs=[('Parents and teachers', frm)], publish=True)
 
 # ---------------------------------------------------------------- run
 
@@ -443,7 +566,26 @@ def write_support_files():
     urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc></url>' for p in pub if p.get('index', True))
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n' if PROD else 'User-agent: *\nDisallow: /\n')
-    (DIST / 'search-index.json').write_text(json.dumps([{'path': p['path'], 'title': p['title'], 'description': p['description']} for p in PAGES], ensure_ascii=False))
+    # Search index: each lesson and unit knows its subject, unit, kind and vocabulary so results can be grouped and found by word-wall terms.
+    meta = {}
+    for sj in SITE['subjects']:
+        meta[sj['path']] = {'subject': sj['title'], 'kind': 'Subject'}
+        for u in sj['units']:
+            d = UNITS.get(u['id'])
+            if not d:
+                continue
+            terms = lambda l: ' '.join(v[0] for v in l.get('vocab', []) if isinstance(v, (list, tuple)))
+            meta[d['path']] = {'subject': sj['title'], 'unit': u['title'], 'kind': 'Unit',
+                               'terms': ' '.join(terms(l) for l in d['lessons'])[:600]}
+            for l in d['lessons']:
+                meta[l['path']] = {'subject': sj['title'], 'unit': u['title'], 'kind': 'Lesson', 'terms': terms(l)}
+    idx = []
+    for p in PAGES:
+        if p['path'] == '404.html':
+            continue
+        m = meta.get(p['path'], {'kind': 'Page'})
+        idx.append({'path': p['path'], 'title': p['title'], 'description': p['description'], **m})
+    (DIST / 'search-index.json').write_text(json.dumps(idx, ensure_ascii=False))
     (DIST / 'manifest.webmanifest').write_text(json.dumps({
         'name': 'Mr. Polsky Grade 5', 'short_name': 'Grade 5', 'start_url': './', 'display': 'standalone',
         'background_color': '#f4f7fb', 'theme_color': '#102640',
@@ -463,6 +605,8 @@ def main():
     import art
     art.write_all(DIST / 'assets/art', REGIONS_MAP)
     build_home()
+    build_student_start()
+    build_grownups()
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']
