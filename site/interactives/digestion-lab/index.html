@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Digestion Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b45309}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#fbbf24}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(214px,34vw,310px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff8f1}
+html.dark .stage{background:#141b2e}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;max-width:calc(100% - 20px)}
+.hud span{background:rgba(15,31,51,.78);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 13px;flex:none}
+.status{font-weight:800;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+h3{margin:0;font-size:16px}
+button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer;padding:0 6px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark button[aria-pressed=true]{color:#061428}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.grid{display:grid;gap:6px}
+.modes{grid-template-columns:repeat(3,1fr)}
+.tr{grid-template-columns:1fr 1fr}
+.sp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#play{background:var(--accent-soft);border-color:var(--accent)}
+.track{margin-top:6px}
+.strip{display:flex;height:8px;border-radius:5px;overflow:hidden;margin:0 6px}
+.strip i{display:block;height:100%}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 0}
+.stg{grid-template-columns:repeat(3,1fr)}
+.time{font-weight:700;color:var(--ink);font-size:13px;margin:2px 0 0}
+#orgCard{margin-top:8px}
+#periRow{display:flex;gap:6px;margin-bottom:6px}
+#periRow button{flex:1}
+.foods{grid-template-columns:repeat(2,1fr)}
+.nseg{grid-template-columns:repeat(3,1fr)}
+.nseg button{font-size:13px}
+.bar{display:grid;grid-template-columns:78px 1fr 58px;gap:6px;align-items:center;margin-top:5px;font-size:13px;font-weight:700}
+.bar .bt{height:12px;border-radius:7px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:7px;transition:width .35s}
+.bar small{font-weight:700;color:var(--muted);text-align:right;font-size:12px;white-space:nowrap}
+.olist{grid-template-columns:1fr}
+.orow{display:flex;align-items:center;gap:8px;text-align:left;padding:0 8px;touch-action:manipulation}
+.orow .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.orow.ok{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
+.orow.no{border-color:#dc2626;box-shadow:inset 0 0 0 2px #dc2626}
+.note{font-size:13px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:auto;gap:6px;max-height:62vh}.card{padding:7px 10px}.hide-sm{display:none}
+ button{font-size:12.5px;padding:0 2px}
+ .tr{grid-template-columns:1.1fr 1.1fr repeat(3,1fr)}.sp{display:contents}
+ .stg{grid-template-columns:repeat(5,1fr);gap:5px}
+ .status{font-size:14px}p{font-size:13px;margin-top:2px;line-height:1.3}
+ .hud span{font-size:12px;padding:1px 7px}
+ #orgCard{margin-top:5px}#orgCard p{margin-top:1px;font-size:12.5px;line-height:1.25}#orgCard h3{font-size:15px}.track{margin-top:3px}input[type=range]{height:22px}
+ .foods{grid-template-columns:repeat(4,1fr);gap:5px}.foods button{line-height:1.05}
+ .nseg{grid-template-columns:repeat(6,1fr);gap:4px}.nseg button{font-size:11px}
+ .bar{grid-template-columns:70px 1fr 54px;margin-top:3px}
+ .olist{grid-template-columns:1fr 1fr;gap:5px}
+}
+@media (min-width:621px) and (max-height:700px){.card{padding:8px 11px}.side{gap:7px}.bar{margin-top:3px}.nseg button,.foods button{min-height:38px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" tabindex="0" role="img" aria-label="Side diagram of the digestive system: mouth, food pipe, stomach, small intestine and large intestine. A cartoon sandwich food bubble travels through it. Use the buttons and slider to explore."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hClock">Time: 0 min</span><span id="hWhere" class="hide-sm">Now: Mouth</span></div>
+  </div>
+  <div class="side">
+    <div class="card"><div class="grid modes" role="group" aria-label="Mode">
+      <button type="button" data-mode="journey" aria-pressed="true">Journey</button>
+      <button type="button" data-mode="build" aria-pressed="false" aria-label="Build your lunch">Lunch</button>
+      <button type="button" data-mode="order" aria-pressed="false" aria-label="Put it in order">Order</button></div></div>
+    <div class="card" aria-live="polite"><p class="status" id="st"></p><p id="sub" class="hide-sm"></p></div>
+
+    <div id="pJourney">
+      <div class="card">
+        <div class="grid tr">
+          <button type="button" id="play">Pause</button><button type="button" id="restart">Restart</button>
+          <div class="sp" role="group" aria-label="Speed">
+            <button type="button" data-sp="0.5" aria-pressed="false">Slow</button><button type="button" data-sp="1" aria-pressed="true">Normal</button><button type="button" data-sp="2" aria-pressed="false">Fast</button></div>
+        </div>
+        <div class="track"><div class="strip" id="strip" aria-hidden="true"></div>
+        <input id="prog" type="range" min="0" max="1000" value="0" aria-label="Where the food is on its trip. Drag to scrub."></div>
+      </div>
+      <div class="card">
+        <div class="grid stg" id="stg" role="group" aria-label="Jump to a stage"></div>
+        <div id="orgCard"><div id="periRow" hidden><button type="button" id="peri" aria-pressed="false">Peristalsis close-up</button><button type="button" id="flip" aria-pressed="false" hidden>Upside down</button></div><h3 id="oName"></h3><p class="time" id="oTime"></p><p id="oDoes"></p><p id="oFact" class="hide-sm"></p>
+          </div>
+      </div>
+    </div>
+
+    <div id="pBuild" hidden>
+      <div class="card"><div class="grid foods" id="foods" role="group" aria-label="Foods in your lunch"></div></div>
+      <div class="card"><div class="grid nseg" id="nseg" role="group" aria-label="Follow a nutrient"></div>
+        <div id="bars"></div>
+        <p class="note hide-sm" id="bnote">Bars show rounded teaching values, about right but not exact.</p></div>
+      <div class="card hide-sm"><p class="note" id="cfg" style="margin:0">Canada's Food Guide: eat lots of vegetables and fruits, whole grains and protein foods, and make water your drink of choice.</p></div>
+    </div>
+
+    <div id="pOrder" hidden>
+      <div class="card"><div class="grid olist" id="olist" role="group" aria-label="Put the organs in order. Tap one, then tap another to swap."></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6px"><button type="button" id="ocheck">Check</button><button type="button" id="oshuf">Shuffle</button></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (a teaching diagram, not a medical one; times are typical averages for an adult)
+ - Path order: mouth, esophagus (food pipe), stomach, small intestine, large intestine, then waste leaves.
+ - Real elapsed time at the start of each organ (hours): mouth 0, pipe 0.02 (about 1 min of chewing), stomach 0.025
+   (pipe takes about 10 s), small intestine 3.025 (stomach 2 to 4 h, we use 3), large intestine 7.025 (small intestine
+   3 to 5 h, we use 4), exit at 43 h (large intestine 1 to 2 days, we use about 36 h). Clock time is interpolated
+   inside each organ. The animation gives each organ its own "story seconds" (5, 4, 9, 11, 9 at Normal speed)
+   so the quick organs can still be seen. The clock shows the real elapsed time, not story time.
+ - Small intestine: about 6 m long in an adult. Bile (from the liver, stored in the gallbladder) and pancreas juice
+   enter at the start. Nutrients cross the wall through villi into capillaries (the blood). Fraction of nutrients
+   still inside the food bubble = 1 - progress through the small intestine.
+ - Large intestine: absorbs leftover water (bubble shrinks about 28 percent and dries), forms waste, fibre passes through.
+ - Particle size: breakdown b rises 0 to 0.28 in the mouth (chewing), stays through the pipe, rises to 0.7 in the stomach
+   (mush), to 0.85 in the small intestine (tiny dots). Chunk radius = lerp(0.30, 0.07, b) of the bubble radius.
+ - Peristalsis: a ring of squeezing muscle (Gaussian profile) moves down the pipe at constant speed. The food ball sits
+   just ahead of the squeeze, in the relaxed, widened part. Because muscles push, gravity direction does not matter.
+ - Food values (Build mode) are rounded teaching numbers for a typical serving, approximate. */
+const ORG=[
+ {id:'mouth',nm:'Mouth',sh:'Mouth',tm:'About 1 minute of chewing',does:'Teeth chop and grind the food. Saliva makes it wet and starts to break down starch.',fact:'You make about 1 litre of saliva every day.',c:'#e8566b',wt:5},
+ {id:'pipe',nm:'Food pipe (esophagus)',sh:'Pipe',tm:'About 10 seconds',does:'A muscle tube about 25 cm long. It squeezes in waves, called peristalsis, to push food down.',fact:'Peristalsis works even if you swallow while upside down. Muscles push the food, not gravity.',c:'#f08c6a',wt:4},
+ {id:'stomach',nm:'Stomach',sh:'Stomach',tm:'About 2 to 4 hours',does:'A stretchy bag that churns food with acid and enzymes until it is a soft mush.',fact:'The acid is strong, so slippery mucus coats the stomach wall to protect it.',c:'#ef7f98',wt:9},
+ {id:'small',nm:'Small intestine',sh:'Small',tm:'About 3 to 5 hours',does:'About 6 m long in an adult. Bile and pancreas juice help break food down. Nutrients pass through tiny villi into the blood.',fact:'It is called small because it is narrow, not short. It is as long as three tall adults lying end to end.',c:'#f59e3b',wt:11},
+ {id:'large',nm:'Large intestine',sh:'Large',tm:'About 1 to 2 days',does:'About 1.5 m long and wider than the small intestine. It soaks up water and turns the leftovers into waste.',fact:'Helpful bacteria live here. They help break down fibre and make some vitamins.',c:'#e0705c',wt:9}];
+const HELP={liver:{nm:'Liver',tm:'Helper organ',does:'Makes bile, a green liquid stored in the gallbladder. Bile breaks fat into tiny drops.',fact:'The liver is the biggest organ inside your body.'},
+ pancreas:{nm:'Pancreas',tm:'Helper organ',does:'Makes juices with enzymes. They flow into the small intestine to break down starch, protein and fat.',fact:'The pancreas also makes insulin, which helps control sugar in your blood.'}};
+const CUM=[0,5,9,18,29,38],U=38,HB=[0,0.02,0.025,3.025,7.025,43.025];
+function orgAt(u){let k=0;while(k<4&&u>CUM[k+1])k++;return [k,Math.max(0,Math.min(1,(u-CUM[k])/ORG[k].wt))]}
+function hoursAt(u){const [k,f]=orgAt(u);return HB[k]+f*(HB[k+1]-HB[k])}
+function fmtH(h){let m=Math.round(h*60);if(m<60)return m+' min';let H=Math.floor(m/60),M=m%60;if(H>=24){const d=Math.floor(H/24);return d+(d>1?' days ':' day ')+(H%24)+' h'}return H+' h '+M+' min'}
+/* ---------- path of the tract (portrait model coords 100 x 150; landscape draws the same model turned 90 degrees) */
+const CP=[
+ [[50,7.5,11],[50,11.5,11],[50,15.5,4.4]],
+ [[50,15.5,4.4],[49,24,4.2],[51,34,4.2],[50,45,4.4]],
+ [[50,45,4.4],[54,50,9],[61,56,14],[64,63,14],[59,69,11],[51,71.5,6],[46,73,4.6]],
+ [[46,73,4.6],[44,78,4.2],[38,83,4.2],[34,90,4.2],[44,90,4.2],[56,90,4.2],[66,90,4.2],[71,94,4.2],[66,98,4.2],[56,98,4.2],[44,98,4.2],[34,98,4.2],[29,102,4.2],[34,106,4.2],[44,106,4.2],[56,106,4.2],[66,106,4.2],[71,110,4.2],[66,114,4.2],[56,114,4.2],[44,114,4.2],[34,114,4.2],[27,118,4.2],[21,125,5]],
+ [[21,125,5],[20,127,6],[19,118,7],[19,106,7],[19,94,7],[22,85,7],[31,83,7],[50,83,7],[69,83,7],[78,85,7],[81,94,7],[81,106,7],[81,115,7],[77,124,7],[69,130,7],[60,132,6.5],[54,137,6],[50,143,5]]];
+const SX=[],SY=[],SW=[],SO=[],SF=[],SN=[],I0=[],I1=[],OL=[];
+(function(){const cr=(a,b,c,d,t)=>.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
+ CP.forEach((pts,k)=>{I0[k]=SX.length;const n=pts.length,P=i=>pts[Math.max(0,Math.min(n-1,i))];
+  for(let i=0;i<n-1;i++){const d=Math.hypot(P(i+1)[0]-P(i)[0],P(i+1)[1]-P(i)[1]),m=Math.max(2,Math.ceil(d/.6));
+   for(let j=0;j<m;j++){const t=j/m;SX.push(cr(P(i-1)[0],P(i)[0],P(i+1)[0],P(i+2)[0],t));SY.push(cr(P(i-1)[1],P(i)[1],P(i+1)[1],P(i+2)[1],t));SW.push(Math.max(1,cr(P(i-1)[2],P(i)[2],P(i+1)[2],P(i+2)[2],t)));SO.push(k)}}
+  const L=pts[n-1];SX.push(L[0]);SY.push(L[1]);SW.push(L[2]);SO.push(k);I1[k]=SX.length-1;
+  let acc=0;SF[I0[k]]=0;for(let i=I0[k]+1;i<=I1[k];i++){acc+=Math.hypot(SX[i]-SX[i-1],SY[i]-SY[i-1]);SF[i]=acc}
+  OL[k]=acc;for(let i=I0[k];i<=I1[k];i++)SF[i]/=acc});
+ for(let i=0;i<SX.length;i++){const a=Math.max(0,i-1),b=Math.min(SX.length-1,i+1);let dx=SX[b]-SX[a],dy=SY[b]-SY[a];const l=Math.hypot(dx,dy)||1;SN[i]=[-dy/l,dx/l]}})();
+function idxAt(k,f){let a=I0[k],b=I1[k];while(b-a>1){const m=(a+b)>>1;if(SF[m]<f)a=m;else b=m}return a+(f-SF[a])/Math.max(1e-6,SF[b]-SF[a])*(b-a)}
+function posAt(k,f){const q=idxAt(k,f),i=Math.floor(q),j=Math.min(SX.length-1,i+1),t=q-i;return {x:SX[i]+(SX[j]-SX[i])*t,y:SY[i]+(SY[j]-SY[i])*t,w:SW[i]+(SW[j]-SW[i])*t,nx:SN[i][0],ny:SN[i][1],i}}
+/* ---------- state */
+let mode='journey',playing=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),speed=1,u=0,peri=false,flip=false,helper=null,helperOrg=-1;
+let A=0,PA=0,drag=false,insA=0,insKind='si',acc1=0,acc2=0,acc3=0,done=false;
+const PS=[];
+/* ---------- canvas layout */
+const cv=$('c'),ctx=cv.getContext('2d');let W=10,H=10,dpr=1,land=false,s=1,ox=0,oy=0,dark=false;
+function resize(){const r=$('stage').getBoundingClientRect();W=Math.max(10,Math.floor(r.width));H=Math.max(10,Math.floor(r.height));dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;land=W/H>1.12;const vw=land?150:100,vh=land?100:150;s=Math.min(W/vw,H/vh)*.97;ox=(W-vw*s)/2;oy=(H-vh*s)/2}
+const tx=(x,y)=>land?[ox+y*s,oy+(100-x)*s]:[ox+x*s,oy+y*s];
+const inv=(X,Y)=>land?[100-(Y-oy)/s,(X-ox)/s]:[(X-ox)/s,(Y-oy)/s];
+const dp=(x,y)=>[ox+x*s,oy+y*s];
+function setT(){if(land)ctx.setTransform(0,-s*dpr,s*dpr,0,ox*dpr,(oy+100*s)*dpr);else ctx.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr)}
+function setPx(){ctx.setTransform(dpr,0,0,dpr,0,0)}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+/* ---------- palette */
+const NUT={carbs:{nm:'Carbohydrates',sh:'Carbs',c:'#facc15',why:'energy'},protein:{nm:'Protein',sh:'Protein',c:'#f43f5e',why:'growing and repair'},fats:{nm:'Fats',sh:'Fats',c:'#a855f7',why:'stored energy'},vit:{nm:'Vitamins and minerals',sh:'Vit+Min',c:'#2dd4bf',why:'helping the body work'},water:{nm:'Water',sh:'Water',c:'#3b82f6',why:'every body job'},fibre:{nm:'Fibre',sh:'Fibre',c:'#b08d57',why:'keeping things moving'}};
+const NK=['carbs','protein','fats','vit','water','fibre'];
+const NDOT=['#facc15','#f43f5e','#a855f7','#2dd4bf'];
+const ABS={carbs:{0:'starts here',3:'absorbed here'},protein:{2:'starts here',3:'absorbed here'},fats:{3:'absorbed here'},vit:{3:'absorbed here'},water:{3:'some absorbed',4:'most leftover water'},fibre:{4:'passes through, not absorbed'}};
+const ABSTXT={carbs:'Saliva starts breaking down starch in the mouth. Sugars are absorbed in the small intestine.',protein:'The stomach starts breaking protein into pieces. Tiny pieces are absorbed in the small intestine.',fats:'Bile from the liver breaks fat into tiny drops. The small intestine absorbs them.',vit:'Most vitamins and minerals are absorbed in the small intestine.',water:'Some water is absorbed in the small intestine. The large intestine soaks up the leftover water.',fibre:'Fibre is not broken down or absorbed. It travels to the large intestine and helps keep food moving.'};
+/* ---------- foods: carbs g, protein g, fat g, fibre g, water g, vitamin/mineral points (rounded, typical serving) */
+const FOODS=[['apple','Apple',[25,0,0,4,150,2],'vf'],['bread','Whole grain bread',[25,8,2,4,25,1],'gr'],['chicken','Chicken',[0,22,5,0,45,1],'pr'],['milk','Milk',[12,8,5,0,220,3],'pr'],['carrots','Carrots',[12,1,0,3,105,3],'vf'],['water','Water',[0,0,0,0,250,0],'dr'],['soda','Sugary drink',[28,0,0,0,215,0],'sd'],['egg','Egg',[0,6,5,0,38,2],'pr']];
+const SCALE={carbs:100,protein:40,fats:30,vit:9,water:600,fibre:15};
+let picked=new Set(['bread','chicken','carrots','water']),nsel='carbs';
+function totals(){const t={carbs:0,protein:0,fats:0,fibre:0,water:0,vit:0};FOODS.forEach(f=>{if(picked.has(f[0])){t.carbs+=f[2][0];t.protein+=f[2][1];t.fats+=f[2][2];t.fibre+=f[2][3];t.water+=f[2][4];t.vit+=f[2][5]}});return t}
+/* ---------- order mode */
+const OHINT=['Food enters the body here, and teeth start chewing.','A muscle tube that squeezes the food down.','A stretchy bag that churns food with acid.','A long, narrow tube where nutrients go into the blood.','The last part. It takes back water and makes waste.'];
+let seq=[0,1,2,3,4],osel=null,ochecked=false,odone=false,oks=[];
+function shuffle(){let t=0;do{seq=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]]}t++}while(t<20&&seq.every((v,i)=>v===i));osel=null;ochecked=false;odone=false;oks=[];buildOrder();setMsg()}
+/* ---------- status text */
+function jMsg(){const [k,f]=orgAt(u);
+ if(peri)return flip?['Upside down, the food still goes to the stomach.','Muscles squeeze behind the food and relax in front of it. They push, so gravity does not matter.']:['A wave of squeezing muscle pushes the food ball down.','This wave is called peristalsis. It squeezes behind the food and relaxes in front of it.'];
+ if(u>=U-.01)return ['The waste leaves the body. The whole trip took about a day and a half.','Your body kept the nutrients and water it needs and let the rest go.'];
+ if(k===0)return f<.45?['Your teeth chop the sandwich into smaller pieces.','Smaller pieces are easier to swallow and easier for the body to work on.']:['Saliva makes the food wet and starts breaking down starch.','The wet, soft food is ready to swallow.'];
+ if(k===1)return ['Muscles squeeze in a wave and push the food down.','This is peristalsis. Try the close-up to see it.'];
+ if(k===2)return f<.5?['The stomach churns the food with acid and enzymes.','Churning turns the food into a soft mush, so it is easy to break down.']:['The mush is nearly ready. The acid also helps kill germs.','Food stays here about 2 to 4 hours before it moves on a little at a time.'];
+ if(k===3)return f<.3?['Bile from the liver and juices from the pancreas pour in.','They break fats, protein and starch into tiny pieces.']:f<.85?['Tiny nutrients pass through the villi into the blood.','The blood carries them to every part of your body for energy and growth.']:['Almost all the nutrients are in the blood now.','The leftover bits move on to the large intestine.'];
+ return f<.55?['The large intestine soaks up water, so the leftovers get firmer.','Your body needs water, so it takes back what it can.']:['What is left is waste, mostly fibre.','It waits here until it is time to leave the body.']}
+function bMsg(){const g={vf:0,gr:0,pr:0,dr:0,sd:0};FOODS.forEach(f=>{if(picked.has(f[0]))g[f[3]]++});
+ if(!picked.size)return ['Pick some foods to build your lunch.','Then watch the bars and follow where each nutrient is absorbed.'];
+ const miss=[];if(!g.vf)miss.push('vegetables or fruit');if(!g.gr)miss.push('a whole grain');if(!g.pr)miss.push('a protein food');
+ let m=g.sd?'A sugary drink has lots of sugar and few other nutrients. Water is the best drink.':'';
+ if(miss.length)return [(m||'Good start!')+' Try adding '+miss.join(' and ')+'.',ABSTXT[nsel]];
+ return [m||'Nice balance! You have vegetables or fruit, a whole grain and a protein food.'+(g.dr?' And water to drink.':' Add water to drink.'),ABSTXT[nsel]]}
+function oMsg(){if(odone)return ['Perfect! Food goes mouth, food pipe, stomach, small intestine, large intestine.','Watch the food bubble make the whole trip.'];
+ if(ochecked){const n=oks.filter(Boolean).length;const w=oks.indexOf(false);return [n+' of 5 are in the right spot.','Spot '+(w+1)+' hint: '+OHINT[w]]}
+ return ['Tap one organ, then tap another to swap them.','Put them in the order food travels. You can also drag one onto another.']}
+function setMsg(){const m=mode==='journey'?jMsg():mode==='build'?bMsg():oMsg();const st=$('st');if(st.textContent!==m[0])st.textContent=m[0];$('sub').textContent=m[1];st.classList.toggle('good',mode==='order'&&odone)}
+/* ---------- UI build */
+const stg=$('stg');ORG.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',o.nm);b.title=o.nm;b.textContent=o.sh;b.onclick=()=>{peri=false;helper=null;jump(k)};stg.appendChild(b)});
+$('strip').innerHTML=ORG.map(o=>`<i style="width:${o.wt/U*100}%;background:${o.c}"></i>`).join('');
+const foodsEl=$('foods');FOODS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f[1];b.dataset.f=f[0];b.setAttribute('aria-pressed',picked.has(f[0]));b.onclick=()=>{picked.has(f[0])?picked.delete(f[0]):picked.add(f[0]);b.setAttribute('aria-pressed',picked.has(f[0]));buildBars();setMsg()};foodsEl.appendChild(b)});
+const nseg=$('nseg');NK.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.n=k;b.textContent=NUT[k].sh;b.setAttribute('aria-pressed',k===nsel);b.setAttribute('aria-label','Follow '+NUT[k].nm);b.style.borderBottom='4px solid '+NUT[k].c;b.onclick=()=>{nsel=k;[...nseg.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.n===nsel));buildBars();setMsg()};nseg.appendChild(b)});
+function buildBars(){const t=totals(),el=$('bars');el.innerHTML='';NK.forEach(k=>{let v=t[k],txt;if(k==='vit')txt=v===0?'none':v<3?'some':v<6?'good':'lots';else if(k==='water')txt='about '+Math.round(v/10)*10+' g';else txt='about '+v+' g';
+ const r=document.createElement('div');r.className='bar';r.innerHTML=`<span>${NUT[k].sh}</span><span class="bt"><i style="width:${Math.min(100,v/SCALE[k]*100)}%;background:${NUT[k].c}"></i></span><small>${txt}</small>`;if(k===nsel)r.style.textDecoration='underline';el.appendChild(r)})}
+function buildOrder(){const el=$('olist');el.innerHTML='';seq.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='orow'+(ochecked&&!odone?(oks[i]?' ok':' no'):odone?' ok':'');b.draggable=true;b.dataset.i=i;b.setAttribute('aria-pressed',osel===i);b.setAttribute('aria-label','Spot '+(i+1)+': '+ORG[o].nm+'. Tap to pick up or swap.');b.innerHTML=`<span class="n">${i+1}</span><span>${ORG[o].nm.replace(' (esophagus)','')}</span>`;
+ b.onclick=()=>{if(odone)return;ochecked=false;oks=[];if(osel===null)osel=i;else{if(osel!==i)[seq[osel],seq[i]]=[seq[i],seq[osel]];osel=null}buildOrder();setMsg()};
+ b.ondragstart=e=>{if(odone){e.preventDefault();return}e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};b.ondragover=e=>e.preventDefault();
+ b.ondrop=e=>{e.preventDefault();const a=+e.dataTransfer.getData('text/plain');if(a!==i&&!isNaN(a)){[seq[a],seq[i]]=[seq[i],seq[a]];osel=null;ochecked=false;oks=[];buildOrder();setMsg()}};
+ el.appendChild(b)});$('ocheck').textContent=odone?'Play it':'Check';$('oshuf').disabled=false}
+$('ocheck').onclick=()=>{if(odone){setMode('journey');restart();setPlay(true);return}oks=seq.map((o,i)=>o===i);ochecked=true;osel=null;if(oks.every(Boolean)){odone=true;u=0}buildOrder();setMsg()};
+$('oshuf').onclick=shuffle;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('pJourney').hidden=m!=='journey';$('pBuild').hidden=m!=='build';$('pOrder').hidden=m!=='order';if(m==='build')buildBars();if(m==='order'&&!ochecked&&!odone)shuffle();buildOrder();setMsg();ui(true)}
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+function setPlay(p){if(p&&u>=U-.01&&!peri){u=0}playing=p;$('play').textContent=p?'Pause':(u>=U-.01&&!peri?'Replay':'Play')}
+$('play').onclick=()=>setPlay(!playing);
+function restart(){u=0;done=false;setPlay(true);helper=null;PS.length=0}
+$('restart').onclick=restart;
+function jump(k){u=CUM[k]+ORG[k].wt*.2;setPlay(false);ui(true)}
+$('prog').oninput=e=>{peri=false;helper=null;u=+e.target.value/1000*U;setPlay(false);ui(true)};
+$('peri').onclick=()=>{peri=!peri;if(peri){u=CUM[1]+ORG[1].wt*.2;playing=true;setPlay(true)}ui(true)};
+$('flip').onclick=()=>{flip=!flip;ui(true)};
+/* ---------- panel refresh (journey) */
+let lastKey='';
+function ui(force){if(mode==='journey'){const [k,f]=orgAt(u);const key=k+'|'+(helper||'')+'|'+peri+'|'+flip+'|'+(f<.45?0:f<.55?1:f<.85?2:3)+'|'+Math.round(u*100>=U*100-1)+'|'+(f<.3?0:1)+'|'+(f<.5?0:1);
+ const o=helper?HELP[helper]:ORG[k];
+ if(force||key!==lastKey){lastKey=key;$('oName').textContent=o.nm;$('oTime').textContent=o.tm;$('oDoes').textContent=o.does;$('oFact').textContent='Fun fact: '+o.fact;
+  [...stg.children].forEach((b,i)=>b.setAttribute('aria-pressed',!helper&&i===k));
+  const pr=$('periRow');pr.hidden=!(k===1&&!helper);$('peri').setAttribute('aria-pressed',peri);$('flip').hidden=!peri;$('flip').setAttribute('aria-pressed',flip);
+  $('play').textContent=playing?'Pause':(u>=U-.01&&!peri?'Replay':'Play');setMsg()}
+ const h=hoursAt(u);$('hClock').textContent='Time: '+fmtH(h);$('hWhere').textContent='Now: '+(helper?HELP[helper].nm:ORG[k].nm);
+ if(document.activeElement!==$('prog'))$('prog').value=Math.round(u/U*1000)}
+ else{$('hClock').textContent=mode==='build'?'Where nutrients go':'Put it in order';$('hWhere').textContent=mode==='build'?'Follow: '+NUT[nsel].nm:''}}
+/* ---------- drawing helpers */
+function strokeS(k,extra,col,a0,a1){ctx.strokeStyle=col;ctx.lineCap='round';const a=a0===undefined?I0[k]:a0,b=a1===undefined?I1[k]:a1;for(let i=a;i<b;i++){ctx.lineWidth=SW[i]+extra;ctx.beginPath();ctx.moveTo(SX[i],SY[i]);ctx.lineTo(SX[i+1],SY[i+1]);ctx.stroke()}}
+function pill(txt,X,Y,al,col,fs,sub,subc){ctx.font='700 '+fs+'px system-ui,sans-serif';const w=Math.max(ctx.measureText(txt).width,sub?ctx.measureText(sub).width:0)+10,h=fs+7+(sub?fs+1:0);let x=al==='l'?X:al==='r'?X-w:X-w/2;x=Math.max(2,Math.min(W-w-2,x));const y=Math.max(2,Math.min(H-h-2,Y-h/2));
+ ctx.fillStyle=dark?'rgba(14,20,38,.88)':'rgba(255,255,255,.9)';rr(x,y,w,h,7);ctx.fill();ctx.strokeStyle=col||(dark?'#334':'#d9c9bb');ctx.lineWidth=1.5;ctx.stroke();
+ ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=dark?'#e8eef8':'#1f2937';ctx.fillText(txt,x+w/2,y+3+fs/2+1);if(sub){ctx.font='700 '+(fs-1)+'px system-ui,sans-serif';ctx.fillStyle=subc||'#b45309';ctx.fillText(sub,x+w/2,y+5+fs*1.5+1)}}
+const LAB=[{k:0,p:[36,12,'r'],l:[12,30,'c']},{k:1,p:[44,30,'r'],l:[31,42,'c']},{k:2,p:[71,56,'l'],l:[57,22,'c']},{k:3,p:[50,102,'c'],l:[102,48,'c']},{k:4,p:[33,134,'c'],l:[110,93,'c']}];
+const HLAB=[{id:'liver',t:'Liver',p:[26,64],l:[62,76]},{id:'pancreas',t:'Pancreas',p:[73,76,'l'],l:[86,24,'c']}];
+function drawBody(){const P=dark?{sil:'#232d47'}:{sil:'#ffe8d6'};ctx.fillStyle=P.sil;ctx.beginPath();ctx.arc(50,12,13.5,0,7);ctx.fill();ctx.fillRect(43,20,14,10);rr(9,25,82,117,22);ctx.fill()}
+function ell(x,y,rx,ry,rot,fill,line){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,7);ctx.fillStyle=fill;ctx.fill();if(line){ctx.strokeStyle=line;ctx.lineWidth=.8;ctx.stroke()}}
+const BILE='#65a30d',ACID='#c8d63a',WATER='#3b82f6';
+function drawTract(hl){const lum=dark?'#42283a':'#ffe3d4',acidL=dark?'#4a5a1c':'#eef2a6',wall=.9;
+ setT();drawBody();
+ if(hl[4])strokeS(4,wall*2+2.6,hl[4]);strokeS(4,wall*2,ORG[4].c);strokeS(4,0,lum);
+ ell(60,77,11,3.6,.05,'#f6c56e','#d99a2b');ell(26,64,14,9,-.2,'#8aa83a','#5f7f1e');ell(36,72.5,2.5,3.8,.5,'#4d7c0f');
+ ctx.strokeStyle='#4d7c0f';ctx.lineWidth=.9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(34.5,70);ctx.quadraticCurveTo(40,70,45,75);ctx.stroke();ctx.strokeStyle='#d99a2b';ctx.beginPath();ctx.moveTo(52,77);ctx.lineTo(45.5,76);ctx.stroke();
+ if(hl.liver){ctx.strokeStyle=hl.liver;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(26,64,15.2,10.2,-.2,0,7);ctx.stroke()}
+ [3,2,1,0].forEach(k=>{if(hl[k])strokeS(k,wall*2+2.6,hl[k])});
+ [3,2,1,0].forEach(k=>strokeS(k,wall*2,ORG[k].c));
+ [3,2,1,0].forEach(k=>strokeS(k,0,k===2?acidL:lum));
+ ctx.lineWidth=.35;ctx.strokeStyle=ORG[3].c;ctx.lineCap='butt';for(let i=I0[3]+2;i<I1[3]-1;i+=3){const w=SW[i]/2,n=SN[i];ctx.beginPath();ctx.moveTo(SX[i]+n[0]*w,SY[i]+n[1]*w);ctx.lineTo(SX[i]+n[0]*(w-.9),SY[i]+n[1]*(w-.9));ctx.moveTo(SX[i]-n[0]*w,SY[i]-n[1]*w);ctx.lineTo(SX[i]-n[0]*(w-.9),SY[i]-n[1]*(w-.9));ctx.stroke()}
+ /* teeth and tongue */
+ ctx.fillStyle='#fff';[[44.2,8.1],[44.2,12.6],[53.2,8.1],[53.2,12.6]].forEach(([x,y])=>{rr(x,y,2.6,2.2,.8);ctx.fill()});ell(50,11.5,2.4,1.6,0,'#ef6f7e');
+ if(hl.liver===undefined){}
+ setPx()}
+function foodState(){const [k,f]=orgAt(u);return {k,f}}
+function breakdown(k,f){return k===0?f*.28:k===1?.28:k===2?.28+f*.42:k===3?.7+f*.15:.85}
+const RN=(()=>{let a=7;const r=[];for(let i=0;i<60;i++){a=(a*9301+49297)%233280;r.push(a/233280)}return r})();
+const CH=['#c8995a','#e8c27a','#7aa84a','#e06a5a','#f0d9a0'];
+function drawFood(X,Y,r,k,f,t){ctx.save();ctx.translate(X,Y);if(k===2){ctx.scale(1+.07*Math.sin(t*5),1-.07*Math.sin(t*5))}
+ const b=breakdown(k,f);let R=r;if(k===4)R=r*(1-.28*f);
+ ctx.beginPath();ctx.arc(0,0,R,0,7);
+ ctx.fillStyle=k===2?'rgba(214,224,90,.78)':k===3?'rgba(255,226,170,.8)':k===4?'rgba(196,150,100,'+(.55+.3*f)+')':'rgba(255,255,255,.78)';ctx.fill();
+ if(k===4){ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fillStyle='rgba(96,150,240,'+(.55*(1-f))+')';ctx.fill()}
+ ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='rgba(60,40,30,.35)';ctx.beginPath();ctx.arc(0,0,R+1,0,7);ctx.stroke();
+ const sa=Math.max(0,1-b/.1);
+ if(sa>0){ctx.globalAlpha=sa;const z=R*.9;
+  ctx.fillStyle='#e0a95a';rr(-z*.78,z*.2,z*1.56,z*.36,z*.14);ctx.fill();
+  ctx.fillStyle='#f08a8a';rr(-z*.7,-z*.02,z*1.4,z*.24,z*.08);ctx.fill();
+  ctx.strokeStyle='#6cc04a';ctx.lineWidth=Math.max(2,z*.14);ctx.lineCap='round';ctx.beginPath();for(let i=0;i<=8;i++){const x=-z*.74+i*z*.185,y=-z*.02+(i%2?-z*.07:z*.02);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  ctx.fillStyle='#e8b56a';ctx.beginPath();ctx.ellipse(0,-z*.18,z*.82,z*.5,0,Math.PI,0);ctx.closePath();ctx.fill();ctx.strokeStyle='#c98c3f';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle='#2a1a10';ctx.beginPath();ctx.arc(-z*.28,-z*.3,Math.max(1.3,z*.07),0,7);ctx.arc(z*.28,-z*.3,Math.max(1.3,z*.07),0,7);ctx.fill();
+  ctx.strokeStyle='#2a1a10';ctx.lineWidth=Math.max(1,z*.05);ctx.beginPath();ctx.arc(0,-z*.3,z*.2,.2,Math.PI-.2);ctx.stroke();ctx.globalAlpha=1}
+ const ca=1-sa;if(ca>0){ctx.globalAlpha=ca;const n=Math.round(5+(26-5)*Math.min(1,b/.8)),rs=R*(.3-(.3-.07)*Math.min(1,b/.85));
+  const nutLeft=k===3?1-f:k<3?1:0;
+  for(let i=0;i<n;i++){const a=RN[i*2]*6.283+(k===2?t*.9:0),d=Math.sqrt(RN[i*2+1])*(R-rs*1.1)*.92;let col=CH[i%5];
+   if(k===2)col=['#b9a35a','#c9b86a','#a8b04a'][i%3];
+   if(k===3){if(i%2===0){if(i/2>=nutLeft*(n/2))continue;col=NDOT[(i/2|0)%4]}else col='#a88563'}
+   if(k===4){col=i%3?'#8b6a47':'#a88563';if(i>9)continue}
+   ctx.fillStyle=col;ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d,rs*(k===3&&i%2===0?1:1+(i%3)*.15),0,7);ctx.fill()}ctx.globalAlpha=1}
+ ctx.restore()}
+function foodScreen(){const {k,f}=foodState();const p=posAt(k,f),[X,Y]=tx(p.x,p.y);const r=Math.max(Math.max(10,s*4),.55*p.w*s);return {X,Y,r,k,f,p}}
+/* particles in model coords */
+function spawn(p,kind,col){if(PS.length>110)return;const sg=Math.random()<.5?1:-1;PS.push({x:p.x,y:p.y,nx:p.nx*sg,ny:p.ny*sg,a:0,life:1.1+Math.random()*.5,col,kind,d:p.w/2+1.2+Math.random()*1.6})}
+function drawParticles(dt){for(let i=PS.length-1;i>=0;i--){const q=PS[i];q.a+=dt;if(q.a>=q.life){PS.splice(i,1);continue}const e=q.a/q.life,dd=q.d*Math.min(1,e*1.4);const [X,Y]=tx(q.x+q.nx*dd,q.y+q.ny*dd);ctx.globalAlpha=e>.6?(1-e)/.4:1;ctx.fillStyle=q.col;ctx.beginPath();ctx.arc(X,Y,Math.max(2.2,s*.55),0,7);ctx.fill();if(q.kind==='n'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1;ctx.stroke()}ctx.globalAlpha=1}}
+function flows(on){ if(on<=0)return;ctx.globalAlpha=on;[[[34.5,70],[40,70.6],[45,75],BILE],[[52,77],[48.5,76.7],[45.5,76.2],'#f5d020']].forEach(c=>{for(let i=0;i<5;i++){const t=((A*.7+i/5)%1),x=(1-t)*(1-t)*c[0][0]+2*(1-t)*t*c[1][0]+t*t*c[2][0],y=(1-t)*(1-t)*c[0][1]+2*(1-t)*t*c[1][1]+t*t*c[2][1];const [X,Y]=tx(x,y);ctx.fillStyle=c[3];ctx.beginPath();ctx.arc(X,Y,Math.max(2.4,s*.6),0,7);ctx.fill()}});ctx.globalAlpha=1}
+function acidBubbles(on){if(on<=0)return;ctx.globalAlpha=on;for(let j=0;j<9;j++){const f=.15+((j*.173)%.7),p=posAt(2,f),ph=A*1.2+j*1.7,ox2=Math.sin(ph)*p.w*.28,oy2=Math.cos(ph*.8)*p.w*.28;const [X,Y]=tx(p.x+ox2,p.y+oy2);ctx.fillStyle='rgba(190,205,40,.85)';ctx.beginPath();ctx.arc(X,Y,Math.max(2,s*(.45+(j%3)*.2)),0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1;ctx.stroke()}ctx.globalAlpha=1}
+function drawLabels(fn){const fs=Math.max(10,Math.min(14,s*3.2));LAB.forEach(L=>{const r=fn(L.k);if(!r)return;const q=land?L.l:L.p;const X=land?dp(q[0],q[1])[0]:tx(q[0],q[1])[0],Y=land?dp(q[0],q[1])[1]:tx(q[0],q[1])[1];pill(r[0],X,Y,q[2]||'c',r[2],fs,r[1],r[3])})}
+function drawHelperLabels(show){const fs=Math.max(10,Math.min(14,s*3.2));HLAB.forEach(L=>{if(!show)return;const q=land?L.l:L.p;const X=land?dp(q[0],q[1])[0]:tx(q[0],q[1])[0],Y=land?dp(q[0],q[1])[1]:tx(q[0],q[1])[1];pill(L.t,X,Y,q[2]||'c',null,fs)})}
+/* inset zoom */
+function drawInset(kind,a){if(a<.02)return;const r=land?[2,64,37,99]:[64,1,99,36],[x0,y0]=dp(r[0],r[1]),[x1,y1]=dp(r[2],r[3]);const w=x1-x0,h=y1-y0;ctx.save();ctx.globalAlpha=a;
+ ctx.fillStyle=dark?'#0e1530':'#fffdf9';rr(x0,y0,w,h,10);ctx.fill();ctx.strokeStyle=kind==='si'?'#f59e3b':'#3b82f6';ctx.lineWidth=2;ctx.stroke();
+ const pad=5,tt=w>100?14:0;if(tt){ctx.font='700 11px system-ui,sans-serif';ctx.fillStyle=dark?'#e8eef8':'#1f2937';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(kind==='si'?'Zoom: villi in the wall':'Zoom: water leaves',x0+pad+1,y0+pad+5)}
+ const ax=x0+pad,ay=y0+pad+tt,aw=w-pad*2,ah=h-pad*2-tt;ctx.save();rr(ax,ay,aw,ah,7);ctx.clip();
+ ctx.fillStyle=dark?'#3a2433':'#fff1e8';ctx.fillRect(ax,ay,aw,ah);
+ const yb=ay+ah*.52,band=ay+ah*.84,bh=ah*.11;ctx.fillStyle=kind==='si'?ORG[3].c:ORG[4].c;ctx.fillRect(ax,yb,aw,ah);
+ const nF=kind==='si'?5:0,fw=aw/5*.58,fh=ah*.3;
+ for(let j=0;j<nF;j++){const fx=ax+aw*(j+.5)/5;ctx.fillStyle=ORG[3].c;rr(fx-fw/2,yb-fh,fw,fh+4,fw/2);ctx.fill();ctx.strokeStyle='#dc2626';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(fx,yb-fh+fw*.45);ctx.lineTo(fx,band);ctx.stroke()}
+ ctx.fillStyle=kind==='si'?'#ef4444':'#3b82f6';ctx.fillRect(ax,band-bh/2,aw,bh);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.setLineDash([5,7]);ctx.lineDashOffset=-A*18;ctx.beginPath();ctx.moveTo(ax,band);ctx.lineTo(ax+aw,band);ctx.stroke();ctx.setLineDash([]);
+ for(let i=0;i<6;i++){ctx.fillStyle='#a88563';ctx.beginPath();ctx.arc(ax+aw*(.1+.16*i),ay+ah*(.1+.05*Math.sin(A*1.5+i*2))+(i%2)*ah*.1,Math.max(2,aw*.03),0,7);ctx.fill()}
+ const N=kind==='si'?10:8;for(let i=0;i<N;i++){const ph=(A*.28+i/N)%1;let X,Y;const j=i%5,fx=ax+aw*(j+.5)/5;
+  if(kind==='si'){const sx=fx+(RN[i]-.5)*fw*1.6,sy=ay+ah*.1;if(ph<.35){const t=ph/.35;X=sx+(fx-sx)*t;Y=sy+(yb-fh+4-sy)*t}else if(ph<.65){const t=(ph-.35)/.3;X=fx;Y=yb-fh+4+(band-yb+fh-4)*t}else{const t=(ph-.65)/.35;X=fx+t*(ax+aw-fx+6);Y=band}}
+  else{const sx=ax+aw*(.08+.84*RN[i+8]);if(ph<.45){const t=ph/.45;X=sx;Y=ay+ah*.15+(yb+2-ay-ah*.15)*t}else if(ph<.7){const t=(ph-.45)/.25;X=sx;Y=yb+2+(band-yb-2)*t}else{const t=(ph-.7)/.3;X=sx+t*(ax+aw-sx+6);Y=band}}
+  ctx.fillStyle=kind==='si'?NDOT[i%4]:WATER;ctx.beginPath();ctx.arc(X,Y,Math.max(2,aw*.04),0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()}
+ ctx.restore();ctx.restore()}
+function drawClock(h){const R=Math.max(16,Math.min(26,Math.min(W,H)*.075)),cx=W-R-8,cy=H-R-8;ctx.fillStyle=dark?'#0e1530':'#fffdf9';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.strokeStyle=dark?'#8aa0c8':'#7a6a5a';ctx.lineWidth=2;ctx.stroke();
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(cx+Math.sin(a)*R*.82,cy-Math.cos(a)*R*.82);ctx.lineTo(cx+Math.sin(a)*R*.94,cy-Math.cos(a)*R*.94);ctx.stroke()}
+ ctx.strokeStyle=dark?'#e8eef8':'#1f2937';ctx.lineCap='round';const ha=(h%12)*Math.PI/6,ma=(h%1)*Math.PI*2;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(ha)*R*.5,cy-Math.cos(ha)*R*.5);ctx.stroke();ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(ma)*R*.78,cy-Math.cos(ma)*R*.78);ctx.stroke()}
+/* ---------- peristalsis close-up */
+function drawPeri(){const g=(y,c,sg)=>Math.exp(-((y-c)*(y-c))/(2*sg*sg));
+ ctx.save();ctx.translate(W/2,H/2);if(flip)ctx.rotate(Math.PI);
+ const L=H+30,hw0=Math.max(15,Math.min(46,Math.min(W,H)*.12)),wt=hw0*.45,sg=hw0*1.0,T=7,ph=(PA/T)%1,yw=-L/2+ph*(L*1.12)-L*.04,yb=yw+sg*2.2;
+ const hw=y=>hw0*(1-.62*g(y,yw,sg))+hw0*.42*g(y,yb,sg*1.25),wy=y=>wt*(1+.7*g(y,yw,sg));
+ ctx.fillStyle=dark?'#f08c6a':'#f4a07e';ctx.beginPath();for(let y=-L/2;y<=L/2;y+=4)ctx.lineTo(-(hw(y)+wy(y)),y);for(let y=L/2;y>=-L/2;y-=4)ctx.lineTo(hw(y)+wy(y),y);ctx.fill();
+ ctx.fillStyle=dark?'#42283a':'#fff1e8';ctx.beginPath();for(let y=-L/2;y<=L/2;y+=4)ctx.lineTo(-hw(y),y);for(let y=L/2;y>=-L/2;y-=4)ctx.lineTo(hw(y),y);ctx.fill();
+ const sp=hw0*.55;ctx.lineCap='round';for(let y=-L/2+sp/2;y<L/2;y+=sp){const q=g(y,yw,sg);ctx.strokeStyle=q>.35?'#b91c1c':'#c2573a';ctx.lineWidth=2.5+4*q;[-1,1].forEach(sd=>{ctx.beginPath();ctx.moveTo(sd*(hw(y)+2),y);ctx.lineTo(sd*(hw(y)+wy(y)-2),y);ctx.stroke()})}
+ ctx.fillStyle='#b91c1c';[-1,1].forEach(sd=>{const x=sd*(hw0+wt*2+10);ctx.beginPath();ctx.moveTo(x,yw);ctx.lineTo(x+sd*14,yw-8);ctx.lineTo(x+sd*14,yw+8);ctx.closePath();ctx.fill()});
+ ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(0,yb,hw0*.98,hw0*1.28,0,0,7);ctx.fill();ctx.fillStyle='#e8c27a';ctx.beginPath();ctx.ellipse(0,yb,hw0*.86,hw0*1.14,0,0,7);ctx.fill();
+ for(let i=0;i<7;i++){ctx.fillStyle=CH[i%5];ctx.beginPath();ctx.arc((RN[i]-.5)*hw0*1.1,yb+(RN[i+9]-.5)*hw0*1.5,hw0*.17,0,7);ctx.fill()}
+ ctx.restore();
+ const fs=Math.max(11,Math.min(14,s*3.2)),sy=H/2+(flip?-1:1)*yw;
+ pill(flip?'Stomach':'Mouth',W/2,16,'c',null,fs);pill(flip?'Mouth':'Stomach',W/2,H-16,'c',null,fs);
+ pill('Muscles squeeze',Math.min(W-6,W/2+hw0+wt*2+30),Math.max(34,Math.min(H-34,sy)),'l','#b91c1c',fs);
+ ctx.strokeStyle=dark?'#e8eef8':'#1f2937';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=3;const gx=Math.max(16,W/2-hw0-wt*2-34),gy=H/2-26;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+44);ctx.stroke();ctx.beginPath();ctx.moveTo(gx-7,gy+38);ctx.lineTo(gx,gy+50);ctx.lineTo(gx+7,gy+38);ctx.fill();
+ ctx.font='700 '+fs+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('Gravity',gx,gy+54)}
+/* ---------- hit tests and scrubbing */
+function hitOrgan(X,Y){const [x,y]=inv(X,Y);let best=-1,bd=1e9;for(let i=0;i<SX.length;i++){const d=Math.hypot(SX[i]-x,SY[i]-y)-SW[i]/2;if(d<bd){bd=d;best=i}}
+ const ell2=(cx,cy,rx,ry,rot)=>{const dx=x-cx,dy=y-cy,c=Math.cos(-rot),sn=Math.sin(-rot),a=dx*c-dy*sn,b=dx*sn+dy*c;return (a*a)/(rx*rx)+(b*b)/(ry*ry)<=1};
+ if(bd<=1.6)return {k:SO[best]};if(ell2(26,64,14,9,-.2))return {h:'liver'};if(ell2(60,77,11,3.6,.05)||ell2(60,77,11,5,.05))return {h:'pancreas'};return null}
+function scrubTo(X,Y){const [x,y]=inv(X,Y);const {k,f}=foodState();const gi=Math.floor(idxAt(k,f));let best=gi,bd=1e9;for(let i=Math.max(0,gi-60);i<=Math.min(SX.length-1,gi+60);i++){const d=Math.hypot(SX[i]-x,SY[i]-y);if(d<bd){bd=d;best=i}}
+ const kk=SO[best];u=CUM[kk]+SF[best]*ORG[kk].wt;ui(true)}
+cv.addEventListener('pointerdown',e=>{if(mode!=='journey'||peri)return;const r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top,fs=foodScreen();
+ if(Math.hypot(X-fs.X,Y-fs.Y)<=Math.max(fs.r+10,24)){drag=true;helper=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}setPlay(false);return}
+ const h=hitOrgan(X,Y);if(h){if(h.k!==undefined){helper=null;jump(h.k)}else{helper=h.h;setPlay(false);ui(true)}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect();scrubTo(e.clientX-r.left,e.clientY-r.top)});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{drag=false}));
+cv.addEventListener('keydown',e=>{if(mode!=='journey'||peri)return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){u=Math.min(U,u+.6);ui(true)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){u=Math.max(0,u-.6);ui(true)}else if(e.key===' '){e.preventDefault();setPlay(!playing)}});
+/* ---------- main frame */
+let last=0,prevU=0;
+function frame(ts){requestAnimationFrame(frame);if(document.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;dark=document.documentElement.classList.contains('dark');
+ const run=playing&&mode==='journey';
+ if(mode==='journey'&&playing&&!peri&&!drag){u=Math.min(U,u+dt*speed);if(u>=U){setPlay(false);ui(true)}}
+ if(playing&&peri)PA+=dt*speed;
+ if(playing||mode!=='journey'||drag)A+=dt*(mode==='journey'?speed:1);
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);setPx();
+ ctx.fillStyle=dark?'#141b2e':'#fff8f1';ctx.fillRect(0,0,W,H);
+ if(mode==='journey'&&peri){drawPeri();ui();return}
+ const hl={};
+ if(mode==='journey'){const {k}=foodState();if(!helper)hl[k]=dark?'rgba(253,230,138,.9)':'#fde68a';else hl[helper]=dark?'#fde68a':'#f59e0b'}
+ let tag=null;
+ if(mode==='build'){const m=ABS[nsel],c=NUT[nsel].c,pulse=.55+.45*Math.sin(A*3.2);Object.keys(m).forEach(k=>{hl[k]=c.length===7?c+(m[k]==='absorbed here'||m[k]==='most leftover water'||m[k]==='some absorbed'?'ff':'88'):c});if(nsel==='fats')hl.liver=BILE;tag=m;ctx.globalAlpha=1}
+ drawTract(hl);
+ /* dynamic things */
+ const jr=mode==='journey'&&!peri,{k:fk,f:ff}=foodState();
+ const du=Math.abs(u-prevU);prevU=u;
+ if(jr&&!helper){ if(fk===3){acc1+=du*1.8;while(acc1>=1){acc1-=1;spawn(posAt(3,ff),'n',NDOT[(Math.random()*4)|0])}}else acc1=0;
+  if(fk===4){acc2+=du*1.5;while(acc2>=1){acc2-=1;spawn(posAt(4,ff),'w',WATER)}}else acc2=0}
+ if(mode==='build'){acc3+=dt*3;while(acc3>=1){acc3-=1;const c=NUT[nsel].c;if(ABS[nsel][3])spawn(posAt(3,Math.random()),'n',c);if(ABS[nsel][4])spawn(posAt(4,Math.random()),'w',nsel==='fibre'?c:WATER)}}
+ const bileOn=(jr&&fk===3&&ff<.55)||(mode==='build'&&nsel==='fats')?1:0;flows(bileOn);
+ acidBubbles(jr&&fk===2?1:(mode==='build'&&(nsel==='protein')?1:0));
+ drawParticles(dt);
+ let insT=0,ik=insKind;if(jr&&!helper&&(fk===3||fk===4)){insT=1;ik=fk===3?'si':'li'}else if(mode==='build'&&(ABS[nsel][3]&&nsel!=='water'||nsel==='water')){insT=1;ik=nsel==='water'?'li':'si'}
+ insKind=ik;insA+=(insT-insA)*Math.min(1,dt*8);drawInset(insKind,insA);
+ /* labels */
+ if(mode==='journey')drawLabels(k=>[ORG[k].sh==='Pipe'?'Food pipe':ORG[k].nm]),drawHelperLabels(true);
+ else if(mode==='build'){drawLabels(k=>{const t=tag[k];return t?[ORG[k].sh==='Pipe'?'Food pipe':ORG[k].nm,t,NUT[nsel].c,dark?'#fcd34d':'#92400e']:[ORG[k].sh==='Pipe'?'Food pipe':ORG[k].nm]});drawHelperLabels(nsel==='fats')}
+ else{drawLabels(k=>{const i=seq.indexOf(k);if(odone||(ochecked&&oks[i]))return [(i+1)+' '+(ORG[k].sh==='Pipe'?'Food pipe':ORG[k].nm),null,'#15803d'];return null})}
+ /* food bubble */
+ if(mode==='journey'||(mode==='order'&&odone)){let fs;if(mode==='order'){u=(u+dt*1.6)%U;prevU=u}fs=foodScreen();
+  if(!(mode==='journey'&&u>=U-.01&&!playing&&false)){const ex=u>=U-.4?Math.max(0,(U-u)/.4):1;ctx.globalAlpha=ex;if(!(jr&&u>=U-.01)){const bob=mode==='journey'&&k0()?0:0;drawFood(fs.X,fs.Y+bob,fs.r,fs.k,fs.f,A);if(fs.k===0&&fs.f<.8&&jr){ctx.fillStyle='#bfe3ff';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(fs.X+Math.cos(A*3+i*1.6)*fs.r*1.15,fs.Y+Math.sin(A*2.3+i*1.9)*fs.r*1.15,Math.max(2,s*.5),0,7);ctx.fill()}}}ctx.globalAlpha=1}}
+ if(jr&&u>=U-.01){const p=posAt(4,1),[X,Y]=tx(p.x,p.y);ctx.fillStyle='#a88563';ctx.beginPath();ctx.arc(X,Y+(land?0:0),Math.max(5,s*1.8),0,7);ctx.fill();pill('Waste leaves the body',land?Math.min(W-6,X-6):Math.min(W-6,X+20),land?Math.max(20,Y-30):Math.min(H-40,Y-4),land?'r':'l',null,Math.max(10,Math.min(13,s*3)))}
+ if(mode==='journey')drawClock(hoursAt(u));
+ ui()}
+function k0(){return false}
+/* ---------- init */
+new ResizeObserver(resize).observe($('stage'));resize();addEventListener('resize',resize);
+setMode('journey');ui(true);requestAnimationFrame(frame);
+window.__dl={get u(){return u},set u(v){u=v;ui(true)},setMode,get mode(){return mode},orgAt,hoursAt,PS,get s(){return s},get land(){return land},food(){return foodScreen()}};
+})();
+</script>
+</body>
+</html>
