@@ -367,7 +367,7 @@ def build_region_lesson(unit, i, l):
     pager += f'<a class="pager-prev" href="{L(prev_l["path"])}"><small>← Previous region</small><strong>{e(prev_l["nav_title"])}</strong></a>' if prev_l else f'<a class="pager-prev" href="{L(unit["path"])}"><small>← Back to</small><strong>All regions</strong></a>'
     pager += f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next region →</small><strong>{e(next_l["nav_title"])}</strong></a>' if next_l else f'<a class="pager-next" href="{L(unit["path"])}"><small>Finished? →</small><strong>Mixed review</strong></a>'
     pager += '</nav>'
-    body = (f'<div class="unit-system unit-lesson"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+    body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs)}'
             f'<section class="region-snapshot" aria-label="{e(l["title"])} at a glance"><div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
@@ -398,7 +398,7 @@ def build_regions_hub(unit):
     secs = [('regions', 'The six regions'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
-    body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+    body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L)}{region_explorer(frm, unit)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
@@ -442,9 +442,9 @@ def build_subject(subj):
         for ci, c in enumerate(subj['collections']):
             cards = ''.join(unit_card(frm, u, subj) for u in ready if u.get('collection') == ci)
             if cards:
-                groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid">{cards}</div></section>'
+                groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid" data-n="{cards.count('class=\"unit-card\"')}">{cards}</div></section>'
     elif ready:
-        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid">{"".join(unit_card(frm, u, subj) for u in ready)}</div></section>'
+        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid" data-n="{len(ready)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div></section>'
     else:
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
     stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''

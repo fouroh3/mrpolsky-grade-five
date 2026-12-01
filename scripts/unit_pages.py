@@ -164,7 +164,7 @@ def build_lesson(b, subj, unit, i, l):
     pager += (f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next lesson →</small><strong>{e(next_l["title"])}</strong></a>' if next_l
               else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
     pager += '</nav>'
-    body = (f'<div class="unit-system unit-lesson"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+    body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, unit)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
@@ -229,7 +229,7 @@ def build_hub(b, subj, unit):
         parts.append(b.activities_section(frm, unit['activities']))
     parts.append(f'<section id="helping" class="topic-section helping-section"><div class="section-kicker">For parents and teachers</div><h2>Helping with this unit?</h2>'
                  f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>')
-    body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+    body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit, b.hub_actions(frm, unit))}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
