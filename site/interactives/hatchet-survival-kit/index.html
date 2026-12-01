@@ -429,7 +429,10 @@ document.addEventListener('keydown',function(e){
   if(selected&&narrowMQ.matches){var id=selected;select(null);var b=listEl.querySelector('[data-id="'+id+'"] .pick');if(b)b.focus();}
 });
 $('reset').addEventListener('click',function(){
-  if(!window.confirm('Start over? This clears your ranking and your reasons.'))return;
+  var rb=$('reset');
+  if(!rb.dataset.armed){rb.dataset.armed='1';rb.textContent='Tap again to clear';say('Press Start over again to clear everything.');
+    clearTimeout(rb._t);rb._t=setTimeout(function(){delete rb.dataset.armed;rb.textContent='Start over';},3500);return;}
+  delete rb.dataset.armed;clearTimeout(rb._t);rb.textContent='Start over';
   state={order:START.slice(),why:{},revealed:false};selected=null;save();
   $('compareBtn').hidden=false;$('compareOut').hidden=true;$('full').hidden=true;$('spoiler').open=false;
   renderList(null,false);renderDetail();say('Started over.');

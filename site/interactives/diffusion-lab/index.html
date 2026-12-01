@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Food Colouring Race | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--stage:#e9f0f8}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--stage:#0d1a2d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,36vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;background:var(--stage);border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+h2{font-size:17px;margin:0 0 4px}
+p{margin:0;color:var(--muted);font-size:14px}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:8px}
+.pick label{font-weight:600;font-size:14px}
+select{min-width:0;width:100%;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 8px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btns button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
+.btns .go{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .btns .go{color:#061428}
+.btns button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.race{display:grid;gap:8px}
+.race div{font-size:13px;color:var(--muted)}
+.bar{height:9px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;width:0;border-radius:5px}
+#msg{color:var(--ink);font-size:14px}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:520px){.btns{grid-template-columns:2fr 1fr 1fr}.btns .go{grid-column:auto}.btns button{min-height:40px;font-size:14px}.race{gap:4px}.race div{font-size:12px}#msg{font-size:13px}.app{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:9px 11px}.intro{display:none}.pick{margin-top:0;gap:6px 8px}select{min-width:0;width:100%}}
+@media (min-width:521px) and (max-height:600px){.intro p{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" tabindex="0" aria-label="Two glasses of water. Drag the magnifying lens to zoom in on the particles. Arrow keys also move the lens."></canvas>
+    <div class="hint">Drag the lens to zoom in. <b style="color:#3b82f6">●</b> water <b style="color:#e11d48">●</b> food colouring</div>
+  </div>
+  <div class="side">
+    <div class="card intro"><h2>Food colouring race</h2><p>Drop food colouring into two glasses. Which one spreads faster? Use the lens to see why.</p></div>
+    <div class="card pick">
+      <label for="tA">Left</label><select id="tA"><option value="5">Ice cold (5 °C)</option><option value="20">Room temp (20 °C)</option><option value="60" >Hot (60 °C)</option></select>
+      <label for="tB">Right</label><select id="tB"><option value="5">Ice cold (5 °C)</option><option value="20">Room temp (20 °C)</option><option value="60" selected>Hot (60 °C)</option></select>
+    </div>
+    <div class="card btns">
+      <button type="button" class="go" id="drop">Drop colouring</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="lensBtn" aria-pressed="true">Lens</button>
+    </div>
+    <div class="card race" aria-live="polite">
+      <div>Left glass: how far the colour has spread<div class="bar"><i id="barA" style="background:#e11d48"></i></div></div>
+      <div>Right glass: how far the colour has spread<div class="bar"><i id="barB" style="background:#e11d48"></i></div></div>
+      <p id="msg">Press “Drop the colouring” to start.</p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+
+// Each dye particle takes a random walk. How big its steps are depends on the water temperature,
+// using real values for how fast things spread in water (temperature divided by water's thickness, or viscosity):
+// 5 °C: viscosity 1.52 mPa·s, 20 °C: 1.00, 60 °C: 0.47. Hot water spreads dye about 4 times faster than ice water.
+// (Real spreading in a still glass takes hours; this is sped up. Real hot water also swirls, which speeds it up more.)
+const VISC={5:1.52,20:1.0,60:0.47};const D=t=>((+t+273)/VISC[t])/293;
+const M=700;const glasses=[{t:'5',p:[]},{t:'60',p:[]}];let running=false,paused=false,lensOn=true,simT=0;
+const lens={x:.25,y:.45};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);
+// glass geometry in unit space (0..1 in each half)
+function geo(k){const half=Wd/2,gw=Math.min(half*.72,Ht*.62),gh=Math.min(Ht*.7,gw*1.35),x=half*k+(half-gw)/2,y=(Ht-gh)/2+6;return{x,y,w:gw,h:gh,water:y+gh*.12}}
+function drop(){simT=0;running=true;for(const g of glasses){g.p=[];for(let i=0;i<M;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.035;g.p.push([.5+Math.cos(a)*r,.12+Math.abs(Math.sin(a)*r)])}}msg()}
+function tick(){if(!running||paused)return;simT++;for(const g of glasses){const s=.006*Math.sqrt(D(g.t));for(const q of g.p){q[0]+=(Math.random()+Math.random()+Math.random()-1.5)*s*1.4;q[1]+=(Math.random()+Math.random()+Math.random()-1.5)*s*1.4+.00012;if(q[0]<.04)q[0]=.08-q[0];if(q[0]>.96)q[0]=1.92-q[0];if(q[1]<.03)q[1]=.06-q[1];if(q[1]>.97)q[1]=1.94-q[1]}}}
+function spread(g){if(!g.p.length)return 0;let mx=0,my=0;for(const q of g.p){mx+=q[0];my+=q[1]}mx/=g.p.length;my/=g.p.length;let v=0;for(const q of g.p)v+=(q[0]-mx)**2+(q[1]-my)**2;return Math.min(1,Math.sqrt(v/g.p.length)/.4)}
+const NAME={5:'ice-cold',20:'room-temperature',60:'hot'};
+function msg(){const a=spread(glasses[0]),b=spread(glasses[1]);document.getElementById('barA').style.width=a*100+'%';document.getElementById('barB').style.width=b*100+'%';
+ const m=document.getElementById('msg');if(!running){m.textContent='Press “Drop the colouring” to start.';return}
+ if(glasses[0].t===glasses[1].t){m.textContent='Both glasses are the same temperature, so the colour spreads at the same speed. That is a fair comparison. Now try different temperatures!';return}
+ const fast=a>b?0:1;if(simT<60){m.textContent='Watch closely…';return}
+ m.textContent=`The colour spreads faster in the ${NAME[glasses[fast].t]} water. Hotter water particles move faster, so they bump the colouring particles around more.`}
+function drawGlass(k){const g=geo(k),G=glasses[k],dark=document.documentElement.classList.contains('dark');
+ ctx.save();ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(g.x+g.w*.06,g.y+g.h);ctx.lineTo(g.x+g.w*.94,g.y+g.h);ctx.lineTo(g.x+g.w,g.y);ctx.closePath();ctx.fillStyle=dark?'rgba(140,180,230,.08)':'rgba(255,255,255,.7)';ctx.fill();ctx.clip();
+ const wt=+G.t;ctx.fillStyle=wt===5?'rgba(125,200,250,.32)':wt===20?'rgba(110,175,240,.26)':'rgba(120,165,235,.22)';ctx.fillRect(g.x,g.water,g.w,g.h);
+ ctx.globalCompositeOperation=dark?'lighter':'multiply';
+ for(const q of G.p){const X=g.x+q[0]*g.w,Y=g.water+q[1]*(g.y+g.h-g.water);const r=Math.max(5,g.w*.05);const gr=ctx.createRadialGradient(X,Y,0,X,Y,r);gr.addColorStop(0,dark?'rgba(244,63,94,.11)':'rgba(225,29,72,.11)');gr.addColorStop(1,'rgba(225,29,72,0)');ctx.fillStyle=gr;ctx.fillRect(X-r,Y-r,2*r,2*r)}
+ ctx.restore();
+ ctx.strokeStyle=dark?'#7d93ad':'#6b7f99';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(g.x+g.w*.06,g.y+g.h);ctx.lineTo(g.x+g.w*.94,g.y+g.h);ctx.lineTo(g.x+g.w,g.y);ctx.stroke();
+ ctx.strokeStyle=dark?'rgba(160,200,240,.6)':'rgba(70,130,200,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(g.x+g.w*.012,g.water);ctx.lineTo(g.x+g.w*.988,g.water);ctx.stroke();
+ ctx.fillStyle=dark?'#e8eef8':'#0f1f33';ctx.font='600 14px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(G.t+' °C',g.x+g.w/2,g.y+g.h+20);
+ if(wt===60){ctx.strokeStyle=dark?'rgba(200,210,225,.5)':'rgba(120,135,155,.55)';ctx.lineWidth=2;for(let s=0;s<3;s++){const sx=g.x+g.w*(.3+.2*s),t=performance.now()/900+s;ctx.beginPath();for(let k2=0;k2<=10;k2++){const yy=g.y-6-k2*3,xx=sx+Math.sin(t+k2*.6)*4;k2?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke()}}
+ if(wt===5){ctx.fillStyle='rgba(200,235,255,.9)';ctx.strokeStyle='rgba(120,180,220,.9)';ctx.lineWidth=1.5;[[.25,.03],[.62,.05]].forEach(([a,b])=>{ctx.beginPath();ctx.rect(g.x+g.w*a,g.water+g.h*b-8,g.w*.12,g.w*.1);ctx.fill();ctx.stroke()})}}
+// Lens: a zoomed-in view of particles at the lens position. Water particles jiggle with speed set by temperature; red = colouring particles.
+const lensP=[];for(let i=0;i<46;i++)lensP.push([Math.random(),Math.random(),Math.random()*6.28]);
+function drawLens(){if(!lensOn)return;const R=Math.min(Wd,Ht)*.17,X=lens.x*Wd,Y=lens.y*Ht,k=lens.x<.5?0:1,g=geo(k),G=glasses[k];
+ const ux=(X-g.x)/g.w,uy=(Y-g.water)/(g.y+g.h-g.water),inWater=ux>0&&ux<1&&uy>0&&uy<1;
+ ctx.save();ctx.beginPath();ctx.arc(X,Y,R,0,7);ctx.fillStyle='#0b1a2e';ctx.fill();ctx.clip();
+ if(inWater){const sp=Math.sqrt(D(G.t)),t=performance.now()/1000;
+  let near=0;for(const q of G.p){if(Math.abs(q[0]-ux)<.06&&Math.abs(q[1]-uy)<.06)near++}
+  const nd=Math.min(16,Math.round(near*.6));
+  lensP.forEach((p,i)=>{const jx=Math.sin(t*7*sp+p[2]*3+i)*.035*sp+Math.sin(t*3.1*sp+i)*.02*sp,jy=Math.cos(t*6.3*sp+p[2]*5+i*1.7)*.035*sp;const px=X-R+(p[0]+jx)*2*R,py=Y-R+(p[1]+jy)*2*R,isDye=i<nd;
+   const r=R*.085;const gr=ctx.createRadialGradient(px-r*.3,py-r*.3,r*.1,px,py,r);gr.addColorStop(0,'#fff');gr.addColorStop(.4,isDye?'#fb7185':'#7cc4ff');gr.addColorStop(1,isDye?'#be123c':'#1d4ed8');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill()});
+  }
+ else{ctx.fillStyle='#cfe0ff';ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Move me into',X,Y-4);ctx.fillText('the water',X,Y+12)}
+ ctx.restore();ctx.strokeStyle='#f59e0b';ctx.lineWidth=5;ctx.beginPath();ctx.arc(X,Y,R,0,7);ctx.stroke();
+ ctx.strokeStyle='#b45309';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X+R*.72,Y+R*.72);ctx.lineTo(X+R*1.15,Y+R*1.15);ctx.stroke();ctx.lineCap='butt'}
+function loop(){tick();tick();ctx.clearRect(0,0,Wd,Ht);drawGlass(0);drawGlass(1);drawLens();if(simT%10===0)msg();requestAnimationFrame(loop)}
+let dragging=false;
+function setLens(e){const r=cv.getBoundingClientRect();lens.x=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));lens.y=Math.min(.95,Math.max(.05,(e.clientY-r.top)/r.height))}
+cv.addEventListener('pointerdown',e=>{dragging=true;cv.setPointerCapture(e.pointerId);setLens(e)});cv.addEventListener('pointermove',e=>{if(dragging)setLens(e)});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>dragging=false));
+cv.addEventListener('keydown',e=>{const s=.03;if(e.key==='ArrowLeft')lens.x-=s;else if(e.key==='ArrowRight')lens.x+=s;else if(e.key==='ArrowUp')lens.y-=s;else if(e.key==='ArrowDown')lens.y+=s;else return;e.preventDefault();lens.x=Math.min(.97,Math.max(.03,lens.x));lens.y=Math.min(.95,Math.max(.05,lens.y))});
+document.getElementById('drop').addEventListener('click',drop);
+const pb=document.getElementById('pause');pb.addEventListener('click',()=>{paused=!paused;pb.setAttribute('aria-pressed',String(paused));pb.textContent=paused?'Play':'Pause'});
+const lb=document.getElementById('lensBtn');lb.addEventListener('click',()=>{lensOn=!lensOn;lb.setAttribute('aria-pressed',String(lensOn))});
+['tA','tB'].forEach((id,k)=>document.getElementById(id).addEventListener('change',e=>{glasses[k].t=e.target.value;if(running)drop()}));
+size();lens.y=.55;loop();
+})();
+</script>
+</body>
+</html>

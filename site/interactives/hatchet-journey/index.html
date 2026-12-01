@@ -519,7 +519,10 @@ narrowMQ.addEventListener('change',syncMode);
 
 /* ---------- reset ---------- */
 $('reset').addEventListener('click',function(){
-  if(!window.confirm('Start over? This clears your graph and your answer.'))return;
+  var rb=$('reset');
+  if(!rb.dataset.armed){rb.dataset.armed='1';rb.textContent='Tap again to clear';say('Press Start over again to clear everything.');
+    clearTimeout(rb._t);rb._t=setTimeout(function(){delete rb.dataset.armed;rb.textContent='Start over';},3500);return;}
+  delete rb.dataset.armed;clearTimeout(rb._t);rb.textContent='Start over';
   state={vals:M.map(function(){return 5;}),revealed:false,tp:null,tpWhy:''};save();
   $('tpWhy').value='';pts.forEach(function(p,i){updateAria(i);});sel=0;setReveal(false,false);renderTP();say('Started over.');
 });

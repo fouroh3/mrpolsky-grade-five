@@ -46,7 +46,8 @@ $('#dialog-query')?.addEventListener('input', e => search(e.target.value));
 $$('[data-lesson-picker]').forEach(s => s.addEventListener('change', () => { location.href = s.value; }));
 
 /* Videos load only when a student presses play (faster pages, no tracking until then) */
-const REVIEW = !!document.querySelector('meta[name="g5-mode"][content="review"]') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+// Inside the private Claude preview (a sandboxed frame) YouTube cannot embed, so videos open in a new tab there.
+const REVIEW = window.self !== window.top && !!document.querySelector('meta[name="g5-mode"][content="review"]');
 $$('.video-frame img').forEach(img => img.addEventListener('error', () => img.remove()));
 $$('.video-frame').forEach(f => f.querySelector('.video-play')?.addEventListener('click', () => {
   // The private review copy can't embed YouTube, so it opens the video in a new tab instead.
