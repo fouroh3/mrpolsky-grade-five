@@ -487,10 +487,10 @@ document.querySelectorAll('textarea[data-save]').forEach(box => {
   const key = 'g5:' + box.dataset.save, note = box.parentElement.querySelector('.write-saved');
   box.value = get(key);
   let t;
-  box.addEventListener('input', () => {
-    clearTimeout(t);
-    t = setTimeout(() => { const ok = put(key, box.value.trim() ? box.value : ''); if (note) note.textContent = box.value.trim() ? (ok ? 'Saved on this device' : 'Could not save here (private browsing?)') : ''; }, 400);
-  });
+  const flush = () => { clearTimeout(t); const ok = put(key, box.value.trim() ? box.value : ''); if (note) note.textContent = box.value.trim() ? (ok ? 'Saved on this device' : 'Could not save here (private browsing?)') : ''; };
+  box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(flush, 400); });
+  box.addEventListener('blur', flush);
+  addEventListener('pagehide', () => put(key, box.value.trim() ? box.value : ''));
   if (note && box.value) note.textContent = 'Saved on this device';
 });
 })();
