@@ -13,7 +13,8 @@
   "I can say what the numerator and denominator mean.",
   "I can find equivalent fractions and simplify.",
   "I can write mixed numbers and improper fractions, and switch between them.",
-  "I can compare and order fractions with benchmarks and common denominators."
+  "I can compare and order fractions with benchmarks and common denominators.",
+  "I can add and subtract fractions with the same denominator and with related denominators."
  ],
  "keywords": [
   "fractions",
@@ -21,7 +22,9 @@
   "mixed numbers",
   "improper fractions",
   "comparing fractions",
-  "Grade 5 math"
+  "Grade 5 math",
+  "adding fractions",
+  "subtracting fractions"
  ],
  "lesson_groups": [
   {
@@ -45,6 +48,13 @@
    "text": "Compare and order.",
    "lessons": [
     "compare-and-order"
+   ]
+  },
+  {
+   "title": "Put fractions together",
+   "text": "Add and subtract.",
+   "lessons": [
+    "add-subtract-fractions"
    ]
   }
  ],
@@ -199,9 +209,9 @@
  ],
  "helping": {
   "parents": "Use food: cut a sandwich, pizza or chocolate bar into equal parts and name them. Ask your child to explain why 1/2 and 2/4 are the same.",
-  "teachers": "Keeps all 5 old fraction PDFs (proper, equivalent, mixed, improper, compare and order) and adds interactive labs. Classroom idea: fraction strips and number-line washing lines."
+  "teachers": "Keeps all 5 old fraction PDFs (proper, equivalent, mixed, improper, compare and order) and adds interactive labs. Classroom idea: fraction strips and number-line washing lines. The add and subtract lesson is new (the old pages did not cover it)."
  },
- "curriculum_note": "Covers fraction concepts, equivalence, mixed numbers and ordering. Fraction addition and subtraction are not part of the old pages and are not covered here yet.",
+ "curriculum_note": "Covers fraction concepts, equivalence, mixed numbers, ordering, and adding and subtracting with like and related denominators.",
  "lessons": [
   {
    "slug": "proper-fractions",
@@ -1452,6 +1462,250 @@
     "text": "Write 10 fractions on cards. Put them in order on a washing line from 0 to 2. Explain two comparisons with benchmarks."
    },
    "grownups": "Comparing fractions uses benchmarks. Ask “Is 5/9 more or less than a half? How do you know?”"
+  },
+  {
+   "slug": "add-subtract-fractions",
+   "path": "math/fractions/add-subtract-fractions.html",
+   "card": "assets/units/fractions/cards/add-subtract-fractions.svg",
+   "title": "Add and Subtract Fractions",
+   "seo_title": "Adding and Subtracting Fractions for Grade 5: Same and Different Denominators",
+   "intro": "Add and subtract fractions by putting the same size pieces together. The denominator stays, the numerators change.",
+   "description": "Learn to add and subtract fractions with the same denominator and with related denominators (halves, fourths, eighths). Interactive for Grade 5.",
+   "teaches": "Add and subtract fractions with like denominators and with denominators that are multiples of each other.",
+   "learn_heading": "Same size pieces",
+   "learn": [
+    {
+     "title": "You can only add pieces of the same size",
+     "body": "2 fifths + 1 fifth is 3 fifths. The pieces are the same size, so you just count them. The denominator tells the size and does not change.",
+     "visual": "<div role=\"img\" aria-label=\"Same denominator\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">2/5 + 1/5 = 3/5</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">add the numerators, keep the denominator</div></div>"
+    },
+    {
+     "title": "Subtract the same way",
+     "body": "5/8 − 2/8 = 3/8. Take away 2 pieces from 5 pieces. The pieces are still eighths."
+    },
+    {
+     "title": "Different denominators: change one so they match",
+     "body": "1/2 + 1/4 does not work yet, because halves and fourths are different sizes. Write 1/2 as 2/4. Now 2/4 + 1/4 = 3/4.",
+     "visual": "<ol aria-label=\"1/2 + 1/4\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">1</b>1/2 = 2/4</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">2</b>2/4 + 1/4</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">3</b>= 3/4</li></ol>"
+    },
+    {
+     "title": "Check the answer",
+     "body": "Is it bigger than 1? Make a mixed number. Can it be simplified? Does it make sense? 1/2 + 1/4 should be a bit less than 1, and 3/4 is."
+    }
+   ],
+   "vocab": [
+    [
+     "Like denominators",
+     "Fractions with the same bottom number."
+    ],
+    [
+     "Common denominator",
+     "A bottom number that both fractions can use."
+    ],
+    [
+     "Numerator",
+     "The top number. It counts the pieces."
+    ],
+    [
+     "Simplify",
+     "Write a fraction with smaller numbers."
+    ],
+    [
+     "Equivalent fractions",
+     "Fractions that name the same amount."
+    ],
+    [
+     "Sum and difference",
+     "The answers to adding and subtracting."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "3/8 + 2/8 = ?",
+     "choices": [
+      "5/8",
+      "5/16",
+      "6/8"
+     ],
+     "answer": 0,
+     "explain": "Add the numerators and keep the denominator.",
+     "feedback": [
+      "",
+      "The denominators are not added.",
+      "You multiplied the numerators."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Add and subtract lab",
+    "text": "Try same denominators first. Then try different denominators, where you first make the pieces match.",
+    "type": "interactive",
+    "name": "fraction-add-lab",
+    "title": "Add and subtract fractions lab",
+    "height": 600,
+    "description": "Bars show the pieces. Steps tell you why."
+   },
+   "examples": [
+    {
+     "title": "3/4 − 1/8",
+     "steps": [
+      "Fourths and eighths are different sizes.",
+      "3/4 = 6/8 (multiply top and bottom by 2).",
+      "6/8 − 1/8 = 5/8."
+     ]
+    },
+    {
+     "title": "5/6 + 4/6",
+     "steps": [
+      "Same denominator: 5 + 4 = 9, so 9/6.",
+      "9/6 is more than 1.",
+      "9/6 = 1 3/6 = 1 1/2."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“To add fractions, add the tops and add the bottoms: 1/2 + 1/3 = 2/5.”",
+    "why": "Adding the bottoms gives 2/5, which is smaller than 1/2. It cannot be right. The denominator names the size of the pieces, so it stays the same when the pieces are the same size."
+   },
+   "guided": {
+    "problem": "You ate 3/8 of a pizza at lunch and 1/4 of the pizza at supper.",
+    "steps": [
+     {
+      "q": "Write 1/4 with a denominator of 8. 1/4 = ?/8",
+      "answers": [
+       "2"
+      ],
+      "hint": "4 × 2 = 8, so 1 × 2.",
+      "explain": "2/8."
+     },
+     {
+      "q": "Add 3/8 + 2/8. What is the numerator?",
+      "answers": [
+       "5"
+      ],
+      "hint": "3 + 2.",
+      "explain": "5."
+     },
+     {
+      "q": "What fraction of the pizza did you eat?",
+      "answers": [
+       "5/8"
+      ],
+      "hint": "Keep the denominator.",
+      "explain": "5/8."
+     },
+     {
+      "q": "How much pizza is left?",
+      "answers": [
+       "3/8"
+      ],
+      "hint": "8/8 − 5/8.",
+      "explain": "3/8."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "4/9 + 2/9 = ?",
+     "choices": [
+      "6/9 = 2/3",
+      "6/18",
+      "8/9"
+     ],
+     "answer": 0,
+     "explain": "4 + 2 = 6, and 6/9 simplifies to 2/3.",
+     "feedback": [
+      "",
+      "The denominator stays 9.",
+      "You multiplied the numerators."
+     ]
+    },
+    {
+     "q": "7/10 − 3/10 = ?",
+     "choices": [
+      "4/10 = 2/5",
+      "4/0",
+      "10/10"
+     ],
+     "answer": 0,
+     "explain": "7 − 3 = 4.",
+     "feedback": [
+      "",
+      "The denominator stays 10.",
+      "You added instead of subtracting."
+     ]
+    },
+    {
+     "q": "1/2 + 1/4 = ?",
+     "choices": [
+      "3/4",
+      "2/6",
+      "2/4"
+     ],
+     "answer": 0,
+     "explain": "2/4 + 1/4 = 3/4.",
+     "feedback": [
+      "",
+      "You added the tops and the bottoms.",
+      "You forgot to change 1/2 to 2/4."
+     ]
+    },
+    {
+     "q": "5/6 − 1/3 = ?",
+     "choices": [
+      "1/2",
+      "4/3",
+      "4/6 is wrong"
+     ],
+     "answer": 0,
+     "explain": "1/3 = 2/6, and 5/6 − 2/6 = 3/6 = 1/2.",
+     "feedback": [
+      "",
+      "Change 1/3 to sixths first.",
+      "5/6 − 1/3 is not 4/6. Convert first."
+     ]
+    },
+    {
+     "q": "3/5 + 4/5 = ?",
+     "choices": [
+      "1 2/5",
+      "7/10",
+      "7/5 is not allowed"
+     ],
+     "answer": 0,
+     "explain": "7/5 = 1 2/5.",
+     "feedback": [
+      "",
+      "The denominator stays 5.",
+      "7/5 is allowed. It equals 1 2/5."
+     ]
+    },
+    {
+     "q": "Think harder: why do you not add the denominators?",
+     "choices": [
+      "They name the size of the pieces, which stays the same",
+      "It is a rule with no reason",
+      "Because the answer would be too big"
+     ],
+     "answer": 0,
+     "explain": "Fifths plus fifths are still fifths.",
+     "feedback": [
+      "",
+      "The bars show why.",
+      "The answer would actually be too small."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Recipes and measuring tapes use fraction addition: 3/4 cup of flour plus 1/2 cup is 1 1/4 cups. Builders add fractions of an inch all the time.",
+    "think": "You walk 3/4 km to school and 1/2 km to the park. How far in all? Write it as a mixed number."
+   },
+   "activities": [],
+   "challenge": {
+    "title": "Recipe doubler",
+    "text": "Find a recipe with fractions of a cup. Add two amounts together, then find how much is left of a 2-cup bag after using them."
+   },
+   "grownups": "Fractions add like objects: only pieces of the same size. Ask “Why can I not add halves and thirds right away?”"
   }
  ]
 }

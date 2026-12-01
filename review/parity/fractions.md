@@ -13,3 +13,6 @@ Old items (inventory-based; old site blocked, so not a text-level check): 5 PDFs
 New: 5 lessons, 4 interactives (fraction-lab, equivalent-lab, mixed-lab, compare-lab), quick checks, guided practice, 6-question practice per lesson. New count exceeds old.
 
 Gaps: no verified videos; new Alberta Grade 5 Math outcomes not verified (adding and subtracting fractions may be expected and is not built yet); old PDFs not compared line by line.
+
+## Update: add and subtract fractions
+New lesson `add-subtract-fractions` with `fraction-add-lab` (same denominators, and related denominators such as halves/fourths/eighths and thirds/sixths). The old pages had no such lesson. Unlike denominators that are not multiples of each other (for example 1/2 + 1/3) are not covered yet. Scripted check of the lab: 60/60 solves correct, no negative subtractions.
