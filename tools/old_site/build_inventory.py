@@ -245,11 +245,11 @@ PDFS += P('regions-of-canada', 'social', 'Voices of Canada textbook chapters 1-7
     ('Ch 1 Exploring Canada.pdf', 3027, ''), ('Ch 2 Atlantic Region.pdf', 3686, ''), ('Ch 3 Great Lakes.pdf', 3242, ''),
     ('Ch 4 Canadian Shield.pdf', 4208, ''), ('Ch 5 Interior Plains.pdf', 3579, ''), ('Ch 6 Cordillera.pdf', 3731, ''),
     ('Ch 7 Arctic Region.pdf', 3102, ''),
-], action='review')
+])
 PDFS += P('stories-of-canada', 'social', 'Voices of Canada textbook chapters 8-12', 'keep-depth', 1, [
     ('Ch 8 Building Canada.pdf', 2642, ''), ('Ch 9 Changing Ways.pdf', 1901, ''), ('Ch 10 Through Bad & Good.pdf', 2008, ''),
     ('CH 11 We are a Country.pdf', 2187, ''), ('Ch 12 Caring for Canada.pdf', 2445, ''),
-], action='review')
+])
 PDFS += P('stories-of-canada', 'social', 'Canada\'s story: CPR, NWMP, newcomers, Famous Five', 'keep-depth', 1, [
     ('EN_TimelinePoster.pdf', 1659, 'Probably a government/heritage poster; check source and link instead if third-party.'),
     ('Stories of Canada Task.pdf', 881, 'Project.'), ('Rubric.pdf', 46, 'Project rubric.'),
@@ -289,8 +289,8 @@ PDFS += P('reading', 'la', 'Novel studies (Hatchet)', 'strong', 2, [
     ('Hatchet Final Project.pdf', 309, 'Hatchet.'), ('Novel Study Guide 2015.pdf', 68, 'Wonder/novel study guide.'),
 ])
 
-TEXTBOOK_NOTE = ('Scanned textbook chapter (2-4 MB) linked publicly. Likely publisher copyright. '
-                 'Daniel decides: remove or keep. Do not link from the new site until cleared.')
+TEXTBOOK_NOTE = ('Scanned Voices of Canada chapter. Daniel confirmed (Dec 1 2026) he may share it: '
+                 'link it as a printable from the matching lesson.')
 
 # Images linked as resources (not page decoration). keep-file unless noted.
 IMAGES = [
@@ -353,11 +353,11 @@ GONE = GONE_LIVE + [
 # Live files NOT in sitemap.xml, found through Search Console and checked (HTTP 200) on Dec 1 2026.
 # path, subject, unit, action, new_home, note
 EXTRA_LIVE = [
-    ('regionsofcanada/ewExternalFiles/Ch 5 Interior Plains Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
-    ('regionsofcanada/ewExternalFiles/Ch 6 Cordillera Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
-    ('regionsofcanada/ewExternalFiles/Ch 4 Canada Shield Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
-    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
-    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes St Lawrence Questions.pdf', 'social', 'regions-of-canada', 'review', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 5 Interior Plains Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 6 Cordillera Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 4 Canada Shield Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Questions for the Voices of Canada chapter.'),
+    ('regionsofcanada/ewExternalFiles/Ch 3 Great Lakes St Lawrence Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Questions for the Voices of Canada chapter.'),
     ('regionsofcanada/ewExternalFiles/Arctic Region Review Questions.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Review questions.'),
     ('regionsofcanada/ewExternalFiles/Atlantic Region Qs.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Review questions.'),
     ('regionsofcanada/ewExternalFiles/Interior Plains Roadblock & Detour.pdf', 'social', 'regions-of-canada', 'keep-file', '', 'Older copy of the game.'),
@@ -464,7 +464,7 @@ def main():
         redirects.append({'from': p, 'to': 'index.html', 'reason': 'retire'})
     for d in PDFS:
         path = d['name'] if '/' in d['name'] else EW + d['name']
-        note = d['note'] or (TEXTBOOK_NOTE if d['action'] == 'review' else '')
+        note = d['note'] or (TEXTBOOK_NOTE if d['topic'].startswith('Voices of Canada') else '')
         in_sm = 'no' if 'Not in sitemap' in note or 'not in sitemap' in note else 'yes'
         home = 'keep (link from ' + d['unit'] + ')' if d['action'] == 'keep-file' else 'Daniel to decide'
         rows.append([enc(path), 'pdf', d['subject'], d['unit'], d['name'].split('/')[-1][:-4], d['topic'], d['fit'],
