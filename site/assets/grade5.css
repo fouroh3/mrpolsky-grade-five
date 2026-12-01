@@ -271,7 +271,7 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .topic-heading .read-btn-hero{background:#ffffffe6;border-color:#ffffff;color:#0b2a52}
 .has-read{position:relative}
 .read-btn-corner{position:absolute;top:.35rem;right:.35rem;margin:0}
-.has-read>strong:first-of-type,.has-read>h2,.has-read>h3,.has-read>.section-kicker{padding-right:44px}
+
 .dark .read-btn{background:#16263d;border-color:#35507a;color:#9dc7ff}
 .dark .read-btn-mini{background:transparent;border-color:transparent}
 .dark .read-btn:hover{background:#1d3352}
@@ -360,3 +360,9 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 @media(max-width:760px){.g5-reader{bottom:calc(78px + env(safe-area-inset-bottom))}}
 .word-wall.is-filtering .word-card.is-extra{display:flex}.word-wall.is-filtering .word-more{display:none}.word-card[hidden]{display:none!important}
 .chapter-vocab.word-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+/* Hub heroes are the "walk into the room" moment: taller scene, bigger title (lesson heroes stay compact) */
+.unit-hub .reference-unit .topic-heading.immersive-heading{min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px 36px 56px}
+.unit-hub .reference-unit .topic-heading.immersive-heading h1{font-size:clamp(34px,4.4vw,58px);line-height:1.04;max-width:12ch}
+.unit-hub .reference-unit .topic-heading.immersive-heading>p{font-size:17px;max-width:46ch}
+.unit-hub .reference-unit .topic-heading.immersive-heading .breadcrumb{position:absolute;top:24px;left:36px}
+@media(max-width:760px){.unit-hub .reference-unit .topic-heading.immersive-heading{min-height:300px;padding:64px 22px 44px}.unit-hub .reference-unit .topic-heading.immersive-heading .breadcrumb{left:22px;top:20px}}
