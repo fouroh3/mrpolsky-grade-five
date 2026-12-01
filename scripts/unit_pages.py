@@ -102,6 +102,7 @@ def build_lesson(b, subj, unit, i, l):
     secs = [('learn', 'Learn It')]
     if l.get('quick_check'): secs.append(('check', 'Quick check'))
     if l.get('video'): secs.append(('video', 'Video'))
+    if l.get('meet'): secs.append(('meet', 'Meet the people'))
     if l.get('explore'): secs.append(('explore', 'Explore'))
     if l.get('examples'): secs.append(('examples', 'Examples'))
     if l.get('guided'): secs.append(('guided', 'Guided Practice'))
@@ -117,6 +118,7 @@ def build_lesson(b, subj, unit, i, l):
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
+    parts.append(extras.meet(l))
     parts.append(b.ad(frm, 'early'))
     if l.get('explore'):
         x = l['explore']

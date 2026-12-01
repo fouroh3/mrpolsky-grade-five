@@ -294,7 +294,7 @@ def build_region_lesson(unit, i, l):
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video'), ('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections')] \
+    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + [('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections')] \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
     ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
@@ -311,7 +311,7 @@ def build_region_lesson(unit, i, l):
             f'<div><span class="section-kicker">At a glance</span><h2>{e(l["tagline"])}</h2><dl class="fact-list">{facts}</dl></div></section>'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}</section>'
-            f'{extras.quick_check(l)}{video_section(l["video"])}'
+            f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
             f'{ad(frm, "early")}'
             f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
             f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'

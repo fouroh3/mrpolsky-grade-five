@@ -10,7 +10,10 @@ Last review: Dec 1 2026, 07:40 UTC (before the shared tools in PR #8 and each un
 | Matter & Particles | ✗ no audit | ✓ | ✓ Particle Lab | ✗ text rows | ✓ (PR #8) | ◐ 1 per lesson | ✓ (PR #8) | ✗ | ✗ | ✓ | ◐ | ✗ | ✓ |
 | Hatchet | ◐ PR #7 | ✓ | ✓ Brian's lake | ✓ | ✓ (PR #8) | ✗ text only | ✓ (PR #8) | ◐ PR #7 | ◐ PR #7 | ✗ hub map only | ◐ PR #7 | ◐ PR #7 | ✓ |
 | Story Writing | ✗ | ✓ | ✓ Story Spine | ✓ | ✓ (PR #8) | ◐ | ✓ (PR #8) | ✗ | ✗ | ◐ round 2 | ◐ | ✗ | ✓ |
-| Ancient Civilizations | — not on preview yet | | | | | | | | | | | | |
+| Ancient Civilizations | ✓ review/parity doc (not yet audited by me) | ✓ river-valley scene | ✓ world explorer | ✓ 12 picture cards | ✓ | ✓ 2 visuals/lesson | ✓ | ✓ all 12 | ✓ all 12 | ◐ 6 interactives for 12 lessons (modes) | ✓ feedback on all | ✓ all 12 | ◐ dark-mode source heading dim |
+
+## New requirement (Daniel, Dec 1 2026)
+Text-light and people-centred: meet real people (`meet` component), explorable places and buildings, cultures and mindsets (EXCELLENCE.md section 1b). Every social studies unit is re-scored against it: Ancient Civilizations and Regions of Canada both start at ✗.
 
 ## Fixes sent
 - **Place Value**: real centrepiece on a dark stage (Place Value Studio), richer hero, larger picture cards, all round-2 fields, parity audit vs old math.html.
