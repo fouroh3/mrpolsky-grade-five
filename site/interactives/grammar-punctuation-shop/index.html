@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Punctuation Repair Shop: commas, apostrophes and quotation marks</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.task{font-weight:800;text-align:center;font-size:14px}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 0;padding:14px 8px;min-height:104px;align-content:center}
+.wd{font-size:20px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+.gp{min-width:24px;height:44px;border:0;background:transparent;cursor:pointer;position:relative;padding:0 2px;font-size:22px;font-weight:900;color:var(--accent)}
+.gp:before{content:"";position:absolute;left:50%;top:9px;bottom:9px;width:2px;margin-left:-1px;background:var(--line);border-radius:2px}
+.gp.on:before{display:none}
+.gp:hover:before,.gp:focus-visible:before{background:var(--accent);width:4px;margin-left:-2px}
+.gp.good{color:var(--good)}.gp.bad{color:var(--bad)}
+.letters{display:flex;justify-content:center;align-items:center;padding:14px 8px;min-height:92px}
+.lt{font-size:34px;font-weight:900;letter-spacing:.02em}
+.ctx{font-size:15px;text-align:center}
+.ctx b{color:var(--accent)}
+.alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media (max-width:520px){.wd{font-size:17px}.gp{min-width:20px}.lt{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Punctuation Repair Shop</span><h1 id="h1">Tap the gap to add a comma</h1>
+<p class="sub" id="sub">Tap between words to add or remove a mark. Then press Check.</p></div><div class="hud" id="hud"></div></div>
+<div class="tabs" role="tablist" aria-label="Repair">
+ <button role="tab" id="t-a" aria-controls="p-a">Commas</button>
+ <button role="tab" id="t-b" aria-controls="p-b">Apostrophes</button>
+ <button role="tab" id="t-c" aria-controls="p-c">Quotes</button>
+</div>
+<div class="stage">
+ <section class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+  <div class="card line" id="lineA"></div>
+  <div class="fb" id="fbA"></div>
+  <div class="row"><button class="btn" data-hear>🔊 Hear it</button><button class="btn primary" id="chkA">Check</button><span class="spacer"></span><button class="btn" id="nextA" disabled>Next</button></div>
+ </section>
+ <section class="panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+  <p class="ctx" id="ctxB"></p>
+  <div class="card letters" id="lettersB"></div>
+  <div class="fb" id="fbB"></div>
+  <div class="row"><button class="btn" id="noB">No apostrophe needed</button><button class="btn" data-hear>🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextB" disabled>Next</button></div>
+ </section>
+ <section class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden>
+  <div class="card line" id="lineC"></div>
+  <div class="fb" id="fbC"></div>
+  <div class="row"><button class="btn" data-hear>🔊 Hear it</button><button class="btn primary" id="chkC">Check</button><span class="spacer"></span><button class="btn" id="nextC" disabled>Next</button></div>
+ </section>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+const sc=Score($('#hud'));
+const HEAD={a:['Tap the gap to add a comma','Commas help readers pause. Add only the ones you need!'],b:['Where does the apostrophe go?','Tap between letters. Apostrophes show missing letters or ownership.'],c:['Put the quotation marks in','Quotation marks wrap the exact words someone says.']};
+let lastSay='';$$('[data-hear]').forEach(b=>b.addEventListener('click',()=>say(lastSay)));
+/* gap engine. t=text (tokens split by space). need={gapIndex:rule}; opt=[gaps ok either way]; gap i = after token i-1 (0 = before first). */
+function gapGame(o){
+ let order=shuffle(o.items),k=0,marks=new Set(),done=false,tries=0,it;
+ const line=$(o.line),fbEl=$(o.fb),chk=$(o.chk),nxt=$(o.next);
+ function glyph(g){if(o.kind==='comma')return ',';const s=[...marks].sort((a,b)=>a-b);return s.indexOf(g)%2===0?'“':'”'}
+ function render(){const w=it.t.split(' ');let h='';
+  for(let g=0;g<=w.length;g++){
+   if(o.kind==='comma'?(g>=1&&g<w.length):true){const on=marks.has(g);h+=`<button class="gp ${on?'on':''} ${it.mark&&it.mark[g]||''}" data-g="${g}" aria-pressed="${on}" aria-label="${o.kind==='comma'?'after '+esc(w[g-1]):(g===0?'before the first word':'after '+esc(w[g-1]))}${on?', has a mark':''}">${on?glyph(g):''}</button>`}
+   if(g<w.length)h+=`<span class="wd">${esc(w[g])}</span>`}
+  line.innerHTML=h;$$('.gp',line).forEach(b=>b.addEventListener('click',()=>{if(done)return;const g=+b.dataset.g;marks.has(g)?marks.delete(g):marks.add(g);it.mark={};render();const f=$(`.gp[data-g="${g}"]`,line);f&&f.focus()}))}
+ function show(){it=order[k%order.length];(window.__g=window.__g||{})[o.line]=it;marks=new Set();done=false;tries=0;it.mark={};render();chk.disabled=false;nxt.disabled=true;lastSay=it.say||it.t;fb(fbEl,'',o.prompt(it))}
+ chk.addEventListener('click',()=>{if(done)return;const need=Object.keys(it.need).map(Number),opt=(it.opt||[]);
+  const miss=need.filter(g=>!marks.has(g)),extra=[...marks].filter(g=>!need.includes(g)&&!opt.includes(g));
+  it.mark={};need.forEach(g=>{if(marks.has(g))it.mark[g]='good'});extra.forEach(g=>it.mark[g]='bad');
+  if(!miss.length&&!extra.length){done=true;sc.right(tries?3:10);render();$$('.gp',line).forEach(b=>b.disabled=true);fb(fbEl,'good',`${it.fixed?'<b>'+esc(it.fixed)+'</b><br>':''}${esc(it.why)}`);say(lastSay);nxt.disabled=false;chk.disabled=true;nxt.focus();return}
+  tries++;sc.wrong();render();anim(line,'shake');const w=it.t.split(' ');
+  let m='';
+  if(extra.length)m+=o.extra(extra,w,it)+' ';
+  if(miss.length)m+=(tries>1||!extra.length?`You missed ${miss.length===1?'one':miss.length}. `:'')+o.miss(miss,it,w)+' ';
+  if(!need.length&&!extra.length)m='';
+  fb(fbEl,'bad',m+(tries>=2?'<br><button class="btn" id="show'+o.line.slice(1)+'">Show me the answer</button>':''));
+  const sb=$('#show'+o.line.slice(1));if(sb)sb.addEventListener('click',()=>{marks=new Set(need);it.mark={};need.forEach(g=>it.mark[g]='good');done=true;render();$$('.gp',line).forEach(b=>b.disabled=true);fb(fbEl,'',`${it.fixed?'<b>'+esc(it.fixed)+'</b><br>':''}${esc(it.why)}`);nxt.disabled=false;chk.disabled=true})});
+ nxt.addEventListener('click',()=>{k++;show()});
+ show();
+}
+/* ---- commas ---- */
+gapGame({kind:'comma',line:'#lineA',fb:'#fbA',chk:'#chkA',next:'#nextA',
+ prompt:it=>it.nocomma?'Tap the gaps where commas belong. If none are needed, just press Check.':'Tap the gaps where commas belong, then press Check.',
+ extra:(ex,w)=>`A comma after “${esc(w[ex[0]-1].replace(/[.,!?]/g,''))}” isn’t needed. A comma should help the reader, not slow them down.`,
+ miss:(m,it,w)=>it.need[m[0]],
+ items:[
+ {t:'We packed mittens boots and a warm scarf.',need:{3:'Use commas to separate three or more things in a list: mittens, boots and a warm scarf.'},opt:[4],fixed:'We packed mittens, boots and a warm scarf.',why:'In a list of three or more things, put commas between them. The comma before “and” is optional.'},
+ {t:'After the bell rang we ran to the playground.',need:{4:'A comma goes after an opening phrase like “After the bell rang”.'},fixed:'After the bell rang, we ran to the playground.',why:'When a sentence starts with a “setting the scene” part, a comma separates it from the main part.'},
+ {t:'Yes I would love another pancake.',need:{1:'A comma goes after a starter word like Yes, No or Well.'},fixed:'Yes, I would love another pancake.',why:'A comma after an introductory word gives the reader a tiny pause.'},
+ {t:'Mr. Lee our bus driver waved at us.',need:{2:'A comma goes before the extra information “our bus driver”.',5:'A comma also goes after the extra information.'},fixed:'Mr. Lee, our bus driver, waved at us.',why:'Extra information that could be left out is wrapped in a pair of commas.'},
+ {t:'I wanted to go skating but the ice was too thin.',need:{5:'When “but” joins two full sentences, put a comma before it.'},fixed:'I wanted to go skating, but the ice was too thin.',why:'Two complete ideas joined by and, but, or or so need a comma before the joiner.'},
+ {t:'Maya please close the door.',need:{1:'When you speak to someone by name, a comma sets the name apart.'},fixed:'Maya, please close the door.',why:'Names used to get someone’s attention are set off with a comma.'},
+ {t:'Our school is in Red Deer Alberta.',need:{6:'Put a comma between a city and its province.'},fixed:'Our school is in Red Deer, Alberta.',why:'A comma separates a city from its province.'},
+ {t:'Although it was snowing we played outside.',need:{4:'A comma goes after an opening part that starts with “Although”.'},fixed:'Although it was snowing, we played outside.',why:'An opening part that cannot stand alone is followed by a comma.'},
+ {t:'I like pizza and pasta.',need:{},nocomma:1,fixed:'No commas needed!',why:'“Pizza and pasta” is only two things joined by “and”. Two things don’t need a comma.'},
+ {t:'The tall boy ran home.',need:{},nocomma:1,fixed:'No commas needed!',why:'This is a short, simple sentence. No pause is needed.'}]});
+/* ---- apostrophes ---- */
+const AP=[
+ {w:'dont',c:'do not',a:3,why:'The apostrophe takes the place of the missing o: do not → don’t.',g:'contraction'},
+ {w:'cant',c:'can not',a:3,why:'The apostrophe replaces the missing letters: can not → can’t.',g:'contraction'},
+ {w:'wouldnt',c:'would not',a:6,why:'The apostrophe goes where the o of “not” is missing: wouldn’t.',g:'contraction'},
+ {w:'theyre',c:'they are',a:4,why:'The apostrophe replaces the missing a: they are → they’re.',g:'contraction'},
+ {w:'thats',c:'that is',a:4,why:'The apostrophe replaces the missing i: that is → that’s.',g:'contraction'},
+ {w:'Ive',c:'I have',a:1,why:'The apostrophe replaces “ha”: I have → I’ve.',g:'contraction'},
+ {w:'lets',c:'let us',a:3,why:'The apostrophe replaces the u: let us → let’s.',g:'contraction'},
+ {w:'dogs',c:'ONE dog owns the tail: the ___ tail',a:3,why:'One owner: add ’s after the whole word dog → dog’s.',g:'owner',post:true,note:'dog'},
+ {w:'dogs',c:'TWO dogs own the bowl: the ___ bowl',a:4,why:'Many owners that end in s: put the apostrophe after the s → dogs’.',g:'owner'},
+ {w:'childrens',c:'the boots belong to the children: the ___ boots',a:8,why:'Children is a plural that does not end in s, so add ’s: children’s.',g:'owner'},
+ {w:'sisters',c:'ONE sister owns the books: my ___ books',a:6,why:'One owner, so ’s goes after the word: sister’s.',g:'owner',note:'sister'},
+ {w:'sisters',c:'TWO sisters own the room: my ___ room',a:7,why:'Plural owners that end in s take the apostrophe after the s: sisters’.',g:'owner'},
+ {w:'twins',c:'the TWINS cheered. Nothing belongs to anyone!',a:-1,why:'It’s just a plural (more than one). Plurals never need an apostrophe!',g:'plural'},
+ {w:'mittens',c:'Hannah lost two MITTENS. Nothing belongs to anyone!',a:-1,why:'Mittens is only a plural. No apostrophe!',g:'plural'}];
+// fix indexes: gap index = number of letters before the apostrophe
+AP.forEach(x=>{if(x.w==='dogs'&&x.a===3)x.a=3;if(x.w==='dogs'&&x.a===4)x.a=4});
+AP.find(x=>x.w==='childrens').a=8;AP.find(x=>x.w==='sisters'&&x.a===6).a=6;AP.find(x=>x.w==='sisters'&&x.a===7).a=7;
+let ap=shuffle(AP),bi=0,bdone=false,btried=false,bit;
+function showB(){bit=ap[bi%ap.length];bdone=false;btried=false;
+ $('#ctxB').innerHTML=`Fix this word: <b>${esc(bit.c)}</b>`;
+ const L=[...bit.w];let h='';for(let g=0;g<=L.length;g++){h+=(g>0&&g<L.length||g===L.length&&bit.g==='owner'?`<button class="gp" data-g="${g}" aria-label="after ${esc(L.slice(0,g).join(''))}" style="height:56px"></button>`:'');if(g<L.length)h+=`<span class="lt">${esc(L[g])}</span>`}
+ $('#lettersB').innerHTML=h;$$('#lettersB .gp').forEach(b=>b.addEventListener('click',()=>pickB(+b.dataset.g,b)));
+ $('#nextB').disabled=true;$('#noB').disabled=false;lastSay=bit.w;fb($('#fbB'),'',bit.g==='contraction'?'Which letters are missing? Tap the gap where they went.':bit.g==='plural'?'Does anything belong to someone? If not, no apostrophe!':'Who owns it, and how many? Tap the gap for the apostrophe.')}
+function resultWord(g){const l=[...bit.w];return l.slice(0,g).join('')+'’'+l.slice(g).join('')}
+function pickB(g,b){if(bdone)return;
+ if(g===bit.a){bdone=true;sc.right(btried?3:10);const w=resultWord(g);$('#lettersB').innerHTML=`<span class="lt" style="color:var(--good)">${esc(w)}</span>`;fb($('#fbB'),'good',`<b>${esc(w)}</b>. ${esc(bit.why)}`);lastSay=w;say(w);$('#nextB').disabled=false;$('#noB').disabled=true;$('#nextB').focus()}
+ else{btried=true;sc.wrong();anim($('#lettersB'),'shake');const w=resultWord(g);
+  fb($('#fbB'),'bad',`<b>${esc(w)}</b> isn’t right. `+(bit.g==='contraction'?`Think about which letters were squeezed out of “${esc(bit.c)}”. The apostrophe sits where they were.`:bit.a>g?'The apostrophe belongs after the owner’s whole name or word. Try a little later.':'This makes the owner a different word. Check how many owners there are.'))}}
+$('#noB').addEventListener('click',()=>{if(bdone)return;
+ if(bit.a===-1){bdone=true;sc.right(btried?3:10);$('#lettersB').innerHTML=`<span class="lt" style="color:var(--good)">${esc(bit.w)}</span>`;fb($('#fbB'),'good',esc(bit.why));$('#nextB').disabled=false;$('#noB').disabled=true;$('#nextB').focus()}
+ else{btried=true;sc.wrong();fb($('#fbB'),'bad',bit.g==='contraction'?'Letters are missing here, so an apostrophe is needed. Which letters were squeezed out?':'Something belongs to someone, so an apostrophe is needed. Who owns it?')}});
+$('#nextB').addEventListener('click',()=>{bi++;showB()});
+/* ---- quotes ---- */
+gapGame({kind:'quote',line:'#lineC',fb:'#fbC',chk:'#chkC',next:'#nextC',
+ prompt:it=>it.indirect?'Tap the gaps where quotation marks go. If nobody speaks out loud, just press Check.':'Tap where each quotation mark goes (the opening one, then the closing one), then press Check.',
+ extra:(ex,w,it)=>it.indirect?'Nobody is speaking the exact words here. The sentence only reports what was said. No quotation marks!':'That quotation mark is in the wrong place. Marks wrap only the words the person actually says.',
+ miss:(m,it)=>it.need[m[0]],
+ items:[
+ {t:'Pass the puck, yelled Mia.',need:{0:'Open the quotation marks right before the first spoken word.',3:'Close the marks after the comma. The comma goes inside the marks.'},fixed:'“Pass the puck,” yelled Mia.',why:'The marks wrap the spoken words, and the comma stays inside them.'},
+ {t:'Coach said, Great hustle, team!',need:{2:'Open the marks just before the spoken words begin.',5:'Close the marks after the exclamation mark.'},fixed:'Coach said, “Great hustle, team!”',why:'Opening marks come right before the speech. The ! stays inside the closing marks.'},
+ {t:'Can we stay up late? asked Leo.',need:{0:'The first spoken word starts the quote.',5:'The question mark belongs to the spoken words, so it goes inside the closing marks.'},fixed:'“Can we stay up late?” asked Leo.',why:'The spoken question and its ? sit inside the marks. “Asked Leo” stays outside.'},
+ {t:'I’m hungry, said Ben, and I’m cold.',need:{0:'Open the marks at the first spoken word.',2:'Close the marks after “hungry,” (the comma goes inside).',4:'Open again before the speaker keeps talking.',7:'Close at the end of the second part.'},fixed:'“I’m hungry,” said Ben, “and I’m cold.”',why:'When “said Ben” interrupts the speech, each spoken part gets its own pair of marks.'},
+ {t:'Mom said we can go skating.',need:{},indirect:1,fixed:'No quotation marks.',why:'Mom’s exact words are not shown. This only tells what she said, so no quotation marks.'},
+ {t:'My teacher said that the test is tomorrow.',need:{},indirect:1,fixed:'No quotation marks.',why:'This reports what the teacher said (“said that…”). Without the exact words, we use no quotation marks.'}]});
+showB();setupTabs();
+function sh(k){$('#h1').textContent=HEAD[k][0];$('#sub').textContent=HEAD[k][1]}
+$$('.tabs [role=tab]').forEach((t,k)=>t.addEventListener('click',()=>sh('abc'[k])));sh('abc'[Math.min(2,+(new URLSearchParams(location.search).get('tab')||0))]);
+
+</script>
+</body>
+</html>

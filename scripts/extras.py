@@ -105,3 +105,31 @@ def say_attr(x):
     """Learn It idea: optional 'say' (what the read-aloud voice reads) and 'audio' (a recorded MP3)."""
     out = f' data-say="{e(x["say"])}"' if x.get('say') else ''
     return out + (f' data-audio="{e(x["audio"])}"' if x.get('audio') else '')
+
+def meet(l):
+    """Meet real people (EXCELLENCE.md 'Meet the people'). l['meet'] = list of
+    {name, role, where, when, accent?, portrait? (inline SVG or path), intro, mindset, world[str], qa[{q, a}], source}.
+    Always shown as an imagined conversation built from evidence, never as real quotes."""
+    people = l.get('meet')
+    if not people:
+        return ''
+    cards = ''
+    for i, p in enumerate(people):
+        qa = p.get('qa', [])
+        data = e(json.dumps(qa, ensure_ascii=False))
+        port = p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>'
+        world = ''.join(f'<li>{e(w)}</li>' for w in p.get('world', []))
+        fallback = ''.join(f'<p><b>{e(x["q"])}</b> {e(x["a"])}</p>' for x in qa)
+        cards += (f'<article class="meet-card" data-meet="{data}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
+                  f'<header><div class="meet-portrait" aria-hidden="true">{port}</div><div><h3>{e(p["name"])}</h3>'
+                  f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></div></header>'
+                  f'<p class="meet-intro">{e(p["intro"])}</p>'
+                  + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')
+                  + (f'<ul class="meet-world">{world}</ul>' if world else '')
+                  + '<div class="meet-chat" role="log" aria-live="polite"></div><div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
+                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}</p>'
+                  f'<noscript>{fallback}</noscript></article>')
+    return ('<section id="meet" class="topic-section meet-section"><div class="section-kicker">Meet the people</div>'
+            '<h2>Talk to someone who was there</h2>'
+            '<p>Tap a question and listen to the answer. Notice how they think, what they care about, and what their day is like.</p>'
+            f'<div class="meet-grid">{cards}</div></section>')

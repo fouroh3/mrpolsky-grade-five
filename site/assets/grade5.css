@@ -435,3 +435,39 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .dark .idea-visual b[style*="color:#0f766e"]{color:#5eead4!important}
 .dark .idea-visual b[style*="color:#b45309"]{color:#fbbf24!important}
 .dark .idea-visual b[style*="color:#2563eb"]{color:#93c5fd!important}
+
+/* Meet the people */
+.meet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin-top:1rem}
+.meet-card{border:1px solid var(--g5-line);border-top:4px solid var(--meet-accent);border-radius:18px;background:var(--g5-card);padding:1.1rem;display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.meet-card header{display:flex;gap:.9rem;align-items:center}
+.meet-card h3{margin:0;font-size:1.2rem}
+.meet-role{margin:.1rem 0 0;font-weight:650;color:var(--meet-accent)}
+.meet-where{margin:.1rem 0 0;font-size:.85rem;color:var(--g5-muted)}
+.meet-portrait{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--meet-accent);display:grid;place-items:center;border:3px solid var(--g5-card);box-shadow:0 0 0 2px var(--meet-accent)}
+.meet-portrait svg,.meet-portrait img{width:100%;height:100%;display:block}
+.meet-initial{font:800 2rem Manrope,sans-serif;color:#fff}
+.meet-intro{margin:0;line-height:1.55}
+.meet-mindset{padding:.7rem .9rem;border-radius:12px;background:var(--g5-soft)}
+.meet-mindset strong{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--meet-accent)}
+.meet-mindset p{margin:.2rem 0 0;line-height:1.5}
+.meet-world{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.meet-world li{padding:.25rem .65rem;border-radius:99px;background:var(--g5-soft);font-size:.82rem;font-weight:650}
+.meet-chat{display:flex;flex-direction:column;gap:.5rem;max-height:340px;overflow:auto}
+.meet-chat:empty{display:none}
+.meet-bubble{max-width:92%;padding:.6rem .85rem;border-radius:14px;line-height:1.5}
+.meet-bubble b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.meet-bubble p{margin:.1rem 0 0}
+.meet-bubble.is-you{align-self:flex-end;background:#e0ecff;color:#0b2a52;border-bottom-right-radius:4px}
+.meet-bubble.is-them{align-self:flex-start;background:var(--g5-soft);border:1px solid var(--meet-accent);border-bottom-left-radius:4px}
+.meet-bubble.is-typing p{animation:g5pulse 1s infinite}
+@keyframes g5pulse{50%{opacity:.35}}
+.dark .meet-bubble.is-you{background:#1d3352;color:#e8eef7}
+.meet-asks{display:flex;flex-direction:column;gap:.45rem}
+.meet-ask{text-align:left;min-height:44px;padding:.55rem .9rem;border-radius:12px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.meet-ask:hover:not(:disabled){background:var(--g5-soft)}.meet-ask:disabled{opacity:.5;cursor:wait}
+.meet-done{margin:.2rem 0 0;font-weight:650;color:var(--g5-muted)}
+.meet-note{margin:0;font-size:.78rem;color:var(--g5-muted);line-height:1.45}
+
+.idea-big{display:inline-flex;align-items:baseline;gap:.6rem;margin-top:.6rem;padding:.35rem .9rem;border-radius:999px;background:var(--accent-soft,rgba(0,0,0,.06))}
+.idea-big strong{font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
+.idea-big span{font-size:.9rem;opacity:.8}

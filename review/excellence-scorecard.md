@@ -10,6 +10,11 @@ Last review: Dec 1 2026, 07:40 UTC (before the shared tools in PR #8 and each un
 | Matter & Particles | ✗ no audit | ✓ | ✓ Particle Lab | ✗ text rows | ✓ (PR #8) | ◐ 1 per lesson | ✓ (PR #8) | ✗ | ✗ | ✓ | ◐ | ✗ | ✓ |
 | Hatchet | ◐ PR #7 | ✓ | ✓ Brian's lake | ✓ | ✓ (PR #8) | ✗ text only | ✓ (PR #8) | ◐ PR #7 | ◐ PR #7 | ✗ hub map only | ◐ PR #7 | ◐ PR #7 | ✓ |
 | Story Writing | ✗ | ✓ | ✓ Story Spine | ✓ | ✓ (PR #8) | ◐ | ✓ (PR #8) | ✗ | ✗ | ◐ round 2 | ◐ | ✗ | ✓ |
+| Ancient Civilizations | ✓ review/parity doc (not yet audited by me) | ✓ river-valley scene | ✓ world explorer | ✓ 12 picture cards | ✓ | ✓ 2 visuals/lesson | ✓ | ✓ all 12 | ✓ all 12 | ◐ 6 interactives for 12 lessons (modes) | ✓ feedback on all | ✓ all 12 | ◐ dark-mode source heading dim |
+
+## New requirement (Daniel, Dec 1 2026)
+Immersive, creative and text-light (EXCELLENCE.md section 1b). People are one option, not a rule: each lesson uses the experience that best fits its topic. Ancient Civilizations and Regions of Canada start at ✗.
+| Grammar and Spelling | ◐ (2 PDFs kept; other old links to confirm) | ✓ | ✓ Fix-It Factory | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (Playwright at 375 and 1366; dark mode via ?dark=1) |
 | Ancient Civilizations | — not on preview yet | | | | | | | | | | | | |
 
 ## Fixes sent

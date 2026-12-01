@@ -24,6 +24,36 @@ Mr. Polsky's older Grade 6 site, https://gradesix.mrpolsky.com/, is also approve
 
 Old PDFs and printables that are still useful stay linked (they live on GoDaddy; see CONTRIBUTING.md). Mr. Polsky's own material always comes first in Activities & extra help.
 
+## 1b. Immersive, creative and text-light (the real bar)
+
+Mr. Polsky (Dec 1 2026): "There is so much text. Social studies is filled with incredible humans. Let's meet them, talk to them, explore their worlds, cultures, mindsets, maps and buildings." And then: "It doesn't always need to be built around people. That was just an example of how to make this amazing."
+
+So: **people are one tool among many. The bar is an immersive, creative, astonishing experience chosen to fit each topic, with as little reading as possible.** A student who reads nothing but the headings, pictures and the things they tap should still learn the big ideas and want to know more.
+
+Ask for every lesson: *what is the most amazing way to experience this idea?* Pick from (and go beyond) this menu. Do not force one framing everywhere.
+
+| Tool | Fits topics like | Notes |
+|---|---|---|
+| **Meet someone** (`meet` component) | a culture, a job, a turning point, a historical figure | Tap-a-question conversation. One option, not a rule. Use only where a person is the best way in. |
+| **Walk into a place** | buildings, cities, landscapes, ecosystems, the body | Hotspot cross-sections, tappable scenes, explorable maps, then-and-now sliders. |
+| **Make it move** | forces, weather, trade routes, migration, change over time | Simulations, animations, timelines you scrub, routes that draw themselves. |
+| **Build or decide** | economies, systems, designs, stories, number sense | The student builds, sorts, balances, or makes a choice and sees the consequences. |
+| **Investigate** | evidence, mysteries, experiments, sources | Clue boards, "what would you do", detective-style reveals. |
+| **Zoom and compare** | scale, parts and wholes, before and after | Zoom to the tiny or the huge, overlays, side-by-side. |
+| **Hear and watch** | languages, music, stories, processes | Audio, short video, recordings, real photos with credit. |
+| **Play** | practice and recall | Games with a reason to replay, not a quiz in a costume. |
+
+| # | Requirement | How to check |
+|---|---|---|
+| P1 | **Text-light.** A Learn It idea is at most ~40 words and sits beside or under a picture, map, diagram, timeline or scene. No two text-only ideas in a row. A lesson's reading (not counting questions) fits on about two phone screens. | Scroll the lesson at 375px: there is something to look at or tap every screen. |
+| P2 | **Chosen to fit.** Each lesson uses the experience that suits its topic, and a unit does not repeat the same device in every lesson. Be able to say in one line why this is the most amazing way to teach it. | The unit's parity file lists the experience chosen for each lesson. |
+| P3 | **Astonishment.** Each unit has at least two moments a student will tell someone about: a scale reveal, a hidden detail, a surprising comparison, a thing they can do that paper can't. | |
+| P4 | **Honest voices** (when `meet` is used). Conversations are labelled imagined and evidence-based (the component adds the label); never present an invented quotation as real. Add a `source`. Handle slavery, residential schools and war with extra care and dignity. | |
+| P5 | **Real material.** Maps from real data, accurate diagrams drawn in code, photos and artifacts only from open sources with credit. | |
+| P6 | **Media first.** Where a good short video, recording, image or sound exists, use it ahead of a paragraph. | |
+
+Shared components: `meet` (see `scripts/extras.py`: `{name, role, where, when, accent?, portrait?, intro, mindset, world[], qa[{q, a}], source}`, renders between Video and Explore), flagship interactives, word wall, read-aloud, quick checks.
+
 ## 1. The feel we are going for
 
 - **A place, not a document.** Each unit hub feels like walking into a museum room or a science centre: a big, beautiful scene at the top, one irresistible thing to play with, then clear doors into the lessons.
