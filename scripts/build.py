@@ -142,6 +142,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{BASE}assets/icons/icon-512.png">'
            f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(description)}">'
            f'<meta name="site-root" content="{root}">'
+           + ('' if PROD else '<meta name="g5-mode" content="review">') +
            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@500;600;650;700;750;800&amp;display=swap">'
@@ -229,7 +230,7 @@ def video_section(v, sid='video', kicker='Watch and think'):
             f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>{note}'
             f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
-            f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span></button></div>'
+            f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-title">{e(v["title"])}</span></button></div>'
             f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
             f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p></section>')
 
@@ -264,6 +265,23 @@ def region_map(frm, highlight=None, interactive=True):
             '<title id="map-title">Map of Canada\'s six physical regions</title>'
             f'{"".join(shapes)}<path class="province-lines" d="{d["borders"]}"/>{labels}</svg>'
             '<figcaption>Simplified map. Region borders are approximate and vary a little between maps. Map data: Natural Earth.</figcaption></figure>')
+
+def region_explorer(frm, unit):
+    """The hub's centrepiece: a large map you tap to see a region's snapshot, with a link into its lesson."""
+    L = lambda p: link(frm, p)
+    chips = ''.join(f'<a class="rx-chip region-{l["region"]}" href="{L(l["path"])}" data-region="{l["region"]}"><i aria-hidden="true"></i>{e(l["nav_title"])}</a>'
+                    for l in unit['lessons'])
+    cards = ''
+    for n, l in enumerate(unit['lessons']):
+        facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
+        cards += (f'<article class="rx-card region-{l["region"]}" data-card="{l["region"]}"{"" if n == 0 else " hidden"}>'
+                  f'<span class="rx-kicker">Region {n + 1} of {len(unit["lessons"])}</span><h3>{e(l["title"])}</h3><p class="rx-tagline">{e(l["tagline"])}</p>'
+                  f'<dl class="rx-facts">{facts}</dl><a class="rx-open" href="{L(l["path"])}">Open the {e(l["nav_title"])} lesson <span aria-hidden="true">→</span></a></article>')
+    return (f'<section id="regions" class="rx" data-region-explorer><div class="rx-head"><div class="section-kicker">Start exploring</div>'
+            f'<h2>Six regions, one huge country</h2><p>A physical region is an area where the land, climate and plants are alike. Tap a region on the map, or pick one below.</p></div>'
+            f'<div class="rx-stage"><div class="rx-map">{region_map(frm)}</div>'
+            f'<div class="rx-panel" aria-live="polite">{cards}</div></div>'
+            f'<nav class="rx-chips" aria-label="The six regions">{chips}</nav></section>')
 
 # ---------------------------------------------------------------- page types
 
@@ -309,29 +327,22 @@ def build_regions_hub(unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('regions', 'The six regions'), ('video', 'Video'), ('explore', 'Explore'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
-    rows = ''.join(f'<a href="{L(l["path"])}"><b class="region-dot region-{l["region"]}" aria-hidden="true"></b><span><strong>{e(l["title"])}</strong><small>{e(l["tagline"])}</small></span>{icon("arrow")}</a>' for l in unit['lessons'])
+    secs = [('regions', 'The six regions'), ('goals', 'Learning goals'), ('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}'
-            f'<section class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{region_explorer(frm, unit)}'
+            f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>'
             f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p></section>'
-            f'<section id="regions" class="topic-section"><div class="section-kicker">Start exploring</div><h2>The six regions</h2>'
-            f'<p>Each region page has the same parts, so you can compare them: where it is, the land, the climate, natural resources and where people live.</p>'
-            f'<div class="linear-lesson-list region-list">{rows}</div></section>'
             f'{video_section(unit["hub_video"])}{ad(frm, "early")}'
-            f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Canada\'s physical regions</h2>'
-            f'<p>A physical region is an area where the land, climate and plants are alike. Hover or tap a region to see its name, then open it to learn more.</p>'
-            f'{region_map(frm)}</section>'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
             f'{ad(frm, "reading-break")}{activities_section(frm, unit["activities"])}'
             f'<section id="helping" class="topic-section helping-section"><div class="section-kicker">For parents and teachers</div><h2>Helping with this unit?</h2>'
             f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>'
-            f'</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#explore"), ("Mixed review", "#review")])}'
+            f'</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
     page(frm, unit['title'], unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
 
