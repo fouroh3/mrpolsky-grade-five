@@ -13,6 +13,8 @@ site/assets/ from fouroh3/mrpolsky-grade-eight (see site/assets/README.md).
 """
 import hashlib, html, json, re, shutil, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import extras
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -229,24 +231,12 @@ def activities_section(frm, items, heading='Activities & extra help', sid='activ
 def video_section(v, sid='video', kicker='Watch and think'):
     note = f'<p class="video-note"><strong>Heads up:</strong> {e(v["note"])}</p>' if v.get('note') else ''
     return (f'<section id="{sid}" class="topic-section video-section"><div class="section-kicker">{e(kicker)}</div><h2>{e(v["title"])}</h2>'
-            + (f'<div class="video-jobs"><strong>Your jobs while you watch</strong><ol>{"".join(f"<li>{e(j)}</li>" for j in v["watch_for"])}</ol></div>' if v.get('watch_for')
-               else f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>') + note +
+            f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>{note}{extras.video_extras(v)}'
             f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
             f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-title">{e(v["title"])}</span></button></div>'
             f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
-            f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>'
-            + (quiz_box([v['after']], 'After you watch') if v.get('after') else '') + '</section>')
-
-def quiz_box(questions, label):
-    """A small self-checking quiz inside another section (video 'after' question, quick checks)."""
-    data = json.dumps(questions, ensure_ascii=False)
-    return (f'<div class="quiz-mini" data-quiz><div class="quiz-card"><div class="quiz-top"><span class="quiz-label">{e(label)}</span><span class="quiz-count"></span><span class="quiz-score" aria-live="polite"></span></div>'
-            '<h3 class="quiz-question"></h3><div class="quiz-choices" role="group"></div>'
-            '<div class="quiz-feedback" role="status" aria-live="polite"></div>'
-            '<div class="quiz-actions"><button class="primary quiz-next" type="button" hidden>Next question →</button><button class="text-button quiz-restart" type="button" hidden>Start again</button></div></div>'
-            f'<script type="application/json" class="quiz-data">{data}</script>'
-            '<noscript><ol class="quiz-static">' + ''.join(f'<li>{e(q["q"])} <em>Answer: {e(q["choices"][q["answer"]])}.</em> {e(q["explain"])}</li>' for q in questions) + '</ol></noscript></div>')
+            f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>{extras.video_after(v)}</section>')
 
 def quiz_section(questions, sid, kicker, heading, intro):
     data = json.dumps(questions, ensure_ascii=False)
@@ -295,7 +285,7 @@ def region_explorer(frm, unit):
             f'<h2>Six regions, one huge country</h2><p>A physical region is an area where the land, climate and plants are alike. Tap a region on the map, or pick one below.</p></div>'
             f'<div class="rx-stage"><div class="rx-map">{region_map(frm)}</div>'
             f'<div class="rx-panel" aria-live="polite">{cards}</div></div>'
-            f'<nav class="rx-chips" aria-label="The six regions">{chips}</nav></section>')
+            f'<nav class="rx-chips" aria-label="The six regions" data-progress-list>{chips}</nav></section>')
 
 # ---------------------------------------------------------------- page types
 
@@ -304,10 +294,10 @@ def build_region_lesson(unit, i, l):
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It'), ('video', 'Video'), ('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections'), ('activities', 'Activities & extra help')]
+    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video'), ('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections')] \
+        + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
-    ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
-    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l['vocab'])
+    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next region">'
@@ -320,8 +310,8 @@ def build_region_lesson(unit, i, l):
             f'<section class="region-snapshot" aria-label="{e(l["title"])} at a glance"><div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
             f'<div><span class="section-kicker">At a glance</span><h2>{e(l["tagline"])}</h2><dl class="fact-list">{facts}</dl></div></section>'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
-            f'<div class="idea-list">{ideas}</div><details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details></section>'
-            f'{video_section(l["video"])}'
+            f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}</section>'
+            f'{extras.quick_check(l)}{video_section(l["video"])}'
             f'{ad(frm, "early")}'
             f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
             f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
@@ -329,8 +319,8 @@ def build_region_lesson(unit, i, l):
             + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
             f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
             f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
-            f'{ad(frm, "reading-break")}'
-            f'{activities_section(frm, l["activities"])}{pager}</div>'
+            f'{extras.challenge(l)}{ad(frm, "reading-break")}'
+            f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
@@ -341,7 +331,7 @@ def build_regions_hub(unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('regions', 'The six regions'), ('goals', 'Learning goals'), ('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
+    secs = [('regions', 'The six regions'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
@@ -349,14 +339,14 @@ def build_regions_hub(unit):
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{region_explorer(frm, unit)}'
             f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>'
             f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p></section>'
-            f'{video_section(unit["hub_video"])}{ad(frm, "early")}'
+            f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
             f'{ad(frm, "reading-break")}{activities_section(frm, unit["activities"])}'
             f'<section id="helping" class="topic-section helping-section"><div class="section-kicker">For parents and teachers</div><h2>Helping with this unit?</h2>'
             f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>'
-            f'</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
+            f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
     page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
 

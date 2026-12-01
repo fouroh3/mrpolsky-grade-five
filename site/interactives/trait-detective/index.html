@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trait Detective: Show, Don't Tell</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#6d28d9;--accent-soft:#ede9fe;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;--look:#0369a1;--look-soft:#e0f2fe}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#a78bfa;--accent-soft:#2a1f4d;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--bad:#f87171;--bad-soft:#3a1717;--look:#38bdf8;--look-soft:#0c2a3d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 auto 0 0}
+.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.btn{min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 11px;font-size:13px;font-weight:650}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#1a1033}
+.who{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:8px 10px}
+.who svg{flex:none;width:52px;height:52px}
+.who b{font-size:16px}.who p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;min-height:0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px;min-height:0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.panel h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.clues{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
+.clue{text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:7px 9px;font-size:13.5px;line-height:1.35;touch-action:none;user-select:none;-webkit-user-select:none}
+.clue small{display:block;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.clue[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.clue.dragging{opacity:.4}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-height:0;flex:1;align-content:stretch}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:7px;display:flex;flex-direction:column;gap:4px;min-height:0;background:var(--card);text-align:left}
+.bin.look{background:var(--look-soft);border-color:var(--look)}
+.bin.over{border-color:var(--accent);background:var(--accent-soft)}
+.bin .name{font-weight:800;font-size:14px}.bin .kind{font-size:11px;color:var(--muted)}
+.bin .got{font-size:12px;color:var(--ok);line-height:1.3}
+.bin.flash-bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{min-height:44px;border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.ghost{position:fixed;pointer-events:none;z-index:50;max-width:240px;opacity:.92;box-shadow:0 10px 24px rgb(0 0 0 / .25)}
+.done{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;flex:1}
+.done.on{display:flex}
+.done h3{margin:0;font-size:20px}.done p{margin:0;color:var(--muted);max-width:40ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.board{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.bins{grid-template-columns:1fr 1fr}.bin{padding:6px}.bin .got{display:none}.who svg{width:40px;height:40px}.who p{font-size:12px}.clue{font-size:13px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.bin.flash-bad{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><h1>Trait Detective</h1><span class="pill" id="round">Case 1 of 3</span><span class="pill" id="score">0 clues solved</span><button class="btn" id="restart" type="button">Start over</button></div>
+ <div class="who" id="who"></div>
+ <div class="board" id="board">
+  <section class="panel" aria-labelledby="ch"><h2 id="ch">Clues from the story</h2><div class="clues" id="clues" role="list"></div>
+   <div class="done" id="done"><h3>Case closed!</h3><p id="donetext"></p><button class="btn primary" id="next" type="button">Next case →</button></div></section>
+  <section class="panel" aria-labelledby="th"><h2 id="th">What does each clue show?</h2><div class="bins" id="bins"></div></section>
+ </div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Drag a clue onto the trait it shows. Or tap a clue, then tap a trait.</div>
+</div>
+<script>
+(function(){
+ function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches);m.addEventListener&&m.addEventListener('change',x=>apply(x.matches))}
+})();
+const CASES=[
+ {name:'Ava',line:'A Grade 5 student on the first day of school.',face:'#f9a8d4',
+  bins:[['brave','Brave','inside trait'],['kind','Kind','inside trait'],['nervous','Nervous','feeling'],['looks','Looks','outside trait']],
+  clues:[
+   ['action','Ava gave her last granola bar to the new kid who forgot his lunch.','kind','Giving away her own food shows she cares about others.'],
+   ['thought','Ava kept thinking, What if nobody sits with me?','nervous','Worrying thoughts show she is nervous.'],
+   ['action','Ava stepped in front of the bigger kids and said, "Leave him alone."','brave','Standing up to bigger kids takes courage.'],
+   ['looks','Ava has curly red hair and a purple backpack.','looks','Hair and a backpack are what we can see: outside traits.'],
+   ['action','Ava’s hands shook as she opened the classroom door.','nervous','Shaking hands show nerves without saying "nervous."'],
+   ['words','"You can borrow my pencil crayons," Ava whispered.','kind','Sharing shows kindness.']]},
+ {name:'Marcus',line:'A hockey player on the day of the big game.',face:'#fdba74',
+  bins:[['determined','Determined','inside trait'],['proud','Show-off','inside trait'],['excited','Excited','feeling'],['looks','Looks','outside trait']],
+  clues:[
+   ['action','Marcus bounced on his skates and couldn’t stop grinning.','excited','Bouncing and grinning show excitement.'],
+   ['action','Marcus practised his slap shot every morning, even in the rain.','determined','Practising every day, no matter what, shows he never gives up.'],
+   ['words','"Watch me. I’m the best player out here," Marcus bragged.','proud','Bragging about himself shows he likes to show off.'],
+   ['looks','Marcus is tall, with a chipped front tooth.','looks','Height and a chipped tooth are things you can see.'],
+   ['thought','Marcus thought, One more lap. I can do one more lap.','determined','Pushing himself to keep going shows determination.'],
+   ['action','Marcus skated a slow lap waving at the crowd, even though the game had started.','proud','Waving at the crowd instead of playing shows he wants attention.']]},
+ {name:'Grandpa Joe',line:'Ava’s grandpa, who lives on a farm near Red Deer.',face:'#cbd5e1',
+  bins:[['patient','Patient','inside trait'],['funny','Funny','inside trait'],['grumpy','Grumpy','feeling'],['looks','Looks','outside trait']],
+  clues:[
+   ['action','Grandpa Joe showed Ava how to tie the knot for the tenth time, smiling each time.','patient','Teaching again and again, calmly, shows patience.'],
+   ['words','"Why did the cow cross the road? To get to the udder side!" Grandpa Joe chuckled.','funny','Telling jokes shows he is funny.'],
+   ['looks','Grandpa Joe wears a faded green cap and has a white beard.','looks','A cap and a beard are outside traits.'],
+   ['action','Grandpa Joe slammed the barn door and stomped back to the house.','grumpy','Slamming and stomping show a grumpy mood.'],
+   ['action','Grandpa Joe wore a pair of googly-eye glasses to breakfast.','funny','Being silly on purpose shows a funny side.'],
+   ['words','"Not now," Grandpa Joe grumbled, without looking up from his paper.','grumpy','Grumbling and not looking up show he is grumpy.']]}
+];
+const $=s=>document.querySelector(s);
+let ci=0,left=[],sel=null,solved=0,tries=0;
+const say=(t,cls)=>{const f=$('#fb');f.className='fb'+(cls?' '+cls:'');f.innerHTML=t};
+function face(c){return `<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${c}"/><circle cx="19" cy="23" r="3" fill="#102640"/><circle cx="33" cy="23" r="3" fill="#102640"/><path d="M18 33 q8 7 16 0" stroke="#102640" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 8 a8 8 0 1 1 -1 0" fill="none" stroke="#102640" stroke-width="0"/></svg>`}
+function load(){
+ const c=CASES[ci];sel=null;
+ $('#round').textContent=`Case ${ci+1} of ${CASES.length}`;
+ $('#who').innerHTML=face(c.face)+`<div><b>${c.name}</b><p>${c.line} Read each clue. What does it show about ${c.name}?</p></div>`;
+ left=c.clues.map((x,i)=>i).sort(()=>Math.random()-.5);
+ $('#done').classList.remove('on');$('#clues').style.display='';
+ $('#bins').innerHTML=c.bins.map(([id,n,k])=>`<button type="button" class="bin${id==='looks'?' look':''}" data-bin="${id}" aria-label="${n}, ${k}"><span class="name">${n}</span><span class="kind">${k}</span><span class="got" data-got></span></button>`).join('');
+ document.querySelectorAll('.bin').forEach(b=>b.addEventListener('click',()=>{if(sel!==null)drop(sel,b.dataset.bin);else say('Pick a clue first, then tap the trait it shows.')}));
+ renderClues();
+ say('Drag a clue onto the trait it shows. Or tap a clue, then tap a trait.');
+}
+function renderClues(){
+ const c=CASES[ci];
+ $('#clues').innerHTML=left.map(i=>{const [kind,text]=c.clues[i];return `<button type="button" role="listitem" class="clue" data-i="${i}" aria-pressed="false"><small>${kind==='looks'?'what we see':kind}</small>${text}</button>`}).join('');
+ document.querySelectorAll('.clue').forEach(el=>{el.addEventListener('click',e=>{if(el._dragged){el._dragged=false;return}pick(+el.dataset.i)});el.addEventListener('pointerdown',startDrag)});
+}
+function pick(i){sel=sel===i?null:i;document.querySelectorAll('.clue').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.i===sel)));
+ if(sel!==null)say(`Clue picked. Now tap the trait it shows.`);}
+function drop(i,bin){
+ const c=CASES[ci],clue=c.clues[i],b=document.querySelector(`.bin[data-bin="${bin}"]`);tries++;
+ if(clue[2]===bin){
+  solved++;left=left.filter(x=>x!==i);sel=null;
+  const got=b.querySelector('[data-got]');got.textContent=(got.textContent?got.textContent+' · ':'')+'✓ '+clue[0];
+  say(`<b>✓ Yes!</b> ${clue[3]}`,'ok');$('#score').textContent=`${solved} clue${solved===1?'':'s'} solved`;
+  renderClues();
+  if(!left.length){$('#clues').style.display='none';$('#done').classList.add('on');
+   $('#donetext').textContent=ci<CASES.length-1?`You read every clue about ${c.name}. Writers show traits through actions, words and thoughts, and readers figure them out, just like you did.`:`You solved all three cases! Now try it in your own story: show a trait with an action instead of naming it.`;
+   $('#next').textContent=ci<CASES.length-1?'Next case →':'Play again';$('#next').focus();}
+  else{const f=document.querySelector('.clue');f&&f.focus()}
+ }else{
+  b.classList.remove('flash-bad');void b.offsetWidth;b.classList.add('flash-bad');
+  const want=c.bins.find(x=>x[0]===clue[2]);const got=c.bins.find(x=>x[0]===bin);
+  let hint=bin==='looks'?'“Looks” is only for things you can see, like hair or clothes. This clue tells you something about who they are inside.':
+   clue[2]==='looks'?'This clue is about what the character looks like. Is that an inside trait or something you can see?':
+   `Hmm, does this clue really show ${got[1].toLowerCase()}? Ask: what kind of person would do or say this?`;
+  say(`<b>Not quite.</b> ${hint}`,'bad');
+ }
+}
+let drag=null;
+function startDrag(e){
+ const el=e.currentTarget;if(e.button>0)return;
+ drag={el,i:+el.dataset.i,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+ el.setPointerCapture(e.pointerId);
+ el.onpointermove=ev=>{
+  if(!drag)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+  if(!drag.moved){drag.moved=true;el.classList.add('dragging');drag.ghost=el.cloneNode(true);drag.ghost.classList.add('ghost');drag.ghost.style.width=el.offsetWidth+'px';document.body.appendChild(drag.ghost)}
+  drag.ghost.style.left=(ev.clientX-20)+'px';drag.ghost.style.top=(ev.clientY-20)+'px';
+  document.querySelectorAll('.bin').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('over',ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)});
+ };
+ el.onpointerup=ev=>{
+  el.onpointermove=el.onpointerup=null;
+  if(drag&&drag.moved){el._dragged=true;el.classList.remove('dragging');drag.ghost.remove();
+   const over=document.querySelector('.bin.over');document.querySelectorAll('.bin').forEach(b=>b.classList.remove('over'));
+   if(over)drop(drag.i,over.dataset.bin);}
+  drag=null;
+ };
+}
+$('#next').addEventListener('click',()=>{ci=(ci+1)%CASES.length;if(ci===0){solved=0;$('#score').textContent='0 clues solved'}load()});
+$('#restart').addEventListener('click',()=>{ci=0;solved=0;$('#score').textContent='0 clues solved';load()});
+load();
+window.__trait={drop,pick,get left(){return left},get ci(){return ci}};
+</script>
+</body>
+</html>
