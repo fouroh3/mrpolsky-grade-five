@@ -44,6 +44,7 @@ html.dark{
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4;overflow:hidden}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -102,7 +103,10 @@ h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:
 .sg.dry{opacity:.55}
 .ctrl{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .ctrl .dot{font-weight:700;font-size:13px;min-width:64px;text-align:center}
-.ctrl .sp{flex:1}
+.ctrl .sp,.phead .sp{flex:1}
+.tip{margin:0;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.tip b{color:var(--teal)}
+.show-xs{display:none}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .facts{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
@@ -123,6 +127,8 @@ h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:
 .opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
 .opt .k{font-size:11px;font-weight:700;display:none}
 .revealed .opt .k{display:block}
+.opt .sym{display:none;font-weight:800}
+.revealed .opt.yes .sym{color:var(--good)}.revealed .opt.some .sym{color:var(--gold)}.revealed .opt.no .sym{color:var(--bad)}
 .opt.yes .k{color:var(--good)}.opt.some .k{color:var(--gold)}.opt.no .k{color:var(--bad)}
 .revealed .opt.yes{border-left:5px solid var(--good)}
 .revealed .opt.some{border-left:5px solid var(--gold)}
@@ -138,12 +144,13 @@ h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:
 .show-short{display:none}
 @media (max-width:699px){
   .panel{padding:8px 12px 9px;gap:6px}
+  .hide-stack{display:none}
   .phead h2{font-size:15px}
   .lead,.fb,.result{font-size:13px}
   .view{gap:6px}
 }
-@media (max-height:700px) and (max-width:699px){.hide-short{display:none}.show-short{display:inline}}
-@media (max-width:420px){.kicker{display:none}.tab .lbl-long{display:none}.opt{font-size:12.5px}.hide-xs{display:none}}
+@media (max-height:700px) and (max-width:699px){.hide-short{display:none}.show-short{display:inline}.revealed .opt .k{display:none}.revealed .opt .sym{display:inline}.revealed #adAsk{display:none}.optnote.sum{display:none}}
+@media (max-width:420px){.show-xs{display:inline}.kicker{display:none}.tab .lbl-long{display:none}.opt{font-size:12.5px}.hide-xs{display:none}}
 @media (min-width:421px){.tab .lbl-short{display:none}}
 @media (min-width:560px) and (max-width:999px) and (max-aspect-ratio:3/2){
   .panel.two .view.active{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;align-content:start}
@@ -158,7 +165,7 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;paint-order:
 .handle{cursor:ns-resize}
 .handle .hit{fill:transparent}
 .handle .ring{fill:var(--paper);stroke:var(--blue);stroke-width:3;transition:r .15s}
-.handle .core{fill:var(--blue)}
+.handle text.num{font-size:12px;font-weight:800;fill:var(--blue);stroke:none;pointer-events:none}
 .handle .sel{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 4;opacity:0}
 .handle.on .sel{opacity:1;animation:spin 6s linear infinite}
 .handle.on .ring{stroke-width:4}
@@ -229,11 +236,12 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;paint-order:
 <!-- ============ AQUEDUCT ============ -->
 <section class="step" id="step-aqueduct" role="tabpanel" aria-labelledby="tab-aqueduct">
   <div class="scene" id="aqScene">
-    <svg class="art" id="aqArt" data-core="0 40 800 330" role="group" aria-label="Side view of hills between a spring on the left and a Roman city on the right. A water channel runs between them. Five blue dots set the channel's height."></svg>
+    <svg class="art" id="aqArt" data-core="10 62 822 300" role="group" aria-label="Side view of hills between a spring on the left and a Roman city on the right. A water channel runs between them. Five blue dots set the channel's height."></svg>
   </div>
   <div class="panel two">
-    <div class="phead"><h2>Build a Roman aqueduct</h2>
-      <div class="mseg" role="group" aria-label="View"><button aria-pressed="true" data-aqv="build">Build</button><button aria-pressed="false" data-aqv="learn">How it works</button></div>
+    <div class="phead"><h2 class="hide-stack">Build a Roman aqueduct</h2>
+      <div class="mseg" role="group" aria-label="View"><button aria-pressed="true" data-aqv="build">Build</button><button aria-pressed="false" data-aqv="learn"><span class="hide-xs">How it works</span><span class="show-xs">Learn</span></button></div>
+      <span class="sp"></span><button class="btn" id="aqSolve"><span class="hide-xs">Show a working design</span><span class="show-xs">Show me</span></button><button class="btn ghost" id="aqReset">Reset</button>
     </div>
     <div class="view active" id="aqv-build">
       <div class="colA">
@@ -249,7 +257,7 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;paint-order:
         <button class="btn" id="dotUp" aria-label="Raise the selected dot">&#9650;<span class="hide-xs"> Raise</span></button>
         <button class="btn" id="dotDown" aria-label="Lower the selected dot">&#9660;<span class="hide-xs"> Lower</span></button>
       </div>
-      <div class="ctrl"><button class="btn" id="aqSolve">Show a working design</button><span class="sp"></span><button class="btn ghost" id="aqReset">Reset</button></div>
+      <p class="tip hide-short" id="aqTip"></p>
       </div>
     </div>
     <div class="view" id="aqv-learn">
@@ -275,7 +283,7 @@ svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;paint-order:
 <!-- ============ ADAPT ============ -->
 <section class="step" id="step-adapt" role="tabpanel" aria-labelledby="tab-adapt">
   <div class="scene" id="adScene">
-    <svg class="art" id="adArt" data-core="0 40 800 330" role="img" aria-label=""></svg>
+    <svg class="art" id="adArt" data-core="0 40 800 330" data-up="0.8" role="img" aria-label=""></svg>
   </div>
   <div class="panel" id="adPanel">
     <div class="cards" role="group" aria-label="Choose a story" id="cards"></div>
@@ -322,7 +330,7 @@ function fit(svg){
   var c=svg.dataset.core.split(" ").map(Number),x=c[0],y=c[1],w=c[2],h=c[3];
   var ar=box.width/box.height,car=w/h;
   if(ar>car){var nw=h*ar;x-= (nw-w)/2;w=nw;}
-  else {var nh=w/ar,extra=nh-h;y-=extra*0.62;h=nh;}
+  else {var nh=w/ar,extra=nh-h;y-=extra*(+svg.dataset.up||0.62);h=nh;}
   svg.setAttribute("viewBox",[x,y,w,h].map(function(v){return Math.round(v*10)/10}).join(" "));
 }
 function fitAll(){$$("svg.art").forEach(fit);}
@@ -464,15 +472,17 @@ function runs(){ // classify along the channel
 function polyD(pts){return pts.map(function(p,i){return (i?"L":"M")+r1(p[0])+" "+r1(p[1])}).join("");}
 var nBridges=0,nTunnels=0;
 function drawChannel(){
-  var rs=runs(),br="",tu="";nBridges=0;nTunnels=0;
+  var rs=runs(),br="",tu="",lab="";nBridges=0;nTunnels=0;
   rs.forEach(function(r){
-    if(r.t==="above"){br+=arcade(r.a,r.b+2);if(r.max>18)nBridges++;}
+    if(r.t==="above"){br+=arcade(r.a,r.b+2);if(r.max>18)nBridges++;
+      if(r.max>60&&r.b-r.a>80){var mx=(r.a+r.b)/2;lab+='<text class="lbl" x="'+r1(mx)+'" y="'+r1(chY(mx)-14)+'" text-anchor="middle" style="font-size:12px">bridge</text>';}}
     else if(r.t==="tunnel"){
       var pts=[];for(var x=r.a-6;x<=r.b+6;x+=4)pts.push([x,chY(x)]);
-      tu+='<path d="'+polyD(pts)+'" stroke="var(--cut2)" stroke-width="15" stroke-linecap="round" fill="none" opacity=".9"/>';
+      tu+='<path d="'+polyD(pts)+'" stroke="var(--stone3)" stroke-width="17" stroke-linecap="round" fill="none"/><path d="'+polyD(pts)+'" stroke="var(--cut2)" stroke-width="13" stroke-linecap="round" fill="none"/>';
       var L=r.b-r.a,ns=Math.floor(L/52);
       for(var k=1;k<=ns;k++){var sx=r.a+L*k/(ns+1),gy=ground(sx),cy=chY(sx);
-        tu+='<path d="M'+r1(sx-2.5)+' '+r1(gy)+'L'+r1(sx-2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(gy)+'Z" fill="var(--cut)"/><path d="M'+r1(sx-7)+' '+r1(gy+1)+'Q'+r1(sx)+' '+r1(gy-6)+' '+r1(sx+7)+' '+r1(gy+1)+'" fill="var(--stone2)"/>';}
+        tu+='<path d="M'+r1(sx-2.5)+' '+r1(gy)+'L'+r1(sx-2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(gy)+'Z" fill="var(--cut2)" stroke="var(--stone3)" stroke-width="1.2"/><path d="M'+r1(sx-8)+' '+r1(gy+1.5)+'L'+r1(sx-6)+' '+r1(gy-4)+'L'+r1(sx+6)+' '+r1(gy-4)+'L'+r1(sx+8)+' '+r1(gy+1.5)+'Z" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/>';}
+      if(L>70){var mx2=(r.a+r.b)/2;lab+='<text class="lbl" x="'+r1(mx2)+'" y="'+r1(chY(mx2)+24)+'" text-anchor="middle" style="font-size:12px">tunnel</text>';}
       if(L>10)nTunnels++;
     } else {
       var p2=[];for(var x2=r.a;x2<=r.b+2;x2+=4)p2.push([x2,chY(x2)]);
@@ -489,7 +499,7 @@ function drawChannel(){
     m+='<path d="M'+CX[i]+' '+(ys[i]+6)+'L'+CX[i+1]+' '+(ys[i+1]+6)+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="6 4" fill="none" class="pulse"/>';
     m+='<g transform="translate('+r1(mx)+' '+r1(my-20)+')"><circle r="9" fill="'+c+'"/><text y="4.5" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">'+(st==="up"?"&#8593;":"!")+'</text></g>';
   }
-  G.gMarks.innerHTML=m;
+  G.gMarks.innerHTML=lab+m;
   drawHandles();
 }
 function drawHandles(){
@@ -498,7 +508,7 @@ function drawHandles(){
   for(var i=1;i<6;i++){
     var gap=Math.round(ground(CX[i])-ys[i]),where=gap>18?"on a bridge":gap<-8?"in a tunnel":"near the ground";
     h+='<g class="handle'+(i===sel?' on':'')+'" data-i="'+i+'" tabindex="'+(i===sel?0:-1)+'" role="slider" aria-label="Dot '+i+' channel height" aria-valuemin="0" aria-valuemax="'+(YMAX-YMIN)+'" aria-valuenow="'+(YMAX-ys[i])+'" aria-valuetext="Dot '+i+', '+where+'" transform="translate('+CX[i]+' '+ys[i]+')">'+
-      '<circle class="hit" r="30"/><circle class="sel" r="15"/><circle class="ring" r="8.5"/><circle class="core" r="3.5"/></g>';
+      '<circle class="hit" r="30"/><circle class="sel" r="15"/><circle class="ring" r="9.5"/><text class="num" y="4.2" text-anchor="middle">'+i+'</text></g>';
   }
   G.gHandles.innerHTML=h;
   $$(".handle",aq).forEach(function(el){
@@ -579,7 +589,12 @@ function updateFb(arrivedNow){
     var parts=[];if(nBridges)parts.push(nBridges+" bridge"+(nBridges>1?"s":"")+" of arches");if(nTunnels)parts.push(nTunnels+" tunnel"+(nTunnels>1?"s":""));
     msg="<b>Water reaches the city!</b> Every part slopes gently downhill. Fountains, baths and homes have fresh water."+(parts.length?" You used "+parts.join(" and ")+".":"");
   } else {cls="";msg="Water is flowing gently downhill...";}
-  if(msg!==lastMsg||arrivedNow){fb.innerHTML=msg;fb.className="fb "+cls;lastMsg=msg;}
+  if(msg!==lastMsg||arrivedNow){fb.innerHTML=msg;fb.className="fb "+cls;lastMsg=msg;
+    var tip=si<6?"<b>Gravity</b> is the pull that makes water run downhill. Roman aqueducts had no pumps, so every part had to slope down."
+      :steep.length?"Roman builders kept the slope <b>very gentle</b>, often less than 1 metre of drop for every kilometre. Slow water doesn't wear away the stone."
+      :arrived?"Rome's first aqueduct, the <b>Aqua Appia</b>, was built in <b>312 BCE</b>. In time, Rome had <b>11 major aqueducts</b> bringing water to fountains, baths and homes."
+      :"Where the channel is high above a valley, it needs a <b>bridge of arches</b>. Where it is inside a hill, workers dig a <b>tunnel</b>.";
+    $("#aqTip").innerHTML=tip;}
 }
 function setY(i,v){if(i<1||i>5)return;var n=snap(v);if(n===ys[i])return;ys[i]=n;recompute();}
 function onHandleKey(e){
@@ -631,7 +646,7 @@ var CASES=[
    {t:"Stay home and wait",k:"no",n:"The ash and hot gas were too dangerous. Many people who stayed did not survive."},
    {t:"Build a wall",k:"no",n:"No wall can stop ash and hot gas falling from the sky."},
    {t:"Dig out and rebuild",k:"no",n:"The town was buried too deep. It was not rebuilt. People started over somewhere else."}],
-  result:"Many people escaped, but <b>Pompeii</b> and the nearby town of <b>Herculaneum</b> were buried under deep ash and rock. Survivors moved to other towns and started new lives. A Roman named Pliny the Younger watched from across the bay and later wrote letters about it. The buried towns stayed hidden for centuries until digging began in the 1700s.",
+  result:"Many people escaped, but <b>Pompeii</b> and the nearby town of <b>Herculaneum</b> were buried under deep ash and rock. Survivors moved to other towns and started new lives. <span class='hide-short'>A Roman named Pliny the Younger watched from across the bay and later wrote letters about it. </span>The buried towns stayed hidden for centuries until digging began in the 1700s.",
   idea:"A natural disaster made people <b>move</b>."},
  {id:"nile",where:"Ancient Egypt · a bad year",title:"The Nile flood is too low",
   text:"Every summer the Nile floods and leaves rich black soil on the fields. This year the flood is <b>too low</b>. Less land gets water, so less food will grow.",
@@ -689,30 +704,25 @@ var ad=$("#adArt");
 function adScene(c){
   var s=skyRect();
   if(c.id==="vesuvius"){
-    s+='<rect class="after" x="-2000" y="-2000" width="4800" height="4400" fill="var(--ash2)" opacity=".0"/>';
-    s+=sunAt(660,90,.9)+cloud(560,70,.8,1)+cloud(-100,80,1);
-    s+='<rect x="-2000" y="300" width="4800" height="2000" fill="var(--river)"/><path d="M560 312h60M640 322h50M720 308h40M820 318h60M600 340h50M700 350h70" stroke="var(--foam)" stroke-width="1.5" opacity=".6"/>';
-    s+='<path d="M-2000 2000L-2000 300L-200 296L40 290Q150 230 250 132L276 118L318 120L340 132Q420 230 560 296L700 306L2800 306L2800 2000Z" fill="var(--vol)"/>';
-    s+='<path d="M40 290Q150 230 220 172L380 172Q440 240 560 296L560 312L40 312Z" fill="var(--grass2)" opacity=".55"/>';
-    s+='<path d="M276 118L318 120L310 126L284 126Z" fill="var(--lava)"/>';
-    s+='<rect x="-2000" y="306" width="4800" height="2000" fill="var(--sand2)"/>';
-    s+='<path d="M-2000 2000L-2000 300L40 300L40 312L-2000 312Z" fill="var(--sand2)"/>';
-    // plume
-    var pl='<g class="plume">';for(var i=0;i<9;i++){pl+='<circle cx="'+(296+((i*37)%30)-15)+'" cy="'+(100-i*9)+'" r="'+(14+i*3)+'" fill="var(--smoke)" style="animation-delay:-'+(i*.55)+'s"/>';}
-    pl+='</g><ellipse cx="300" cy="18" rx="120" ry="28" fill="var(--smoke)" opacity=".9"/><ellipse cx="260" cy="10" rx="70" ry="20" fill="var(--ash)" opacity=".6"/>';s+=pl;
-    // vineyards
-    for(var v=0;v<6;v++)s+='<path d="M'+(80+v*14)+' '+(286-v*6)+'h20" stroke="var(--tree)" stroke-width="2.5" stroke-dasharray="2 2"/>';
-    // town
-    var town="";town+='<rect x="420" y="282" width="150" height="4" fill="var(--stone2)"/>';
-    town+=house(424,284,18,14,{})+house(446,284,22,18,{})+temple(474,284,26,20)+house(506,284,20,15,{})+house(530,284,16,12,{})+house(550,284,20,17,{});
-    town+='<text class="lbl" x="495" y="250" text-anchor="middle">Pompeii</text>';
-    s+='<g class="before">'+town+'</g>';
-    s+='<g class="after"><path d="M400 286Q470 250 590 270L600 300L400 300Z" fill="var(--ash)"/><path d="M474 264h26" stroke="var(--wall)" stroke-width="3"/>'+temple(474,262,26,6)+'<text class="lbl" x="495" y="240" text-anchor="middle">Pompeii buried</text></g>';
-    s+='<path d="M560 300L740 302" stroke="var(--sand)" stroke-width="3"/>';
-    s+='<g class="walk">'+person(600,300,"var(--robe3)",1,1)+person(614,300,"var(--robe2)",.85)+person(628,300,"var(--robe4)",1,1)+'</g>';
-    s+='<g class="bob"><path d="M640 330h44l-6 8h-32z" fill="var(--trunk)"/><path d="M662 330v-22l14 18z" fill="var(--wall)"/></g>';
-    s+='<g class="after">'+house(760,304,20,14,{})+house(784,304,18,12,{})+'<text class="lbl" x="780" y="275" text-anchor="middle">new homes</text></g>';
-    s+='<text class="lbl" x="300" y="76" text-anchor="middle">Vesuvius</text>';
+    s+=sunAt(680,86,.9)+cloud(580,66,.8,1)+cloud(-100,80,1)+cloud(900,70,.9);
+    s+='<g class="after"><rect x="-2000" y="-2000" width="4800" height="4400" fill="var(--ash2)" opacity=".45"/></g>';
+    s+='<rect x="600" y="303" width="2200" height="2000" fill="var(--river)"/><path d="M730 318h50M800 330h60M880 314h40M760 346h70M920 340h50" stroke="var(--foam)" stroke-width="1.5" opacity=".6"/>';
+    var vol="M-60 302Q120 250 250 132L276 118L318 120L340 132Q440 250 560 300Z";
+    s+='<clipPath id="clipV"><path d="'+vol+'"/></clipPath>';
+    s+='<path d="'+vol+'" fill="var(--vol)"/>';
+    s+='<g clip-path="url(#clipV)"><rect x="-100" y="214" width="700" height="100" fill="var(--grass2)" opacity=".7"/><path d="M-100 214Q60 206 250 222T600 214" stroke="var(--grass)" stroke-width="3" fill="none" opacity=".6"/><rect x="-100" y="150" width="700" height="64" fill="var(--vol2)" opacity=".25"/></g>';
+    s+='<path d="M276 118L318 120L312 127L282 127Z" fill="var(--lava)"/>';
+    s+='<path d="M-2000 2000L-2000 300L660 300Q690 302 720 330L720 2000Z" fill="var(--sand2)"/><path d="M-2000 300L660 300" stroke="var(--grass)" stroke-width="3"/>';
+    s+=cypress(40,301,26)+pine(120,301,.9)+cypress(150,301,30)+pine(-60,301,1);
+    var pl='<g class="plume">';for(var i=0;i<10;i++){pl+='<circle cx="'+(297+(((i*37)%22)-11))+'" cy="'+(104-i*8)+'" r="'+(10+i*2.6)+'" fill="var(--smoke)" style="animation-delay:-'+(i*.5)+'s"/>';}
+    pl+='</g><g fill="var(--smoke)"><ellipse cx="300" cy="10" rx="110" ry="24"/><ellipse cx="250" cy="0" rx="60" ry="20" opacity=".9"/><ellipse cx="350" cy="4" rx="64" ry="18" opacity=".9"/></g><ellipse cx="300" cy="16" rx="90" ry="10" fill="var(--ash)" opacity=".5"/>';s+=pl;
+    s+='<g class="after" fill="var(--ash)"><ellipse cx="420" cy="20" rx="160" ry="26" opacity=".8"/><ellipse cx="520" cy="40" rx="120" ry="20" opacity=".6"/></g>';
+    var town='<rect x="452" y="296" width="156" height="5" fill="var(--stone2)"/>'+house(456,297,18,14,{})+house(478,297,22,18,{})+temple(506,297,26,20)+house(538,297,20,15,{})+house(562,297,16,12,{})+house(582,297,22,17,{});
+    s+='<g class="before">'+town+'<text class="lbl" x="530" y="258" text-anchor="middle">Pompeii</text></g>';
+    s+='<g class="after"><path d="M432 302Q470 270 530 268Q600 266 640 302Z" fill="var(--ash)"/><path d="M446 302Q520 282 628 302" stroke="var(--ash2)" stroke-width="2" fill="none"/><text class="lbl" x="534" y="254" text-anchor="middle">Pompeii buried</text></g>';
+    s+='<g class="before"><g class="walk">'+person(614,300,"var(--robe3)",1,1)+person(628,300,"var(--robe2)",.85)+'</g></g>';
+    s+='<g class="bob"><path d="M748 312h44l-6 8h-32z" fill="var(--trunk)"/><path d="M770 312v-22l14 18z" fill="var(--wall)"/>'+person(760,313,"var(--robe4)",.7)+person(778,313,"var(--robe3)",.7)+'</g>';
+    s+='<text class="lbl" x="300" y="182" text-anchor="middle">Vesuvius</text>';
   }
   else if(c.id==="nile"){
     s+=sunAt(150,80,1.1)+cloud(520,70,.7,1);
@@ -729,8 +739,8 @@ function adScene(c){
     // nilometer steps
     var st="";for(var k=0;k<7;k++){st+='<rect x="'+(330+k*5)+'" y="'+(258+k*6)+'" width="'+(40-k*5)+'" height="6" fill="var(--stone)" stroke="var(--stone3)" stroke-width=".6"/>';}
     st+='<rect x="324" y="232" width="4" height="70" fill="var(--stone2)"/>';for(var m2=0;m2<7;m2++)st+='<path d="M320 '+(240+m2*9)+'h12" stroke="var(--stone3)" stroke-width="1.4"/>';
-    s+=st+'<text class="lbl" x="326" y="224" text-anchor="middle">nilometer</text>';
-    s+=palm(250,240,1)+palm(270,242,.85)+palm(540,242,1)+palm(570,241,.8);
+    s+=st+'<text class="lbl" x="300" y="222" text-anchor="middle">nilometer</text>';
+    s+=palm(212,239,1)+palm(232,240,.85)+palm(540,242,1)+palm(570,241,.8);
     s+=person(296,238,"var(--robe1)",1)+person(618,241,"var(--robe1)",.9,1);
     s+='<text class="lbl" x="400" y="318" text-anchor="middle">Nile</text>';
     // after: granaries + canals
@@ -746,7 +756,7 @@ function adScene(c){
     s+='<rect x="-2000" y="262" width="4800" height="4" fill="var(--field)"/>';
     // before: flood across the plain
     var vill=house(120,262,22,14,{rh:5,roof:"var(--stone3)"})+house(150,262,18,12,{rh:5,roof:"var(--stone3)"})+house(560,262,22,14,{rh:5,roof:"var(--stone3)"})+house(590,262,24,15,{rh:5,roof:"var(--stone3)"})+house(630,262,18,12,{rh:5,roof:"var(--stone3)"});
-    s+='<g class="before">'+vill+'<path d="M-2000 256Q100 252 300 254Q400 250 500 254Q700 252 2800 256L2800 266L-2000 266Z" fill="var(--river)" opacity=".85"/><path d="M60 258h40M220 255h50M460 256h60M680 257h40" stroke="var(--foam)" stroke-width="1.5"/>'+
+    s+='<g class="before">'+vill+'<path d="M-2000 252Q100 248 300 250Q400 246 500 250Q700 248 2800 252L2800 266L-2000 266Z" fill="var(--river)" opacity=".8"/><path d="M60 258h40M220 255h50M460 256h60M680 257h40" stroke="var(--foam)" stroke-width="1.5"/>'+
        '<path d="M300 266Q400 280 500 266Z" fill="var(--river)"/>'+person(110,250,"var(--robe2)",1)+person(640,250,"var(--robe3)",1)+'</g>';
     // after: dikes, raised river
     s+='<g class="after">'+vill+'<path d="M250 262L292 224L312 224L330 262Z" fill="var(--loess2)" stroke="var(--brick2)" stroke-width="1"/><path d="M470 262L488 224L508 224L550 262Z" fill="var(--loess2)" stroke="var(--brick2)" stroke-width="1"/>'+
@@ -832,7 +842,7 @@ function showCase(i,focusFirst){
   ad.innerHTML=adScene(c);ad.setAttribute("aria-label",c.scene);
   ad.classList.toggle("revealed-scene",st.revealed);
   $("#adAsk").textContent=c.ask||"What would you do? Pick one or more.";
-  var oh="";c.opts.forEach(function(o,j){oh+='<button class="opt '+o.k+'" data-o="'+j+'" aria-pressed="'+(!!st.picked[j])+'"><span>'+o.t+'</span><span class="k">'+(o.k==="yes"?"✓ Real people did this":o.k==="some"?"~ Helps a little":"✗ Wouldn't work here")+'</span></button>';});
+  var oh="";c.opts.forEach(function(o,j){oh+='<button class="opt '+o.k+'" data-o="'+j+'" aria-pressed="'+(!!st.picked[j])+'"><span><span class="sym" aria-hidden="true">'+(o.k==="yes"?"\u2713 ":o.k==="some"?"~ ":"\u2717 ")+'</span>'+o.t+'</span><span class="k">'+(o.k==="yes"?"✓ Real people did this":o.k==="some"?"~ Helps a little":"✗ Wouldn't work here")+'</span></button>';});
   if(c.id==="today"){oh=oh.replace("✓ Real people did this","✓ Best match").replace("✗ Wouldn't work here","✗ Not quite");}
   $("#adOpts").innerHTML=oh;
   $$(".opt").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.o);});});
@@ -845,8 +855,9 @@ function pick(j){
   st.picked[j]=!st.picked[j];st.last=j;
   var b=$('.opt[data-o="'+j+'"]');b.setAttribute("aria-pressed",!!st.picked[j]);
   var note=$("#adNote");
+  note.classList.remove("sum");
   if(st.revealed){note.hidden=false;note.innerHTML="<b>"+c.opts[j].t+":</b> "+c.opts[j].n;}
-  else{var n=Object.keys(st.picked).filter(function(k){return st.picked[k]}).length;note.hidden=false;note.textContent=n?"You picked "+n+". Pick more if you like, then see what really happened.":"Pick one or more choices.";}
+  else{var n=Object.keys(st.picked).filter(function(k){return st.picked[k]}).length;note.hidden=false;note.classList.add("sum");note.textContent=n?"You picked "+n+". Pick more if you like, then see what really happened.":"Pick one or more choices.";}
 }
 function applyReveal(){
   var st=state[ci],c=CASES[ci],note=$("#adNote");
@@ -859,7 +870,7 @@ function applyReveal(){
     $("#adResult").innerHTML=c.result+' <span class="hide-short"><br><b>Big idea:</b> '+c.idea+'</span>';
     var picked=Object.keys(st.picked).filter(function(k){return st.picked[k]}).map(Number);
     var good=picked.filter(function(j){return c.opts[j].k==="yes"}).length;
-    note.hidden=false;
+    note.hidden=false;note.classList.add("sum");
     if(!picked.length)note.innerHTML="Tap any choice to see why it would or wouldn't help.";
     else note.innerHTML="You picked "+picked.length+(good?", and "+good+" "+(good===1?"matches":"match")+" what real people did.":". None match what real people did, but that's how we learn!")+" Tap a choice to see why.";
     $("#adAsk").textContent="Tap a choice to learn more:";
