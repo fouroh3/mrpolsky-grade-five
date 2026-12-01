@@ -184,12 +184,21 @@ def build_hub(b, subj, unit):
         rows = ''.join(f'<a href="{L(l["path"])}"><b>{n:02d}</b><span><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span>{b.icon("arrow")}</a>'
                        for n, l in enumerate(unit['lessons'], 1))
         lesson_list = f'<div class="linear-lesson-list">{rows}</div>'
+    if unit.get('lesson_groups') and all(l.get('card') for l in unit['lessons']):
+        # optional: the same picture cards, grouped by theme with a heading for each group
+        num = {l['path']: n for n, l in enumerate(unit['lessons'], 1)}
+        by = {l['slug']: l for l in unit['lessons']}
+        card = lambda l: (f'<a class="lesson-card" href="{L(l["path"])}"><span class="lesson-card-art"><img src="{L(l["card"])}" alt="" loading="lazy" width="480" height="270"></span>'
+                          f'<span class="lesson-card-body"><b>Lesson {num[l["path"]]}</b><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span></a>')
+        lesson_list = ''.join(f'<div class="lesson-group"><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p>'
+                              f'<div class="lesson-card-grid">{"".join(card(by[x]) for x in g["lessons"])}</div></div>' for g in unit['lesson_groups'])
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     notes = ''
     if unit.get('class_notes'):
         notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
-    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
+    cnote = f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p>' if unit.get('curriculum_note') else ''
+    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}{cnote}</section>',
              centrepiece(b, frm, unit.get('centrepiece')),
              f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
              extras.word_wall(unit, L)]
