@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.mass-piece:focus-
 </div>
 <script>
 (() => {
-function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
 const $=id=>document.getElementById(id),svg=$('svg'),NS='http://www.w3.org/2000/svg';
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));

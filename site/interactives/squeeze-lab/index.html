@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 </div>
 <script>
 (() => {
-function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
 const $=id=>document.getElementById(id);
 // Air follows Boyle's law: squeeze it until it pushes back three times as hard and the volume drops to one third (60 mL -> 20 mL).

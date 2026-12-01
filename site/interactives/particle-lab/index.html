@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 <script>
 (() => {
 // Theme: follow the parent page's .dark class (or the system setting when opened on its own).
-function syncTheme(){let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
 
 // A real particle simulation: Lennard-Jones attraction/repulsion, gentle gravity, and a thermostat set by the heat slider.

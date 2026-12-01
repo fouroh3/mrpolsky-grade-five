@@ -35,6 +35,16 @@ def explore_block(b, frm, x):
                 f'<a class="secondary flagship-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen workspace ↗</a></article>')
     return ''
 
+def centrepiece(b, frm, c):
+    """Optional big, dark hub feature: the unit's flagship interactive, shown before the lesson list."""
+    if not c:
+        return ''
+    e = b.e
+    src = b.link(frm, f"interactives/{c['name']}/index.html") + ('?dark=1' if c.get('dark') else '')
+    return (f'<section id="centrepiece" class="hub-centrepiece"><div class="section-kicker">{e(c["kicker"])}</div><h2>{e(c["heading"])}</h2><p>{e(c["text"])}</p>'
+            f'<div class="flagship-frame" style="--frame-h:{int(c.get("height", 600))}px"><iframe src="{e(src)}" title="{e(c["title"])}" loading="lazy"></iframe></div>'
+            f'<a class="hub-centrepiece-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen ↗</a></section>')
+
 def worked(examples, e):
     cards = ''
     for n, ex in enumerate(examples, 1):
@@ -120,7 +130,9 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('goals', 'Learning goals'), ('lessons', 'Lessons')]
+    secs = [('goals', 'Learning goals')]
+    if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
+    secs.append(('lessons', 'Lessons'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
@@ -134,6 +146,7 @@ def build_hub(b, subj, unit):
         notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
     parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
+             centrepiece(b, frm, unit.get('centrepiece')),
              f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2><div class="linear-lesson-list">{rows}</div></section>']
     if unit.get('hub_video'):
         parts.append(b.video_section(unit['hub_video']))
