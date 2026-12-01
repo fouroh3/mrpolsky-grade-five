@@ -94,14 +94,16 @@ def build_lesson(b, subj, unit, i, l):
     if l.get('guided'): secs.append(('guided', 'Guided Practice'))
     if l.get('practice'): secs.append(('practice', 'Practice'))
     if l.get('connections'): secs.append(('connections', 'Connections'))
+    if l.get('challenge'): secs.append(('go-further', 'Go further'))
     if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
     ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
-    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l.get('vocab', []))
+    vocab = ''.join(f'<div><dt>{e(v[0])}' + (f' <span class="say">({e(v[2])})</span>' if len(v) > 2 and v[2] else '') + f'</dt><dd>{e(v[1])}</dd></div>' for v in l.get('vocab', []))
     parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
              + (f'<details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details>' if vocab else '')
-             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '') + '</section>']
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"])}' if l.get('chapters') else '')
+             + (b.quiz_box(l['quick_check'], 'Quick check') if l.get('quick_check') else '') + '</section>']
     if l.get('video'):
         parts.append(b.video_section(l['video']))
     parts.append(b.ad(frm, 'early'))
@@ -126,8 +128,14 @@ def build_lesson(b, subj, unit, i, l):
         parts.append(f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                      f'<div class="context-callout"><strong>Where you see it</strong><p>{e(c["real_world"])}</p></div>'
                      + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>')
+    if l.get('challenge'):
+        ch = l['challenge']
+        parts.append(f'<section id="go-further" class="topic-section challenge-section"><div class="section-kicker">Go further</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
+                     + (f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol>' if ch.get('steps') else '') + '</section>')
     if l.get('activities'):
         parts.append(b.activities_section(frm, l['activities']))
+    if l.get('grownups'):
+        parts.append(f'<aside class="grownups-note"><strong>For grown-ups</strong><p>{e(l["grownups"])}</p></aside>')
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next lesson">'

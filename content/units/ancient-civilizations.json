@@ -66,14 +66,14 @@
    ]
   }
  ],
- "hub_explore": {
-  "heading": "Explore the ancient world",
-  "text": "Tap a civilization to see where and when it was, and why people settled there.",
-  "type": "interactive",
+ "centrepiece": {
+  "kicker": "Explore the map",
+  "nav": "Map",
+  "heading": "The ancient world on a real map",
+  "text": "Tap a civilization to see where and when it was, and why people settled there. Real coastlines and rivers. Switch tabs to find cities by latitude and longitude, or explore the empires of Africa.",
   "name": "ancient-world-explorer",
   "title": "Map of the ancient world",
   "height": 600,
-  "description": "Real coastlines and rivers. Switch to the latitude and longitude tab to find cities by their coordinates.",
   "query": "mode=rivers"
  },
  "hub_video": {
@@ -82,7 +82,26 @@
   "title": "Ancient Cities: Mesopotamia, Indus River Valley and Yellow River Valley",
   "channel": "Bedtime History",
   "minutes": 10,
-  "notice": "Every time a new city appears, find its river on the map above."
+  "notice": "Every time a new city appears, find its river on the map above.",
+  "watch_for": [
+   "Every time a new city appears, find its river on the map.",
+   "Listen for one thing all three civilizations had in common.",
+   "Notice one invention from each place."
+  ],
+  "after": {
+   "q": "What did Mesopotamia, the Indus Valley and the Yellow River Valley all have?",
+   "choices": [
+    "A big river for water and farming",
+    "The same language",
+    "The same ruler"
+   ],
+   "answer": 0,
+   "explain": "All three grew beside a great river.",
+   "feedback": {
+    "1": "Each had its own language and writing.",
+    "2": "They were far apart, with different rulers."
+   }
+  }
  },
  "hub_review": [
   {
@@ -94,7 +113,12 @@
     "500 CE"
    ],
    "answer": 1,
-   "explain": "BCE years count down, so 1200 BCE is the longest ago."
+   "explain": "BCE years count down, so 1200 BCE is the longest ago.",
+   "feedback": {
+    "0": "300 BCE is closer to year 1 than 1200 BCE.",
+    "2": "CE dates come after year 1.",
+    "3": "500 CE is the most recent choice."
+   }
   },
   {
    "q": "Why did many early civilizations grow beside rivers?",
@@ -105,7 +129,12 @@
     "Rivers had gold in them"
    ],
    "answer": 0,
-   "explain": "Rivers gave water for drinking and crops, rich soil from floods, and an easy way to travel."
+   "explain": "Rivers gave water, rich soil from floods, and an easy way to travel.",
+   "feedback": {
+    "1": "These rivers were in warm places. The big gift was water and soil.",
+    "2": "There was lots of land. People chose rivers on purpose.",
+    "3": "Some rivers had gold nearby, but farming was the main reason."
+   }
   },
   {
    "q": "A clay tablet written in Babylon is a...",
@@ -116,7 +145,12 @@
     "Coin"
    ],
    "answer": 0,
-   "explain": "It was made at the time by people who lived then, so it is a primary source."
+   "explain": "It was made at the time, so it is a primary source.",
+   "feedback": {
+    "1": "Secondary sources are made later by people studying the past.",
+    "2": "A tablet with writing isn't a map.",
+    "3": "Coins are round metal money."
+   }
   },
   {
    "q": "Giza is at about 30°N, 31°E. The 30°N tells you...",
@@ -127,7 +161,12 @@
     "How old it is"
    ],
    "answer": 1,
-   "explain": "Latitude (the first number) tells you how far north or south of the equator a place is."
+   "explain": "Latitude (the first number) tells you how far north or south of the equator a place is.",
+   "feedback": {
+    "0": "31°E tells you how far east.",
+    "2": "That would be elevation.",
+    "3": "Coordinates tell you where, not when."
+   }
   },
   {
    "q": "What is a food surplus?",
@@ -138,7 +177,12 @@
     "A tax on food"
    ],
    "answer": 1,
-   "explain": "A surplus is extra. It let some people do other jobs, so cities grew."
+   "explain": "A surplus is extra.",
+   "feedback": {
+    "0": "That is a shortage.",
+    "2": "A plough or shaduf is a tool.",
+    "3": "Taxes were often paid from the surplus, but it means extra."
+   }
   },
   {
    "q": "What were the two main goods traded across the Sahara?",
@@ -149,7 +193,12 @@
     "Tea and horses"
    ],
    "answer": 0,
-   "explain": "West African gold went north and Saharan salt went south."
+   "explain": "Gold went north and salt went south.",
+   "feedback": {
+    "1": "Silk and paper went along the Silk Road.",
+    "2": "Not these. Think of what the desert mines had.",
+    "3": "Tea and horses went along the Silk Road."
+   }
   },
   {
    "q": "Which belief said heaven gives a good ruler the right to rule?",
@@ -160,7 +209,12 @@
     "Barter"
    ],
    "answer": 0,
-   "explain": "The Mandate of Heaven was an ancient Chinese belief."
+   "explain": "The Mandate of Heaven was an ancient Chinese belief.",
+   "feedback": {
+    "1": "In democracy, citizens choose.",
+    "2": "The Royal Road was a Persian road.",
+    "3": "Barter is trading without money."
+   }
   },
   {
    "q": "In Egypt's social pyramid, which large group grew the food?",
@@ -171,7 +225,12 @@
     "Nobles"
    ],
    "answer": 1,
-   "explain": "Farmers were the biggest group."
+   "explain": "Farmers were the biggest group.",
+   "feedback": {
+    "0": "Scribes wrote records.",
+    "2": "Priests ran the temples.",
+    "3": "Nobles helped rule."
+   }
   },
   {
    "q": "Which could cause a civilization to fall?",
@@ -182,7 +241,12 @@
     "All of these"
    ],
    "answer": 3,
-   "explain": "All of these can weaken or end a civilization."
+   "explain": "All of these can weaken or end a civilization.",
+   "feedback": {
+    "0": "Yes, but the others can too.",
+    "1": "Yes, but the others can too.",
+    "2": "Yes, but the others can too."
+   }
   },
   {
    "q": "Why does a minute have 60 seconds?",
@@ -193,7 +257,12 @@
     "Because of the Silk Road"
    ],
    "answer": 0,
-   "explain": "It is a legacy of the Babylonian way of counting in 60s."
+   "explain": "It is a legacy of Babylonian counting.",
+   "feedback": {
+    "1": "Romans counted in 10s.",
+    "2": "Not a Greek law.",
+    "3": "The Silk Road was about trade."
+   }
   }
  ],
  "challenge": {
@@ -269,7 +338,8 @@
    "learn": [
     {
      "title": "A civilization is a big, organized society",
-     "body": "A civilization is a large group of people who live together in an organized way. Ancient civilizations usually had cities, farms that grew extra food, a government and laws, people with special jobs, a way of writing or keeping records, shared beliefs, and big buildings like temples or pyramids."
+     "body": "A civilization is a large group of people who live together in an organized way. Ancient civilizations usually had cities, farms that grew extra food, a government and laws, people with special jobs, a way of writing or keeping records, shared beliefs, and big buildings like temples or pyramids.",
+     "visual": "<ul aria-label=\"Seven features of a civilization\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Cities</b><span style=\"color:var(--muted,#536481)\">Many people living close together</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Extra food</b><span style=\"color:var(--muted,#536481)\">Farms that grow a surplus</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Government and laws</b><span style=\"color:var(--muted,#536481)\">Leaders and rules for everyone</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Special jobs</b><span style=\"color:var(--muted,#536481)\">Potters, scribes, priests, builders</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Writing or records</b><span style=\"color:var(--muted,#536481)\">A way to remember and keep track</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Shared beliefs</b><span style=\"color:var(--muted,#536481)\">Gods, stories and festivals</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Big buildings</b><span style=\"color:var(--muted,#536481)\">Temples, palaces and pyramids</span></li></ul>"
     },
     {
      "title": "When were they?",
@@ -314,7 +384,28 @@
     "channel": "History Science Theater 3000",
     "minutes": 9,
     "notice": "Make a list of the features a group needs to be called a civilization. How many did you catch?",
-    "note": "This video uses BC and AD. Those are older names for the same years as BCE and CE."
+    "note": "This video uses BC and AD. Those are older names for the same years as BCE and CE.",
+    "watch_for": [
+     "List the features a group needs to be called a civilization.",
+     "Name the two rivers of Mesopotamia.",
+     "Listen for one invention that started in Mesopotamia."
+    ],
+    "after": {
+     "q": "Which feature does the video say helped early people stay in one place?",
+     "choices": [
+      "Farming",
+      "Video games",
+      "Hunting only",
+      "Moving every season"
+     ],
+     "answer": 0,
+     "explain": "Farming meant people could grow food in one place, so they could settle down and build villages and cities.",
+     "feedback": {
+      "1": "Video games are modern!",
+      "2": "Hunting meant following animals. Farming let people stay put.",
+      "3": "Moving every season is the opposite of settling down."
+     }
+    }
    },
    "explore": {
     "heading": "Travel through 5,000 years",
@@ -384,7 +475,12 @@
       "A way to keep records"
      ],
      "answer": 2,
-     "explain": "Civilizations have specialized jobs: farmers, builders, priests, scribes, traders and more. People do many different jobs."
+     "explain": "Civilizations have specialized jobs: farmers, builders, priests, scribes, traders and more.",
+     "feedback": {
+      "0": "Cities ARE a feature. Civilizations are known for their cities.",
+      "1": "Government and laws ARE a feature. They keep a big society organized.",
+      "3": "Records ARE a feature. Writing helped people keep track of food, taxes and laws."
+     }
     },
     {
      "q": "Which date is the longest time ago?",
@@ -395,7 +491,12 @@
       "1500 BCE"
      ],
      "answer": 1,
-     "explain": "BCE years count down, so the biggest BCE number is the longest ago. 3000 BCE is about 5,000 years ago."
+     "explain": "BCE years count down, so the biggest BCE number is the longest ago. 3000 BCE is about 5,000 years ago.",
+     "feedback": {
+      "0": "500 BCE is long ago, but 3000 BCE has a bigger BCE number, so it is even older.",
+      "2": "CE years are after year 1, so 100 CE is the most recent choice here.",
+      "3": "1500 BCE is old, but 3000 BCE is 1,500 years older."
+     }
     },
     {
      "q": "What year comes right after 1 BCE?",
@@ -406,7 +507,12 @@
       "10 CE"
      ],
      "answer": 1,
-     "explain": "There is no year 0. The calendar jumps from 1 BCE straight to 1 CE."
+     "explain": "There is no year 0. The calendar jumps from 1 BCE straight to 1 CE.",
+     "feedback": {
+      "0": "It is easy to think so, but there is no year 0 on this calendar.",
+      "2": "2 BCE comes BEFORE 1 BCE, because BCE years count down.",
+      "3": "10 CE is nine years later than 1 CE."
+     }
     },
     {
      "q": "Rome's western empire ended in 476 CE. About how long ago was that?",
@@ -417,7 +523,12 @@
       "About 476 years"
      ],
      "answer": 1,
-     "explain": "2026 − 476 = 1,550 years ago."
+     "explain": "2026 − 476 = 1,550 years ago.",
+     "feedback": {
+      "0": "Subtract: 2026 − 476 is much more than 500.",
+      "2": "That would be a BCE date. 476 CE is closer to us than that.",
+      "3": "476 is the year, not how long ago. Subtract it from 2026."
+     }
     },
     {
      "q": "Which list has only ancient civilizations from this unit?",
@@ -428,7 +539,28 @@
       "Greece, Germany, Brazil"
      ],
      "answer": 0,
-     "explain": "Egypt, Greece and China were all ancient civilizations. Canada, Alberta, Germany and Brazil are modern places."
+     "explain": "Egypt, Greece and China were all ancient civilizations.",
+     "feedback": {
+      "1": "Canada is a modern country, not an ancient civilization.",
+      "2": "Alberta is a modern province.",
+      "3": "Germany and Brazil are modern countries."
+     }
+    },
+    {
+     "q": "Think harder: the Great Pyramid was built about 2560 BCE. The first Olympics were in 776 BCE. How many years apart?",
+     "choices": [
+      "About 1,784 years",
+      "About 3,336 years",
+      "About 776 years",
+      "They happened the same year"
+     ],
+     "answer": 0,
+     "explain": "Both are BCE, so subtract: 2560 − 776 = 1,784 years. The pyramid was already very old when the first Olympics happened!",
+     "feedback": {
+      "1": "You added. When both dates are BCE, subtract the smaller from the bigger.",
+      "2": "776 is just one of the dates. Find the difference between them.",
+      "3": "They are far apart: one is 2560 BCE and the other 776 BCE."
+     }
     }
    ],
    "connections": {
@@ -458,7 +590,46 @@
      "desc": "Short articles, pictures and quizzes about life in ancient Egypt."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/what-is-a-civilization.svg"
+   "card": "assets/units/ancient-civilizations/cards/what-is-a-civilization.svg",
+   "quick_check": [
+    {
+     "q": "Which group would historians call a civilization?",
+     "choices": [
+      "A family camping for a weekend",
+      "A city with a government, farms, special jobs and writing",
+      "A herd of animals",
+      "A sports team"
+     ],
+     "answer": 1,
+     "explain": "A civilization is a big, organized society with cities, government, special jobs and records.",
+     "feedback": {
+      "0": "A family is too small and only stays a short time. A civilization is a huge society that lasts a long time.",
+      "2": "Animals do not build cities or keep records.",
+      "3": "A team is organized, but it is not a whole society with cities and government."
+     }
+    },
+    {
+     "q": "Which is the longest ago: 2000 BCE or 200 BCE?",
+     "choices": [
+      "2000 BCE",
+      "200 BCE",
+      "They are the same",
+      "You cannot tell"
+     ],
+     "answer": 0,
+     "explain": "BCE years count down, so the bigger number is further back.",
+     "feedback": {
+      "1": "200 is the smaller number, so 200 BCE is closer to year 1, not further back.",
+      "2": "They are 1,800 years apart!",
+      "3": "You can tell: with BCE, a bigger number is longer ago."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Make your own timeline",
+    "text": "Make a paper timeline from 3000 BCE to 2026 CE. Mark the Great Pyramid (about 2560 BCE), the first Olympics (776 BCE), Pompeii (79 CE), the end of Rome in the west (476 CE) and the year you were born. Which two events are closest together?"
+   },
+   "grownups": "This lesson introduces what makes a civilization and how BCE/CE dates work. Ask your child: \"Is 500 BCE before or after 300 BCE?\" and have them explain why."
   },
   {
    "slug": "history-detectives",
@@ -471,11 +642,13 @@
    "learn": [
     {
      "title": "Four kinds of experts",
-     "body": "Historians study written records, like letters, laws and diaries. Archaeologists dig up and study objects and places, like tools, pots, bones and buildings. Anthropologists study people and cultures: how they lived, what they believed and how they got along. Geographers study land, water and climate and how people used them. They often work together."
+     "body": "Historians study written records, like letters, laws and diaries. Archaeologists dig up and study objects and places, like tools, pots, bones and buildings. Anthropologists study people and cultures: how they lived, what they believed and how they got along. Geographers study land, water and climate and how people used them. They often work together.",
+     "visual": "<ul aria-label=\"Four kinds of experts who study the past\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Historian</b><span style=\"color:var(--muted,#536481)\">Reads written records: letters, laws and diaries</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Archaeologist</b><span style=\"color:var(--muted,#536481)\">Digs up objects and places: tools, pots, bones, buildings</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Anthropologist</b><span style=\"color:var(--muted,#536481)\">Studies people and cultures: how they lived and what they believed</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Geographer</b><span style=\"color:var(--muted,#536481)\">Studies land, water and climate and how people used them</span></li></ul>"
     },
     {
      "title": "Primary sources: from the time",
-     "body": "A primary source was made by people who lived at the time. A clay tablet with writing, a coin, a tomb painting, a tool or a letter are all primary sources. They are like eyewitnesses. But they only show one point of view, and they can be hard to read or understand."
+     "body": "A primary source was made by people who lived at the time. A clay tablet with writing, a coin, a tomb painting, a tool or a letter are all primary sources. They are like eyewitnesses. But they only show one point of view, and they can be hard to read or understand.",
+     "visual": "<div role=\"group\" aria-label=\"Primary and secondary sources compared\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;font-size:.9rem;line-height:1.35\"><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"color:#0f766e\">Primary source</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Made at the time</li><li>Like an eyewitness</li><li>Examples: a clay tablet, a coin, a letter</li><li>Shows only one point of view</li></ul></div><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff)\"><b style=\"color:#b45309\">Secondary source</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Made later</li><li>Explains and compares</li><li>Examples: a textbook, a documentary</li><li>Can collect many sources together</li></ul></div></div>"
     },
     {
      "title": "Secondary sources: made later",
@@ -514,7 +687,28 @@
     "title": "Solving Mysteries with Archaeologists!",
     "channel": "SciShow Kids",
     "minutes": 5,
-    "notice": "Listen for two ways archaeologists figure out how old something is."
+    "notice": "Listen for two ways archaeologists figure out how old something is.",
+    "watch_for": [
+     "Listen for two tools archaeologists use.",
+     "Find out how archaeologists can tell how old something is.",
+     "Notice one mystery archaeologists solved."
+    ],
+    "after": {
+     "q": "Why do archaeologists dig so slowly and carefully?",
+     "choices": [
+      "They are tired",
+      "Where an object is found is a clue too, so they must record it",
+      "Digging fast is against the law",
+      "The objects are always gold"
+     ],
+     "answer": 1,
+     "explain": "Where and how deep something is found tells a story, so archaeologists record everything carefully.",
+     "feedback": {
+      "0": "Careful digging is on purpose, not because they are tired.",
+      "2": "The real reason is about clues, not just rules.",
+      "3": "Most objects are everyday things like pots and bones."
+     }
+    }
    },
    "explore": {
     "heading": "Be a history detective",
@@ -554,13 +748,18 @@
     {
      "q": "An archaeologist mostly studies...",
      "choices": [
-      "Written laws",
+      "Written laws and letters",
       "Objects and places dug up from the past",
-      "Today's weather",
-      "Only maps"
+      "How land and climate affect people",
+      "How a culture's families and beliefs worked"
      ],
      "answer": 1,
-     "explain": "Archaeologists dig up and study objects and places, like pots, tools and buildings."
+     "explain": "Archaeologists dig up and study objects and places, like pots, tools and buildings.",
+     "feedback": {
+      "0": "That is mostly what historians do.",
+      "2": "That is what geographers study.",
+      "3": "That is what anthropologists study."
+     }
     },
     {
      "q": "Which is a primary source about ancient Egypt?",
@@ -571,18 +770,28 @@
       "A documentary made in 2020"
      ],
      "answer": 1,
-     "explain": "The tomb painting was made by Egyptians at the time. The others were made much later."
+     "explain": "The tomb painting was made by Egyptians at the time.",
+     "feedback": {
+      "0": "A museum website is made today by people studying Egypt, so it is secondary.",
+      "2": "Textbooks are written later, so they are secondary sources.",
+      "3": "A 2020 documentary was made thousands of years later. Secondary."
+     }
     },
     {
      "q": "Which expert would study why people settled beside the Nile River?",
      "choices": [
       "Geographer",
-      "Dentist",
-      "Astronaut",
-      "Chef"
+      "Historian reading letters",
+      "Archaeologist digging up a pot",
+      "A coin collector"
      ],
      "answer": 0,
-     "explain": "Geographers study land, water and climate, and how people use them."
+     "explain": "Geographers study land, water and climate, and how people use them.",
+     "feedback": {
+      "1": "Letters might help, but studying land, water and settlement is the geographer's main job.",
+      "2": "A pot tells us about daily life, not mainly about why people chose the place.",
+      "3": "Coins tell us about money and rulers, not where people settled."
+     }
     },
     {
      "q": "What helped scholars finally read Egyptian hieroglyphs?",
@@ -593,18 +802,44 @@
       "The Silk Road"
      ],
      "answer": 1,
-     "explain": "The Rosetta Stone has the same message in three scripts, including Greek, which scholars could read. Champollion used it to read hieroglyphs in 1822."
+     "explain": "The Rosetta Stone has the same message in three scripts, including Greek, which scholars could read.",
+     "feedback": {
+      "0": "The pyramid is amazing, but it did not have the key to reading hieroglyphs.",
+      "2": "Roman coins are in Latin, not hieroglyphs.",
+      "3": "The Silk Road was a trade route, not a written clue."
+     }
     },
     {
      "q": "Why might historians change their minds about the past?",
      "choices": [
-      "They get bored",
-      "New evidence or new technology shows them something new",
       "The past changes",
+      "New evidence or new technology shows them something new",
+      "They pick whatever story they like",
       "They never change their minds"
      ],
      "answer": 1,
-     "explain": "The past does not change, but what we KNOW about it does when new evidence is found."
+     "explain": "The past does not change, but what we KNOW about it does when new evidence is found.",
+     "feedback": {
+      "0": "What happened can't change. What changes is what we know about it.",
+      "2": "Historians must follow the evidence, not just pick a story.",
+      "3": "They do! The Rosetta Stone and LiDAR are examples."
+     }
+    },
+    {
+     "q": "Think harder: a pharaoh's carving says he won a great battle. Why should a historian check other sources too?",
+     "choices": [
+      "Carvings are always wrong",
+      "One source shows only one point of view, and rulers liked to brag",
+      "Pharaohs could not write",
+      "Carvings are secondary sources"
+     ],
+     "answer": 1,
+     "explain": "Primary sources are valuable, but one person's view can be one-sided. Comparing sources gets closer to the truth.",
+     "feedback": {
+      "0": "Not always wrong! But one source alone can be one-sided.",
+      "2": "Pharaohs had scribes to write for them. The problem is point of view.",
+      "3": "A carving made at the time is a primary source."
+     }
     }
    ],
    "connections": {
@@ -634,7 +869,40 @@
      "desc": "Use the hieroglyph alphabet chart to spell your name like a scribe."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/history-detectives.svg"
+   "card": "assets/units/ancient-civilizations/cards/history-detectives.svg",
+   "quick_check": [
+    {
+     "q": "A Roman coin dug up from the ground is a...",
+     "choices": [
+      "Primary source",
+      "Secondary source"
+     ],
+     "answer": 0,
+     "explain": "It was made by Romans at the time, so it is a primary source.",
+     "feedback": {
+      "1": "A secondary source is made later by someone studying the past. This coin was made by Romans themselves."
+     }
+    },
+    {
+     "q": "Who digs up and studies objects from the past?",
+     "choices": [
+      "A historian",
+      "An archaeologist",
+      "A geographer"
+     ],
+     "answer": 1,
+     "explain": "Archaeologists dig up and study objects and places.",
+     "feedback": {
+      "0": "Historians mostly study written records like letters and laws.",
+      "2": "Geographers study land, water and climate."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Your own time capsule",
+    "text": "Choose five objects from your home that would teach someone in 3000 CE about your life. For each, write a museum label: what it is, and what it shows. Which of your objects are primary sources?"
+   },
+   "grownups": "This lesson is about how we know the past: primary vs. secondary sources and the experts who study them. Look at an old family photo together and ask: \"What does this tell us? What doesn't it tell us?\""
   },
   {
    "slug": "rivers-and-coasts",
@@ -647,7 +915,8 @@
    "learn": [
     {
      "title": "Four great river valleys",
-     "body": "Four of the earliest civilizations grew up in river valleys: Mesopotamia between the Tigris and Euphrates rivers, Egypt along the Nile, the Indus Valley along the Indus River, and ancient China along the Yellow River (Huang He). A river valley is the low land along a river."
+     "body": "Four of the earliest civilizations grew up in river valleys: Mesopotamia between the Tigris and Euphrates rivers, Egypt along the Nile, the Indus Valley along the Indus River, and ancient China along the Yellow River (Huang He). A river valley is the low land along a river.",
+     "visual": "<ul aria-label=\"Four early river valley civilizations\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Mesopotamia</b><span style=\"color:var(--muted,#536481)\">Tigris and Euphrates rivers · today's Iraq</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Egypt</b><span style=\"color:var(--muted,#536481)\">Nile River · today's Egypt</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Indus Valley</b><span style=\"color:var(--muted,#536481)\">Indus River · today's Pakistan and northwest India</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Ancient China</b><span style=\"color:var(--muted,#536481)\">Yellow River (Huang He) · today's China</span></li></ul>"
     },
     {
      "title": "Water, soil and a good climate",
@@ -678,7 +947,8 @@
     ],
     [
      "Silt",
-     "Fine, rich soil carried and dropped by a river."
+     "Fine, rich soil carried and dropped by a river.",
+     "silt"
     ],
     [
      "Coastline",
@@ -695,7 +965,26 @@
     "title": "History of the Nile River",
     "channel": "Bedtime History",
     "minutes": 6,
-    "notice": "Listen for two ways the Nile helped the Egyptians, and one way it could cause problems."
+    "notice": "Listen for two ways the Nile helped the Egyptians, and one way it could cause problems.",
+    "watch_for": [
+     "Listen for two ways the Nile helped the Egyptians.",
+     "Listen for one problem the Nile could cause.",
+     "Find out which way the Nile flows."
+    ],
+    "after": {
+     "q": "The Nile flows from south to north. On a map, that means it flows...",
+     "choices": [
+      "Up the map",
+      "Down the map",
+      "Left to right"
+     ],
+     "answer": 0,
+     "explain": "North is at the top of most maps, so the Nile flows \"up\" the map into the Mediterranean.",
+     "feedback": {
+      "1": "Down would be north to south. The Nile goes the other way.",
+      "2": "Left to right would be west to east."
+     }
+    }
    },
    "explore": {
     "heading": "Explore the map of the ancient world",
@@ -737,7 +1026,12 @@
       "Tiber"
      ],
      "answer": 1,
-     "explain": "Egypt grew along the Nile, the longest river in Africa."
+     "explain": "Egypt grew along the Nile, the longest river in Africa.",
+     "feedback": {
+      "0": "The Indus is in today's Pakistan and India.",
+      "2": "The Yellow River is in China.",
+      "3": "The Tiber flows through Rome."
+     }
     },
     {
      "q": "\"Mesopotamia\" means \"land between the rivers\". Which two rivers?",
@@ -748,29 +1042,44 @@
       "Yellow and Yangtze"
      ],
      "answer": 1,
-     "explain": "Mesopotamia was between the Tigris and Euphrates rivers, in what is now Iraq."
+     "explain": "Mesopotamia was between the Tigris and Euphrates rivers, in what is now Iraq.",
+     "feedback": {
+      "0": "The Nile and Niger are both in Africa.",
+      "2": "The Indus and Ganges are in South Asia.",
+      "3": "The Yellow and Yangtze are in China."
+     }
     },
     {
      "q": "Why was river flooding helpful for farmers?",
      "choices": [
-      "It washed away the crops",
+      "It washed away the weeds forever",
       "It left rich soil behind",
       "It made the land a desert",
-      "It scared away animals"
+      "It meant they never needed to water crops again"
      ],
      "answer": 1,
-     "explain": "Flood water carried silt, rich soil that made the land fertile."
+     "explain": "Flood water carried silt, rich soil that made the land fertile.",
+     "feedback": {
+      "0": "Weeds grow back. The real gift was the rich soil.",
+      "2": "Floods did the opposite: they made a green strip in the desert.",
+      "3": "Farmers still had to water crops between floods, using canals and the shaduf."
+     }
     },
     {
      "q": "Why was the Yellow River called \"China's Sorrow\"?",
      "choices": [
-      "It was very sad to look at",
+      "It was a sad colour",
       "Its floods could be terrible",
-      "It had no water",
-      "It was too small"
+      "It dried up every summer",
+      "It was too small to use"
      ],
      "answer": 1,
-     "explain": "Its floods sometimes destroyed whole villages and farms."
+     "explain": "Its floods sometimes destroyed whole villages and farms.",
+     "feedback": {
+      "0": "It is yellow from the soil it carries, but the sorrow came from its floods.",
+      "2": "The problem was too much water, not too little.",
+      "3": "It is one of the longest rivers in Asia."
+     }
     },
     {
      "q": "Greece and Rome grew up beside which sea?",
@@ -781,7 +1090,28 @@
       "Hudson Bay"
      ],
      "answer": 0,
-     "explain": "Both grew up near the Mediterranean Sea, which made trade and travel by ship easier."
+     "explain": "Both grew up near the Mediterranean Sea, which made trade by ship easier.",
+     "feedback": {
+      "1": "The Arctic Ocean is far to the north.",
+      "2": "The Caribbean is near the Americas.",
+      "3": "Hudson Bay is in Canada!"
+     }
+    },
+    {
+     "q": "Think harder: Greece had little flat farmland. How did the sea help Greeks get enough food?",
+     "choices": [
+      "They fished and traded by ship for grain",
+      "They drank sea water",
+      "The sea flooded and left silt",
+      "They did not need food"
+     ],
+     "answer": 0,
+     "explain": "Greeks fished and sailed to trade things like olive oil and pottery for grain.",
+     "feedback": {
+      "1": "Sea water is salty and makes you thirstier!",
+      "2": "Seas do not flood farmland and leave silt the way river floods do.",
+      "3": "Everyone needs food. The sea helped them get it."
+     }
     }
    ],
    "connections": {
@@ -818,7 +1148,42 @@
      "desc": "Legends and history from the birthplace of ancient China."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/rivers-and-coasts.svg"
+   "card": "assets/units/ancient-civilizations/cards/rivers-and-coasts.svg",
+   "quick_check": [
+    {
+     "q": "What did river floods leave behind that helped farmers?",
+     "choices": [
+      "Rich soil (silt)",
+      "Sand dunes",
+      "Ice"
+     ],
+     "answer": 0,
+     "explain": "Floods spread silt, rich soil that is great for crops.",
+     "feedback": {
+      "1": "Sand dunes are in the desert, away from the river.",
+      "2": "These rivers are in warm places. Floods left mud and soil, not ice."
+     }
+    },
+    {
+     "q": "Which civilization grew along the Nile?",
+     "choices": [
+      "Egypt",
+      "Mesopotamia",
+      "China"
+     ],
+     "answer": 0,
+     "explain": "Ancient Egypt grew along the Nile.",
+     "feedback": {
+      "1": "Mesopotamia was between the Tigris and Euphrates.",
+      "2": "Ancient China began along the Yellow River."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Pick your settlement",
+    "text": "Imagine you lead a group looking for a place to settle 5,000 years ago. Using the map, choose a spot. Give three reasons it is a good place and one danger you will have to plan for."
+   },
+   "grownups": "This lesson explains why early civilizations grew beside rivers and coasts. On a map of Alberta, look together for which towns are on rivers and talk about why."
   },
   {
    "slug": "latitude-and-longitude",
@@ -863,7 +1228,8 @@
     ],
     [
      "Prime meridian",
-     "The line of 0° longitude, through Greenwich, England."
+     "The line of 0° longitude, through Greenwich, England.",
+     "prime mer-ID-ee-un"
     ],
     [
      "Degree (°)",
@@ -881,7 +1247,26 @@
     "channel": "Peekaboo Kidz (The Dr. Binocs Show)",
     "minutes": 6,
     "notice": "Pause when the grid appears. Point to the equator and the prime meridian before the video names them.",
-    "note": "The video also talks about time zones. You do not need those for this lesson."
+    "note": "The video also talks about time zones. You do not need those for this lesson.",
+    "watch_for": [
+     "Point to the equator before the video names it.",
+     "Listen for what degrees (°) measure.",
+     "Notice which way latitude lines run."
+    ],
+    "after": {
+     "q": "A place at 0° latitude, 0° longitude is where...",
+     "choices": [
+      "The equator meets the prime meridian",
+      "The North Pole is",
+      "Canada is"
+     ],
+     "answer": 0,
+     "explain": "Both numbers are zero where the equator crosses the prime meridian, in the Atlantic Ocean off Africa.",
+     "feedback": {
+      "1": "The North Pole is at 90°N.",
+      "2": "Canada is far north and west of 0°, 0°."
+     }
+    }
    },
    "explore": {
     "heading": "Find the ancient cities",
@@ -950,7 +1335,12 @@
       "45°N"
      ],
      "answer": 1,
-     "explain": "The equator is 0° latitude. Everything else is measured north or south of it."
+     "explain": "The equator is 0° latitude.",
+     "feedback": {
+      "0": "90° is a pole, as far north or south as you can go.",
+      "2": "180° is a longitude, on the opposite side of the world from the prime meridian.",
+      "3": "45°N is halfway between the equator and the North Pole."
+     }
     },
     {
      "q": "Lines of longitude measure...",
@@ -961,7 +1351,12 @@
       "How hot it is"
      ],
      "answer": 1,
-     "explain": "Longitude measures how far east or west of the prime meridian a place is."
+     "explain": "Longitude measures how far east or west of the prime meridian a place is.",
+     "feedback": {
+      "0": "That is latitude.",
+      "2": "That is elevation.",
+      "3": "Temperature is not measured with longitude."
+     }
     },
     {
      "q": "Mohenjo-daro is at about 27°N, 68°E. Where is it?",
@@ -972,7 +1367,12 @@
       "At the North Pole"
      ],
      "answer": 1,
-     "explain": "N means north of the equator. E means east of the prime meridian."
+     "explain": "N means north of the equator. E means east of the prime meridian.",
+     "feedback": {
+      "0": "Check the letters: N means north and E means east.",
+      "2": "The equator is 0°. Mohenjo-daro is 27° north of it.",
+      "3": "The North Pole is 90°N. 27°N is much further south."
+     }
     },
     {
      "q": "A place with high elevation is...",
@@ -983,7 +1383,12 @@
       "On the equator"
      ],
      "answer": 1,
-     "explain": "Elevation is height above sea level. Mountains have high elevations."
+     "explain": "Elevation is height above sea level.",
+     "feedback": {
+      "0": "That would be a negative elevation, below sea level.",
+      "2": "Rivers are often in low valleys.",
+      "3": "The equator is about latitude, not height."
+     }
     },
     {
      "q": "When you write coordinates, which comes first?",
@@ -994,7 +1399,28 @@
       "It doesn't matter"
      ],
      "answer": 1,
-     "explain": "Latitude comes first, then longitude. Giza is about 30°N, 31°E."
+     "explain": "Latitude comes first, then longitude.",
+     "feedback": {
+      "0": "Longitude comes second.",
+      "2": "Elevation isn't part of the two-number address.",
+      "3": "It matters! Mixing them up sends you to the wrong place."
+     }
+    },
+    {
+     "q": "Think harder: Babylon is at about 33°N, 44°E. Athens is at about 38°N, 24°E. Which statement is true?",
+     "choices": [
+      "Athens is north and west of Babylon",
+      "Athens is south and east of Babylon",
+      "They are at the same place",
+      "Athens is south and west of Babylon"
+     ],
+     "answer": 0,
+     "explain": "38°N is further north than 33°N, and 24°E is less east (so further west) than 44°E.",
+     "feedback": {
+      "1": "Check again: a bigger N number is further north, and a smaller E number is further west.",
+      "2": "Their numbers are different, so they are in different places.",
+      "3": "38°N is bigger than 33°N, so Athens is further north."
+     }
     }
    ],
    "connections": {
@@ -1010,7 +1436,42 @@
      "desc": "A longer practice video: find places using latitude and longitude."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/latitude-and-longitude.svg"
+   "card": "assets/units/ancient-civilizations/cards/latitude-and-longitude.svg",
+   "quick_check": [
+    {
+     "q": "Latitude tells you how far a place is...",
+     "choices": [
+      "North or south of the equator",
+      "East or west of the prime meridian",
+      "Above sea level"
+     ],
+     "answer": 0,
+     "explain": "Latitude is north or south of the equator.",
+     "feedback": {
+      "1": "That is longitude.",
+      "2": "That is elevation."
+     }
+    },
+    {
+     "q": "The prime meridian is at...",
+     "choices": [
+      "0° longitude",
+      "0° latitude",
+      "90° latitude"
+     ],
+     "answer": 0,
+     "explain": "The prime meridian is 0° longitude, through Greenwich, England.",
+     "feedback": {
+      "1": "0° latitude is the equator.",
+      "2": "90° latitude is the North or South Pole."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Coordinates scavenger hunt",
+    "text": "Using an online map or atlas, find the latitude and longitude of your school, the Great Pyramid and the Great Wall of China. Which is furthest north? Which is furthest east?"
+   },
+   "grownups": "This lesson teaches latitude, longitude and elevation. Open a map app together and find your home's coordinates: which number is latitude, and which is longitude?"
   },
   {
    "slug": "environment-and-change",
@@ -1031,7 +1492,8 @@
     },
     {
      "title": "Adapt or move",
-     "body": "When the environment changes, people have two big choices. They can adapt, by building dikes, storing grain, digging wells or growing different crops. Or they can move somewhere new."
+     "body": "When the environment changes, people have two big choices. They can adapt, by building dikes, storing grain, digging wells or growing different crops. Or they can move somewhere new.",
+     "visual": "<div role=\"group\" aria-label=\"Two choices when the environment changes\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;font-size:.9rem;line-height:1.35\"><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"color:#0f766e\">Adapt</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Build dikes against floods</li><li>Store grain for bad years</li><li>Dig wells</li><li>Grow different crops</li></ul></div><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff)\"><b style=\"color:#b45309\">Move</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Leave for a place with better water or soil</li><li>Many experts think some people left the Sahara as it dried into desert, and settled along the Nile</li></ul></div></div>"
     },
     {
      "title": "People change the land too",
@@ -1054,11 +1516,13 @@
     ],
     [
      "Aqueduct",
-     "A channel or bridge built to carry water a long way."
+     "A channel or bridge built to carry water a long way.",
+     "AK-wuh-dukt"
     ],
     [
      "Infrastructure",
-     "Things a community builds to work well, like roads, bridges, water pipes and canals."
+     "Things a community builds to work well, like roads, bridges, water pipes and canals.",
+     "IN-fruh-struk-cher"
     ]
    ],
    "video": {
@@ -1068,7 +1532,26 @@
     "channel": "TED-Ed",
     "minutes": 6,
     "notice": "As you watch, decide: what would you have done when Vesuvius started to erupt?",
-    "note": "This animation shows the eruption and people in danger. Nothing graphic, but it is a serious story."
+    "note": "This animation shows the eruption and people in danger. Nothing graphic, but it is a serious story.",
+    "watch_for": [
+     "Notice the first warning signs before the eruption.",
+     "Count the choices people had: run, sail or hide.",
+     "Listen for how we know what happened at Pompeii."
+    ],
+    "after": {
+     "q": "How do we know so much about life in Pompeii?",
+     "choices": [
+      "The ash preserved the town",
+      "People wrote about it on the internet",
+      "It was never buried"
+     ],
+     "answer": 0,
+     "explain": "The ash covered and protected buildings, paintings and objects for almost 2,000 years.",
+     "feedback": {
+      "1": "There was no internet in 79 CE!",
+      "2": "It was buried, and that is why so much survived."
+     }
+    }
    },
    "examples": [
     {
@@ -1100,7 +1583,12 @@
       "A sandstorm"
      ],
      "answer": 1,
-     "explain": "Mount Vesuvius erupted and buried Pompeii in ash and rock."
+     "explain": "Mount Vesuvius erupted and buried Pompeii in ash and rock.",
+     "feedback": {
+      "0": "Pompeii was buried by a volcano, not water.",
+      "2": "Pompeii is in Italy, and it was a volcano.",
+      "3": "Sandstorms happen in deserts. Pompeii was covered in volcanic ash."
+     }
     },
     {
      "q": "What did Roman aqueducts do?",
@@ -1108,21 +1596,31 @@
       "Carried water to cities",
       "Kept out enemies",
       "Stored grain",
-      "Carried letters"
+      "Carried messages"
      ],
      "answer": 0,
-     "explain": "Aqueducts carried fresh water from springs in the hills to towns and cities."
+     "explain": "Aqueducts carried fresh water from springs to cities.",
+     "feedback": {
+      "1": "That is what city walls did.",
+      "2": "Grain was kept in granaries.",
+      "3": "Messages went by messenger along roads."
+     }
     },
     {
      "q": "How did aqueducts move water without pumps?",
      "choices": [
-      "With magic",
+      "Steam engines",
       "Gravity, using a gentle downhill slope",
       "Horses pulled it",
       "The wind blew it"
      ],
      "answer": 1,
-     "explain": "The channel sloped down very gently from the spring to the city, so the water flowed by gravity."
+     "explain": "The channel sloped down gently, so the water flowed by gravity.",
+     "feedback": {
+      "0": "Steam engines came much later, in the 1700s.",
+      "2": "Horses can't pull flowing water. Gravity did it.",
+      "3": "Wind can't push water through a long channel."
+     }
     },
     {
      "q": "Which is an example of people ADAPTING to a drought?",
@@ -1130,10 +1628,15 @@
       "Storing grain in good years",
       "Ignoring it",
       "Building more fountains",
-      "Planting more thirsty crops"
+      "Planting crops that need lots of water"
      ],
      "answer": 0,
-     "explain": "Storing grain to use when crops fail is one way people adapted."
+     "explain": "Storing grain for hard times is adapting.",
+     "feedback": {
+      "1": "Ignoring a drought would make people go hungry.",
+      "2": "Fountains use more water, not less.",
+      "3": "Thirsty crops would make things worse in a drought."
+     }
     },
     {
      "q": "What do many historians think helped end the big Indus Valley cities?",
@@ -1141,10 +1644,31 @@
       "A volcano",
       "Rivers changing course and a drier climate",
       "The Roman army",
-      "Too much snow"
+      "An ice age"
      ],
      "answer": 1,
-     "explain": "Many think changing rivers and a drier climate played a big part, though historians are still debating it."
+     "explain": "Many think changing rivers and a drier climate played a big part, though it is still debated.",
+     "feedback": {
+      "0": "There were no volcanoes near the Indus cities.",
+      "2": "Rome was far away and came much later.",
+      "3": "The last ice age ended thousands of years before the Indus cities."
+     }
+    },
+    {
+     "q": "Think harder: is building an aqueduct an example of the environment changing people, or people changing the environment?",
+     "choices": [
+      "People changing the environment",
+      "The environment changing people",
+      "Neither",
+      "Both at exactly the same time"
+     ],
+     "answer": 0,
+     "explain": "Romans built aqueducts to change where water went, to meet their needs.",
+     "feedback": {
+      "1": "An eruption is the environment changing people. An aqueduct is people changing the land.",
+      "2": "Moving water across the land is a big change to the environment.",
+      "3": "The main idea is that people changed the land to get water."
+     }
     }
    ],
    "connections": {
@@ -1174,7 +1698,52 @@
      "desc": "Where all that aqueduct water went: the Roman baths."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/environment-and-change.svg"
+   "card": "assets/units/ancient-civilizations/cards/environment-and-change.svg",
+   "quick_check": [
+    {
+     "q": "What can people do when their environment changes?",
+     "choices": [
+      "Adapt or move",
+      "Nothing at all",
+      "Stop the weather"
+     ],
+     "answer": 0,
+     "explain": "People can adapt (change how they live) or move.",
+     "feedback": {
+      "1": "People almost always do something: they adapt or move.",
+      "2": "People can't stop the weather, but they can prepare for it."
+     }
+    },
+    {
+     "q": "How did Roman aqueducts carry water?",
+     "choices": [
+      "Gravity and a gentle downhill slope",
+      "Electric pumps",
+      "Buckets carried by people"
+     ],
+     "answer": 0,
+     "explain": "Aqueducts sloped gently down, so gravity moved the water.",
+     "feedback": {
+      "1": "There was no electricity 2,000 years ago.",
+      "2": "That would take far too many people. Gravity did the work."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Design for your environment",
+    "text": "Pick a natural event that happens in Alberta (flood, drought, wildfire or blizzard). Design one way your town could adapt to it. Draw it and explain how it works."
+   },
+   "grownups": "This lesson is about how natural events made ancient people adapt or move, and how people changed the land (like Roman aqueducts). Talk about how your family prepares for floods, fires or storms.",
+   "explore": {
+    "heading": "Bring water to the city",
+    "text": "Build a Roman aqueduct that keeps water flowing downhill, then see how people adapted to deserts, floods and droughts.",
+    "type": "interactive",
+    "name": "environment-lab",
+    "title": "Aqueduct and adaptation lab",
+    "height": 580,
+    "description": "Drag the arches to keep a gentle slope. Then switch to the adapt tab to match problems with ancient solutions.",
+    "query": "mode=aqueduct"
+   }
   },
   {
    "slug": "farms-to-cities",
@@ -1187,7 +1756,8 @@
    "learn": [
     {
      "title": "Better ways to farm",
-     "body": "Ancient farmers invented clever ways to grow more food with less work. Irrigation means bringing water to fields with canals and ditches. A shaduf is a bucket on a long pole that makes lifting water easy. Oxen pulling a plough could break up the soil much faster than people with hand tools."
+     "body": "Ancient farmers invented clever ways to grow more food with less work. Irrigation means bringing water to fields with canals and ditches. A shaduf is a bucket on a long pole that makes lifting water easy. Oxen pulling a plough could break up the soil much faster than people with hand tools.",
+     "visual": "<ul aria-label=\"Three ancient farming inventions\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Irrigation</b><span style=\"color:var(--muted,#536481)\">Canals and ditches carry river water to fields</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Shaduf</b><span style=\"color:var(--muted,#536481)\">A bucket on a long pole lifts water up the bank</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Ox-drawn plough</b><span style=\"color:var(--muted,#536481)\">Breaks up soil much faster than hand tools</span></li></ul>"
     },
     {
      "title": "A surplus",
@@ -1218,7 +1788,8 @@
     ],
     [
      "Specialization",
-     "When people focus on one kind of job."
+     "When people focus on one kind of job.",
+     "spesh-ul-eye-ZAY-shun"
     ],
     [
      "Urban",
@@ -1235,7 +1806,26 @@
     "title": "How Rome Fed a Million People",
     "channel": "PBS (Life in Ancient Times with Darius Arya)",
     "minutes": 10,
-    "notice": "Count how many different jobs it took to get bread to a Roman family's table."
+    "notice": "Count how many different jobs it took to get bread to a Roman family's table.",
+    "watch_for": [
+     "Count how many different jobs it took to make bread.",
+     "Notice where Rome's grain came from.",
+     "Listen for one tool or machine they used."
+    ],
+    "after": {
+     "q": "Rome got lots of its grain from Egypt. Why couldn't Rome grow it all nearby?",
+     "choices": [
+      "The city was too big to feed from nearby farms",
+      "Romans didn't eat bread",
+      "It was against the law to farm"
+     ],
+     "answer": 0,
+     "explain": "About a million people needed far more grain than nearby farms could grow, so it was shipped from places like Egypt.",
+     "feedback": {
+      "1": "Bread was Rome's most important food.",
+      "2": "Romans did farm, but not enough for a city that big."
+     }
+    }
    },
    "explore": {
     "heading": "Grow a village into a town",
@@ -1268,7 +1858,12 @@
       "A type of tax"
      ],
      "answer": 1,
-     "explain": "A surplus is extra: more than people need right away."
+     "explain": "A surplus is extra: more than people need right away.",
+     "feedback": {
+      "0": "That is a shortage, the opposite of a surplus.",
+      "2": "A plough is a tool. It helped make a surplus.",
+      "3": "Taxes were often PAID from the surplus, but a surplus means extra."
+     }
     },
     {
      "q": "Which invention helped lift water from a river to the fields?",
@@ -1279,18 +1874,28 @@
       "The pyramid"
      ],
      "answer": 0,
-     "explain": "The shaduf is a bucket on a pole, balanced by a weight, used to lift water."
+     "explain": "The shaduf is a bucket on a pole, balanced by a weight.",
+     "feedback": {
+      "1": "Chariots were for war and travel.",
+      "2": "Coins were for buying things.",
+      "3": "Pyramids were tombs."
+     }
     },
     {
      "q": "How did oxen help farmers?",
      "choices": [
       "They pulled ploughs, so farmers could work more land",
-      "They wrote records",
+      "They lifted water with a shaduf",
       "They guarded the city",
-      "They sold the crops"
+      "They kept records"
      ],
      "answer": 0,
-     "explain": "Animals like oxen pulled ploughs and carts, which meant less work for people and bigger harvests."
+     "explain": "Oxen pulled ploughs and carts, so fewer people could farm more land.",
+     "feedback": {
+      "1": "People worked the shaduf by hand.",
+      "2": "Soldiers guarded the city.",
+      "3": "Scribes kept records."
+     }
     },
     {
      "q": "Why did a food surplus help cities grow?",
@@ -1301,7 +1906,12 @@
       "There were fewer people"
      ],
      "answer": 1,
-     "explain": "With extra food, some people could become specialists like potters, builders and scribes, and towns grew."
+     "explain": "With extra food, some people could become specialists, and towns grew.",
+     "feedback": {
+      "0": "A surplus meant NOT everyone had to farm.",
+      "2": "People traded MORE, swapping goods for food.",
+      "3": "More food meant more people, not fewer."
+     }
     },
     {
      "q": "Which of these is a specialized job in an ancient city?",
@@ -1312,7 +1922,28 @@
       "None of these"
      ],
      "answer": 0,
-     "explain": "A metalworker spends their time making metal tools and objects, a specialized job."
+     "explain": "A metalworker spends their time making metal tools, a specialized job.",
+     "feedback": {
+      "1": "Hunter-gatherers moved around and did many jobs. They did not live in cities.",
+      "2": "If everyone grows their own food, nobody specializes.",
+      "3": "One of these IS a specialized job."
+     }
+    },
+    {
+     "q": "Think harder: put these in order. A) cities grow B) irrigation is invented C) people take special jobs D) a food surplus",
+     "choices": [
+      "B, D, C, A",
+      "A, B, C, D",
+      "D, B, A, C",
+      "C, A, D, B"
+     ],
+     "answer": 0,
+     "explain": "Better farming (B) makes extra food (D), which lets people take special jobs (C), and cities grow (A).",
+     "feedback": {
+      "1": "Cities came last, after the surplus and special jobs.",
+      "2": "The surplus came after the farming invention, not before.",
+      "3": "Special jobs need a surplus first."
+     }
     }
    ],
    "connections": {
@@ -1335,7 +1966,42 @@
      "desc": "How early cities were planned and what life was like inside them."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/farms-to-cities.svg"
+   "card": "assets/units/ancient-civilizations/cards/farms-to-cities.svg",
+   "quick_check": [
+    {
+     "q": "Extra food that people don't need right away is called a...",
+     "choices": [
+      "Surplus",
+      "Shortage",
+      "Plough"
+     ],
+     "answer": 0,
+     "explain": "A surplus is extra.",
+     "feedback": {
+      "1": "A shortage is not enough. A surplus is the opposite.",
+      "2": "A plough is a farming tool."
+     }
+    },
+    {
+     "q": "Why could some people become potters or scribes?",
+     "choices": [
+      "Farmers grew enough food for them too",
+      "They didn't need to eat",
+      "Farming was against the law"
+     ],
+     "answer": 0,
+     "explain": "A food surplus freed some people to do other jobs.",
+     "feedback": {
+      "1": "Everyone needs to eat! Someone had to grow their food.",
+      "2": "Farming was the most common job."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Job web",
+    "text": "Draw a web showing how a farmer, a potter, a scribe and a trader in an ancient city all depend on each other. Then make the same web for four jobs in your community."
+   },
+   "grownups": "This lesson shows how better farming (irrigation, ox-drawn ploughs) led to extra food, special jobs and cities. At the grocery store, ask: \"Who grew this? Who moved it here? Who sold it?\""
   },
   {
    "slug": "markets-money-and-taxes",
@@ -1352,7 +2018,8 @@
     },
     {
      "title": "The first money",
-     "body": "People started using things everyone wanted as money. In Mesopotamia, people paid with measured amounts of barley and silver, weighed on scales. In China and later in West Africa, small shells called cowries were used as money. The first coins were made in Lydia (in today's Turkey) about 600 BCE. Each was stamped to show its value."
+     "body": "People started using things everyone wanted as money. In Mesopotamia, people paid with measured amounts of barley and silver, weighed on scales. In China and later in West Africa, small shells called cowries were used as money. The first coins were made in Lydia (in today's Turkey) about 600 BCE. Each was stamped to show its value.",
+     "visual": "<ol aria-label=\"How money developed\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 1</b>Barter: swap one thing for another</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 2</b>Barley and silver weighed on scales (Mesopotamia)</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 3</b>Cowrie shells (China, later West Africa)</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 4</b>Stamped coins (Lydia, about 600 BCE)</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 5</b>Bills, coins and cards today</li></ol>"
     },
     {
      "title": "Early banks",
@@ -1360,7 +2027,8 @@
     },
     {
      "title": "Taxes",
-     "body": "Taxes are money or goods that people must give to the government. Taxation began in ancient civilizations. In Egypt, officials took part of each farmer's harvest as tax. Some people paid with work instead, helping build canals or monuments. Taxes paid for soldiers, roads, canals, temples and storing grain in case of famine. Today, taxes pay for things like schools, hospitals and roads."
+     "body": "Taxes are money or goods that people must give to the government. Taxation began in ancient civilizations. In Egypt, officials took part of each farmer's harvest as tax. Some people paid with work instead, helping build canals or monuments. Taxes paid for soldiers, roads, canals, temples and storing grain in case of famine. Today, taxes pay for things like schools, hospitals and roads.",
+     "visual": "<ol aria-label=\"Where taxes go\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#0f766e\">STEP 1</b>People pay taxes in grain, money or work</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#0f766e\">STEP 2</b>The government collects them</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#0f766e\">STEP 3</b>Taxes pay for soldiers, roads, canals, temples and stored grain</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#0f766e\">STEP 4</b>Everyone uses the roads and is fed in a famine</li></ol>"
     }
    ],
    "vocab": [
@@ -1396,7 +2064,26 @@
     "channel": "Peekaboo Kidz (The Dr. Binocs Show)",
     "minutes": 6,
     "notice": "Listen for the problem with barter and what people used before coins.",
-    "note": "This video tells the story of money right up to paper money and cards. For this lesson, focus on the first part."
+    "note": "This video tells the story of money right up to paper money and cards. For this lesson, focus on the first part.",
+    "watch_for": [
+     "Listen for the big problem with barter.",
+     "Notice two things people used as money before coins.",
+     "Find out where paper money began."
+    ],
+    "after": {
+     "q": "What was the problem with barter?",
+     "choices": [
+      "You need someone who wants what you have and has what you want",
+      "Barter was too fast",
+      "There was too much money"
+     ],
+     "answer": 0,
+     "explain": "Both people must want each other's goods at the same time. That doesn't happen often!",
+     "feedback": {
+      "1": "Barter was usually slow, not fast.",
+      "2": "With barter, there is no money at all."
+     }
+    }
    },
    "explore": {
     "heading": "Play market day",
@@ -1442,7 +2129,12 @@
       "A bank loan"
      ],
      "answer": 1,
-     "explain": "Barter is trading one thing for another without money."
+     "explain": "Barter is trading one thing for another without money.",
+     "feedback": {
+      "0": "Coins are money. Barter means no money at all.",
+      "2": "A tax goes to the government. Barter is a swap.",
+      "3": "A loan is borrowing. Barter is swapping."
+     }
     },
     {
      "q": "Where were the first coins made, about 600 BCE?",
@@ -1453,18 +2145,28 @@
       "The Indus Valley"
      ],
      "answer": 0,
-     "explain": "The first coins were made in Lydia, in what is now western Turkey."
+     "explain": "The first coins were made in Lydia.",
+     "feedback": {
+      "1": "Canada came thousands of years later.",
+      "2": "Egyptians used grain and metal by weight, but coins started in Lydia.",
+      "3": "The Indus Valley used standard weights, but not coins."
+     }
     },
     {
-     "q": "In Mesopotamia, what did temples do with grain and silver that was like a bank?",
+     "q": "In Mesopotamia, what did temples do that was like a bank?",
      "choices": [
-      "Threw it away",
-      "Stored it safely and lent it out",
-      "Burned it",
-      "Gave it all to the army"
+      "Sold toys",
+      "Stored grain and silver safely and lent it out",
+      "Printed paper money",
+      "Collected the garbage"
      ],
      "answer": 1,
-     "explain": "Temples stored valuables and made loans, which is what banks do."
+     "explain": "Storing valuables and making loans is what banks do.",
+     "feedback": {
+      "0": "Temples were religious centres, not toy shops.",
+      "2": "Paper money came much later, in China.",
+      "3": "That isn't banking."
+     }
     },
     {
      "q": "What did taxes pay for in ancient Egypt?",
@@ -1472,10 +2174,15 @@
       "Video games",
       "Soldiers, canals, temples and stored grain",
       "Nothing",
-      "Only the pharaoh's toys"
+      "Only the pharaoh's parties"
      ],
      "answer": 1,
-     "explain": "Taxes paid for the army, building projects, temples and grain stores for hard times."
+     "explain": "Taxes paid for the army, building projects, temples and grain for hard times.",
+     "feedback": {
+      "0": "Video games are modern!",
+      "2": "Taxes paid for many things that kept Egypt running.",
+      "3": "Pharaohs lived well, but taxes also paid for things everyone needed."
+     }
     },
     {
      "q": "Which is a way people today are like ancient people?",
@@ -1486,7 +2193,28 @@
       "We have no government"
      ],
      "answer": 0,
-     "explain": "Markets, money, banks and taxes all began in ancient civilizations, and we still use them."
+     "explain": "Markets, money, banks and taxes all began in ancient civilizations.",
+     "feedback": {
+      "1": "We trade all the time, at stores and online.",
+      "2": "Today we pay taxes with money.",
+      "3": "Canada has city, provincial and federal governments."
+     }
+    },
+    {
+     "q": "Think harder: why is a coin easier to use than barter?",
+     "choices": [
+      "Everyone accepts it, so you don't need to find someone who wants your exact goods",
+      "Coins are heavier",
+      "Coins grow on trees",
+      "Barter is against the law"
+     ],
+     "answer": 0,
+     "explain": "With barter, you need someone who wants what you have AND has what you want. Coins solve that.",
+     "feedback": {
+      "1": "Being heavy isn't helpful! The big advantage is that everyone accepts coins.",
+      "2": "Coins are made from metal by people.",
+      "3": "Barter is not against the law. It's just harder."
+     }
     }
    ],
    "connections": {
@@ -1509,7 +2237,42 @@
      "desc": "Explore the history of money and how money works in Canada."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/markets-money-and-taxes.svg"
+   "card": "assets/units/ancient-civilizations/cards/markets-money-and-taxes.svg",
+   "quick_check": [
+    {
+     "q": "Trading a pot for some fish, with no money, is called...",
+     "choices": [
+      "Barter",
+      "Taxes",
+      "Banking"
+     ],
+     "answer": 0,
+     "explain": "Barter is trading goods without money.",
+     "feedback": {
+      "1": "Taxes are what people pay to the government.",
+      "2": "Banking is storing and lending money."
+     }
+    },
+    {
+     "q": "Where were the first coins made, about 600 BCE?",
+     "choices": [
+      "Lydia",
+      "Canada",
+      "Rome"
+     ],
+     "answer": 0,
+     "explain": "The first coins were made in Lydia, in today's Turkey.",
+     "feedback": {
+      "1": "Canada didn't exist yet, and it is far from where coins began.",
+      "2": "Rome used coins later, but Lydia came first."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Classroom market",
+    "text": "Plan a one-day classroom market. First try barter with five pretend goods. Then invent your own coin: draw both sides and decide what it is worth. Write which day was easier and why."
+   },
+   "grownups": "This lesson covers barter, the first money, early banks and taxes. Look at a coin together and ask what the pictures and numbers tell you, just like the first Lydian coins."
   },
   {
    "slug": "trade-routes",
@@ -1522,7 +2285,8 @@
    "learn": [
     {
      "title": "Why trade far away?",
-     "body": "Different places have different things. China had silk, West Africa had gold, the Sahara had salt and India had spices. Trading over long distances meant people could get things they could not make or grow at home."
+     "body": "Different places have different things. China had silk, West Africa had gold, the Sahara had salt and India had spices. Trading over long distances meant people could get things they could not make or grow at home.",
+     "visual": "<ul aria-label=\"What different places had to trade\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">China</b><span style=\"color:var(--muted,#536481)\">Silk</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">West Africa</b><span style=\"color:var(--muted,#536481)\">Gold</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">The Sahara</b><span style=\"color:var(--muted,#536481)\">Salt</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">India</b><span style=\"color:var(--muted,#536481)\">Spices</span></li></ul>"
     },
     {
      "title": "The Silk Road",
@@ -1538,7 +2302,8 @@
     },
     {
      "title": "Ideas travelled too",
-     "body": "Traders carried more than goods. Religions and beliefs spread: Buddhism travelled along the Silk Road into China, and Islam spread across the Sahara into West Africa. Inventions like paper-making and, much later, gunpowder spread from China. Knowledge about medicine was shared too. Sadly, diseases also travelled along trade routes."
+     "body": "Traders carried more than goods. Religions and beliefs spread: Buddhism travelled along the Silk Road into China, and Islam spread across the Sahara into West Africa. Inventions like paper-making and, much later, gunpowder spread from China. Knowledge about medicine was shared too. Sadly, diseases also travelled along trade routes.",
+     "visual": "<ul aria-label=\"What travelled along trade routes besides goods\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Beliefs</b><span style=\"color:var(--muted,#536481)\">Buddhism into China; Islam across the Sahara</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Inventions</b><span style=\"color:var(--muted,#536481)\">Paper-making, and much later gunpowder, spread from China</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Knowledge</b><span style=\"color:var(--muted,#536481)\">Ideas about medicine were shared</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Diseases</b><span style=\"color:var(--muted,#536481)\">Sadly, sickness travelled with traders too</span></li></ul>"
     }
    ],
    "vocab": [
@@ -1548,7 +2313,8 @@
     ],
     [
      "Caravan",
-     "A group of traders travelling together, often with camels."
+     "A group of traders travelling together, often with camels.",
+     "KAIR-uh-van"
     ],
     [
      "Network",
@@ -1569,7 +2335,26 @@
     "title": "The Silk Road: Connecting the ancient world through trade",
     "channel": "TED-Ed",
     "minutes": 5,
-    "notice": "Listen for one thing that travelled west, one that travelled east, and one idea that spread."
+    "notice": "Listen for one thing that travelled west, one that travelled east, and one idea that spread.",
+    "watch_for": [
+     "Find one thing that travelled west.",
+     "Find one thing that travelled east.",
+     "Listen for one idea or religion that spread."
+    ],
+    "after": {
+     "q": "Did most Silk Road traders travel the whole way from China to the Mediterranean?",
+     "choices": [
+      "No, most went part of the way and passed goods on",
+      "Yes, every trader went the whole way",
+      "Nobody travelled on it"
+     ],
+     "answer": 0,
+     "explain": "Goods were traded many times along the way, like a relay.",
+     "feedback": {
+      "1": "The full trip was about 6,400 km. Most traders did only a part.",
+      "2": "Thousands of traders used it over hundreds of years."
+     }
+    }
    },
    "explore": {
     "heading": "Travel the trade routes",
@@ -1594,7 +2379,7 @@
    ],
    "practice": [
     {
-     "q": "What was the main good that gave the Silk Road its name?",
+     "q": "What gave the Silk Road its name?",
      "choices": [
       "Salt",
       "Silk from China",
@@ -1602,18 +2387,28 @@
       "Olive oil"
      ],
      "answer": 1,
-     "explain": "Chinese silk was so valuable in the west that the routes were later named after it."
+     "explain": "Chinese silk was so valuable in the west that the routes were later named after it.",
+     "feedback": {
+      "0": "Salt was key on the Sahara routes.",
+      "2": "Mali's gold crossed the Sahara.",
+      "3": "Olive oil was traded around the Mediterranean."
+     }
     },
     {
      "q": "What two goods were most important on the trans-Saharan routes?",
      "choices": [
-      "Silk and tea",
+      "Silk and paper",
       "Gold and salt",
       "Horses and glass",
       "Coffee and sugar"
      ],
      "answer": 1,
-     "explain": "Gold went north and salt went south across the Sahara."
+     "explain": "Gold went north and salt went south.",
+     "feedback": {
+      "0": "Silk and paper travelled on the Silk Road.",
+      "2": "Horses and glass went east on the Silk Road.",
+      "3": "Coffee and sugar trade came much later."
+     }
     },
     {
      "q": "Which empire built the Royal Road?",
@@ -1624,7 +2419,12 @@
       "Egypt"
      ],
      "answer": 1,
-     "explain": "The Persian Empire built the Royal Road, improved by King Darius I."
+     "explain": "The Persian Empire built it, improved by King Darius I.",
+     "feedback": {
+      "0": "Romans built many roads, but the Royal Road was Persian.",
+      "2": "China's routes became part of the Silk Road.",
+      "3": "Egypt used the Nile as its main road."
+     }
     },
     {
      "q": "Which animals carried goods across the Sahara?",
@@ -1635,7 +2435,12 @@
       "Llamas"
      ],
      "answer": 1,
-     "explain": "Camels can go a long time without water, perfect for the desert."
+     "explain": "Camels can go a long time without water.",
+     "feedback": {
+      "0": "Elephants need lots of water and food.",
+      "2": "Horses need much more water than camels.",
+      "3": "Llamas live in South America."
+     }
     },
     {
      "q": "Which of these spread along trade routes?",
@@ -1646,7 +2451,28 @@
       "All of these"
      ],
      "answer": 3,
-     "explain": "Trade routes spread goods, ideas, religions, inventions and also diseases."
+     "explain": "Trade routes spread goods, ideas, religions, inventions and also diseases.",
+     "feedback": {
+      "0": "Yes, but other things spread too.",
+      "1": "Yes, sadly, but other things spread too.",
+      "2": "Yes, and more besides."
+     }
+    },
+    {
+     "q": "Think harder: why was salt worth so much in West Africa?",
+     "choices": [
+      "People need salt to stay healthy and to keep food from spoiling, and there was little nearby",
+      "It tasted like gold",
+      "It was used to build houses everywhere",
+      "Nobody wanted it"
+     ],
+     "answer": 0,
+     "explain": "Salt is needed for health and for preserving food, and it was scarce there.",
+     "feedback": {
+      "1": "Salt is valuable because people need it, not because of its taste.",
+      "2": "Some desert buildings used salt blocks, but the real value was food and health.",
+      "3": "People wanted it so much they traded gold for it."
+     }
     }
    ],
    "connections": {
@@ -1676,7 +2502,42 @@
      "desc": "How trade made Mali one of the richest empires in the world."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/trade-routes.svg"
+   "card": "assets/units/ancient-civilizations/cards/trade-routes.svg",
+   "quick_check": [
+    {
+     "q": "What went north across the Sahara?",
+     "choices": [
+      "Gold",
+      "Salt",
+      "Silk"
+     ],
+     "answer": 0,
+     "explain": "West African gold went north. Salt went south.",
+     "feedback": {
+      "1": "Salt went south, from desert mines to West Africa.",
+      "2": "Silk travelled on the Silk Road, far to the east."
+     }
+    },
+    {
+     "q": "Besides goods, what else travelled along trade routes?",
+     "choices": [
+      "Ideas and religions",
+      "Nothing else",
+      "Only animals"
+     ],
+     "answer": 0,
+     "explain": "Ideas, religions, inventions and even diseases travelled.",
+     "feedback": {
+      "1": "Much more than goods travelled!",
+      "2": "Animals carried things, but ideas travelled too."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Plan a caravan",
+    "text": "You are leading a caravan from Sijilmasa to Timbuktu. Make a packing list, plan your stops, and write a journal entry for one day in the desert. What will you trade, and for what?"
+   },
+   "grownups": "This lesson follows the Silk Road, Royal Road and trans-Saharan routes, and how goods and ideas spread. Read the labels on items at home together: where did they come from?"
   },
   {
    "slug": "rulers-and-power",
@@ -1697,17 +2558,20 @@
     },
     {
      "title": "Born to rule, or taking power",
-     "body": "Most rulers got power through heredity: being born into the ruling family. Others used force. Qin Shi Huang conquered the other kingdoms of China and became its first emperor in 221 BCE. He ruled with very strict laws, but he also made coins, writing and measurements the same everywhere."
+     "body": "Most rulers got power through heredity: being born into the ruling family. Others used force. Qin Shi Huang conquered the other kingdoms of China and became its first emperor in 221 BCE. He ruled with very strict laws, but he also made coins, writing and measurements the same everywhere.",
+     "visual": "<ul aria-label=\"Ways ancient rulers got power\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Heredity</b><span style=\"color:var(--muted,#536481)\">Born into the ruling family, like most pharaohs and kings</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Force</b><span style=\"color:var(--muted,#536481)\">Conquering others, like Qin Shi Huang in 221 BCE</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #b45309;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Chosen by the gods</b><span style=\"color:var(--muted,#536481)\">Rulers said the gods picked them, like the Mandate of Heaven</span></li></ul>"
     },
     {
      "title": "Why did people follow?",
-     "body": "People followed rulers for different reasons. Tradition: it had always been that way. Stability: a strong ruler could keep order, protect people and organize food. Fear: rulers had armies and harsh punishments."
+     "body": "People followed rulers for different reasons. Tradition: it had always been that way. Stability: a strong ruler could keep order, protect people and organize food. Fear: rulers had armies and harsh punishments.",
+     "visual": "<ul aria-label=\"Why people followed rulers\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Tradition</b><span style=\"color:var(--muted,#536481)\">It had always been that way</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Stability</b><span style=\"color:var(--muted,#536481)\">A strong ruler kept order and organized food</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Fear</b><span style=\"color:var(--muted,#536481)\">Rulers had armies and harsh punishments</span></li></ul>"
     }
    ],
    "vocab": [
     [
      "Authoritarian",
-     "A government where one person or a small group holds the power."
+     "A government where one person or a small group holds the power.",
+     "aw-thor-ih-TAIR-ee-un"
     ],
     [
      "Monarchy",
@@ -1723,7 +2587,8 @@
     ],
     [
      "Mandate of Heaven",
-     "The ancient Chinese belief that heaven gives a good ruler the right to rule."
+     "The ancient Chinese belief that heaven gives a good ruler the right to rule.",
+     "MAN-date of heaven"
     ],
     [
      "Dynasty",
@@ -1737,7 +2602,26 @@
     "channel": "NBC News Learn",
     "minutes": 3,
     "notice": "Listen for two ways the First Emperor used power, one helpful and one harsh.",
-    "note": "This video says BC. That is an older name for BCE. Qin Shi Huang is also called Shi Huangdi."
+    "note": "This video says BC. That is an older name for BCE. Qin Shi Huang is also called Shi Huangdi.",
+    "watch_for": [
+     "Listen for how Qin Shi Huang united China.",
+     "Find two things he made the same everywhere.",
+     "Notice one harsh thing he did."
+    ],
+    "after": {
+     "q": "Qin Shi Huang made coins, writing and measurements the same everywhere. Why would that help?",
+     "choices": [
+      "People everywhere could trade and understand each other more easily",
+      "It made life harder",
+      "It stopped all trade"
+     ],
+     "answer": 0,
+     "explain": "Standard coins, writing and measures made trade and government easier across the whole empire.",
+     "feedback": {
+      "1": "It actually made many things easier.",
+      "2": "It helped trade grow."
+     }
+    }
    },
    "explore": {
     "heading": "How did rulers get and keep power?",
@@ -1766,44 +2650,64 @@
      "choices": [
       "Everyone votes on every law",
       "One ruler or a small group has the power",
-      "There are no laws",
-      "Children make the rules"
+      "There are no laws at all",
+      "The courts choose the ruler by vote"
      ],
      "answer": 1,
-     "explain": "Authoritarian means power is held by one person or a small group."
+     "explain": "Authoritarian means power is held by one person or a small group.",
+     "feedback": {
+      "0": "That is direct democracy, like ancient Athens.",
+      "2": "Authoritarian rulers made many laws.",
+      "3": "Ordinary people and courts did not choose the ruler."
+     }
     },
     {
      "q": "What was the Mandate of Heaven?",
      "choices": [
       "A Chinese belief that heaven gives a good ruler the right to rule",
-      "A Roman law",
+      "A Roman law about taxes",
       "An Egyptian pyramid",
-      "A kind of coin"
+      "A Persian road"
      ],
      "answer": 0,
-     "explain": "The Mandate of Heaven was the belief that heaven chose good rulers and could take away their right to rule."
+     "explain": "Heaven chose good rulers and could take away their right to rule.",
+     "feedback": {
+      "1": "It was Chinese, and it was about the right to rule.",
+      "2": "Pyramids were tombs, not beliefs about ruling.",
+      "3": "That was the Royal Road."
+     }
     },
     {
      "q": "Egyptians believed the pharaoh was...",
      "choices": [
-      "A farmer",
+      "An ordinary farmer",
       "A living god",
       "Elected by citizens",
       "A foreign trader"
      ],
      "answer": 1,
-     "explain": "Egyptians believed the pharaoh was a god on Earth."
+     "explain": "Egyptians believed the pharaoh was a god on Earth.",
+     "feedback": {
+      "0": "Farmers were near the bottom of the pyramid.",
+      "2": "Egypt had no elections.",
+      "3": "Pharaohs came from Egypt's ruling families."
+     }
     },
     {
      "q": "How did Qin Shi Huang become China's first emperor?",
      "choices": [
       "He won an election",
       "He conquered the other kingdoms",
-      "He was chosen by Rome",
-      "He bought it"
+      "Rome chose him",
+      "He bought the throne"
      ],
      "answer": 1,
-     "explain": "He used war to defeat the other kingdoms and united China in 221 BCE."
+     "explain": "He used war to unite China in 221 BCE.",
+     "feedback": {
+      "0": "There were no elections in ancient China.",
+      "2": "Rome had nothing to do with China's rulers.",
+      "3": "He took power by force."
+     }
     },
     {
      "q": "Which is a reason people followed authoritarian rulers?",
@@ -1814,7 +2718,28 @@
       "All of these"
      ],
      "answer": 3,
-     "explain": "People followed rulers because of tradition, a wish for stability and fear."
+     "explain": "People followed because of tradition, stability and fear.",
+     "feedback": {
+      "0": "Tradition was one reason, but there were others.",
+      "1": "Stability was one reason, but not the only one.",
+      "2": "Fear was one reason, but there were others too."
+     }
+    },
+    {
+     "q": "Think harder: under the Mandate of Heaven, what might a terrible flood or famine mean?",
+     "choices": [
+      "The ruler might have lost heaven's approval",
+      "The ruler was doing a perfect job",
+      "It was time for an election",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "Disasters were seen as signs heaven was unhappy, which could lead to rebellion and a new dynasty.",
+     "feedback": {
+      "1": "Disasters were seen as a BAD sign for the ruler.",
+      "2": "Ancient China had no elections.",
+      "3": "People saw disasters as important signs."
+     }
     }
    ],
    "connections": {
@@ -1835,9 +2760,51 @@
      "title": "Top 10 facts about the Terracotta Warriors",
      "url": "https://www.liverpoolmuseums.org.uk/stories/top-10-facts-about-terracotta-warriors",
      "desc": "The army of clay soldiers made for China's first emperor."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "Ancient Greek government",
+     "url": "https://www.ducksters.com/history/ancient_greek_government.php",
+     "desc": "Compare democracy in Athens with the kings and rulers of other Greek cities."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/rulers-and-power.svg"
+   "card": "assets/units/ancient-civilizations/cards/rulers-and-power.svg",
+   "quick_check": [
+    {
+     "q": "In an authoritarian government, who holds the power?",
+     "choices": [
+      "One ruler or a small group",
+      "Every citizen equally",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "Authoritarian means one person or a small group holds the power.",
+     "feedback": {
+      "1": "That is closer to a democracy.",
+      "2": "Someone always holds power."
+     }
+    },
+    {
+     "q": "The Mandate of Heaven came from which civilization?",
+     "choices": [
+      "China",
+      "Egypt",
+      "Rome"
+     ],
+     "answer": 0,
+     "explain": "It was an ancient Chinese belief.",
+     "feedback": {
+      "1": "Egyptians believed the pharaoh was a god himself.",
+      "2": "Romans had emperors, but the Mandate of Heaven was Chinese."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "A ruler's report card",
+    "text": "Choose one ruler from this unit (a pharaoh, Qin Shi Huang, Augustus or Mansa Musa). Give them a grade for keeping people safe, being fair and helping trade. Use evidence for each grade."
+   },
+   "grownups": "This lesson explains authoritarian rule: how ancient rulers claimed power (gods, family, force) and why people followed. Compare it with how Canada chooses leaders by voting."
   },
   {
    "slug": "social-classes",
@@ -1859,7 +2826,8 @@
     },
     {
      "title": "Who counted as a citizen?",
-     "body": "In Athens, only free men born to Athenian parents were citizens who could vote. Women, metics (people from other places who lived in Athens) and enslaved people could not. In Rome, patricians were wealthy old families and plebeians were ordinary citizens. Enslaved people had almost no rights at all."
+     "body": "In Athens, only free men born to Athenian parents were citizens who could vote. Women, metics (people from other places who lived in Athens) and enslaved people could not. In Rome, patricians were wealthy old families and plebeians were ordinary citizens. Enslaved people had almost no rights at all.",
+     "visual": "<div role=\"group\" aria-label=\"Who was a citizen in ancient Athens\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;font-size:.9rem;line-height:1.35\"><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"color:#0f766e\">Could vote in Athens</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Free men born to Athenian parents</li></ul></div><div style=\"flex:1 1 200px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff)\"><b style=\"color:#b45309\">Could not vote</b><ul style=\"margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem\"><li>Women</li><li>Metics (people from other places)</li><li>Enslaved people</li></ul></div></div>"
     },
     {
      "title": "Gender and power",
@@ -1873,19 +2841,23 @@
     ],
     [
      "Hierarchy",
-     "A system with levels, from highest to lowest."
+     "A system with levels, from highest to lowest.",
+     "HY-ur-ar-kee"
     ],
     [
      "Patriarchal",
-     "A society where men hold most of the power."
+     "A society where men hold most of the power.",
+     "pay-tree-AR-kul"
     ],
     [
      "Matriarchal",
-     "A society where women hold most of the power."
+     "A society where women hold most of the power.",
+     "may-tree-AR-kul"
     ],
     [
      "Egalitarian",
-     "A society where power is not based on gender. Everyone is more equal."
+     "A society where power is not based on gender. Everyone is more equal.",
+     "ee-gal-ih-TAIR-ee-un"
     ],
     [
      "Enslaved person",
@@ -1898,7 +2870,26 @@
     "title": "Ancient Egypt: The Social Pyramid",
     "channel": "Lex Carruthers",
     "minutes": 4,
-    "notice": "Pause after each level and say one job those people did."
+    "notice": "Pause after each level and say one job those people did.",
+    "watch_for": [
+     "Pause after each level and name one job.",
+     "Find out which level scribes were in.",
+     "Listen for what farmers did during the Nile flood."
+    ],
+    "after": {
+     "q": "Why were scribes respected?",
+     "choices": [
+      "Few people could read and write",
+      "They were the strongest",
+      "They owned all the land"
+     ],
+     "answer": 0,
+     "explain": "Reading and writing were rare skills, so scribes were valuable.",
+     "feedback": {
+      "1": "Their skill was writing, not strength.",
+      "2": "The pharaoh and nobles owned most land."
+     }
+    }
    },
    "explore": {
     "heading": "Build the social pyramid",
@@ -1931,7 +2922,12 @@
       "Merchants"
      ],
      "answer": 1,
-     "explain": "The pharaoh was at the very top, with the most power."
+     "explain": "The pharaoh was at the very top.",
+     "feedback": {
+      "0": "Farmers were near the bottom, the biggest group.",
+      "2": "Scribes were respected, in the middle.",
+      "3": "Merchants were in the middle."
+     }
     },
     {
      "q": "Which group had the MOST people in ancient Egypt?",
@@ -1942,18 +2938,28 @@
       "Nobles"
      ],
      "answer": 2,
-     "explain": "Farmers were the biggest group. The pyramid is widest near the bottom."
+     "explain": "Farmers were the biggest group.",
+     "feedback": {
+      "0": "There was only one pharaoh at a time!",
+      "1": "Priests were important but few.",
+      "3": "Nobles were a small, powerful group."
+     }
     },
     {
      "q": "In Athens, who could vote?",
      "choices": [
-      "Everyone",
+      "Everyone who lived there",
       "Free men born to Athenian parents",
       "Women only",
       "Enslaved people"
      ],
      "answer": 1,
-     "explain": "Only male citizens could vote. Women, metics and enslaved people could not."
+     "explain": "Only male citizens could vote.",
+     "feedback": {
+      "0": "Women, metics and enslaved people could not vote.",
+      "2": "Women could not vote in Athens.",
+      "3": "Enslaved people had no say."
+     }
     },
     {
      "q": "A patriarchal society is one where...",
@@ -1964,7 +2970,12 @@
       "There are no rulers"
      ],
      "answer": 0,
-     "explain": "Patriarchal means men hold most of the power."
+     "explain": "Patriarchal means men hold most of the power.",
+     "feedback": {
+      "1": "That is matriarchal.",
+      "2": "That is egalitarian.",
+      "3": "Patriarchal societies had rulers, usually men."
+     }
     },
     {
      "q": "Which Egyptian woman ruled as pharaoh?",
@@ -1975,7 +2986,28 @@
       "Mansa Musa"
      ],
      "answer": 0,
-     "explain": "Hatshepsut ruled Egypt as pharaoh about 3,500 years ago."
+     "explain": "Hatshepsut ruled Egypt about 3,500 years ago.",
+     "feedback": {
+      "1": "Hammurabi was a king of Babylon.",
+      "2": "Darius was a Persian king.",
+      "3": "Mansa Musa ruled Mali."
+     }
+    },
+    {
+     "q": "Think harder: why was it hard to move up to a higher class?",
+     "choices": [
+      "Class usually came from your family, wealth or job",
+      "There were no classes",
+      "Everyone moved up each year",
+      "Higher classes had more people"
+     ],
+     "answer": 0,
+     "explain": "Most people stayed in the class they were born into.",
+     "feedback": {
+      "1": "There were clear classes, as the pyramid shows.",
+      "2": "Moving up was rare.",
+      "3": "Higher classes had FEWER people."
+     }
     }
    ],
    "connections": {
@@ -2003,9 +3035,65 @@
      "title": "Adventures in ancient Greece",
      "url": "https://greece.mrdonn.org/",
      "desc": "Kid-friendly pages about daily life, government and city-states in ancient Greece."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "Women in ancient Greece",
+     "url": "https://www.ducksters.com/history/ancient_greece/womens_roles.php",
+     "desc": "What life was like for girls and women in ancient Athens and Sparta."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "Slavery in ancient Greece",
+     "url": "https://www.ducksters.com/history/ancient_greece/slaves.php",
+     "desc": "Who was enslaved in ancient Greece and what their lives were like."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "Daily life in ancient Greece",
+     "url": "https://www.ducksters.com/history/ancient_greek_daily_life.php",
+     "desc": "Homes, school, food and work for different people in ancient Greece."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/social-classes.svg"
+   "card": "assets/units/ancient-civilizations/cards/social-classes.svg",
+   "quick_check": [
+    {
+     "q": "In a social pyramid, the top level has...",
+     "choices": [
+      "The fewest people and the most power",
+      "The most people and the least power",
+      "Everyone equal"
+     ],
+     "answer": 0,
+     "explain": "The top is small but powerful.",
+     "feedback": {
+      "1": "That describes the bottom of the pyramid.",
+      "2": "A pyramid shows people were NOT equal."
+     }
+    },
+    {
+     "q": "Patriarchal means...",
+     "choices": [
+      "Men hold most of the power",
+      "Women hold most of the power",
+      "Power isn't based on gender"
+     ],
+     "answer": 0,
+     "explain": "Patriarchal means men hold most of the power.",
+     "feedback": {
+      "1": "That is matriarchal.",
+      "2": "That is egalitarian."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "A day in two lives",
+    "text": "Write two short diary entries for the same day in ancient Egypt: one by a scribe and one by a farmer. Show how their food, work and worries were different."
+   },
+   "grownups": "This lesson compares social classes in Egypt, Athens and Rome, and how gender shaped people's lives. Ask: \"What is fair about how we make decisions at home? What could be fairer?\""
   },
   {
    "slug": "rise-and-fall-of-empires",
@@ -2031,7 +3119,8 @@
     },
     {
      "title": "Great empires of Africa",
-     "body": "Kush, south of Egypt, was rich in gold and iron and even ruled Egypt for a time. As Kush weakened, the kingdom of Axum grew strong through Red Sea trade. In West Africa, Ghana grew rich taxing the gold and salt trade. Mali took its place and became even richer, then Songhai grew larger still. Further south, the city of Ife and later the Kingdom of Benin were famous for their beautiful brass sculptures. Disagreements over trade and wealth helped one empire end and the next begin."
+     "body": "Kush, south of Egypt, was rich in gold and iron and even ruled Egypt for a time. As Kush weakened, the kingdom of Axum grew strong through Red Sea trade. In West Africa, Ghana grew rich taxing the gold and salt trade. Mali took its place and became even richer, then Songhai grew larger still. Further south, the city of Ife and later the Kingdom of Benin were famous for their beautiful brass sculptures. Disagreements over trade and wealth helped one empire end and the next begin.",
+     "visual": "<ol aria-label=\"Some great African kingdoms and empires, in order\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 1</b>Kush: gold and iron, south of Egypt</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 2</b>Axum: Red Sea trade</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 3</b>Ghana: taxed the gold and salt trade</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 4</b>Mali: even richer</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #b45309;background:var(--paper,#fff);position:relative\"><b style=\"display:block;font-size:.72rem;letter-spacing:.06em;color:#b45309\">STEP 5</b>Songhai: larger still</li></ol>"
     }
    ],
    "vocab": [
@@ -2062,7 +3151,26 @@
     "title": "The rise and fall of history's first empire",
     "channel": "TED-Ed",
     "minutes": 6,
-    "notice": "Make two lists: things that helped Sumer rise and things that made it fall."
+    "notice": "Make two lists: things that helped Sumer rise and things that made it fall.",
+    "watch_for": [
+     "List two things that helped Sumer rise.",
+     "List two things that made it fall.",
+     "Notice the invention that started there."
+    ],
+    "after": {
+     "q": "According to the video, Sumer built the world's first...",
+     "choices": [
+      "Cities and writing system",
+      "Airplanes",
+      "Coins"
+     ],
+     "answer": 0,
+     "explain": "Sumer in Mesopotamia built the first cities and created cuneiform writing.",
+     "feedback": {
+      "1": "Airplanes are very modern!",
+      "2": "Coins came later, in Lydia."
+     }
+    }
    },
    "explore": {
     "heading": "See empires rise and fall on the timeline",
@@ -2095,7 +3203,12 @@
       "A civilization must have an emperor"
      ],
      "answer": 1,
-     "explain": "An empire is when one ruler or country controls many peoples and lands, usually by conquest."
+     "explain": "An empire is when one ruler or country controls many peoples and lands.",
+     "feedback": {
+      "0": "They are different: an empire takes over other peoples.",
+      "2": "Empires had big cities, like Rome.",
+      "3": "Civilizations had many kinds of rulers."
+     }
     },
     {
      "q": "Which is a reason civilizations FALL?",
@@ -2106,7 +3219,12 @@
       "Fertile land"
      ],
      "answer": 2,
-     "explain": "Rebellions and fights over power can weaken a civilization."
+     "explain": "Rebellions and fights over power can weaken a civilization.",
+     "feedback": {
+      "0": "Strong leaders help civilizations rise.",
+      "1": "Inventions help civilizations grow.",
+      "3": "Fertile land helps civilizations grow."
+     }
     },
     {
      "q": "When did the Western Roman Empire end?",
@@ -2117,7 +3235,12 @@
       "1867 CE"
      ],
      "answer": 0,
-     "explain": "The Western Roman Empire ended in 476 CE."
+     "explain": "The Western Roman Empire ended in 476 CE.",
+     "feedback": {
+      "1": "1066 is a famous year in England, much later.",
+      "2": "3000 BCE is before Rome even existed.",
+      "3": "1867 is when Canada became a country."
+     }
     },
     {
      "q": "Which African empire was famous for Mansa Musa and his gold?",
@@ -2128,7 +3251,12 @@
       "Persia"
      ],
      "answer": 0,
-     "explain": "Mansa Musa ruled Mali and became famous for his gold on his journey to Mecca in 1324."
+     "explain": "Mansa Musa ruled Mali.",
+     "feedback": {
+      "1": "Axum was in East Africa and traded on the Red Sea.",
+      "2": "Rome is in Europe.",
+      "3": "Persia was in Southwest Asia."
+     }
     },
     {
      "q": "Which kingdom ruled Egypt for a time?",
@@ -2139,7 +3267,28 @@
       "Ife"
      ],
      "answer": 0,
-     "explain": "Kings of Kush ruled Egypt for about 90 years, about 2,700 years ago."
+     "explain": "Kings of Kush ruled Egypt for about 90 years.",
+     "feedback": {
+      "1": "Ghana was in West Africa, far from Egypt.",
+      "2": "Benin was in West Africa.",
+      "3": "Ife was in West Africa."
+     }
+    },
+    {
+     "q": "Think harder: Rome spent huge amounts on its army. How could that help it fall?",
+     "choices": [
+      "High costs meant heavy taxes and less money for other needs",
+      "Armies always make empires stronger",
+      "Soldiers don't cost anything",
+      "It had no effect"
+     ],
+     "answer": 0,
+     "explain": "Too many expenses can weaken an empire. Heavy taxes made people unhappy.",
+     "feedback": {
+      "1": "Armies help, but the cost can become a burden.",
+      "2": "Soldiers had to be paid, fed and equipped.",
+      "3": "Spending too much is one reason empires fall."
+     }
     }
    ],
    "connections": {
@@ -2169,7 +3318,42 @@
      "desc": "How Rome changed from a republic to an empire."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/rise-and-fall-of-empires.svg"
+   "card": "assets/units/ancient-civilizations/cards/rise-and-fall-of-empires.svg",
+   "quick_check": [
+    {
+     "q": "An empire is...",
+     "choices": [
+      "Many lands and peoples ruled by one ruler or country",
+      "A small village",
+      "A type of river"
+     ],
+     "answer": 0,
+     "explain": "An empire rules many different peoples and lands.",
+     "feedback": {
+      "1": "A village is much smaller.",
+      "2": "Empires are about rule, not rivers."
+     }
+    },
+    {
+     "q": "Which is a reason a civilization might fall?",
+     "choices": [
+      "Rebellions",
+      "Strong leaders",
+      "Good harvests"
+     ],
+     "answer": 0,
+     "explain": "Rebellions can weaken a civilization.",
+     "feedback": {
+      "1": "Strong leaders help a civilization rise.",
+      "2": "Good harvests help a civilization grow."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Save the empire",
+    "text": "Imagine you advise a Roman emperor in 400 CE. Write a plan with three ideas to stop the empire from falling. Which problem is hardest to fix, and why?"
+   },
+   "grownups": "This lesson explains why civilizations and empires rise and fall, including Rome and great African empires like Kush, Mali and Benin. Ask: \"What makes a team, club or country strong for a long time?\""
   },
   {
    "slug": "ancient-ideas-we-still-use",
@@ -2190,7 +3374,13 @@
     },
     {
      "title": "Time, buildings and government",
-     "body": "The Egyptians had a calendar with 365 days. Julius Caesar's calendar, from 46 BCE, became the calendar we use today. The Romans built with arches, domes and concrete. Hammurabi wrote down laws so everyone could know them. Athens began democracy, and Rome had a senate."
+     "body": "The Egyptians had a calendar with 365 days. Julius Caesar's calendar, from 46 BCE, is the basis of the calendar we use today. The Romans built with arches, domes and concrete. Hammurabi wrote down laws so everyone could know them. Athens began democracy, and Rome had a senate.",
+     "visual": "<ul aria-label=\"Ancient ideas in time, buildings and government\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Calendar</b><span style=\"color:var(--muted,#536481)\">365 days (Egypt); Julius Caesar's calendar is the basis of ours</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Building</b><span style=\"color:var(--muted,#536481)\">Roman arches, domes and concrete</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Written laws</b><span style=\"color:var(--muted,#536481)\">Hammurabi's laws, so everyone could know them</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Government</b><span style=\"color:var(--muted,#536481)\">Democracy in Athens; the senate in Rome</span></li></ul>"
+    },
+    {
+     "title": "How democracy worked in Athens",
+     "body": "Democracy means \"rule by the people\". In Athens, about 2,500 years ago, citizens met in a big assembly called the Ekklesia to debate and vote on laws, war and peace. A council of 500 citizens, the Boule, was chosen by lottery to plan what the assembly would talk about. Large juries of citizens, called the Dikasteria, decided court cases. Remember: only free men born to Athenian parents were citizens. Today, Canada is a democracy too, but people elect representatives to make laws for them.",
+     "visual": "<ul aria-label=\"The three parts of Athenian democracy\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Ekklesia (assembly)</b><span style=\"color:var(--muted,#536481)\">Citizens met to debate and vote on laws</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Boule (council of 500)</b><span style=\"color:var(--muted,#536481)\">Chosen by lottery to plan the assembly's work</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #2563eb;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Dikasteria (courts)</b><span style=\"color:var(--muted,#536481)\">Big juries of citizens decided cases</span></li></ul>"
     },
     {
      "title": "Still with us today",
@@ -2217,7 +3407,8 @@
     ],
     [
      "Democracy",
-     "Government where citizens have a say, often by voting."
+     "Government where citizens have a say, often by voting.",
+     "dih-MOK-ruh-see"
     ]
    ],
    "video": {
@@ -2226,7 +3417,26 @@
     "title": "History of the Alphabet for Kids",
     "channel": "Bedtime History",
     "minutes": 7,
-    "notice": "Track the alphabet's journey: which peoples changed it on the way to English?"
+    "notice": "Track the alphabet's journey: which peoples changed it on the way to English?",
+    "watch_for": [
+     "Track which peoples changed the alphabet.",
+     "Find out who added vowels.",
+     "Listen for where the word \"alphabet\" comes from."
+    ],
+    "after": {
+     "q": "The word \"alphabet\" comes from the first two Greek letters. What are they?",
+     "choices": [
+      "Alpha and beta",
+      "A and B",
+      "Alpha and omega"
+     ],
+     "answer": 0,
+     "explain": "Alpha + beta = alphabet.",
+     "feedback": {
+      "1": "A and B are English. The word comes from the Greek names.",
+      "2": "Omega is the LAST Greek letter."
+     }
+    }
    },
    "examples": [
     {
@@ -2252,13 +3462,18 @@
     {
      "q": "Why does an hour have 60 minutes?",
      "choices": [
-      "Because of the Babylonians, who counted in 60s",
-      "Because of the Romans",
-      "Because of the Olympics",
+      "The Babylonians counted in 60s",
+      "The Romans liked the number",
+      "The Olympics used 60 events",
       "Nobody knows"
      ],
      "answer": 0,
-     "explain": "The Babylonians counted in groups of 60, and we still use it for time and circles."
+     "explain": "The Babylonians counted in groups of 60.",
+     "feedback": {
+      "1": "Romans counted in 10s, not 60s.",
+      "2": "The Olympics have nothing to do with it.",
+      "3": "We do know! It comes from Babylon."
+     }
     },
     {
      "q": "Where did the digits 0 to 9 we use come from?",
@@ -2269,10 +3484,15 @@
       "Canada"
      ],
      "answer": 1,
-     "explain": "Our digits, including zero, came from India and spread west through Arab scholars."
+     "explain": "Our digits, including zero, came from India.",
+     "feedback": {
+      "0": "Romans used Roman numerals like X and V.",
+      "2": "Egyptians had their own number signs.",
+      "3": "They are much older than Canada."
+     }
     },
     {
-     "q": "Which ancient invention do Roman bridges and stadiums use?",
+     "q": "Which Roman building idea do bridges and stadiums still use?",
      "choices": [
       "The arch",
       "The pyramid",
@@ -2280,7 +3500,12 @@
       "Cuneiform"
      ],
      "answer": 0,
-     "explain": "The Romans were masters of the arch, and we still use arches today."
+     "explain": "The Romans were masters of the arch.",
+     "feedback": {
+      "1": "Pyramids were Egyptian tombs.",
+      "2": "The shaduf lifts water.",
+      "3": "Cuneiform is writing."
+     }
     },
     {
      "q": "What is a legacy?",
@@ -2291,7 +3516,12 @@
       "A tax"
      ],
      "answer": 1,
-     "explain": "A legacy is something handed down from the past."
+     "explain": "A legacy is something handed down from the past.",
+     "feedback": {
+      "0": "Coins are one legacy, but not the meaning.",
+      "2": "Not a boat!",
+      "3": "Taxes are one legacy, but not the meaning."
+     }
     },
     {
      "q": "Which ancient civilization started the Olympic Games?",
@@ -2302,7 +3532,28 @@
       "Persia"
      ],
      "answer": 0,
-     "explain": "The first recorded Olympic Games were held in Greece in 776 BCE."
+     "explain": "The first recorded Olympics were in Greece in 776 BCE.",
+     "feedback": {
+      "1": "China gave us paper and silk.",
+      "2": "Egypt gave us a 365-day calendar.",
+      "3": "Persia built the Royal Road."
+     }
+    },
+    {
+     "q": "Think harder: why do we say ideas \"evolve\"?",
+     "choices": [
+      "They change and improve over time as people use them",
+      "They never change",
+      "They disappear quickly",
+      "Only one person invents them"
+     ],
+     "answer": 0,
+     "explain": "Ideas like writing changed over thousands of years as many peoples improved them.",
+     "feedback": {
+      "1": "Writing changed a lot, from cuneiform to our alphabet.",
+      "2": "These ideas have lasted thousands of years.",
+      "3": "Many people in many places improved them."
+     }
     }
    ],
    "connections": {
@@ -2330,9 +3581,82 @@
      "title": "Who was Confucius?",
      "url": "https://www.youtube.com/watch?v=70d0V70f_0Q",
      "desc": "The Chinese teacher whose ideas still shape life today."
+    },
+    {
+     "type": "video",
+     "provider": "HISTORY",
+     "title": "Birth of Democracy",
+     "url": "https://www.youtube.com/watch?v=IndRAsYX4W4",
+     "desc": "A 3-minute look at how democracy began in ancient Athens."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "Ancient Greek architecture",
+     "url": "https://www.ducksters.com/history/ancient_greece/architecture.php",
+     "desc": "Columns, temples and theatres, and the buildings that copy them today."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "The Greek alphabet",
+     "url": "https://www.ducksters.com/history/ancient_greece/greek_alphabet.php",
+     "desc": "The letters that led to the alphabet you use."
+    },
+    {
+     "type": "explanation",
+     "provider": "Ducksters",
+     "title": "The ancient Olympic Games",
+     "url": "https://www.ducksters.com/history/ancient_greek_olympics.php",
+     "desc": "How the Olympics began in ancient Greece."
     }
    ],
-   "card": "assets/units/ancient-civilizations/cards/ancient-ideas-we-still-use.svg"
+   "card": "assets/units/ancient-civilizations/cards/ancient-ideas-we-still-use.svg",
+   "quick_check": [
+    {
+     "q": "A legacy is...",
+     "choices": [
+      "Something handed down from the past",
+      "A kind of coin",
+      "A type of map"
+     ],
+     "answer": 0,
+     "explain": "A legacy is something handed down from the past.",
+     "feedback": {
+      "1": "Coins are one legacy, but legacy means anything handed down.",
+      "2": "Maps can be legacies, but that is not the meaning."
+     }
+    },
+    {
+     "q": "Our alphabet came through which peoples?",
+     "choices": [
+      "Phoenicians, Greeks and Romans",
+      "Egyptians and Chinese",
+      "Persians and Mayans"
+     ],
+     "answer": 0,
+     "explain": "The Phoenician alphabet was changed by the Greeks, then the Romans.",
+     "feedback": {
+      "1": "Egyptians and Chinese had their own writing systems.",
+      "2": "Not these. The path went Phoenician, Greek, Roman."
+     }
+    }
+   ],
+   "challenge": {
+    "title": "Legacy detective",
+    "text": "Walk around your home or school and find five ancient legacies (a clock, a calendar, an arch, coins, written rules...). Photograph or draw each, and write which civilization it comes from."
+   },
+   "grownups": "This lesson shows ideas from ancient civilizations we still use: writing, numbers, calendars, arches, laws and more. On a walk, try to spot an arch, a column or Roman numerals together.",
+   "explore": {
+    "heading": "Find the ancient ideas around you",
+    "text": "Explore an everyday scene and tap the things that came from the ancient world. Then see how each idea changed over time.",
+    "type": "interactive",
+    "name": "legacy-finder",
+    "title": "Ancient legacies finder",
+    "height": 580,
+    "description": "Tap anything you think is ancient. The evolve tab shows each idea then and now.",
+    "query": "mode=find"
+   }
   }
  ]
 }

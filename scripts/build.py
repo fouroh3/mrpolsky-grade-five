@@ -229,12 +229,24 @@ def activities_section(frm, items, heading='Activities & extra help', sid='activ
 def video_section(v, sid='video', kicker='Watch and think'):
     note = f'<p class="video-note"><strong>Heads up:</strong> {e(v["note"])}</p>' if v.get('note') else ''
     return (f'<section id="{sid}" class="topic-section video-section"><div class="section-kicker">{e(kicker)}</div><h2>{e(v["title"])}</h2>'
-            f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>{note}'
+            + (f'<div class="video-jobs"><strong>Your jobs while you watch</strong><ol>{"".join(f"<li>{e(j)}</li>" for j in v["watch_for"])}</ol></div>' if v.get('watch_for')
+               else f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>') + note +
             f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
             f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-title">{e(v["title"])}</span></button></div>'
             f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
-            f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p></section>')
+            f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>'
+            + (quiz_box([v['after']], 'After you watch') if v.get('after') else '') + '</section>')
+
+def quiz_box(questions, label):
+    """A small self-checking quiz inside another section (video 'after' question, quick checks)."""
+    data = json.dumps(questions, ensure_ascii=False)
+    return (f'<div class="quiz-mini" data-quiz><div class="quiz-card"><div class="quiz-top"><span class="quiz-label">{e(label)}</span><span class="quiz-count"></span><span class="quiz-score" aria-live="polite"></span></div>'
+            '<h3 class="quiz-question"></h3><div class="quiz-choices" role="group"></div>'
+            '<div class="quiz-feedback" role="status" aria-live="polite"></div>'
+            '<div class="quiz-actions"><button class="primary quiz-next" type="button" hidden>Next question →</button><button class="text-button quiz-restart" type="button" hidden>Start again</button></div></div>'
+            f'<script type="application/json" class="quiz-data">{data}</script>'
+            '<noscript><ol class="quiz-static">' + ''.join(f'<li>{e(q["q"])} <em>Answer: {e(q["choices"][q["answer"]])}.</em> {e(q["explain"])}</li>' for q in questions) + '</ol></noscript></div>')
 
 def quiz_section(questions, sid, kicker, heading, intro):
     data = json.dumps(questions, ensure_ascii=False)
