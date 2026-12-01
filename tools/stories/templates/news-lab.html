@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>News Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
+.pane{overflow-y:auto}
+.card{font:800 clamp(17px,4.2vw,22px)/1.25 Manrope,sans-serif;padding:16px;border-radius:14px;background:var(--soft);margin:6px 0;min-height:84px;display:grid;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{min-height:52px;font-size:16px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.clue{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:7px 9px;border:1.5px solid var(--line);border-radius:12px;margin:5px 0;background:var(--paper)}
+.clue b{font-size:13px;color:var(--muted);display:block}.clue button{min-height:40px}
+.art{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);margin-bottom:6px}
+.art h3{margin:0 0 3px;font:800 16px/1.2 Manrope,sans-serif}
+</style></head><body><div class="app">
+<div class="top"><h1>News lab</h1><p class="hint" id="hint"></p></div>
+<div class="tabs"><button class="btn" id="t-fact" aria-pressed="true">Fact or opinion?</button><button class="btn" id="t-src" aria-pressed="false">Check the source</button></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var FACTS=[
+['Alberta is a province of Canada.',1,'You can check this on a map or in an atlas.'],
+['Hockey is the best sport.',0,'“Best” is what someone thinks. Others may like soccer or swimming more.'],
+['The Rocky Mountains are in western Canada.',1,'You can look at a map to check.'],
+['Winter is too cold in Alberta.',0,'“Too cold” depends on the person. A fact can be measured, like “-30°C”.'],
+['Canada has ten provinces and three territories.',1,'You can count them: a fact.'],
+['Everyone should ride a bike to school.',0,'“Should” tells what someone wants. Others may disagree.'],
+['Edmonton is the capital of Alberta.',1,'You can check it in an atlas or on a government website.'],
+['The new library is boring.',0,'“Boring” is a feeling. Someone else might find it exciting.'],
+['A lake froze at -5°C last night, said the weather office.',1,'It is a measured number from a named source, so you can check it.'],
+['Cats make better pets than dogs.',0,'“Better” is an opinion. People choose differently.']];
+var SRC=[
+{h:'“Wolf spotted near school!” (Posted by “NewsBuzz999”)',c:[['Who wrote it?','No name, no contact'],['Date','None shown'],['Evidence','No quotes, no sources'],['Photo','Unclear, no credit']],a:2,e:'No author, no date, no evidence. Don’t trust it. Look for the same story from a trusted news site.'},
+{h:'“City council approves a new bike path” (CBC Kids News)',c:[['Who wrote it?','A named reporter at a news company'],['Date','Today'],['Evidence','Quotes from the mayor and the council vote'],['Photo','Credited to the company']],a:0,e:'A named reporter, a date, quotes and credits. This is a trustworthy kind of source. Still read carefully.'},
+{h:'“Amazing! This juice cures everything!” (a company’s website)',c:[['Who wrote it?','The company that sells the juice'],['Date','Last week'],['Evidence','“Customers say so”'],['Goal','To sell you something']],a:2,e:'The writer wants you to buy the juice, and it gives no real evidence. Be careful.'},
+{h:'“New study finds kids need more sleep” (a school science page)',c:[['Who wrote it?','A named science teacher'],['Date','This year'],['Evidence','Links to a hospital study'],['Goal','To teach']],a:1,e:'The source links to evidence, but check the study yourself too. “Check more” is the smart choice.'}];
+var tab='fact',i=0,sc=0;
+function fact(){if(i>=FACTS.length){$('pane').innerHTML='<div class="card">You got '+sc+' of '+FACTS.length+'</div><p>A <b>fact</b> can be checked. An <b>opinion</b> is what someone thinks or feels. Words like “best”, “should” and “boring” are clues.</p><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;sc=0;fact()};return}
+ var f=FACTS[i];$('pane').innerHTML='<div class="meter"><i style="width:'+(i/FACTS.length*100)+'%"></i></div><div class="card">'+f[0]+'</div><div class="two"><button class="btn" data-a="1">Fact</button><button class="btn" data-a="0">Opinion</button></div><div id="fb" role="status"></div>';
+ $('pane').querySelectorAll('.two button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.a===f[1];if(ok)sc++;$('pane').querySelectorAll('.two button').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'Not quite.')+'</b> It is '+(f[1]?'a fact':'an opinion')+'. '+f[2]+'</div><button class="btn pri" style="margin-top:8px" id="nx">Next</button>';$('nx').onclick=function(){i++;fact()};$('nx').focus()}})}
+var j=0,ss=0;
+function src(){if(j>=SRC.length){$('pane').innerHTML='<div class="card">You judged '+ss+' of '+SRC.length+' well</div><p>Ask four questions: <b>Who</b> wrote it? <b>When</b>? What is the <b>evidence</b>? What does the writer <b>want</b>?</p><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){j=0;ss=0;src()};return}
+ var s=SRC[j];$('pane').innerHTML='<div class="art"><h3>'+s.h+'</h3>'+s.c.map(function(c){return '<div style="font-size:14px"><b style="display:inline;color:var(--muted)">'+c[0]+'</b> '+c[1]+'</div>'}).join('')+'</div><div class="row"><button class="btn" data-a="0">Trust it</button><button class="btn" data-a="1">Check more</button><button class="btn" data-a="2">Don’t trust it</button></div><div id="fb" role="status"></div>';
+ $('pane').querySelectorAll('.row button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.a===s.a;if(ok)ss++;$('pane').querySelectorAll('.row button').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Good call.':'Think again.')+'</b> '+s.e+'</div><button class="btn pri" style="margin-top:8px" id="nx">Next</button>';$('nx').onclick=function(){j++;src()};$('nx').focus()}})}
+function show(t){tab=t;$('t-fact').setAttribute('aria-pressed',t==='fact');$('t-src').setAttribute('aria-pressed',t==='src');$('hint').textContent=t==='fact'?'Is it a fact or an opinion?':'Would you trust it?';t==='fact'?fact():src()}
+$('t-fact').onclick=function(){show('fact')};$('t-src').onclick=function(){show('src')};
+show(/mode=source/.test(location.search)?'src':'fact');
+})();
+</script></body></html>

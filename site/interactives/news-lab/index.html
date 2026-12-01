@@ -1,0 +1,94 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>News Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
+.pane{overflow-y:auto}
+.card{font:800 clamp(17px,4.2vw,22px)/1.25 Manrope,sans-serif;padding:16px;border-radius:14px;background:var(--soft);margin:6px 0;min-height:84px;display:grid;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{min-height:52px;font-size:16px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.clue{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:7px 9px;border:1.5px solid var(--line);border-radius:12px;margin:5px 0;background:var(--paper)}
+.clue b{font-size:13px;color:var(--muted);display:block}.clue button{min-height:40px}
+.art{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);margin-bottom:6px}
+.art h3{margin:0 0 3px;font:800 16px/1.2 Manrope,sans-serif}
+</style></head><body><div class="app">
+<div class="top"><h1>News lab</h1><p class="hint" id="hint"></p></div>
+<div class="tabs"><button class="btn" id="t-fact" aria-pressed="true">Fact or opinion?</button><button class="btn" id="t-src" aria-pressed="false">Check the source</button></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var FACTS=[
+['Alberta is a province of Canada.',1,'You can check this on a map or in an atlas.'],
+['Hockey is the best sport.',0,'“Best” is what someone thinks. Others may like soccer or swimming more.'],
+['The Rocky Mountains are in western Canada.',1,'You can look at a map to check.'],
+['Winter is too cold in Alberta.',0,'“Too cold” depends on the person. A fact can be measured, like “-30°C”.'],
+['Canada has ten provinces and three territories.',1,'You can count them: a fact.'],
+['Everyone should ride a bike to school.',0,'“Should” tells what someone wants. Others may disagree.'],
+['Edmonton is the capital of Alberta.',1,'You can check it in an atlas or on a government website.'],
+['The new library is boring.',0,'“Boring” is a feeling. Someone else might find it exciting.'],
+['A lake froze at -5°C last night, said the weather office.',1,'It is a measured number from a named source, so you can check it.'],
+['Cats make better pets than dogs.',0,'“Better” is an opinion. People choose differently.']];
+var SRC=[
+{h:'“Wolf spotted near school!” (Posted by “NewsBuzz999”)',c:[['Who wrote it?','No name, no contact'],['Date','None shown'],['Evidence','No quotes, no sources'],['Photo','Unclear, no credit']],a:2,e:'No author, no date, no evidence. Don’t trust it. Look for the same story from a trusted news site.'},
+{h:'“City council approves a new bike path” (CBC Kids News)',c:[['Who wrote it?','A named reporter at a news company'],['Date','Today'],['Evidence','Quotes from the mayor and the council vote'],['Photo','Credited to the company']],a:0,e:'A named reporter, a date, quotes and credits. This is a trustworthy kind of source. Still read carefully.'},
+{h:'“Amazing! This juice cures everything!” (a company’s website)',c:[['Who wrote it?','The company that sells the juice'],['Date','Last week'],['Evidence','“Customers say so”'],['Goal','To sell you something']],a:2,e:'The writer wants you to buy the juice, and it gives no real evidence. Be careful.'},
+{h:'“New study finds kids need more sleep” (a school science page)',c:[['Who wrote it?','A named science teacher'],['Date','This year'],['Evidence','Links to a hospital study'],['Goal','To teach']],a:1,e:'The source links to evidence, but check the study yourself too. “Check more” is the smart choice.'}];
+var tab='fact',i=0,sc=0;
+function fact(){if(i>=FACTS.length){$('pane').innerHTML='<div class="card">You got '+sc+' of '+FACTS.length+'</div><p>A <b>fact</b> can be checked. An <b>opinion</b> is what someone thinks or feels. Words like “best”, “should” and “boring” are clues.</p><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;sc=0;fact()};return}
+ var f=FACTS[i];$('pane').innerHTML='<div class="meter"><i style="width:'+(i/FACTS.length*100)+'%"></i></div><div class="card">'+f[0]+'</div><div class="two"><button class="btn" data-a="1">Fact</button><button class="btn" data-a="0">Opinion</button></div><div id="fb" role="status"></div>';
+ $('pane').querySelectorAll('.two button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.a===f[1];if(ok)sc++;$('pane').querySelectorAll('.two button').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'Not quite.')+'</b> It is '+(f[1]?'a fact':'an opinion')+'. '+f[2]+'</div><button class="btn pri" style="margin-top:8px" id="nx">Next</button>';$('nx').onclick=function(){i++;fact()};$('nx').focus()}})}
+var j=0,ss=0;
+function src(){if(j>=SRC.length){$('pane').innerHTML='<div class="card">You judged '+ss+' of '+SRC.length+' well</div><p>Ask four questions: <b>Who</b> wrote it? <b>When</b>? What is the <b>evidence</b>? What does the writer <b>want</b>?</p><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){j=0;ss=0;src()};return}
+ var s=SRC[j];$('pane').innerHTML='<div class="art"><h3>'+s.h+'</h3>'+s.c.map(function(c){return '<div style="font-size:14px"><b style="display:inline;color:var(--muted)">'+c[0]+'</b> '+c[1]+'</div>'}).join('')+'</div><div class="row"><button class="btn" data-a="0">Trust it</button><button class="btn" data-a="1">Check more</button><button class="btn" data-a="2">Don’t trust it</button></div><div id="fb" role="status"></div>';
+ $('pane').querySelectorAll('.row button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.a===s.a;if(ok)ss++;$('pane').querySelectorAll('.row button').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Good call.':'Think again.')+'</b> '+s.e+'</div><button class="btn pri" style="margin-top:8px" id="nx">Next</button>';$('nx').onclick=function(){j++;src()};$('nx').focus()}})}
+function show(t){tab=t;$('t-fact').setAttribute('aria-pressed',t==='fact');$('t-src').setAttribute('aria-pressed',t==='src');$('hint').textContent=t==='fact'?'Is it a fact or an opinion?':'Would you trust it?';t==='fact'?fact():src()}
+$('t-fact').onclick=function(){show('fact')};$('t-src').onclick=function(){show('src')};
+show(/mode=source/.test(location.search)?'src':'fact');
+})();
+</script></body></html>
