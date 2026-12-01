@@ -1,0 +1,30 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hypothesis Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.sent{font:700 clamp(16px,4vw,20px)/1.7 Manrope,sans-serif;padding:12px;background:var(--soft);border-radius:14px;margin:8px 0}
+.sent select{font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:var(--paper);color:var(--ink);padding:2px 4px;max-width:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+</style></head><body><div class="app">
+<div class="top"><h1>Build a hypothesis</h1><p class="hint">A hypothesis is a testable guess with a reason.</p></div>
+<div class="pane panel"><div class="tabs" id="tabs"></div><div class="sent" id="sent"></div><div class="row"><button class="btn pri" id="chk">Check my hypothesis</button></div><div id="fb" role="status"></div></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$;
+var S=[
+{n:'Plants and light',a:['I change the amount of light','I change the colour of the pot','I change the plant’s name'],b:['the plant’s height','the pot’s shape','my mood'],c:['grow taller','grow shorter','stay the same'],d:['plants use light to make food','I like plants','it is Tuesday'],g:[0,0,0,0]},
+{n:'Ramps and cars',a:['I raise the ramp higher','I paint the car','I change the car’s name'],b:['how far the car rolls','how loud the room is','the colour of the ramp'],c:['increase','decrease','stay the same'],d:['a steeper ramp gives a bigger push from gravity','cars like to go fast','it is cool'],g:[0,0,0,0]}];
+var cur=0;
+function draw(){var s=S[cur];$('tabs').innerHTML=S.map(function(x,i){return '<button class="btn" data-i="'+i+'" aria-pressed="'+(i===cur)+'">'+x.n+'</button>'}).join('');
+ function sel(id,o){return '<select id="'+id+'" aria-label="'+id+'">'+o.map(function(t,i){return '<option value="'+i+'">'+t+'</option>'}).join('')+'</select>'}
+ $('sent').innerHTML='If '+sel('a',s.a)+', then '+sel('b',s.b)+' will '+sel('c',s.c)+', because '+sel('d',s.d)+'.';$('fb').innerHTML='';
+ $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;draw()}})}
+$('chk').onclick=function(){var s=S[cur],a=+$('a').value,b=+$('b').value,d=+$('d').value,c=+$('c').value,m=[];
+ if(a!==0)m.push('The “if” part should be something you can change on purpose that fits the question.');
+ if(b!==0)m.push('The “then” part should be something you can measure that relates to what you changed.');
+ if(d!==0)m.push('The “because” part needs a real science reason, not a feeling.');
+ var ok=!m.length;$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'">'+(ok?'<b>A testable hypothesis!</b> You change one thing, measure one thing, and give a reason. Your prediction (“'+s.c[c]+'”) can be tested.':'<b>Not yet.</b> '+m.join(' '))+'</div>'};
+draw();
+})();
+</script></body></html>

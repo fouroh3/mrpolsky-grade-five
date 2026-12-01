@@ -1,0 +1,37 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fair Test Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(60px,.55fr) minmax(0,1fr)}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:linear-gradient(#cfe6f7,#f1f7fb)}html.dark .stage{background:linear-gradient(#10294a,#0c1b30)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:560px){.ctl{grid-template-columns:1fr 1fr}}
+.ctl label{font-weight:700;font-size:12.5px;display:block}.ctl select{width:100%;min-height:40px;font:inherit;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th,td{padding:3px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.flag{font-weight:700;color:var(--red)}.ok{font-weight:700;color:var(--teal)}
+.scroll{max-height:110px;overflow-y:auto}
+</style></head><body><div class="app">
+<div class="top"><h1>Fair test: paper helicopters</h1><p class="hint">Which wings make it fall slowest? Change ONE thing at a time. (A simulation: times are modelled.)</p></div>
+<div class="stage"><svg id="sv" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A paper helicopter falling"></svg></div>
+<div class="panel"><div class="ctl">
+<div><label for="wing">Wing length</label><select id="wing"><option value="5">5 cm</option><option value="8" selected>8 cm</option><option value="11">11 cm</option></select></div>
+<div><label for="paper">Paper</label><select id="paper"><option value="1" selected>Printer paper</option><option value="2">Thick card</option></select></div>
+<div><label for="clip">Paper clips</label><select id="clip"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></div></div>
+<div class="row" style="margin-top:6px"><button class="btn pri" id="drop">Drop it!</button><button class="btn" id="clear">Clear table</button><span id="msg" role="status" class="note"></span></div>
+<div class="scroll"><table><thead><tr><th>#</th><th>Wing</th><th>Paper</th><th>Clips</th><th>Fall time</th><th>Fair?</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,rows=[],base={w:'8',p:'1',c:'1'},seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function time(w,p,c){var t=1.1+0.14*(+w-5)-0.08*(+c)*1.2-0.18*(+p-1)*0.9+0.0;return Math.max(0.5,t+ (rnd()-.5)*0.08)}
+var sv=$('sv');function draw(y,spin){sv.innerHTML='<rect x="0" y="140" width="300" height="20" fill="#9bb77a"/><g transform="translate(150 '+y+')"><rect x="-2" y="-4" width="4" height="26" fill="#b45309"/><g transform="rotate('+spin+')"><rect x="'+(-8-$('wing').value*3)+'" y="-8" width="'+($('wing').value*3)+'" height="7" fill="#f1f5f9" stroke="#64748b"/></g><rect x="8" y="-8" width="'+($('wing').value*3)+'" height="7" fill="#e2e8f0" stroke="#64748b"/>'+'<rect x="-6" y="22" width="12" height="'+(+$('clip').value*5)+'" fill="#475569"/></g>'}
+draw(20,0);var anim=null;
+$('drop').onclick=function(){var w=$('wing').value,p=$('paper').value,c=$('clip').value,t=time(w,p,c);var diffs=0;var ref=rows.length?rows[0]:null;
+ var fair='first test';if(ref){diffs=(w!==ref.w)+(p!==ref.p)+(c!==ref.c);fair=diffs===0?'repeat':(diffs===1?'fair':'changed '+diffs+' things')}
+ rows.push({w:w,p:p,c:c,t:t});var tb=$('tb');var cls=fair==='fair'||fair==='repeat'||fair==='first test'?'ok':'flag';
+ var tr=document.createElement('tr');tr.innerHTML='<td>'+rows.length+'</td><td>'+w+' cm</td><td>'+(p==='1'?'Printer':'Card')+'</td><td>'+c+'</td><td>'+t.toFixed(2)+' s</td><td class="'+cls+'">'+fair+'</td>';tb.appendChild(tr);
+ $('msg').textContent=diffs>1?'You changed '+diffs+' things at once. You cannot tell which one caused the difference. Go back to the first row and change just one thing.':(rows.length===1?'Great. This is your starting test. Now change ONE thing.':'');
+ if(anim)cancelAnimationFrame(anim);var st=performance.now();(function f(n){var k=Math.min(1,(n-st)/(t*900));draw(20+k*110,k*720);if(k<1)anim=requestAnimationFrame(f)})(st)};
+$('clear').onclick=function(){rows=[];$('tb').innerHTML='';$('msg').textContent='';draw(20,0)};
+['wing','paper','clip'].forEach(function(i){$(i).onchange=function(){draw(20,0)}});
+})();
+</script></body></html>
