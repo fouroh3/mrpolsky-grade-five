@@ -1,0 +1,1753 @@
+{
+ "id": "energy-resources",
+ "subject": "science",
+ "title": "Energy Resources",
+ "path": "science/energy-resources/index.html",
+ "symbol": "ϟ",
+ "mark": "amber",
+ "accent": "#b45309",
+ "art": "assets/units/energy-resources/hero.svg",
+ "description": "Grade 5 science: forms of energy, energy changes, electric circuits, magnets and electromagnets, renewable and non-renewable energy resources, and saving energy. Five interactive labs.",
+ "intro": "Follow energy from a power plant to a light bulb, build circuits, make an electromagnet, power Alberta for a day and shrink a home's energy bill. Five hands-on labs.",
+ "goals": [
+  "I can name forms of energy and describe energy changes.",
+  "I can build and explain series and parallel circuits, and sort conductors and insulators.",
+  "I can describe how magnets and electromagnets work.",
+  "I can classify energy resources as renewable or non-renewable and explain trade-offs.",
+  "I can describe ways to save energy at home and explain why it matters."
+ ],
+ "centrepiece": {
+  "nav": "Power Alberta Lab",
+  "kicker": "Start here: keep the lights on",
+  "heading": "Power Alberta Lab: run the grid for a day",
+  "text": "Pick wind, sun, gas, hydro and more, then run a whole day. Can you keep the lights on all 24 hours? What happens when the Sun sets or the wind drops?",
+  "name": "energy-mix-lab",
+  "title": "Power Alberta Lab",
+  "height": 620,
+  "dark": false
+ },
+ "keywords": [
+  "forms of energy for kids",
+  "energy transformations grade 5",
+  "series and parallel circuits for kids",
+  "conductors and insulators",
+  "how do electromagnets work",
+  "renewable and non-renewable energy resources",
+  "how does Alberta make electricity",
+  "saving energy at home",
+  "Alberta grade 5 science energy",
+  "electricity and magnetism grade 5"
+ ],
+ "activities": [
+  {
+   "type": "interactive",
+   "provider": "PhET Interactive Simulations",
+   "title": "PhET: free science simulations",
+   "url": "https://phet.colorado.edu/",
+   "desc": "Search for \"Circuit Construction Kit\" and build real circuits on screen. Free, from the University of Colorado."
+  },
+  {
+   "type": "website",
+   "provider": "U.S. Energy Information Administration",
+   "title": "EIA Energy Kids",
+   "url": "https://www.eia.gov/kids/",
+   "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+  },
+  {
+   "type": "website",
+   "provider": "Alberta Electric System Operator",
+   "title": "AESO: how Alberta's power grid works",
+   "url": "https://www.aeso.ca/",
+   "desc": "See how much electricity Alberta is using and making right now (ask an adult)."
+  },
+  {
+   "type": "website",
+   "provider": "Natural Resources Canada",
+   "title": "Natural Resources Canada",
+   "url": "https://www.nrcan.gc.ca/",
+   "desc": "Canada's department for energy, mining and forests. Look for the kids and energy sections."
+  },
+  {
+   "type": "website",
+   "provider": "NASA Science for Kids",
+   "title": "NASA Science for Kids",
+   "url": "https://science.nasa.gov/kids/",
+   "desc": "Kid-friendly articles and videos about Earth, energy and space."
+  }
+ ],
+ "hub_review": [
+  {
+   "q": "A solar panel changes…",
+   "choices": [
+    "light into electrical energy",
+    "sound into heat",
+    "heat into motion",
+    "electricity into light"
+   ],
+   "answer": 0,
+   "explain": "Solar panels make electricity from sunlight.",
+   "feedback": [
+    null,
+    "Solar panels do not use sound.",
+    "Heat is not what a solar panel turns into motion.",
+    "That is the reverse: a bulb changes electricity into light."
+   ]
+  },
+  {
+   "q": "Energy is…",
+   "choices": [
+    "never made or used up, only changed",
+    "used up by machines",
+    "made by switches",
+    "destroyed as heat"
+   ],
+   "answer": 0,
+   "explain": "Conservation of energy.",
+   "feedback": [
+    null,
+    "Machines change energy from one form to another. They do not use it up.",
+    "A switch only controls the flow.",
+    "Heat is also a form of energy, so it is not destroyed."
+   ]
+  },
+  {
+   "q": "In a series circuit, if one bulb goes out…",
+   "choices": [
+    "all the bulbs go out",
+    "the others get brighter",
+    "nothing changes",
+    "the battery explodes"
+   ],
+   "answer": 0,
+   "explain": "There is only one path.",
+   "feedback": [
+    null,
+    "They do not get brighter.",
+    "Something changes.",
+    "Batteries do not explode."
+   ]
+  },
+  {
+   "q": "Which is an insulator?",
+   "choices": [
+    "Rubber",
+    "Copper",
+    "Iron nail",
+    "Aluminium foil"
+   ],
+   "answer": 0,
+   "explain": "Rubber blocks current.",
+   "feedback": [
+    null,
+    "Copper conducts.",
+    "Iron conducts.",
+    "Foil conducts."
+   ]
+  },
+  {
+   "q": "Like magnetic poles…",
+   "choices": [
+    "repel",
+    "attract",
+    "melt",
+    "make light"
+   ],
+   "answer": 0,
+   "explain": "N and N push apart.",
+   "feedback": [
+    null,
+    "Opposite poles attract, not like poles.",
+    "Magnets do not melt each other.",
+    "Magnets do not make light."
+   ]
+  },
+  {
+   "q": "To make an electromagnet stronger you can…",
+   "choices": [
+    "add more coils of wire",
+    "take away the battery",
+    "remove the core",
+    "use plastic wire"
+   ],
+   "answer": 0,
+   "explain": "More coils means more field.",
+   "feedback": [
+    null,
+    "No current, no magnet.",
+    "The iron core helps.",
+    "Plastic does not conduct."
+   ]
+  },
+  {
+   "q": "Which is a fossil fuel?",
+   "choices": [
+    "Natural gas",
+    "Wind",
+    "Solar",
+    "Hydro"
+   ],
+   "answer": 0,
+   "explain": "Formed from ancient life.",
+   "feedback": [
+    null,
+    "Wind is renewable.",
+    "Solar is renewable.",
+    "Hydro is renewable."
+   ]
+  },
+  {
+   "q": "Why is solar power not enough by itself?",
+   "choices": [
+    "The Sun is down at night",
+    "It is non-renewable",
+    "It uses coal",
+    "It makes smoke"
+   ],
+   "answer": 0,
+   "explain": "No sunlight, no solar power.",
+   "feedback": [
+    null,
+    "Solar is renewable.",
+    "It does not use coal.",
+    "It does not make smoke."
+   ]
+  },
+  {
+   "q": "An LED bulb uses about how much of the electricity of an old bulb for the same light?",
+   "choices": [
+    "One fifth",
+    "The same",
+    "Double",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "LEDs are much more efficient.",
+   "feedback": [
+    null,
+    "It is much less.",
+    "It is much less.",
+    "It still uses some."
+   ]
+  },
+  {
+   "q": "Think harder: a house is losing heat through its roof. What is the best fix?",
+   "choices": [
+    "Add attic insulation",
+    "Turn up the heat",
+    "Open the windows",
+    "Add more lights"
+   ],
+   "answer": 0,
+   "explain": "Insulation slows heat loss.",
+   "feedback": [
+    null,
+    "That uses more energy.",
+    "That loses more heat.",
+    "That does not help."
+   ]
+  }
+ ],
+ "challenge": {
+  "title": "Unit challenge: the Energy Audit",
+  "text": "Be an energy expert for your own home or classroom.",
+  "steps": [
+   "List the forms of energy and the energy changes in five devices.",
+   "Draw a circuit diagram of a simple light switch circuit.",
+   "Find three places to save energy.",
+   "Decide which energy mix you would use for Alberta in 2040 and explain why.",
+   "Compare your plan with a partner's.",
+   "Share your report with the class."
+  ]
+ },
+ "helping": {
+  "parents": "This unit connects energy at school to energy at home. Ask your child what the circuit breaker does, which light bulbs in your home are LEDs and where the heat escapes in winter. Dinner question: if the wind dies down tonight, where will Alberta's power come from?",
+  "teachers": "This unit covers forms and changes of energy, electricity and magnetism (the old Electricity & Magnetism pages), energy resources and energy conservation. Every lesson has its own lab. Classroom idea: run the Power Alberta lab in teams and compare mixes."
+ },
+ "lessons": [
+  {
+   "slug": "forms-of-energy",
+   "card": "assets/units/energy-resources/lesson-1.svg",
+   "title": "Forms of Energy and Energy Changes",
+   "nav_title": "Forms of energy",
+   "intro": "Energy makes everything happen: light, heat, movement, sound. It is never made and never used up. It only changes form. Follow the energy through a toaster, a bike and a power plant.",
+   "description": "Grade 5 science: forms of energy (light, heat, motion, sound, electrical, chemical and stored), energy transformations, waste heat and efficiency, with an energy transformer lab.",
+   "teaches": "Name forms of energy, describe energy changing from one form to another, and explain that some energy always becomes heat.",
+   "learn_heading": "What is energy and how does it change?",
+   "learn": [
+    {
+     "title": "Energy is the ability to make things change",
+     "body": "Energy makes things move, heat up, glow and make noise. You cannot hold it in your hand, but you see what it does. Energy is measured in joules (J). It is found in many forms.",
+     "visual": "<svg viewBox=\"0 0 690 150\" width=\"690\" role=\"img\" aria-label=\"Seven forms of energy: light, heat, motion, sound, electrical, chemical and stored.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"690\" height=\"150\" rx=\"14\" fill=\"#f1f6fc\"/><circle cx=\"48\" cy=\"48\" r=\"30\" fill=\"#eab308\" fill-opacity=\".15\" stroke=\"#eab308\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"48\" r=\"9\" fill=\"#eab308\"/><path d=\"M62.0 48.0L70.0 48.0\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M57.9 57.9L63.6 63.6\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M48.0 62.0L48.0 70.0\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M38.1 57.9L32.4 63.6\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M34.0 48.0L26.0 48.0\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M38.1 38.1L32.4 32.4\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M48.0 34.0L48.0 26.0\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M57.9 38.1L63.6 32.4\" stroke=\"#eab308\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"48\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#eab308\">Light</text><circle cx=\"140\" cy=\"48\" r=\"30\" fill=\"#ea580c\" fill-opacity=\".15\" stroke=\"#ea580c\" stroke-width=\"3\"/><path d=\"M140 66c-14 -8 -9 -20 0 -34c4 10 14 14 12 24c-1 6 -5 9 -12 10z\" fill=\"#ea580c\"/><text x=\"140\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#ea580c\">Heat</text><circle cx=\"232\" cy=\"48\" r=\"30\" fill=\"#16a34a\" fill-opacity=\".15\" stroke=\"#16a34a\" stroke-width=\"3\"/><path d=\"M214.0 48.0L236.0 48.0\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M248.0 48.0L236.0 54.6L236.0 41.4Z\" fill=\"#16a34a\"/><path d=\"M216 36h14M216 60h14\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"232\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#16a34a\">Motion</text><circle cx=\"324\" cy=\"48\" r=\"30\" fill=\"#9333ea\" fill-opacity=\".15\" stroke=\"#9333ea\" stroke-width=\"3\"/><path d=\"M310 42h8l10 -9v30l-10 -9h-8z\" fill=\"#9333ea\"/><path d=\"M334 40q6 8 0 16M340 35q10 13 0 26\" stroke=\"#9333ea\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"324\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#9333ea\">Sound</text><circle cx=\"416\" cy=\"48\" r=\"30\" fill=\"#2563eb\" fill-opacity=\".15\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M421 28l-14 31h11l-8 28l31 -39h-14l13 -20z\" fill=\"#2563eb\" stroke=\"#ca8a04\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"416\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#2563eb\">Electrical</text><circle cx=\"508\" cy=\"48\" r=\"30\" fill=\"#92400e\" fill-opacity=\".15\" stroke=\"#92400e\" stroke-width=\"3\"/><path d=\"M500 30h16v12l12 22a4 4 0 0 1 -4 6h-32a4 4 0 0 1 -4 -6l12 -22z\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M496 54h24\" stroke=\"#92400e\" stroke-width=\"3\"/><text x=\"508\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#92400e\">Chemical</text><circle cx=\"600\" cy=\"48\" r=\"30\" fill=\"#0d9488\" fill-opacity=\".15\" stroke=\"#0d9488\" stroke-width=\"3\"/><path d=\"M582 60L600 34L618 60z\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"600\" cy=\"30\" r=\"5\" fill=\"#0d9488\"/><text x=\"600\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0d9488\">Stored</text><text x=\"324\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">Energy can change from one form to another. It is never made or used up.</text></svg>"
+    },
+    {
+     "title": "Energy changes form",
+     "body": "A toaster changes electrical energy into heat. A solar panel changes light into electrical energy. A campfire changes the chemical energy stored in wood into heat and light. When energy changes from one form to another, that is an energy transformation."
+    },
+    {
+     "title": "Energy is never lost, but some becomes waste heat",
+     "body": "The total energy always stays the same. But every machine turns some energy into heat that we do not want. An old light bulb turns only about 5 out of every 100 joules into light. The other 95 become heat. An LED bulb wastes much less.",
+     "visual": "<svg viewBox=\"0 0 660 230\" width=\"660\" role=\"img\" aria-label=\"A bar chart of useful energy along a coal power chain starting at 100 joules: boiler heat 90, turbine motion 36, generator electricity 34, and 2 joules of light from an old bulb. The rest is wasted as heat.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"230\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Following 100 joules of energy from coal to light</text><rect x=\"36\" y=\"50\" width=\"60\" height=\"100\" rx=\"6\" fill=\"#92400e\"/><text x=\"66\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Coal</text><text x=\"66\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#92400e\">chemical</text><text x=\"66\" y=\"44.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#92400e\">100 J</text><path d=\"M102.0 118.0L151.0 118.0\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M160.0 118.0L151.0 123.0L151.0 113.0Z\" fill=\"#64748b\"/><rect x=\"168\" y=\"60\" width=\"60\" height=\"90\" rx=\"6\" fill=\"#ea580c\"/><text x=\"198\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Boiler</text><text x=\"198\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#ea580c\">heat</text><text x=\"198\" y=\"54.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#ea580c\">90 J</text><path d=\"M234.0 118.0L283.0 118.0\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M292.0 118.0L283.0 123.0L283.0 113.0Z\" fill=\"#64748b\"/><rect x=\"300\" y=\"114\" width=\"60\" height=\"36\" rx=\"6\" fill=\"#16a34a\"/><text x=\"330\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Turbine</text><text x=\"330\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#16a34a\">motion</text><text x=\"330\" y=\"108.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#16a34a\">36 J</text><path d=\"M366.0 118.0L415.0 118.0\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M424.0 118.0L415.0 123.0L415.0 113.0Z\" fill=\"#64748b\"/><rect x=\"432\" y=\"116\" width=\"60\" height=\"34\" rx=\"6\" fill=\"#2563eb\"/><text x=\"462\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Generator</text><text x=\"462\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#2563eb\">electrical</text><text x=\"462\" y=\"110.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">34 J</text><path d=\"M498.0 118.0L547.0 118.0\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M556.0 118.0L547.0 123.0L547.0 113.0Z\" fill=\"#64748b\"/><rect x=\"564\" y=\"144\" width=\"60\" height=\"6\" rx=\"6\" fill=\"#eab308\"/><text x=\"594\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f1f33\">Old bulb</text><text x=\"594\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#eab308\">light</text><text x=\"594\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#eab308\">2 J</text><text x=\"330\" y=\"216\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">At each step, some energy leaves as waste heat. Only 2 of the 100 joules end up as light.</text></svg>"
+    },
+    {
+     "title": "Efficiency tells us how well a device works",
+     "body": "Efficiency is the share of the energy that ends up doing the useful job. If 100 joules go in and 40 joules come out as light, the efficiency is 40 percent. A higher efficiency means less waste, which saves money and resources."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "A solar panel changes…",
+     "choices": [
+      "light into electrical energy",
+      "heat into sound",
+      "motion into chemical energy"
+     ],
+     "answer": 0,
+     "explain": "Solar panels turn light from the Sun into electricity.",
+     "feedback": [
+      null,
+      "A solar panel does not make sound.",
+      "That is not what a solar panel does."
+     ]
+    },
+    {
+     "q": "An old light bulb turns most of its energy into…",
+     "choices": [
+      "heat",
+      "light",
+      "sound"
+     ],
+     "answer": 0,
+     "explain": "Only about 5 percent becomes light. The rest is heat.",
+     "feedback": [
+      null,
+      "Only a little is light.",
+      "Light bulbs are quiet."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Energy",
+     "The ability to make things move, heat up, glow or change."
+    ],
+    [
+     "Joule (J)",
+     "The unit we use to measure energy.",
+     "jool"
+    ],
+    [
+     "Energy transformation",
+     "Energy changing from one form to another."
+    ],
+    [
+     "Chemical energy",
+     "Energy stored in food, fuel and batteries."
+    ],
+    [
+     "Electrical energy",
+     "Energy carried by moving electric charges."
+    ],
+    [
+     "Waste heat",
+     "Heat that a device gives off that we do not need."
+    ],
+    [
+     "Efficiency",
+     "The share of energy that does the useful job."
+    ]
+   ],
+   "explore": {
+    "heading": "Energy Transformer Lab",
+    "type": "interactive",
+    "name": "energy-transform-lab",
+    "title": "Energy Transformer Lab: follow the energy",
+    "height": 600,
+    "text": "Pick a device and watch where the energy goes. The bands always add up to the energy that went in. Build a chain to see how much useful energy is left at the end, then test yourself with Which form?",
+    "description": "Output shares are rounded teaching values."
+   },
+   "examples": [
+    {
+     "title": "Riding a bike with a dynamo light",
+     "steps": [
+      "Chemical energy from your breakfast gives your muscles energy.",
+      "Your muscles turn the pedals: motion energy.",
+      "The dynamo changes motion into electrical energy, and the lamp changes it into light (and some heat)."
+     ]
+    },
+    {
+     "title": "Why does a phone charger get warm?",
+     "steps": [
+      "Electrical energy flows through the charger.",
+      "Not all of it can be changed into the form the phone needs.",
+      "The rest becomes waste heat, so the charger feels warm."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Machines use up energy.\"",
+    "why": "Energy is never destroyed. A machine changes it from one form to another. What we call \"using up\" is really energy changing into forms we cannot use, such as heat spreading into the air."
+   },
+   "guided": {
+    "problem": "A battery powers a toy car. Let's trace the energy.",
+    "steps": [
+     {
+      "q": "What form of energy is stored in the battery? (chemical or sound)",
+      "answers": [
+       "chemical"
+      ],
+      "hint": "Batteries store energy in chemicals.",
+      "explain": "Batteries store chemical energy."
+     },
+     {
+      "q": "The motor changes electrical energy into what useful form? (motion or light)",
+      "answers": [
+       "motion"
+      ],
+      "hint": "The car moves.",
+      "explain": "Motion energy."
+     },
+     {
+      "q": "The motor also gets warm. What is that? (waste heat or new energy)",
+      "answers": [
+       "waste heat",
+       "heat",
+       "wasteheat"
+      ],
+      "hint": "Heat we do not need.",
+      "explain": "Waste heat."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which is an example of chemical energy?",
+     "choices": [
+      "The energy stored in food",
+      "A flying ball",
+      "A ringing bell",
+      "A glowing lamp"
+     ],
+     "answer": 0,
+     "explain": "Food stores chemical energy.",
+     "feedback": [
+      null,
+      "A flying ball has motion energy.",
+      "A ringing bell makes sound energy.",
+      "A lamp gives light energy."
+     ]
+    },
+    {
+     "q": "What does a campfire change chemical energy into?",
+     "choices": [
+      "Heat and light",
+      "Sound only",
+      "Motion only",
+      "Electricity"
+     ],
+     "answer": 0,
+     "explain": "Burning wood gives off heat and light.",
+     "feedback": [
+      null,
+      "There is some crackling, but that is not the main change.",
+      "A campfire does not push things.",
+      "A campfire does not make electricity."
+     ]
+    },
+    {
+     "q": "100 J go into a toaster. 90 J become heat for toasting. How much is wasted or other?",
+     "choices": [
+      "10 J",
+      "100 J",
+      "0 J",
+      "90 J"
+     ],
+     "answer": 0,
+     "explain": "100 minus 90 is 10 joules.",
+     "feedback": [
+      null,
+      "That would be everything.",
+      "Nothing disappears.",
+      "90 J is what was useful."
+     ]
+    },
+    {
+     "q": "Which bulb wastes less energy as heat?",
+     "choices": [
+      "LED",
+      "Old bulb",
+      "They waste the same",
+      "A bulb in the dark"
+     ],
+     "answer": 0,
+     "explain": "LEDs turn much more of their energy into light.",
+     "feedback": [
+      null,
+      "Old bulbs waste about 95 percent.",
+      "They are very different.",
+      "Darkness does not matter."
+     ]
+    },
+    {
+     "q": "Energy is…",
+     "choices": [
+      "never made or used up, only changed",
+      "used up when you turn a switch off",
+      "made by machines",
+      "destroyed when it becomes heat"
+     ],
+     "answer": 0,
+     "explain": "This is the law of conservation of energy.",
+     "feedback": [
+      null,
+      "The energy goes somewhere.",
+      "Machines do not create energy.",
+      "Heat is also energy."
+     ]
+    },
+    {
+     "q": "Think harder: why is a coal power plant's overall efficiency so low?",
+     "choices": [
+      "Energy is wasted as heat at every step",
+      "Coal has no energy",
+      "Wires make new energy",
+      "Light bulbs make electricity"
+     ],
+     "answer": 0,
+     "explain": "Boiler, turbine, generator and bulb each waste some energy.",
+     "feedback": [
+      null,
+      "Coal has lots of chemical energy.",
+      "Wires do not create energy.",
+      "Bulbs use electricity, not make it."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Every power plant is a chain of energy changes. In Alberta, many homes and businesses use electricity made when natural gas burns to heat water, make steam and spin turbines. Because some energy is lost at each step, saving electricity at home also saves much more fuel at the plant.",
+    "think": "Name a device in your home and say what energy goes in and what comes out."
+   },
+   "challenge": {
+    "title": "Go further: energy detective",
+    "text": "Walk around your home and list five devices.",
+    "steps": [
+     "For each, write the energy in and the energy out.",
+     "Which ones get warm? That is waste heat.",
+     "Which device wastes the most? How could you waste less?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "U.S. Energy Information Administration",
+     "title": "EIA Energy Kids",
+     "url": "https://www.eia.gov/kids/",
+     "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "NASA Science for Kids",
+     "url": "https://science.nasa.gov/kids/",
+     "desc": "Kid-friendly articles and videos about Earth, energy and space."
+    },
+    {
+     "type": "website",
+     "provider": "Natural Resources Canada",
+     "title": "Natural Resources Canada",
+     "url": "https://www.nrcan.gc.ca/",
+     "desc": "Canada's department for energy, mining and forests. Look for the kids and energy sections."
+    }
+   ],
+   "grownups": "This lesson introduces forms of energy and the idea that energy is conserved but spreads out as heat. Ask your child which of your appliances gets warm while it works, and why.",
+   "path": "science/energy-resources/forms-of-energy.html"
+  },
+  {
+   "slug": "electric-circuits",
+   "card": "assets/units/energy-resources/lesson-2.svg",
+   "title": "Electric Circuits",
+   "nav_title": "Circuits",
+   "intro": "Flip a switch and the light comes on. How does electricity know where to go? Build circuits, test materials and find out why one bulb going out can make all the others go out.",
+   "description": "Grade 5 science: electric circuits, conductors and insulators, switches, series and parallel circuits, and electrical safety, with a circuit lab.",
+   "teaches": "Explain what a complete circuit needs, compare series and parallel circuits, and sort materials into conductors and insulators.",
+   "learn_heading": "How does electricity flow around a circuit?",
+   "learn": [
+    {
+     "title": "A circuit is a loop",
+     "body": "Electric current is a flow of tiny charges. They need a complete, closed loop to flow: an energy source (such as a battery), wires, and a load (such as a bulb). A switch opens the loop to stop the flow, or closes it to start it. If there is a gap anywhere, the bulb goes out."
+    },
+    {
+     "title": "Conductors and insulators",
+     "body": "Materials that let electric current flow easily are conductors. Metals such as copper and aluminium are good conductors. Materials that stop the current are insulators: plastic, rubber, wood and glass. Wires are copper inside, and plastic around the outside to keep us safe."
+    },
+    {
+     "title": "Series and parallel",
+     "body": "In a series circuit there is one path. Bulbs share the push of the battery, so they are dimmer, and if one goes out they all go out. In a parallel circuit each bulb has its own path. They shine brightly and if one goes out, the others stay on. Houses are wired in parallel.",
+     "visual": "<svg viewBox=\"0 0 660 240\" width=\"660\" role=\"img\" aria-label=\"Two circuits. A series circuit has one path with two bulbs in a row. A parallel circuit gives each bulb its own path from the battery.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"165\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Series: one path</text><text x=\"495\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Parallel: two paths</text><path d=\"M40 60H290V190H40Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M34 104v44M46 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"26\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"54\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><rect x=\"110\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"128\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M121 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"190\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"208\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M201 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"165\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Bulbs share the push, so they are dimmer.</text><text x=\"165\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, all go out.</text><path d=\"M370 60H620V190H370Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M470 60V190M550 60V190\" stroke=\"#334155\" stroke-width=\"3.5\"/><rect x=\"356\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M364 104v44M376 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"356\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"384\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><rect x=\"452\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"470\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M463 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"532\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"550\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M543 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"495\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Each bulb has its own path: full brightness.</text><text x=\"495\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, the other stays on.</text></svg>"
+    },
+    {
+     "title": "Electricity safety",
+     "body": "Never put anything but a plug into a wall socket. Keep electricity and water apart. A wire connected straight across a battery with nothing in between is a short circuit. It gets hot fast. Stay far away from power lines, and tell an adult if you see a downed wire."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "A bulb stays dark when the switch is…",
+     "choices": [
+      "open",
+      "closed",
+      "made of metal"
+     ],
+     "answer": 0,
+     "explain": "An open switch breaks the loop.",
+     "feedback": [
+      null,
+      "A closed switch completes the circuit.",
+      "Metal switch parts conduct."
+     ]
+    },
+    {
+     "q": "Which is an insulator?",
+     "choices": [
+      "Rubber",
+      "Copper",
+      "Aluminium foil"
+     ],
+     "answer": 0,
+     "explain": "Rubber does not let current through.",
+     "feedback": [
+      null,
+      "Copper is a conductor.",
+      "Foil is a conductor."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Circuit",
+     "A complete loop that electric current can flow around."
+    ],
+    [
+     "Current",
+     "The flow of electric charge around a circuit."
+    ],
+    [
+     "Conductor",
+     "A material that lets electric current flow easily."
+    ],
+    [
+     "Insulator",
+     "A material that stops electric current."
+    ],
+    [
+     "Series circuit",
+     "A circuit with only one path."
+    ],
+    [
+     "Parallel circuit",
+     "A circuit with more than one path."
+    ],
+    [
+     "Switch",
+     "A part that opens or closes a circuit."
+    ],
+    [
+     "Load",
+     "A part that uses the energy, such as a bulb."
+    ]
+   ],
+   "explore": {
+    "heading": "Circuit Lab",
+    "type": "interactive",
+    "name": "circuit-lab",
+    "title": "Circuit Lab: build and test circuits",
+    "height": 600,
+    "text": "Close the switch and watch the charges flow. Switch between one bulb, series and parallel. Unscrew a bulb to see what happens. Test eight objects to find the conductors.",
+    "description": "Each bulb is 10 ohms, and each cell is 1.5 volts."
+   },
+   "examples": [
+    {
+     "title": "Why do old-style Christmas lights all go out?",
+     "steps": [
+      "They are wired in series: one path.",
+      "When one bulb burns out, the loop is broken.",
+      "Every bulb goes dark, so you have to find the broken one. Modern strings use parallel paths or special bypasses."
+     ]
+    },
+    {
+     "title": "Testing a spoon",
+     "steps": [
+      "Place a steel spoon in the gap of a circuit.",
+      "The bulb lights, so the spoon lets current through.",
+      "The steel spoon is a conductor. A plastic spoon would leave the bulb dark."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Electricity is used up as it goes around a circuit.\"",
+    "why": "The charges are not used up, and the same current flows through the whole loop. It is the energy the charges carry that gets changed into light and heat in the bulb."
+   },
+   "guided": {
+    "problem": "A circuit has a battery, a closed switch and two bulbs in series. One bulb is unscrewed.",
+    "steps": [
+     {
+      "q": "Is the loop complete now? (yes or no)",
+      "answers": [
+       "no"
+      ],
+      "hint": "An unscrewed bulb leaves a gap.",
+      "explain": "The gap breaks the loop."
+     },
+     {
+      "q": "Does the other bulb stay lit? (yes or no)",
+      "answers": [
+       "no"
+      ],
+      "hint": "In a series circuit there is only one path.",
+      "explain": "Both go out."
+     },
+     {
+      "q": "To keep the other bulb lit, you would wire the bulbs in…",
+      "answers": [
+       "parallel"
+      ],
+      "hint": "Each bulb needs its own path.",
+      "explain": "Parallel."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "What does a circuit need to work?",
+     "choices": [
+      "A source, a complete loop and a load",
+      "Only a battery",
+      "Only a bulb",
+      "A magnet"
+     ],
+     "answer": 0,
+     "explain": "A complete loop with an energy source and a load.",
+     "feedback": [
+      null,
+      "A battery alone does not make a light.",
+      "A bulb alone needs a source.",
+      "Magnets are not needed."
+     ]
+    },
+    {
+     "q": "In which circuit does one bulb going out leave the other lit?",
+     "choices": [
+      "Parallel",
+      "Series",
+      "Neither",
+      "A broken circuit"
+     ],
+     "answer": 0,
+     "explain": "Each bulb has its own path.",
+     "feedback": [
+      null,
+      "In a series circuit both go out.",
+      "One of them works.",
+      "A broken circuit has no current."
+     ]
+    },
+    {
+     "q": "Which pair are both conductors?",
+     "choices": [
+      "Copper wire and aluminium foil",
+      "Rubber and plastic",
+      "Wood and glass",
+      "Plastic and copper"
+     ],
+     "answer": 0,
+     "explain": "Metals are conductors.",
+     "feedback": [
+      null,
+      "Rubber and plastic are insulators.",
+      "Wood and glass are insulators.",
+      "Plastic is an insulator."
+     ]
+    },
+    {
+     "q": "Why are wires covered with plastic?",
+     "choices": [
+      "Plastic is an insulator, so it keeps us safe",
+      "Plastic makes the electricity stronger",
+      "It looks nicer",
+      "It makes the wire colder"
+     ],
+     "answer": 0,
+     "explain": "The metal carries the current, and the plastic keeps it inside.",
+     "feedback": [
+      null,
+      "Plastic does not make electricity stronger.",
+      "Safety is the main reason.",
+      "It does not cool the wire."
+     ]
+    },
+    {
+     "q": "Adding a second bulb in series makes the first bulb…",
+     "choices": [
+      "dimmer",
+      "brighter",
+      "the same",
+      "explode"
+     ],
+     "answer": 0,
+     "explain": "The battery's push is shared.",
+     "feedback": [
+      null,
+      "It does not get brighter.",
+      "It changes.",
+      "Bulbs do not explode."
+     ]
+    },
+    {
+     "q": "Think harder: why are the lights in houses wired in parallel?",
+     "choices": [
+      "So each light works on its own",
+      "To use more electricity",
+      "Because wires are cheaper",
+      "To make them dim"
+     ],
+     "answer": 0,
+     "explain": "One light going out should not turn all the others off.",
+     "feedback": [
+      null,
+      "Wiring in parallel does not raise electricity use.",
+      "Wire cost is not the main reason.",
+      "Parallel circuits keep lights bright, not dim."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's electricity travels from power plants through high-voltage lines, transformers and wires to every home. Electricians design circuits with breakers that open the loop if too much current flows, so that wires do not overheat.",
+    "think": "Where in your home could a conductor be dangerous, and where is an insulator keeping you safe?"
+   },
+   "challenge": {
+    "title": "Go further: build a quiz board",
+    "text": "With an adult, use a battery, bulb and two wires to test objects around the house.",
+    "steps": [
+     "Predict which are conductors.",
+     "Test them (never use a wall socket).",
+     "Record your results in a table. How accurate were you?"
+    ]
+   },
+   "activities": [
+    {
+     "type": "interactive",
+     "provider": "PhET Interactive Simulations",
+     "title": "PhET: free science simulations",
+     "url": "https://phet.colorado.edu/",
+     "desc": "Search for \"Circuit Construction Kit\" and build real circuits on screen. Free, from the University of Colorado."
+    },
+    {
+     "type": "website",
+     "provider": "U.S. Energy Information Administration",
+     "title": "EIA Energy Kids",
+     "url": "https://www.eia.gov/kids/",
+     "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "NASA Science for Kids",
+     "url": "https://science.nasa.gov/kids/",
+     "desc": "Kid-friendly articles and videos about Earth, energy and space."
+    }
+   ],
+   "grownups": "This lesson covers simple circuits. A battery, a small bulb and some wire let your child test conductors safely. Never use wall power. Ask: what is the weakest link in a series circuit?",
+   "path": "science/energy-resources/electric-circuits.html"
+  },
+  {
+   "slug": "magnets",
+   "card": "assets/units/energy-resources/lesson-3.svg",
+   "title": "Magnets and Electromagnets",
+   "nav_title": "Magnets",
+   "intro": "Magnets pull and push without touching. A magnet can even be made from electricity. Find out how a compass works and how a crane picks up a car.",
+   "description": "Grade 5 science: magnets and poles, magnetic fields, what sticks to a magnet, Earth's magnetism and the compass, and how electromagnets work, with a magnet lab.",
+   "teaches": "Describe magnetic poles and fields, say what a magnet attracts, and explain how an electromagnet works and how to make it stronger.",
+   "learn_heading": "How do magnets work?",
+   "learn": [
+    {
+     "title": "Poles attract and repel",
+     "body": "Every magnet has two ends called poles: north (N) and south (S). Opposite poles attract. Like poles repel. The force works across a gap, even through paper.",
+     "visual": "<svg viewBox=\"0 0 680 206\" width=\"680\" role=\"img\" aria-label=\"Two bar magnets. When the south pole of one faces the north pole of the other they attract. When two south poles face each other they repel.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"680\" height=\"206\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Opposite poles attract. Like poles repel.</text><rect x=\"60\" y=\"44\" width=\"60\" height=\"30\" fill=\"#dc2626\"/><rect x=\"120\" y=\"44\" width=\"60\" height=\"30\" fill=\"#2563eb\"/><text x=\"90\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">N</text><text x=\"150\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">S</text><rect x=\"240\" y=\"44\" width=\"60\" height=\"30\" fill=\"#dc2626\"/><rect x=\"300\" y=\"44\" width=\"60\" height=\"30\" fill=\"#2563eb\"/><text x=\"270\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">N</text><text x=\"330\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">S</text><path d=\"M186.0 59.0L194.0 59.0\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M206.0 59.0L194.0 65.6L194.0 52.4Z\" fill=\"#16a34a\"/><path d=\"M234.0 59.0L226.0 59.0\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M214.0 59.0L226.0 52.4L226.0 65.6Z\" fill=\"#16a34a\"/><text x=\"540\" y=\"66\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#16a34a\">S and N attract</text><rect x=\"60\" y=\"120\" width=\"60\" height=\"30\" fill=\"#dc2626\"/><rect x=\"120\" y=\"120\" width=\"60\" height=\"30\" fill=\"#2563eb\"/><text x=\"90\" y=\"141\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">N</text><text x=\"150\" y=\"141\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">S</text><rect x=\"240\" y=\"120\" width=\"60\" height=\"30\" fill=\"#2563eb\"/><rect x=\"300\" y=\"120\" width=\"60\" height=\"30\" fill=\"#dc2626\"/><text x=\"270\" y=\"141\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">S</text><text x=\"330\" y=\"141\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#fff\">N</text><path d=\"M207.0 135.0L197.0 135.0\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M185.0 135.0L197.0 128.4L197.0 141.6Z\" fill=\"#dc2626\"/><path d=\"M213.0 135.0L223.0 135.0\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M235.0 135.0L223.0 141.6L223.0 128.4Z\" fill=\"#dc2626\"/><text x=\"540\" y=\"142\" text-anchor=\"start\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">S and S repel</text><text x=\"330\" y=\"190\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">Every magnet has a north pole (N) and a south pole (S). Cut it in half and each piece has both.</text></svg>"
+    },
+    {
+     "title": "What sticks to a magnet?",
+     "body": "Magnets attract iron, steel, nickel and cobalt. They do not attract copper, aluminium, plastic, wood or glass. A coin may look metal, but most coins are not magnetic. A magnet's pull is called a magnetic force."
+    },
+    {
+     "title": "Earth is a giant magnet",
+     "body": "The space around a magnet where its force acts is called its magnetic field. Earth has a magnetic field, too. A compass needle is a tiny magnet that lines up with it, so one end always points north. People have found their way with compasses for hundreds of years."
+    },
+    {
+     "title": "Electromagnets: switch-on magnets",
+     "body": "When electric current flows through a coil of wire, the coil becomes a magnet. Wrap the coil around an iron nail and it gets much stronger. More coils, more battery cells and an iron core make it stronger. Switch the current off, and the magnetism goes away. Scrapyard cranes use big electromagnets to lift old cars.",
+     "visual": "<svg viewBox=\"0 0 680 220\" width=\"680\" role=\"img\" aria-label=\"An electromagnet: an iron nail wrapped in a coil of wire connected to a battery. It picks up paper clips while the current flows.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"680\" height=\"220\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">An electromagnet is a magnet you can switch on and off</text><rect x=\"170\" y=\"86\" width=\"260\" height=\"28\" rx=\"6\" fill=\"#94a3b8\"/><path d=\"M190 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M210 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M230 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M270 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M290 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M310 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M330 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M350 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M370 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M390 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M240 126V170H80M360 126V170H520\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\"/><rect x=\"520\" y=\"150\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M528 148v44M540 158v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"520\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"548\" y=\"152\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#dc2626\">N</text><text x=\"452\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#2563eb\">S</text><path d=\"M138 126h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M141 142h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M144 158h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"330\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">iron nail</text><text x=\"330\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\">coil of wire</text><text x=\"330\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">More coils, more battery cells and an iron core make it stronger. Switch off: it stops.</text></svg>"
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "What happens when two north poles meet?",
+     "choices": [
+      "They repel",
+      "They attract",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Like poles repel.",
+     "feedback": [
+      null,
+      "Attract happens with opposite poles.",
+      "There is always a force."
+     ]
+    },
+    {
+     "q": "An electromagnet gets stronger with…",
+     "choices": [
+      "more coils and more battery cells",
+      "less wire",
+      "a plastic core"
+     ],
+     "answer": 0,
+     "explain": "More current and more turns make a stronger field.",
+     "feedback": [
+      null,
+      "Less wire makes a weaker magnet.",
+      "An iron core makes it stronger, not plastic."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Magnet",
+     "An object that attracts iron and some other metals."
+    ],
+    [
+     "Pole",
+     "One of the two ends of a magnet where the force is strongest."
+    ],
+    [
+     "Magnetic field",
+     "The space around a magnet where its force works."
+    ],
+    [
+     "Attract",
+     "To pull toward."
+    ],
+    [
+     "Repel",
+     "To push away."
+    ],
+    [
+     "Compass",
+     "A tool with a magnetic needle that points north."
+    ],
+    [
+     "Electromagnet",
+     "A magnet made with an electric current in a coil of wire."
+    ]
+   ],
+   "explore": {
+    "heading": "Magnet Lab",
+    "type": "interactive",
+    "name": "magnet-lab",
+    "title": "Magnet Lab: poles, fields and electromagnets",
+    "height": 600,
+    "text": "Push two magnets together, flip one over and feel the difference. Explore the field lines with a compass. Build an electromagnet and pick up paper clips. Test eight objects to see what sticks.",
+    "description": "A simplified model of magnetic forces."
+   },
+   "examples": [
+    {
+     "title": "Making an electromagnet",
+     "steps": [
+      "Wrap 20 turns of wire around an iron nail.",
+      "Connect the ends to a battery (with an adult's help).",
+      "The nail picks up paper clips. Disconnect the battery and they drop."
+     ]
+    },
+    {
+     "title": "Which poles?",
+     "steps": [
+      "You push two magnets together and they snap together.",
+      "Opposite poles attract, so one is N and the other is S where they meet.",
+      "Flip one around and they push apart: two like poles."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Magnets attract all metals.\"",
+    "why": "Magnets only attract a few metals: iron, steel, nickel and cobalt. Copper, aluminium, gold and silver are not attracted."
+   },
+   "guided": {
+    "problem": "You want to make an electromagnet stronger.",
+    "steps": [
+     {
+      "q": "Should you add more coils or fewer coils?",
+      "answers": [
+       "more",
+       "more coils"
+      ],
+      "hint": "More turns, more field.",
+      "explain": "More coils."
+     },
+     {
+      "q": "Should the core be iron or plastic?",
+      "answers": [
+       "iron"
+      ],
+      "hint": "Magnets attract iron.",
+      "explain": "An iron core."
+     },
+     {
+      "q": "Adding another battery cell makes the current (bigger or smaller)?",
+      "answers": [
+       "bigger",
+       "larger",
+       "greater",
+       "more"
+      ],
+      "hint": "More push.",
+      "explain": "A bigger current."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Opposite poles of two magnets…",
+     "choices": [
+      "attract",
+      "repel",
+      "turn into iron",
+      "disappear"
+     ],
+     "answer": 0,
+     "explain": "N and S pull together.",
+     "feedback": [
+      null,
+      "Like poles repel.",
+      "Magnets do not change material.",
+      "The poles do not vanish."
+     ]
+    },
+    {
+     "q": "Which material is attracted to a magnet?",
+     "choices": [
+      "Iron",
+      "Plastic",
+      "Wood",
+      "Aluminium"
+     ],
+     "answer": 0,
+     "explain": "Iron is magnetic.",
+     "feedback": [
+      null,
+      "Plastic is not magnetic.",
+      "Wood is not magnetic.",
+      "Aluminium is not magnetic."
+     ]
+    },
+    {
+     "q": "A compass needle points north because…",
+     "choices": [
+      "it lines up with Earth's magnetic field",
+      "it is attracted to the North Star",
+      "the Sun pulls it",
+      "it is lighter on one end"
+     ],
+     "answer": 0,
+     "explain": "Earth is a giant magnet.",
+     "feedback": [
+      null,
+      "It has nothing to do with stars.",
+      "The Sun does not pull it.",
+      "It is a tiny magnet."
+     ]
+    },
+    {
+     "q": "An electromagnet loses its magnetism when…",
+     "choices": [
+      "the current is switched off",
+      "it gets old",
+      "it is turned upside down",
+      "it is held in a dark room"
+     ],
+     "answer": 0,
+     "explain": "No current, no field.",
+     "feedback": [
+      null,
+      "It does not wear out quickly.",
+      "Orientation does not matter.",
+      "Light is not involved."
+     ]
+    },
+    {
+     "q": "Which would NOT make an electromagnet stronger?",
+     "choices": [
+      "Removing the iron core",
+      "More coils",
+      "More battery cells",
+      "An iron nail core"
+     ],
+     "answer": 0,
+     "explain": "The iron core helps greatly.",
+     "feedback": [
+      null,
+      "More coils help.",
+      "More cells help.",
+      "The iron nail helps."
+     ]
+    },
+    {
+     "q": "Think harder: why would a scrapyard crane use an electromagnet, not a regular magnet?",
+     "choices": [
+      "It can be switched off to drop the load",
+      "It is cheaper",
+      "It is always weaker",
+      "It attracts all metals"
+     ],
+     "answer": 0,
+     "explain": "Turning off the current releases the car.",
+     "feedback": [
+      null,
+      "Cost is not the key reason.",
+      "Electromagnets can be very strong.",
+      "It still attracts only iron and steel."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Electromagnets are everywhere: in doorbells, speakers, electric motors, MRI machines and in the generators that make Alberta's electricity. A generator spins magnets near coils of wire to make current. In some trains, magnets even lift the train off the track.",
+    "think": "Where do you think electromagnets are hiding in your house?"
+   },
+   "challenge": {
+    "title": "Go further: a magnet trail",
+    "text": "Tape a paper clip to a string and attach a small bar magnet underneath a table.",
+    "steps": [
+     "Can you make the clip float below the magnet without touching?",
+     "How many sheets of paper can the force go through?",
+     "Explain what you found using the word \"field\"."
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "U.S. Energy Information Administration",
+     "title": "EIA Energy Kids",
+     "url": "https://www.eia.gov/kids/",
+     "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+    },
+    {
+     "type": "interactive",
+     "provider": "PhET Interactive Simulations",
+     "title": "PhET: free science simulations",
+     "url": "https://phet.colorado.edu/",
+     "desc": "Search for \"Circuit Construction Kit\" and build real circuits on screen. Free, from the University of Colorado."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "NASA Science for Kids",
+     "url": "https://science.nasa.gov/kids/",
+     "desc": "Kid-friendly articles and videos about Earth, energy and space."
+    }
+   ],
+   "grownups": "This lesson covers magnets, compasses and electromagnets. A fridge magnet and a compass are all you need. Ask your child to find five things in your home that magnets stick to.",
+   "path": "science/energy-resources/magnets.html"
+  },
+  {
+   "slug": "energy-resources",
+   "card": "assets/units/energy-resources/lesson-4.svg",
+   "title": "Energy Resources: Renewable and Non-renewable",
+   "nav_title": "Energy resources",
+   "intro": "Where does the power for your lights come from? In Alberta, the answer includes natural gas, wind, sunshine, water and coal. Learn what each one is, then run the power grid for a whole day.",
+   "description": "Grade 5 science: renewable and non-renewable energy resources, fossil fuels, solar, wind, hydro, geothermal and biomass, how Alberta makes electricity, and a power grid game.",
+   "teaches": "Classify energy resources as renewable or non-renewable, describe how Alberta makes electricity and explain the pros and cons of each source.",
+   "learn_heading": "Where does our energy come from?",
+   "learn": [
+    {
+     "title": "Two kinds of resources",
+     "body": "An energy resource is something we use to make energy. A renewable resource is replaced by nature quickly, so it can keep being used: the Sun, the wind, moving water, heat from inside Earth and plants. A non-renewable resource takes millions of years to form, so once we use it, it is gone for a very long time: coal, oil, natural gas and uranium.",
+     "visual": "<svg viewBox=\"0 0 660 256\" width=\"660\" role=\"img\" aria-label=\"Two lists. Renewable energy sources: sun, wind, moving water, heat from the Earth, and plants and waste. Non-renewable sources: coal, oil, natural gas and uranium.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"256\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"165\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#15803d\">Renewable</text><text x=\"495\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#b45309\">Non-renewable</text><text x=\"165\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Replaced quickly by nature</text><text x=\"495\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Take millions of years to form</text><rect x=\"14\" y=\"52\" width=\"302\" height=\"190\" rx=\"10\" fill=\"#dcfce7\"/><rect x=\"344\" y=\"52\" width=\"302\" height=\"190\" rx=\"10\" fill=\"#ffedd5\"/><circle cx=\"38\" cy=\"82\" r=\"6\" fill=\"#16a34a\"/><text x=\"54\" y=\"87\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Sun (solar)</text><circle cx=\"38\" cy=\"115\" r=\"6\" fill=\"#16a34a\"/><text x=\"54\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Wind</text><circle cx=\"38\" cy=\"148\" r=\"6\" fill=\"#16a34a\"/><text x=\"54\" y=\"153\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Moving water (hydro)</text><circle cx=\"38\" cy=\"181\" r=\"6\" fill=\"#16a34a\"/><text x=\"54\" y=\"186\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Heat from Earth (geothermal)</text><circle cx=\"38\" cy=\"214\" r=\"6\" fill=\"#16a34a\"/><text x=\"54\" y=\"219\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Plants and waste (biomass)</text><circle cx=\"368\" cy=\"82\" r=\"6\" fill=\"#ea580c\"/><text x=\"384\" y=\"87\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Coal</text><circle cx=\"368\" cy=\"115\" r=\"6\" fill=\"#ea580c\"/><text x=\"384\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Oil</text><circle cx=\"368\" cy=\"148\" r=\"6\" fill=\"#ea580c\"/><text x=\"384\" y=\"153\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Natural gas</text><circle cx=\"368\" cy=\"181\" r=\"6\" fill=\"#ea580c\"/><text x=\"384\" y=\"186\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Uranium (nuclear)</text><text x=\"495\" y=\"225\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#334155\">Coal, oil and gas formed from ancient living things.</text></svg>"
+    },
+    {
+     "title": "Fossil fuels",
+     "body": "Coal, oil and natural gas are fossil fuels. They formed from ancient plants and tiny sea animals buried for millions of years. They store a lot of chemical energy and are easy to move and burn. Alberta has huge amounts of oil, natural gas and coal. But burning them makes carbon dioxide, which traps heat in the air."
+    },
+    {
+     "title": "Renewable choices in Alberta",
+     "body": "Wind farms in southern Alberta spin turbines. Solar panels turn sunshine into electricity. Dams make hydroelectricity from moving water. Some places use heat from underground, or burn waste wood and farm waste (biomass). Each has good points and not-so-good points. Wind and sun do not run all the time, so the grid needs backup, such as gas plants or batteries."
+    },
+    {
+     "title": "The grid must always balance",
+     "body": "Electricity cannot be stored easily in large amounts, so the power made must match the power used every second. People use more in the evening and in winter. Grid operators turn plants up and down all day to keep it balanced. A mix of different sources is more reliable than any single one."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Which is a renewable resource?",
+     "choices": [
+      "Wind",
+      "Coal",
+      "Natural gas"
+     ],
+     "answer": 0,
+     "explain": "Wind keeps blowing, so it is renewable.",
+     "feedback": [
+      null,
+      "Coal is a fossil fuel, non-renewable.",
+      "Natural gas is a fossil fuel."
+     ]
+    },
+    {
+     "q": "Fossil fuels formed from…",
+     "choices": [
+      "ancient plants and animals",
+      "rocks only",
+      "sunlight today"
+     ],
+     "answer": 0,
+     "explain": "They took millions of years.",
+     "feedback": [
+      null,
+      "They are not just rocks.",
+      "Today's sunlight is a renewable resource."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Renewable resource",
+     "A resource that nature replaces quickly, such as wind and sunlight."
+    ],
+    [
+     "Non-renewable resource",
+     "A resource that takes millions of years to form."
+    ],
+    [
+     "Fossil fuel",
+     "A fuel made from ancient living things: coal, oil and natural gas."
+    ],
+    [
+     "Hydroelectricity",
+     "Electricity made from the energy of moving water.",
+     "HIGH-droh-ee-LEK-triss-ih-tee"
+    ],
+    [
+     "Biomass",
+     "Plants and waste that are burned for energy."
+    ],
+    [
+     "Geothermal",
+     "Heat from inside Earth.",
+     "jee-oh-THER-mul"
+    ],
+    [
+     "Power grid",
+     "The network of power plants, lines and users that share electricity."
+    ],
+    [
+     "Carbon dioxide",
+     "A gas that forms when fuels burn. It traps heat in the air."
+    ]
+   ],
+   "explore": {
+    "heading": "Power Alberta Lab",
+    "type": "interactive",
+    "name": "energy-mix-lab",
+    "title": "Power Alberta Lab: keep the lights on for a day",
+    "height": 600,
+    "text": "Choose your power plants and run the day. Can you keep the lights on all 24 hours? Try a mix of wind, sun and gas. See what happens at night with only solar, and what a battery can do.",
+    "description": "A simplified model. Numbers are rounded teaching values."
+   },
+   "examples": [
+    {
+     "title": "Why not just use solar?",
+     "steps": [
+      "Solar panels make no electricity at night.",
+      "Winter days in Alberta are short, and the Sun is low.",
+      "So we need other sources or batteries for the dark hours."
+     ]
+    },
+    {
+     "title": "A good energy mix",
+     "steps": [
+      "Use wind and solar when they are working to save fuel.",
+      "Keep steady plants (like gas or hydro) ready to fill gaps.",
+      "Add batteries to store extra for later."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Renewable means it never has any bad effects.\"",
+    "why": "Renewable only means nature replaces the resource. Every source has trade-offs: wind turbines need land and can affect birds, dams change rivers, solar panels need materials to make. We compare the good and bad points of each."
+   },
+   "guided": {
+    "problem": "A town wants to power itself. It has a windy ridge and a sunny valley.",
+    "steps": [
+     {
+      "q": "Are wind and sun renewable or non-renewable?",
+      "answers": [
+       "renewable"
+      ],
+      "hint": "They are replaced all the time.",
+      "explain": "Renewable."
+     },
+     {
+      "q": "It is a calm night. Which of the two will NOT help? (sun or wind)",
+      "answers": [
+       "sun",
+       "solar"
+      ],
+      "hint": "Night.",
+      "explain": "No solar at night."
+     },
+     {
+      "q": "To stay powered on calm nights, the town could add a (battery or telescope)?",
+      "answers": [
+       "battery"
+      ],
+      "hint": "To store energy.",
+      "explain": "A battery."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which of these is a fossil fuel?",
+     "choices": [
+      "Natural gas",
+      "Wind",
+      "Sunlight",
+      "Moving water"
+     ],
+     "answer": 0,
+     "explain": "Natural gas formed from ancient life.",
+     "feedback": [
+      null,
+      "Wind is renewable.",
+      "Sunlight is renewable.",
+      "Water is renewable."
+     ]
+    },
+    {
+     "q": "What is a problem with using only solar power?",
+     "choices": [
+      "It does not work at night",
+      "The Sun runs out",
+      "Panels make carbon dioxide while working",
+      "It is non-renewable"
+     ],
+     "answer": 0,
+     "explain": "Solar needs sunlight.",
+     "feedback": [
+      null,
+      "The Sun will last billions of years.",
+      "Working panels do not burn fuel.",
+      "Solar is renewable."
+     ]
+    },
+    {
+     "q": "Why do power plants turn up and down all day?",
+     "choices": [
+      "Electricity use changes, and supply must match it",
+      "To save paper",
+      "To make more wind",
+      "Because they get bored"
+     ],
+     "answer": 0,
+     "explain": "Supply must match demand.",
+     "feedback": [
+      null,
+      "Paper has nothing to do with it.",
+      "Power plants cannot make wind.",
+      "Power plants do not get bored. They follow how much electricity people use."
+     ]
+    },
+    {
+     "q": "Which is a good point about wind power?",
+     "choices": [
+      "It makes electricity without burning fuel",
+      "It always works",
+      "It is non-renewable",
+      "It works only at night"
+     ],
+     "answer": 0,
+     "explain": "No fuel is burned to make it.",
+     "feedback": [
+      null,
+      "It depends on the wind.",
+      "Wind is renewable.",
+      "It can work any time the wind blows."
+     ]
+    },
+    {
+     "q": "A resource that takes millions of years to form is…",
+     "choices": [
+      "non-renewable",
+      "renewable",
+      "solar",
+      "unlimited"
+     ],
+     "answer": 0,
+     "explain": "That is what non-renewable means.",
+     "feedback": [
+      null,
+      "Renewable means replaced quickly.",
+      "Solar is a renewable source.",
+      "Nothing here is unlimited."
+     ]
+    },
+    {
+     "q": "Think harder: why is a mix of energy sources a good idea?",
+     "choices": [
+      "If one source is low, others can fill the gap",
+      "It is more confusing",
+      "It guarantees zero pollution",
+      "It uses more fuel"
+     ],
+     "answer": 0,
+     "explain": "Different sources work at different times.",
+     "feedback": [
+      null,
+      "The goal is reliability.",
+      "It does not guarantee zero pollution.",
+      "It can use less."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's economy has grown from oil, natural gas and coal, and many families work in energy. Alberta also has some of Canada's best sun and wind. People are working on new technology, such as better batteries, geothermal wells and carbon capture. Your generation will decide the mix.",
+    "think": "If you ran Alberta's energy for a day, what mix would you choose and why?"
+   },
+   "challenge": {
+    "title": "Go further: pros and cons poster",
+    "text": "Choose three energy sources.",
+    "steps": [
+     "Make a poster with a picture, where it comes from and whether it is renewable.",
+     "List one good and one not-so-good point for each.",
+     "Present your poster to the class and explain which source you would pick for Alberta."
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "Alberta Electric System Operator",
+     "title": "AESO: how Alberta's power grid works",
+     "url": "https://www.aeso.ca/",
+     "desc": "See how much electricity Alberta is using and making right now (ask an adult)."
+    },
+    {
+     "type": "website",
+     "provider": "U.S. Energy Information Administration",
+     "title": "EIA Energy Kids",
+     "url": "https://www.eia.gov/kids/",
+     "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+    },
+    {
+     "type": "website",
+     "provider": "Natural Resources Canada",
+     "title": "Natural Resources Canada",
+     "url": "https://www.nrcan.gc.ca/",
+     "desc": "Canada's department for energy, mining and forests. Look for the kids and energy sections."
+    }
+   ],
+   "grownups": "This lesson compares renewable and non-renewable energy. It is meant to be balanced: every source has trade-offs. Ask your child which mix they would choose and what they would worry about.",
+   "path": "science/energy-resources/energy-resources.html"
+  },
+  {
+   "slug": "saving-energy",
+   "card": "assets/units/energy-resources/lesson-5.svg",
+   "title": "Saving Energy at Home",
+   "nav_title": "Saving energy",
+   "intro": "The cleanest energy is the energy we do not use. See how a wasteful Alberta home can cut its energy use in half, and become an energy detective.",
+   "description": "Grade 5 science: saving energy, conservation, efficiency, insulation, LED lighting, heat loss in an Alberta home, and reduce, reuse and recycle, with an energy saver lab.",
+   "teaches": "Describe ways to use energy wisely at home and explain how saving energy saves money and resources.",
+   "learn_heading": "How can we use less energy?",
+   "learn": [
+    {
+     "title": "Where does a home use energy?",
+     "body": "In a cold place like Alberta, most of a home's energy goes into heating. The rest goes into hot water, lights, appliances and electronics. Cars use a lot of energy, too. Energy costs money, and making it can add carbon dioxide to the air."
+    },
+    {
+     "title": "Heat escapes",
+     "body": "Heat always flows from warm places to cold places. In winter it leaks out through the roof, walls, windows and doors. Insulation, double-pane windows and door seals slow it down, so the furnace works less."
+    },
+    {
+     "title": "Efficient devices",
+     "body": "An LED bulb gives the same light as an old bulb but uses about one fifth of the electricity. An efficient fridge and a well-sealed house save energy all year. Devices left on standby still use power, so unplug chargers you are not using."
+    },
+    {
+     "title": "Small habits add up",
+     "body": "Turn off lights in empty rooms. Take shorter showers. Wash clothes in cold water. Walk, bike or take the bus. Lower the thermostat a little and wear a sweater. Reduce, reuse and recycle also save the energy needed to make new things."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Heat in a house in winter flows…",
+     "choices": [
+      "from inside to the cold outside",
+      "from outside in",
+      "nowhere"
+     ],
+     "answer": 0,
+     "explain": "Heat flows from warm to cold.",
+     "feedback": [
+      null,
+      "That is backward.",
+      "Heat is always moving."
+     ]
+    },
+    {
+     "q": "An LED bulb uses…",
+     "choices": [
+      "much less electricity than an old bulb",
+      "more electricity",
+      "no electricity"
+     ],
+     "answer": 0,
+     "explain": "About one fifth.",
+     "feedback": [
+      null,
+      "LEDs are efficient.",
+      "They still need electricity."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Conservation",
+     "Saving resources by using less."
+    ],
+    [
+     "Insulation",
+     "Material that slows heat flow, such as fibreglass in a wall."
+    ],
+    [
+     "Efficient",
+     "Doing a job using little energy."
+    ],
+    [
+     "LED",
+     "A very efficient light bulb."
+    ],
+    [
+     "Standby power",
+     "Electricity used by a device that is plugged in but turned off."
+    ],
+    [
+     "Thermostat",
+     "A control that keeps a room at a set temperature."
+    ],
+    [
+     "Reduce, reuse, recycle",
+     "Three ways to waste less."
+    ]
+   ],
+   "explore": {
+    "heading": "Energy Saver Lab",
+    "type": "interactive",
+    "name": "energy-saver-lab",
+    "title": "Energy Saver Lab: shrink the energy bill",
+    "height": 600,
+    "text": "Start with a wasteful home in an Alberta winter. Switch on nine upgrades and watch the energy meter fall. Then be an Energy Detective and tap the picture to find six hidden wasters.",
+    "description": "Energy numbers are rounded teaching values."
+   },
+   "examples": [
+    {
+     "title": "Swapping one bulb",
+     "steps": [
+      "An old 60 W bulb on for 5 hours uses 0.3 kWh.",
+      "An LED giving the same light uses about 0.06 kWh.",
+      "Over a year, that is a big saving for every bulb you change."
+     ]
+    },
+    {
+     "title": "Turning down the thermostat",
+     "steps": [
+      "Lower it from 22 to 20 degrees.",
+      "The furnace runs less. That saves roughly 10 percent of heating energy.",
+      "Add a sweater and you will hardly notice."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Turning something off and on uses more energy than leaving it on.\"",
+    "why": "For lights and most electronics, switching off always saves energy. The tiny surge when turning on is nothing compared with the energy used while running."
+   },
+   "guided": {
+    "problem": "A home loses a lot of heat in winter. Let's find the best fixes.",
+    "steps": [
+     {
+      "q": "What goes in the attic to slow heat loss? (insulation or lamps)",
+      "answers": [
+       "insulation"
+      ],
+      "hint": "It is like a warm blanket.",
+      "explain": "Insulation."
+     },
+     {
+      "q": "Double-pane windows (reduce or increase) heat loss?",
+      "answers": [
+       "reduce",
+       "reduces"
+      ],
+      "hint": "Two layers slow heat.",
+      "explain": "They reduce it."
+     },
+     {
+      "q": "Saving energy also saves what? (money or time-travel)",
+      "answers": [
+       "money"
+      ],
+      "hint": "Less to pay.",
+      "explain": "Money."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "Which saves the most energy in an Alberta home?",
+     "choices": [
+      "Better insulation",
+      "Using a bigger TV",
+      "Leaving lights on",
+      "Opening windows"
+     ],
+     "answer": 0,
+     "explain": "Heating is the biggest use.",
+     "feedback": [
+      null,
+      "A bigger TV uses more.",
+      "Lights on wastes energy.",
+      "Open windows lose heat."
+     ]
+    },
+    {
+     "q": "Why unplug chargers?",
+     "choices": [
+      "They use standby power",
+      "They explode",
+      "They get lonely",
+      "They freeze"
+     ],
+     "answer": 0,
+     "explain": "Plugged-in chargers still draw a little power.",
+     "feedback": [
+      null,
+      "They do not explode.",
+      "They do not have feelings.",
+      "They do not freeze."
+     ]
+    },
+    {
+     "q": "What is the best way to save energy on a short trip?",
+     "choices": [
+      "Walk or bike",
+      "Drive alone",
+      "Use a bigger car",
+      "Idle the engine"
+     ],
+     "answer": 0,
+     "explain": "No fuel is burned.",
+     "feedback": [
+      null,
+      "Driving uses fuel.",
+      "Bigger cars use more.",
+      "Idling wastes fuel."
+     ]
+    },
+    {
+     "q": "A thermostat lowered by 2 degrees…",
+     "choices": [
+      "saves about 10 percent of heating energy",
+      "saves nothing",
+      "costs more",
+      "makes the furnace run longer"
+     ],
+     "answer": 0,
+     "explain": "The furnace runs less.",
+     "feedback": [
+      null,
+      "It does save energy.",
+      "Lowering the thermostat does not cost more.",
+      "The furnace runs less, not longer."
+     ]
+    },
+    {
+     "q": "Saving energy helps because it…",
+     "choices": [
+      "saves money and burns less fuel",
+      "makes the Sun brighter",
+      "makes the wind stronger",
+      "uses more electricity"
+     ],
+     "answer": 0,
+     "explain": "Less demand means less fuel.",
+     "feedback": [
+      null,
+      "It does not affect the Sun.",
+      "It does not affect the wind.",
+      "It uses less."
+     ]
+    },
+    {
+     "q": "Think harder: why does saving 1 unit of electricity at home save more than 1 unit of fuel at the power plant?",
+     "choices": [
+      "Because energy is lost as heat at each step in the plant",
+      "Because home wires are free",
+      "Because fuel is magic",
+      "It does not"
+     ],
+     "answer": 0,
+     "explain": "Power plants waste a lot as heat, so each unit at home needs more than one unit of fuel.",
+     "feedback": [
+      null,
+      "Wires have no effect here.",
+      "Fuel is not magic.",
+      "It does: the chain wastes energy."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta's cold winters mean heating is a big cost, so builders now use thicker insulation and triple-pane windows. Many Alberta schools have LED lights and solar panels, and some save thousands of dollars a year.",
+    "think": "What is one energy habit your class could change this week?"
+   },
+   "challenge": {
+    "title": "Go further: a home energy audit",
+    "text": "With an adult, walk through your home and look for energy wasters.",
+    "steps": [
+     "Check windows and doors for drafts (a feather or a candle held with an adult).",
+     "Count the bulbs: how many are old style?",
+     "Write an action plan with the three best fixes."
+    ]
+   },
+   "activities": [
+    {
+     "type": "website",
+     "provider": "U.S. Energy Information Administration",
+     "title": "EIA Energy Kids",
+     "url": "https://www.eia.gov/kids/",
+     "desc": "Clear, kid-friendly pages with pictures and games about every kind of energy."
+    },
+    {
+     "type": "website",
+     "provider": "Natural Resources Canada",
+     "title": "Natural Resources Canada",
+     "url": "https://www.nrcan.gc.ca/",
+     "desc": "Canada's department for energy, mining and forests. Look for the kids and energy sections."
+    },
+    {
+     "type": "website",
+     "provider": "Alberta Electric System Operator",
+     "title": "AESO: how Alberta's power grid works",
+     "url": "https://www.aeso.ca/",
+     "desc": "See how much electricity Alberta is using and making right now (ask an adult)."
+    }
+   ],
+   "grownups": "This lesson shows how a home uses and wastes energy. Do a family energy audit together and let your child pick the first fix. Pay particular attention to winter heating.",
+   "path": "science/energy-resources/saving-energy.html"
+  }
+ ]
+}
