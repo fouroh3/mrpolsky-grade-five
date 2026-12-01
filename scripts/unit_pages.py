@@ -177,9 +177,8 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('goals', 'Learning goals')]
+    secs = [('lessons', 'Lessons'), ('goals', 'Learning goals')]
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
-    secs.append(('lessons', 'Lessons'))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
@@ -209,9 +208,9 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
-    parts = [extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
+    parts = [f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+             extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
-             f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
              extras.word_wall(unit, L)]
     if unit.get('hub_explore'):
         x = unit['hub_explore']
