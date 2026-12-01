@@ -1,0 +1,40 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Decimal Add and Subtract</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.mono{font:700 21px/1.3 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums;white-space:pre}
+
+.lay{display:grid;gap:6px}.lay button{text-align:left;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}.lay button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.lay button.bad{border-color:var(--red)}
+</style></head><body><div class="app">
+<div class="top"><h1>Line up the points</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Add</button><button class="btn" id="m2" aria-pressed="false">Subtract</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,sub=false,A,B,stage;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function f(x,d){return x.toFixed(d)}
+function mk(){var da=rnd(1,3),db=rnd(1,3);if(da===db)db=da===3?1:da+1;A=+(rnd(10,900)/Math.pow(10,da)).toFixed(da);B=+(rnd(5,600)/Math.pow(10,db)).toFixed(db);if(sub&&A<=B){var t=A;A=B;B=t;da=String(A).split('.')[1]?String(A).split('.')[1].length:0}stage=1;draw()}
+function dp(x){var s=String(x);return s.indexOf('.')<0?0:s.length-s.indexOf('.')-1}
+function pad(s,w){while(s.length<w)s=' '+s;return s}
+function draw(){var sa=String(A),sb=String(B);var wa=sa.length,wb=sb.length;var da=dp(A),db=dp(B);
+ var good=pad(sa,Math.max(wa,wb))+'\n'+pad(sb,Math.max(wa,wb));var rightAlign=[sa,sb];var w=Math.max(wa,wb);
+ // choices: right-aligned (wrong), point-aligned (right), left-aligned (wrong)
+ var ia=sa.indexOf('.')<0?sa.length:sa.indexOf('.'),ib=sb.indexOf('.')<0?sb.length:sb.indexOf('.'),shift=Math.max(ia,ib);
+ function pt(s,i){var o='';for(var k=0;k<shift-i;k++)o+=' ';return o+s}
+ var opts=[{t:pad(sa,w)+'\n'+pad(sb,w),ok:da===db},{t:pt(sa,ia)+'\n'+pt(sb,ib),ok:true},{t:sa+'\n'+sb,ok:ia===ib}];
+ opts=opts.filter(function(o,i){return i<2||ia!==ib});if(ia===ib&&da!==db){opts[0].ok=false}
+ // dedupe identical layouts
+ var seen={},list=[];opts.forEach(function(o){if(!seen[o.t]){seen[o.t]=1;list.push(o)}else if(o.ok){list.forEach(function(x){if(x.t===o.t)x.ok=true})}});
+ list.sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<div class="q">'+sa+(sub?' − ':' + ')+sb+'</div><p style="margin:0">Step 1. Which layout lines up the decimal points?</p><div class="lay" id="lay">'+list.map(function(o,i){return '<button class="mono" data-i="'+i+'">'+o.t+'</button>'}).join('')+'</div><div id="s2"></div><p id="f" role="status"></p>';
+ $('lay').querySelectorAll('button').forEach(function(b){b.onclick=function(){var o=list[+b.dataset.i];if(!o.ok){b.classList.add('bad');$('f').textContent='The decimal points must sit in one straight line, so tenths are under tenths and hundredths under hundredths.';return}b.classList.add('good');$('lay').querySelectorAll('button').forEach(function(x){x.disabled=true});step2()}});
+ function step2(){var d=Math.max(da,db),ans=sub?A-B:A+B;$('f').innerHTML='Good. Fill in zeros so both numbers have '+d+' decimal place'+(d>1?'s':'')+': <b>'+f(A,d)+'</b> and <b>'+f(B,d)+'</b>. They are the same amounts.';
+  $('s2').innerHTML='<p style="margin:8px 0 4px">Step 2. Work from the right. What is the answer?</p><div class="row"><input class="in" id="a" inputmode="decimal" aria-label="answer"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div>';
+  $('ck').onclick=function(){var v=parseFloat($('a').value);$('f').innerHTML=Math.abs(v-ans)<1e-9?'<b>Yes!</b> '+f(A,d)+(sub?' − ':' + ')+f(B,d)+' = <b>'+f(ans,d)+'</b>. Check with an estimate: '+Math.round(A)+(sub?' − ':' + ')+Math.round(B)+' is about '+Math.round(ans)+'.':'Not yet. Add or subtract each place, starting at the right. '+(sub?'Regroup when you cannot subtract.':'Carry when a place adds to 10 or more.')};$('nx').onclick=mk}}
+function go(s){sub=s;$('m1').setAttribute('aria-pressed',!s);$('m2').setAttribute('aria-pressed',s);mk()}
+$('m1').onclick=function(){go(false)};$('m2').onclick=function(){go(true)};mk();
+})();
+</script></body></html>

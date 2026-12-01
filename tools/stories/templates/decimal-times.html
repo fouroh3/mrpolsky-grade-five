@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Decimals Times and Divide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.st{border-left:5px solid var(--blue);padding:4px 10px;margin:8px 0;border-radius:4px;background:color-mix(in srgb,var(--blue) 6%,var(--paper))}.st.ok{border-color:var(--teal)}.st b{display:block}
+</style></head><body><div class="app">
+<div class="top"><h1>Think in tenths</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">× whole number</button><button class="btn" id="m2" aria-pressed="false">÷ whole number</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,div=false,P;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var UN={1:'tenths',2:'hundredths'};
+function mk(){var dp=rnd(1,2),k=rnd(2,9),units;
+ if(div){var q=rnd(12,99);units=q*k;P={dp:dp,k:k,units:units,res:q}}else{units=rnd(12,99);P={dp:dp,k:k,units:units,res:units*k}}
+ P.x=units/Math.pow(10,dp);P.ans=P.res/Math.pow(10,dp);draw()}
+function fx(v,d){return v.toFixed(d)}
+function draw(){var s1=P.units,s2=P.res;$('pane').innerHTML='<div class="q">'+fx(P.x,P.dp)+(div?' ÷ ':' × ')+P.k+' = ?</div>'+
+ '<div class="st" id="s1"><b>Step 1. How many '+UN[P.dp]+' is '+fx(P.x,P.dp)+'?</b><input class="in" id="a1" inputmode="numeric" aria-label="step 1"> '+UN[P.dp]+' <button class="btn" id="c1">Check</button></div>'+
+ '<div class="st" id="s2" hidden><b>Step 2. '+(div?'Divide':'Multiply')+' the whole numbers: '+P.units+(div?' ÷ ':' × ')+P.k+'</b><input class="in" id="a2" inputmode="numeric" aria-label="step 2"> '+UN[P.dp]+' <button class="btn" id="c2">Check</button></div>'+
+ '<div class="st" id="s3" hidden><b>Step 3. Write the answer as a decimal with '+P.dp+' decimal place'+(P.dp>1?'s':'')+'.</b><input class="in" id="a3" inputmode="decimal" aria-label="step 3"> <button class="btn" id="c3">Check</button></div>'+
+ '<p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('c1').onclick=function(){if(+$('a1').value===P.units){$('s1').classList.add('ok');$('s2').hidden=false;$('f').textContent=fx(P.x,P.dp)+' is '+P.units+' '+UN[P.dp]+'.'}else $('f').textContent='Ignore the point: '+fx(P.x,P.dp)+' is the same as '+P.units+' '+UN[P.dp]+' (each '+UN[P.dp].slice(0,-1)+'s piece is 1/'+Math.pow(10,P.dp)+').'};
+ $('c2').onclick=function(){if(+$('a2').value===P.res){$('s2').classList.add('ok');$('s3').hidden=false;$('f').textContent='Right: '+P.res+' '+UN[P.dp]+'.'}else $('f').textContent='Use what you know about whole numbers: '+P.units+(div?' ÷ ':' × ')+P.k+'.'};
+ $('c3').onclick=function(){if(Math.abs(parseFloat($('a3').value)-P.ans)<1e-9){$('s3').classList.add('ok');$('f').innerHTML='<b>Yes!</b> '+fx(P.x,P.dp)+(div?' ÷ ':' × ')+P.k+' = <b>'+fx(P.ans,P.dp)+'</b>. Estimate: '+Math.round(P.x)+(div?' ÷ ':' × ')+P.k+' is about '+Math.round(div?P.x/P.k:P.x*P.k)+'. '+(P.ans===Math.floor(P.ans)?'':'');$('nx').hidden=false}else $('f').textContent='Put the decimal point so that the last '+P.dp+' digit'+(P.dp>1?'s are':' is')+' the '+UN[P.dp]+'. '+P.res+' '+UN[P.dp]+' = ?'};
+ $('nx').onclick=mk}
+function go(d){div=d;$('m1').setAttribute('aria-pressed',!d);$('m2').setAttribute('aria-pressed',d);mk()}
+$('m1').onclick=function(){go(false)};$('m2').onclick=function(){go(true)};mk();
+})();
+</script></body></html>

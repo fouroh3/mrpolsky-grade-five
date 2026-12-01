@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Shop and Change</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>/*KIT_CSS*/
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+</style></head><body><div class="app">
+<div class="top"><h1>The decimal shop</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Total</button><button class="btn" id="m2" aria-pressed="false">Change</button><button class="btn" id="m3" aria-pressed="false">Share</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>/*KIT_JS*/</script>
+<script>
+(function(){var $=G5.$,mode=1,P;
+var IT=['Notebook','Pencil case','Juice','Granola bar','Apple','Sandwich','Eraser','Ruler','Stickers','Water bottle','Hockey cards','Bus ticket'];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function price(){return rnd(60,899)/100}
+function $m(v){return '$'+v.toFixed(2)}
+function items(n){var s=IT.slice().sort(function(){return Math.random()-.5}).slice(0,n);return s.map(function(x){return {n:x,p:price()}})}
+function show(l){return l.map(function(i){return '<div class="it"><span>'+i.n+'</span><span>'+$m(i.p)+'</span></div>'}).join('')}
+function mk(){var h='';
+ if(mode===1){var l=items(rnd(2,3)),t=l.reduce(function(a,i){return a+i.p},0);P={ans:t,est:l.reduce(function(a,i){return a+Math.round(i.p)},0),txt:'What is the total cost?'};h='<div class="q">Add the prices.</div>'+show(l)}
+ else if(mode===2){var l=items(2),t=l.reduce(function(a,i){return a+i.p},0),pay=Math.ceil(t/5)*5+(Math.random()<.5?0:5);if(pay-t<0.01)pay+=5;P={ans:pay-t,est:Math.round(pay-t),txt:'How much change from '+$m(pay)+'?'};h='<div class="q">You pay with '+$m(pay)+'.</div>'+show(l)}
+ else{var k=rnd(2,6),it=items(1)[0],t=+(it.p*k).toFixed(2);P={ans:t,est:Math.round(it.p)*k,txt:'How much for '+k+'?'};h='<div class="q">Each costs '+$m(it.p)+'.</div>'+show([it])}
+ $('pane').innerHTML=h+'<div class="q" style="margin-top:8px">'+P.txt+'</div><div class="row"><input class="in" id="a" inputmode="decimal" aria-label="answer"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div><p id="f" role="status"></p>';
+ $('ck').onclick=function(){var v=parseFloat($('a').value);$('f').innerHTML=Math.abs(v-P.ans)<.005?'<b>Yes!</b> '+$m(P.ans)+'. Estimate check: about '+$m(P.est)+' by rounding to whole dollars.':(isNaN(v)?'Type an amount like 12.45.':(Math.abs(v-P.est)<Math.max(1,P.est*.5)?'Close, but line up the cents. Your estimate is about '+$m(P.est)+'.':'Check with an estimate first: round each price to a whole dollar. About '+$m(P.est)+'.'))};$('nx').onclick=mk}
+function go(m){mode=m;[1,2,3].forEach(function(i){$('m'+i).setAttribute('aria-pressed',i===m)});mk()}
+[1,2,3].forEach(function(i){$('m'+i).onclick=function(){go(i)}});mk();
+})();
+</script></body></html>
