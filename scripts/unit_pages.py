@@ -139,12 +139,17 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('goals', 'Learning goals'), ('lessons', 'Lessons')]
+    secs = ([('start', unit['centrepiece']['nav'])] if unit.get('centrepiece') else []) + [('goals', 'Learning goals'), ('lessons', 'Lessons')]
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
     if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
     secs.append(('helping', 'Helping with this unit?'))
+    if unit.get('lesson_cards'):
+        # Big picture cards: art, a label (e.g. the chapters covered), title and one line.
+        cards = ''.join(f'<a class="feature-lesson-card" href="{L(l["path"])}"><span class="flc-art" style="background-image:url({L(l["card_art"])})"></span>'
+                        f'<span class="flc-body"><small>{e(l.get("card_label", f"Lesson {n}"))}</small><strong>{e(l.get("nav_title", l["title"]))}</strong><span>{e(l["intro"])}</span></span></a>'
+                        for n, l in enumerate(unit['lessons'], 1))
     rows = ''.join(f'<a href="{L(l["path"])}"><b>{n:02d}</b><span><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span>{b.icon("arrow")}</a>'
                    for n, l in enumerate(unit['lessons'], 1))
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
@@ -152,8 +157,16 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
-    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
-             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2><div class="linear-lesson-list">{rows}</div></section>']
+    lessons_html = (f'<div class="feature-lesson-grid">{cards}</div>' if unit.get('lesson_cards') else f'<div class="linear-lesson-list">{rows}</div>')
+    parts = []
+    if unit.get('centrepiece'):
+        c = unit['centrepiece']
+        src = L(f"interactives/{c['name']}/index.html") + (f"?{c['query']}" if c.get('query') else '')
+        parts.append(f'<section id="start" class="hub-centrepiece"><div class="section-kicker">{e(c["kicker"])}</div><h2>{e(c["heading"])}</h2><p>{e(c["text"])}</p>'
+                     f'<div class="hub-centrepiece-frame" style="--frame-h:{int(c.get("height", 640))}px"><iframe src="{e(src)}" title="{e(c["title"])}" loading="lazy"></iframe></div>'
+                     f'<p class="hub-centrepiece-note">{e(c["note"])} <a href="{e(src)}" target="_blank" rel="noopener">Open it full screen ↗</a></p></section>')
+    parts += [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
+             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lessons_html}</section>']
     if unit.get('hub_video'):
         parts.append(b.video_section(unit['hub_video']))
     parts.append(b.ad(frm, 'early'))
