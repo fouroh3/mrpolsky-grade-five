@@ -6,12 +6,12 @@ Several build threads work on this repo at once. This page is the shared contrac
 
 - `claude/grade5-base` is the integration branch. It holds the shell, design system, shared components and the Regions of Canada unit.
 - Branch from it, work on your own branch, and open your PR **into `claude/grade5-base`**, not `main`.
-- **Ship to the preview often.** Mr. Polsky watches https://fouroh3.github.io/mrpolsky-grade-five/, which rebuilds from `claude/grade5-base` about 2 minutes after every push. Whenever your branch is in a good state, merge your own PR into `claude/grade5-base` (`gh api -X PUT repos/fouroh3/mrpolsky-grade-five/pulls/<n>/merge -f merge_method=merge`), then start a new PR for your next round. Your branch must first:
-  - build cleanly with `python3 scripts/build.py`
-  - pass a Playwright check of your pages at 375 and 1366px: no JS errors and no sideways scroll
-  - leave other units' pages unbroken
+- **Ship to the preview often.** Mr. Polsky watches https://fouroh3.github.io/mrpolsky-grade-five/, which rebuilds from `claude/grade5-base` about 2 minutes after every push. Whenever your branch is in a good state, open or update a PR into `claude/grade5-base` and message the shell thread ("Rebuild the Grade 5 website") with its number. Thread sessions usually can't merge, so the shell thread merges it and the preview updates. Before you ask, make sure your branch:
+  - builds cleanly with `python3 scripts/build.py`
+  - passes a Playwright check of your pages at 375 and 1366px: no JS errors and no sideways scroll
+  - leaves other units' pages unbroken
 
-  Before merging, pull `claude/grade5-base` into your branch and resolve any conflicts there.
+  Pull `claude/grade5-base` into your branch first and resolve any conflicts there. Open a new PR for each round.
 - Nobody merges into `main`. Merging to `main` is reserved for Mr. Polsky's explicit approval, and nothing reaches the live GoDaddy site without it.
 
 ## Build

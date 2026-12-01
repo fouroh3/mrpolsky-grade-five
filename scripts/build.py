@@ -195,10 +195,10 @@ def companion(frm, sections, tools):
 def hero(frm, title, intro, crumbs, unit):
     L = lambda p: link(frm, p)
     trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
-    # The art is an <img>, not a CSS url() variable: a url() inside a custom property resolves against the
-    # stylesheet in Chrome, which broke the art on pages two folders deep.
-    art = f'<img class="hero-art" src="{L(unit["art"])}" alt="" aria-hidden="true">' if unit.get('art') else ''
-    return (f'<header class="topic-heading immersive-heading" style="--unit-accent:{unit.get("accent", "#2563c5")}">{art}'
+    # The url() sits in a custom property that the stylesheet in assets/ uses, so the browser resolves it
+    # against assets/, not the page. Write it relative to assets/ so it works at every page depth.
+    art = f'--unit-art:url({relpath(unit["art"].lstrip("/"), "assets")});' if unit.get('art') else ''
+    return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
             f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p></header>')
 
 def lesson_picker(frm, unit, current_path):
