@@ -1,0 +1,151 @@
+"""Math unit hubs and lessons, using the shared lesson structure:
+Learn It, Video, Explore, Examples, Guided Practice, Practice, Connections,
+Activities & extra help (only sections with real content are shown)."""
+import json
+
+def build(b):
+    e, link = b.e, b.link
+    for subj in b.SITE['subjects']:
+        if subj['id'] != 'math':
+            continue
+        for u in subj['units']:
+            unit = b.UNITS.get(u['id'])
+            if not unit:
+                continue
+            build_hub(b, subj, unit)
+            for i, lesson in enumerate(unit['lessons']):
+                build_lesson(b, subj, unit, i, lesson)
+
+def explore_block(b, frm, x):
+    e = b.e
+    if x['type'] == 'place-value-chart':
+        cfg = json.dumps(x.get('config', {}))
+        return (f'<div class="pv-explorer" data-pv-explorer=\'{e(cfg)}\'>'
+                '<div class="pv-number" aria-live="polite"></div>'
+                '<div class="pv-chart" role="group" aria-label="Place value chart"></div>'
+                '<div class="pv-readouts"><p><strong>Expanded form:</strong> <span class="pv-expanded"></span></p>'
+                '<p><strong>Word form:</strong> <span class="pv-words"></span></p></div>'
+                '<div class="pv-controls"><button type="button" class="secondary" data-pv-random>New number</button>'
+                '<button type="button" class="text-button" data-pv-clear>Clear</button></div>'
+                '<noscript><p>This model needs JavaScript. Use the place value chart in the Learn It section instead.</p></noscript></div>')
+    return ''
+
+def worked(examples, e):
+    cards = ''
+    for n, ex in enumerate(examples, 1):
+        steps = ''.join(f'<li>{e(s)}</li>' for s in ex['steps'])
+        cards += (f'<article class="worked-card"><span class="eyebrow">Example {n}</span><h3>{e(ex["title"])}</h3>'
+                  f'<ol class="worked-steps" data-steps>{steps}</ol><div class="worked-actions">'
+                  '<button class="secondary" type="button" data-next-step>Show next step</button><button class="text-button" type="button" data-all-steps>Show all</button></div></article>')
+    return f'<div class="worked-grid">{cards}</div>'
+
+def guided(g, e):
+    steps = ''
+    for n, s in enumerate(g['steps']):
+        data = e(json.dumps({'answers': s['answers'], 'hint': s['hint'], 'explain': s['explain']}, ensure_ascii=False))
+        steps += (f'<form class="guided-step" data-guided="{data}"><label for="g-{n}"><span>Step {n + 1}</span>{e(s["q"])}</label>'
+                  f'<div><input id="g-{n}" type="text" autocomplete="off" required>'
+                  '<button class="primary">Check this step</button><button type="button" class="text-button" data-guided-hint>Hint</button></div>'
+                  '<p class="guided-feedback" role="status" aria-live="polite"></p></form>')
+    return steps
+
+def build_lesson(b, subj, unit, i, l):
+    e, link = b.e, b.link
+    frm = l['path']
+    L = lambda p: link(frm, p)
+    crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
+    secs = [('learn', 'Learn It')]
+    if l.get('video'): secs.append(('video', 'Video'))
+    if l.get('explore'): secs.append(('explore', 'Explore'))
+    if l.get('examples'): secs.append(('examples', 'Examples'))
+    if l.get('guided'): secs.append(('guided', 'Guided Practice'))
+    if l.get('practice'): secs.append(('practice', 'Practice'))
+    if l.get('connections'): secs.append(('connections', 'Connections'))
+    if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
+    ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
+                    + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
+                    for n, x in enumerate(l['learn']))
+    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l.get('vocab', []))
+    parts = [f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
+             + (f'<details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details>' if vocab else '') + '</section>']
+    if l.get('video'):
+        parts.append(b.video_section(l['video']))
+    parts.append(b.ad(frm, 'early'))
+    if l.get('explore'):
+        x = l['explore']
+        parts.append(f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>')
+    if l.get('examples'):
+        parts.append(f'<section id="examples" class="topic-section example-section"><div class="section-kicker">See the thinking</div><h2>Worked examples</h2>'
+                     f'<p>Try to predict each step before you reveal it.</p>{worked(l["examples"], e)}</section>')
+    if l.get('misconception'):
+        m = l['misconception']
+        parts.append(f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2><details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>')
+    if l.get('guided'):
+        g = l['guided']
+        parts.append(f'<section id="guided" class="guided-section"><div class="section-kicker">Try together</div><h2>Guided practice</h2>'
+                     f'<p class="guided-problem">{e(g["problem"])}</p>{guided(g, e)}</section>')
+    parts.append(b.ad(frm, 'reading-break'))
+    if l.get('practice'):
+        parts.append(b.quiz_section(l['practice'], 'practice', 'Your turn', 'Practice', 'Choose an answer. If you miss one, the feedback explains the thinking.'))
+    if l.get('connections'):
+        c = l['connections']
+        parts.append(f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
+                     f'<div class="context-callout"><strong>Where you see it</strong><p>{e(c["real_world"])}</p></div>'
+                     + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>')
+    if l.get('activities'):
+        parts.append(b.activities_section(frm, l['activities']))
+    prev_l = unit['lessons'][i - 1] if i > 0 else None
+    next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
+    pager = '<nav class="lesson-pager" aria-label="Previous and next lesson">'
+    pager += (f'<a class="pager-prev" href="{L(prev_l["path"])}"><small>← Previous lesson</small><strong>{e(prev_l["title"])}</strong></a>' if prev_l
+              else f'<a class="pager-prev" href="{L(unit["path"])}"><small>← Back to</small><strong>Unit overview</strong></a>')
+    pager += (f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next lesson →</small><strong>{e(next_l["title"])}</strong></a>' if next_l
+              else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
+    pager += '</nav>'
+    body = (f'<div class="unit-system unit-lesson"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{pager}</div>'
+            f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
+            '</div></div></div></div>')
+    b.page(frm, l['title'], l['description'], body, active='math', crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
+           publish=unit.get('publish', True))
+
+def build_hub(b, subj, unit):
+    e, link = b.e, b.link
+    frm = unit['path']
+    L = lambda p: link(frm, p)
+    crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
+    secs = [('goals', 'Learning goals'), ('lessons', 'Lessons')]
+    if unit.get('hub_video'): secs.append(('video', 'Video'))
+    secs += [('review', 'Mixed review')]
+    if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
+    if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
+    secs.append(('helping', 'Helping with this unit?'))
+    rows = ''.join(f'<a href="{L(l["path"])}"><b>{n:02d}</b><span><strong>{e(l["title"])}</strong><small>{e(l["intro"])}</small></span>{b.icon("arrow")}</a>'
+                   for n, l in enumerate(unit['lessons'], 1))
+    goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
+    notes = ''
+    if unit.get('class_notes'):
+        notes = '<div class="hub-notes"><h3>Class Notes</h3><nav>' + ''.join(
+            f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav></div>'
+    parts = [f'<section id="goals" class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>{notes}</section>',
+             f'<section id="lessons" class="topic-section"><div class="section-kicker">Start where you need help</div><h2>Lessons</h2><div class="linear-lesson-list">{rows}</div></section>']
+    if unit.get('hub_video'):
+        parts.append(b.video_section(unit['hub_video']))
+    parts.append(b.ad(frm, 'early'))
+    parts.append(b.quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Put the ideas together', 'These questions mix ideas from every lesson in the unit.'))
+    if unit.get('challenge'):
+        ch = unit['challenge']
+        parts.append(f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
+                     f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>')
+    parts.append(b.ad(frm, 'reading-break'))
+    if unit.get('activities'):
+        parts.append(b.activities_section(frm, unit['activities']))
+    parts.append(f'<section id="helping" class="topic-section helping-section"><div class="section-kicker">For parents and teachers</div><h2>Helping with this unit?</h2>'
+                 f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>')
+    body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+            f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
+            f'{b.companion(frm, secs, [("Math home", subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
+            '</div></div></div></div>')
+    b.page(frm, unit['title'], unit['description'], body, active='math', crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))

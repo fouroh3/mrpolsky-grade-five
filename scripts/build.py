@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Build the Grade 5 website from content/*.json into dist/.
+
+    python scripts/build.py                # private review build (noindex, no ads, no analytics)
+    python scripts/build.py --production   # gradefive.mrpolsky.com build
+
+Content lives in content/. Shared static files (styles, scripts, icons) live
+in site/ and are copied as-is. Every internal link is written as a relative
+URL so the same build works on GoDaddy and on a private review site.
+
+The look matches the Grade 8 site: its stylesheets are copied into
+site/assets/ from fouroh3/mrpolsky-grade-eight (see site/assets/README.md).
+"""
+import hashlib, html, json, re, shutil, sys
+from pathlib import Path
+from posixpath import relpath, dirname
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / 'dist'
+PROD = '--production' in sys.argv
+SITE = json.loads((ROOT / 'content/site.json').read_text())
+HOST = SITE['host']
+BASE = f'https://{HOST}/'
+REGIONS_MAP = json.loads((ROOT / 'content/canada-regions-map.json').read_text())
+
+PAGES = []   # every page written: {path,title,description,publish,index}
+e = lambda s: html.escape(str(s), quote=True)
+
+def unit_file(uid):
+    p = ROOT / 'content/units' / f'{uid}.json'
+    return json.loads(p.read_text()) if p.exists() else None
+
+UNITS = {}
+for subj in SITE['subjects']:
+    for u in subj['units']:
+        data = unit_file(u['id'])
+        if data:
+            UNITS[u['id']] = data
+
+def asset_version(name):
+    p = ROOT / 'site/assets' / name
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8] if p.exists() else '0'
+
+def link(frm, to):
+    """Relative URL from page `frm` to site path `to` (both like 'math/x.html')."""
+    if to.startswith(('http://', 'https://', 'mailto:', '#')):
+        return to
+    to = to.lstrip('/')
+    frag = ''
+    if '#' in to:
+        to, frag = to.split('#', 1)
+        frag = '#' + frag
+    if to == '':
+        to = 'index.html'
+    r = relpath(to, dirname(frm) or '.')
+    return r + frag
+
+def icon(name):
+    return f'<svg class="icon" aria-hidden="true"><use href="{{ROOT}}assets/icons.svg#{name}"/></svg>'
+
+CHEVRON = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>'
+
+# ---------------------------------------------------------------- layout
+
+def subject_of(sid):
+    return next(s for s in SITE['subjects'] if s['id'] == sid)
+
+def unit_path(uid):
+    u = UNITS.get(uid)
+    return u['path'] if u else None
+
+def header(frm, active):
+    L = lambda p: link(frm, p)
+    grades = ''.join(
+        f'<a class="grade-current" href="{L("index.html")}" aria-label="Grade 5 home" aria-current="true"><span>GRADE</span> 5</a>' if g.get('current')
+        else f'<a href="{e(g["url"])}">{e(g["label"])}</a>' for g in SITE['grades'])
+    menus = []
+    for s in SITE['subjects']:
+        ready = [u for u in s['units'] if u['id'] in UNITS]
+        items = ''.join(f'<li><a href="{L(UNITS[u["id"]]["path"])}">{e(u["title"])}</a></li>' for u in ready)
+        soon = [u for u in s['units'] if u['id'] not in UNITS]
+        if soon:
+            items += ''.join(f'<li><span class="nav-soon">{e(u["title"])} <small>coming soon</small></span></li>' for u in soon)
+        cls = ' active' if s['id'] == active else ''
+        menus.append(
+            f'<div class="subject-nav"><button class="subject-nav-trigger{cls}" aria-expanded="false" aria-controls="nav-{s["id"]}">{e(s["title"])}{CHEVRON}</button>'
+            f'<div class="subject-nav-panel" id="nav-{s["id"]}" hidden><a class="subject-nav-overview" href="{L(s["path"])}">{e(s["title"])} overview <span aria-hidden="true">→</span></a>'
+            + (f'<span class="subject-nav-label">Units</span><ul>{items}</ul>' if items else '<p class="nav-soon">Being rebuilt. Check back soon!</p>')
+            + '</div></div>')
+    return (f'<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-inner">'
+            f'<div class="brand-family"><a class="brand" href="https://mrpolsky.com/" aria-label="Mr. Polsky main website">MR. POLSKY</a>'
+            f'<nav class="grade-navigation" aria-label="Choose a grade">{grades}</nav></div>'
+            f'<nav class="desktop-nav" aria-label="Main navigation">{"".join(menus)}</nav>'
+            f'<button class="header-search" data-open-search aria-label="Open topic search">{icon("search")}<span>Search anything…</span></button>'
+            f'<button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">{icon("sun")}</button>'
+            '</div></header>')
+
+def footer(frm, active):
+    L = lambda p: link(frm, p)
+    url = BASE + frm.replace('index.html', '') if frm != 'index.html' else BASE
+    bottom = [('index.html', 'home', 'Home', 'home')] + [
+        (s['path'], s['icon'], s['title'] if s['id'] != 'social' else 'Social', s['id'])
+        for s in SITE['subjects'] if s['units']]
+    nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}">{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
+    return (f'<footer class="site-footer"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
+            f'<div><a href="https://gradeeight.mrpolsky.com/about.html">About Mr. Polsky</a><a href="mailto:{e(SITE["contact"])}">Contact</a></div></footer>'
+            f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
+            '<dialog id="search-dialog" class="dialog"><div class="dialog-head"><h2>What are you curious about?</h2>'
+            '<button class="icon-button" data-close-dialog aria-label="Close search">✕</button></div><div class="dialog-body">'
+            f'<form class="search-form" id="dialog-search">{icon("search")}<input id="dialog-query" type="search" aria-label="Search all topics" placeholder="Try regions, Arctic, place value…" autocomplete="off"><button class="primary">Search</button></form>'
+            '<div class="results" id="search-results" aria-live="polite"><p class="muted">Search lessons and units.</p></div></div></dialog>')
+
+def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=()):
+    """Write one complete HTML page."""
+    frm = path
+    root = link(frm, 'x')[:-1]  # relative prefix to the site root ('' or '../')
+    full_title = f'{title} | Mr. Polsky'
+    canonical = BASE + ('' if path == 'index.html' else path)
+    robots = '' if PROD and publish else '<meta name="robots" content="noindex,nofollow">'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', '@id': BASE + '#website', 'url': BASE, 'name': 'Mr. Polsky', 'alternateName': 'Mr. Polsky Grade 5', 'inLanguage': 'en-CA'},
+        {'@type': kind, '@id': canonical + '#page', 'url': canonical, 'name': title, 'description': description, 'inLanguage': 'en-CA',
+         'isPartOf': {'@id': BASE + '#website'}, 'educationalLevel': 'Grade 5', **({'teaches': teaches} if teaches else {})}]}
+    if crumbs:
+        ld['@graph'].append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + p} for i, (n, p) in enumerate([('Home', ''), *crumbs])]})
+    v = asset_version
+    analytics = ''
+    if PROD:
+        analytics = f'<script src="{root}assets/analytics.js?v={v("analytics.js")}" data-measurement-id="{e(SITE["analytics_id"])}" defer></script><script src="{root}assets/advertising.js?v={v("advertising.js")}" defer></script>'
+    extra = ''.join(f'<script src="{root}assets/{s}?v={v(s)}" defer></script>' for s in scripts)
+    out = ('<!doctype html><html lang="en-CA"><head><meta charset="utf-8">'
+           '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+           f'<title>{e(full_title)}</title><meta name="description" content="{e(description)}">{robots}'
+           f'<link rel="canonical" href="{e(canonical)}"><meta name="theme-color" content="#102640">'
+           '<meta name="application-name" content="Mr. Polsky"><meta name="apple-mobile-web-app-title" content="Mr. Polsky"><meta name="mobile-web-app-capable" content="yes">'
+           f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}favicon.ico" sizes="any">'
+           f'<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">'
+           f'<meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(description)}">'
+           f'<meta property="og:type" content="website"><meta property="og:site_name" content="Mr. Polsky"><meta property="og:locale" content="en_CA">'
+           f'<meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{BASE}assets/icons/icon-512.png">'
+           f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(description)}">'
+           f'<meta name="site-root" content="{root}">'
+           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+           '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@500;600;650;700;750;800&amp;display=swap">'
+           f'<link rel="stylesheet" href="{root}assets/site.css?v={v("site.css")}"><link rel="stylesheet" href="{root}assets/design-system.css?v={v("design-system.css")}">'
+           f'<link rel="stylesheet" href="{root}assets/subject-navigation.css?v={v("subject-navigation.css")}"><link rel="stylesheet" href="{root}assets/grade5.css?v={v("grade5.css")}">'
+           f'<script src="{root}assets/subject-navigation.js?v={v("subject-navigation.js")}" defer></script>'
+           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script>'
+           f'<script src="{root}assets/design-system.js?v={v("design-system.js")}" defer></script>{extra}{analytics}'
+           f'</head><body>{header(frm, active)}<main id="main" class="shell">{body}</main>{footer(frm, active)}</body></html>')
+    out = out.replace('{ROOT}', root)
+    dest = DIST / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out)
+    PAGES.append({'path': path, 'title': title, 'description': description, 'publish': publish})
+
+# ---------------------------------------------------------------- shared pieces
+
+def ad(frm, placement, label='Responsive display ad', side=False):
+    cls = 'advertising-break advertising-side advertising-left' if side else 'advertising-break'
+    if PROD:
+        inner = f'<ins class="adsbygoogle" style="display:block" data-ad-client="{SITE["adsense_client"]}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+    else:
+        inner = f'<div class="ad-preview"><span>Ad space preview</span><small>{e(label)}</small></div>'
+    return f'<aside class="{cls}" data-ad-placement="{placement}" aria-label="Advertisements"><span class="ad-label">Advertisements</span>{inner}</aside>'
+
+def unit_rail(frm, subj, current):
+    L = lambda p: link(frm, p)
+    rows = []
+    for u in subj['units']:
+        data = UNITS.get(u['id'])
+        mark = f'<b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b>'
+        if data:
+            cur = ' aria-current="page"' if u['id'] == current else ''
+            rows.append(f'<a href="{L(data["path"])}"{cur}>{mark}<span>{e(u["title"])}</span></a>')
+        else:
+            rows.append(f'<span class="rail-soon">{mark}<span>{e(u["title"])}<small>Coming soon</small></span></span>')
+    return (f'<aside class="subject-rail shared-unit-rail"><div class="unit-rail-sticky"><a class="unit-back" href="{L(subj["path"])}">← {e(subj["title"])}</a>'
+            f'<p class="eyebrow">{e(subj["eyebrow"])}</p><nav aria-label="{e(subj["title"])} units">{"".join(rows)}</nav>{ad(frm, "left-sidebar", "Display ad", side=True)}</div></aside>')
+
+def section_nav(sections):
+    return '<nav class="unit-section-nav" aria-label="Page sections">' + ''.join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + '</nav>'
+
+def companion(frm, sections, tools):
+    L = lambda p: link(frm, p)
+    return ('<aside class="unit-companion"><section class="reading-guide" aria-label="Reading navigation"><h2>On This Page</h2><nav aria-label="Reading sections">'
+            + ''.join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + '</nav></section>'
+            '<section class="unit-tools"><h2>Unit Tools</h2><nav aria-label="Unit tools">'
+            + ''.join(f'<a href="{L(p)}">{e(t)}</a>' for t, p in tools) + '</nav></section></aside>')
+
+def hero(frm, title, intro, crumbs, unit):
+    L = lambda p: link(frm, p)
+    trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
+    art = f'--unit-art:url({L(unit["art"])});' if unit.get('art') else ''
+    return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
+            f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p></header>')
+
+def lesson_picker(frm, unit, current_path):
+    L = lambda p: link(frm, p)
+    opts = f'<option value="{L(unit["path"])}"{" selected" if current_path == unit["path"] else ""}>Unit overview</option>'
+    opts += ''.join(f'<option value="{L(l["path"])}"{" selected" if l["path"] == current_path else ""}>{e(l["title"])}</option>' for l in unit['lessons'])
+    return f'<label class="mobile-topic-picker">Jump to a lesson<select data-lesson-picker>{opts}</select></label>'
+
+TYPE_LABEL = {'video': 'Video', 'interactive': 'Interactive activity', 'game': 'Game', 'explanation': 'Step-by-step explanation',
+              'reference': 'Illustrated reference', 'printable': 'Printable', 'practice': 'Practice'}
+
+def activities_section(frm, items, heading='Activities & extra help', sid='activities'):
+    cards = []
+    for a in items:
+        url = a['url']
+        external = url.startswith('http')
+        href = url if external else link(frm, url)
+        is_pdf = url.lower().endswith('.pdf')
+        opens = 'Opens another website' if external else ('Opens a PDF' if is_pdf else 'Opens on this site')
+        cards.append(f'<a class="activity-card" href="{e(href)}" target="_blank" rel="noopener">'
+                     f'<span class="activity-type type-{a["type"]}">{e(TYPE_LABEL.get(a["type"], a["type"]))}</span>'
+                     f'<strong>{e(a["title"])}</strong><span class="activity-desc">{e(a["desc"])}</span>'
+                     f'<small>{e(a["provider"])} · {opens} <span aria-hidden="true">↗</span></small></a>')
+    return (f'<section id="{sid}" class="topic-section activities-section"><div class="section-kicker">Keep going</div><h2>{e(heading)}</h2>'
+            '<p>Games, projects and printables to practise and explore. Each card says what it is and where it opens.</p>'
+            f'<div class="activity-grid">{"".join(cards)}</div></section>')
+
+def video_section(v, sid='video', kicker='Watch and think'):
+    note = f'<p class="video-note"><strong>Heads up:</strong> {e(v["note"])}</p>' if v.get('note') else ''
+    return (f'<section id="{sid}" class="topic-section video-section"><div class="section-kicker">{e(kicker)}</div><h2>{e(v["title"])}</h2>'
+            f'<p class="video-notice"><strong>While you watch:</strong> {e(v["notice"])}</p>{note}'
+            f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
+            f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
+            f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span></button></div>'
+            f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
+            f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p></section>')
+
+def quiz_section(questions, sid, kicker, heading, intro):
+    data = json.dumps(questions, ensure_ascii=False)
+    return (f'<section id="{sid}" class="topic-section quiz-section" data-quiz><div class="section-kicker">{e(kicker)}</div><h2>{e(heading)}</h2><p>{e(intro)}</p>'
+            '<div class="quiz-card"><div class="quiz-top"><span class="quiz-count"></span><span class="quiz-score" aria-live="polite"></span></div>'
+            '<h3 class="quiz-question"></h3><div class="quiz-choices" role="group"></div>'
+            '<div class="quiz-feedback" role="status" aria-live="polite"></div>'
+            '<div class="quiz-actions"><button class="primary quiz-next" type="button" hidden>Next question →</button><button class="text-button quiz-restart" type="button" hidden>Start again</button></div></div>'
+            f'<script type="application/json" class="quiz-data">{data}</script>'
+            '<noscript><ol class="quiz-static">' + ''.join(f'<li>{e(q["q"])} <em>Answer: {e(q["choices"][q["answer"]])}.</em> {e(q["explain"])}</li>' for q in questions) + '</ol></noscript>'
+            '</section>')
+
+def region_map(frm, highlight=None, interactive=True):
+    """Inline SVG map of Canada's physical regions (Natural Earth data, simplified borders)."""
+    names = {'cordillera': 'Cordillera', 'plains': 'Interior Plains', 'shield': 'Canadian Shield', 'arctic': 'Arctic',
+             'greatlakes': 'Great Lakes–St. Lawrence Lowlands', 'atlantic': 'Atlantic'}
+    paths = {l['region']: l['path'] for l in UNITS['regions-of-canada']['lessons']}
+    d = REGIONS_MAP
+    shapes = []
+    for r, pd in d['regions'].items():
+        cls = 'region-shape region-' + r + (' is-highlight' if r == highlight else '') + (' is-dim' if highlight and r != highlight else '')
+        if interactive:
+            shapes.append(f'<a href="{link(frm, paths[r])}" class="region-link" data-region="{r}" aria-label="{e(names[r])}"><path class="{cls}" d="{pd}" fill-rule="evenodd"/></a>')
+        else:
+            shapes.append(f'<path class="{cls}" d="{pd}" fill-rule="evenodd"/>')
+    labels = ''.join(
+        f'<text class="region-label{" is-highlight" if r == highlight else ""}" x="{x}" y="{y}" text-anchor="middle">{e(names[r].replace("Great Lakes–St. Lawrence Lowlands", "Great Lakes–St. Lawrence"))}</text>'
+        for r, (x, y) in d['label_points'].items() if not highlight or r == highlight or interactive)
+    return (f'<figure class="region-map"><svg viewBox="0 0 {d["width"]} {d["height"]}" role="img" aria-labelledby="map-title">'
+            '<title id="map-title">Map of Canada\'s six physical regions</title>'
+            f'{"".join(shapes)}<path class="province-lines" d="{d["borders"]}"/>{labels}</svg>'
+            '<figcaption>Simplified map. Region borders are approximate and vary a little between maps. Map data: Natural Earth.</figcaption></figure>')
+
+# ---------------------------------------------------------------- page types
+
+def build_region_lesson(unit, i, l):
+    subj = subject_of(unit['subject'])
+    frm = l['path']
+    L = lambda p: link(frm, p)
+    crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
+    secs = [('learn', 'Learn It'), ('video', 'Video'), ('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections'), ('activities', 'Activities & extra help')]
+    facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
+    ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
+    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l['vocab'])
+    prev_l = unit['lessons'][i - 1] if i > 0 else None
+    next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
+    pager = '<nav class="lesson-pager" aria-label="Previous and next region">'
+    pager += f'<a class="pager-prev" href="{L(prev_l["path"])}"><small>← Previous region</small><strong>{e(prev_l["nav_title"])}</strong></a>' if prev_l else f'<a class="pager-prev" href="{L(unit["path"])}"><small>← Back to</small><strong>All regions</strong></a>'
+    pager += f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next region →</small><strong>{e(next_l["nav_title"])}</strong></a>' if next_l else f'<a class="pager-next" href="{L(unit["path"])}"><small>Finished? →</small><strong>Mixed review</strong></a>'
+    pager += '</nav>'
+    body = (f'<div class="unit-system unit-lesson"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+            f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}'
+            f'<section class="region-snapshot" aria-label="{e(l["title"])} at a glance"><div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
+            f'<div><span class="section-kicker">At a glance</span><h2>{e(l["tagline"])}</h2><dl class="fact-list">{facts}</dl></div></section>'
+            f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
+            f'<div class="idea-list">{ideas}</div><details class="vocab" open><summary>Words worth knowing</summary><dl>{vocab}</dl></details></section>'
+            f'{video_section(l["video"])}'
+            f'{ad(frm, "early")}'
+            f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
+            f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
+            + quiz_section(l['check'], 'practice', 'Your turn', 'Check what you know', 'Choose an answer. You will see why it is right or what to rethink.')
+            + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
+            f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
+            f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
+            f'{ad(frm, "reading-break")}'
+            f'{activities_section(frm, l["activities"])}{pager}</div>'
+            f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
+            '</div></div></div></div>')
+    page(frm, l['title'], f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
+         crumbs=[(c[0], c[1]) for c in crumbs], kind='LearningResource', teaches=l['teaches'])
+
+def build_regions_hub(unit):
+    subj = subject_of(unit['subject'])
+    frm = unit['path']
+    L = lambda p: link(frm, p)
+    crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
+    secs = [('regions', 'The six regions'), ('video', 'Video'), ('explore', 'Explore'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
+    rows = ''.join(f'<a href="{L(l["path"])}"><b class="region-dot region-{l["region"]}" aria-hidden="true"></b><span><strong>{e(l["title"])}</strong><small>{e(l["tagline"])}</small></span>{icon("arrow")}</a>' for l in unit['lessons'])
+    goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
+    ch = unit['challenge']
+    body = (f'<div class="unit-system unit-hub"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+            f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}'
+            f'<section class="hub-goals"><div><span class="section-kicker">Learning goals</span><ul class="goal-list">{goals}</ul></div>'
+            f'<p class="curriculum-note">{e(unit["curriculum_note"])}</p></section>'
+            f'<section id="regions" class="topic-section"><div class="section-kicker">Start exploring</div><h2>The six regions</h2>'
+            f'<p>Each region page has the same parts, so you can compare them: where it is, the land, the climate, natural resources and where people live.</p>'
+            f'<div class="linear-lesson-list region-list">{rows}</div></section>'
+            f'{video_section(unit["hub_video"])}{ad(frm, "early")}'
+            f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Canada\'s physical regions</h2>'
+            f'<p>A physical region is an area where the land, climate and plants are alike. Hover or tap a region to see its name, then open it to learn more.</p>'
+            f'{region_map(frm)}</section>'
+            + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
+            + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
+            f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
+            f'{ad(frm, "reading-break")}{activities_section(frm, unit["activities"])}'
+            f'<section id="helping" class="topic-section helping-section"><div class="section-kicker">For parents and teachers</div><h2>Helping with this unit?</h2>'
+            f'<h3>At home</h3><p>{e(unit["helping"]["parents"])}</p><h3>In class</h3><p>{e(unit["helping"]["teachers"])}</p></section>'
+            f'</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#explore"), ("Mixed review", "#review")])}'
+            '</div></div></div></div>')
+    page(frm, unit['title'], unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
+
+def build_subject(subj):
+    frm = subj['path']
+    L = lambda p: link(frm, p)
+    publish = subj.get('publish', True)
+    def card(u):
+        data = UNITS.get(u['id'])
+        mark = f'<b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b>'
+        if data:
+            n = len(data.get('lessons', []))
+            return (f'<a class="subject-unit-card" href="{L(data["path"])}">{mark}<span><strong>{e(u["title"])}</strong>'
+                    f'<small>{e(data["description"])}</small><em>{n} lessons →</em></span></a>')
+        return f'<div class="subject-unit-card is-soon">{mark}<span><strong>{e(u["title"])}</strong><small>Coming soon</small></span></div>'
+    if subj.get('collections'):
+        groups = ''
+        for ci, c in enumerate(subj['collections']):
+            cards = ''.join(card(u) for u in subj['units'] if u.get('collection') == ci)
+            groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="subject-unit-grid">{cards}</div></section>'
+    elif subj['units']:
+        groups = f'<section class="topic-section"><h2>Units</h2><div class="subject-unit-grid">{"".join(card(u) for u in subj["units"])}</div></section>'
+    else:
+        groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
+    body = (f'<div class="subject-landing"><header class="subject-hero"><p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p></header>'
+            f'{groups}{ad(frm, "subject")}</div>')
+    page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
+
+def build_home():
+    frm = 'index.html'
+    L = lambda p: link(frm, p)
+    h = SITE['home']
+    tiles = ''.join(
+        f'<a class="home-subject" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{e(s["description"])}</small></a>'
+        for s in SITE['subjects'] if s['units'])
+    body = (f'<div class="home-landing"><header class="subject-hero home-hero"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
+            f'<button class="primary hero-search" data-open-search>{icon("search")} Search lessons</button></header>'
+            f'<section class="topic-section"><h2>Choose a subject</h2><div class="home-subjects">{tiles}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Popular</div><h2>Explore the regions of Canada</h2>'
+            f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region to start.</p>{region_map(frm)}</section>'
+            f'{ad(frm, "home")}</div>')
+    page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True))
+
+# ---------------------------------------------------------------- run
+
+def write_support_files():
+    pub = [p for p in PAGES if p['publish']]
+    urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc></url>' for p in pub)
+    (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n' if PROD else 'User-agent: *\nDisallow: /\n')
+    (DIST / 'search-index.json').write_text(json.dumps([{'path': p['path'], 'title': p['title'], 'description': p['description']} for p in PAGES], ensure_ascii=False))
+    (DIST / 'manifest.webmanifest').write_text(json.dumps({
+        'name': 'Mr. Polsky Grade 5', 'short_name': 'Grade 5', 'start_url': './', 'display': 'standalone',
+        'background_color': '#f4f7fb', 'theme_color': '#102640',
+        'icons': [{'src': f'assets/icons/icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)]
+                 + [{'src': 'assets/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=1))
+    (DIST / 'ads.txt').write_text('google.com, pub-1733322131653865, DIRECT, f08c47fec0942fa0\n')
+    # Pages that are review-only must never reach GoDaddy.
+    (DIST / 'publish-manifest.json').write_text(json.dumps(sorted(
+        [p['path'] for p in pub] + ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'ads.txt', 'favicon.ico', 'apple-touch-icon.png']
+        + [str(f.relative_to(DIST)) for f in (DIST / 'assets').rglob('*') if f.is_file()]), indent=1))
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / 'site', DIST)
+    (DIST / 'assets/art').mkdir(exist_ok=True)
+    import art
+    art.write_all(DIST / 'assets/art', REGIONS_MAP)
+    build_home()
+    for subj in SITE['subjects']:
+        build_subject(subj)
+    reg = UNITS['regions-of-canada']
+    build_regions_hub(reg)
+    for i, l in enumerate(reg['lessons']):
+        build_region_lesson(reg, i, l)
+    import math_pages
+    math_pages.build(sys.modules[__name__])
+    write_support_files()
+    print(f'Built {len(PAGES)} pages ({sum(p["publish"] for p in PAGES)} for publishing); mode={"production" if PROD else "private review"}')
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).parent))
+    main()
