@@ -14,7 +14,10 @@
   "I can classify triangles by sides and angles.",
   "I can find perimeter and area.",
   "I can find the volume of a rectangular prism.",
-  "I can slide, flip and turn a shape."
+  "I can slide, flip and turn a shape.",
+  "I can measure and draw angles with a protractor.",
+  "I can match nets to 3-D objects.",
+  "I can measure capacity in mL and L."
  ],
  "keywords": [
   "polygons",
@@ -23,7 +26,11 @@
   "area",
   "volume",
   "transformations",
-  "Grade 5 math"
+  "Grade 5 math",
+  "protractor",
+  "angles",
+  "nets",
+  "capacity"
  ],
  "lesson_groups": [
   {
@@ -31,7 +38,9 @@
    "text": "Polygons, lines and triangles.",
    "lessons": [
     "polygons-and-lines",
-    "exploring-triangles"
+    "exploring-triangles",
+    "angles",
+    "nets-of-3d-objects"
    ]
   },
   {
@@ -40,7 +49,8 @@
    "lessons": [
     "perimeter",
     "area",
-    "volume"
+    "volume",
+    "capacity"
    ]
   },
   {
@@ -218,7 +228,7 @@
   "parents": "Measure things at home: a table, a room, a box. Ask your child to find the perimeter, area and volume and to say which unit each uses.",
   "teachers": "Keeps all old geometry PDFs (polygons, line vocabulary, exploring triangles, perimeter, area, volume, transformations, 2017 copy) and adds interactive labs. Classroom idea: tangrams and pattern blocks for transformations."
  },
- "curriculum_note": "Covers polygons, triangles, perimeter, area, volume of rectangular prisms and transformations.",
+ "curriculum_note": "Covers polygons, triangles, perimeter, area, volume of rectangular prisms and transformations. Also angles, nets of 3-D objects and capacity.",
  "lessons": [
   {
    "slug": "polygons-and-lines",
@@ -730,6 +740,495 @@
     "text": "Cut straws to different lengths. Try to make triangles with them. Record which sets work and which do not."
    },
    "grownups": "Triangles are classified two ways. Ask your child to build triangles with spaghetti or straws."
+  },
+  {
+   "slug": "angles",
+   "path": "math/geometry-measurement/angles.html",
+   "card": "assets/units/geometry-measurement/cards/angles.svg",
+   "title": "Angles and the Protractor",
+   "seo_title": "Measuring Angles with a Protractor for Grade 5: Acute, Right, Obtuse and Straight",
+   "intro": "An angle measures a turn. Learn to name angles, estimate them, and measure them with a protractor.",
+   "description": "Learn to measure and draw angles with a protractor, and to name acute, right, obtuse, straight and reflex angles. Interactive protractor lab for Grade 5.",
+   "teaches": "Measure and draw angles with a protractor and name them by size.",
+   "learn_heading": "How wide is the turn?",
+   "learn": [
+    {
+     "title": "An angle is made by two arms",
+     "body": "Two rays that share an endpoint (the vertex) make an angle. We measure how far one arm turns from the other. The unit is the degree (°).",
+     "visual": "<ol aria-label=\"Kinds of angles\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">Acute</b>less than 90°</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">Right</b>exactly 90°</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">Obtuse</b>more than 90° and less than 180°</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">Straight</b>exactly 180°</li></ol>"
+    },
+    {
+     "title": "Use benchmarks to estimate",
+     "body": "A square corner is 90°. A straight line is 180°. Half of a right angle is 45°. Before you measure, ask: is it smaller or bigger than a square corner?"
+    },
+    {
+     "title": "Line up the protractor",
+     "body": "Put the centre of the protractor on the vertex. Line up one arm with the 0 line. Read the scale that starts at 0 on that arm. The other number on the ray is the angle on the other side."
+    },
+    {
+     "title": "Check with your estimate",
+     "body": "An obtuse angle must be more than 90. If your answer is 40, you read the wrong scale. Use 180 − your reading to switch."
+    }
+   ],
+   "vocab": [
+    [
+     "Angle",
+     "The space between two rays that meet at a point."
+    ],
+    [
+     "Vertex",
+     "The point where the two arms meet."
+    ],
+    [
+     "Degree (°)",
+     "The unit for measuring angles."
+    ],
+    [
+     "Protractor",
+     "A tool for measuring angles."
+    ],
+    [
+     "Acute angle",
+     "An angle smaller than 90°."
+    ],
+    [
+     "Obtuse angle",
+     "An angle bigger than 90° and smaller than 180°."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "Which angle is obtuse?",
+     "choices": [
+      "120°",
+      "60°",
+      "90°"
+     ],
+     "answer": 0,
+     "explain": "Obtuse is more than 90° and less than 180°.",
+     "feedback": [
+      "",
+      "60° is acute.",
+      "90° is a right angle."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Protractor lab",
+    "text": "Read the angle that the green ray makes with the orange arm. Then make angles yourself.",
+    "type": "interactive",
+    "name": "protractor-lab",
+    "title": "Protractor lab",
+    "height": 600,
+    "description": "Read it and Make it modes. Watch out for the two scales."
+   },
+   "examples": [
+    {
+     "title": "Read 125° or 55°?",
+     "steps": [
+      "The orange arm is on the left, and the angle opens wide.",
+      "It is bigger than a square corner, so it is obtuse.",
+      "The obtuse reading is 125°. The 55° is the other scale."
+     ]
+    },
+    {
+     "title": "Draw a 40° angle",
+     "steps": [
+      "Draw a straight arm. Put the protractor centre on its end.",
+      "Line the arm up with 0 and make a mark at 40 on the same scale.",
+      "Join the vertex to the mark."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“A bigger-looking angle has longer arms, so it is bigger.”",
+    "why": "The size of an angle is the amount of turn, not the length of the arms. You can draw the arms as long as you like and the angle stays the same."
+   },
+   "guided": {
+    "problem": "You measure an angle. One scale says 30 and the other says 150. The angle is wider than a square corner.",
+    "steps": [
+     {
+      "q": "Is the angle acute or obtuse?",
+      "answers": [
+       "obtuse"
+      ],
+      "hint": "Wider than 90°.",
+      "explain": "Obtuse."
+     },
+     {
+      "q": "Which reading is bigger than 90°?",
+      "answers": [
+       "150"
+      ],
+      "hint": "Compare 30 and 150.",
+      "explain": "150."
+     },
+     {
+      "q": "What is the angle?",
+      "answers": [
+       "150",
+       "150°"
+      ],
+      "hint": "It must be obtuse.",
+      "explain": "150°."
+     },
+     {
+      "q": "What do 30 and 150 add to?",
+      "answers": [
+       "180"
+      ],
+      "hint": "30 + 150.",
+      "explain": "180°: a straight line."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "An angle of exactly 90° is called…",
+     "choices": [
+      "A right angle",
+      "An acute angle",
+      "A straight angle"
+     ],
+     "answer": 0,
+     "explain": "A square corner is 90°.",
+     "feedback": [
+      "",
+      "Acute is less than 90°.",
+      "Straight is 180°."
+     ]
+    },
+    {
+     "q": "A protractor shows 35 and 145. The angle is acute. What is it?",
+     "choices": [
+      "35°",
+      "145°",
+      "180°"
+     ],
+     "answer": 0,
+     "explain": "Acute means less than 90°.",
+     "feedback": [
+      "",
+      "145° is obtuse.",
+      "That is a straight line."
+     ]
+    },
+    {
+     "q": "Which is the best estimate for the corner of a page?",
+     "choices": [
+      "90°",
+      "45°",
+      "180°"
+     ],
+     "answer": 0,
+     "explain": "A page corner is a right angle.",
+     "feedback": [
+      "",
+      "That is half a right angle.",
+      "That is a straight line."
+     ]
+    },
+    {
+     "q": "How much more than 70° makes a straight angle?",
+     "choices": [
+      "110°",
+      "20°",
+      "90°"
+     ],
+     "answer": 0,
+     "explain": "180 − 70 = 110.",
+     "feedback": [
+      "",
+      "That would make a right angle (90 − 70).",
+      "That is not 180 − 70."
+     ]
+    },
+    {
+     "q": "The hands of a clock at 3:00 make an angle of…",
+     "choices": [
+      "90°",
+      "30°",
+      "180°"
+     ],
+     "answer": 0,
+     "explain": "The hands form a square corner.",
+     "feedback": [
+      "",
+      "That is 1 o’clock.",
+      "That is 6:00."
+     ]
+    },
+    {
+     "q": "Think harder: why does the protractor have two scales?",
+     "choices": [
+      "So you can measure from either arm",
+      "To make it look busy",
+      "One scale is wrong"
+     ],
+     "answer": 0,
+     "explain": "Start counting from 0 on the arm that lies on the zero line.",
+     "feedback": [
+      "",
+      "Each has a purpose.",
+      "Both are right."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Ramps, roof slopes, skateboard tricks (a 180) and clock hands all use angles. A skateboarder who turns 360° has made a full turn.",
+    "think": "What angle do the hands of a clock make at 2:00? Use a protractor or the 30° per hour rule."
+   },
+   "activities": [],
+   "challenge": {
+    "title": "Angle scavenger hunt",
+    "text": "Find 6 angles at home or at school. Estimate each one first, then measure with a protractor. Sort them: acute, right or obtuse."
+   },
+   "grownups": "Angles measure a turn. Ask your child to estimate the angle between the clock hands and then check with a protractor."
+  },
+  {
+   "slug": "nets-of-3d-objects",
+   "path": "math/geometry-measurement/nets-of-3d-objects.html",
+   "card": "assets/units/geometry-measurement/cards/nets-of-3d-objects.svg",
+   "title": "Nets of 3-D Objects",
+   "seo_title": "Nets of 3-D Objects for Grade 5: Cubes, Prisms and Pyramids",
+   "intro": "A net is a 3-D object laid out flat. Learn which flat shapes fold into a cube, a prism or a pyramid.",
+   "description": "Learn faces, edges and vertices and which nets fold into cubes, prisms and pyramids. Interactive net lab for Grade 5.",
+   "teaches": "Describe 3-D objects by faces, edges and vertices and match nets to objects.",
+   "learn_heading": "Unfold it flat",
+   "learn": [
+    {
+     "title": "Faces, edges and vertices",
+     "body": "A face is a flat surface. An edge is where two faces meet. A vertex is a corner. A cube has 6 faces, 12 edges and 8 vertices.",
+     "visual": "<ul aria-label=\"Cube facts\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Faces</b><span style=\"color:var(--muted,#536481)\">6 squares</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Edges</b><span style=\"color:var(--muted,#536481)\">12</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Vertices</b><span style=\"color:var(--muted,#536481)\">8</span></li></ul>"
+    },
+    {
+     "title": "A net unfolds a solid",
+     "body": "Cut along some edges of a box and lay it flat. The flat pattern is a net. It must stay in one piece."
+    },
+    {
+     "title": "Cubes have 11 different nets",
+     "body": "Some patterns of 6 squares fold into a cube. Others do not, because two squares would land on the same face."
+    },
+    {
+     "title": "Look at the face shapes",
+     "body": "A pyramid has triangle faces that meet at a point. A prism has two matching faces (the bases) and rectangles joining them.",
+     "visual": "<ol aria-label=\"Solids\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Rectangular prism</b>6 rectangles</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Triangular prism</b>2 triangles, 3 rectangles</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Square pyramid</b>1 square, 4 triangles</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Triangular pyramid</b>4 triangles</li></ol>"
+    }
+   ],
+   "vocab": [
+    [
+     "Net",
+     "A flat pattern that folds into a 3-D object."
+    ],
+    [
+     "Face",
+     "A flat surface of a solid."
+    ],
+    [
+     "Edge",
+     "Where two faces meet."
+    ],
+    [
+     "Vertex",
+     "A corner where edges meet."
+    ],
+    [
+     "Prism",
+     "A solid with two matching bases and rectangle sides."
+    ],
+    [
+     "Pyramid",
+     "A solid with a base and triangle faces that meet at a point."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "How many faces does a cube have?",
+     "choices": [
+      "6",
+      "8",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "6 squares.",
+     "feedback": [
+      "",
+      "That is the number of vertices.",
+      "That is the number of edges."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Net lab",
+    "text": "Decide if a net folds into a cube, then match nets to solids.",
+    "type": "interactive",
+    "name": "net-lab",
+    "title": "Net lab",
+    "height": 600,
+    "description": "Cube nets and Name the solid."
+   },
+   "examples": [
+    {
+     "title": "A triangular prism",
+     "steps": [
+      "2 triangles and 3 rectangles.",
+      "5 faces, 9 edges, 6 vertices.",
+      "The rectangles fold around the triangle ends."
+     ]
+    },
+    {
+     "title": "Why 5 squares in a row fail",
+     "steps": [
+      "4 squares fold into a loop around the cube.",
+      "The 5th square lands on the 1st.",
+      "So the net cannot make a cube."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“Any 6 squares joined together make a cube net.”",
+    "why": "Only 11 arrangements work. A 2 by 3 block, for example, would stack squares on top of each other when folded."
+   },
+   "guided": {
+    "problem": "A net has 1 square and 4 triangles.",
+    "steps": [
+     {
+      "q": "How many faces in all?",
+      "answers": [
+       "5"
+      ],
+      "hint": "1 + 4.",
+      "explain": "5."
+     },
+     {
+      "q": "What kind of solid is it?",
+      "answers": [
+       "square pyramid",
+       "pyramid"
+      ],
+      "hint": "The triangles meet at a point.",
+      "explain": "A square pyramid."
+     },
+     {
+      "q": "How many vertices?",
+      "answers": [
+       "5"
+      ],
+      "hint": "4 on the base and 1 on top.",
+      "explain": "5."
+     },
+     {
+      "q": "How many edges?",
+      "answers": [
+       "8"
+      ],
+      "hint": "4 on the base and 4 up the sides.",
+      "explain": "8."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "A net with 2 triangles and 3 rectangles folds into a…",
+     "choices": [
+      "Triangular prism",
+      "Square pyramid",
+      "Cube"
+     ],
+     "answer": 0,
+     "explain": "Two triangle bases joined by 3 rectangles.",
+     "feedback": [
+      "",
+      "A square pyramid has a square and 4 triangles.",
+      "A cube has 6 squares."
+     ]
+    },
+    {
+     "q": "How many vertices does a rectangular prism have?",
+     "choices": [
+      "8",
+      "6",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "A rectangular prism has 8 corners.",
+     "feedback": [
+      "",
+      "That is the number of faces.",
+      "That is the number of edges."
+     ]
+    },
+    {
+     "q": "How many edges does a square pyramid have?",
+     "choices": [
+      "8",
+      "5",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "4 on the base and 4 sloping up.",
+     "feedback": [
+      "",
+      "That is the number of faces or vertices.",
+      "That is just the base."
+     ]
+    },
+    {
+     "q": "Which solid has 4 triangle faces only?",
+     "choices": [
+      "Triangular pyramid",
+      "Square pyramid",
+      "Triangular prism"
+     ],
+     "answer": 0,
+     "explain": "All four faces are triangles.",
+     "feedback": [
+      "",
+      "It has a square base.",
+      "It has rectangles."
+     ]
+    },
+    {
+     "q": "A net with 6 squares in a 2 by 3 block…",
+     "choices": [
+      "Cannot fold into a cube",
+      "Folds into a cube",
+      "Folds into a pyramid"
+     ],
+     "answer": 0,
+     "explain": "Squares would overlap.",
+     "feedback": [
+      "",
+      "Try folding it in your mind.",
+      "Pyramids have triangles."
+     ]
+    },
+    {
+     "q": "Think harder: why do packaging designers use nets?",
+     "choices": [
+      "To cut one flat sheet that folds into a box",
+      "To make boxes harder to open",
+      "There is no reason"
+     ],
+     "answer": 0,
+     "explain": "One flat sheet is cheap and easy to make.",
+     "feedback": [
+      "",
+      "It is the opposite.",
+      "Nets make shipping cheaper."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Cereal boxes, tents and gift boxes are all made from nets. A pizza box is a net with flaps that folds into a rectangular prism.",
+    "think": "Open a cereal box flat. What shapes are the faces? How many?"
+   },
+   "activities": [],
+   "challenge": {
+    "title": "Build a box",
+    "text": "Draw a net for a box on card. Cut, fold and tape it. Count the faces, edges and vertices."
+   },
+   "grownups": "Take an empty cereal box and cut it along the edges to see a net. Count the faces before and after."
   },
   {
    "slug": "perimeter",
@@ -1489,6 +1988,249 @@
     "text": "Measure an empty cereal box in cm. Find its volume. How many 1 cm cubes would fill it? Is it bigger or smaller than you guessed?"
    },
    "grownups": "Volume counts cubes. Build small boxes with sugar cubes or building blocks and count the layers."
+  },
+  {
+   "slug": "capacity",
+   "path": "math/geometry-measurement/capacity.html",
+   "card": "assets/units/geometry-measurement/cards/capacity.svg",
+   "title": "Capacity: Millilitres and Litres",
+   "seo_title": "Capacity for Grade 5: Millilitres, Litres and How They Relate to Volume",
+   "intro": "Capacity is how much a container holds. Learn mL and L, and see how they connect to cubic centimetres.",
+   "description": "Learn capacity in millilitres and litres, converting between them, and how 1 mL equals 1 cm³. Interactive capacity lab for Grade 5.",
+   "teaches": "Measure capacity in mL and L, convert between them and relate to volume.",
+   "learn_heading": "How much does it hold?",
+   "learn": [
+    {
+     "title": "Capacity is how much a container holds",
+     "body": "It is the amount of liquid (or space) a container can hold. We measure it in millilitres (mL) and litres (L).",
+     "visual": "<ul aria-label=\"Benchmarks\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">1 mL</b><span style=\"color:var(--muted,#536481)\">a few drops</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">250 mL</b><span style=\"color:var(--muted,#536481)\">a cup</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">1 L</b><span style=\"color:var(--muted,#536481)\">a big water bottle</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">4 L</b><span style=\"color:var(--muted,#536481)\">a jug of milk</span></li></ul>"
+    },
+    {
+     "title": "1 L is 1000 mL",
+     "body": "To change litres to millilitres, multiply by 1000. To change millilitres to litres, divide by 1000. 2.5 L = 2500 mL."
+    },
+    {
+     "title": "Capacity and volume are partners",
+     "body": "A cube that is 1 cm on every side has a volume of 1 cm³ and holds 1 mL. A cube that is 10 cm on every side has a volume of 1000 cm³ and holds 1 L."
+    },
+    {
+     "title": "Find the capacity of a box",
+     "body": "Volume = length × width × height, in cm³. Then 1 cm³ = 1 mL. A 10 cm by 10 cm by 5 cm container holds 500 mL, which is 0.5 L."
+    }
+   ],
+   "vocab": [
+    [
+     "Capacity",
+     "How much a container can hold."
+    ],
+    [
+     "Millilitre (mL)",
+     "A small unit of capacity. 1000 mL = 1 L."
+    ],
+    [
+     "Litre (L)",
+     "A bigger unit of capacity."
+    ],
+    [
+     "Volume",
+     "The space inside a solid."
+    ],
+    [
+     "Cubic centimetre (cm³)",
+     "The volume of a 1 cm cube. Holds 1 mL."
+    ],
+    [
+     "Convert",
+     "Change from one unit to another."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "How many mL are in 1 L?",
+     "choices": [
+      "1000",
+      "100",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "Milli means thousandth.",
+     "feedback": [
+      "",
+      "That is centi.",
+      "Too small."
+     ]
+    }
+   ],
+   "explore": {
+    "heading": "Capacity lab",
+    "text": "Fill a tank and read the volume as cm³, mL and L. Then practise converting.",
+    "type": "interactive",
+    "name": "capacity-lab",
+    "title": "Capacity lab",
+    "height": 600,
+    "description": "Fill and Convert modes."
+   },
+   "examples": [
+    {
+     "title": "A fish tank 40 cm by 25 cm by 20 cm",
+     "steps": [
+      "Volume: 40 × 25 × 20 = 20 000 cm³.",
+      "20 000 cm³ = 20 000 mL.",
+      "20 000 mL ÷ 1000 = 20 L."
+     ]
+    },
+    {
+     "title": "3500 mL to L",
+     "steps": [
+      "Divide by 1000.",
+      "3500 ÷ 1000 = 3.5.",
+      "3500 mL = 3.5 L."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "“A litre is the same as a metre.”",
+    "why": "A metre measures length. A litre measures how much a container holds (capacity). They measure different things."
+   },
+   "guided": {
+    "problem": "A juice box is 6 cm long, 4 cm wide and 10 cm tall.",
+    "steps": [
+     {
+      "q": "What is its volume in cm³?",
+      "answers": [
+       "240"
+      ],
+      "hint": "6 × 4 × 10.",
+      "explain": "240."
+     },
+     {
+      "q": "How many mL does it hold?",
+      "answers": [
+       "240"
+      ],
+      "hint": "1 cm³ = 1 mL.",
+      "explain": "240 mL."
+     },
+     {
+      "q": "How many boxes make about 1 L?",
+      "answers": [
+       "4"
+      ],
+      "hint": "1000 ÷ 240 is about 4.",
+      "explain": "About 4 boxes."
+     },
+     {
+      "q": "Is that 0.24 L?",
+      "answers": [
+       "yes"
+      ],
+      "hint": "240 ÷ 1000.",
+      "explain": "Yes, 0.24 L."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "3 L = ? mL",
+     "choices": [
+      "3000",
+      "300",
+      "30"
+     ],
+     "answer": 0,
+     "explain": "3 × 1000.",
+     "feedback": [
+      "",
+      "That is × 100.",
+      "That is × 10."
+     ]
+    },
+    {
+     "q": "4500 mL = ? L",
+     "choices": [
+      "4.5",
+      "45",
+      "450"
+     ],
+     "answer": 0,
+     "explain": "4500 ÷ 1000.",
+     "feedback": [
+      "",
+      "You divided by 100.",
+      "You divided by 10."
+     ]
+    },
+    {
+     "q": "A container has a volume of 750 cm³. How much does it hold?",
+     "choices": [
+      "750 mL",
+      "75 mL",
+      "7.5 L"
+     ],
+     "answer": 0,
+     "explain": "1 cm³ = 1 mL.",
+     "feedback": [
+      "",
+      "That is too small by a factor of 10.",
+      "That is too large."
+     ]
+    },
+    {
+     "q": "Which is the best estimate for a bathtub?",
+     "choices": [
+      "150 L",
+      "150 mL",
+      "15 mL"
+     ],
+     "answer": 0,
+     "explain": "A bathtub holds many litres.",
+     "feedback": [
+      "",
+      "That is less than a small cup.",
+      "That is a spoon."
+     ]
+    },
+    {
+     "q": "A tank is 20 cm by 10 cm by 10 cm. Capacity in mL?",
+     "choices": [
+      "2000",
+      "200",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "20 × 10 × 10.",
+     "feedback": [
+      "",
+      "You may have used 20 × 10.",
+      "You added the numbers."
+     ]
+    },
+    {
+     "q": "Think harder: why is 1 cm³ equal to 1 mL?",
+     "choices": [
+      "It is how the units were designed to fit together",
+      "It is a coincidence",
+      "It is not true"
+     ],
+     "answer": 0,
+     "explain": "The litre was defined as 10 cm × 10 cm × 10 cm.",
+     "feedback": [
+      "",
+      "It was designed that way.",
+      "It is true."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Cooks use mL and L for liquids. A sports bottle holds about 750 mL. A swimming pool holds thousands of litres.",
+    "think": "Find three containers at home. Which would hold more than 1 L? How could you check?"
+   },
+   "activities": [],
+   "challenge": {
+    "title": "Water bottle test",
+    "text": "Measure the volume of a bottle in cm³ by measuring its sides if it is a box shape, or fill it with a measuring cup. Compare the two answers."
+   },
+   "grownups": "Capacity is how much a container holds. Use a measuring jug to compare cups, bottles and jars."
   },
   {
    "slug": "transformations",
