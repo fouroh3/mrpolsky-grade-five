@@ -20,6 +20,8 @@ Mr. Polsky (Dec 1 2026): the depth, language, links, breadth and quality of the 
 4. Count it: old page had N links/PDFs/activities, new unit has M. M must be at least N for working, worthwhile items.
 5. Name three things the new unit does that the old page never could (interactives, audio, checks with feedback, etc.).
 
+Mr. Polsky's older Grade 6 site, https://gradesix.mrpolsky.com/, is also approved source material. Where its topics overlap a unit (math, language arts, science, social), include its pages in the parity audit and reuse or update anything worthwhile.
+
 Old PDFs and printables that are still useful stay linked (they live on GoDaddy; see CONTRIBUTING.md). Mr. Polsky's own material always comes first in Activities & extra help.
 
 ## 1. The feel we are going for
