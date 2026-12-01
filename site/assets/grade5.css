@@ -493,3 +493,17 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 /* Unboxed by default: interactive embeds sit directly on the page, no frame around the frame. */
 .reference-unit .cells-live-model{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;margin:6px 0 20px}
 .reference-unit .cells-live-model header p{margin-bottom:12px}
+/* Word walls and lesson vocab: a dense, unboxed two-column list instead of a grid of cards. */
+.vocab dl.word-cards,.word-wall .word-cards,.chapter-vocab.word-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:1.6rem;row-gap:0;margin:.6rem 0 0}
+.word-card{display:block!important;padding:.4rem 0!important;border:0!important;border-bottom:1px solid var(--g5-line)!important;border-radius:0!important;background:transparent!important;line-height:1.4}
+.word-card dt{display:inline-flex!important;align-items:center;gap:.2rem;font-size:.98rem!important;margin:0 .35rem 0 0!important;vertical-align:baseline}
+.word-card dt .read-btn-mini{margin:-6px 0!important;transform:scale(.85)}
+.word-card dd{display:inline;font-size:.9rem!important;line-height:1.4}
+.word-card .word-from{display:inline-block;margin-left:.4rem;font-size:.78rem}
+.word-wall.is-quiz .word-card::after{position:static;margin-left:.4rem;font-size:.8rem}
+.word-wall .word-wall-tools{margin:.5rem 0 0}
+.vocab summary{cursor:pointer}
+.word-wall .word-card.is-extra{display:none!important}
+.word-wall.show-all .word-card.is-extra,.word-wall.is-filtering .word-card.is-extra{display:block!important}
+.word-card[hidden]{display:none!important}
+.word-card dt,.word-card dd{line-height:1.35!important}
