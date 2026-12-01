@@ -295,7 +295,7 @@ def build_region_lesson(unit, i, l):
     secs = [('learn', 'Learn It'), ('video', 'Video'), ('explore', 'Explore'), ('practice', 'Practice'), ('connections', 'Connections'), ('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
     ideas = ''.join(f'<article class="idea"><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p></div></article>' for n, x in enumerate(l['learn']))
-    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd in l['vocab'])
+    vocab = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(dd)}</dd></div>' for t, dd, *_ in l['vocab'])
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next region">'
