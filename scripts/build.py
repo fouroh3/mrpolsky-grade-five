@@ -388,9 +388,23 @@ def build_home():
 
 # ---------------------------------------------------------------- run
 
+def build_404():
+    body = ('<div class="landing"><section class="topic-section" style="max-width:640px;margin:3rem auto;text-align:center">'
+            '<div class="section-kicker">Page not found</div><h1>We couldn\u2019t find that page</h1>'
+            '<p>It may have moved when the site was rebuilt. Try the search at the top, or start from one of these:</p>'
+            f'<p><a href="{link("404.html", "index.html")}">Grade 5 home</a> · <a href="{link("404.html", "social-studies.html")}">Social Studies</a> · '
+            f'<a href="{link("404.html", "regionsofcanada/regions-index.html")}">Regions of Canada</a> · <a href="{link("404.html", "math.html")}">Math</a></p></section></div>')
+    page('404.html', 'Page not found', 'This page could not be found on the Grade 5 site.', body, publish=True, kind='WebPage')
+    f = DIST / '404.html'   # served at any depth, so its relative links must resolve from the site root
+    t = f.read_text().replace('<head>', '<head><base href="/">', 1)
+    if '<meta name="robots"' not in t:
+        t = t.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
+    f.write_text(t)
+    PAGES[-1]['index'] = False
+
 def write_support_files():
     pub = [p for p in PAGES if p['publish']]
-    urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc></url>' for p in pub)
+    urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc></url>' for p in pub if p.get('index', True))
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n' if PROD else 'User-agent: *\nDisallow: /\n')
     (DIST / 'search-index.json').write_text(json.dumps([{'path': p['path'], 'title': p['title'], 'description': p['description']} for p in PAGES], ensure_ascii=False))
@@ -402,7 +416,7 @@ def write_support_files():
     (DIST / 'ads.txt').write_text('google.com, pub-1733322131653865, DIRECT, f08c47fec0942fa0\n')
     # Pages that are review-only must never reach GoDaddy.
     (DIST / 'publish-manifest.json').write_text(json.dumps(sorted(
-        [p['path'] for p in pub] + ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'ads.txt', 'favicon.ico', 'apple-touch-icon.png']
+        [p['path'] for p in pub] + ['.htaccess', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'ads.txt', 'favicon.ico', 'apple-touch-icon.png']
         + [str(f.relative_to(DIST)) for f in (DIST / 'assets').rglob('*') if f.is_file()]), indent=1))
 
 def main():
@@ -421,6 +435,11 @@ def main():
         build_region_lesson(reg, i, l)
     import unit_pages
     unit_pages.build(sys.modules[__name__])
+    build_404()
+    import hosting
+    text, written, skipped = hosting.htaccess(ROOT, HOST, [p['path'] for p in PAGES if p['publish']])
+    (DIST / '.htaccess').write_text(text)
+    print(f'.htaccess: {written} old-URL redirects written, {skipped} waiting for their new page to go live')
     write_support_files()
     print(f'Built {len(PAGES)} pages ({sum(p["publish"] for p in PAGES)} for publishing); mode={"production" if PROD else "private review"}')
 

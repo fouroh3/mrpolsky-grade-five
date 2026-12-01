@@ -33,6 +33,13 @@ python3 -m http.server -d dist 8000   # look at it
 
 Anything in `site/` is copied to `dist/` as-is. Keep your own files inside your own unit folders so threads do not collide. If you must change a shared file (`build.py`, `unit_pages.py`, `grade5.css/js`), keep the change small and say so in your PR.
 
+## Publishing (when Mr. Polsky approves a launch)
+
+- Upload only the files listed in `dist/publish-manifest.json`.
+- Never delete files on the server that are outside the manifest. About 150 old PDFs and images live only on GoDaddy, and the new pages link to them.
+- `dist/.htaccess` is generated from `content/redirects.json`. It writes a redirect only once its target page is published.
+- Files on the "review" rows of `content/old-site/inventory.csv` are not linked until Mr. Polsky decides. That includes the scanned Voices of Canada chapters and the Apple and LEGO documents.
+
 ## URLs
 
 - An old page that already exists on gradefive.mrpolsky.com keeps its exact old URL (the old-URL inventory thread owns that map).
