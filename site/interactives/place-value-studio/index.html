@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Place Value Studio | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#102345;--muted:#536481;--paper:#fff;--bg:#f4f7fc;--line:#dbe4f0;--blue:#1464ed;--soft:#edf4ff;
+  --mil:#7c3aed;--mil-s:#f1eaff;--th:#0f8a6a;--th-s:#e3f7f0;--one:#1464ed;--one-s:#e7f0ff;--dec:#c2410c;--dec-s:#fff0e6;--warn:#8a5a00;--warn-s:#fff6df;
+  color-scheme:light;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.dark{--ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;
+  --mil:#c4a5ff;--mil-s:#2c2350;--th:#5fdcb6;--th-s:#123b36;--one:#8ab8ff;--one-s:#18335a;--dec:#ffad7a;--dec-s:#43281a;--warn:#ffd98a;--warn-s:#3d3116;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);display:flex;flex-direction:column;padding:14px 16px;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f4a72d;outline-offset:2px}
+h1{font:800 17px/1.2 Manrope,Arial,sans-serif;margin:0;letter-spacing:-.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.number{font:800 clamp(28px,6.4vw,46px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.02em;text-align:center;padding:4px 0 2px;min-height:52px;white-space:nowrap;overflow:hidden}
+.number span{transition:color .2s}
+.number .pt{color:var(--dec)}
+.chart-wrap{position:relative}
+.chart{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;position:relative}
+.group-labels{display:grid;grid-auto-flow:column;gap:4px;margin-bottom:4px}
+.glabel{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;text-align:center;border-radius:6px;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-mil{color:var(--mil);background:var(--mil-s)}.g-th{color:var(--th);background:var(--th-s)}.g-one{color:var(--one);background:var(--one-s)}.g-dec{color:var(--dec);background:var(--dec-s)}
+.col{border:2px solid transparent;border-radius:11px;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:4px 2px 5px;min-width:0;position:relative;outline:none}
+.col.g-mil{background:var(--mil-s)}.col.g-th{background:var(--th-s)}.col.g-one{background:var(--one-s)}.col.g-dec{background:var(--dec-s)}
+.col:focus-visible,.col.focus{border-color:#f4a72d}
+.col.mirror{box-shadow:0 0 0 3px #f4a72d inset}
+.pname{font-size:10.5px;line-height:1.15;font-weight:700;color:var(--muted);text-align:center;min-height:25px;display:flex;align-items:center;justify-content:center;padding:0 1px;hyphens:manual;overflow-wrap:normal}
+.pname .short{white-space:nowrap}
+.pname .full{display:inline}.pname .short{display:none}
+.step{border:0;background:transparent;width:100%;min-height:30px;font-size:15px;color:var(--muted);border-radius:7px}
+.step:hover{background:#ffffff80;color:var(--ink)}.dark .step:hover{background:#ffffff14}
+.digit{font:800 clamp(26px,5.2vw,40px)/1 Manrope,Arial,sans-serif;height:1.15em;display:flex;align-items:center;justify-content:center;transition:transform .32s ease,opacity .32s ease}
+.digit.zero{color:var(--muted);opacity:.45}
+.point{position:absolute;bottom:42%;width:12px;height:12px;border-radius:50%;background:var(--dec);transform:translateX(-50%);z-index:2;box-shadow:0 0 0 3px var(--paper)}
+.worth{font-size:10.5px;color:var(--muted);text-align:center;min-height:14px;white-space:nowrap}
+.readouts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;align-items:baseline;background:var(--bg);border-radius:12px;padding:10px 14px}
+.readouts dt{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.readouts dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.term{white-space:nowrap}.plus{color:var(--muted);padding:0 3px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13.5px;min-height:40px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.dark .btn.primary{background:#2f6fe0;border-color:#2f6fe0}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{font-size:13px;text-align:center;min-height:19px;color:var(--muted);margin:0}
+.msg.warn{color:var(--warn)}
+.arc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){
+  body{padding:10px 8px;gap:8px}
+  .pname .full{display:none}.pname .short{display:inline}
+  .pname{font-size:11px;min-height:16px}
+  .glabel{font-size:9px;letter-spacing:.03em}
+  .chart,.group-labels{gap:2px}
+  .readouts{font-size:13px;padding:8px 10px;grid-template-columns:1fr}
+  .readouts dt{margin-top:2px}
+  .worth{display:none}
+  .point{width:8px;height:8px;box-shadow:0 0 0 2px var(--paper)}
+  .glabel{text-overflow:clip}
+  .top p{display:none}
+  .btn{padding:7px 10px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.digit{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1 id="title">Place Value Studio</h1><p id="sub">Tap the arrows, or click a column and type a digit.</p></div>
+  <div class="toggles" id="toggles"></div>
+</div>
+<div class="number" id="number" aria-live="polite"></div>
+<div class="chart-wrap" id="chartWrap">
+  <div class="group-labels" id="groups" aria-hidden="true"></div>
+  <div class="chart" id="chart" role="group" aria-label="Place value chart"></div>
+</div>
+<dl class="readouts" id="readouts"></dl>
+<div class="controls" id="controls"></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<script>
+'use strict';
+/* Place Value Studio: build any number from millions to thousandths.
+   Digits are stored as whole numbers in an array (never as floating point), so every value shown is exact. */
+(() => {
+const $ = s => document.querySelector(s);
+try { const pd = parent.document.documentElement; const sync = () => document.documentElement.classList.toggle('dark', pd.classList.contains('dark'));
+  sync(); new MutationObserver(sync).observe(pd, {attributes: true, attributeFilter: ['class']}); } catch (e) { /* opened on its own */ }
+
+const PLACES = [ // exponent, full name, short name, group
+  [6, 'Millions', 'M', 'mil'], [5, 'Hundred thou\u00adsands', 'HTh', 'th'], [4, 'Ten thou\u00adsands', 'TTh', 'th'], [3, 'Thou\u00adsands', 'Th', 'th'],
+  [2, 'Hundreds', 'H', 'one'], [1, 'Tens', 'T', 'one'], [0, 'Ones', 'O', 'one'],
+  [-1, 'Tenths', 't', 'dec'], [-2, 'Hun\u00addredths', 'h', 'dec'], [-3, 'Thou\u00adsandths', 'th', 'dec']];
+const GROUP_NAME = {mil: innerWidth < 520 ? 'M' : 'Millions', th: 'Thousands', one: 'Ones', dec: 'Decimal part'};
+const q = new URLSearchParams(location.search);
+const MODES = {
+  whole:   {hi: 6, lo: 0, start: '4075235', title: 'Big Number Builder', sub: 'Build a number up to 9 999 999. Tap the arrows, or click a column and type a digit.', shift: false, mirror: false, french: false},
+  shift:   {hi: 6, lo: -3, start: '345', title: 'Ten-Times Machine', sub: 'Press × 10 or ÷ 10 and watch every digit slide one place.', shift: true, mirror: false, french: false},
+  decimal: {hi: 2, lo: -3, start: '23.475', title: 'Decimal Builder', sub: 'Build a decimal to thousandths. Try the mirror to see the pattern around the ones place.', shift: false, mirror: true, french: true},
+  all:     {hi: 6, lo: -3, start: '1204.56', title: 'Place Value Studio', sub: 'Build any number from millions to thousandths.', shift: true, mirror: true, french: true}};
+const M = MODES[q.get('mode')] || MODES.all;
+const cols = PLACES.filter(p => p[0] <= M.hi && p[0] >= M.lo);
+const d = {}; PLACES.forEach(p => d[p[0]] = 0);
+let mirrorOn = false, frenchOn = false, focusExp = null;
+
+function setFrom(str) {
+  PLACES.forEach(p => d[p[0]] = 0);
+  const [w, f = ''] = String(str).split('.');
+  [...w].reverse().forEach((c, i) => { if (i <= 6) d[i] = +c; });
+  [...f].forEach((c, i) => { if (i < 3) d[-(i + 1)] = +c; });
+}
+setFrom(q.get('n') || M.start);
+$('#title').textContent = M.title; $('#sub').textContent = M.sub;
+
+/* ---------- words ---------- */
+const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function under1000(n) {
+  const h = Math.floor(n / 100), r = n % 100, out = [];
+  if (h) out.push(ONES[h] + ' hundred');
+  if (r) out.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+  return out.join(' ');
+}
+function wholeWords(n) {
+  if (n === 0) return 'zero';
+  const m = Math.floor(n / 1e6), t = Math.floor(n / 1000) % 1000, o = n % 1000, out = [];
+  if (m) out.push(under1000(m) + ' million'); if (t) out.push(under1000(t) + ' thousand'); if (o) out.push(under1000(o));
+  return out.join(' ');
+}
+function parts() {
+  let whole = 0; for (let e = 6; e >= 0; e--) whole = whole * 10 + d[e];
+  let last = 0; for (let e = -1; e >= -3; e--) if (d[e]) last = -e;
+  let frac = 0; for (let e = -1; e >= -last; e--) frac = frac * 10 + d[e];
+  return {whole, frac, places: last};
+}
+function words() {
+  const {whole, frac, places} = parts();
+  if (!places) return wholeWords(whole);
+  const unit = ['', 'tenth', 'hundredth', 'thousandth'][places] + (frac === 1 ? '' : 's');
+  const fracWords = wholeWords(frac) + ' ' + unit;
+  return whole ? wholeWords(whole) + ' and ' + fracWords : fracWords;
+}
+const group3 = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // thin space between groups of three
+function standard(opts = {}) {
+  const {whole, frac, places} = parts();
+  const showPlaces = Math.max(places, opts.minPlaces || 0);
+  let s = group3(String(whole));
+  if (showPlaces) s += (frenchOn ? ',' : '.') + String(frac).padStart(places, '0').padEnd(showPlaces, '0');
+  return s;
+}
+function placeValueOf(e) { // exact string for one digit's value, e.g. 40 000 or 0.07
+  const v = d[e];
+  if (e >= 0) return group3(v + '0'.repeat(e));
+  return '0' + (frenchOn ? ',' : '.') + '0'.repeat(-e - 1) + v;
+}
+
+/* ---------- build chart ---------- */
+const chart = $('#chart'), groups = $('#groups');
+let lastG = null, span = 0; const gl = [];
+cols.forEach(p => { if (p[3] !== lastG) { gl.push([p[3], 1]); lastG = p[3]; } else gl[gl.length - 1][1]++; });
+groups.style.gridTemplateColumns = gl.map(g => `${g[1]}fr`).join(' ');
+gl.forEach(([g]) => { const el = document.createElement('div'); el.className = 'glabel g-' + g; el.textContent = GROUP_NAME[g]; groups.append(el); });
+const colEls = {};
+cols.forEach(([e, full, short, g]) => {
+  const c = document.createElement('div');
+  c.className = 'col g-' + g; c.tabIndex = 0; c.dataset.e = e;
+  c.setAttribute('role', 'spinbutton'); c.setAttribute('aria-valuemin', '0'); c.setAttribute('aria-valuemax', '9');
+  c.innerHTML = `<div class="pname"><span class="full">${full}</span><span class="short" aria-hidden="true">${short}</span></div>
+    <button class="step" type="button" tabindex="-1" aria-label="Increase ${full.replace(/\u00ad/g,'').toLowerCase()} digit" data-up>▲</button>
+    <div class="digit" aria-hidden="true"></div>
+    <button class="step" type="button" tabindex="-1" aria-label="Decrease ${full.replace(/\u00ad/g,'').toLowerCase()} digit" data-down>▼</button>
+    <div class="worth"></div>`;
+  c.querySelector('[data-up]').addEventListener('click', () => { bump(e, 1); c.focus(); });
+  c.querySelector('[data-down]').addEventListener('click', () => { bump(e, -1); c.focus(); });
+  c.addEventListener('focus', () => { focusExp = e; showFocus(); });
+  c.addEventListener('blur', () => { focusExp = null; showFocus(); });
+  c.addEventListener('keydown', ev => {
+    const i = cols.findIndex(p => p[0] === e);
+    if (/^[0-9]$/.test(ev.key)) { d[e] = +ev.key; render(); const nx = cols[i + 1]; if (nx) colEls[nx[0]].focus(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp') { bump(e, 1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowDown') { bump(e, -1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowLeft' && cols[i - 1]) { colEls[cols[i - 1][0]].focus(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight' && cols[i + 1]) { colEls[cols[i + 1][0]].focus(); ev.preventDefault(); }
+    else if (ev.key === 'Backspace' || ev.key === 'Delete') { d[e] = 0; render(); ev.preventDefault(); }
+  });
+  colEls[e] = c; chart.append(c);
+});
+// decimal point marker between ones and tenths
+let pointEl = null;
+if (M.lo < 0 && M.hi >= 0) { pointEl = document.createElement('div'); pointEl.className = 'point'; pointEl.setAttribute('aria-hidden', 'true'); chart.append(pointEl); }
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('arc'); svg.setAttribute('aria-hidden', 'true'); $('#chartWrap').append(svg);
+
+function bump(e, k) { d[e] = (d[e] + k + 10) % 10; render(); }
+
+/* ---------- toggles and controls ---------- */
+function chip(label, on, fn) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); fn(v); });
+  $('#toggles').append(b); return b;
+}
+if (M.mirror) chip('Mirror', false, v => { mirrorOn = v; render(); msg(v ? 'Places the same distance from the ones place have matching names: tens and tenths, hundreds and hundredths.' : ''); });
+if (M.french) chip('En français', false, v => { frenchOn = v; render(); msg(v ? 'In French, a comma is used as the decimal separator: 2,5 means two and five tenths.' : ''); });
+function btn(label, cls, fn, aria) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = label; if (aria) b.setAttribute('aria-label', aria);
+  b.addEventListener('click', fn); $('#controls').append(b); return b;
+}
+let mulBtn, divBtn;
+if (M.shift) {
+  mulBtn = btn('× 10', 'primary', () => shift(1), 'Multiply by 10');
+  divBtn = btn('÷ 10', 'primary', () => shift(-1), 'Divide by 10');
+}
+btn('New number', '', randomNumber);
+btn('Clear', '', () => { PLACES.forEach(p => d[p[0]] = 0); render(); msg(''); });
+
+function msg(t, warn) { const m = $('#msg'); m.textContent = t; m.classList.toggle('warn', !!warn); }
+function randomNumber() {
+  PLACES.forEach(p => d[p[0]] = 0);
+  const n = cols.length, filled = Math.max(3, Math.min(n, 3 + Math.floor(Math.random() * (n - 2))));
+  const start = Math.floor(Math.random() * (n - filled + 1));
+  for (let i = start; i < start + filled; i++) d[cols[i][0]] = Math.random() < 0.18 ? 0 : 1 + Math.floor(Math.random() * 9);
+  if (!cols.some(p => d[p[0]])) d[cols[n - 1][0]] = 5;
+  render(); msg('');
+}
+function shift(dir) {
+  const top = dir > 0 ? M.hi : M.lo;
+  if (d[top]) { msg(dir > 0 ? 'Too big for this chart: × 10 would need a ten millions place.' : 'Too small for this chart: ÷ 10 would need a ten-thousandths place.', true); return; }
+  const before = standard();
+  const next = {}; PLACES.forEach(p => next[p[0]] = 0);
+  PLACES.forEach(p => { const t = p[0] + dir; if (t <= 6 && t >= -3) next[t] = d[p[0]]; });
+  // slide animation: digits move one column left (×) or right (÷)
+  const w = colEls[cols[0][0]].getBoundingClientRect().width + 4;
+  cols.forEach(p => { const el = colEls[p[0]].querySelector('.digit'); if (!document.documentElement.matches('.reduce')) { el.style.transition = 'none'; el.style.transform = `translateX(${dir * w}px)`; } });
+  Object.assign(d, next); render();
+  requestAnimationFrame(() => requestAnimationFrame(() => cols.forEach(p => { const el = colEls[p[0]].querySelector('.digit'); el.style.transition = ''; el.style.transform = ''; })));
+  msg(`${before} ${dir > 0 ? '×' : '÷'} 10 = ${standard()}. Every digit moved one place ${dir > 0 ? 'left' : 'right'}, so each is worth ${dir > 0 ? 'ten times as much' : 'one tenth as much'}.`);
+}
+
+/* ---------- render ---------- */
+function showFocus() {
+  Object.values(colEls).forEach(c => c.classList.remove('mirror'));
+  if (mirrorOn && focusExp !== null && focusExp !== 0) { const m = colEls[-focusExp]; if (m) m.classList.add('mirror'); }
+  drawArcs();
+}
+function drawArcs() {
+  svg.innerHTML = '';
+  if (!mirrorOn || !colEls[0]) return;
+  const wrap = $('#chartWrap').getBoundingClientRect(), mid = colEls[0].getBoundingClientRect();
+  const cx = mid.left + mid.width / 2 - wrap.left;
+  for (let k = 1; k <= 3; k++) {
+    const a = colEls[k], b = colEls[-k]; if (!a || !b) continue;
+    const ra = a.getBoundingClientRect(), x1 = ra.left + ra.width / 2 - wrap.left, x2 = 2 * cx - x1, y = wrap.height - 2;
+    const p = document.createElementNS(svg.namespaceURI, 'path');
+    p.setAttribute('d', `M${x1},${y} Q${cx},${y + 16 + k * 10} ${x2},${y}`); p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', '#f4a72d'); p.setAttribute('stroke-width', '2.5'); p.setAttribute('stroke-dasharray', '5 4');
+    svg.append(p);
+  }
+  svg.style.height = (wrap.height + 50) + 'px';
+}
+function render() {
+  const {whole, places} = parts();
+  // number: colour each digit by its group
+  const num = $('#number'); num.innerHTML = '';
+  const s = standard(); let e = String(whole).length - 1;
+  for (const ch of s) {
+    const sp = document.createElement('span');
+    if (ch === '.' || ch === ',') { if (e < 0) { sp.className = 'pt'; sp.textContent = ch; num.append(sp); continue; } }
+    if (/\d/.test(ch)) { const g = PLACES.find(p => p[0] === e)?.[3]; sp.style.color = `var(--${g === 'one' ? 'one' : g})`; e--; }
+    sp.textContent = ch; num.append(sp);
+  }
+  num.setAttribute('aria-label', 'The number is ' + words());
+  cols.forEach(([e, full]) => {
+    const c = colEls[e], dg = c.querySelector('.digit'), v = d[e];
+    dg.textContent = v; dg.classList.toggle('zero', v === 0 && !(e < 0 ? e >= -places : e < String(whole).length));
+    c.setAttribute('aria-valuenow', v); c.setAttribute('aria-label', `${full.replace(/\u00ad/g, '')}: ${v}`);
+    c.querySelector('.worth').textContent = v ? placeValueOf(e) : '';
+  });
+  if (pointEl) {
+    const a = colEls[0].getBoundingClientRect(), r = chart.getBoundingClientRect();
+    pointEl.style.left = (a.right - r.left + 2) + 'px';
+  }
+  // expanded form
+  const terms = PLACES.filter(p => d[p[0]]).map(p => `<span class="term">${placeValueOf(p[0])}</span>`);
+  const rows = [['Standard form', `<strong>${s}</strong>`],
+    ['Expanded form', terms.length ? terms.join('<span class="plus">+</span>') : '0'],
+    ['Word form', words()]];
+  if (places && M.lo < 0) {
+    const {frac} = parts(); const den = 10 ** places;
+    rows.push(['Fraction form', (whole ? group3(String(whole)) + ' and ' : '') + `${frac}/${group3(String(den))}`]);
+  }
+  $('#readouts').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  if (mulBtn) { mulBtn.disabled = !!d[M.hi] || (whole === 0 && !places); divBtn.disabled = !!d[M.lo] || (whole === 0 && !places); }
+  showFocus();
+}
+window.addEventListener('resize', () => render());
+render();
+})();
+</script>
+<script>
+/* Grow or shrink the frame on the lesson page to fit this model exactly (same site only). */
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) { /* opened on its own */ } })();
+</script>
+</body>
+</html>
