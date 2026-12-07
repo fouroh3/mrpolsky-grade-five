@@ -943,3 +943,13 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .idea-visual{overflow:visible}
 .idea-visual .rv svg,.idea-visual figure.rv svg{max-width:none!important;width:100%}
 @media(min-width:900px){.big-picture.has-aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ---- Full-width unit pages: rails go to the page edges, banner runs out to the right rail, content gets the room ---- */
+@media(min-width:1151px){
+ body:has(.reference-unit) .shell,body:has(.reference-unit) .nav-inner{max-width:2200px!important}
+ body:has(.reference-unit) .shell{padding-left:clamp(16px,1.8vw,32px);padding-right:clamp(16px,1.8vw,32px)}
+ body:has(.reference-unit) .nav-inner{padding-left:clamp(16px,1.8vw,32px);padding-right:clamp(16px,1.8vw,32px)}
+ .reference-unit{grid-template-columns:clamp(190px,14vw,240px) minmax(0,1fr)!important;gap:clamp(18px,1.8vw,32px)!important}
+ .reference-unit .reference-columns{grid-template-columns:minmax(0,1fr) clamp(200px,14vw,250px)!important;gap:clamp(18px,1.8vw,32px);margin-left:0!important;margin-right:0!important}
+}
+@media(min-width:900px){.big-picture.has-aside{grid-template-columns:minmax(0,1fr) minmax(300px,420px)}}
