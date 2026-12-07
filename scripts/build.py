@@ -325,7 +325,7 @@ def region_cards(frm, unit):
     if not all(l.get('card') for l in unit['lessons']):
         return ''
     cards = ''.join(f'<a class="lesson-card" href="{link(frm, l["path"])}"><span class="lesson-card-art"><img src="{link(frm, l["card"])}" alt="" loading="lazy" width="760" height="340"></span>'
-                    f'<span class="lesson-card-body"><b>Region {n + 1}</b><strong>{e(l["title"])}</strong><small>{e(l["tagline"])}</small></span></a>' for n, l in enumerate(unit['lessons']))
+                    f'<span class="lesson-card-body"><b>Region {n + 1}</b><strong>{e(l["title"])}</strong><small>{e(l.get("builds") or l["tagline"])}</small></span></a>' for n, l in enumerate(unit['lessons']))
     return f'<div class="lesson-card-grid rx-cards">{cards}</div>'
 
 def idea_big(x):
@@ -360,7 +360,13 @@ def build_region_lesson(unit, i, l):
     secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map'), ('practice', 'Practice'), ('connections', 'Connections')] \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
-    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}{('<div class="idea-visual">'+x['visual']+'</div>') if x.get('visual') else ''}</div></article>' for n, x in enumerate(l['learn']))
+    import region_visuals
+    def vis(n, x):
+        v = x.get('visual') or region_visuals.for_idea(l['slug'], n, link(frm, l['card']), f'A drawn picture of the {l["nav_title"]} region. It shows typical things, not one real place.')
+        return f'<div class="idea-visual">{v}</div>' if v else ''
+    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}{vis(n, x)}</div></article>' for n, x in enumerate(l['learn']))
+    glance = (f'<div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
+              f'<dl class="fact-list glance-facts" aria-label="{e(l["title"])} at a glance">{facts}</dl>')
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next region">'
@@ -369,9 +375,7 @@ def build_region_lesson(unit, i, l):
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs)}'
-            f'<section class="region-snapshot" aria-label="{e(l["title"])} at a glance"><div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
-            f'<div><span class="section-kicker">At a glance</span><h2>{e(l["tagline"])}</h2><dl class="fact-list">{facts}</dl></div></section>'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs, aside=glance)}'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
             f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
@@ -400,7 +404,7 @@ def build_regions_hub(unit):
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L)}{region_explorer(frm, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
