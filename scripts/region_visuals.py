@@ -1,17 +1,17 @@
 """Code-drawn teaching visuals for the Regions of Canada lessons (one per Learn It idea).
 Each returns inline SVG/HTML that goes in an idea's side-by-side picture slot. Real text, no baked-in labels in images.
-Climate numbers are rounded long-term averages for one named city, on the same scale in every lesson so regions can be compared."""
+Climate numbers are Environment and Climate Change Canada 1991-2020 climate normals (monthly average daily highs and lows, rounded) for one named city, on the same scale in every lesson so regions can be compared."""
 import html
 e = lambda s: html.escape(str(s), quote=True)
 
 MONTHS = 'JFMAMJJASOND'
-# (city, monthly average highs, monthly average lows) in degrees C, rounded
+# (city, monthly average highs, monthly average lows) in degrees C, rounded; source review/data/ec-normals-1991-2020.json
 CLIMATE = {
- 'interior-plains': ('Regina, Saskatchewan', [-11,-8,-1,11,18,23,26,25,19,11,0,-8], [-22,-19,-11,-2,5,10,13,12,6,-1,-10,-18]),
- 'canadian-shield': ('Sudbury, Ontario',     [-6,-4,2,9,17,22,25,23,18,11,3,-3],    [-16,-14,-8,-1,5,11,14,13,8,3,-3,-11]),
- 'great-lakes':('Toronto, Ontario',     [-1,0,5,12,19,25,28,27,22,15,8,2],     [-8,-8,-3,3,9,15,18,18,13,7,2,-4]),
- 'atlantic':   ('Halifax, Nova Scotia', [0,1,5,10,16,21,24,24,20,14,8,3],      [-9,-9,-5,0,5,10,14,14,10,5,0,-5]),
- 'arctic':     ('Iqaluit, Nunavut',     [-23,-24,-20,-12,-3,5,10,9,3,-4,-12,-19], [-31,-32,-29,-21,-9,0,4,3,-1,-10,-20,-27]),
+ 'interior-plains': ('Regina, Saskatchewan', [-9,-7,0,11,18,22,26,25,20,11,0,-7], [-20,-18,-11,-3,3,9,12,10,5,-2,-10,-17]),
+ 'canadian-shield': ('Sudbury, Ontario',     [-8,-6,0,9,17,23,25,24,19,11,3,-4],    [-18,-16,-10,-2,5,11,13,12,8,2,-4,-12]),
+ 'great-lakes':('Toronto, Ontario',     [0,1,5,12,19,24,27,26,22,15,8,3],     [-7,-6,-2,4,10,15,18,18,14,8,2,-3]),
+ 'atlantic':   ('Halifax, Nova Scotia', [-1,-1,4,9,16,20,24,24,20,14,8,2],      [-10,-10,-5,0,5,10,14,14,10,5,0,-6]),
+ 'arctic':     ('Iqaluit, Nunavut',     [-22,-23,-18,-9,0,7,12,11,6,0,-8,-15], [-30,-31,-27,-18,-6,1,4,4,0,-6,-15,-23]),
 }
 CHIPS = {
  'cordillera': [('🌲','Forestry'),('⛏️','Copper and zinc'),('🐟','Salmon'),('🍒','Orchard fruit'),('⚡','Hydroelectricity')],
