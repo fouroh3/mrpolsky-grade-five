@@ -1,1442 +1,1688 @@
 {
- "id": "decimal-operations",
- "subject": "math",
- "title": "Decimal Operations",
- "path": "math/decimal-operations/index.html",
- "symbol": ".",
- "mark": "amber",
- "accent": "#b45309",
- "art": "assets/units/decimal-operations/hero.svg",
- "description": "Grade 5 decimal operations: add and subtract to thousandths, multiply and divide by 10, 100 and 1000, multiply and divide by 1-digit whole numbers, and money problems. Interactive trainers.",
- "intro": "Use what you know about place value to add, subtract, multiply and divide decimals. Every method comes down to counting tenths, hundredths and thousandths.",
- "goals": [
-  "I can add and subtract decimals to thousandths.",
-  "I can multiply and divide decimals by 10, 100 and 1000.",
-  "I can multiply a decimal by a 1-digit whole number.",
-  "I can divide a decimal by a 1-digit whole number.",
-  "I can solve money problems and check with an estimate."
- ],
- "keywords": [
-  "adding decimals",
-  "subtracting decimals",
-  "multiplying decimals",
-  "dividing decimals",
-  "money math",
-  "Grade 5 math"
- ],
- "lesson_groups": [
-  {
-   "title": "Add and subtract",
-   "text": "Line up the points.",
-   "lessons": [
-    "add-subtract-decimals"
-   ]
-  },
-  {
-   "title": "Multiply and divide",
-   "text": "Think in tenths.",
-   "lessons": [
-    "multiply-divide-by-10",
-    "multiply-decimals",
-    "divide-decimals"
-   ]
-  },
-  {
-   "title": "In real life",
-   "text": "Money.",
-   "lessons": [
-    "decimals-and-money"
-   ]
-  }
- ],
- "centrepiece": {
-  "kicker": "Try it",
-  "nav": "Decimal trainer",
-  "heading": "Think in tenths",
-  "text": "Change a decimal to tenths or hundredths, do the whole-number math, and change it back.",
-  "name": "decimal-times",
-  "title": "Decimals times and divide",
-  "height": 600
- },
- "hub_review": [
-  {
-   "q": "3.4 + 2.75 = ?",
-   "choices": [
-    "6.15",
-    "5.79",
-    "6.25"
-   ],
-   "answer": 0,
-   "explain": "Line up the decimal points.",
-   "feedback": [
-    "",
-    "You lined up on the right.",
-    "Check the tenths: 4 + 7 = 11."
-   ]
-  },
-  {
-   "q": "5 − 2.37 = ?",
-   "choices": [
-    "2.63",
-    "3.63",
-    "2.73"
-   ],
-   "answer": 0,
-   "explain": "Write 5 as 5.00 and regroup.",
-   "feedback": [
-    "",
-    "You did not regroup correctly.",
-    "Check the tenths."
-   ]
-  },
-  {
-   "q": "0.056 × 100 = ?",
-   "choices": [
-    "5.6",
-    "0.56",
-    "56"
-   ],
-   "answer": 0,
-   "explain": "Slide two places left.",
-   "feedback": [
-    "",
-    "That is × 10.",
-    "The 5 is in the tenths place."
-   ]
-  },
-  {
-   "q": "2.4 × 3 = ?",
-   "choices": [
-    "7.2",
-    "6.12",
-    "72"
-   ],
-   "answer": 0,
-   "explain": "24 tenths × 3 = 72 tenths.",
-   "feedback": [
-    "",
-    "Do not multiply the parts separately and merge.",
-    "Put the decimal point back."
-   ]
-  },
-  {
-   "q": "8.4 ÷ 6 = ?",
-   "choices": [
-    "1.4",
-    "14",
-    "0.14"
-   ],
-   "answer": 0,
-   "explain": "84 tenths ÷ 6 = 14 tenths.",
-   "feedback": [
-    "",
-    "Put the decimal point back.",
-    "Too small."
-   ]
-  },
-  {
-   "q": "You pay $10 for $6.35. Change?",
-   "choices": [
-    "$3.65",
-    "$4.65",
-    "$3.75"
-   ],
-   "answer": 0,
-   "explain": "10.00 − 6.35 = 3.65.",
-   "feedback": [
-    "",
-    "You did not regroup.",
-    "Check the hundredths."
-   ]
-  }
- ],
- "challenge": {
-  "title": "Decimal detective",
-  "text": "Find the mistake in each answer.",
-  "steps": [
-   "Write 5 decimal problems on cards, one with a deliberate mistake in the answer.",
-   "Include one problem each for +, −, × 10, × whole number and ÷ whole number.",
-   "Swap with a partner. Estimate first.",
-   "Find the mistake and explain it.",
-   "Fix it and check with the opposite operation."
-  ]
- },
- "activities": [
-  {
-   "type": "reference",
-   "provider": "This site",
-   "title": "Decimal place value (tenths, hundredths, thousandths)",
-   "url": "/math/place-value/tenths-hundredths-thousandths.html",
-   "desc": "Review the place value you need first."
-  }
- ],
- "helping": {
-  "parents": "Use real prices: add up a receipt, work out change, compare unit prices. Ask your child to estimate first.",
-  "teachers": "This unit had no old Grade 5 page, so it is new. It links back to Place Value for tenths, hundredths and thousandths, and builds on the same place-value chart."
- },
- "curriculum_note": "Covers decimal addition and subtraction, powers of ten, and multiplication and division by 1-digit whole numbers.",
- "lessons": [
-  {
-   "slug": "add-subtract-decimals",
-   "path": "math/decimal-operations/add-subtract-decimals.html",
-   "card": "assets/units/decimal-operations/cards/add-subtract-decimals.svg",
-   "title": "Add and Subtract Decimals",
-   "seo_title": "Adding and Subtracting Decimals: Line Up the Decimal Points (Grade 5)",
-   "intro": "Adding decimals is just like adding whole numbers, with one big rule: line up the decimal points.",
-   "description": "Learn to add and subtract decimals to thousandths by lining up the decimal points and adding zeros. Interactive for Grade 5.",
-   "teaches": "Add and subtract decimals to thousandths.",
-   "learn_heading": "Same places, same size",
-   "learn": [
+  "id": "decimal-operations",
+  "subject": "math",
+  "title": "Decimal Operations",
+  "path": "math/decimal-operations/index.html",
+  "symbol": ".",
+  "mark": "amber",
+  "accent": "#b45309",
+  "art": "assets/units/decimal-operations/hero.svg",
+  "description": "Grade 5 decimal operations: add and subtract to thousandths, multiply and divide by 10, 100 and 1000, multiply and divide by 1-digit whole numbers, and money problems. Interactive trainers.",
+  "intro": "Use what you know about place value to add, subtract, multiply and divide decimals. Every method comes down to counting tenths, hundredths and thousandths.",
+  "goals": [
+    "I can add and subtract decimals to thousandths.",
+    "I can multiply and divide decimals by 10, 100 and 1000.",
+    "I can multiply a decimal by a 1-digit whole number.",
+    "I can divide a decimal by a 1-digit whole number.",
+    "I can solve money problems and check with an estimate."
+  ],
+  "keywords": [
+    "adding decimals",
+    "subtracting decimals",
+    "multiplying decimals",
+    "dividing decimals",
+    "money math",
+    "Grade 5 math"
+  ],
+  "lesson_groups": [
     {
-     "title": "Line up the decimal points",
-     "body": "Tenths go under tenths and hundredths under hundredths. Only things of the same size can be added.",
-     "visual": "<div role=\"group\" aria-label=\"Lining up\" style=\"display:flex;flex-wrap:wrap;gap:1rem\"><div style=\"flex:1 1 200px;border-top:5px solid #be123c;padding:.5rem .1rem\"><b style=\"color:#be123c\">Wrong: lined up on the right</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>  34.1</li><li>0.892</li><li>The places do not match</li></ul></div><div style=\"flex:1 1 200px;border-top:5px solid #0f766e;padding:.5rem .1rem\"><b style=\"color:#0f766e\">Right: points in a line</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>34.1</li><li> 0.892</li><li>Tenths under tenths</li></ul></div></div>"
+      "title": "Add and subtract",
+      "text": "Line up the points.",
+      "lessons": [
+        "add-subtract-decimals"
+      ]
     },
     {
-     "title": "Fill in zeros as placeholders",
-     "body": "34.1 and 34.100 are the same amount. Writing 34.100 helps you see every place. Zeros at the end of a decimal do not change its value."
+      "title": "Multiply and divide",
+      "text": "Think in tenths.",
+      "lessons": [
+        "multiply-divide-by-10",
+        "multiply-decimals",
+        "divide-decimals"
+      ]
     },
     {
-     "title": "Work from the right, like whole numbers",
-     "body": "Add or subtract each place. Carry or regroup when you need to. Put the decimal point straight down into the answer."
-    },
-    {
-     "title": "Estimate to check",
-     "body": "34.1 − 0.892 is about 34 − 1 = 33. If your answer is 25.2 or 340, you know something went wrong."
+      "title": "In real life",
+      "text": "Money.",
+      "lessons": [
+        "decimals-and-money"
+      ]
     }
-   ],
-   "vocab": [
-    [
-     "Decimal point",
-     "The dot that separates wholes from parts."
-    ],
-    [
-     "Tenths",
-     "The first place after the decimal point."
-    ],
-    [
-     "Hundredths",
-     "The second place after the decimal point."
-    ],
-    [
-     "Thousandths",
-     "The third place after the decimal point."
-    ],
-    [
-     "Placeholder zero",
-     "A zero used to fill an empty place."
-    ],
-    [
-     "Estimate",
-     "A close, quick answer."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "Which is the same as 4.5?",
-     "choices": [
-      "4.50",
-      "4.05",
-      "45.0"
-     ],
-     "answer": 0,
-     "explain": "A zero at the end does not change the value.",
-     "feedback": [
-      "",
-      "4.05 has 0 tenths and 5 hundredths. It is smaller.",
-      "45.0 is ten times bigger."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Line up the points",
-    "text": "Pick the layout that lines up the decimal points. Then add or subtract.",
-    "type": "interactive",
-    "name": "decimal-lab",
-    "title": "Decimal add and subtract lab",
-    "height": 600,
-    "description": "Add mode and Subtract mode with a layout check."
-   },
-   "examples": [
-    {
-     "title": "3.4 + 2.75",
-     "steps": [
-      "Write 3.40 so both have 2 decimal places.",
-      "Hundredths: 0 + 5 = 5. Tenths: 4 + 7 = 11. Write 1, carry 1 one.",
-      "Ones: 3 + 2 + 1 = 6.",
-      "3.40 + 2.75 = 6.15."
-     ]
-    },
-    {
-     "title": "5 − 2.37",
-     "steps": [
-      "Write 5 as 5.00.",
-      "Regroup: 5.00 = 4 ones, 9 tenths, 10 hundredths.",
-      "10 − 7 = 3, 9 − 3 = 6, 4 − 2 = 2.",
-      "5.00 − 2.37 = 2.63."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“To add decimals, line them up on the right like whole numbers.”",
-    "why": "Lining up on the right puts tenths under hundredths when the numbers have different lengths. Line up the decimal points instead."
-   },
-   "guided": {
-    "problem": "Add 12.6 + 3.45.",
-    "steps": [
-     {
-      "q": "How many decimal places does 12.6 need to match 3.45?",
-      "answers": [
-       "2"
-      ],
-      "hint": "3.45 has 2.",
-      "explain": "2. Write 12.60."
-     },
-     {
-      "q": "Add the hundredths: 0 + 5 = ?",
-      "answers": [
-       "5"
-      ],
-      "hint": "Start at the right.",
-      "explain": "5."
-     },
-     {
-      "q": "Add the tenths: 6 + 4 = ?",
-      "answers": [
-       "10"
-      ],
-      "hint": "You will carry.",
-      "explain": "10: write 0, carry 1."
-     },
-     {
-      "q": "What is the total?",
-      "answers": [
-       "16.05"
-      ],
-      "hint": "12.60 + 3.45.",
-      "explain": "16.05."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "2.5 + 1.75 = ?",
-     "choices": [
-      "4.25",
-      "3.30",
-      "4.3"
-     ],
-     "answer": 0,
-     "explain": "2.50 + 1.75 = 4.25.",
-     "feedback": [
-      "",
-      "You lined up on the right.",
-      "Check the hundredths: 0 + 5 = 5."
-     ]
-    },
-    {
-     "q": "8 − 3.6 = ?",
-     "choices": [
-      "4.4",
-      "5.4",
-      "4.6"
-     ],
-     "answer": 0,
-     "explain": "8.0 − 3.6 = 4.4.",
-     "feedback": [
-      "",
-      "You did not regroup.",
-      "10 − 6 = 4, not 6."
-     ]
-    },
-    {
-     "q": "0.75 + 0.5 = ?",
-     "choices": [
-      "1.25",
-      "0.80",
-      "1.30"
-     ],
-     "answer": 0,
-     "explain": "0.75 + 0.50 = 1.25.",
-     "feedback": [
-      "",
-      "You added 5 to 75 hundredths wrongly.",
-      "Write 0.5 as 0.50 first."
-     ]
-    },
-    {
-     "q": "Which number goes with 6.04 to make 10?",
-     "choices": [
-      "3.96",
-      "4.04",
-      "3.06"
-     ],
-     "answer": 0,
-     "explain": "6.04 + 3.96 = 10.00.",
-     "feedback": [
-      "",
-      "6.04 + 4.04 = 10.08.",
-      "6.04 + 3.06 = 9.10."
-     ]
-    },
-    {
-     "q": "Estimate 9.8 + 4.1.",
-     "choices": [
-      "About 14",
-      "About 5",
-      "About 40"
-     ],
-     "answer": 0,
-     "explain": "10 + 4 = 14.",
-     "feedback": [
-      "",
-      "You subtracted.",
-      "Be careful with places."
-     ]
-    },
-    {
-     "q": "Think harder: why can you add 5.6 + 2.35 only after writing 5.60?",
-     "choices": [
-      "So every place has a digit to line up",
-      "Because 5.6 is wrong",
-      "It changes the answer"
-     ],
-     "answer": 0,
-     "explain": "Zeros as placeholders do not change the value, but they help.",
-     "feedback": [
-      "",
-      "5.6 is right.",
-      "5.6 and 5.60 are equal."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Athletes are timed to hundredths of a second. In a 100 m race, 10.52 s versus 10.48 s is a real difference. Money has 2 decimal places too.",
-    "think": "Why do runners’ times use decimals instead of fractions?"
-   },
-   "activities": [
-    {
-     "type": "reference",
-     "provider": "This site",
-     "title": "Decimal place value (tenths, hundredths, thousandths)",
-     "url": "/math/place-value/tenths-hundredths-thousandths.html",
-     "desc": "Review the place value you need first."
-    }
-   ],
-   "challenge": {
-    "title": "Sports scoreboard",
-    "text": "Look up the times of three runners to hundredths. Order them, then find the difference between first and last."
-   },
-   "grownups": "This lesson adds and subtracts decimals. Ask: “What do we do with the decimal points?”"
-  },
-  {
-   "slug": "multiply-divide-by-10",
-   "path": "math/decimal-operations/multiply-divide-by-10.html",
-   "card": "assets/units/decimal-operations/cards/multiply-divide-by-10.svg",
-   "title": "Multiply and Divide by 10, 100 and 1000",
-   "seo_title": "Multiplying and Dividing Decimals by 10, 100, 1000: Slide the Digits (Grade 5)",
-   "intro": "Multiplying by 10 slides every digit one place left. Dividing by 10 slides every digit one place right. No magic needed.",
-   "description": "Learn the powers-of-ten pattern for decimals: multiply and divide by 10, 100 and 1000 with a place value chart. Grade 5.",
-   "teaches": "Multiply and divide decimals by 10, 100 and 1000 using place value.",
-   "learn_heading": "The digits slide",
-   "learn": [
-    {
-     "title": "Each place is 10 times the place to its right",
-     "body": "So ten of one place makes one of the next place left. Ten tenths is 1 one."
-    },
-    {
-     "title": "× 10 moves digits left",
-     "body": "3.45 × 10 = 34.5. The 3 moves from ones to tens. The decimal point does not move: the digits do.",
-     "visual": "<ol aria-label=\"3.45 slides\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 10</b>34.5</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 100</b>345</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 1000</b>3450</li></ol>"
-    },
-    {
-     "title": "÷ 10 moves digits right",
-     "body": "3.45 ÷ 10 = 0.345. The 3 moves from ones to tenths."
-    },
-    {
-     "title": "The number of zeros tells how many places",
-     "body": "100 has two zeros, so slide two places. 1000 has three zeros, so slide three places."
-    }
-   ],
-   "vocab": [
-    [
-     "Power of 10",
-     "10, 100, 1000 and so on."
-    ],
-    [
-     "Place value chart",
-     "A chart that shows what each digit is worth."
-    ],
-    [
-     "Shift",
-     "To move to a new place."
-    ],
-    [
-     "Placeholder zero",
-     "A zero that holds an empty place."
-    ],
-    [
-     "Product",
-     "The answer to a multiplication."
-    ],
-    [
-     "Quotient",
-     "The answer to a division."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "3.45 × 10 = ?",
-     "choices": [
-      "34.5",
-      "3.450",
-      "0.345"
-     ],
-     "answer": 0,
-     "explain": "Digits slide one place left.",
-     "feedback": [
-      "",
-      "3.450 is the same as 3.45.",
-      "That is dividing by 10."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Slide the digits",
-    "text": "Multiply or divide a number by powers of ten and watch the digits move on the chart. Then try Predict.",
-    "type": "interactive",
-    "name": "shift-lab",
-    "title": "Slide the digits",
-    "height": 600,
-    "description": "Explore and Predict modes."
-   },
-   "examples": [
-    {
-     "title": "0.056 × 100",
-     "steps": [
-      "100 has two zeros. Slide two places left.",
-      "0.056 → 0.56 → 5.6.",
-      "0.056 × 100 = 5.6."
-     ]
-    },
-    {
-     "title": "47 ÷ 1000",
-     "steps": [
-      "47 is 47.0. Slide three places right.",
-      "4.7 → 0.47 → 0.047.",
-      "47 ÷ 1000 = 0.047."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“To multiply by 10, add a zero to the end.”",
-    "why": "2.5 × 10 is 25, not 2.50. Adding a zero only works for whole numbers. Slide the digits instead."
-   },
-   "guided": {
-    "problem": "A pencil is 0.19 m long. How long are 100 of them in a row?",
-    "steps": [
-     {
-      "q": "How many places does multiplying by 100 slide the digits?",
-      "answers": [
-       "2"
-      ],
-      "hint": "100 has two zeros.",
-      "explain": "2 places."
-     },
-     {
-      "q": "Which way?",
-      "answers": [
-       "left"
-      ],
-      "hint": "Multiplying makes it bigger.",
-      "explain": "Left."
-     },
-     {
-      "q": "0.19 slid two places left is…",
-      "answers": [
-       "19"
-      ],
-      "hint": "0.19 → 1.9 → 19.",
-      "explain": "19."
-     },
-     {
-      "q": "How many metres is the row?",
-      "answers": [
-       "19"
-      ],
-      "hint": "Put the unit back.",
-      "explain": "19 m."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "0.7 × 100 = ?",
-     "choices": [
-      "70",
-      "7",
-      "0.07"
-     ],
-     "answer": 0,
-     "explain": "Slide 2 places left: 0.7 → 7 → 70.",
-     "feedback": [
-      "",
-      "That is × 10.",
-      "That is ÷ 10."
-     ]
-    },
-    {
-     "q": "4.5 ÷ 10 = ?",
-     "choices": [
-      "0.45",
-      "45",
-      "4.05"
-     ],
-     "answer": 0,
-     "explain": "Slide one place right.",
-     "feedback": [
-      "",
-      "That is × 10.",
-      "You put a zero in the wrong place."
-     ]
-    },
-    {
-     "q": "3.6 × 1000 = ?",
-     "choices": [
-      "3600",
-      "360",
-      "36 000"
-     ],
-     "answer": 0,
-     "explain": "Slide 3 places left: 36, 360, 3600.",
-     "feedback": [
-      "",
-      "That is × 100.",
-      "That is 4 places."
-     ]
-    },
-    {
-     "q": "250 ÷ 100 = ?",
-     "choices": [
-      "2.5",
-      "25",
-      "0.25"
-     ],
-     "answer": 0,
-     "explain": "Slide 2 places right.",
-     "feedback": [
-      "",
-      "That is ÷ 10.",
-      "That is ÷ 1000."
-     ]
-    },
-    {
-     "q": "Which is the same as 0.8 × 10?",
-     "choices": [
-      "8",
-      "80",
-      "0.08"
-     ],
-     "answer": 0,
-     "explain": "0.8 is 8 tenths. Ten of them is 8.",
-     "feedback": [
-      "",
-      "80 is × 100.",
-      "That is ÷ 10."
-     ]
-    },
-    {
-     "q": "Think harder: why do the digits move instead of the decimal point?",
-     "choices": [
-      "The digit’s place decides its value",
-      "It is just a trick",
-      "They do not move"
-     ],
-     "answer": 0,
-     "explain": "Each digit’s value changes because its place changes.",
-     "feedback": [
-      "",
-      "It is place value.",
-      "The chart shows them moving."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Converting units uses powers of ten. 2.5 m × 100 = 250 cm and 3500 g ÷ 1000 = 3.5 kg.",
-    "think": "Why is the metric system based on tens?"
-   },
-   "activities": [
-    {
-     "type": "reference",
-     "provider": "This site",
-     "title": "Decimal place value (tenths, hundredths, thousandths)",
-     "url": "/math/place-value/tenths-hundredths-thousandths.html",
-     "desc": "Review the place value you need first."
-    }
-   ],
-   "challenge": {
-    "title": "Metric converter",
-    "text": "Measure five things in metres. Convert each to centimetres (× 100) and millimetres (× 1000)."
-   },
-   "grownups": "This lesson shows the powers-of-ten pattern. Ask “Which way do the digits slide when we multiply?”"
-  },
-  {
-   "slug": "multiply-decimals",
-   "path": "math/decimal-operations/multiply-decimals.html",
-   "card": "assets/units/decimal-operations/cards/multiply-decimals.svg",
-   "title": "Multiply Decimals by Whole Numbers",
-   "seo_title": "Multiplying a Decimal by a Whole Number: Think in Tenths (Grade 5)",
-   "intro": "Turn the decimal into tenths or hundredths, multiply the whole numbers, and turn it back.",
-   "description": "Learn to multiply decimals by 1-digit whole numbers by thinking in tenths and hundredths. Interactive trainer for Grade 5.",
-   "teaches": "Multiply a decimal by a 1-digit whole number and check with an estimate.",
-   "learn_heading": "Count in tenths",
-   "learn": [
-    {
-     "title": "Decimals are counting numbers of small units",
-     "body": "2.4 is 24 tenths. 0.35 is 35 hundredths.",
-     "visual": "<ol aria-label=\"Think in units\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">2.4</b>24 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">0.35</b>35 hundredths</li></ol>"
-    },
-    {
-     "title": "Multiply the whole numbers",
-     "body": "2.4 × 3 means 24 tenths × 3 = 72 tenths."
-    },
-    {
-     "title": "Turn it back to a decimal",
-     "body": "72 tenths is 7.2. Put the decimal point so the last digit is tenths."
-    },
-    {
-     "title": "Estimate first",
-     "body": "2.4 is close to 2, and 2 × 3 = 6. So 7.2 makes sense. 72 or 0.72 would not."
-    }
-   ],
-   "vocab": [
-    [
-     "Product",
-     "The answer to a multiplication."
-    ],
-    [
-     "Factor",
-     "A number being multiplied."
-    ],
-    [
-     "Tenths",
-     "Parts of size 1/10."
-    ],
-    [
-     "Hundredths",
-     "Parts of size 1/100."
-    ],
-    [
-     "Estimate",
-     "A close, quick answer."
-    ],
-    [
-     "Reasonable",
-     "Makes sense."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "How many tenths is 3.6?",
-     "choices": [
-      "36",
-      "3.6",
-      "360"
-     ],
-     "answer": 0,
-     "explain": "3 ones is 30 tenths, plus 6 is 36.",
-     "feedback": [
-      "",
-      "That is the decimal itself.",
-      "That is hundredths."
-     ]
-    }
-   ],
-   "explore": {
+  ],
+  "centrepiece": {
+    "kicker": "Try it",
+    "nav": "Decimal trainer",
     "heading": "Think in tenths",
-    "text": "Do it in three steps: change to tenths or hundredths, multiply, then write it as a decimal. Use × whole number.",
-    "type": "interactive",
+    "text": "Change a decimal to tenths or hundredths, do the whole-number math, and change it back.",
     "name": "decimal-times",
     "title": "Decimals times and divide",
-    "height": 600,
-    "description": "Step-by-step trainer with feedback."
-   },
-   "examples": [
-    {
-     "title": "0.35 × 4",
-     "steps": [
-      "0.35 is 35 hundredths.",
-      "35 × 4 = 140 hundredths.",
-      "140 hundredths = 1.40.",
-      "Estimate: 0.35 is about 0.4, and 0.4 × 4 = 1.6. 1.40 is close."
-     ]
-    },
-    {
-     "title": "1.8 × 6",
-     "steps": [
-      "1.8 is 18 tenths.",
-      "18 × 6 = 108 tenths.",
-      "108 tenths = 10.8."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“Multiplying always makes the number bigger.”",
-    "why": "Multiplying by a whole number bigger than 1 does make it bigger. But 5 × 0.2 = 1 is smaller than 5, because 0.2 is less than 1."
-   },
-   "guided": {
-    "problem": "One notebook costs $2.35. How much do 4 notebooks cost?",
-    "steps": [
-     {
-      "q": "How many hundredths is 2.35?",
-      "answers": [
-       "235"
-      ],
-      "hint": "2 ones is 200 hundredths.",
-      "explain": "235 hundredths."
-     },
-     {
-      "q": "Multiply: 235 × 4 = ?",
-      "answers": [
-       "940"
-      ],
-      "hint": "200 × 4 + 35 × 4.",
-      "explain": "940."
-     },
-     {
-      "q": "Write 940 hundredths as a decimal.",
-      "answers": [
-       "9.40"
-      ],
-      "hint": "Two decimal places.",
-      "explain": "9.40."
-     },
-     {
-      "q": "How much money is that?",
-      "answers": [
-       "$9.40"
-      ],
-      "hint": "Put the dollar sign back.",
-      "explain": "$9.40."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "0.6 × 5 = ?",
-     "choices": [
-      "3.0 or 3",
-      "30",
-      "0.30"
-     ],
-     "answer": 0,
-     "explain": "6 tenths × 5 = 30 tenths = 3.",
-     "feedback": [
-      "",
-      "You forgot the decimal point.",
-      "That would be 0.3."
-     ]
-    },
-    {
-     "q": "2.4 × 3 = ?",
-     "choices": [
-      "7.2",
-      "6.12",
-      "72"
-     ],
-     "answer": 0,
-     "explain": "24 tenths × 3 = 72 tenths.",
-     "feedback": [
-      "",
-      "You multiplied the parts separately and added wrong.",
-      "Remember to put the point back."
-     ]
-    },
-    {
-     "q": "0.25 × 8 = ?",
-     "choices": [
-      "2",
-      "20",
-      "2.5"
-     ],
-     "answer": 0,
-     "explain": "25 hundredths × 8 = 200 hundredths = 2.",
-     "feedback": [
-      "",
-      "200 hundredths is 2.",
-      "25 × 8 is 200, not 250."
-     ]
-    },
-    {
-     "q": "Estimate 3.9 × 7.",
-     "choices": [
-      "About 28",
-      "About 21",
-      "About 280"
-     ],
-     "answer": 0,
-     "explain": "4 × 7 = 28.",
-     "feedback": [
-      "",
-      "You used 3 × 7.",
-      "Check the size of the answer."
-     ]
-    },
-    {
-     "q": "A rope is 1.5 m long. How long are 6 ropes?",
-     "choices": [
-      "9 m",
-      "7.5 m",
-      "90 m"
-     ],
-     "answer": 0,
-     "explain": "15 tenths × 6 = 90 tenths = 9.",
-     "feedback": [
-      "",
-      "1.5 + 6 is addition.",
-      "That is 10 times too big."
-     ]
-    },
-    {
-     "q": "Think harder: why do 0.6 × 5 and 6 × 5 have the same digits?",
-     "choices": [
-      "0.6 is 6 tenths and 6 × 5 = 30",
-      "It is a coincidence",
-      "They do not"
-     ],
-     "answer": 0,
-     "explain": "30 tenths is 3.",
-     "feedback": [
-      "",
-      "It is place value.",
-      "3 and 30 share the same digits."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Shoppers multiply decimals all the time: 4 juices at $1.75 each cost 4 × 1.75 = $7.00.",
-    "think": "You buy 3 items at $4.95 each. How could you estimate the total in your head?"
-   },
-   "activities": [
-    {
-     "type": "reference",
-     "provider": "This site",
-     "title": "Decimal place value (tenths, hundredths, thousandths)",
-     "url": "/math/place-value/tenths-hundredths-thousandths.html",
-     "desc": "Review the place value you need first."
-    }
-   ],
-   "challenge": {
-    "title": "Party budget",
-    "text": "Plan a party for 8 guests. Each guest gets 3 items costing decimals. Find the total with the three-step method."
-   },
-   "grownups": "Multiplying decimals can be done by thinking in tenths or hundredths. Ask “How many tenths is 2.4?”"
+    "height": 600
   },
-  {
-   "slug": "divide-decimals",
-   "path": "math/decimal-operations/divide-decimals.html",
-   "card": "assets/units/decimal-operations/cards/divide-decimals.svg",
-   "title": "Divide Decimals by Whole Numbers",
-   "seo_title": "Dividing a Decimal by a Whole Number: Share the Tenths (Grade 5)",
-   "intro": "Share decimals equally: turn the decimal into tenths or hundredths, divide, and turn it back.",
-   "description": "Learn to divide decimals by 1-digit whole numbers by thinking in tenths and hundredths. Interactive trainer for Grade 5.",
-   "teaches": "Divide a decimal by a 1-digit whole number and check with multiplication.",
-   "learn_heading": "Share the small units",
-   "learn": [
+  "hub_review": [
     {
-     "title": "Dividing is sharing equally",
-     "body": "7.2 ÷ 3 shares 7.2 equally among 3 people."
+      "q": "3.4 + 2.75 = ?",
+      "choices": [
+        "6.15",
+        "5.79",
+        "6.25"
+      ],
+      "answer": 0,
+      "explain": "Line up the decimal points.",
+      "feedback": [
+        "",
+        "You lined up on the right.",
+        "Check the tenths: 4 + 7 = 11."
+      ]
     },
     {
-     "title": "Change to a whole number of tenths",
-     "body": "7.2 is 72 tenths. 72 tenths shared among 3 is 24 tenths each.",
-     "visual": "<ol aria-label=\"7.2 ÷ 3\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">7.2</b>72 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">72 ÷ 3</b>24 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">24 tenths</b>2.4</li></ol>"
+      "q": "5 − 2.37 = ?",
+      "choices": [
+        "2.63",
+        "3.63",
+        "2.73"
+      ],
+      "answer": 0,
+      "explain": "Write 5 as 5.00 and regroup.",
+      "feedback": [
+        "",
+        "You did not regroup correctly.",
+        "Check the tenths."
+      ]
     },
     {
-     "title": "Check by multiplying",
-     "body": "2.4 × 3 = 7.2. Multiplication undoes division."
+      "q": "0.056 × 100 = ?",
+      "choices": [
+        "5.6",
+        "0.56",
+        "56"
+      ],
+      "answer": 0,
+      "explain": "Slide two places left.",
+      "feedback": [
+        "",
+        "That is × 10.",
+        "The 5 is in the tenths place."
+      ]
     },
     {
-     "title": "Use long division with the decimal point",
-     "body": "You can also use DMSB with the decimal point straight up into the answer."
+      "q": "2.4 × 3 = ?",
+      "choices": [
+        "7.2",
+        "6.12",
+        "72"
+      ],
+      "answer": 0,
+      "explain": "24 tenths × 3 = 72 tenths.",
+      "feedback": [
+        "",
+        "Do not multiply the parts separately and merge.",
+        "Put the decimal point back."
+      ]
+    },
+    {
+      "q": "8.4 ÷ 6 = ?",
+      "choices": [
+        "1.4",
+        "14",
+        "0.14"
+      ],
+      "answer": 0,
+      "explain": "84 tenths ÷ 6 = 14 tenths.",
+      "feedback": [
+        "",
+        "Put the decimal point back.",
+        "Too small."
+      ]
+    },
+    {
+      "q": "You pay $10 for $6.35. Change?",
+      "choices": [
+        "$3.65",
+        "$4.65",
+        "$3.75"
+      ],
+      "answer": 0,
+      "explain": "10.00 − 6.35 = 3.65.",
+      "feedback": [
+        "",
+        "You did not regroup.",
+        "Check the hundredths."
+      ]
     }
-   ],
-   "vocab": [
-    [
-     "Dividend",
-     "The number being divided."
-    ],
-    [
-     "Divisor",
-     "The number you divide by."
-    ],
-    [
-     "Quotient",
-     "The answer to a division."
-    ],
-    [
-     "Inverse",
-     "The opposite operation."
-    ],
-    [
-     "Share equally",
-     "Give the same amount to each."
-    ],
-    [
-     "Tenths",
-     "Parts of size 1/10."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "7.2 is how many tenths?",
-     "choices": [
-      "72",
-      "7.2",
-      "720"
-     ],
-     "answer": 0,
-     "explain": "7 ones = 70 tenths, plus 2 tenths.",
-     "feedback": [
-      "",
-      "That is the decimal.",
-      "That is hundredths."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Share the tenths",
-    "text": "Switch to ÷ whole number. Change to tenths or hundredths, divide, then write the answer.",
-    "type": "interactive",
-    "name": "decimal-times",
-    "title": "Decimals times and divide",
-    "height": 600,
-    "description": "Same trainer, ÷ mode."
-   },
-   "examples": [
-    {
-     "title": "8.4 ÷ 6",
-     "steps": [
-      "8.4 is 84 tenths.",
-      "84 ÷ 6 = 14 tenths.",
-      "14 tenths = 1.4.",
-      "Check: 1.4 × 6 = 8.4."
-     ]
-    },
-    {
-     "title": "0.96 ÷ 4",
-     "steps": [
-      "0.96 is 96 hundredths.",
-      "96 ÷ 4 = 24 hundredths.",
-      "24 hundredths = 0.24."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“You cannot divide a small decimal by a bigger whole number.”",
-    "why": "You can. 0.6 ÷ 3 = 0.2. The answer is a smaller decimal. Think: 6 tenths shared among 3 is 2 tenths each."
-   },
-   "guided": {
-    "problem": "Three friends share $7.50 equally.",
+  ],
+  "challenge": {
+    "title": "Decimal detective",
+    "text": "Find the mistake in each answer.",
     "steps": [
-     {
-      "q": "How many cents is $7.50?",
-      "answers": [
-       "750"
-      ],
-      "hint": "1 dollar is 100 cents.",
-      "explain": "750 cents."
-     },
-     {
-      "q": "Divide: 750 ÷ 3 = ?",
-      "answers": [
-       "250"
-      ],
-      "hint": "7 ÷ 3 = 2 r 1, then 15 ÷ 3 = 5.",
-      "explain": "250."
-     },
-     {
-      "q": "Write 250 cents in dollars.",
-      "answers": [
-       "2.50"
-      ],
-      "hint": "100 cents per dollar.",
-      "explain": "$2.50."
-     },
-     {
-      "q": "Check: 2.50 × 3 = ?",
-      "answers": [
-       "7.50"
-      ],
-      "hint": "Multiply back.",
-      "explain": "7.50."
-     }
+      "Write 5 decimal problems on cards, one with a deliberate mistake in the answer.",
+      "Include one problem each for +, −, × 10, × whole number and ÷ whole number.",
+      "Swap with a partner. Estimate first.",
+      "Find the mistake and explain it.",
+      "Fix it and check with the opposite operation."
     ]
-   },
-   "practice": [
-    {
-     "q": "6.4 ÷ 4 = ?",
-     "choices": [
-      "1.6",
-      "16",
-      "0.16"
-     ],
-     "answer": 0,
-     "explain": "64 tenths ÷ 4 = 16 tenths.",
-     "feedback": [
-      "",
-      "Put the decimal point back.",
-      "Too small."
-     ]
-    },
-    {
-     "q": "0.9 ÷ 3 = ?",
-     "choices": [
-      "0.3",
-      "3",
-      "0.03"
-     ],
-     "answer": 0,
-     "explain": "9 tenths ÷ 3 = 3 tenths.",
-     "feedback": [
-      "",
-      "3 is 30 tenths.",
-      "0.03 is 3 hundredths."
-     ]
-    },
-    {
-     "q": "9.45 ÷ 5 = ?",
-     "choices": [
-      "1.89",
-      "18.9",
-      "1.9"
-     ],
-     "answer": 0,
-     "explain": "945 hundredths ÷ 5 = 189 hundredths.",
-     "feedback": [
-      "",
-      "Check the decimal point.",
-      "Rounded; 5 × 1.9 = 9.5."
-     ]
-    },
-    {
-     "q": "A 2.4 m ribbon is cut into 6 equal pieces. How long is each?",
-     "choices": [
-      "0.4 m",
-      "4 m",
-      "0.04 m"
-     ],
-     "answer": 0,
-     "explain": "24 tenths ÷ 6 = 4 tenths.",
-     "feedback": [
-      "",
-      "4 m is longer than the whole ribbon.",
-      "0.04 is too small."
-     ]
-    },
-    {
-     "q": "Check: 3 × 1.6 = ?",
-     "choices": [
-      "4.8",
-      "4.18",
-      "48"
-     ],
-     "answer": 0,
-     "explain": "16 tenths × 3 = 48 tenths.",
-     "feedback": [
-      "",
-      "Do not multiply each digit separately.",
-      "Put the decimal point back."
-     ]
-    },
-    {
-     "q": "Think harder: if 8.4 ÷ 6 = 1.4, what is 1.4 × 6?",
-     "choices": [
-      "8.4",
-      "1.4",
-      "14"
-     ],
-     "answer": 0,
-     "explain": "Multiplication undoes division.",
-     "feedback": [
-      "",
-      "That is the quotient.",
-      "Put the decimal point back."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Sharing money, splitting a bill and finding unit prices all use division. 3 apples for $2.40 means each apple costs $0.80.",
-    "think": "A pack of 4 pens costs $6.60. How would you find the price of one pen?"
-   },
-   "activities": [
-    {
-     "type": "reference",
-     "provider": "This site",
-     "title": "Decimal place value (tenths, hundredths, thousandths)",
-     "url": "/math/place-value/tenths-hundredths-thousandths.html",
-     "desc": "Review the place value you need first."
-    }
-   ],
-   "challenge": {
-    "title": "Unit price detective",
-    "text": "Find 4 grocery items sold in packs. Divide the price by the number in the pack to find the unit price. Which is the best deal?"
-   },
-   "grownups": "Dividing decimals can be done by thinking in tenths. Ask: “How would you share $7.50 among 3 people?”"
   },
-  {
-   "slug": "decimals-and-money",
-   "path": "math/decimal-operations/decimals-and-money.html",
-   "card": "assets/units/decimal-operations/cards/decimals-and-money.svg",
-   "title": "Decimals and Money",
-   "seo_title": "Decimals and Money: Totals, Change and Unit Price (Grade 5)",
-   "intro": "Money is the decimal you use every day. Practise totals, change and sharing with real prices.",
-   "description": "Practise decimal operations with money: totals, change and unit prices. Interactive decimal shop for Grade 5.",
-   "teaches": "Use decimal operations to solve money problems.",
-   "learn_heading": "Real prices, real math",
-   "learn": [
+  "activities": [
     {
-     "title": "Dollars and cents are place value",
-     "body": "$3.45 is 3 dollars, 4 dimes and 5 pennies. The tenths place is dimes. The hundredths place is pennies.",
-     "visual": "<div role=\"img\" aria-label=\"Money as place value\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">$3.45</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">3 ones, 4 tenths, 5 hundredths</div></div>"
-    },
-    {
-     "title": "Totals: add the prices",
-     "body": "Line up the decimal points. Estimate by rounding each price to a whole dollar."
-    },
-    {
-     "title": "Change: subtract from what you paid",
-     "body": "Change = amount paid − total. You can also count up from the total to the amount you paid."
-    },
-    {
-     "title": "Unit prices: divide",
-     "body": "To compare deals, divide the price by how many you get."
+      "type": "reference",
+      "provider": "This site",
+      "title": "Decimal place value (tenths, hundredths, thousandths)",
+      "url": "/math/place-value/tenths-hundredths-thousandths.html",
+      "desc": "Review the place value you need first."
     }
-   ],
-   "vocab": [
-    [
-     "Total",
-     "All the amounts added."
-    ],
-    [
-     "Change",
-     "The money you get back."
-    ],
-    [
-     "Unit price",
-     "The price of one item."
-    ],
-    [
-     "Round",
-     "Change a number to a nearby friendly number."
-    ],
-    [
-     "Estimate",
-     "A close, quick answer."
-    ],
-    [
-     "Budget",
-     "A plan for spending."
-    ]
-   ],
-   "quick_check": [
+  ],
+  "helping": {
+    "parents": "Use real prices: add up a receipt, work out change, compare unit prices. Ask your child to estimate first.",
+    "teachers": "This unit had no old Grade 5 page, so it is new. It links back to Place Value for tenths, hundredths and thousandths, and builds on the same place-value chart."
+  },
+  "curriculum_note": "Covers decimal addition and subtraction, powers of ten, and multiplication and division by 1-digit whole numbers.",
+  "lessons": [
     {
-     "q": "Which is 5 dimes and 3 pennies?",
-     "choices": [
-      "$0.53",
-      "$5.30",
-      "$0.35"
-     ],
-     "answer": 0,
-     "explain": "5 tenths and 3 hundredths.",
-     "feedback": [
-      "",
-      "That is 5 dollars and 3 dimes.",
-      "That is 3 dimes and 5 pennies."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "The decimal shop",
-    "text": "Find totals, change and the price of several items. Check each answer with an estimate.",
-    "type": "interactive",
-    "name": "shop-lab",
-    "title": "The decimal shop",
-    "height": 600,
-    "description": "Three modes: Total, Change, Share."
-   },
-   "examples": [
-    {
-     "title": "Total and change",
-     "steps": [
-      "A notebook costs $3.49 and a pen costs $1.95.",
-      "Total: 3.49 + 1.95 = 5.44.",
-      "You pay with $10. Change: 10.00 − 5.44 = 4.56."
-     ]
-    },
-    {
-     "title": "Best deal",
-     "steps": [
-      "A: 4 apples for $3.20. 3.20 ÷ 4 = $0.80 each.",
-      "B: 6 apples for $4.50. 4.50 ÷ 6 = $0.75 each.",
-      "B is the better deal."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“Bigger packs are always cheaper per item.”",
-    "why": "Not always. Always divide the price by the number to compare the unit prices."
-   },
-   "guided": {
-    "problem": "You buy a $4.75 lunch and a $1.25 juice and pay with a $10 bill.",
-    "steps": [
-     {
-      "q": "What is the total?",
-      "answers": [
-       "6",
-       "6.00"
+      "slug": "add-subtract-decimals",
+      "path": "math/decimal-operations/add-subtract-decimals.html",
+      "card": "assets/units/decimal-operations/cards/add-subtract-decimals.svg",
+      "title": "Add and Subtract Decimals",
+      "seo_title": "Adding and Subtracting Decimals: Line Up the Decimal Points (Grade 5)",
+      "intro": "Adding decimals is just like adding whole numbers, with one big rule: line up the decimal points.",
+      "description": "Learn to add and subtract decimals to thousandths by lining up the decimal points and adding zeros. Interactive for Grade 5.",
+      "teaches": "Add and subtract decimals to thousandths.",
+      "learn_heading": "Same places, same size",
+      "learn": [
+        {
+          "title": "Line up the decimal points",
+          "body": "Tenths go under tenths and hundredths under hundredths. Only things of the same size can be added.",
+          "visual": "<div role=\"group\" aria-label=\"Lining up\" style=\"display:flex;flex-wrap:wrap;gap:1rem\"><div style=\"flex:1 1 200px;border-top:5px solid #be123c;padding:.5rem .1rem\"><b style=\"color:#be123c\">Wrong: lined up on the right</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>  34.1</li><li>0.892</li><li>The places do not match</li></ul></div><div style=\"flex:1 1 200px;border-top:5px solid #0f766e;padding:.5rem .1rem\"><b style=\"color:#0f766e\">Right: points in a line</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>34.1</li><li> 0.892</li><li>Tenths under tenths</li></ul></div></div>"
+        },
+        {
+          "title": "Fill in zeros as placeholders",
+          "body": "34.1 and 34.100 are the same amount. Writing 34.100 helps you see every place. Zeros at the end of a decimal do not change its value.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Uneven",
+              "items": [
+                "3.8 + 2.35",
+                "3.8 has one decimal place, 2.35 has two"
+              ]
+            },
+            "right": {
+              "title": "Fill in a zero",
+              "items": [
+                "3.80 + 2.35 = 6.15"
+              ]
+            },
+            "arrow": "→"
+          }
+        },
+        {
+          "title": "Work from the right, like whole numbers",
+          "body": "Add or subtract each place. Carry or regroup when you need to. Put the decimal point straight down into the answer."
+        },
+        {
+          "title": "Estimate to check",
+          "body": "34.1 − 0.892 is about 34 − 1 = 33. If your answer is 25.2 or 340, you know something went wrong.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "Estimate",
+              "Calculate",
+              "Compare"
+            ],
+            "items": [
+              "3.8 + 2.35 ≈ 4 + 2 = 6",
+              "3.80 + 2.35 = 6.15",
+              "6.15 is close to 6, so it makes sense"
+            ],
+            "label": "Estimate to check"
+          }
+        }
       ],
-      "hint": "4.75 + 1.25.",
-      "explain": "$6.00."
-     },
-     {
-      "q": "What is the change?",
-      "answers": [
-       "4",
-       "4.00"
+      "vocab": [
+        [
+          "Decimal point",
+          "The dot that separates wholes from parts."
+        ],
+        [
+          "Tenths",
+          "The first place after the decimal point."
+        ],
+        [
+          "Hundredths",
+          "The second place after the decimal point."
+        ],
+        [
+          "Thousandths",
+          "The third place after the decimal point."
+        ],
+        [
+          "Placeholder zero",
+          "A zero used to fill an empty place."
+        ],
+        [
+          "Estimate",
+          "A close, quick answer."
+        ]
       ],
-      "hint": "10 − 6.",
-      "explain": "$4.00."
-     },
-     {
-      "q": "Estimate the total by rounding.",
-      "answers": [
-       "6",
-       "$6"
+      "quick_check": [
+        {
+          "q": "Which is the same as 4.5?",
+          "choices": [
+            "4.50",
+            "4.05",
+            "45.0"
+          ],
+          "answer": 0,
+          "explain": "A zero at the end does not change the value.",
+          "feedback": [
+            "",
+            "4.05 has 0 tenths and 5 hundredths. It is smaller.",
+            "45.0 is ten times bigger."
+          ]
+        }
       ],
-      "hint": "5 + 1.",
-      "explain": "About $6."
-     },
-     {
-      "q": "Is your answer reasonable?",
-      "answers": [
-       "yes"
+      "explore": {
+        "heading": "Line up the points",
+        "text": "Pick the layout that lines up the decimal points. Then add or subtract.",
+        "type": "interactive",
+        "name": "decimal-lab",
+        "title": "Decimal add and subtract lab",
+        "height": 600,
+        "description": "Add mode and Subtract mode with a layout check."
+      },
+      "examples": [
+        {
+          "title": "3.4 + 2.75",
+          "steps": [
+            "Write 3.40 so both have 2 decimal places.",
+            "Hundredths: 0 + 5 = 5. Tenths: 4 + 7 = 11. Write 1, carry 1 one.",
+            "Ones: 3 + 2 + 1 = 6.",
+            "3.40 + 2.75 = 6.15."
+          ]
+        },
+        {
+          "title": "5 − 2.37",
+          "steps": [
+            "Write 5 as 5.00.",
+            "Regroup: 5.00 = 4 ones, 9 tenths, 10 hundredths.",
+            "10 − 7 = 3, 9 − 3 = 6, 4 − 2 = 2.",
+            "5.00 − 2.37 = 2.63."
+          ]
+        }
       ],
-      "hint": "It matches the estimate.",
-      "explain": "Yes."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "$2.30 + $1.85 = ?",
-     "choices": [
-      "$4.15",
-      "$3.15",
-      "$4.05"
-     ],
-     "answer": 0,
-     "explain": "2.30 + 1.85 = 4.15.",
-     "feedback": [
-      "",
-      "Check the carry in the tenths.",
-      "Check the hundredths."
-     ]
+      "misconception": {
+        "claim": "“To add decimals, line them up on the right like whole numbers.”",
+        "why": "Lining up on the right puts tenths under hundredths when the numbers have different lengths. Line up the decimal points instead."
+      },
+      "guided": {
+        "problem": "Add 12.6 + 3.45.",
+        "steps": [
+          {
+            "q": "How many decimal places does 12.6 need to match 3.45?",
+            "answers": [
+              "2"
+            ],
+            "hint": "3.45 has 2.",
+            "explain": "2. Write 12.60."
+          },
+          {
+            "q": "Add the hundredths: 0 + 5 = ?",
+            "answers": [
+              "5"
+            ],
+            "hint": "Start at the right.",
+            "explain": "5."
+          },
+          {
+            "q": "Add the tenths: 6 + 4 = ?",
+            "answers": [
+              "10"
+            ],
+            "hint": "You will carry.",
+            "explain": "10: write 0, carry 1."
+          },
+          {
+            "q": "What is the total?",
+            "answers": [
+              "16.05"
+            ],
+            "hint": "12.60 + 3.45.",
+            "explain": "16.05."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "2.5 + 1.75 = ?",
+          "choices": [
+            "4.25",
+            "3.30",
+            "4.3"
+          ],
+          "answer": 0,
+          "explain": "2.50 + 1.75 = 4.25.",
+          "feedback": [
+            "",
+            "You lined up on the right.",
+            "Check the hundredths: 0 + 5 = 5."
+          ]
+        },
+        {
+          "q": "8 − 3.6 = ?",
+          "choices": [
+            "4.4",
+            "5.4",
+            "4.6"
+          ],
+          "answer": 0,
+          "explain": "8.0 − 3.6 = 4.4.",
+          "feedback": [
+            "",
+            "You did not regroup.",
+            "10 − 6 = 4, not 6."
+          ]
+        },
+        {
+          "q": "0.75 + 0.5 = ?",
+          "choices": [
+            "1.25",
+            "0.80",
+            "1.30"
+          ],
+          "answer": 0,
+          "explain": "0.75 + 0.50 = 1.25.",
+          "feedback": [
+            "",
+            "You added 5 to 75 hundredths wrongly.",
+            "Write 0.5 as 0.50 first."
+          ]
+        },
+        {
+          "q": "Which number goes with 6.04 to make 10?",
+          "choices": [
+            "3.96",
+            "4.04",
+            "3.06"
+          ],
+          "answer": 0,
+          "explain": "6.04 + 3.96 = 10.00.",
+          "feedback": [
+            "",
+            "6.04 + 4.04 = 10.08.",
+            "6.04 + 3.06 = 9.10."
+          ]
+        },
+        {
+          "q": "Estimate 9.8 + 4.1.",
+          "choices": [
+            "About 14",
+            "About 5",
+            "About 40"
+          ],
+          "answer": 0,
+          "explain": "10 + 4 = 14.",
+          "feedback": [
+            "",
+            "You subtracted.",
+            "Be careful with places."
+          ]
+        },
+        {
+          "q": "Think harder: why can you add 5.6 + 2.35 only after writing 5.60?",
+          "choices": [
+            "So every place has a digit to line up",
+            "Because 5.6 is wrong",
+            "It changes the answer"
+          ],
+          "answer": 0,
+          "explain": "Zeros as placeholders do not change the value, but they help.",
+          "feedback": [
+            "",
+            "5.6 is right.",
+            "5.6 and 5.60 are equal."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Athletes are timed to hundredths of a second. In a 100 m race, 10.52 s versus 10.48 s is a real difference. Money has 2 decimal places too.",
+        "think": "Why do runners’ times use decimals instead of fractions?"
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "This site",
+          "title": "Decimal place value (tenths, hundredths, thousandths)",
+          "url": "/math/place-value/tenths-hundredths-thousandths.html",
+          "desc": "Review the place value you need first."
+        }
+      ],
+      "challenge": {
+        "title": "Sports scoreboard",
+        "text": "Look up the times of three runners to hundredths. Order them, then find the difference between first and last."
+      },
+      "grownups": "This lesson adds and subtracts decimals. Ask: “What do we do with the decimal points?”",
+      "big_picture": {
+        "hook": "You buy a juice for $2.35 and a muffin for $3.80. Line up the dots and it gets easy.",
+        "question": "How do I add and subtract decimals accurately?",
+        "outcome": "Add and subtract decimals by lining up place value, and check by estimating.",
+        "know": [
+          "Decimal places are tenths, hundredths and thousandths.",
+          "You add whole numbers by lining up places."
+        ],
+        "fits": "Lesson 1 of 5. Same method as whole numbers. Place value does the work."
+      },
+      "builds": "Adding and subtracting decimals",
+      "dig_deeper": [
+        {
+          "title": "Decimals are old",
+          "text": "A Flemish mathematician, Simon Stevin, wrote about decimals in 1585."
+        },
+        {
+          "title": "A flyer sum",
+          "text": "Add three prices from a store flyer. Estimate first."
+        }
+      ]
     },
     {
-     "q": "You pay $20 for $13.65. How much change?",
-     "choices": [
-      "$6.35",
-      "$7.35",
-      "$6.45"
-     ],
-     "answer": 0,
-     "explain": "20.00 − 13.65 = 6.35.",
-     "feedback": [
-      "",
-      "You forgot to regroup.",
-      "5 hundredths from 10 hundredths is 5, not 15."
-     ]
+      "slug": "multiply-divide-by-10",
+      "path": "math/decimal-operations/multiply-divide-by-10.html",
+      "card": "assets/units/decimal-operations/cards/multiply-divide-by-10.svg",
+      "title": "Multiply and Divide by 10, 100 and 1000",
+      "seo_title": "Multiplying and Dividing Decimals by 10, 100, 1000: Slide the Digits (Grade 5)",
+      "intro": "Multiplying by 10 slides every digit one place left. Dividing by 10 slides every digit one place right. No magic needed.",
+      "description": "Learn the powers-of-ten pattern for decimals: multiply and divide by 10, 100 and 1000 with a place value chart. Grade 5.",
+      "teaches": "Multiply and divide decimals by 10, 100 and 1000 using place value.",
+      "learn_heading": "The digits slide",
+      "learn": [
+        {
+          "title": "Each place is 10 times the place to its right",
+          "body": "So ten of one place makes one of the next place left. Ten tenths is 1 one.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "× 10",
+              "× 100",
+              "× 1,000"
+            ],
+            "items": [
+              "3.4 → 34",
+              "3.4 → 340",
+              "3.4 → 3,400"
+            ],
+            "label": "Digits move left"
+          }
+        },
+        {
+          "title": "× 10 moves digits left",
+          "body": "3.45 × 10 = 34.5. The 3 moves from ones to tens. The decimal point does not move: the digits do.",
+          "visual": "<ol aria-label=\"3.45 slides\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 10</b>34.5</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 100</b>345</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#7c3aed\">× 1000</b>3450</li></ol>"
+        },
+        {
+          "title": "÷ 10 moves digits right",
+          "body": "3.45 ÷ 10 = 0.345. The 3 moves from ones to tenths.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "÷ 10",
+              "÷ 100",
+              "÷ 1,000"
+            ],
+            "items": [
+              "45 → 4.5",
+              "45 → 0.45",
+              "45 → 0.045"
+            ],
+            "label": "Digits move right"
+          }
+        },
+        {
+          "title": "The number of zeros tells how many places",
+          "body": "100 has two zeros, so slide two places. 1000 has three zeros, so slide three places.",
+          "viz": {
+            "type": "prompt",
+            "title": "Count the zeros",
+            "text": "1,000 has three zeros. Move the digits three places."
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Power of 10",
+          "10, 100, 1000 and so on."
+        ],
+        [
+          "Place value chart",
+          "A chart that shows what each digit is worth."
+        ],
+        [
+          "Shift",
+          "To move to a new place."
+        ],
+        [
+          "Placeholder zero",
+          "A zero that holds an empty place."
+        ],
+        [
+          "Product",
+          "The answer to a multiplication."
+        ],
+        [
+          "Quotient",
+          "The answer to a division."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "3.45 × 10 = ?",
+          "choices": [
+            "34.5",
+            "3.450",
+            "0.345"
+          ],
+          "answer": 0,
+          "explain": "Digits slide one place left.",
+          "feedback": [
+            "",
+            "3.450 is the same as 3.45.",
+            "That is dividing by 10."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Slide the digits",
+        "text": "Multiply or divide a number by powers of ten and watch the digits move on the chart. Then try Predict.",
+        "type": "interactive",
+        "name": "shift-lab",
+        "title": "Slide the digits",
+        "height": 600,
+        "description": "Explore and Predict modes."
+      },
+      "examples": [
+        {
+          "title": "0.056 × 100",
+          "steps": [
+            "100 has two zeros. Slide two places left.",
+            "0.056 → 0.56 → 5.6.",
+            "0.056 × 100 = 5.6."
+          ]
+        },
+        {
+          "title": "47 ÷ 1000",
+          "steps": [
+            "47 is 47.0. Slide three places right.",
+            "4.7 → 0.47 → 0.047.",
+            "47 ÷ 1000 = 0.047."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“To multiply by 10, add a zero to the end.”",
+        "why": "2.5 × 10 is 25, not 2.50. Adding a zero only works for whole numbers. Slide the digits instead."
+      },
+      "guided": {
+        "problem": "A pencil is 0.19 m long. How long are 100 of them in a row?",
+        "steps": [
+          {
+            "q": "How many places does multiplying by 100 slide the digits?",
+            "answers": [
+              "2"
+            ],
+            "hint": "100 has two zeros.",
+            "explain": "2 places."
+          },
+          {
+            "q": "Which way?",
+            "answers": [
+              "left"
+            ],
+            "hint": "Multiplying makes it bigger.",
+            "explain": "Left."
+          },
+          {
+            "q": "0.19 slid two places left is…",
+            "answers": [
+              "19"
+            ],
+            "hint": "0.19 → 1.9 → 19.",
+            "explain": "19."
+          },
+          {
+            "q": "How many metres is the row?",
+            "answers": [
+              "19"
+            ],
+            "hint": "Put the unit back.",
+            "explain": "19 m."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "0.7 × 100 = ?",
+          "choices": [
+            "70",
+            "7",
+            "0.07"
+          ],
+          "answer": 0,
+          "explain": "Slide 2 places left: 0.7 → 7 → 70.",
+          "feedback": [
+            "",
+            "That is × 10.",
+            "That is ÷ 10."
+          ]
+        },
+        {
+          "q": "4.5 ÷ 10 = ?",
+          "choices": [
+            "0.45",
+            "45",
+            "4.05"
+          ],
+          "answer": 0,
+          "explain": "Slide one place right.",
+          "feedback": [
+            "",
+            "That is × 10.",
+            "You put a zero in the wrong place."
+          ]
+        },
+        {
+          "q": "3.6 × 1000 = ?",
+          "choices": [
+            "3600",
+            "360",
+            "36 000"
+          ],
+          "answer": 0,
+          "explain": "Slide 3 places left: 36, 360, 3600.",
+          "feedback": [
+            "",
+            "That is × 100.",
+            "That is 4 places."
+          ]
+        },
+        {
+          "q": "250 ÷ 100 = ?",
+          "choices": [
+            "2.5",
+            "25",
+            "0.25"
+          ],
+          "answer": 0,
+          "explain": "Slide 2 places right.",
+          "feedback": [
+            "",
+            "That is ÷ 10.",
+            "That is ÷ 1000."
+          ]
+        },
+        {
+          "q": "Which is the same as 0.8 × 10?",
+          "choices": [
+            "8",
+            "80",
+            "0.08"
+          ],
+          "answer": 0,
+          "explain": "0.8 is 8 tenths. Ten of them is 8.",
+          "feedback": [
+            "",
+            "80 is × 100.",
+            "That is ÷ 10."
+          ]
+        },
+        {
+          "q": "Think harder: why do the digits move instead of the decimal point?",
+          "choices": [
+            "The digit’s place decides its value",
+            "It is just a trick",
+            "They do not move"
+          ],
+          "answer": 0,
+          "explain": "Each digit’s value changes because its place changes.",
+          "feedback": [
+            "",
+            "It is place value.",
+            "The chart shows them moving."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Converting units uses powers of ten. 2.5 m × 100 = 250 cm and 3500 g ÷ 1000 = 3.5 kg.",
+        "think": "Why is the metric system based on tens?"
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "This site",
+          "title": "Decimal place value (tenths, hundredths, thousandths)",
+          "url": "/math/place-value/tenths-hundredths-thousandths.html",
+          "desc": "Review the place value you need first."
+        }
+      ],
+      "challenge": {
+        "title": "Metric converter",
+        "text": "Measure five things in metres. Convert each to centimetres (× 100) and millimetres (× 1000)."
+      },
+      "grownups": "This lesson shows the powers-of-ten pattern. Ask “Which way do the digits slide when we multiply?”",
+      "big_picture": {
+        "hook": "Why do prices drop a zero when you divide by ten? Let us find out.",
+        "question": "How do the digits move when I multiply or divide by 10, 100 or 1,000?",
+        "outcome": "Multiply and divide by powers of 10 and explain the pattern.",
+        "know": [
+          "Each place is ten times the place to its right.",
+          "The decimal point stays where it is; the digits move."
+        ],
+        "fits": "Lesson 2 of 5. Place value pattern, put to work."
+      },
+      "builds": "Multiplying and dividing by 10, 100 and 1,000",
+      "dig_deeper": [
+        {
+          "title": "Metric magic",
+          "text": "The metric system works because each step is a power of ten: 1 km = 1,000 m, 1 m = 100 cm."
+        },
+        {
+          "title": "Convert",
+          "text": "2.5 km is how many metres? Use what you know. It is 2,500 m."
+        }
+      ]
     },
     {
-     "q": "3 notebooks cost $2.40 each. Total?",
-     "choices": [
-      "$7.20",
-      "$6.40",
-      "$72.00"
-     ],
-     "answer": 0,
-     "explain": "24 tenths × 3 = 72 tenths.",
-     "feedback": [
-      "",
-      "You added 2.40 + 4.",
-      "The decimal point is in the wrong place."
-     ]
+      "slug": "multiply-decimals",
+      "path": "math/decimal-operations/multiply-decimals.html",
+      "card": "assets/units/decimal-operations/cards/multiply-decimals.svg",
+      "title": "Multiply Decimals by Whole Numbers",
+      "seo_title": "Multiplying a Decimal by a Whole Number: Think in Tenths (Grade 5)",
+      "intro": "Turn the decimal into tenths or hundredths, multiply the whole numbers, and turn it back.",
+      "description": "Learn to multiply decimals by 1-digit whole numbers by thinking in tenths and hundredths. Interactive trainer for Grade 5.",
+      "teaches": "Multiply a decimal by a 1-digit whole number and check with an estimate.",
+      "learn_heading": "Count in tenths",
+      "learn": [
+        {
+          "title": "Decimals are counting numbers of small units",
+          "body": "2.4 is 24 tenths. 0.35 is 35 hundredths.",
+          "visual": "<ol aria-label=\"Think in units\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">2.4</b>24 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">0.35</b>35 hundredths</li></ol>"
+        },
+        {
+          "title": "Multiply the whole numbers",
+          "body": "2.4 × 3 means 24 tenths × 3 = 72 tenths.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "Think",
+              "Multiply",
+              "Convert"
+            ],
+            "items": [
+              "0.4 is 4 tenths",
+              "4 × 3 = 12 tenths",
+              "12 tenths = 1.2"
+            ],
+            "label": "0.4 × 3"
+          }
+        },
+        {
+          "title": "Turn it back to a decimal",
+          "body": "72 tenths is 7.2. Put the decimal point so the last digit is tenths."
+        },
+        {
+          "title": "Estimate first",
+          "body": "2.4 is close to 2, and 2 × 3 = 6. So 7.2 makes sense. 72 or 0.72 would not.",
+          "viz": {
+            "type": "prompt",
+            "title": "Estimate",
+            "text": "0.4 is close to 0.5, and half of 3 is 1.5. So the answer should be a bit less than 1.5. 1.2 fits."
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Product",
+          "The answer to a multiplication."
+        ],
+        [
+          "Factor",
+          "A number being multiplied."
+        ],
+        [
+          "Tenths",
+          "Parts of size 1/10."
+        ],
+        [
+          "Hundredths",
+          "Parts of size 1/100."
+        ],
+        [
+          "Estimate",
+          "A close, quick answer."
+        ],
+        [
+          "Reasonable",
+          "Makes sense."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "How many tenths is 3.6?",
+          "choices": [
+            "36",
+            "3.6",
+            "360"
+          ],
+          "answer": 0,
+          "explain": "3 ones is 30 tenths, plus 6 is 36.",
+          "feedback": [
+            "",
+            "That is the decimal itself.",
+            "That is hundredths."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Think in tenths",
+        "text": "Do it in three steps: change to tenths or hundredths, multiply, then write it as a decimal. Use × whole number.",
+        "type": "interactive",
+        "name": "decimal-times",
+        "title": "Decimals times and divide",
+        "height": 600,
+        "description": "Step-by-step trainer with feedback."
+      },
+      "examples": [
+        {
+          "title": "0.35 × 4",
+          "steps": [
+            "0.35 is 35 hundredths.",
+            "35 × 4 = 140 hundredths.",
+            "140 hundredths = 1.40.",
+            "Estimate: 0.35 is about 0.4, and 0.4 × 4 = 1.6. 1.40 is close."
+          ]
+        },
+        {
+          "title": "1.8 × 6",
+          "steps": [
+            "1.8 is 18 tenths.",
+            "18 × 6 = 108 tenths.",
+            "108 tenths = 10.8."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“Multiplying always makes the number bigger.”",
+        "why": "Multiplying by a whole number bigger than 1 does make it bigger. But 5 × 0.2 = 1 is smaller than 5, because 0.2 is less than 1."
+      },
+      "guided": {
+        "problem": "One notebook costs $2.35. How much do 4 notebooks cost?",
+        "steps": [
+          {
+            "q": "How many hundredths is 2.35?",
+            "answers": [
+              "235"
+            ],
+            "hint": "2 ones is 200 hundredths.",
+            "explain": "235 hundredths."
+          },
+          {
+            "q": "Multiply: 235 × 4 = ?",
+            "answers": [
+              "940"
+            ],
+            "hint": "200 × 4 + 35 × 4.",
+            "explain": "940."
+          },
+          {
+            "q": "Write 940 hundredths as a decimal.",
+            "answers": [
+              "9.40"
+            ],
+            "hint": "Two decimal places.",
+            "explain": "9.40."
+          },
+          {
+            "q": "How much money is that?",
+            "answers": [
+              "$9.40"
+            ],
+            "hint": "Put the dollar sign back.",
+            "explain": "$9.40."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "0.6 × 5 = ?",
+          "choices": [
+            "3.0 or 3",
+            "30",
+            "0.30"
+          ],
+          "answer": 0,
+          "explain": "6 tenths × 5 = 30 tenths = 3.",
+          "feedback": [
+            "",
+            "You forgot the decimal point.",
+            "That would be 0.3."
+          ]
+        },
+        {
+          "q": "2.4 × 3 = ?",
+          "choices": [
+            "7.2",
+            "6.12",
+            "72"
+          ],
+          "answer": 0,
+          "explain": "24 tenths × 3 = 72 tenths.",
+          "feedback": [
+            "",
+            "You multiplied the parts separately and added wrong.",
+            "Remember to put the point back."
+          ]
+        },
+        {
+          "q": "0.25 × 8 = ?",
+          "choices": [
+            "2",
+            "20",
+            "2.5"
+          ],
+          "answer": 0,
+          "explain": "25 hundredths × 8 = 200 hundredths = 2.",
+          "feedback": [
+            "",
+            "200 hundredths is 2.",
+            "25 × 8 is 200, not 250."
+          ]
+        },
+        {
+          "q": "Estimate 3.9 × 7.",
+          "choices": [
+            "About 28",
+            "About 21",
+            "About 280"
+          ],
+          "answer": 0,
+          "explain": "4 × 7 = 28.",
+          "feedback": [
+            "",
+            "You used 3 × 7.",
+            "Check the size of the answer."
+          ]
+        },
+        {
+          "q": "A rope is 1.5 m long. How long are 6 ropes?",
+          "choices": [
+            "9 m",
+            "7.5 m",
+            "90 m"
+          ],
+          "answer": 0,
+          "explain": "15 tenths × 6 = 90 tenths = 9.",
+          "feedback": [
+            "",
+            "1.5 + 6 is addition.",
+            "That is 10 times too big."
+          ]
+        },
+        {
+          "q": "Think harder: why do 0.6 × 5 and 6 × 5 have the same digits?",
+          "choices": [
+            "0.6 is 6 tenths and 6 × 5 = 30",
+            "It is a coincidence",
+            "They do not"
+          ],
+          "answer": 0,
+          "explain": "30 tenths is 3.",
+          "feedback": [
+            "",
+            "It is place value.",
+            "3 and 30 share the same digits."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Shoppers multiply decimals all the time: 4 juices at $1.75 each cost 4 × 1.75 = $7.00.",
+        "think": "You buy 3 items at $4.95 each. How could you estimate the total in your head?"
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "This site",
+          "title": "Decimal place value (tenths, hundredths, thousandths)",
+          "url": "/math/place-value/tenths-hundredths-thousandths.html",
+          "desc": "Review the place value you need first."
+        }
+      ],
+      "challenge": {
+        "title": "Party budget",
+        "text": "Plan a party for 8 guests. Each guest gets 3 items costing decimals. Find the total with the three-step method."
+      },
+      "grownups": "Multiplying decimals can be done by thinking in tenths or hundredths. Ask “How many tenths is 2.4?”",
+      "big_picture": {
+        "hook": "Three notebooks at $1.75 each. What is the total?",
+        "question": "How do I multiply a decimal by a whole number?",
+        "outcome": "Multiply decimals by whole numbers and check by estimating.",
+        "know": [
+          "Decimals are counting numbers of small units.",
+          "You can multiply whole numbers."
+        ],
+        "fits": "Lesson 3 of 5. You know how to move the point. Now multiply."
+      },
+      "builds": "Multiplying decimals by whole numbers",
+      "dig_deeper": [
+        {
+          "title": "Scale a recipe",
+          "text": "A recipe needs 0.25 kg of flour. For four batches: 0.25 × 4 = 1 kg."
+        },
+        {
+          "title": "Price times quantity",
+          "text": "3 notebooks at $1.75 each is $5.25."
+        }
+      ]
     },
     {
-     "q": "6 pens cost $4.20. How much is one pen?",
-     "choices": [
-      "$0.70",
-      "$7.00",
-      "$0.07"
-     ],
-     "answer": 0,
-     "explain": "420 cents ÷ 6 = 70 cents.",
-     "feedback": [
-      "",
-      "That is 10 times too big.",
-      "That is 10 times too small."
-     ]
+      "slug": "divide-decimals",
+      "path": "math/decimal-operations/divide-decimals.html",
+      "card": "assets/units/decimal-operations/cards/divide-decimals.svg",
+      "title": "Divide Decimals by Whole Numbers",
+      "seo_title": "Dividing a Decimal by a Whole Number: Share the Tenths (Grade 5)",
+      "intro": "Share decimals equally: turn the decimal into tenths or hundredths, divide, and turn it back.",
+      "description": "Learn to divide decimals by 1-digit whole numbers by thinking in tenths and hundredths. Interactive trainer for Grade 5.",
+      "teaches": "Divide a decimal by a 1-digit whole number and check with multiplication.",
+      "learn_heading": "Share the small units",
+      "learn": [
+        {
+          "title": "Dividing is sharing equally",
+          "body": "7.2 ÷ 3 shares 7.2 equally among 3 people.",
+          "viz": {
+            "type": "prompt",
+            "title": "Share it",
+            "text": "Share $7.50 among 3 friends. Draw it with bills and coins. How much does each get?"
+          }
+        },
+        {
+          "title": "Change to a whole number of tenths",
+          "body": "7.2 is 72 tenths. 72 tenths shared among 3 is 24 tenths each.",
+          "visual": "<ol aria-label=\"7.2 ÷ 3\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">7.2</b>72 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">72 ÷ 3</b>24 tenths</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">24 tenths</b>2.4</li></ol>"
+        },
+        {
+          "title": "Check by multiplying",
+          "body": "2.4 × 3 = 7.2. Multiplication undoes division.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "Divide",
+              "Check"
+            ],
+            "items": [
+              "7.5 ÷ 3 = 2.5",
+              "2.5 × 3 = 7.5"
+            ],
+            "label": "Check by multiplying"
+          }
+        },
+        {
+          "title": "Use long division with the decimal point",
+          "body": "You can also use DMSB with the decimal point straight up into the answer."
+        }
+      ],
+      "vocab": [
+        [
+          "Dividend",
+          "The number being divided."
+        ],
+        [
+          "Divisor",
+          "The number you divide by."
+        ],
+        [
+          "Quotient",
+          "The answer to a division."
+        ],
+        [
+          "Inverse",
+          "The opposite operation."
+        ],
+        [
+          "Share equally",
+          "Give the same amount to each."
+        ],
+        [
+          "Tenths",
+          "Parts of size 1/10."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "7.2 is how many tenths?",
+          "choices": [
+            "72",
+            "7.2",
+            "720"
+          ],
+          "answer": 0,
+          "explain": "7 ones = 70 tenths, plus 2 tenths.",
+          "feedback": [
+            "",
+            "That is the decimal.",
+            "That is hundredths."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Share the tenths",
+        "text": "Switch to ÷ whole number. Change to tenths or hundredths, divide, then write the answer.",
+        "type": "interactive",
+        "name": "decimal-times",
+        "title": "Decimals times and divide",
+        "height": 600,
+        "description": "Same trainer, ÷ mode."
+      },
+      "examples": [
+        {
+          "title": "8.4 ÷ 6",
+          "steps": [
+            "8.4 is 84 tenths.",
+            "84 ÷ 6 = 14 tenths.",
+            "14 tenths = 1.4.",
+            "Check: 1.4 × 6 = 8.4."
+          ]
+        },
+        {
+          "title": "0.96 ÷ 4",
+          "steps": [
+            "0.96 is 96 hundredths.",
+            "96 ÷ 4 = 24 hundredths.",
+            "24 hundredths = 0.24."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“You cannot divide a small decimal by a bigger whole number.”",
+        "why": "You can. 0.6 ÷ 3 = 0.2. The answer is a smaller decimal. Think: 6 tenths shared among 3 is 2 tenths each."
+      },
+      "guided": {
+        "problem": "Three friends share $7.50 equally.",
+        "steps": [
+          {
+            "q": "How many cents is $7.50?",
+            "answers": [
+              "750"
+            ],
+            "hint": "1 dollar is 100 cents.",
+            "explain": "750 cents."
+          },
+          {
+            "q": "Divide: 750 ÷ 3 = ?",
+            "answers": [
+              "250"
+            ],
+            "hint": "7 ÷ 3 = 2 r 1, then 15 ÷ 3 = 5.",
+            "explain": "250."
+          },
+          {
+            "q": "Write 250 cents in dollars.",
+            "answers": [
+              "2.50"
+            ],
+            "hint": "100 cents per dollar.",
+            "explain": "$2.50."
+          },
+          {
+            "q": "Check: 2.50 × 3 = ?",
+            "answers": [
+              "7.50"
+            ],
+            "hint": "Multiply back.",
+            "explain": "7.50."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "6.4 ÷ 4 = ?",
+          "choices": [
+            "1.6",
+            "16",
+            "0.16"
+          ],
+          "answer": 0,
+          "explain": "64 tenths ÷ 4 = 16 tenths.",
+          "feedback": [
+            "",
+            "Put the decimal point back.",
+            "Too small."
+          ]
+        },
+        {
+          "q": "0.9 ÷ 3 = ?",
+          "choices": [
+            "0.3",
+            "3",
+            "0.03"
+          ],
+          "answer": 0,
+          "explain": "9 tenths ÷ 3 = 3 tenths.",
+          "feedback": [
+            "",
+            "3 is 30 tenths.",
+            "0.03 is 3 hundredths."
+          ]
+        },
+        {
+          "q": "9.45 ÷ 5 = ?",
+          "choices": [
+            "1.89",
+            "18.9",
+            "1.9"
+          ],
+          "answer": 0,
+          "explain": "945 hundredths ÷ 5 = 189 hundredths.",
+          "feedback": [
+            "",
+            "Check the decimal point.",
+            "Rounded; 5 × 1.9 = 9.5."
+          ]
+        },
+        {
+          "q": "A 2.4 m ribbon is cut into 6 equal pieces. How long is each?",
+          "choices": [
+            "0.4 m",
+            "4 m",
+            "0.04 m"
+          ],
+          "answer": 0,
+          "explain": "24 tenths ÷ 6 = 4 tenths.",
+          "feedback": [
+            "",
+            "4 m is longer than the whole ribbon.",
+            "0.04 is too small."
+          ]
+        },
+        {
+          "q": "Check: 3 × 1.6 = ?",
+          "choices": [
+            "4.8",
+            "4.18",
+            "48"
+          ],
+          "answer": 0,
+          "explain": "16 tenths × 3 = 48 tenths.",
+          "feedback": [
+            "",
+            "Do not multiply each digit separately.",
+            "Put the decimal point back."
+          ]
+        },
+        {
+          "q": "Think harder: if 8.4 ÷ 6 = 1.4, what is 1.4 × 6?",
+          "choices": [
+            "8.4",
+            "1.4",
+            "14"
+          ],
+          "answer": 0,
+          "explain": "Multiplication undoes division.",
+          "feedback": [
+            "",
+            "That is the quotient.",
+            "Put the decimal point back."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Sharing money, splitting a bill and finding unit prices all use division. 3 apples for $2.40 means each apple costs $0.80.",
+        "think": "A pack of 4 pens costs $6.60. How would you find the price of one pen?"
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "This site",
+          "title": "Decimal place value (tenths, hundredths, thousandths)",
+          "url": "/math/place-value/tenths-hundredths-thousandths.html",
+          "desc": "Review the place value you need first."
+        }
+      ],
+      "challenge": {
+        "title": "Unit price detective",
+        "text": "Find 4 grocery items sold in packs. Divide the price by the number in the pack to find the unit price. Which is the best deal?"
+      },
+      "grownups": "Dividing decimals can be done by thinking in tenths. Ask: “How would you share $7.50 among 3 people?”",
+      "big_picture": {
+        "hook": "Share $7.50 equally among 3 friends. Each gets $2.50. How did that work?",
+        "question": "How do I divide a decimal by a whole number?",
+        "outcome": "Divide decimals by whole numbers and check by multiplying.",
+        "know": [
+          "Dividing is sharing equally.",
+          "Decimals are tenths, hundredths and so on."
+        ],
+        "fits": "Lesson 4 of 5. Division is the last piece of decimal operations."
+      },
+      "builds": "Dividing decimals by whole numbers",
+      "dig_deeper": [
+        {
+          "title": "Fair shares",
+          "text": "1.2 L of juice shared by 4 cups is 0.3 L each."
+        },
+        {
+          "title": "Unit rate",
+          "text": "If 4 muffins cost $5.00, one costs $1.25."
+        }
+      ]
     },
     {
-     "q": "Which is a better deal: 5 for $4.00 or 8 for $5.60?",
-     "choices": [
-      "8 for $5.60 (70¢ each)",
-      "5 for $4.00 (80¢ each)",
-      "They are equal"
-     ],
-     "answer": 0,
-     "explain": "4.00 ÷ 5 = 0.80. 5.60 ÷ 8 = 0.70.",
-     "feedback": [
-      "",
-      "80¢ is more per item.",
-      "The unit prices are different."
-     ]
-    },
-    {
-     "q": "Think harder: why estimate before you calculate?",
-     "choices": [
-      "To catch mistakes with the decimal point",
-      "To make it slower",
-      "You should not"
-     ],
-     "answer": 0,
-     "explain": "An estimate tells you the right size of answer.",
-     "feedback": [
-      "",
-      "It saves time later.",
-      "Good math always checks."
-     ]
+      "slug": "decimals-and-money",
+      "path": "math/decimal-operations/decimals-and-money.html",
+      "card": "assets/units/decimal-operations/cards/decimals-and-money.svg",
+      "title": "Decimals and Money",
+      "seo_title": "Decimals and Money: Totals, Change and Unit Price (Grade 5)",
+      "intro": "Money is the decimal you use every day. Practise totals, change and sharing with real prices.",
+      "description": "Practise decimal operations with money: totals, change and unit prices. Interactive decimal shop for Grade 5.",
+      "teaches": "Use decimal operations to solve money problems.",
+      "learn_heading": "Real prices, real math",
+      "learn": [
+        {
+          "title": "Dollars and cents are place value",
+          "body": "$3.45 is 3 dollars, 4 dimes and 5 pennies. The tenths place is dimes. The hundredths place is pennies.",
+          "visual": "<div role=\"img\" aria-label=\"Money as place value\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">$3.45</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">3 ones, 4 tenths, 5 hundredths</div></div>"
+        },
+        {
+          "title": "Totals: add the prices",
+          "body": "Line up the decimal points. Estimate by rounding each price to a whole dollar.",
+          "viz": {
+            "type": "prompt",
+            "title": "Add the prices",
+            "text": "$2.35 + $3.80 + $1.25 = $7.40. Line up the decimal points."
+          }
+        },
+        {
+          "title": "Change: subtract from what you paid",
+          "body": "Change = amount paid − total. You can also count up from the total to the amount you paid.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "Pay",
+              "Cost",
+              "Change"
+            ],
+            "items": [
+              "$20.00",
+              "$13.65",
+              "$20.00 − $13.65 = $6.35"
+            ],
+            "label": "Finding change"
+          }
+        },
+        {
+          "title": "Unit prices: divide",
+          "body": "To compare deals, divide the price by how many you get.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Pack A",
+              "items": [
+                "6 for $4.20",
+                "$4.20 ÷ 6 = $0.70 each"
+              ]
+            },
+            "right": {
+              "title": "Pack B",
+              "items": [
+                "10 for $6.50",
+                "$6.50 ÷ 10 = $0.65 each, the better buy"
+              ]
+            },
+            "arrow": "vs"
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Total",
+          "All the amounts added."
+        ],
+        [
+          "Change",
+          "The money you get back."
+        ],
+        [
+          "Unit price",
+          "The price of one item."
+        ],
+        [
+          "Round",
+          "Change a number to a nearby friendly number."
+        ],
+        [
+          "Estimate",
+          "A close, quick answer."
+        ],
+        [
+          "Budget",
+          "A plan for spending."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "Which is 5 dimes and 3 pennies?",
+          "choices": [
+            "$0.53",
+            "$5.30",
+            "$0.35"
+          ],
+          "answer": 0,
+          "explain": "5 tenths and 3 hundredths.",
+          "feedback": [
+            "",
+            "That is 5 dollars and 3 dimes.",
+            "That is 3 dimes and 5 pennies."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "The decimal shop",
+        "text": "Find totals, change and the price of several items. Check each answer with an estimate.",
+        "type": "interactive",
+        "name": "shop-lab",
+        "title": "The decimal shop",
+        "height": 600,
+        "description": "Three modes: Total, Change, Share."
+      },
+      "examples": [
+        {
+          "title": "Total and change",
+          "steps": [
+            "A notebook costs $3.49 and a pen costs $1.95.",
+            "Total: 3.49 + 1.95 = 5.44.",
+            "You pay with $10. Change: 10.00 − 5.44 = 4.56."
+          ]
+        },
+        {
+          "title": "Best deal",
+          "steps": [
+            "A: 4 apples for $3.20. 3.20 ÷ 4 = $0.80 each.",
+            "B: 6 apples for $4.50. 4.50 ÷ 6 = $0.75 each.",
+            "B is the better deal."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“Bigger packs are always cheaper per item.”",
+        "why": "Not always. Always divide the price by the number to compare the unit prices."
+      },
+      "guided": {
+        "problem": "You buy a $4.75 lunch and a $1.25 juice and pay with a $10 bill.",
+        "steps": [
+          {
+            "q": "What is the total?",
+            "answers": [
+              "6",
+              "6.00"
+            ],
+            "hint": "4.75 + 1.25.",
+            "explain": "$6.00."
+          },
+          {
+            "q": "What is the change?",
+            "answers": [
+              "4",
+              "4.00"
+            ],
+            "hint": "10 − 6.",
+            "explain": "$4.00."
+          },
+          {
+            "q": "Estimate the total by rounding.",
+            "answers": [
+              "6",
+              "$6"
+            ],
+            "hint": "5 + 1.",
+            "explain": "About $6."
+          },
+          {
+            "q": "Is your answer reasonable?",
+            "answers": [
+              "yes"
+            ],
+            "hint": "It matches the estimate.",
+            "explain": "Yes."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "$2.30 + $1.85 = ?",
+          "choices": [
+            "$4.15",
+            "$3.15",
+            "$4.05"
+          ],
+          "answer": 0,
+          "explain": "2.30 + 1.85 = 4.15.",
+          "feedback": [
+            "",
+            "Check the carry in the tenths.",
+            "Check the hundredths."
+          ]
+        },
+        {
+          "q": "You pay $20 for $13.65. How much change?",
+          "choices": [
+            "$6.35",
+            "$7.35",
+            "$6.45"
+          ],
+          "answer": 0,
+          "explain": "20.00 − 13.65 = 6.35.",
+          "feedback": [
+            "",
+            "You forgot to regroup.",
+            "5 hundredths from 10 hundredths is 5, not 15."
+          ]
+        },
+        {
+          "q": "3 notebooks cost $2.40 each. Total?",
+          "choices": [
+            "$7.20",
+            "$6.40",
+            "$72.00"
+          ],
+          "answer": 0,
+          "explain": "24 tenths × 3 = 72 tenths.",
+          "feedback": [
+            "",
+            "You added 2.40 + 4.",
+            "The decimal point is in the wrong place."
+          ]
+        },
+        {
+          "q": "6 pens cost $4.20. How much is one pen?",
+          "choices": [
+            "$0.70",
+            "$7.00",
+            "$0.07"
+          ],
+          "answer": 0,
+          "explain": "420 cents ÷ 6 = 70 cents.",
+          "feedback": [
+            "",
+            "That is 10 times too big.",
+            "That is 10 times too small."
+          ]
+        },
+        {
+          "q": "Which is a better deal: 5 for $4.00 or 8 for $5.60?",
+          "choices": [
+            "8 for $5.60 (70¢ each)",
+            "5 for $4.00 (80¢ each)",
+            "They are equal"
+          ],
+          "answer": 0,
+          "explain": "4.00 ÷ 5 = 0.80. 5.60 ÷ 8 = 0.70.",
+          "feedback": [
+            "",
+            "80¢ is more per item.",
+            "The unit prices are different."
+          ]
+        },
+        {
+          "q": "Think harder: why estimate before you calculate?",
+          "choices": [
+            "To catch mistakes with the decimal point",
+            "To make it slower",
+            "You should not"
+          ],
+          "answer": 0,
+          "explain": "An estimate tells you the right size of answer.",
+          "feedback": [
+            "",
+            "It saves time later.",
+            "Good math always checks."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Grocery stores print the unit price on the shelf tag. Comparing it is a decimal division someone has already done.",
+        "think": "Why do stores use prices like $2.99 instead of $3.00?"
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "This site",
+          "title": "Decimal place value (tenths, hundredths, thousandths)",
+          "url": "/math/place-value/tenths-hundredths-thousandths.html",
+          "desc": "Review the place value you need first."
+        }
+      ],
+      "challenge": {
+        "title": "Plan a class store",
+        "text": "Make a price list for 8 items, each under $5. Practise making change from $20 for three customers."
+      },
+      "grownups": "Money is a daily decimal. Let your child add up the grocery receipt and check the change.",
+      "big_picture": {
+        "hook": "You pay with $20 for something that costs $13.65. How much change do you get?",
+        "question": "How do decimals work with money?",
+        "outcome": "Use decimals to add prices, find change and compare unit prices.",
+        "know": [
+          "Cents are hundredths of a dollar.",
+          "You can add, subtract, multiply and divide decimals."
+        ],
+        "fits": "Lesson 5 of 5. Everything in the unit, in real life."
+      },
+      "builds": "Decimals and money",
+      "dig_deeper": [
+        {
+          "title": "Canada stopped pennies",
+          "text": "Canada stopped making pennies in 2012. Cash totals are rounded to the nearest 5 cents."
+        },
+        {
+          "title": "Make a menu",
+          "text": "Make a menu with five prices. Choose three items. Add them and find the change from $20."
+        }
+      ]
     }
-   ],
-   "connections": {
-    "real_world": "Grocery stores print the unit price on the shelf tag. Comparing it is a decimal division someone has already done.",
-    "think": "Why do stores use prices like $2.99 instead of $3.00?"
-   },
-   "activities": [
-    {
-     "type": "reference",
-     "provider": "This site",
-     "title": "Decimal place value (tenths, hundredths, thousandths)",
-     "url": "/math/place-value/tenths-hundredths-thousandths.html",
-     "desc": "Review the place value you need first."
-    }
-   ],
-   "challenge": {
-    "title": "Plan a class store",
-    "text": "Make a price list for 8 items, each under $5. Practise making change from $20 for three customers."
-   },
-   "grownups": "Money is a daily decimal. Let your child add up the grocery receipt and check the change."
+  ],
+  "big_picture": {
+    "hook": "Money, measuring and sports times are all decimals. The skills are place value in action.",
+    "question": "How do the operations work when numbers have decimal points?"
   }
- ]
 }

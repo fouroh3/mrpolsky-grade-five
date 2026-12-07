@@ -1,1517 +1,1736 @@
 {
- "id": "data-probability",
- "subject": "math",
- "title": "Data & Probability",
- "path": "math/data-probability/index.html",
- "symbol": "▥",
- "mark": "teal",
- "accent": "#0f766e",
- "art": "assets/units/data-probability/hero.svg",
- "description": "Grade 5 data and probability: likelihood words, theoretical and experimental probability, graphs, and the March Madness math project. Interactive labs and the old practice sheets.",
- "intro": "Learn how to talk about chance, work out probabilities, test them with experiments, and show data in graphs. Finish with the March Madness tournament project.",
- "goals": [
-  "I can describe how likely an event is.",
-  "I can find theoretical probability as a fraction.",
-  "I can run an experiment and find experimental probability.",
-  "I can choose and read bar graphs and line graphs.",
-  "I can use data and probability to make predictions."
- ],
- "keywords": [
-  "probability",
-  "theoretical probability",
-  "experimental probability",
-  "March Madness math",
-  "graphs",
-  "Grade 5 math"
- ],
- "lesson_groups": [
-  {
-   "title": "Probability",
-   "text": "From likely to numbers.",
-   "lessons": [
-    "probability-intro",
-    "theoretical-probability",
-    "experimental-probability"
-   ]
-  },
-  {
-   "title": "Data and the tournament",
-   "text": "Graph it, then use it.",
-   "lessons": [
-    "graphs-and-data",
-    "march-madness"
-   ]
-  }
- ],
- "centrepiece": {
-  "kicker": "Try it",
-  "nav": "Chance lab",
-  "heading": "The chance lab",
-  "text": "Set up a bag of marbles or roll two dice. Compare the math with the real results.",
-  "name": "chance-lab",
-  "title": "Chance lab",
-  "height": 600
- },
- "hub_review": [
-  {
-   "q": "A bag has 4 red and 6 blue marbles. P(red) = ?",
-   "choices": [
-    "4/10 = 2/5",
-    "4/6",
-    "6/10"
-   ],
-   "answer": 0,
-   "explain": "Favourable over all.",
-   "feedback": [
-    "",
-    "Divide by all marbles.",
-    "That is blue."
-   ]
-  },
-  {
-   "q": "Which word means “cannot happen”?",
-   "choices": [
-    "Impossible",
-    "Unlikely",
-    "Certain"
-   ],
-   "answer": 0,
-   "explain": "Probability 0.",
-   "feedback": [
-    "",
-    "Unlikely can still happen.",
-    "Certain means it must happen."
-   ]
-  },
-  {
-   "q": "Two dice. Which sum is the most likely?",
-   "choices": [
-    "7",
-    "2",
-    "12"
-   ],
-   "answer": 0,
-   "explain": "Six ways make 7.",
-   "feedback": [
-    "",
-    "Only one way.",
-    "Only one way."
-   ]
-  },
-  {
-   "q": "18 heads in 30 flips. Experimental P(heads) = ?",
-   "choices": [
-    "18/30 = 3/5",
-    "1/2",
-    "18/12"
-   ],
-   "answer": 0,
-   "explain": "Times it happened over trials.",
-   "feedback": [
-    "",
-    "That is theory.",
-    "Trials is 30."
-   ]
-  },
-  {
-   "q": "Best graph for temperature over a week?",
-   "choices": [
-    "Line graph",
-    "Bar graph of colours",
-    "Pictograph"
-   ],
-   "answer": 0,
-   "explain": "Change over time.",
-   "feedback": [
-    "",
-    "Not for change.",
-    "Not for change."
-   ]
-  },
-  {
-   "q": "A team has a 3/4 chance to win. Chance to lose?",
-   "choices": [
-    "1/4",
-    "3/4",
-    "4/3"
-   ],
-   "answer": 0,
-   "explain": "Chances add to 1.",
-   "feedback": [
-    "",
-    "That is winning.",
-    "More than 1 is impossible."
-   ]
-  }
- ],
- "challenge": {
-  "title": "Design a fair game",
-  "text": "Invent a game of chance that is fair, and prove it.",
-  "steps": [
-   "Choose dice, a spinner or marbles.",
-   "Write the rules for two players.",
-   "Work out each player’s probability.",
-   "Test with 50 trials. Make a tally chart.",
-   "Graph the results and say if the game is fair."
-  ]
- },
- "activities": [
-  {
-   "type": "printable",
-   "provider": "Mr. Polsky",
-   "title": "Probability intro notes",
-   "url": "/ewExternalFiles/1%20-%20Probability%20Intro.pdf",
-   "desc": "Mr. Polsky’s probability notes."
-  },
-  {
-   "type": "printable",
-   "provider": "Mr. Polsky",
-   "title": "March Madness Part 1",
-   "url": "/ewExternalFiles/March%20Madness%20-%20Part%201.pdf",
-   "desc": "The project handout."
-  },
-  {
-   "type": "printable",
-   "provider": "Mr. Polsky",
-   "title": "Parts of a graph to label",
-   "url": "/News/ewExternalFiles/Parts%20of%20a%20Graph%20to%20Label.pdf",
-   "desc": "Label the parts of a graph."
-  }
- ],
- "helping": {
-  "parents": "Play a dice or card game together and ask “Is it fair? How do you know?” Ask your child to predict before each trial.",
-  "teachers": "Keeps the old probability notes, the March Madness project, team stats and brackets (2021 to 2023), and adds interactive labs. March Madness page keeps its old URL. Update the bracket each March."
- },
- "curriculum_note": "Covers likelihood, theoretical and experimental probability, and graphs.",
- "lessons": [
-  {
-   "slug": "probability-intro",
-   "path": "math/data-probability/probability-intro.html",
-   "card": "assets/units/data-probability/cards/probability-intro.svg",
-   "title": "How Likely Is It?",
-   "seo_title": "Probability for Kids: Likelihood from Impossible to Certain (Grade 5)",
-   "intro": "Some things always happen. Some never happen. Most are in between. Learn the words and the numbers for chance.",
-   "description": "Learn probability words (impossible, unlikely, equally likely, likely, certain) and the 0 to 1 scale. Interactive for Grade 5.",
-   "teaches": "Describe how likely an event is with words and with the numbers 0 to 1.",
-   "learn_heading": "From never to always",
-   "learn": [
+  "id": "data-probability",
+  "subject": "math",
+  "title": "Data & Probability",
+  "path": "math/data-probability/index.html",
+  "symbol": "▥",
+  "mark": "teal",
+  "accent": "#0f766e",
+  "art": "assets/units/data-probability/hero.svg",
+  "description": "Grade 5 data and probability: likelihood words, theoretical and experimental probability, graphs, and the March Madness math project. Interactive labs and the old practice sheets.",
+  "intro": "Learn how to talk about chance, work out probabilities, test them with experiments, and show data in graphs. Finish with the March Madness tournament project.",
+  "goals": [
+    "I can describe how likely an event is.",
+    "I can find theoretical probability as a fraction.",
+    "I can run an experiment and find experimental probability.",
+    "I can choose and read bar graphs and line graphs.",
+    "I can use data and probability to make predictions."
+  ],
+  "keywords": [
+    "probability",
+    "theoretical probability",
+    "experimental probability",
+    "March Madness math",
+    "graphs",
+    "Grade 5 math"
+  ],
+  "lesson_groups": [
     {
-     "title": "Probability is how likely something is",
-     "body": "We can say “unlikely” or “likely”. We can also use a number from 0 to 1.",
-     "visual": "<ol aria-label=\"Likelihood scale\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">0</b>Impossible</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">Close to 0</b>Unlikely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1/2</b>Equally likely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">Close to 1</b>Likely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Certain</li></ol>"
+      "title": "Probability",
+      "text": "From likely to numbers.",
+      "lessons": [
+        "probability-intro",
+        "theoretical-probability",
+        "experimental-probability"
+      ]
     },
     {
-     "title": "Count the outcomes",
-     "body": "An outcome is one thing that can happen. A die has 6 outcomes: 1, 2, 3, 4, 5 and 6."
-    },
-    {
-     "title": "Compare favourable outcomes to all outcomes",
-     "body": "Favourable means the outcomes you want. Probability is favourable outcomes ÷ all outcomes. Rolling a 5 on a die is 1/6.",
-     "visual": "<div role=\"img\" aria-label=\"Probability of a 5\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">1/6</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">one favourable outcome out of 6 possible outcomes</div></div>"
-    },
-    {
-     "title": "Likely is not the same as sure",
-     "body": "Even a likely event can fail. Even an unlikely event can happen. Only 0 and 1 are for sure."
+      "title": "Data and the tournament",
+      "text": "Graph it, then use it.",
+      "lessons": [
+        "graphs-and-data",
+        "march-madness"
+      ]
     }
-   ],
-   "vocab": [
-    [
-     "Probability",
-     "How likely an event is, from 0 to 1."
-    ],
-    [
-     "Outcome",
-     "One thing that can happen."
-    ],
-    [
-     "Event",
-     "An outcome or group of outcomes you are looking at."
-    ],
-    [
-     "Favourable outcome",
-     "An outcome that you are hoping for."
-    ],
-    [
-     "Impossible",
-     "Cannot happen. Probability 0."
-    ],
-    [
-     "Certain",
-     "Must happen. Probability 1."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "A bag has only blue marbles. How likely is it to pick a blue one?",
-     "choices": [
-      "Certain",
-      "Likely",
-      "Impossible"
-     ],
-     "answer": 0,
-     "explain": "All marbles are blue, so blue must happen.",
-     "feedback": [
-      "",
-      "Likely means probably, but here it is for sure.",
-      "Blue is the only colour, so it can happen."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "How likely is it?",
-    "text": "Sort each event on the likelihood scale. The lab tells you why.",
-    "type": "interactive",
-    "name": "likelihood-lab",
-    "title": "Likelihood lab",
-    "height": 600,
-    "description": "Nine events from certain to impossible."
-   },
-   "examples": [
-    {
-     "title": "A die: roll a number less than 3",
-     "steps": [
-      "All outcomes: 1, 2, 3, 4, 5, 6. That is 6.",
-      "Favourable: 1 and 2. That is 2.",
-      "Probability = 2/6, or 1/3. That is unlikely, but not rare."
-     ]
-    },
-    {
-     "title": "A bag: 4 red, 1 blue",
-     "steps": [
-      "5 marbles in all.",
-      "Red: 4/5. Blue: 1/5.",
-      "Red is likely. Blue is unlikely."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“If something is unlikely, it will not happen.”",
-    "why": "Unlikely means a small chance, not zero. People do win lotteries. Only impossible events never happen."
-   },
-   "guided": {
-    "problem": "A spinner has 8 equal parts. 3 are green, 4 are blue and 1 is red.",
-    "steps": [
-     {
-      "q": "How many outcomes are there in all?",
-      "answers": [
-       "8"
-      ],
-      "hint": "Count all the parts.",
-      "explain": "8 equal parts."
-     },
-     {
-      "q": "How many parts are blue?",
-      "answers": [
-       "4"
-      ],
-      "hint": "Count the blue parts.",
-      "explain": "4 blue parts."
-     },
-     {
-      "q": "What is the probability of blue? Write a fraction.",
-      "answers": [
-       "4/8",
-       "1/2"
-      ],
-      "hint": "Favourable ÷ all.",
-      "explain": "4/8, which is the same as 1/2."
-     },
-     {
-      "q": "Is landing on red likely, unlikely or equally likely?",
-      "answers": [
-       "unlikely"
-      ],
-      "hint": "1 out of 8 is small.",
-      "explain": "1/8 is unlikely."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "A die is rolled. What is the chance of a 7?",
-     "choices": [
-      "0",
-      "1/6",
-      "1"
-     ],
-     "answer": 0,
-     "explain": "No face shows 7, so it is impossible.",
-     "feedback": [
-      "",
-      "That is for one number that is on a die.",
-      "It cannot happen."
-     ]
-    },
-    {
-     "q": "A coin is flipped. What is the probability of heads?",
-     "choices": [
-      "1/2",
-      "1",
-      "2"
-     ],
-     "answer": 0,
-     "explain": "1 favourable outcome out of 2.",
-     "feedback": [
-      "",
-      "Tails is possible too.",
-      "Probability is never more than 1."
-     ]
-    },
-    {
-     "q": "A bag has 3 red and 7 blue marbles. P(red) = ?",
-     "choices": [
-      "3/10",
-      "3/7",
-      "7/10"
-     ],
-     "answer": 0,
-     "explain": "3 red out of 10 in all.",
-     "feedback": [
-      "",
-      "Divide by all marbles, not just blue.",
-      "That is the chance of blue."
-     ]
-    },
-    {
-     "q": "Which number cannot be a probability?",
-     "choices": [
-      "3/2",
-      "0",
-      "1"
-     ],
-     "answer": 0,
-     "explain": "Probability is between 0 and 1.",
-     "feedback": [
-      "",
-      "0 means impossible.",
-      "1 means certain."
-     ]
-    },
-    {
-     "q": "A spinner has 5 equal parts, 1 is yellow. Landing on NOT yellow is…",
-     "choices": [
-      "Likely",
-      "Unlikely",
-      "Impossible"
-     ],
-     "answer": 0,
-     "explain": "4/5 is close to 1.",
-     "feedback": [
-      "",
-      "1/5 is the chance of yellow.",
-      "Four parts are not yellow."
-     ]
-    },
-    {
-     "q": "Think harder: the weather app says 90% chance of rain, and it stays dry. Was the app wrong?",
-     "choices": [
-      "No. A 10% chance still happens",
-      "Yes. 90% means certain",
-      "Yes. It should say 100%"
-     ],
-     "answer": 0,
-     "explain": "Likely events can fail.",
-     "feedback": [
-      "",
-      "Only 100% is certain.",
-      "Forecasts use chances because nobody can be sure."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Weather forecasts, game spinners and medical tests all use probability. A 30% chance of rain means rain on about 3 out of 10 days like this one.",
-    "think": "Is “50% chance of rain” good news for a picnic? Why or why not?"
-   },
-   "activities": [
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Probability intro notes",
-     "url": "/ewExternalFiles/1%20-%20Probability%20Intro.pdf",
-     "desc": "Mr. Polsky’s probability notes."
-    }
-   ],
-   "challenge": {
-    "title": "Chance in my day",
-    "text": "List 6 events from your day. Place each on the likelihood scale. Explain your choice for one."
-   },
-   "grownups": "This lesson introduces probability words and the 0 to 1 scale. Ask: “Tell me one thing that is certain and one that is impossible.”"
-  },
-  {
-   "slug": "theoretical-probability",
-   "path": "math/data-probability/theoretical-probability.html",
-   "card": "assets/units/data-probability/cards/theoretical-probability.svg",
-   "title": "Theoretical Probability",
-   "seo_title": "Theoretical Probability for Grade 5: Equally Likely Outcomes",
-   "intro": "Work out chance before you try anything. Count equally likely outcomes and write a fraction.",
-   "description": "Learn theoretical probability with dice, coins, spinners and marbles, using fractions. Interactive chance lab for Grade 5.",
-   "teaches": "Find theoretical probability as a fraction for equally likely outcomes.",
-   "learn_heading": "Predict first, with math",
-   "learn": [
-    {
-     "title": "Theoretical means what should happen",
-     "body": "You do not need to roll anything. Count the outcomes and write a fraction."
-    },
-    {
-     "title": "The recipe",
-     "body": "P(event) = number of favourable outcomes ÷ number of possible outcomes. This works when each outcome is equally likely.",
-     "visual": "<ol aria-label=\"Recipe\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Count all outcomes</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">2</b>Count the favourable ones</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">3</b>Write favourable over all</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">4</b>Simplify</li></ol>"
-    },
-    {
-     "title": "Two dice make 36 outcomes",
-     "body": "Each die has 6 sides, so 6 × 6 = 36. A sum of 7 has 6 ways: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. A sum of 2 has only 1 way: 1+1.",
-     "visual": "<ul aria-label=\"Ways to make a sum\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 2</b><span style=\"color:var(--muted,#536481)\">1 way: 1/36</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 7</b><span style=\"color:var(--muted,#536481)\">6 ways: 6/36 = 1/6</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 12</b><span style=\"color:var(--muted,#536481)\">1 way: 1/36</span></li></ul>"
-    },
-    {
-     "title": "Equally likely matters",
-     "body": "A spinner with one big part and one small part is not equally likely. Count the parts only when they are the same size."
-    }
-   ],
-   "vocab": [
-    [
-     "Theoretical probability",
-     "The chance worked out by math, not by trying."
-    ],
-    [
-     "Equally likely",
-     "Each outcome has the same chance."
-    ],
-    [
-     "Sample space",
-     "The list of every possible outcome."
-    ],
-    [
-     "Fair",
-     "No outcome is favoured."
-    ],
-    [
-     "Fraction",
-     "A number that names parts of a whole."
-    ],
-    [
-     "Simplify",
-     "Write a fraction with smaller numbers."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "A fair die is rolled. P(even number) = ?",
-     "choices": [
-      "3/6 or 1/2",
-      "1/6",
-      "2/6"
-     ],
-     "answer": 0,
-     "explain": "2, 4 and 6 are even: 3 out of 6.",
-     "feedback": [
-      "",
-      "That is just one number.",
-      "There are 3 even numbers."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Predict, then test",
-    "text": "Set up a marble bag or roll two dice. Work out the chances first. Then run the test.",
-    "type": "interactive",
+  ],
+  "centrepiece": {
+    "kicker": "Try it",
+    "nav": "Chance lab",
+    "heading": "The chance lab",
+    "text": "Set up a bag of marbles or roll two dice. Compare the math with the real results.",
     "name": "chance-lab",
     "title": "Chance lab",
-    "height": 600,
-    "description": "Grey bars are the math. Coloured bars are the trials."
-   },
-   "examples": [
-    {
-     "title": "Marbles: 3 red, 2 blue, 1 green",
-     "steps": [
-      "6 marbles in all.",
-      "P(red) = 3/6 = 1/2.",
-      "P(blue) = 2/6 = 1/3.",
-      "P(green) = 1/6.",
-      "Check: 3/6 + 2/6 + 1/6 = 1. The chances add to 1."
-     ]
-    },
-    {
-     "title": "Two dice: P(sum is 8)",
-     "steps": [
-      "There are 36 outcomes.",
-      "8 can be 2+6, 3+5, 4+4, 5+3, 6+2: 5 ways.",
-      "P(sum 8) = 5/36."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“With two dice, every sum from 2 to 12 is equally likely.”",
-    "why": "The sums are not equal. 7 can be made 6 ways but 2 only 1 way. The 36 dice pairs are equally likely, not the sums."
-   },
-   "guided": {
-    "problem": "A spinner has 10 equal parts: 4 red, 3 blue, 2 yellow and 1 green.",
-    "steps": [
-     {
-      "q": "How many outcomes are there?",
-      "answers": [
-       "10"
-      ],
-      "hint": "Count all parts.",
-      "explain": "10."
-     },
-     {
-      "q": "What is P(red)? Write a fraction.",
-      "answers": [
-       "4/10",
-       "2/5"
-      ],
-      "hint": "Red over all.",
-      "explain": "4/10 = 2/5."
-     },
-     {
-      "q": "What is P(not red)?",
-      "answers": [
-       "6/10",
-       "3/5"
-      ],
-      "hint": "1 − 4/10.",
-      "explain": "6/10 = 3/5."
-     },
-     {
-      "q": "What is P(blue or yellow)?",
-      "answers": [
-       "5/10",
-       "1/2"
-      ],
-      "hint": "3 + 2 = 5 favourable.",
-      "explain": "5/10 = 1/2."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "A bag has 2 red, 3 blue, 5 green marbles. P(green) = ?",
-     "choices": [
-      "5/10 = 1/2",
-      "5/3",
-      "3/10"
-     ],
-     "answer": 0,
-     "explain": "5 out of 10.",
-     "feedback": [
-      "",
-      "Divide by all, not by one colour.",
-      "That is the chance of blue."
-     ]
-    },
-    {
-     "q": "A fair die. P(number greater than 4) = ?",
-     "choices": [
-      "2/6 = 1/3",
-      "4/6",
-      "1/6"
-     ],
-     "answer": 0,
-     "explain": "5 and 6: 2 outcomes.",
-     "feedback": [
-      "",
-      "That is the chance of 4 or less.",
-      "Both 5 and 6 count."
-     ]
-    },
-    {
-     "q": "Two dice. How many outcomes in all?",
-     "choices": [
-      "36",
-      "12",
-      "6"
-     ],
-     "answer": 0,
-     "explain": "6 × 6.",
-     "feedback": [
-      "",
-      "12 is 6 + 6.",
-      "Each die has 6, but together there are more."
-     ]
-    },
-    {
-     "q": "Two dice. P(sum of 7) = ?",
-     "choices": [
-      "6/36 = 1/6",
-      "1/11",
-      "7/36"
-     ],
-     "answer": 0,
-     "explain": "Six pairs make 7.",
-     "feedback": [
-      "",
-      "The 11 sums are not equally likely.",
-      "Count the pairs, do not use the sum itself."
-     ]
-    },
-    {
-     "q": "A spinner has parts of unequal size. Can you use favourable ÷ all parts?",
-     "choices": [
-      "No. Parts must be equal",
-      "Yes, always",
-      "Only for red"
-     ],
-     "answer": 0,
-     "explain": "Outcomes must be equally likely.",
-     "feedback": [
-      "",
-      "A big part is more likely.",
-      "Colour does not matter."
-     ]
-    },
-    {
-     "q": "Think harder: P(red) = 3/10. What is P(not red)?",
-     "choices": [
-      "7/10",
-      "3/7",
-      "10/3"
-     ],
-     "answer": 0,
-     "explain": "The chances add to 1. 10/10 − 3/10 = 7/10.",
-     "feedback": [
-      "",
-      "Use the whole bag as the bottom number.",
-      "Probability is never more than 1."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Game designers use theoretical probability to make spinners and card games fair. Board games with two dice are exciting because 7 is the most common sum.",
-    "think": "If you design a game with two dice, which sums would you give the biggest prizes? Why?"
-   },
-   "activities": [
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Theoretical probability notes",
-     "url": "/ewExternalFiles/2%20Theoretical%20Probability.pdf",
-     "desc": "Mr. Polsky’s notes."
-    }
-   ],
-   "challenge": {
-    "title": "Fair or unfair game?",
-    "text": "Invent a two-dice game where Player A wins on sums 2 to 6 and Player B wins on sums 8 to 12. Who has the better chance? Show with fractions."
-   },
-   "grownups": "Theoretical probability is the math chance. Ask your child to predict a die roll chance before testing."
+    "height": 600
   },
-  {
-   "slug": "experimental-probability",
-   "path": "math/data-probability/experimental-probability.html",
-   "card": "assets/units/data-probability/cards/experimental-probability.svg",
-   "title": "Experimental Probability",
-   "seo_title": "Experimental Probability for Grade 5: Run a Trial and Compare",
-   "intro": "Try it and count. See how real results compare with the math, and why more trials give better answers.",
-   "description": "Learn experimental probability from trials of dice, coins and spinners. Compare it with theoretical probability. Grade 5.",
-   "teaches": "Find experimental probability from trials and compare it with theoretical probability.",
-   "learn_heading": "Try it, count it, compare it",
-   "learn": [
+  "hub_review": [
     {
-     "title": "Experimental means what really happened",
-     "body": "Do the trial many times. Count how often your event happens. Experimental probability = times it happened ÷ total trials.",
-     "visual": "<div role=\"img\" aria-label=\"Experimental probability\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">18/60</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">heads came up 18 times out of 60 flips: 18/60 = 3/10</div></div>"
+      "q": "A bag has 4 red and 6 blue marbles. P(red) = ?",
+      "choices": [
+        "4/10 = 2/5",
+        "4/6",
+        "6/10"
+      ],
+      "answer": 0,
+      "explain": "Favourable over all.",
+      "feedback": [
+        "",
+        "Divide by all marbles.",
+        "That is blue."
+      ]
     },
     {
-     "title": "Use a tally chart",
-     "body": "A tally chart keeps count. Group the marks in fives so it is easy to read."
+      "q": "Which word means “cannot happen”?",
+      "choices": [
+        "Impossible",
+        "Unlikely",
+        "Certain"
+      ],
+      "answer": 0,
+      "explain": "Probability 0.",
+      "feedback": [
+        "",
+        "Unlikely can still happen.",
+        "Certain means it must happen."
+      ]
     },
     {
-     "title": "Results are close, not exact",
-     "body": "Flip a coin 10 times and you might get 7 heads. That is normal. The theory says 5, but real results wobble."
+      "q": "Two dice. Which sum is the most likely?",
+      "choices": [
+        "7",
+        "2",
+        "12"
+      ],
+      "answer": 0,
+      "explain": "Six ways make 7.",
+      "feedback": [
+        "",
+        "Only one way.",
+        "Only one way."
+      ]
     },
     {
-     "title": "More trials, better match",
-     "body": "After 1000 trials, the result is usually very close to the theory. This is why casinos always win in the long run."
+      "q": "18 heads in 30 flips. Experimental P(heads) = ?",
+      "choices": [
+        "18/30 = 3/5",
+        "1/2",
+        "18/12"
+      ],
+      "answer": 0,
+      "explain": "Times it happened over trials.",
+      "feedback": [
+        "",
+        "That is theory.",
+        "Trials is 30."
+      ]
+    },
+    {
+      "q": "Best graph for temperature over a week?",
+      "choices": [
+        "Line graph",
+        "Bar graph of colours",
+        "Pictograph"
+      ],
+      "answer": 0,
+      "explain": "Change over time.",
+      "feedback": [
+        "",
+        "Not for change.",
+        "Not for change."
+      ]
+    },
+    {
+      "q": "A team has a 3/4 chance to win. Chance to lose?",
+      "choices": [
+        "1/4",
+        "3/4",
+        "4/3"
+      ],
+      "answer": 0,
+      "explain": "Chances add to 1.",
+      "feedback": [
+        "",
+        "That is winning.",
+        "More than 1 is impossible."
+      ]
     }
-   ],
-   "vocab": [
-    [
-     "Experimental probability",
-     "The chance found by doing trials."
-    ],
-    [
-     "Trial",
-     "One try of an experiment."
-    ],
-    [
-     "Tally chart",
-     "A chart that counts with marks."
-    ],
-    [
-     "Frequency",
-     "How many times something happened."
-    ],
-    [
-     "Prediction",
-     "What you think will happen."
-    ],
-    [
-     "Compare",
-     "Say how two things are the same or different."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "You spin 40 times and get red 12 times. What is the experimental probability of red?",
-     "choices": [
-      "12/40 = 3/10",
-      "12/28",
-      "40/12"
-     ],
-     "answer": 0,
-     "explain": "Times it happened over total trials.",
-     "feedback": [
-      "",
-      "Divide by all trials, not the others.",
-      "The event count goes on top."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Run the experiment",
-    "text": "Draw 10, then 100, then 1000 times. Watch how the real bars move toward the math bars.",
-    "type": "interactive",
-    "name": "chance-lab",
-    "title": "Chance lab",
-    "height": 600,
-    "description": "Same lab. Now focus on how the results change with more trials."
-   },
-   "examples": [
-    {
-     "title": "60 coin flips: 33 heads",
-     "steps": [
-      "Experimental P(heads) = 33/60 = 11/20.",
-      "Theoretical P(heads) = 1/2 = 30/60.",
-      "They are close but not the same. 60 is not many trials."
-     ]
-    },
-    {
-     "title": "Predict from the experiment",
-     "steps": [
-      "A spinner landed on blue 7 times in 50 spins.",
-      "Experimental P(blue) = 7/50.",
-      "In 500 spins, expect about 70 blues."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“If I flip heads 5 times in a row, tails is due next.”",
-    "why": "The coin has no memory. Each flip is a fresh 1/2 chance. Over many flips things even out, but one flip is never “due”."
-   },
-   "guided": {
-    "problem": "In 20 rolls of a die, the number 6 came up 5 times.",
+  ],
+  "challenge": {
+    "title": "Design a fair game",
+    "text": "Invent a game of chance that is fair, and prove it.",
     "steps": [
-     {
-      "q": "What is the experimental probability of rolling a 6?",
-      "answers": [
-       "5/20",
-       "1/4"
-      ],
-      "hint": "Times it happened ÷ trials.",
-      "explain": "5/20 = 1/4."
-     },
-     {
-      "q": "What is the theoretical probability?",
-      "answers": [
-       "1/6"
-      ],
-      "hint": "One face out of six.",
-      "explain": "1/6."
-     },
-     {
-      "q": "Which is bigger, 1/4 or 1/6?",
-      "answers": [
-       "1/4"
-      ],
-      "hint": "Compare the sizes: 1/4 is larger.",
-      "explain": "1/4 is bigger."
-     },
-     {
-      "q": "Would 200 rolls match 1/6 better?",
-      "answers": [
-       "yes"
-      ],
-      "hint": "More trials, closer to theory.",
-      "explain": "Yes."
-     }
+      "Choose dice, a spinner or marbles.",
+      "Write the rules for two players.",
+      "Work out each player’s probability.",
+      "Test with 50 trials. Make a tally chart.",
+      "Graph the results and say if the game is fair."
     ]
-   },
-   "practice": [
-    {
-     "q": "A coin lands heads 14 times in 20 flips. Experimental P(heads) = ?",
-     "choices": [
-      "14/20 = 7/10",
-      "1/2",
-      "14/6"
-     ],
-     "answer": 0,
-     "explain": "Heads over trials.",
-     "feedback": [
-      "",
-      "That is the theory, not the experiment.",
-      "Divide by trials, not by 6."
-     ]
-    },
-    {
-     "q": "Which gives the best estimate of a spinner’s chances?",
-     "choices": [
-      "100 spins",
-      "5 spins",
-      "1 spin"
-     ],
-     "answer": 0,
-     "explain": "More trials is better.",
-     "feedback": [
-      "",
-      "Too few to be reliable.",
-      "Way too few."
-     ]
-    },
-    {
-     "q": "A die landed on 3 four times in 24 rolls. Experimental P(3) = ?",
-     "choices": [
-      "4/24 = 1/6",
-      "3/24",
-      "4/6"
-     ],
-     "answer": 0,
-     "explain": "Times / trials.",
-     "feedback": [
-      "",
-      "You used the number rolled, not how often.",
-      "The bottom number is the number of rolls."
-     ]
-    },
-    {
-     "q": "You expect 1/4 of 200 spins to be green. About how many?",
-     "choices": [
-      "50",
-      "25",
-      "4"
-     ],
-     "answer": 0,
-     "explain": "1/4 of 200 = 200 ÷ 4.",
-     "feedback": [
-      "",
-      "That is 1/8.",
-      "You inverted the fraction."
-     ]
-    },
-    {
-     "q": "A coin showed tails 4 times in a row. P(tails on the 5th flip) = ?",
-     "choices": [
-      "1/2",
-      "1/32",
-      "0"
-     ],
-     "answer": 0,
-     "explain": "Each flip is independent.",
-     "feedback": [
-      "",
-      "That is the chance of 5 tails in a row from the start.",
-      "Tails can still happen."
-     ]
-    },
-    {
-     "q": "Think harder: why do the real bars not exactly match the math bars?",
-     "choices": [
-      "Chance has random variation",
-      "The coin is broken",
-      "The math is wrong"
-     ],
-     "answer": 0,
-     "explain": "Random results bounce around the theory.",
-     "feedback": [
-      "",
-      "A fair die also does this.",
-      "The math says what happens in the long run."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "Scientists run experiments many times because one result might be luck. Hockey stats, like save percentage, are experimental probabilities from many shots.",
-    "think": "A goalie saves 9 of 10 shots in one game. Is she a 90% goalie? What would you want to know?"
-   },
-   "activities": [
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Experimental probability notes",
-     "url": "/ewExternalFiles/2%20Experimental%20Probability.pdf",
-     "desc": "Mr. Polsky’s notes."
-    }
-   ],
-   "challenge": {
-    "title": "My own experiment",
-    "text": "Make a spinner or use a paper bag with coloured paper. Predict first. Do 50 trials. Make a tally chart and compare to theory."
-   },
-   "grownups": "Experimental probability comes from real trials. Try flipping a coin 50 times together and compare to 25."
   },
-  {
-   "slug": "graphs-and-data",
-   "path": "math/data-probability/graphs-and-data.html",
-   "card": "assets/units/data-probability/cards/graphs-and-data.svg",
-   "title": "Graphs and Data",
-   "seo_title": "Reading and Making Graphs: Bar, Line and Double Bar Graphs (Grade 5)",
-   "intro": "Graphs turn numbers into pictures. Learn the parts of a graph, how to pick the right one, and how to read what it says.",
-   "description": "Learn the parts of a graph and how to choose bar graphs, line graphs and double bar graphs for Grade 5 data.",
-   "teaches": "Choose and read graphs, and describe the data.",
-   "learn_heading": "Pick the picture that tells the story",
-   "learn": [
+  "activities": [
     {
-     "title": "Every graph has parts",
-     "body": "A title, two labelled axes, a scale, and the data. Without labels, a graph is just shapes.",
-     "visual": "<ul aria-label=\"Parts of a graph\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Title</b><span style=\"color:var(--muted,#536481)\">Says what it shows</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Axes</b><span style=\"color:var(--muted,#536481)\">Each is labelled</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Scale</b><span style=\"color:var(--muted,#536481)\">Even steps</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Data</b><span style=\"color:var(--muted,#536481)\">Bars, dots or lines</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Key</b><span style=\"color:var(--muted,#536481)\">Tells colours apart</span></li></ul>"
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Probability intro notes",
+      "url": "/ewExternalFiles/1%20-%20Probability%20Intro.pdf",
+      "desc": "Mr. Polsky’s probability notes."
     },
     {
-     "title": "Bar graphs compare groups",
-     "body": "Use a bar graph for categories, like favourite sports. A double bar graph compares two groups side by side."
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "March Madness Part 1",
+      "url": "/ewExternalFiles/March%20Madness%20-%20Part%201.pdf",
+      "desc": "The project handout."
     },
     {
-     "title": "Line graphs show change over time",
-     "body": "Use a line graph for things that change, like temperature or plant height. The slope shows how fast it changes."
-    },
-    {
-     "title": "Tell the story of the data",
-     "body": "Say what is biggest, what is smallest, what changed, and one thing you wonder."
+      "type": "printable",
+      "provider": "Mr. Polsky",
+      "title": "Parts of a graph to label",
+      "url": "/News/ewExternalFiles/Parts%20of%20a%20Graph%20to%20Label.pdf",
+      "desc": "Label the parts of a graph."
     }
-   ],
-   "vocab": [
-    [
-     "Data",
-     "Facts or numbers you collect."
-    ],
-    [
-     "Axis",
-     "A line on a graph with labels."
-    ],
-    [
-     "Scale",
-     "The numbers on an axis, in even steps."
-    ],
-    [
-     "Bar graph",
-     "A graph that uses bars to compare groups."
-    ],
-    [
-     "Line graph",
-     "A graph that shows change over time."
-    ],
-    [
-     "Trend",
-     "The direction the data is going."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "Which graph is best to show how a plant grows over 10 days?",
-     "choices": [
-      "Line graph",
-      "Bar graph of colours",
-      "Pictograph"
-     ],
-     "answer": 0,
-     "explain": "Change over time is a line graph.",
-     "feedback": [
-      "",
-      "Bar graphs compare categories.",
-      "A pictograph does not show gradual change well."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Graph lab",
-    "text": "Choose the best graph for the data. Then say what the graph tells you.",
-    "type": "interactive",
-    "name": "graph-lab",
-    "title": "Graph lab",
-    "height": 580,
-    "description": "Three data sets: pick, make and read."
-   },
-   "examples": [
-    {
-     "title": "Reading a line graph",
-     "steps": [
-      "Title: Plant height. x-axis: days. y-axis: cm.",
-      "The line goes up steadily from day 1 to day 6.",
-      "It is flat from day 7 to day 9. Growth paused."
-     ]
-    },
-    {
-     "title": "Reading a double bar graph",
-     "steps": [
-      "Boys and girls both choose pizza most.",
-      "Girls choose salad more than boys.",
-      "Total votes for tacos are 8 + 6 = 14."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“A graph with a skipped scale is still fair.”",
-    "why": "If the scale starts at 50 instead of 0, small differences look huge. Always read the scale first."
-   },
-   "guided": {
-    "problem": "A class votes on a favourite lunch: pizza 12, tacos 8, soup 4, wraps 6.",
-    "steps": [
-     {
-      "q": "Which graph is best: bar or line?",
-      "answers": [
-       "bar"
-      ],
-      "hint": "These are categories.",
-      "explain": "Bar graph: lunches are categories."
-     },
-     {
-      "q": "Which bar is tallest?",
-      "answers": [
-       "pizza"
-      ],
-      "hint": "Largest number.",
-      "explain": "Pizza, 12."
-     },
-     {
-      "q": "How many students voted in all?",
-      "answers": [
-       "30"
-      ],
-      "hint": "12 + 8 + 4 + 6.",
-      "explain": "30."
-     },
-     {
-      "q": "How many more voted pizza than soup?",
-      "answers": [
-       "8"
-      ],
-      "hint": "12 − 4.",
-      "explain": "8."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "Which shows change over time best?",
-     "choices": [
-      "Line graph",
-      "Bar graph",
-      "Tally chart"
-     ],
-     "answer": 0,
-     "explain": "The line joins points over time.",
-     "feedback": [
-      "",
-      "Bars compare groups.",
-      "A tally counts but does not show change."
-     ]
-    },
-    {
-     "q": "What does a graph title tell you?",
-     "choices": [
-      "What the graph is about",
-      "The biggest bar",
-      "The scale"
-     ],
-     "answer": 0,
-     "explain": "It names the topic.",
-     "feedback": [
-      "",
-      "You read bars from the bars.",
-      "The scale is on an axis."
-     ]
-    },
-    {
-     "q": "The scale goes 0, 5, 10, 15. A bar reaches halfway between 10 and 15. What is it?",
-     "choices": [
-      "12 or 13 (about 12.5)",
-      "10",
-      "15"
-     ],
-     "answer": 0,
-     "explain": "Halfway between 10 and 15.",
-     "feedback": [
-      "",
-      "It is above 10.",
-      "It is below 15."
-     ]
-    },
-    {
-     "q": "A double bar graph is useful for…",
-     "choices": [
-      "Comparing two groups",
-      "Showing change over a year",
-      "Showing one number"
-     ],
-     "answer": 0,
-     "explain": "Two bars per category.",
-     "feedback": [
-      "",
-      "A line graph does that.",
-      "You would not need a graph."
-     ]
-    },
-    {
-     "q": "Daily high temperatures for a month. Best graph?",
-     "choices": [
-      "Line graph",
-      "Pictograph",
-      "Bar graph of 30 colours"
-     ],
-     "answer": 0,
-     "explain": "It changes over time.",
-     "feedback": [
-      "",
-      "A pictograph is for counts of categories.",
-      "The categories are days, so a line is clearer."
-     ]
-    },
-    {
-     "q": "Think harder: why must axes be labelled?",
-     "choices": [
-      "So readers know what the numbers measure",
-      "To make the graph colourful",
-      "It is a rule with no reason"
-     ],
-     "answer": 0,
-     "explain": "Without labels you cannot tell what is measured.",
-     "feedback": [
-      "",
-      "Colour is for the key.",
-      "Labels are the reason a graph can be read."
-     ]
-    }
-   ],
-   "connections": {
-    "real_world": "News, sports sites and doctors use graphs every day. Weather apps use line graphs for temperature, and bar graphs for rainfall.",
-    "think": "Find a graph in a news story. What is the title? What are the axes? Is anything missing?"
-   },
-   "activities": [
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Parts of a graph to label",
-     "url": "/News/ewExternalFiles/Parts%20of%20a%20Graph%20to%20Label.pdf",
-     "desc": "Label the parts of a graph."
-    }
-   ],
-   "challenge": {
-    "title": "Class survey",
-    "text": "Ask 20 people a question with 4 choices. Make a bar graph. Write 3 things the graph tells you."
-   },
-   "grownups": "This lesson is about reading and making graphs. Ask your child to find one graph at home or in the news and explain it."
+  ],
+  "helping": {
+    "parents": "Play a dice or card game together and ask “Is it fair? How do you know?” Ask your child to predict before each trial.",
+    "teachers": "Keeps the old probability notes, the March Madness project, team stats and brackets (2021 to 2023), and adds interactive labs. March Madness page keeps its old URL. Update the bracket each March."
   },
-  {
-   "slug": "march-madness",
-   "path": "math-marchmadness.html",
-   "card": "assets/units/data-probability/cards/march-madness.svg",
-   "title": "March Madness Math",
-   "seo_title": "March Madness Math: Probability and Data with a Tournament (Grade 5)",
-   "intro": "Use real tournament data, probability and graphs to predict who will win and see how chance can surprise you.",
-   "description": "A Grade 5 math project using a sports tournament: team stats, probability, brackets and graphs. Mini tournament simulator.",
-   "teaches": "Use data and probability to predict and test results in a tournament.",
-   "learn_heading": "Math meets the tournament",
-   "learn": [
+  "curriculum_note": "Covers likelihood, theoretical and experimental probability, and graphs.",
+  "lessons": [
     {
-     "title": "Brackets are made of games",
-     "body": "In a bracket, the winner moves on and the loser is out. A tournament with 8 teams has 3 rounds: 4 games, then 2, then 1.",
-     "visual": "<ol aria-label=\"Rounds\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Round 1</b>4 games, 8 teams</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Round 2</b>2 games, 4 teams</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Final</b>1 game, 2 teams</li></ol>"
-    },
-    {
-     "title": "Stats help you predict",
-     "body": "Points per game, wins and losses tell you about a team. Better stats give a team a better chance, not a sure win."
-    },
-    {
-     "title": "A game is a chance event",
-     "body": "If Team A is twice as strong as Team B, it has a 2/3 chance to win. B still wins 1 out of 3 games."
-    },
-    {
-     "title": "Simulations ask “what if?” many times",
-     "body": "Play the tournament 1000 times and count who wins. This shows chance and surprises that one tournament hides."
-    }
-   ],
-   "vocab": [
-    [
-     "Bracket",
-     "A chart that shows who plays who."
-    ],
-    [
-     "Round",
-     "One stage of a tournament."
-    ],
-    [
-     "Upset",
-     "When the weaker team wins."
-    ],
-    [
-     "Simulation",
-     "A model that repeats a chance event many times."
-    ],
-    [
-     "Statistics (stats)",
-     "Numbers about a team or player."
-    ],
-    [
-     "Prediction",
-     "What you think will happen."
-    ]
-   ],
-   "quick_check": [
-    {
-     "q": "A team has a 2/3 chance to win. What is the chance it loses?",
-     "choices": [
-      "1/3",
-      "2/3",
-      "3/2"
-     ],
-     "answer": 0,
-     "explain": "Win and lose chances add to 1.",
-     "feedback": [
-      "",
-      "That is the chance of winning.",
-      "A probability is never more than 1."
-     ]
-    }
-   ],
-   "explore": {
-    "heading": "Mini tournament",
-    "text": "Pick a champion. Play the 8-team tournament once, then 1000 times, and see how often each team wins.",
-    "type": "interactive",
-    "name": "bracket-lab",
-    "title": "Bracket lab",
-    "height": 600,
-    "description": "Teams have strengths. Win chance = strength ÷ both strengths added."
-   },
-   "examples": [
-    {
-     "title": "Falcons (9) v Foxes (3)",
-     "steps": [
-      "Falcons win chance = 9 ÷ (9 + 3) = 9/12 = 3/4.",
-      "Foxes win chance = 3/12 = 1/4.",
-      "The Foxes can still win. It will happen about 1 game in 4."
-     ]
-    },
-    {
-     "title": "Chance to win two games in a row",
-     "steps": [
-      "Win game 1 with 3/4.",
-      "Win game 2 with 2/3.",
-      "Both: 3/4 × 2/3 = 6/12 = 1/2. Each extra round lowers the chance."
-     ]
-    }
-   ],
-   "misconception": {
-    "claim": "“The strongest team always wins the tournament.”",
-    "why": "Even a 75% team loses 1 in 4 games. Winning three games in a row is much harder than winning one."
-   },
-   "guided": {
-    "problem": "Team A has strength 6 and Team B has strength 2.",
-    "steps": [
-     {
-      "q": "What is the total strength?",
-      "answers": [
-       "8"
+      "slug": "probability-intro",
+      "path": "math/data-probability/probability-intro.html",
+      "card": "assets/units/data-probability/cards/probability-intro.svg",
+      "title": "How Likely Is It?",
+      "seo_title": "Probability for Kids: Likelihood from Impossible to Certain (Grade 5)",
+      "intro": "Some things always happen. Some never happen. Most are in between. Learn the words and the numbers for chance.",
+      "description": "Learn probability words (impossible, unlikely, equally likely, likely, certain) and the 0 to 1 scale. Interactive for Grade 5.",
+      "teaches": "Describe how likely an event is with words and with the numbers 0 to 1.",
+      "learn_heading": "From never to always",
+      "learn": [
+        {
+          "title": "Probability is how likely something is",
+          "body": "We can say “unlikely” or “likely”. We can also use a number from 0 to 1.",
+          "visual": "<ol aria-label=\"Likelihood scale\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">0</b>Impossible</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">Close to 0</b>Unlikely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1/2</b>Equally likely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">Close to 1</b>Likely</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Certain</li></ol>"
+        },
+        {
+          "title": "Count the outcomes",
+          "body": "An outcome is one thing that can happen. A die has 6 outcomes: 1, 2, 3, 4, 5 and 6."
+        },
+        {
+          "title": "Compare favourable outcomes to all outcomes",
+          "body": "Favourable means the outcomes you want. Probability is favourable outcomes ÷ all outcomes. Rolling a 5 on a die is 1/6.",
+          "visual": "<div role=\"img\" aria-label=\"Probability of a 5\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">1/6</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">one favourable outcome out of 6 possible outcomes</div></div>"
+        },
+        {
+          "title": "Likely is not the same as sure",
+          "body": "Even a likely event can fail. Even an unlikely event can happen. Only 0 and 1 are for sure.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Likely",
+              "items": [
+                "More than half a chance",
+                "It still might not happen"
+              ]
+            },
+            "right": {
+              "title": "Certain",
+              "items": [
+                "100%",
+                "It always happens"
+              ]
+            },
+            "arrow": "vs"
+          }
+        }
       ],
-      "hint": "6 + 2.",
-      "explain": "8."
-     },
-     {
-      "q": "What is the probability that Team A wins? Write a fraction.",
-      "answers": [
-       "6/8",
-       "3/4"
+      "vocab": [
+        [
+          "Probability",
+          "How likely an event is, from 0 to 1."
+        ],
+        [
+          "Outcome",
+          "One thing that can happen."
+        ],
+        [
+          "Event",
+          "An outcome or group of outcomes you are looking at."
+        ],
+        [
+          "Favourable outcome",
+          "An outcome that you are hoping for."
+        ],
+        [
+          "Impossible",
+          "Cannot happen. Probability 0."
+        ],
+        [
+          "Certain",
+          "Must happen. Probability 1."
+        ]
       ],
-      "hint": "A ÷ total.",
-      "explain": "6/8 = 3/4."
-     },
-     {
-      "q": "What is the probability that Team B wins?",
-      "answers": [
-       "2/8",
-       "1/4"
+      "quick_check": [
+        {
+          "q": "A bag has only blue marbles. How likely is it to pick a blue one?",
+          "choices": [
+            "Certain",
+            "Likely",
+            "Impossible"
+          ],
+          "answer": 0,
+          "explain": "All marbles are blue, so blue must happen.",
+          "feedback": [
+            "",
+            "Likely means probably, but here it is for sure.",
+            "Blue is the only colour, so it can happen."
+          ]
+        }
       ],
-      "hint": "B ÷ total.",
-      "explain": "2/8 = 1/4."
-     },
-     {
-      "q": "Is a B win an upset?",
-      "answers": [
-       "yes"
+      "explore": {
+        "heading": "How likely is it?",
+        "text": "Sort each event on the likelihood scale. The lab tells you why.",
+        "type": "interactive",
+        "name": "likelihood-lab",
+        "title": "Likelihood lab",
+        "height": 600,
+        "description": "Nine events from certain to impossible."
+      },
+      "examples": [
+        {
+          "title": "A die: roll a number less than 3",
+          "steps": [
+            "All outcomes: 1, 2, 3, 4, 5, 6. That is 6.",
+            "Favourable: 1 and 2. That is 2.",
+            "Probability = 2/6, or 1/3. That is unlikely, but not rare."
+          ]
+        },
+        {
+          "title": "A bag: 4 red, 1 blue",
+          "steps": [
+            "5 marbles in all.",
+            "Red: 4/5. Blue: 1/5.",
+            "Red is likely. Blue is unlikely."
+          ]
+        }
       ],
-      "hint": "B is weaker.",
-      "explain": "Yes, it is an upset, and it is unlikely but not impossible."
-     }
-    ]
-   },
-   "practice": [
-    {
-     "q": "Teams have strength 5 and 5. What is each team’s win chance?",
-     "choices": [
-      "1/2",
-      "1/5",
-      "5/2"
-     ],
-     "answer": 0,
-     "explain": "Equal strength: 5 ÷ 10 = 1/2 each.",
-     "feedback": [
-      "",
-      "There are two teams, not five.",
-      "A chance cannot be more than 1."
-     ]
+      "misconception": {
+        "claim": "“If something is unlikely, it will not happen.”",
+        "why": "Unlikely means a small chance, not zero. People do win lotteries. Only impossible events never happen."
+      },
+      "guided": {
+        "problem": "A spinner has 8 equal parts. 3 are green, 4 are blue and 1 is red.",
+        "steps": [
+          {
+            "q": "How many outcomes are there in all?",
+            "answers": [
+              "8"
+            ],
+            "hint": "Count all the parts.",
+            "explain": "8 equal parts."
+          },
+          {
+            "q": "How many parts are blue?",
+            "answers": [
+              "4"
+            ],
+            "hint": "Count the blue parts.",
+            "explain": "4 blue parts."
+          },
+          {
+            "q": "What is the probability of blue? Write a fraction.",
+            "answers": [
+              "4/8",
+              "1/2"
+            ],
+            "hint": "Favourable ÷ all.",
+            "explain": "4/8, which is the same as 1/2."
+          },
+          {
+            "q": "Is landing on red likely, unlikely or equally likely?",
+            "answers": [
+              "unlikely"
+            ],
+            "hint": "1 out of 8 is small.",
+            "explain": "1/8 is unlikely."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "A die is rolled. What is the chance of a 7?",
+          "choices": [
+            "0",
+            "1/6",
+            "1"
+          ],
+          "answer": 0,
+          "explain": "No face shows 7, so it is impossible.",
+          "feedback": [
+            "",
+            "That is for one number that is on a die.",
+            "It cannot happen."
+          ]
+        },
+        {
+          "q": "A coin is flipped. What is the probability of heads?",
+          "choices": [
+            "1/2",
+            "1",
+            "2"
+          ],
+          "answer": 0,
+          "explain": "1 favourable outcome out of 2.",
+          "feedback": [
+            "",
+            "Tails is possible too.",
+            "Probability is never more than 1."
+          ]
+        },
+        {
+          "q": "A bag has 3 red and 7 blue marbles. P(red) = ?",
+          "choices": [
+            "3/10",
+            "3/7",
+            "7/10"
+          ],
+          "answer": 0,
+          "explain": "3 red out of 10 in all.",
+          "feedback": [
+            "",
+            "Divide by all marbles, not just blue.",
+            "That is the chance of blue."
+          ]
+        },
+        {
+          "q": "Which number cannot be a probability?",
+          "choices": [
+            "3/2",
+            "0",
+            "1"
+          ],
+          "answer": 0,
+          "explain": "Probability is between 0 and 1.",
+          "feedback": [
+            "",
+            "0 means impossible.",
+            "1 means certain."
+          ]
+        },
+        {
+          "q": "A spinner has 5 equal parts, 1 is yellow. Landing on NOT yellow is…",
+          "choices": [
+            "Likely",
+            "Unlikely",
+            "Impossible"
+          ],
+          "answer": 0,
+          "explain": "4/5 is close to 1.",
+          "feedback": [
+            "",
+            "1/5 is the chance of yellow.",
+            "Four parts are not yellow."
+          ]
+        },
+        {
+          "q": "Think harder: the weather app says 90% chance of rain, and it stays dry. Was the app wrong?",
+          "choices": [
+            "No. A 10% chance still happens",
+            "Yes. 90% means certain",
+            "Yes. It should say 100%"
+          ],
+          "answer": 0,
+          "explain": "Likely events can fail.",
+          "feedback": [
+            "",
+            "Only 100% is certain.",
+            "Forecasts use chances because nobody can be sure."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Weather forecasts, game spinners and medical tests all use probability. A 30% chance of rain means rain on about 3 out of 10 days like this one.",
+        "think": "Is “50% chance of rain” good news for a picnic? Why or why not?"
+      },
+      "activities": [
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Probability intro notes",
+          "url": "/ewExternalFiles/1%20-%20Probability%20Intro.pdf",
+          "desc": "Mr. Polsky’s probability notes."
+        }
+      ],
+      "challenge": {
+        "title": "Chance in my day",
+        "text": "List 6 events from your day. Place each on the likelihood scale. Explain your choice for one."
+      },
+      "grownups": "This lesson introduces probability words and the 0 to 1 scale. Ask: “Tell me one thing that is certain and one that is impossible.”",
+      "big_picture": {
+        "hook": "A forecast says there is a 70% chance of rain. What does 70% mean?",
+        "question": "How do we measure how likely something is?",
+        "outcome": "Describe probability from impossible to certain, and compare outcomes.",
+        "know": [
+          "A fraction can describe part of a whole.",
+          "An outcome is one possible result."
+        ],
+        "fits": "Lesson 1 of 5. Start with the language of chance."
+      },
+      "builds": "How likely is it?",
+      "dig_deeper": [
+        {
+          "title": "The scale",
+          "text": "Probability goes from 0 (impossible) to 1 (certain). You can write it as a fraction, decimal or percent."
+        },
+        {
+          "title": "Everyday odds",
+          "text": "Name something impossible, unlikely, likely and certain from your day."
+        }
+      ]
     },
     {
-     "q": "An 8-team bracket. How many games in all?",
-     "choices": [
-      "7",
-      "8",
-      "4"
-     ],
-     "answer": 0,
-     "explain": "4 + 2 + 1.",
-     "feedback": [
-      "",
-      "One game per round of teams removed: 7.",
-      "That is only round 1."
-     ]
+      "slug": "theoretical-probability",
+      "path": "math/data-probability/theoretical-probability.html",
+      "card": "assets/units/data-probability/cards/theoretical-probability.svg",
+      "title": "Theoretical Probability",
+      "seo_title": "Theoretical Probability for Grade 5: Equally Likely Outcomes",
+      "intro": "Work out chance before you try anything. Count equally likely outcomes and write a fraction.",
+      "description": "Learn theoretical probability with dice, coins, spinners and marbles, using fractions. Interactive chance lab for Grade 5.",
+      "teaches": "Find theoretical probability as a fraction for equally likely outcomes.",
+      "learn_heading": "Predict first, with math",
+      "learn": [
+        {
+          "title": "Theoretical means what should happen",
+          "body": "You do not need to roll anything. Count the outcomes and write a fraction.",
+          "viz": {
+            "type": "prompt",
+            "title": "What should happen?",
+            "text": "Think about a fair coin. How many outcomes? How many are heads? What is the chance of heads?"
+          }
+        },
+        {
+          "title": "The recipe",
+          "body": "P(event) = number of favourable outcomes ÷ number of possible outcomes. This works when each outcome is equally likely.",
+          "visual": "<ol aria-label=\"Recipe\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">1</b>Count all outcomes</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">2</b>Count the favourable ones</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">3</b>Write favourable over all</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0f766e;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0f766e\">4</b>Simplify</li></ol>"
+        },
+        {
+          "title": "Two dice make 36 outcomes",
+          "body": "Each die has 6 sides, so 6 × 6 = 36. A sum of 7 has 6 ways: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. A sum of 2 has only 1 way: 1+1.",
+          "visual": "<ul aria-label=\"Ways to make a sum\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 2</b><span style=\"color:var(--muted,#536481)\">1 way: 1/36</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 7</b><span style=\"color:var(--muted,#536481)\">6 ways: 6/36 = 1/6</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #7c3aed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Sum 12</b><span style=\"color:var(--muted,#536481)\">1 way: 1/36</span></li></ul>"
+        },
+        {
+          "title": "Equally likely matters",
+          "body": "A spinner with one big part and one small part is not equally likely. Count the parts only when they are the same size.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Fair spinner",
+              "items": [
+                "4 equal sections",
+                "P(red) = 1/4"
+              ]
+            },
+            "right": {
+              "title": "Unfair spinner",
+              "items": [
+                "Red takes half",
+                "P(red) = 1/2, not 1/4"
+              ]
+            },
+            "arrow": "vs"
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Theoretical probability",
+          "The chance worked out by math, not by trying."
+        ],
+        [
+          "Equally likely",
+          "Each outcome has the same chance."
+        ],
+        [
+          "Sample space",
+          "The list of every possible outcome."
+        ],
+        [
+          "Fair",
+          "No outcome is favoured."
+        ],
+        [
+          "Fraction",
+          "A number that names parts of a whole."
+        ],
+        [
+          "Simplify",
+          "Write a fraction with smaller numbers."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "A fair die is rolled. P(even number) = ?",
+          "choices": [
+            "3/6 or 1/2",
+            "1/6",
+            "2/6"
+          ],
+          "answer": 0,
+          "explain": "2, 4 and 6 are even: 3 out of 6.",
+          "feedback": [
+            "",
+            "That is just one number.",
+            "There are 3 even numbers."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Predict, then test",
+        "text": "Set up a marble bag or roll two dice. Work out the chances first. Then run the test.",
+        "type": "interactive",
+        "name": "chance-lab",
+        "title": "Chance lab",
+        "height": 600,
+        "description": "Grey bars are the math. Coloured bars are the trials."
+      },
+      "examples": [
+        {
+          "title": "Marbles: 3 red, 2 blue, 1 green",
+          "steps": [
+            "6 marbles in all.",
+            "P(red) = 3/6 = 1/2.",
+            "P(blue) = 2/6 = 1/3.",
+            "P(green) = 1/6.",
+            "Check: 3/6 + 2/6 + 1/6 = 1. The chances add to 1."
+          ]
+        },
+        {
+          "title": "Two dice: P(sum is 8)",
+          "steps": [
+            "There are 36 outcomes.",
+            "8 can be 2+6, 3+5, 4+4, 5+3, 6+2: 5 ways.",
+            "P(sum 8) = 5/36."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“With two dice, every sum from 2 to 12 is equally likely.”",
+        "why": "The sums are not equal. 7 can be made 6 ways but 2 only 1 way. The 36 dice pairs are equally likely, not the sums."
+      },
+      "guided": {
+        "problem": "A spinner has 10 equal parts: 4 red, 3 blue, 2 yellow and 1 green.",
+        "steps": [
+          {
+            "q": "How many outcomes are there?",
+            "answers": [
+              "10"
+            ],
+            "hint": "Count all parts.",
+            "explain": "10."
+          },
+          {
+            "q": "What is P(red)? Write a fraction.",
+            "answers": [
+              "4/10",
+              "2/5"
+            ],
+            "hint": "Red over all.",
+            "explain": "4/10 = 2/5."
+          },
+          {
+            "q": "What is P(not red)?",
+            "answers": [
+              "6/10",
+              "3/5"
+            ],
+            "hint": "1 − 4/10.",
+            "explain": "6/10 = 3/5."
+          },
+          {
+            "q": "What is P(blue or yellow)?",
+            "answers": [
+              "5/10",
+              "1/2"
+            ],
+            "hint": "3 + 2 = 5 favourable.",
+            "explain": "5/10 = 1/2."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "A bag has 2 red, 3 blue, 5 green marbles. P(green) = ?",
+          "choices": [
+            "5/10 = 1/2",
+            "5/3",
+            "3/10"
+          ],
+          "answer": 0,
+          "explain": "5 out of 10.",
+          "feedback": [
+            "",
+            "Divide by all, not by one colour.",
+            "That is the chance of blue."
+          ]
+        },
+        {
+          "q": "A fair die. P(number greater than 4) = ?",
+          "choices": [
+            "2/6 = 1/3",
+            "4/6",
+            "1/6"
+          ],
+          "answer": 0,
+          "explain": "5 and 6: 2 outcomes.",
+          "feedback": [
+            "",
+            "That is the chance of 4 or less.",
+            "Both 5 and 6 count."
+          ]
+        },
+        {
+          "q": "Two dice. How many outcomes in all?",
+          "choices": [
+            "36",
+            "12",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "6 × 6.",
+          "feedback": [
+            "",
+            "12 is 6 + 6.",
+            "Each die has 6, but together there are more."
+          ]
+        },
+        {
+          "q": "Two dice. P(sum of 7) = ?",
+          "choices": [
+            "6/36 = 1/6",
+            "1/11",
+            "7/36"
+          ],
+          "answer": 0,
+          "explain": "Six pairs make 7.",
+          "feedback": [
+            "",
+            "The 11 sums are not equally likely.",
+            "Count the pairs, do not use the sum itself."
+          ]
+        },
+        {
+          "q": "A spinner has parts of unequal size. Can you use favourable ÷ all parts?",
+          "choices": [
+            "No. Parts must be equal",
+            "Yes, always",
+            "Only for red"
+          ],
+          "answer": 0,
+          "explain": "Outcomes must be equally likely.",
+          "feedback": [
+            "",
+            "A big part is more likely.",
+            "Colour does not matter."
+          ]
+        },
+        {
+          "q": "Think harder: P(red) = 3/10. What is P(not red)?",
+          "choices": [
+            "7/10",
+            "3/7",
+            "10/3"
+          ],
+          "answer": 0,
+          "explain": "The chances add to 1. 10/10 − 3/10 = 7/10.",
+          "feedback": [
+            "",
+            "Use the whole bag as the bottom number.",
+            "Probability is never more than 1."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Game designers use theoretical probability to make spinners and card games fair. Board games with two dice are exciting because 7 is the most common sum.",
+        "think": "If you design a game with two dice, which sums would you give the biggest prizes? Why?"
+      },
+      "activities": [
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Theoretical probability notes",
+          "url": "/ewExternalFiles/2%20Theoretical%20Probability.pdf",
+          "desc": "Mr. Polsky’s notes."
+        }
+      ],
+      "challenge": {
+        "title": "Fair or unfair game?",
+        "text": "Invent a two-dice game where Player A wins on sums 2 to 6 and Player B wins on sums 8 to 12. Who has the better chance? Show with fractions."
+      },
+      "grownups": "Theoretical probability is the math chance. Ask your child to predict a die roll chance before testing.",
+      "big_picture": {
+        "hook": "Roll a die. What should happen, if it is fair? Math can tell you before you roll.",
+        "question": "How can we calculate chance without trying it?",
+        "outcome": "Find the theoretical probability of simple events.",
+        "know": [
+          "Probability is favourable outcomes out of all outcomes.",
+          "Equally likely means each outcome has the same chance."
+        ],
+        "fits": "Lesson 2 of 5. You can describe chance. Now calculate it."
+      },
+      "builds": "Theoretical probability",
+      "dig_deeper": [
+        {
+          "title": "Dice in history",
+          "text": "People used dice-like bones thousands of years ago. The math of probability began in 1654, with letters between Pascal and Fermat about a gambling puzzle."
+        },
+        {
+          "title": "Two-dice challenge",
+          "text": "List all 36 outcomes for two dice. How many make a sum of 7?"
+        }
+      ]
     },
     {
-     "q": "A team has a 3/4 chance to win each of 2 games. Chance to win both?",
-     "choices": [
-      "9/16",
-      "3/4",
-      "6/4"
-     ],
-     "answer": 0,
-     "explain": "3/4 × 3/4.",
-     "feedback": [
-      "",
-      "That is for one game.",
-      "A probability cannot be more than 1."
-     ]
+      "slug": "experimental-probability",
+      "path": "math/data-probability/experimental-probability.html",
+      "card": "assets/units/data-probability/cards/experimental-probability.svg",
+      "title": "Experimental Probability",
+      "seo_title": "Experimental Probability for Grade 5: Run a Trial and Compare",
+      "intro": "Try it and count. See how real results compare with the math, and why more trials give better answers.",
+      "description": "Learn experimental probability from trials of dice, coins and spinners. Compare it with theoretical probability. Grade 5.",
+      "teaches": "Find experimental probability from trials and compare it with theoretical probability.",
+      "learn_heading": "Try it, count it, compare it",
+      "learn": [
+        {
+          "title": "Experimental means what really happened",
+          "body": "Do the trial many times. Count how often your event happens. Experimental probability = times it happened ÷ total trials.",
+          "visual": "<div role=\"img\" aria-label=\"Experimental probability\" style=\"display:flex;align-items:center;gap:1rem;padding:.4rem 0\"><div style=\"font:800 clamp(2rem,9vw,3.2rem)/1 Manrope,sans-serif;color:#0f766e\">18/60</div><div style=\"font-size:.95rem;line-height:1.35;color:var(--muted,#536481)\">heads came up 18 times out of 60 flips: 18/60 = 3/10</div></div>"
+        },
+        {
+          "title": "Use a tally chart",
+          "body": "A tally chart keeps count. Group the marks in fives so it is easy to read.",
+          "viz": {
+            "type": "prompt",
+            "title": "Tally it",
+            "text": "Make a tally chart while you flip. Count after every 10 flips."
+          }
+        },
+        {
+          "title": "Results are close, not exact",
+          "body": "Flip a coin 10 times and you might get 7 heads. That is normal. The theory says 5, but real results wobble.",
+          "viz": {
+            "type": "prompt",
+            "title": "Pool the class",
+            "text": "Flip a coin 20 times. Then add everyone's results. Does the pooled result get closer to 1/2?"
+          }
+        },
+        {
+          "title": "More trials, better match",
+          "body": "After 1000 trials, the result is usually very close to the theory. This is why casinos always win in the long run."
+        }
+      ],
+      "vocab": [
+        [
+          "Experimental probability",
+          "The chance found by doing trials."
+        ],
+        [
+          "Trial",
+          "One try of an experiment."
+        ],
+        [
+          "Tally chart",
+          "A chart that counts with marks."
+        ],
+        [
+          "Frequency",
+          "How many times something happened."
+        ],
+        [
+          "Prediction",
+          "What you think will happen."
+        ],
+        [
+          "Compare",
+          "Say how two things are the same or different."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "You spin 40 times and get red 12 times. What is the experimental probability of red?",
+          "choices": [
+            "12/40 = 3/10",
+            "12/28",
+            "40/12"
+          ],
+          "answer": 0,
+          "explain": "Times it happened over total trials.",
+          "feedback": [
+            "",
+            "Divide by all trials, not the others.",
+            "The event count goes on top."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Run the experiment",
+        "text": "Draw 10, then 100, then 1000 times. Watch how the real bars move toward the math bars.",
+        "type": "interactive",
+        "name": "chance-lab",
+        "title": "Chance lab",
+        "height": 600,
+        "description": "Same lab. Now focus on how the results change with more trials."
+      },
+      "examples": [
+        {
+          "title": "60 coin flips: 33 heads",
+          "steps": [
+            "Experimental P(heads) = 33/60 = 11/20.",
+            "Theoretical P(heads) = 1/2 = 30/60.",
+            "They are close but not the same. 60 is not many trials."
+          ]
+        },
+        {
+          "title": "Predict from the experiment",
+          "steps": [
+            "A spinner landed on blue 7 times in 50 spins.",
+            "Experimental P(blue) = 7/50.",
+            "In 500 spins, expect about 70 blues."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“If I flip heads 5 times in a row, tails is due next.”",
+        "why": "The coin has no memory. Each flip is a fresh 1/2 chance. Over many flips things even out, but one flip is never “due”."
+      },
+      "guided": {
+        "problem": "In 20 rolls of a die, the number 6 came up 5 times.",
+        "steps": [
+          {
+            "q": "What is the experimental probability of rolling a 6?",
+            "answers": [
+              "5/20",
+              "1/4"
+            ],
+            "hint": "Times it happened ÷ trials.",
+            "explain": "5/20 = 1/4."
+          },
+          {
+            "q": "What is the theoretical probability?",
+            "answers": [
+              "1/6"
+            ],
+            "hint": "One face out of six.",
+            "explain": "1/6."
+          },
+          {
+            "q": "Which is bigger, 1/4 or 1/6?",
+            "answers": [
+              "1/4"
+            ],
+            "hint": "Compare the sizes: 1/4 is larger.",
+            "explain": "1/4 is bigger."
+          },
+          {
+            "q": "Would 200 rolls match 1/6 better?",
+            "answers": [
+              "yes"
+            ],
+            "hint": "More trials, closer to theory.",
+            "explain": "Yes."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "A coin lands heads 14 times in 20 flips. Experimental P(heads) = ?",
+          "choices": [
+            "14/20 = 7/10",
+            "1/2",
+            "14/6"
+          ],
+          "answer": 0,
+          "explain": "Heads over trials.",
+          "feedback": [
+            "",
+            "That is the theory, not the experiment.",
+            "Divide by trials, not by 6."
+          ]
+        },
+        {
+          "q": "Which gives the best estimate of a spinner’s chances?",
+          "choices": [
+            "100 spins",
+            "5 spins",
+            "1 spin"
+          ],
+          "answer": 0,
+          "explain": "More trials is better.",
+          "feedback": [
+            "",
+            "Too few to be reliable.",
+            "Way too few."
+          ]
+        },
+        {
+          "q": "A die landed on 3 four times in 24 rolls. Experimental P(3) = ?",
+          "choices": [
+            "4/24 = 1/6",
+            "3/24",
+            "4/6"
+          ],
+          "answer": 0,
+          "explain": "Times / trials.",
+          "feedback": [
+            "",
+            "You used the number rolled, not how often.",
+            "The bottom number is the number of rolls."
+          ]
+        },
+        {
+          "q": "You expect 1/4 of 200 spins to be green. About how many?",
+          "choices": [
+            "50",
+            "25",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "1/4 of 200 = 200 ÷ 4.",
+          "feedback": [
+            "",
+            "That is 1/8.",
+            "You inverted the fraction."
+          ]
+        },
+        {
+          "q": "A coin showed tails 4 times in a row. P(tails on the 5th flip) = ?",
+          "choices": [
+            "1/2",
+            "1/32",
+            "0"
+          ],
+          "answer": 0,
+          "explain": "Each flip is independent.",
+          "feedback": [
+            "",
+            "That is the chance of 5 tails in a row from the start.",
+            "Tails can still happen."
+          ]
+        },
+        {
+          "q": "Think harder: why do the real bars not exactly match the math bars?",
+          "choices": [
+            "Chance has random variation",
+            "The coin is broken",
+            "The math is wrong"
+          ],
+          "answer": 0,
+          "explain": "Random results bounce around the theory.",
+          "feedback": [
+            "",
+            "A fair die also does this.",
+            "The math says what happens in the long run."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Scientists run experiments many times because one result might be luck. Hockey stats, like save percentage, are experimental probabilities from many shots.",
+        "think": "A goalie saves 9 of 10 shots in one game. Is she a 90% goalie? What would you want to know?"
+      },
+      "activities": [
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Experimental probability notes",
+          "url": "/ewExternalFiles/2%20Experimental%20Probability.pdf",
+          "desc": "Mr. Polsky’s notes."
+        }
+      ],
+      "challenge": {
+        "title": "My own experiment",
+        "text": "Make a spinner or use a paper bag with coloured paper. Predict first. Do 50 trials. Make a tally chart and compare to theory."
+      },
+      "grownups": "Experimental probability comes from real trials. Try flipping a coin 50 times together and compare to 25.",
+      "big_picture": {
+        "hook": "Theory says heads is 1/2. But if you flip a coin 10 times, do you always get 5 heads?",
+        "question": "What happens when we really try it?",
+        "outcome": "Run experiments, record results and compare them with theory.",
+        "know": [
+          "Theoretical probability tells what should happen.",
+          "A tally chart records results."
+        ],
+        "fits": "Lesson 3 of 5. Now test the theory."
+      },
+      "builds": "Experimental probability",
+      "dig_deeper": [
+        {
+          "title": "The law of large numbers",
+          "text": "The more times you repeat an experiment, the closer the results usually get to theory. Mathematicians call this the law of large numbers."
+        },
+        {
+          "title": "Simulate it",
+          "text": "Use a spinner or coin to simulate something, and run it 50 times."
+        }
+      ]
     },
     {
-     "q": "Why simulate 1000 tournaments?",
-     "choices": [
-      "One tournament can be a fluke",
-      "To waste time",
-      "So the weakest team wins"
-     ],
-     "answer": 0,
-     "explain": "More trials show the true chances.",
-     "feedback": [
-      "",
-      "It shows how chance works.",
-      "It does not change the chances."
-     ]
+      "slug": "graphs-and-data",
+      "path": "math/data-probability/graphs-and-data.html",
+      "card": "assets/units/data-probability/cards/graphs-and-data.svg",
+      "title": "Graphs and Data",
+      "seo_title": "Reading and Making Graphs: Bar, Line and Double Bar Graphs (Grade 5)",
+      "intro": "Graphs turn numbers into pictures. Learn the parts of a graph, how to pick the right one, and how to read what it says.",
+      "description": "Learn the parts of a graph and how to choose bar graphs, line graphs and double bar graphs for Grade 5 data.",
+      "teaches": "Choose and read graphs, and describe the data.",
+      "learn_heading": "Pick the picture that tells the story",
+      "learn": [
+        {
+          "title": "Every graph has parts",
+          "body": "A title, two labelled axes, a scale, and the data. Without labels, a graph is just shapes.",
+          "visual": "<ul aria-label=\"Parts of a graph\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:.5rem;padding:0;margin:0;font-size:.9rem;line-height:1.35\"><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Title</b><span style=\"color:var(--muted,#536481)\">Says what it shows</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Axes</b><span style=\"color:var(--muted,#536481)\">Each is labelled</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Scale</b><span style=\"color:var(--muted,#536481)\">Even steps</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Data</b><span style=\"color:var(--muted,#536481)\">Bars, dots or lines</span></li><li style=\"list-style:none;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line,#e3eaf4);border-top:5px solid #1464ed;background:var(--paper,#fff)\"><b style=\"display:block;margin-bottom:.15rem\">Key</b><span style=\"color:var(--muted,#536481)\">Tells colours apart</span></li></ul>"
+        },
+        {
+          "title": "Bar graphs compare groups",
+          "body": "Use a bar graph for categories, like favourite sports. A double bar graph compares two groups side by side.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Bar graph",
+              "items": [
+                "Compares groups",
+                "Example: favourite fruit"
+              ]
+            },
+            "right": {
+              "title": "Line graph",
+              "items": [
+                "Shows change over time",
+                "Example: temperature each hour"
+              ]
+            },
+            "arrow": "vs"
+          }
+        },
+        {
+          "title": "Line graphs show change over time",
+          "body": "Use a line graph for things that change, like temperature or plant height. The slope shows how fast it changes."
+        },
+        {
+          "title": "Tell the story of the data",
+          "body": "Say what is biggest, what is smallest, what changed, and one thing you wonder.",
+          "viz": {
+            "type": "prompt",
+            "title": "Tell the story",
+            "text": "Write one sentence that says what the graph shows and one that says why you think so."
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Data",
+          "Facts or numbers you collect."
+        ],
+        [
+          "Axis",
+          "A line on a graph with labels."
+        ],
+        [
+          "Scale",
+          "The numbers on an axis, in even steps."
+        ],
+        [
+          "Bar graph",
+          "A graph that uses bars to compare groups."
+        ],
+        [
+          "Line graph",
+          "A graph that shows change over time."
+        ],
+        [
+          "Trend",
+          "The direction the data is going."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "Which graph is best to show how a plant grows over 10 days?",
+          "choices": [
+            "Line graph",
+            "Bar graph of colours",
+            "Pictograph"
+          ],
+          "answer": 0,
+          "explain": "Change over time is a line graph.",
+          "feedback": [
+            "",
+            "Bar graphs compare categories.",
+            "A pictograph does not show gradual change well."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Graph lab",
+        "text": "Choose the best graph for the data. Then say what the graph tells you.",
+        "type": "interactive",
+        "name": "graph-lab",
+        "title": "Graph lab",
+        "height": 580,
+        "description": "Three data sets: pick, make and read."
+      },
+      "examples": [
+        {
+          "title": "Reading a line graph",
+          "steps": [
+            "Title: Plant height. x-axis: days. y-axis: cm.",
+            "The line goes up steadily from day 1 to day 6.",
+            "It is flat from day 7 to day 9. Growth paused."
+          ]
+        },
+        {
+          "title": "Reading a double bar graph",
+          "steps": [
+            "Boys and girls both choose pizza most.",
+            "Girls choose salad more than boys.",
+            "Total votes for tacos are 8 + 6 = 14."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“A graph with a skipped scale is still fair.”",
+        "why": "If the scale starts at 50 instead of 0, small differences look huge. Always read the scale first."
+      },
+      "guided": {
+        "problem": "A class votes on a favourite lunch: pizza 12, tacos 8, soup 4, wraps 6.",
+        "steps": [
+          {
+            "q": "Which graph is best: bar or line?",
+            "answers": [
+              "bar"
+            ],
+            "hint": "These are categories.",
+            "explain": "Bar graph: lunches are categories."
+          },
+          {
+            "q": "Which bar is tallest?",
+            "answers": [
+              "pizza"
+            ],
+            "hint": "Largest number.",
+            "explain": "Pizza, 12."
+          },
+          {
+            "q": "How many students voted in all?",
+            "answers": [
+              "30"
+            ],
+            "hint": "12 + 8 + 4 + 6.",
+            "explain": "30."
+          },
+          {
+            "q": "How many more voted pizza than soup?",
+            "answers": [
+              "8"
+            ],
+            "hint": "12 − 4.",
+            "explain": "8."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "Which shows change over time best?",
+          "choices": [
+            "Line graph",
+            "Bar graph",
+            "Tally chart"
+          ],
+          "answer": 0,
+          "explain": "The line joins points over time.",
+          "feedback": [
+            "",
+            "Bars compare groups.",
+            "A tally counts but does not show change."
+          ]
+        },
+        {
+          "q": "What does a graph title tell you?",
+          "choices": [
+            "What the graph is about",
+            "The biggest bar",
+            "The scale"
+          ],
+          "answer": 0,
+          "explain": "It names the topic.",
+          "feedback": [
+            "",
+            "You read bars from the bars.",
+            "The scale is on an axis."
+          ]
+        },
+        {
+          "q": "The scale goes 0, 5, 10, 15. A bar reaches halfway between 10 and 15. What is it?",
+          "choices": [
+            "12 or 13 (about 12.5)",
+            "10",
+            "15"
+          ],
+          "answer": 0,
+          "explain": "Halfway between 10 and 15.",
+          "feedback": [
+            "",
+            "It is above 10.",
+            "It is below 15."
+          ]
+        },
+        {
+          "q": "A double bar graph is useful for…",
+          "choices": [
+            "Comparing two groups",
+            "Showing change over a year",
+            "Showing one number"
+          ],
+          "answer": 0,
+          "explain": "Two bars per category.",
+          "feedback": [
+            "",
+            "A line graph does that.",
+            "You would not need a graph."
+          ]
+        },
+        {
+          "q": "Daily high temperatures for a month. Best graph?",
+          "choices": [
+            "Line graph",
+            "Pictograph",
+            "Bar graph of 30 colours"
+          ],
+          "answer": 0,
+          "explain": "It changes over time.",
+          "feedback": [
+            "",
+            "A pictograph is for counts of categories.",
+            "The categories are days, so a line is clearer."
+          ]
+        },
+        {
+          "q": "Think harder: why must axes be labelled?",
+          "choices": [
+            "So readers know what the numbers measure",
+            "To make the graph colourful",
+            "It is a rule with no reason"
+          ],
+          "answer": 0,
+          "explain": "Without labels you cannot tell what is measured.",
+          "feedback": [
+            "",
+            "Colour is for the key.",
+            "Labels are the reason a graph can be read."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "News, sports sites and doctors use graphs every day. Weather apps use line graphs for temperature, and bar graphs for rainfall.",
+        "think": "Find a graph in a news story. What is the title? What are the axes? Is anything missing?"
+      },
+      "activities": [
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Parts of a graph to label",
+          "url": "/News/ewExternalFiles/Parts%20of%20a%20Graph%20to%20Label.pdf",
+          "desc": "Label the parts of a graph."
+        }
+      ],
+      "challenge": {
+        "title": "Class survey",
+        "text": "Ask 20 people a question with 4 choices. Make a bar graph. Write 3 things the graph tells you."
+      },
+      "grownups": "This lesson is about reading and making graphs. Ask your child to find one graph at home or in the news and explain it.",
+      "big_picture": {
+        "hook": "Every news site, sports app and science report uses graphs. Can you read them?",
+        "question": "How do graphs help us see and share data?",
+        "outcome": "Read, make and explain bar graphs, line graphs and other displays.",
+        "know": [
+          "Data is information collected to answer a question.",
+          "Fractions and decimals can describe parts of data."
+        ],
+        "fits": "Lesson 4 of 5. You now know chance. Now read the data."
+      },
+      "builds": "Graphs and data",
+      "dig_deeper": [
+        {
+          "title": "Florence Nightingale",
+          "text": "Florence Nightingale used a colourful chart to show that more soldiers died from disease than from battle wounds in the Crimean War."
+        },
+        {
+          "title": "Make a survey",
+          "text": "Ask ten classmates a question. Make a bar graph of their answers."
+        }
+      ]
     },
     {
-     "q": "Team stats show 80 points in 4 games. Average points per game?",
-     "choices": [
-      "20",
-      "80",
-      "4"
-     ],
-     "answer": 0,
-     "explain": "80 ÷ 4.",
-     "feedback": [
-      "",
-      "That is the total.",
-      "That is the number of games."
-     ]
-    },
-    {
-     "q": "Think harder: why do upsets make tournaments exciting?",
-     "choices": [
-      "A weaker team still has a real chance",
-      "Because the rules are unfair",
-      "Because strong teams are not good"
-     ],
-     "answer": 0,
-     "explain": "Probability is not certainty.",
-     "feedback": [
-      "",
-      "The rules treat everyone the same.",
-      "They are better, just not certain."
-     ]
+      "slug": "march-madness",
+      "path": "math-marchmadness.html",
+      "card": "assets/units/data-probability/cards/march-madness.svg",
+      "title": "March Madness Math",
+      "seo_title": "March Madness Math: Probability and Data with a Tournament (Grade 5)",
+      "intro": "Use real tournament data, probability and graphs to predict who will win and see how chance can surprise you.",
+      "description": "A Grade 5 math project using a sports tournament: team stats, probability, brackets and graphs. Mini tournament simulator.",
+      "teaches": "Use data and probability to predict and test results in a tournament.",
+      "learn_heading": "Math meets the tournament",
+      "learn": [
+        {
+          "title": "Brackets are made of games",
+          "body": "In a bracket, the winner moves on and the loser is out. A tournament with 8 teams has 3 rounds: 4 games, then 2, then 1.",
+          "visual": "<ol aria-label=\"Rounds\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Round 1</b>4 games, 8 teams</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Round 2</b>2 games, 4 teams</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #c2410c;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#c2410c\">Final</b>1 game, 2 teams</li></ol>"
+        },
+        {
+          "title": "Stats help you predict",
+          "body": "Points per game, wins and losses tell you about a team. Better stats give a team a better chance, not a sure win.",
+          "viz": {
+            "type": "prompt",
+            "title": "Use the stats",
+            "text": "Pick a stat you can compare: points per game or win rate. How could it help you predict?"
+          }
+        },
+        {
+          "title": "A game is a chance event",
+          "body": "If Team A is twice as strong as Team B, it has a 2/3 chance to win. B still wins 1 out of 3 games.",
+          "viz": {
+            "type": "compare",
+            "left": {
+              "title": "Not chance",
+              "items": [
+                "The better team always wins"
+              ]
+            },
+            "right": {
+              "title": "Chance",
+              "items": [
+                "Upsets happen",
+                "Math describes how often"
+              ]
+            },
+            "arrow": "vs"
+          }
+        },
+        {
+          "title": "Simulations ask “what if?” many times",
+          "body": "Play the tournament 1000 times and count who wins. This shows chance and surprises that one tournament hides.",
+          "viz": {
+            "type": "chain",
+            "heads": [
+              "Pick a tool",
+              "Run it many times",
+              "Count and compare"
+            ],
+            "items": [
+              "A coin or spinner",
+              "Simulate 50 games",
+              "What percent did each team win?"
+            ],
+            "label": "Simulation"
+          }
+        }
+      ],
+      "vocab": [
+        [
+          "Bracket",
+          "A chart that shows who plays who."
+        ],
+        [
+          "Round",
+          "One stage of a tournament."
+        ],
+        [
+          "Upset",
+          "When the weaker team wins."
+        ],
+        [
+          "Simulation",
+          "A model that repeats a chance event many times."
+        ],
+        [
+          "Statistics (stats)",
+          "Numbers about a team or player."
+        ],
+        [
+          "Prediction",
+          "What you think will happen."
+        ]
+      ],
+      "quick_check": [
+        {
+          "q": "A team has a 2/3 chance to win. What is the chance it loses?",
+          "choices": [
+            "1/3",
+            "2/3",
+            "3/2"
+          ],
+          "answer": 0,
+          "explain": "Win and lose chances add to 1.",
+          "feedback": [
+            "",
+            "That is the chance of winning.",
+            "A probability is never more than 1."
+          ]
+        }
+      ],
+      "explore": {
+        "heading": "Mini tournament",
+        "text": "Pick a champion. Play the 8-team tournament once, then 1000 times, and see how often each team wins.",
+        "type": "interactive",
+        "name": "bracket-lab",
+        "title": "Bracket lab",
+        "height": 600,
+        "description": "Teams have strengths. Win chance = strength ÷ both strengths added."
+      },
+      "examples": [
+        {
+          "title": "Falcons (9) v Foxes (3)",
+          "steps": [
+            "Falcons win chance = 9 ÷ (9 + 3) = 9/12 = 3/4.",
+            "Foxes win chance = 3/12 = 1/4.",
+            "The Foxes can still win. It will happen about 1 game in 4."
+          ]
+        },
+        {
+          "title": "Chance to win two games in a row",
+          "steps": [
+            "Win game 1 with 3/4.",
+            "Win game 2 with 2/3.",
+            "Both: 3/4 × 2/3 = 6/12 = 1/2. Each extra round lowers the chance."
+          ]
+        }
+      ],
+      "misconception": {
+        "claim": "“The strongest team always wins the tournament.”",
+        "why": "Even a 75% team loses 1 in 4 games. Winning three games in a row is much harder than winning one."
+      },
+      "guided": {
+        "problem": "Team A has strength 6 and Team B has strength 2.",
+        "steps": [
+          {
+            "q": "What is the total strength?",
+            "answers": [
+              "8"
+            ],
+            "hint": "6 + 2.",
+            "explain": "8."
+          },
+          {
+            "q": "What is the probability that Team A wins? Write a fraction.",
+            "answers": [
+              "6/8",
+              "3/4"
+            ],
+            "hint": "A ÷ total.",
+            "explain": "6/8 = 3/4."
+          },
+          {
+            "q": "What is the probability that Team B wins?",
+            "answers": [
+              "2/8",
+              "1/4"
+            ],
+            "hint": "B ÷ total.",
+            "explain": "2/8 = 1/4."
+          },
+          {
+            "q": "Is a B win an upset?",
+            "answers": [
+              "yes"
+            ],
+            "hint": "B is weaker.",
+            "explain": "Yes, it is an upset, and it is unlikely but not impossible."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "q": "Teams have strength 5 and 5. What is each team’s win chance?",
+          "choices": [
+            "1/2",
+            "1/5",
+            "5/2"
+          ],
+          "answer": 0,
+          "explain": "Equal strength: 5 ÷ 10 = 1/2 each.",
+          "feedback": [
+            "",
+            "There are two teams, not five.",
+            "A chance cannot be more than 1."
+          ]
+        },
+        {
+          "q": "An 8-team bracket. How many games in all?",
+          "choices": [
+            "7",
+            "8",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "4 + 2 + 1.",
+          "feedback": [
+            "",
+            "One game per round of teams removed: 7.",
+            "That is only round 1."
+          ]
+        },
+        {
+          "q": "A team has a 3/4 chance to win each of 2 games. Chance to win both?",
+          "choices": [
+            "9/16",
+            "3/4",
+            "6/4"
+          ],
+          "answer": 0,
+          "explain": "3/4 × 3/4.",
+          "feedback": [
+            "",
+            "That is for one game.",
+            "A probability cannot be more than 1."
+          ]
+        },
+        {
+          "q": "Why simulate 1000 tournaments?",
+          "choices": [
+            "One tournament can be a fluke",
+            "To waste time",
+            "So the weakest team wins"
+          ],
+          "answer": 0,
+          "explain": "More trials show the true chances.",
+          "feedback": [
+            "",
+            "It shows how chance works.",
+            "It does not change the chances."
+          ]
+        },
+        {
+          "q": "Team stats show 80 points in 4 games. Average points per game?",
+          "choices": [
+            "20",
+            "80",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "80 ÷ 4.",
+          "feedback": [
+            "",
+            "That is the total.",
+            "That is the number of games."
+          ]
+        },
+        {
+          "q": "Think harder: why do upsets make tournaments exciting?",
+          "choices": [
+            "A weaker team still has a real chance",
+            "Because the rules are unfair",
+            "Because strong teams are not good"
+          ],
+          "answer": 0,
+          "explain": "Probability is not certainty.",
+          "feedback": [
+            "",
+            "The rules treat everyone the same.",
+            "They are better, just not certain."
+          ]
+        }
+      ],
+      "connections": {
+        "real_world": "Sports analysts use probability models to predict games. In real tournaments, underdogs like a 16th seed have won before, so surprises are part of the math.",
+        "think": "How would you decide how strong a team is? What stats would you use?"
+      },
+      "activities": [
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "March Madness Part 1",
+          "url": "/ewExternalFiles/March%20Madness%20-%20Part%201.pdf",
+          "desc": "The project handout."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Team stats (2022)",
+          "url": "/ewExternalFiles/Team%20Stats.pdf",
+          "desc": "Team data."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Team stats (2023)",
+          "url": "/ewExternalFiles/Team%20Stats-1.pdf",
+          "desc": "Team data, newer year."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "The Elimination",
+          "url": "/ewExternalFiles/The%20Elimination.pdf",
+          "desc": "Project part: the elimination rounds."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "The Elimination (older copy)",
+          "url": "/ewExternalFiles/The%20Elimination-1.pdf",
+          "desc": "Another copy."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Take Your Chances",
+          "url": "/ewExternalFiles/Take%20Your%20Chances-1.pdf",
+          "desc": "Project part: probability."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "Take Your Chances (older copy)",
+          "url": "/ewExternalFiles/Take%20Your%20Chances.pdf",
+          "desc": "Older copy."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "2023 bracket",
+          "url": "/ewExternalFiles/2023%20Bracket.pdf",
+          "desc": "Blank bracket."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "2022 bracket",
+          "url": "/ewExternalFiles/2022%20Bracket.pdf",
+          "desc": "Blank bracket."
+        },
+        {
+          "type": "printable",
+          "provider": "Mr. Polsky",
+          "title": "2021 bracket",
+          "url": "/ewExternalFiles/2021%20March%20Madness%20Bracket.pdf",
+          "desc": "Blank bracket."
+        }
+      ],
+      "challenge": {
+        "title": "Your own tournament",
+        "text": "Make a bracket for 8 things (foods, animals, teams). Give each a strength. Use the win-chance rule to simulate with dice or a spreadsheet."
+      },
+      "grownups": "This project mixes data and probability. Fill in a bracket together and compare it with the simulator.",
+      "big_picture": {
+        "hook": "Millions of people fill out brackets every March. Can math help you predict the winner?",
+        "question": "How do data and chance work together in a big tournament?",
+        "outcome": "Use data, probability and simulation to explore a tournament.",
+        "know": [
+          "A bracket pairs teams in rounds.",
+          "Probability describes chance."
+        ],
+        "fits": "Lesson 5 of 5. The finale: use everything you know."
+      },
+      "builds": "March Madness math",
+      "dig_deeper": [
+        {
+          "title": "The perfect bracket",
+          "text": "No one is known to have predicted a perfect men's bracket. The chance is astronomically small."
+        },
+        {
+          "title": "Your bracket",
+          "text": "Fill out a bracket and say why you picked each team. Which picks used data?"
+        }
+      ]
     }
-   ],
-   "connections": {
-    "real_world": "Sports analysts use probability models to predict games. In real tournaments, underdogs like a 16th seed have won before, so surprises are part of the math.",
-    "think": "How would you decide how strong a team is? What stats would you use?"
-   },
-   "activities": [
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "March Madness Part 1",
-     "url": "/ewExternalFiles/March%20Madness%20-%20Part%201.pdf",
-     "desc": "The project handout."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Team stats (2022)",
-     "url": "/ewExternalFiles/Team%20Stats.pdf",
-     "desc": "Team data."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Team stats (2023)",
-     "url": "/ewExternalFiles/Team%20Stats-1.pdf",
-     "desc": "Team data, newer year."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "The Elimination",
-     "url": "/ewExternalFiles/The%20Elimination.pdf",
-     "desc": "Project part: the elimination rounds."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "The Elimination (older copy)",
-     "url": "/ewExternalFiles/The%20Elimination-1.pdf",
-     "desc": "Another copy."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Take Your Chances",
-     "url": "/ewExternalFiles/Take%20Your%20Chances-1.pdf",
-     "desc": "Project part: probability."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "Take Your Chances (older copy)",
-     "url": "/ewExternalFiles/Take%20Your%20Chances.pdf",
-     "desc": "Older copy."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "2023 bracket",
-     "url": "/ewExternalFiles/2023%20Bracket.pdf",
-     "desc": "Blank bracket."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "2022 bracket",
-     "url": "/ewExternalFiles/2022%20Bracket.pdf",
-     "desc": "Blank bracket."
-    },
-    {
-     "type": "printable",
-     "provider": "Mr. Polsky",
-     "title": "2021 bracket",
-     "url": "/ewExternalFiles/2021%20March%20Madness%20Bracket.pdf",
-     "desc": "Blank bracket."
-    }
-   ],
-   "challenge": {
-    "title": "Your own tournament",
-    "text": "Make a bracket for 8 things (foods, animals, teams). Give each a strength. Use the win-chance rule to simulate with dice or a spreadsheet."
-   },
-   "grownups": "This project mixes data and probability. Fill in a bracket together and compare it with the simulator."
+  ],
+  "big_picture": {
+    "hook": "Weather forecasts, game odds and survey results all use data and chance to say something about the world.",
+    "question": "How do we measure chance and tell a story with data?"
   }
- ]
 }
