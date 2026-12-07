@@ -419,7 +419,52 @@
     "title": "Human robot",
     "text": "Write directions from your desk to the door. A friend follows your steps exactly, like a robot. Fix any bugs."
    },
-   "grownups": "This lesson introduces algorithms. Ask: can you give me exact steps to make a sandwich?"
+   "grownups": "This lesson introduces algorithms. Ask: can you give me exact steps to make a sandwich?",
+   "video": {
+    "provider": "youtube",
+    "id": "SiTSq2h1EaQ",
+    "title": "What is an Algorithm? | All About Computers",
+    "channel": "Tynker",
+    "minutes": 5,
+    "notice": "Watch for what makes a set of steps an algorithm.",
+    "watch_for": [
+     "Listen for the word \"order\".",
+     "Think of an everyday algorithm, like making a sandwich.",
+     "Notice what a computer needs to follow an algorithm."
+    ],
+    "after": {
+     "q": "Which of these is an algorithm?",
+     "choices": [
+      "A list of steps in the right order to do a task",
+      "A single command",
+      "A kind of computer"
+     ],
+     "answer": 0,
+     "explain": "An algorithm is a precise set of steps in order.",
+     "feedback": [
+      null,
+      "One command is just a step, not a full algorithm.",
+      "An algorithm is instructions, not hardware."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "Brushing your teeth is an algorithm. So is making toast. Computers need every step spelled out.",
+    "question": "What is an algorithm?",
+    "outcome": "Write clear steps in the right order for a task and spot a missing step.",
+    "know": [
+     "A set of steps can be followed in order.",
+     "Computers do exactly what they are told."
+    ],
+    "fits": "Lesson 1 of 4. Everything in coding begins with clear steps."
+   },
+   "builds": "An algorithm is a clear list of steps",
+   "dig_deeper": [
+    {
+     "title": "Algorithms in your day",
+     "text": "Recipes, directions and board game rules are all algorithms. What makes one good is that anyone can follow it and get the same result."
+    }
+   ]
   },
   {
    "slug": "loops",
@@ -633,7 +678,52 @@
     "title": "Loop dance",
     "text": "Make up a 4-move dance with a loop. Write it as code, then dance it for a friend."
    },
-   "grownups": "This lesson teaches loops. Ask: what do you do over and over each day?"
+   "grownups": "This lesson teaches loops. Ask: what do you do over and over each day?",
+   "video": {
+    "provider": "youtube",
+    "id": "r3Ti5Xp9W8A",
+    "title": "What are Loops? Coding for Kids",
+    "channel": "Kodable",
+    "minutes": 4,
+    "notice": "Look for how a loop saves you from repeating the same step many times.",
+    "watch_for": [
+     "Count how many times the loop repeats.",
+     "Find the steps inside the loop.",
+     "Think about when a loop helps most."
+    ],
+    "after": {
+     "q": "Why do programmers use loops?",
+     "choices": [
+      "To repeat steps without writing them again",
+      "To make the program slower",
+      "To end the program"
+     ],
+     "answer": 0,
+     "explain": "A loop repeats a block of steps for you.",
+     "feedback": [
+      null,
+      "Loops often make programs shorter, not slower.",
+      "Ending the program is a different job."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "A robot told to take 10 steps does not need 10 instructions. It needs one loop.",
+    "question": "How do loops make code shorter?",
+    "outcome": "Use a loop to repeat steps and say how many times it repeats.",
+    "know": [
+     "An algorithm is a list of steps (lesson 1).",
+     "Some tasks repeat the same steps."
+    ],
+    "fits": "Lesson 2 of 4. Loops make your steps shorter and clearer."
+   },
+   "builds": "Loops repeat steps so you do not have to retype them",
+   "dig_deeper": [
+    {
+     "title": "Loops are everywhere",
+     "text": "Every game uses a loop that checks, over and over, what you are pressing and updates the screen many times per second."
+    }
+   ]
   },
   {
    "slug": "debugging",
@@ -847,7 +937,52 @@
     "title": "Bug hunt",
     "text": "Write 5 steps to draw a square. Hide one bug. Swap with a friend. Can they find it?"
    },
-   "grownups": "This lesson teaches debugging. Praise your child when they find and fix a mistake."
+   "grownups": "This lesson teaches debugging. Praise your child when they find and fix a mistake.",
+   "video": {
+    "provider": "youtube",
+    "id": "__y3BCwDG7M",
+    "title": "Bugs! | Coding and Computer Science Song",
+    "channel": "Scratch Garden",
+    "minutes": 2,
+    "notice": "A short song about finding and fixing mistakes in code.",
+    "watch_for": [
+     "Listen for what a bug is.",
+     "Notice how the song says to find a bug.",
+     "Think about a bug you have fixed."
+    ],
+    "after": {
+     "q": "What is debugging?",
+     "choices": [
+      "Finding and fixing mistakes in a program",
+      "Adding more code",
+      "Deleting the whole program"
+     ],
+     "answer": 0,
+     "explain": "Debugging means testing, finding the mistake and fixing it.",
+     "feedback": [
+      null,
+      "Adding code does not find the mistake.",
+      "You do not delete everything to fix one bug."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "Even expert programmers make mistakes in almost everything they write. Their secret is finding them fast.",
+    "question": "How do I find and fix a mistake in code?",
+    "outcome": "Test a program, find the bug and fix it, step by step.",
+    "know": [
+     "Steps must be in the right order (lesson 1).",
+     "Loops repeat steps (lesson 2)."
+    ],
+    "fits": "Lesson 3 of 4. Mistakes are a normal part of coding."
+   },
+   "builds": "Debugging means testing, finding and fixing",
+   "dig_deeper": [
+    {
+     "title": "The first real bug",
+     "text": "In 1947 an engineer found an actual moth stuck in a computer. The term “bug” for a computer problem was already used before then, but this became a famous story."
+    }
+   ]
   },
   {
    "slug": "design-cycle",
@@ -1060,7 +1195,56 @@
     "title": "Design challenge",
     "text": "Design a way to keep a paper cup of water from spilling when dropped 1 metre. Build a prototype, test three times, improve."
    },
-   "grownups": "This lesson is about design. Offer a household problem to design a solution for."
+   "grownups": "This lesson is about design. Offer a household problem to design a solution for.",
+   "video": {
+    "provider": "youtube",
+    "id": "fxJWin195kU",
+    "title": "The Engineering Process: Crash Course Kids",
+    "channel": "Crash Course Kids",
+    "minutes": 5,
+    "notice": "Watch for how engineers keep improving a design.",
+    "watch_for": [
+     "Notice the first step engineers take.",
+     "Look for the testing step.",
+     "Think about why they go around the cycle again."
+    ],
+    "after": {
+     "q": "Why do engineers test and improve a design more than once?",
+     "choices": [
+      "Testing is not needed",
+      "The first idea is rarely perfect",
+      "They like repeating work"
+     ],
+     "answer": 1,
+     "explain": "Testing shows what to fix, so each version gets better.",
+     "feedback": [
+      "Testing is how you find problems.",
+      null,
+      "They repeat to improve, not just for fun."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "Every great invention started as a rough first try that did not quite work.",
+    "question": "How do designers solve problems?",
+    "outcome": "Follow the design cycle to plan, build, test and improve a solution.",
+    "know": [
+     "Testing finds problems (lesson 3).",
+     "A problem can have many solutions."
+    ],
+    "fits": "Lesson 4 of 4. It uses planning and testing for real problems, with or without code."
+   },
+   "builds": "Designers test and improve again and again",
+   "dig_deeper": [
+    {
+     "title": "Constraints help",
+     "text": "Designers often work with limits, like cost, size or materials. These limits push them to find clever ideas."
+    }
+   ]
   }
- ]
+ ],
+ "big_picture": {
+  "hook": "Every app, video game and robot began as a list of steps and an idea someone wanted to try. You can write steps too.",
+  "question": "How do people solve problems with code and with design?"
+ }
 }
