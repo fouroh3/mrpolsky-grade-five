@@ -976,3 +976,37 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .rv-timeline li::before{content:"";position:absolute;left:-.55rem;top:.95rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--unit-accent,#2563c5);border:3px solid var(--g5-bg,#f4f7fc)}
 .rv-timeline b{font-size:1.05rem;letter-spacing:-.01em;color:var(--unit-accent,#2563c5)}.rv-timeline span{line-height:1.4;font-weight:600}
 .rv-timeline li:last-child{border-left-color:transparent}
+
+/* ---- Wide landing pages: home and subjects use the full page width, like unit pages ---- */
+body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-landing) .nav-inner,body:has(.subject-landing) .nav-inner{max-width:2200px!important}
+@media(min-width:1151px){
+ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-landing) .nav-inner,body:has(.subject-landing) .nav-inner{padding-left:clamp(16px,1.8vw,32px);padding-right:clamp(16px,1.8vw,32px)}
+ .home-landing,.subject-landing{max-width:none;padding-left:0;padding-right:0}
+}
+.subject-hero.has-art{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);align-items:center;overflow:hidden;position:relative}
+.hero-art{display:none}
+@media(min-width:900px){
+ .subject-hero.has-art{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:340px;padding:var(--sp-6) clamp(2rem,4vw,4rem)}
+ .home-hero.has-art{min-height:420px}
+ .hero-art{display:block;position:relative;min-height:280px}
+ .hero-art img{position:absolute;width:68%;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px #00000066;border:3px solid #ffffff30}
+ .hero-art img:nth-child(1){right:4%;top:2%;transform:rotate(4deg)}
+ .hero-art img:nth-child(2){left:4%;top:30%;transform:rotate(-5deg);z-index:1}
+ .hero-art img:nth-child(3){right:10%;bottom:0;transform:rotate(2deg);z-index:2}
+ .subject-hero.has-art h1{max-width:12ch}
+}
+.home-search-bar{max-width:640px}
+/* Subjects with two units per group: wide horizontal cards */
+@media(min-width:1151px){
+ .unit-card-grid[data-n="2"]>.unit-card{flex-direction:row}
+ .unit-card-grid[data-n="2"]>.unit-card .unit-card-art{flex:0 0 44%;aspect-ratio:auto;min-height:230px}
+ .unit-card-grid[data-n="2"]>.unit-card .unit-card-art img{height:100%;object-fit:cover}
+ .unit-card-grid[data-n="2"]>.unit-card .unit-card-body{justify-content:center;padding:var(--sp-5);border-top:0;border-left:5px solid var(--accent)}
+}
+/* Home: the regions map beside its words */
+@media(min-width:900px){
+ .home-regions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:var(--sp-6);align-items:center}
+ .home-regions .hr-link{display:inline-flex;margin-top:var(--sp-3)}
+}
+.hr-map .region-map{margin:0}
+@media(min-width:1151px){.home-landing .unit-card-grid:not([data-n]){grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -435,6 +435,13 @@ def soon_list(subj):
             '<ul class="soon-list">' + ''.join(f'<li><b class="unit-symbol mark-{u["mark"]}" aria-hidden="true">{e(u["symbol"])}</b>{e(u["title"])}</li>' for u in soon) + '</ul>'
             '<p class="muted">These units are still being rebuilt. The older pages stay on the website until they are ready.</p></section>')
 
+def hero_art(frm, unit_ids):
+    """A fan of three unit pictures for landing-page banners (decorative)."""
+    imgs = [link(frm, UNITS[u]['art']) for u in unit_ids if u in UNITS and UNITS[u].get('art')][:3]
+    if len(imgs) < 2:
+        return ''
+    return '<div class="hero-art" aria-hidden="true">' + ''.join(f'<img src="{i}" alt="" loading="eager" width="640" height="360">' for i in imgs) + '</div>'
+
 def build_subject(subj):
     frm = subj['path']
     L = lambda p: link(frm, p)
@@ -453,9 +460,10 @@ def build_subject(subj):
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
     stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''
     help_link = f'<a class="hero-ghost" href="{L("grown-ups.html")}#{subj["id"]}">Helping at home or in class? <span aria-hidden="true">→</span></a>'
-    body = (f'<div class="subject-landing"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
+    art = hero_art(frm, [u['id'] for u in ready])
+    body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
             f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
-            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}</div></header>'
+            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}</div></div>{art}</header>'
             f'{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
@@ -474,14 +482,16 @@ def build_home():
              ('Parents', 'I am helping at home', 'What each unit covers, and a question to ask at the dinner table.', 'grown-ups.html#parents', 'parent'),
              ('Teachers', 'I am teaching a class', 'Lessons you can project, review questions and ideas for class.', 'grown-ups.html#teachers', 'teacher')]
     audience = ''.join(f'<a class="audience-card aud-{k}" href="{L(href)}"><span class="aud-tag">{who}</span><strong>{e(t)}</strong><small>{e(d)}</small><em aria-hidden="true">→</em></a>' for who, t, d, href, k in paths)
-    body = (f'<div class="home-landing"><header class="subject-hero home-hero"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
-            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button></header>'
+    art = hero_art(frm, ['regions-of-canada', 'ancient-civilizations', 'place-value'])
+    body = (f'<div class="home-landing"><header class="subject-hero home-hero{" has-art" if art else ""}"><div class="hero-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
+            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button></div>{art}</header>'
             f'<section class="audience-row" aria-label="Choose your path">{audience}</section>'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
             f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>Choose a subject</h2><div class="home-subjects">{tiles}</div></section>'
             f'<section class="topic-section"><div class="section-kicker">Popular right now</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
-            f'<section class="topic-section"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
-            f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region to start.</p>{region_map(frm)}</section>'
+            f'<section class="topic-section home-regions"><div class="hr-text"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
+            f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region on the map to start.</p>'
+            f'<a class="primary hr-link" href="{L(UNITS["regions-of-canada"]["path"])}">Open Regions of Canada <span aria-hidden="true">→</span></a></div><div class="hr-map">{region_map(frm)}</div></section>'
             f'{ad(frm, "home")}</div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True))
 
