@@ -1,5 +1,5 @@
 """Generic teaching visuals for Learn It ideas, chosen in JSON with  "viz": {"type": ..., ...}.
-Types: chain {heads?, items[]}, compare {left{title, items[]}, right{title, items[]}}, person {name, role, facts[[k,v]]},
+Types: timeline {items[[year, label]]}, chain {heads?, items[]}, compare {left{title, items[]}, right{title, items[]}}, person {name, role, facts[[k,v]]},
        prompt {title, text}, chips {items[[icon, label]]}, stat {big, label}.
 Real text, no baked-in labels. Used by any unit through scripts/unit_pages.py."""
 import html
@@ -30,7 +30,11 @@ def chips(v):
 def stat(v):
     return f'<div class="rv-stat"><strong>{e(v["big"])}</strong><span>{e(v["label"])}</span></div>'
 
-TYPES = {'chain': chain, 'compare': compare, 'person': person, 'prompt': prompt, 'chips': chips, 'stat': stat}
+def timeline(v):
+    return ('<ol class="rv-timeline" aria-label="' + e(v.get('label', 'Timeline')) + '">' + ''.join(
+        f'<li><b>{e(y)}</b><span>{e(t)}</span></li>' for y, t in v['items']) + '</ol>')
+
+TYPES = {'timeline': timeline, 'chain': chain, 'compare': compare, 'person': person, 'prompt': prompt, 'chips': chips, 'stat': stat}
 
 def render(v):
     return TYPES[v['type']](v) if v and v.get('type') in TYPES else ''
