@@ -2,7 +2,7 @@
 
 Old source: science-weatherlinks.html, science-weathertypesofclouds.html, science-weatherinstruments.html, science-weathersymbols.html and four files (Unit SLEs-2.pdf, Weather Vocabulary.pdf, Weather Task.pdf, Water Cycle.jpg), per content/old-site/inventory.csv.
 
-**Caveat:** the old page text and the old Weather Watch Web Links list could not be fetched (the live site and the Wayback Machine are blocked from the build container). Parity below is against the inventory descriptions only. Someone with access should compare the old link list item by item.
+**Update (Dec 7 2026):** the old Weather Watch Web Links page was opened in the built-in browser and its link list compared item by item (see the link audit below).
 
 | Old item | New home | Verdict |
 |---|---|---|
@@ -17,8 +17,15 @@ Old source: science-weatherlinks.html, science-weathertypesofclouds.html, scienc
 
 New beyond the old site: wind, pressure and fronts (lesson 4), weather vs climate and Chinook (lesson 5), five labs, 30 practice questions with feedback on every wrong choice, 10-question mixed review.
 
+## Old Weather Watch Web Links audit (Dec 7 2026)
+The old page has about 100 links in these groups. Status in the new unit:
+- **StudyJams videos** (Weather & Climate, Seasons, Clouds, Pressure & Wind, Instruments, Tides, Fronts, Storms, Water Cycle, Oceans, Waves, Atmosphere, Heat, Light): old Scholastic StudyJams links (http). Not re-linked because the StudyJams site has been retired or moved and the links could not be confirmed live; each topic now has its own lesson, lab and (for 5 lessons) a verified video.
+- **Kept and linked** (verified live): Environment Canada forecast, NASA Kids weather and climate, NASA water cycle, NASA precipitation education, SciJinks forecast reliability, SciJinks tornado simulator.
+- **Moved**: Web Weather for Kids (eo.ucar.edu) now redirects to scied.ucar.edu; DK Find Out weather pages now redirect to a downloads page; NASA Climate Kids moved to science.nasa.gov/kids. Old versions not linked.
+- **Not re-linked (unverified or lookalike)**: Hurricane Hunters, WorldWeatherOnline pages, AccuWeather, Weather Underground, NOVA Cloud Lab, PBS LearningMedia clips, e-learningforkids, Generation Genius weather, the old music-video link (a lookalike youtube domain). Ask Daniel if any of these should be restored after checking.
+- **Topics with no old lesson**: tides, oceans, waves and currents, atmosphere layers, heat transfer, light. Not in this unit (heat transfer and light fit Energy Resources or Matter).
+
 ## Open items
-- Videos: only lesson 5 has a verified video (NASA weather vs climate, vH298zSCQzY, about 2 minutes, from an archived channel). Lessons 1 to 4 have none: no verified Grade 5 video could be found for the instruments, water cycle, clouds or fronts. A second verified NASA clip (greenhouse effect, SN5-DnOHQmE) is linked from lesson 5 Activities as a page link.
-- Climate numbers in the lab are rounded typical monthly values, not official normals. Replace with Environment Canada normals for exact figures.
-- Climate change figures: Canada's mean annual temperature rose 1.7 C from 1948 to 2016, about twice the global increase (Canada's Changing Climate Report 2019, https://changingclimate.ca/CCCR2019/, Chapter 4 key messages). The world figure is worded as 'more than 1 C since the late 1800s'; no exact NASA figure could be fetched, so it is deliberately vague.
-- Environment Canada 1991-2020 normals could not be fetched (the station pages return the search landing page to the fetch tool). Climate lab values are still rounded typical values. Needs a browser session on Daniel's Mac: the built-in browser was offline. Station IDs seen in the inventory: Calgary Int'l A 3031093, Edmonton Int'l A 3012205, Vancouver Int'l A 1108395 (WMO 71892), Winnipeg Richardson Int'l A 5023222, Iqaluit A 2402590.
+- Videos: lessons 1 to 5 now each have a verified video (Dec 7). Metadata and embeddability were checked through YouTube's oEmbed and watch pages in the built-in browser; the videos were not watched in full. The watch-for prompts are general.
+- Climate numbers in the lab are now Environment and Climate Change Canada 1991-2020 normals (airport stations: Calgary, Edmonton, Vancouver, Winnipeg Richardson, Iqaluit); data in review/data/ec-normals-1991-2020.json.
+- Climate change figures: Canada's mean annual temperature rose 1.7 C from 1948 to 2016, about twice the global increase (Canada's Changing Climate Report 2019, https://changingclimate.ca/CCCR2019/). The world figure is deliberately worded as 'more than 1 C since the late 1800s'.

@@ -93,6 +93,27 @@
    "title": "Video: What is the greenhouse effect?",
    "url": "https://science.nasa.gov/kids/videos/video-what-is-the-greenhouse-effect/",
    "desc": "A 2 minute NASA video on why Earth is warm and what greenhouse gases do."
+  },
+  {
+   "type": "website",
+   "provider": "NASA SciJinks",
+   "title": "How reliable are weather forecasts?",
+   "url": "https://scijinks.gov/forecast-reliability/",
+   "desc": "How forecasts are made and how often they are right."
+  },
+  {
+   "type": "activity",
+   "provider": "NASA SciJinks",
+   "title": "Tornado simulator",
+   "url": "https://scijinks.gov/tornado-simulation/",
+   "desc": "Build a tornado in a simulator."
+  },
+  {
+   "type": "website",
+   "provider": "NASA",
+   "title": "Precipitation education",
+   "url": "https://gpm.nasa.gov/education/",
+   "desc": "NASA lessons and activities about rain and snow."
   }
  ],
  "hub_review": [
@@ -585,10 +606,62 @@
      "title": "NASA Kids: weather and climate",
      "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
      "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    },
+    {
+     "type": "website",
+     "provider": "NASA SciJinks",
+     "title": "How reliable are weather forecasts?",
+     "url": "https://scijinks.gov/forecast-reliability/",
+     "desc": "How forecasts are made and how often they are right."
     }
    ],
    "grownups": "This lesson introduces weather instruments and what the readings mean. A kitchen thermometer in the shade and a daily look at the forecast turns it into a habit. Ask: what does the sky tell us that the number does not?",
-   "path": "science/weather-climate/measuring-weather.html"
+   "path": "science/weather-climate/measuring-weather.html",
+   "video": {
+    "provider": "youtube",
+    "id": "oQB68rvRWBM",
+    "title": "Weather Tools for Kids | How Meteorologists Measure Weather",
+    "channel": "Give Spark",
+    "minutes": 3,
+    "notice": "Match each tool to the part of the weather it measures.",
+    "watch_for": [
+     "Notice the tool used for temperature.",
+     "Notice the tool used for wind.",
+     "Think about which tool you could make at home."
+    ],
+    "after": {
+     "q": "Which tool measures how much rain has fallen?",
+     "choices": [
+      "Rain gauge",
+      "Anemometer",
+      "Barometer"
+     ],
+     "answer": 0,
+     "explain": "A rain gauge collects rain so you can measure it.",
+     "feedback": [
+      null,
+      "An anemometer measures wind speed.",
+      "A barometer measures air pressure."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "Weather is always changing, but numbers can tell us how. Meteorologists use special tools to catch it.",
+    "question": "How do we measure the weather?",
+    "outcome": "Name the tools that measure temperature, rain, wind and pressure and read weather symbols.",
+    "know": [
+     "Weather is what the air is doing right now.",
+     "A thermometer measures temperature."
+    ],
+    "fits": "Lesson 1 of 5. You need good measurements before you can explain weather."
+   },
+   "builds": "Instruments measure the weather",
+   "dig_deeper": [
+    {
+     "title": "Weather balloons",
+     "text": "Twice a day, weather balloons rise high above the ground carrying instruments that measure the air as they go."
+    }
+   ]
   },
   {
    "slug": "water-cycle",
@@ -901,10 +974,62 @@
      "title": "NASA Kids: weather and climate",
      "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
      "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    },
+    {
+     "type": "website",
+     "provider": "NASA",
+     "title": "Precipitation education",
+     "url": "https://gpm.nasa.gov/education/",
+     "desc": "NASA lessons and activities about rain and snow."
     }
    ],
    "grownups": "This lesson explains the four steps of the water cycle and the role of the Sun. A jar with hot water and ice on top makes a quick demonstration at home.",
-   "path": "science/weather-climate/water-cycle.html"
+   "path": "science/weather-climate/water-cycle.html",
+   "video": {
+    "provider": "youtube",
+    "id": "ncORPosDrjI",
+    "title": "The Water Cycle | The Dr. Binocs Show",
+    "channel": "Peekaboo Kidz",
+    "minutes": 3,
+    "notice": "Follow one drop of water all the way around the cycle.",
+    "watch_for": [
+     "Find the step where liquid turns into vapour.",
+     "Find the step where clouds form.",
+     "Notice where the water ends up and starts again."
+    ],
+    "after": {
+     "q": "Which step comes right after evaporation?",
+     "choices": [
+      "Precipitation",
+      "Collection",
+      "Condensation"
+     ],
+     "answer": 2,
+     "explain": "Vapour rises, cools and condenses into cloud droplets.",
+     "feedback": [
+      "Precipitation comes after the droplets form clouds.",
+      "Collection is when the water gathers again.",
+      null
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "The water you drank today may once have been in a dinosaur’s drink, a cloud, or a glacier.",
+    "question": "How does water move around Earth?",
+    "outcome": "Describe evaporation, condensation, precipitation and collection and say what powers the cycle.",
+    "know": [
+     "Water can be a solid, liquid or gas.",
+     "Heat makes particles move faster."
+    ],
+    "fits": "Lesson 2 of 5. The water cycle is the engine behind most weather."
+   },
+   "builds": "Water keeps cycling through the air, land and sea",
+   "dig_deeper": [
+    {
+     "title": "Rivers in the sky",
+     "text": "Huge streams of moist air, called atmospheric rivers, carry water through the sky and sometimes bring heavy rain to the west coast."
+    }
+   ]
   },
   {
    "slug": "clouds",
@@ -1209,7 +1334,52 @@
     }
    ],
    "grownups": "This lesson names cloud types and what they bring. A weekly cloud-spotting walk is a lovely family routine. Ask: is it a heap, a layer, or a curl?",
-   "path": "science/weather-climate/clouds.html"
+   "path": "science/weather-climate/clouds.html",
+   "video": {
+    "provider": "youtube",
+    "id": "o9ZEktQHHas",
+    "title": "4 Types of Clouds and How to Spot Them | The Wonder List",
+    "channel": "Nat Geo Kids",
+    "minutes": 4,
+    "notice": "Learn how to tell clouds apart by their shape and height.",
+    "watch_for": [
+     "Look at how each cloud type is shaped.",
+     "Notice which clouds are high and which are low.",
+     "Think about which cloud you saw today."
+    ],
+    "after": {
+     "q": "Which cloud is tall, puffy and can bring thunderstorms?",
+     "choices": [
+      "Stratus",
+      "Cumulonimbus",
+      "Cirrus"
+     ],
+     "answer": 1,
+     "explain": "Cumulonimbus clouds grow very tall and bring storms.",
+     "feedback": [
+      "Stratus are flat grey layers.",
+      null,
+      "Cirrus are thin and wispy and high up."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "Clouds may look like fluffy toys, but each type tells a story about the air.",
+    "question": "What do clouds tell us about the weather?",
+    "outcome": "Name the main cloud types and say what weather each often brings.",
+    "know": [
+     "Water vapour condenses when it cools.",
+     "Warm air rises."
+    ],
+    "fits": "Lesson 3 of 5. Clouds are the water cycle you can see."
+   },
+   "builds": "Cloud shapes help predict the weather",
+   "dig_deeper": [
+    {
+     "title": "How heavy is a cloud?",
+     "text": "A single fluffy cloud can have as much mass as about 100 elephants, spread out in tiny floating droplets."
+    }
+   ]
   },
   {
    "slug": "wind-and-fronts",
@@ -1513,10 +1683,62 @@
      "title": "NASA Kids: weather and climate",
      "url": "https://science.nasa.gov/kids/earth/weather-and-climate/",
      "desc": "Short, clear articles for kids about weather, climate and Earth's air."
+    },
+    {
+     "type": "activity",
+     "provider": "NASA SciJinks",
+     "title": "Tornado simulator",
+     "url": "https://scijinks.gov/tornado-simulation/",
+     "desc": "Build a tornado in a simulator."
     }
    ],
    "grownups": "This lesson explains why the wind blows and how fronts change the weather. Look at a weather map from the forecast and ask your child where the high and low are.",
-   "path": "science/weather-climate/wind-and-fronts.html"
+   "path": "science/weather-climate/wind-and-fronts.html",
+   "video": {
+    "provider": "youtube",
+    "id": "5Cnx5Bzctas",
+    "title": "What are Weather Fronts? Warm Front, Cold Front? | Weather Wise",
+    "channel": "The Weather Network",
+    "minutes": 2,
+    "notice": "This is from a Canadian weather channel. Watch what changes when a front passes by.",
+    "watch_for": [
+     "Notice what a cold front does to the air.",
+     "Notice what a warm front does.",
+     "Think about how the weather changes after a front passes."
+    ],
+    "after": {
+     "q": "What is a front in weather?",
+     "choices": [
+      "The edge between two different air masses",
+      "A kind of cloud",
+      "A strong wind at the ground"
+     ],
+     "answer": 0,
+     "explain": "A front is where warm air and cold air meet.",
+     "feedback": [
+      null,
+      "A front is not a cloud, though it can bring them.",
+      "Wind can happen near a front, but a front is the boundary."
+     ]
+    }
+   },
+   "big_picture": {
+    "hook": "A cold front can drop the temperature by 10 degrees in an hour. What is pushing it along?",
+    "question": "What makes wind and changes the weather?",
+    "outcome": "Explain how differences in pressure make wind and what happens at warm and cold fronts.",
+    "know": [
+     "Warm air rises and cool air sinks.",
+     "Clouds form when air cools (lesson 3)."
+    ],
+    "fits": "Lesson 4 of 5. It explains why weather changes from day to day."
+   },
+   "builds": "Moving air masses change the weather",
+   "dig_deeper": [
+    {
+     "title": "The Chinook",
+     "text": "In southern Alberta, a Chinook wind can raise the temperature by 10 or even 20 degrees in a few hours. People call it the snow eater."
+    }
+   ]
   },
   {
    "slug": "climate",
@@ -1619,7 +1841,7 @@
     "title": "Weather vs Climate Lab: compare five Canadian places",
     "height": 600,
     "text": "Pick a city. Add more years of data and watch the climate line steady. Then explore what shapes each place: latitude, height, the ocean and the Chinook mountain wave.",
-    "description": "City values are typical monthly averages, rounded."
+    "description": "City values are Environment and Climate Change Canada 1991-2020 climate normals (airport weather stations)."
    },
    "examples": [
     {
@@ -1857,7 +2079,28 @@
     },
     "note": "This NASA video is from an archived channel and a few years old. Its ideas are still correct."
    },
-   "path": "science/weather-climate/climate.html"
+   "path": "science/weather-climate/climate.html",
+   "big_picture": {
+    "hook": "Calgary and Vancouver are not that far apart, but their winters are completely different. Why?",
+    "question": "How is climate different from weather?",
+    "outcome": "Tell weather from climate, compare cities, and describe how Earth’s climate is changing.",
+    "know": [
+     "Weather is what happens day to day.",
+     "Instruments and averages help describe a place."
+    ],
+    "fits": "Lesson 5 of 5. It zooms out from days to decades."
+   },
+   "builds": "Climate is the pattern of weather over many years",
+   "dig_deeper": [
+    {
+     "title": "Reading tree rings",
+     "text": "Scientists can learn about past climates from the rings in old trees. Wide rings show good growing years."
+    }
+   ]
   }
- ]
+ ],
+ "big_picture": {
+  "hook": "One day it is warm and sunny, the next day snow. Alberta weather can change in hours. Scientists look for the patterns behind it.",
+  "question": "How do we measure, explain and predict the weather?"
+ }
 }
