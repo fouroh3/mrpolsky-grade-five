@@ -25,5 +25,5 @@ New beyond the old site: 5 lessons with a big-picture opener, 3 interactive labs
 
 ## Open items
 - Videos: metadata and embeddability were checked in the built-in browser; the videos were not watched in full. The watch-for prompts are general.
-- Facts to double-check with a teacher: "about a quarter of the world's wetlands are in Canada" (widely quoted), and "a large share of wetlands lost in settled Alberta" (worded without a figure).
+- Facts checked Dec 7 in the browser: Frank Lake (marsh, near High River) confirmed; the "quarter of the world's wetlands", "duck factory" and Fort McMurray claims could not be confirmed and were removed. Now used: 37 Wetlands of International Importance and about 70 percent of southern Canada wetlands lost by 1990 (both canada.ca, Environment and Climate Change Canada); glaciers ended about 10 000 years ago and the prairie pothole region is a top duck nesting area (Wikipedia).
 - The old Skin and Bones and animal-video list is not rebuilt. If Daniel wants an animal video library, a verified list needs a separate pass.
