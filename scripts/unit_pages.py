@@ -3,6 +3,7 @@ Learn It, Video, Explore, Examples, Guided Practice, Practice, Connections,
 Activities & extra help (only sections with real content are shown)."""
 import json
 import extras
+import viz
 
 def build(b):
     e, link = b.e, b.link
@@ -112,9 +113,10 @@ def build_lesson(b, subj, unit, i, l):
     if l.get('challenge'): secs.append(('challenge', 'Go further'))
     if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
     ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
-                    + (f'<div class="idea-visual">{x["visual"]}</div>' if x.get('visual') else '') + '</div></article>'
+                    + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
-    parts = [extras.big_picture(l, secs), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
+    aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
+    parts = [extras.big_picture(l, secs, aside=aside), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
              + extras.vocab_list(l.get('vocab')) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
