@@ -900,3 +900,46 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
  .quiz-section.topic-section[data-quiz]:not(#review)>h2{font-size:1.5rem}
  .quiz-section.topic-section[data-quiz]:not(#review)>p{font-size:.92rem;color:var(--g5-muted)}
 }
+
+/* ---- Designed page composition, round 4 (Regions first) ---- */
+/* Opening spread: the idea on the left, the place on the right, the facts beneath */
+.big-picture.has-aside{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--sp-6);row-gap:var(--sp-4);padding-bottom:var(--sp-6)}
+@media(min-width:900px){.big-picture.has-aside{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+.has-aside .bp-hook{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-top:.1rem}
+.has-aside .bp-rows{grid-template-columns:1fr;gap:var(--sp-3);margin:0}
+.has-aside .bp-rows dd{font-size:.97rem}
+.bp-aside .snapshot-map{margin:0}
+.bp-aside .region-map{margin:0}
+.bp-aside .region-map figcaption{display:none}
+.glance-facts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0 0}
+.glance-facts>div{display:block;border-top:2px solid var(--unit-accent,#2563c5);padding-top:.35rem}
+.glance-facts dt{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.glance-facts dd{margin:.1rem 0 0;font-size:.88rem;line-height:1.4}
+
+/* Learn It storyboard: five beats, each one a picture that teaches, alternating sides */
+.idea-list{display:grid;gap:var(--sp-6)}
+.idea-list .idea{padding:0;border:0}
+.rv{margin:0}.rv svg{display:block;width:100%;height:auto;border-radius:14px}
+.rv figcaption{margin-top:.5rem;font-size:.85rem;line-height:1.45;color:var(--g5-muted)}
+.rv-scene img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:760/340;object-fit:cover;border-radius:14px}
+.rv-t{font:700 13px/1 Manrope,system-ui,sans-serif;fill:#0f2a47}.rv-t.on-dark{fill:#fff}.rv-t.blue{fill:#1d4f8f}.rv-t.axis{font-size:11px;font-weight:600;fill:#5b6f86}
+.rv-t.hi{fill:#b91c1c}.rv-t.lo{fill:#1d4ed8}
+.rv-grid{stroke:#d3deea;stroke-width:1}.rv-zero{stroke:#7b8da3;stroke-width:1.6;stroke-dasharray:4 4}
+.rv-band{fill:#c9dcf0;opacity:.55}.rv-hi{stroke:#d9382c;stroke-width:3.5}.rv-lo{stroke:#2563eb;stroke-width:3.5}
+.rv-dot-hi{fill:#d9382c}.rv-dot-lo{fill:#2563eb}
+.rv:has(.rv-grid) svg{background:var(--g5-card,#fff);border:1px solid var(--g5-line)}
+.dark .rv-t{fill:#dbe7f5}.dark .rv-t.axis{fill:#9db4d3}.dark .rv-t.dark{fill:#0f2a47}.dark .rv-grid{stroke:#2c4261}
+.dark .rv:has(.rv-grid) svg{background:#0f1d33;border-color:#2c4261}
+.rv-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0;padding:0;list-style:none}
+.rv-chips li{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem 0 .7rem;border-radius:999px;background:var(--accent-soft,var(--g5-soft));font-weight:700}
+.rv-chips span{font-size:1.3rem}
+.rv-chain{display:grid;gap:0;margin:0;padding:0;list-style:none;counter-reset:rv}
+.rv-chain li{position:relative;padding:.7rem 0 .9rem 2.4rem;border-left:3px solid var(--unit-accent,#2563c5);margin-left:.85rem;counter-increment:rv}
+.rv-chain li::before{content:counter(rv);position:absolute;left:-1.05rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--unit-accent,#2563c5);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.rv-chain li:last-child{border-left-color:transparent}
+.rv-chain small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.rv-chain span{display:block;font-size:1.02rem;font-weight:700;line-height:1.35}
+@media(min-width:1151px){.idea-visual:has(.rv-chips),.idea-visual:has(.rv-chain){align-self:center}}
+.idea-visual{overflow:visible}
+.idea-visual .rv svg,.idea-visual figure.rv svg{max-width:none!important;width:100%}
+@media(min-width:900px){.big-picture.has-aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

@@ -150,13 +150,13 @@ def meet(l):
 
 # ---- Lesson design: big picture, path, extension (EXCELLENCE.md 1a) -------------------------------------------------
 
-def big_picture(l, secs=()):
+def big_picture(l, secs=(), aside=''):
     """Lesson opener. l['big_picture'] = {hook, question, outcome, know[], fits}. All keys optional.
     secs = [(id, label)] of the page's sections, shown as 'Your path' so the progression is visible."""
     b = l.get('big_picture')
     if not b:
         return ''
-    out = '<section id="big-picture" class="big-picture" aria-label="The big picture"><div class="section-kicker">The big picture</div>'
+    out = '<section id="big-picture" class="big-picture' + (' has-aside' if aside else '') + '" aria-label="The big picture"><div class="bp-main"><div class="section-kicker">The big picture</div>'
     if b.get('hook'):
         out += f'<p class="bp-hook">{e(b["hook"])}</p>'
     if b.get('question'):
@@ -170,6 +170,9 @@ def big_picture(l, secs=()):
         rows += f'<div><dt>Where it fits</dt><dd>{e(b["fits"])}</dd></div>'
     if rows:
         out += f'<dl class="bp-rows">{rows}</dl>'
+    out += '</div>'
+    if aside:
+        out += f'<div class="bp-aside">{aside}</div>'
     return out + '</section>'
 
 def dig_deeper(l):
