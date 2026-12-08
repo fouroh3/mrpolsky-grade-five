@@ -1324,3 +1324,21 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .wow-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));align-items:stretch}
 .wow-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.wow-grid:has(>:nth-child(4):last-child){grid-template-columns:1fr}}
+
+/* Layout pass 3 (Dec 8): single photo uses the column; footer lines up with page edges; guided steps lose dead space */
+@media(min-width:900px){
+  .photo-row[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+  .photo-row[data-n="1"] .real-photo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+  .photo-row[data-n="1"] .real-photo-img{aspect-ratio:auto;min-height:340px;max-height:460px}
+  .photo-row[data-n="1"] .real-photo figcaption{align-content:center;padding:1.4rem 1.6rem;gap:.8rem}
+  .photo-row[data-n="1"] .real-photo-cap{font-size:1.15rem;line-height:1.4}
+  .photo-row[data-n="1"] .real-photo-notice{font-size:1rem}
+}
+.guided-step .guided-feedback:empty{display:none}
+.guided-step{padding-bottom:1.1rem}
+.footer-map,.footer-base{max-width:none;padding-inline:clamp(1rem,2.2vw,2.2rem)}
+@media(min-width:1000px){.footer-map{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem 2.4rem}}
+.site-footer{max-width:none;margin-inline:0}
+.site-footer>.footer-map{display:grid;flex-wrap:nowrap}
+.site-footer>.footer-base{display:flex}
+.site-footer>.footer-base{align-items:center}
