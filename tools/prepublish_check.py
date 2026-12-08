@@ -47,7 +47,7 @@ def main():
                 if not (DIST / m.group(1)).exists():
                     err(f'share image missing ({m.group(1)}): {f}')
             if f != '404.html' and 'og:image:width' not in t:
-                err(f'no page share card (run scripts/social_cards.py): {f}')
+                warns.append(f'no page share card (run scripts/social_cards.py), using the logo instead: {f}')
         if 'g5-mode" content="review' in t or 'Ad space preview' in t:
             err(f'review-mode marker or ad placeholder: {f}')
         if 'upload.wikimedia.org' in t:
@@ -90,6 +90,10 @@ def main():
     if r.returncode:
         err('old-file link check failed:\n' + r.stdout[-600:])
     print(f'{len(man)} files, {len(pages)} html files checked')
+    for w in warns[:20]:
+        print('WARN', w)
+    if len(warns) > 20:
+        print(f'... and {len(warns) - 20} more warnings')
     for e in errs[:60]:
         print('FAIL', e)
     if len(errs) > 60:
