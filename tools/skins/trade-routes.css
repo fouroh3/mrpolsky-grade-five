@@ -1,0 +1,15 @@
+/* Old merchant's map: leather, parchment, wax-seal red, rope border */
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@600;700&display=swap');
+:root{--bg:#e9dcc0;--paper:#fbf4e2;--line:#cdb88a;--chip:#f6ecd2;--chip-line:#cdb88a;--ink:#2d2010;--muted:#6a5535;--leather:#4a2c17}
+html.dark{--bg:#17110a;--paper:#241a10;--line:#5a4526;--chip:#2b2012;--chip-line:#5a4526;--leather:#2a1a0c}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.03em}
+body{font-family:"IM Fell English","DM Sans",Georgia,serif;font-size:16px}
+button{font-family:inherit}
+.top{background:linear-gradient(#5a3820,#3a2111);border-bottom:4px double #d9a62e;color:#fbeecb;position:relative}
+.brand h1{color:#fbe7a8;text-shadow:0 1px 0 #000}
+.brand .sub{color:#e3cf9d;font-style:italic}
+.top::before{content:"";position:absolute;right:14px;top:50%;width:46px;height:46px;transform:translateY(-50%);opacity:.0}
+.routes{background:rgba(0,0,0,.22);border-color:rgba(251,231,168,.45)}
+.routes button,.routes .rt{background:rgba(255,235,180,.1);border-color:rgba(251,231,168,.5);color:#fbeecb}
+.routes [aria-selected="true"],.routes .on{background:#d9a62e;color:#2d1a08}
+.mapwrap{box-shadow:inset 0 0 0 3px var(--leather),inset 0 0 0 5px #d9a62e,inset 0 0 60px rgba(90,56,20,.35)}

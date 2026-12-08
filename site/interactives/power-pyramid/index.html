@@ -345,6 +345,21 @@ html.dark .gbar.w .col2{background:linear-gradient(180deg,#5eead4,#2a9d8f)}
 #v-classes .actions{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:700px){.side-head h2{font-size:16px}.prog b{font-size:20px}#v-classes .side{padding:10px 12px;gap:8px}#v-classes .chip{min-height:40px;font-size:12px;padding:3px 8px 3px 4px}#v-classes .msg{font-size:13px}}
 </style>
+<link id="topic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap">
+<style id="topic-skin">
+/* Egypt: papyrus, lapis and gold, hieroglyph frieze */
+:root{--bg:#f4e8c9;--paper:#fffaf0;--line:#dcc592;--soft:#f6ead0;--ink:#2a1d0a;--muted:#6b5630;--blue:#17407a;--lapis:#17407a;--goldb:#d9a62e}
+html.dark{--bg:#10192b;--paper:#17233a;--line:#4a4326;--soft:#1f2c47;--lapis:#0e2a55;--goldb:#e8b84a}
+h1,h2,h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.02em}
+.top{background:linear-gradient(#1a468a,#0f2c5a);border-bottom:3px solid var(--goldb);position:relative;color:#fff}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:8px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--goldb) 0 10px,transparent 10px 18px,#2aa198 18px 28px,transparent 28px 36px);opacity:.85;border-radius:0 0 4px 4px}
+.brand h1{color:#fff7dd;font-size:clamp(15px,2.2vw,20px);display:inline-block;padding:3px 16px;border:2px solid var(--goldb);border-radius:999px;background:rgba(0,0,0,.18)}
+.eyebrow{color:#f3d98a;letter-spacing:.14em;text-transform:uppercase}
+.tab{color:#f3e7c4;border-color:rgba(243,217,138,.45);background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"]{background:var(--goldb);color:#2a1d0a;border-color:#fff1bf}
+.card,.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--goldb),var(--shadow)}
+.tabs{background:rgba(0,0,0,.25)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

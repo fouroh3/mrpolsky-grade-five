@@ -217,6 +217,19 @@ html.dark .seg2 button[aria-pressed="true"]{color:#0d192b}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link id="topic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap">
+<style id="topic-skin">
+/* Greek temple: marble wall, carved header, meander (Greek key) border */
+:root{--wall:#f7f3ea;--wall2:#ece5d4;--paper:#fffdf7;--bg:#efe8d8;--line:#d6c9a8;--ink:#2a2418;--muted:#675c43}
+html.dark{--wall:#1b2233;--wall2:#141a28}
+h1{font-family:Cinzel,Georgia,serif;letter-spacing:.06em}
+header{background:linear-gradient(#f9f6ee,#e6dec9);border-bottom:0;color:var(--ink);position:relative;padding-bottom:14px}
+html.dark header{background:linear-gradient(#26304a,#1a2236);color:#f2ead6}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9V1h8v6H4V4h2' fill='none' stroke='%231f5fa8' stroke-width='1.6'/%3E%3Cpath d='M10 9h10V1' fill='none' stroke='%231f5fa8' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;border-top:2px solid #c9a24a;opacity:.9}
+.ibtn{border-color:#c9a24a;background:#fffdf7}
+html.dark .ibtn{background:#22304c}
+</style>
 </head>
 <body>
 <div class="app">
