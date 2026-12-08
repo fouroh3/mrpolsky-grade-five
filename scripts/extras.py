@@ -307,7 +307,7 @@ def story_strip(unit, link_to):
                   f'<span><small>{e(st.get("kicker", "A true story"))}</small>{e(st["title"])}</span></a>')
     if not tiles:
         return ''
-    return ('<section id="stories" class="topic-section story-strip"><div class="section-kicker">Start with a story</div><h2>True stories from the ancient world</h2>'
+    return (f'<section id="stories" class="topic-section story-strip"><div class="section-kicker">Start with a story</div><h2>{e(unit.get("stories_heading", "True stories from the ancient world"))}</h2>'
             f'<p>Every lesson opens with a real story: a mystery, a mission, a near-disaster. Pick one that sounds amazing.</p><div class="story-strip-grid">{tiles}</div></section>')
 
 def civ_files(unit, link_to):
