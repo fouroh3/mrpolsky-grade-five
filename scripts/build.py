@@ -573,8 +573,8 @@ def build_student_start():
     tl = ''.join(f'<li><span aria-hidden="true">{i}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in tools)
     body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Start here</span></nav>'
             '<p class="eyebrow">For students</p><h1>Start here</h1><p>Every lesson works the same way, so once you learn one you know them all. Pick a subject, pick a unit, and follow the steps.</p></header>'
-            f'<section class="topic-section"><div class="section-kicker">Every lesson</div><h2>Eight steps, always in this order</h2><ol class="flow-steps">{steps}</ol>'
-            '<p class="muted">You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
+            f'<section class="topic-section"><div class="section-kicker">Every lesson</div><h2>Eight steps in every lesson</h2><ol class="flow-steps">{steps}</ol>'
+            '<p class="muted">Some lessons also open with a true story or a quick quiz, and Social Studies calls the Examples step “Look closer”. You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
             f'<section class="topic-section"><div class="section-kicker">Pick one</div><h2>Where do you want to go?</h2><div class="home-subjects">{subj}</div></section>'
             f'<section class="topic-section"><div class="section-kicker">Helpful buttons</div><h2>Things that make learning easier</h2><ul class="tool-list">{tl}</ul></section></div>')
     page(frm, 'Start here: how to use this site', 'A quick guide for students: how Grade 5 lessons work, where to begin and what the Listen, search and progress buttons do.', body, active='home', crumbs=[('Start here', frm)], publish=True)

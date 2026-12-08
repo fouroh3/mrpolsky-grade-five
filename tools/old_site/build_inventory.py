@@ -44,9 +44,9 @@ PAGES = [
      'Science hub. Old units are 1996 topics; new units still to be defined in site.json.'),
     ('languagearts.html', 'la', 'la-hub', 'Language Arts Resources', 808, 'Grammar, narrative writing, novel studies, poetry', 'strong', 'keep', 'languagearts.html', 2,
      'LA hub: grammar, spelling, story writing, Wonder/Hatchet novel studies, reading responses, poetry forms.'),
-    ('stem.html', 'science', 'coding', 'STEM Resources', 592, 'Coding apps, robots (class kit)', 'partial', 'keep', 'stem.html', 3,
+    ('stem.html', 'science', 'coding', 'STEM Resources', 592, 'Coding apps, robots (class kit)', 'partial', 'redirect', 'science/coding-design/index.html', 3,
      'Mostly class-kit robots (Sphero, EV3, Dash) and a Tynker sign-in for @educbe.ca. Rebuild as a public "Learn to code" page; drop sign-in instructions.'),
-    ('polsky.html', 'about', '', 'About Mr. Polsky', 450, 'About the teacher', 'n/a', 'keep', 'polsky.html', 2,
+    ('polsky.html', 'about', '', 'About Mr. Polsky', 450, 'About the teacher', 'n/a', 'redirect', 'grown-ups.html', 2,
      'Keep as About page (E-E-A-T: real teacher, real classroom). Footer currently links to Grade 8 about page instead.'),
     ('calendar.html', 'class', '', "Mr. Polsky's Classroom Calendar", 16, 'Class calendar embed', 'n/a', 'retire', 'index.html', 3,
      'Embedded Google class calendar. No public value.'),
@@ -67,13 +67,13 @@ PAGES = [
     ('social-studies-famousfive.html', 'social', 'stories-of-canada', 'The Famous Five', 440, 'Famous Five / Persons Case', 'keep-depth', 'keep', 'social-studies-famousfive.html', 1, 'Strong evergreen search topic. Rebuild as a full lesson.'),
     ('socialstudies-currenteventssources.html', 'social', 'informed-citizenship', 'Current Events News Sources', 135, 'Current events', 'strong', 'keep', 'socialstudies-currenteventssources.html', 2, 'Fits new Informed Citizenship. Replace adult news sites with kid-safe ones (CBC Kids News, Teaching Kids News).'),
     # Science
-    ('science-weatherlinks.html', 'science', 'weather', 'Weather Watch Web Links', 430, 'Weather Watch', 'partial', 'keep', 'science-weatherlinks.html', 2, 'Becomes Weather unit hub material; verify new Gr5 science weather/climate outcomes.'),
-    ('science-weathertypesofclouds.html', 'science', 'weather', 'Types of Clouds', 168, 'Weather Watch', 'partial', 'keep', 'science-weathertypesofclouds.html', 2, 'Real lesson text (cloud types). Good evergreen search topic.'),
-    ('science-weatherinstruments.html', 'science', 'weather', 'Weather Instruments', 400, 'Weather Watch', 'partial', 'keep', 'science-weatherinstruments.html', 2, 'Real lesson text. Good evergreen search topic.'),
-    ('science-weathersymbols.html', 'science', 'weather', 'Weather Symbols', 19, 'Weather Watch', 'partial', 'keep', 'science-weathersymbols.html', 3, 'Image-only page today; needs real text.'),
-    ('science-wetlandslinks.html', 'science', 'wetlands', 'Wetlands Web Links', 539, 'Wetland Ecosystems', 'partial', 'keep', 'science-wetlandslinks.html', 2, 'Becomes Wetland Ecosystems hub material (fits ecosystems / living systems).'),
-    ('science-chemistrylinks.html', 'science', 'matter', 'Classroom Chemistry Web Links', 333, 'Classroom Chemistry', 'partial', 'keep', 'science-chemistrylinks.html', 2, 'Maps to Matter (states, mixtures, changes).'),
-    ('science-electricitymagnetismlinks.html', 'science', 'electricity', 'Electricity & Magnetism Links', 419, 'Electricity & Magnetism', 'partial', 'keep', 'science-electricitymagnetismlinks.html', 2, 'Maps to Energy. Car-kit photos page belongs with it.'),
+    ('science-weatherlinks.html', 'science', 'weather', 'Weather Watch Web Links', 430, 'Weather Watch', 'partial', 'redirect', 'science/weather-climate/index.html', 2, 'Becomes Weather unit hub material; verify new Gr5 science weather/climate outcomes.'),
+    ('science-weathertypesofclouds.html', 'science', 'weather', 'Types of Clouds', 168, 'Weather Watch', 'partial', 'redirect', 'science/weather-climate/clouds.html', 2, 'Real lesson text (cloud types). Good evergreen search topic.'),
+    ('science-weatherinstruments.html', 'science', 'weather', 'Weather Instruments', 400, 'Weather Watch', 'partial', 'redirect', 'science/weather-climate/measuring-weather.html', 2, 'Real lesson text. Good evergreen search topic.'),
+    ('science-weathersymbols.html', 'science', 'weather', 'Weather Symbols', 19, 'Weather Watch', 'partial', 'redirect', 'science/weather-climate/measuring-weather.html', 3, 'Image-only page today; needs real text.'),
+    ('science-wetlandslinks.html', 'science', 'wetlands', 'Wetlands Web Links', 539, 'Wetland Ecosystems', 'partial', 'redirect', 'science/wetland-ecosystems/index.html', 2, 'Becomes Wetland Ecosystems hub material (fits ecosystems / living systems).'),
+    ('science-chemistrylinks.html', 'science', 'matter', 'Classroom Chemistry Web Links', 333, 'Classroom Chemistry', 'partial', 'redirect', 'science/matter/mixtures.html', 2, 'Maps to Matter (states, mixtures, changes).'),
+    ('science-electricitymagnetismlinks.html', 'science', 'electricity', 'Electricity & Magnetism Links', 419, 'Electricity & Magnetism', 'partial', 'redirect', 'science/energy-resources/electric-circuits.html', 2, 'Maps to Energy. Car-kit photos page belongs with it.'),
     # Math extras
     ('math-marchmadness.html', 'math', 'data-probability', 'March Madness Math', 247, 'Data & probability project', 'strong', 'keep', 'math-marchmadness.html', 2, 'Seasonal traffic every March. Update bracket each year.'),
     # Language Arts
@@ -82,7 +82,7 @@ PAGES = [
     ('pictures/index.html', 'class', '', "Mr. Polsky's Camera", 60, 'Class photos', 'n/a', 'retire', 'index.html', 3, 'Class photo album.'),
     ('pictures/one-year-later.html', 'class', '', 'One Year Later', 66, 'Class photos', 'n/a', 'retire', 'index.html', 3,
      'PRIVACY: student photos saved under students\' first names (pictures/images/one-year-later/.../<Name>.png). Do not migrate.'),
-    ('pictures/carkits.html', 'class', '', 'Car Kit Races', 96, 'Class photos (electricity project)', 'n/a', 'retire', 'science-electricitymagnetismlinks.html', 3,
+    ('pictures/carkits.html', 'class', '', 'Car Kit Races', 96, 'Class photos (electricity project)', 'n/a', 'retire', 'science/energy-resources/electric-circuits.html', 3,
      'Student photos. Do not migrate the photos; the project idea can live in the Electricity unit.'),
     ('pictures/firstday.html', 'class', '', 'First Day', 58, 'Class photos', 'n/a', 'retire', 'index.html', 3, 'Student photos. Do not migrate.'),
     ('News/index.html', 'class', '', 'Polsky News Network', 694, 'Class newsletter', 'n/a', 'retire', 'index.html', 3, 'Class newsletter front page.'),
@@ -317,7 +317,7 @@ LEGACY = [
     ('Math.html', 'math.html'), ('Science.html', 'science.html'),
     ('Math-MarchMadness.html', 'math-marchmadness.html'),
     ('LA-PixarStoryRules.html', 'languagearts-pixarstoryrules.html'),
-    ('Science-ClassroomChemistryLinks.html', 'science-chemistrylinks.html'),
+    ('Science-ClassroomChemistryLinks.html', 'science/matter/mixtures.html'),
     ('Pictures/Pages/NWMP_Troop_Pictures.html', 'socialstudies-nwmp-links.html'),
     ('regionsofcanada/index.html', 'regionsofcanada/regions-index.html'),  # live 200 duplicate of the hub
     ('the-case-that-made-him-a-sergeant-2.jpg', EW + 'the-case-that-made-him-a-sergeant.jpg'),
@@ -395,7 +395,7 @@ EXTRA_LIVE = [
     ('pictures/nwmptroops.html', 'class', '', 'retire', 'socialstudies-nwmp-links.html', 'Class photo page.'),
     ('pictures/innovationweek.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
     ('pictures/photoresidencytrip.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
-    ('pictures/wetlandsfieldtrip.html', 'class', '', 'retire', 'science-wetlandslinks.html', 'Class photo page.'),
+    ('pictures/wetlandsfieldtrip.html', 'class', '', 'retire', 'science/wetland-ecosystems/index.html', 'Class photo page.'),
     ('pictures/outdoored.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
     ('pictures/fishcreekpark.html', 'class', '', 'retire', 'index.html', 'Class photo page.'),
     ('News/Entries/2014/11/13_Its_C..._C..._Cold_-_November_Update.html', 'class', '', 'retire', 'index.html', '2014 newsletter still on server.'),
@@ -424,6 +424,9 @@ TYPOS = [
     ('regionsofcan/great-lakes-and-st-lawrence-region.html', 'regionsofcanada/great-lakes-and-st-lawrence-region.html'),
     ('pictures/', 'index.html'),
 ]
+
+# Old top-level pages that now redirect into the new unit pages (checked Dec 8 2026).
+MOVED = {'stem.html': 'science/coding-design/index.html', 'polsky.html': 'grown-ups.html', 'science-weatherlinks.html': 'science/weather-climate/index.html', 'science-weathertypesofclouds.html': 'science/weather-climate/clouds.html', 'science-weatherinstruments.html': 'science/weather-climate/measuring-weather.html', 'science-weathersymbols.html': 'science/weather-climate/measuring-weather.html', 'science-wetlandslinks.html': 'science/wetland-ecosystems/index.html', 'science-chemistrylinks.html': 'science/matter/mixtures.html', 'science-electricitymagnetismlinks.html': 'science/energy-resources/electric-circuits.html'}
 
 # Root pages that EverWeb mis-linked from inside News posts (News/Entries/<year>/<page>), all 404.
 TOP_LEVEL = {'polsky.html', 'stem.html', 'math.html', 'science.html', 'social-studies.html', 'languagearts.html',
@@ -537,6 +540,11 @@ def main():
         w = csv.writer(f)
         w.writerow(head)
         w.writerows(rows)
+    for r in redirects:
+        r['to'] = MOVED.get(r['to'], r['to'])
+    hop = {r['from']: r['to'] for r in redirects if not r['from'].startswith('News/Entries/')}
+    for r in redirects:
+        r['to'] = hop.get(r['to'], r['to'])
     seen, uniq = set(), []
     for r in redirects:
         if r['from'] not in seen:

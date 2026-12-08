@@ -4,8 +4,8 @@ math.html,page,math,math-hub,Math Resources,All Gr5 math (1996 PoS),n/a,keep,mat
 social-studies.html,page,social,social-hub,Social Studies Resources,"Canada: Regions, History",partial,keep,social-studies.html,1,,4014,49853,yes,"1500 words. Historic traffic engine. No meta description today. Hub for Regions, Stories of Canada, Ancient Civs, Citizenship."
 science.html,page,science,science-hub,Science Resources,"Weather, Wetlands, Chemistry, Electricity",partial,keep,science.html,2,,372,8017,yes,742 words. Science hub. Old units are 1996 topics; new units still to be defined in site.json.
 languagearts.html,page,la,la-hub,Language Arts Resources,"Grammar, narrative writing, novel studies, poetry",strong,keep,languagearts.html,2,,737,14588,yes,"808 words. LA hub: grammar, spelling, story writing, Wonder/Hatchet novel studies, reading responses, poetry forms."
-stem.html,page,science,coding,STEM Resources,"Coding apps, robots (class kit)",partial,keep,stem.html,3,,25,2731,yes,"592 words. Mostly class-kit robots (Sphero, EV3, Dash) and a Tynker sign-in for @educbe.ca. Rebuild as a public ""Learn to code"" page; drop sign-in instructions."
-polsky.html,page,about,,About Mr. Polsky,About the teacher,n/a,keep,polsky.html,2,,6,1664,yes,"450 words. Keep as About page (E-E-A-T: real teacher, real classroom). Footer currently links to Grade 8 about page instead."
+stem.html,page,science,coding,STEM Resources,"Coding apps, robots (class kit)",partial,redirect,science/coding-design/index.html,3,,25,2731,yes,"592 words. Mostly class-kit robots (Sphero, EV3, Dash) and a Tynker sign-in for @educbe.ca. Rebuild as a public ""Learn to code"" page; drop sign-in instructions."
+polsky.html,page,about,,About Mr. Polsky,About the teacher,n/a,redirect,grown-ups.html,2,,6,1664,yes,"450 words. Keep as About page (E-E-A-T: real teacher, real classroom). Footer currently links to Grade 8 about page instead."
 calendar.html,page,class,,Mr. Polsky's Classroom Calendar,Class calendar embed,n/a,retire,index.html,3,,,,yes,16 words. Embedded Google class calendar. No public value.
 regionsofcanada/regions-index.html,page,social,regions-of-canada,Regions of Canada Information,Physical regions of Canada,keep-depth,keep,regionsofcanada/regions-index.html,1,,4976,314798,yes,106 words. Unit hub. Built.
 regionsofcanada/cordillera-region.html,page,social,regions-of-canada,Cordillera,Physical regions of Canada,keep-depth,keep,regionsofcanada/cordillera-region.html,1,,4010,463755,yes,637 words. Built.
@@ -20,18 +20,18 @@ socialstudies-nwmp-links.html,page,social,stories-of-canada,NWMP Links,North-Wes
 socialstudies-newcomerslinks.html,page,social,stories-of-canada,Newcomers Web Links,"Settling the West, newcomers to Alberta",keep-depth,keep,socialstudies-newcomerslinks.html,1,,20,1469,yes,371 words. Becomes the Newcomers to the West lesson; 7 Alberta pioneer biographies.
 social-studies-famousfive.html,page,social,stories-of-canada,The Famous Five,Famous Five / Persons Case,keep-depth,keep,social-studies-famousfive.html,1,,73,5767,yes,440 words. Strong evergreen search topic. Rebuild as a full lesson.
 socialstudies-currenteventssources.html,page,social,informed-citizenship,Current Events News Sources,Current events,strong,keep,socialstudies-currenteventssources.html,2,,146,4740,yes,"135 words. Fits new Informed Citizenship. Replace adult news sites with kid-safe ones (CBC Kids News, Teaching Kids News)."
-science-weatherlinks.html,page,science,weather,Weather Watch Web Links,Weather Watch,partial,keep,science-weatherlinks.html,2,,1,336,yes,430 words. Becomes Weather unit hub material; verify new Gr5 science weather/climate outcomes.
-science-weathertypesofclouds.html,page,science,weather,Types of Clouds,Weather Watch,partial,keep,science-weathertypesofclouds.html,2,,215,8311,yes,168 words. Real lesson text (cloud types). Good evergreen search topic.
-science-weatherinstruments.html,page,science,weather,Weather Instruments,Weather Watch,partial,keep,science-weatherinstruments.html,2,,172,33968,yes,400 words. Real lesson text. Good evergreen search topic.
-science-weathersymbols.html,page,science,weather,Weather Symbols,Weather Watch,partial,keep,science-weathersymbols.html,3,,3,399,yes,19 words. Image-only page today; needs real text.
-science-wetlandslinks.html,page,science,wetlands,Wetlands Web Links,Wetland Ecosystems,partial,keep,science-wetlandslinks.html,2,,1,299,yes,539 words. Becomes Wetland Ecosystems hub material (fits ecosystems / living systems).
-science-chemistrylinks.html,page,science,matter,Classroom Chemistry Web Links,Classroom Chemistry,partial,keep,science-chemistrylinks.html,2,,13,1089,yes,"333 words. Maps to Matter (states, mixtures, changes)."
-science-electricitymagnetismlinks.html,page,science,electricity,Electricity & Magnetism Links,Electricity & Magnetism,partial,keep,science-electricitymagnetismlinks.html,2,,21,2171,yes,419 words. Maps to Energy. Car-kit photos page belongs with it.
+science-weatherlinks.html,page,science,weather,Weather Watch Web Links,Weather Watch,partial,redirect,science/weather-climate/index.html,2,,1,336,yes,430 words. Becomes Weather unit hub material; verify new Gr5 science weather/climate outcomes.
+science-weathertypesofclouds.html,page,science,weather,Types of Clouds,Weather Watch,partial,redirect,science/weather-climate/clouds.html,2,,215,8311,yes,168 words. Real lesson text (cloud types). Good evergreen search topic.
+science-weatherinstruments.html,page,science,weather,Weather Instruments,Weather Watch,partial,redirect,science/weather-climate/measuring-weather.html,2,,172,33968,yes,400 words. Real lesson text. Good evergreen search topic.
+science-weathersymbols.html,page,science,weather,Weather Symbols,Weather Watch,partial,redirect,science/weather-climate/measuring-weather.html,3,,3,399,yes,19 words. Image-only page today; needs real text.
+science-wetlandslinks.html,page,science,wetlands,Wetlands Web Links,Wetland Ecosystems,partial,redirect,science/wetland-ecosystems/index.html,2,,1,299,yes,539 words. Becomes Wetland Ecosystems hub material (fits ecosystems / living systems).
+science-chemistrylinks.html,page,science,matter,Classroom Chemistry Web Links,Classroom Chemistry,partial,redirect,science/matter/mixtures.html,2,,13,1089,yes,"333 words. Maps to Matter (states, mixtures, changes)."
+science-electricitymagnetismlinks.html,page,science,electricity,Electricity & Magnetism Links,Electricity & Magnetism,partial,redirect,science/energy-resources/electric-circuits.html,2,,21,2171,yes,419 words. Maps to Energy. Car-kit photos page belongs with it.
 math-marchmadness.html,page,math,data-probability,March Madness Math,Data & probability project,strong,keep,math-marchmadness.html,2,,33,615,yes,247 words. Seasonal traffic every March. Update bracket each year.
 languagearts-pixarstoryrules.html,page,la,writing,Pixar Story Rules,Narrative writing,strong,keep,languagearts-pixarstoryrules.html,2,,2,48,yes,"132 words. Popular evergreen topic (""Pixar story spine""). Rebuild as a full writing lesson."
 pictures/index.html,page,class,,Mr. Polsky's Camera,Class photos,n/a,retire,index.html,3,,,,yes,60 words. Class photo album.
 pictures/one-year-later.html,page,class,,One Year Later,Class photos,n/a,retire,index.html,3,,,,yes,66 words. PRIVACY: student photos saved under students' first names (pictures/images/one-year-later/.../<Name>.png). Do not migrate.
-pictures/carkits.html,page,class,,Car Kit Races,Class photos (electricity project),n/a,retire,science-electricitymagnetismlinks.html,3,,,,yes,96 words. Student photos. Do not migrate the photos; the project idea can live in the Electricity unit.
+pictures/carkits.html,page,class,,Car Kit Races,Class photos (electricity project),n/a,retire,science/energy-resources/electric-circuits.html,3,,,,yes,96 words. Student photos. Do not migrate the photos; the project idea can live in the Electricity unit.
 pictures/firstday.html,page,class,,First Day,Class photos,n/a,retire,index.html,3,,,,yes,58 words. Student photos. Do not migrate.
 News/index.html,page,class,,Polsky News Network,Class newsletter,n/a,retire,index.html,3,,,,yes,694 words. Class newsletter front page.
 News/archive.html,page,class,,News archive,Class newsletter archive,n/a,retire,index.html,3,,,,yes,2792 words. No <title>.
@@ -240,7 +240,7 @@ Math.html,legacy-url,,,,,,redirect,math.html,2,,,,no,Old link target; 404 or dup
 Science.html,legacy-url,,,,,,redirect,science.html,2,,,,no,Old link target; 404 or duplicate today.
 Math-MarchMadness.html,legacy-url,,,,,,redirect,math-marchmadness.html,2,,,,no,Old link target; 404 or duplicate today.
 LA-PixarStoryRules.html,legacy-url,,,,,,redirect,languagearts-pixarstoryrules.html,2,,,,no,Old link target; 404 or duplicate today.
-Science-ClassroomChemistryLinks.html,legacy-url,,,,,,redirect,science-chemistrylinks.html,2,,,,no,Old link target; 404 or duplicate today.
+Science-ClassroomChemistryLinks.html,legacy-url,,,,,,redirect,science/matter/mixtures.html,2,,,,no,Old link target; 404 or duplicate today.
 Pictures/Pages/NWMP_Troop_Pictures.html,legacy-url,,,,,,redirect,socialstudies-nwmp-links.html,2,,,,no,Old link target; 404 or duplicate today.
 regionsofcanada/index.html,legacy-url,,,,,,redirect,regionsofcanada/regions-index.html,2,,,,no,Old link target; 404 or duplicate today.
 the-case-that-made-him-a-sergeant-2.jpg,legacy-url,,,,,,redirect,ewExternalFiles/the-case-that-made-him-a-sergeant.jpg,2,,,,no,Old link target; 404 or duplicate today.
@@ -305,7 +305,7 @@ ewExternalFiles/2.%20Sept%2026.pdf,file,class,,2. Sept 26,,,review,Daniel to dec
 pictures/nwmptroops.html,page,class,,nwmptroops,,,retire,socialstudies-nwmp-links.html,3,,1,92,no,"Live, not in sitemap (found via Search Console). Class photo page."
 pictures/innovationweek.html,page,class,,innovationweek,,,retire,index.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
 pictures/photoresidencytrip.html,page,class,,photoresidencytrip,,,retire,index.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
-pictures/wetlandsfieldtrip.html,page,class,,wetlandsfieldtrip,,,retire,science-wetlandslinks.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
+pictures/wetlandsfieldtrip.html,page,class,,wetlandsfieldtrip,,,retire,science/wetland-ecosystems/index.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
 pictures/outdoored.html,page,class,,outdoored,,,retire,index.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
 pictures/fishcreekpark.html,page,class,,fishcreekpark,,,retire,index.html,3,,,,no,"Live, not in sitemap (found via Search Console). Class photo page."
 News/Entries/2014/11/13_Its_C..._C..._Cold_-_November_Update.html,page,class,,13_Its_C..._C..._Cold_-_November_Update,,,retire,index.html,3,,3,107,no,"Live, not in sitemap (found via Search Console). 2014 newsletter still on server."
