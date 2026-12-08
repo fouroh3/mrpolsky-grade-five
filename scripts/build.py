@@ -403,7 +403,7 @@ def build_region_lesson(unit, i, l):
     pager += '</nav>'
     blocks = [
         ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
-                           f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'),
+                           f'<div class="idea-list">{ideas}</div>{extras.photos(l)}{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'),
         ('check', 'check', extras.quick_check(l)),
         ('video', 'video', video_section(l['video'])),
         ('video2', 'video2', video_section(l['video2'], 'video2', 'More to watch') if l.get('video2') else ''),
