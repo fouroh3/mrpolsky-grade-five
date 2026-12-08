@@ -131,7 +131,7 @@ def meet(l):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
         ph = p.get('photo')  # {src, alt, credit, href?}: a real photograph; shown large, credited in the card footer
-        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
+        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
                 else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
         scene = f'<p class="meet-scene">{e(p["scene"])}</p>' if p.get('scene') else ''
         credit = (f' Photo: <a href="{e(ph["href"])}" target="_blank" rel="noopener">{e(ph["credit"])}</a>.' if ph.get('href') else f' Photo: {e(ph["credit"])}.') if ph else ''

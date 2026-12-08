@@ -21,7 +21,7 @@ ORDER = [
     ('big_picture', 'start'), ('story', 'start'),
     ('learn', 'learn'),
     ('video', 'video'), ('video2', 'video'), ('check', 'video'), ('ad_early', 'video'),
-    ('stories', 'explore'), ('meet', 'explore'), ('explore', 'explore'), ('visit', 'explore'), ('lab', 'explore'), ('map', 'explore'),
+    ('stories', 'explore'), ('meet', 'explore'), ('geo', 'explore'), ('explore', 'explore'), ('visit', 'explore'), ('lab', 'explore'), ('map', 'explore'),
     ('examples', 'examples'), ('misconception', 'examples'),
     ('guided', 'guided'), ('ad_break', 'guided'),
     ('practice', 'practice'), ('write', 'practice'),

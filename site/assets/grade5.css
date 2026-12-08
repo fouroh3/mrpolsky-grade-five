@@ -1507,3 +1507,21 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .theme-nwmp .meet-card header{border-bottom-color:var(--nw-scarlet)}
 .theme-nwmp .primary{background:var(--nw-scarlet);border-color:var(--nw-scarlet)}
 @media(max-width:900px){.theme-nwmp .immersive-heading .breadcrumb:after{display:none}}
+
+/* ===== Timeline beats: give the dates room so they never touch the dots (Dec 8) ===== */
+@media(min-width:601px){
+ .story-beats::before{left:7.3rem}
+ .story .beat{grid-template-columns:6.4rem minmax(0,1fr);column-gap:2.4rem}
+ .story .beat::before{left:6.92rem;top:.6rem}
+ .beat-when{padding-right:.2rem}
+ .beat-when b{white-space:nowrap}
+ .beat-when small{max-width:6.4rem;margin-left:auto;overflow-wrap:anywhere}
+ .story-beats{gap:var(--sp-5,2rem)}
+}
+
+/* Portraits share one look: baked sepia for our own files, this filter for hotlinked ones */
+.meet-portrait img.meet-tone{filter:grayscale(1) sepia(.65) contrast(1.05) brightness(.97)}
+
+/* Big-number "stat" visuals: wrap instead of running off the card (all subjects) */
+.idea-visual>div[style*="display:flex"]{flex-wrap:wrap;min-width:0}
+.idea-visual>div[style*="display:flex"]>div{min-width:0;overflow-wrap:anywhere}
