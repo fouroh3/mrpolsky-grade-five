@@ -20,8 +20,40 @@ THEME = {  # dark panel, footer band, accent text
     'Science': ('#06403b', '#042f2b', '#7ee8d8'), 'Language Arts': ('#4d2a06', '#391e04', '#ffd27a')}
 DEFAULT = ('#102640', '#0a1a2e', '#9cc1ff')
 
+def blurb(desc, limit):
+    """A short plain blurb: drop the 'Grade 5 lesson:' lead-in, keep whole sentences or clauses, never cut a word in half."""
+    d = re.sub(r'^(Grade 5 [a-z ]*?(lesson|guide|unit)?:\s*)', '', desc.strip(), flags=re.I)
+    d = d[:1].upper() + d[1:]
+    if len(d) <= limit:
+        return d
+    first = re.split(r'(?<=[.?!])\s', d)[0]
+    if 30 <= len(first) <= limit:
+        return first
+    lead = d.split(': ', 1)[0]
+    if 25 <= len(lead) <= limit:
+        return lead + '.'
+    cut = d[:limit].rsplit(' ', 1)[0].rstrip(' ,;:')
+    for sep in (', ', ': ', '; '):
+        if sep in cut[40:]:
+            return cut[:cut.rfind(sep)].rstrip(' ,;:') + '.'
+    return cut + '…'
+
+FOCUS = {  # art files whose subject sits in one corner: (css size, css position) so the card shows the subject, not empty sky
+    'canada-regions.svg': ('auto 80%', '100% 50%'),
+}
+
 def slug(path):
     return re.sub(r'[^a-z0-9]+', '-', path.lower().replace('.html', '')).strip('-') or 'home'
+
+def home_arts():
+    out = []
+    for uid in ('place-value', 'ancient-civilizations', 'flight-floating', 'hatchet'):
+        p = ROOT / 'content/units' / f'{uid}.json'
+        a = json.loads(p.read_text()).get('art') if p.exists() else None
+        pa = next((q for q in (ROOT / 'site' / a, DIST / a) if a and q.exists()), None) if a else None
+        if pa:
+            out.append(pa)
+    return out
 
 def unit_arts(subject_id):
     """Pictures for pages that have no hero of their own: a subject page gets its units' art, the home page one per subject."""
@@ -33,8 +65,9 @@ def unit_arts(subject_id):
         for u in s['units']:
             p = ROOT / 'content/units' / f'{u["id"]}.json'
             a = json.loads(p.read_text()).get('art') if p.exists() else None
-            if a and (ROOT / 'site' / a).exists() and (ROOT / 'site' / a) not in arts:
-                arts.append(ROOT / 'site' / a)
+            pa = next((q for q in (ROOT / 'site' / a, DIST / a) if a and q.exists()), None) if a else None
+            if pa and pa not in arts:
+                arts.append(pa)
                 if not subject_id:
                     break
     return arts
@@ -62,18 +95,21 @@ def main():
             arts = [(DIST / 'assets' / m.group(1)).resolve()]
             accent = m.group(2)
         else:
-            arts = unit_arts(sid)[:4]
+            arts = home_arts() if rel == 'index.html' else unit_arts(sid)[:4]
             accent = None
         dark, band, acc2 = THEME.get(subject, DEFAULT)
         arts = [a for a in arts if a.exists()]
         if not arts:
             continue
         kicker = 'Grade 5 / ' + subject.upper() if subject else 'Grade 5'
+        unit = ent.get('unit') if ent.get('kind') == 'Lesson' else None
         desc = ent.get('description', '')
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice for Math, Science, Social Studies and Language Arts.'
-        cards.append({'slug': slug(rel), 'title': title, 'kicker': kicker, 'desc': desc, 'arts': [str(a) for a in arts],
+        cards.append({'slug': slug(rel), 'title': title, 'kicker': kicker, 'unit': unit,
+                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 150 if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else 120), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
+                      'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,
                       'vertical': ent.get('kind') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.iterdir():
