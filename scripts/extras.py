@@ -130,17 +130,21 @@ def meet(l):
     for i, p in enumerate(people):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
-        port = p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>'
+        ph = p.get('photo')  # {src, alt, credit, href?}: a real photograph; shown large, credited in the card footer
+        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
+                else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
+        scene = f'<p class="meet-scene">{e(p["scene"])}</p>' if p.get('scene') else ''
+        credit = (f' Photo: <a href="{e(ph["href"])}" target="_blank" rel="noopener">{e(ph["credit"])}</a>.' if ph.get('href') else f' Photo: {e(ph["credit"])}.') if ph else ''
         world = ''.join(f'<li>{e(w)}</li>' for w in p.get('world', []))
         fallback = ''.join(f'<p><b>{e(x["q"])}</b> {e(x["a"])}</p>' for x in qa)
-        cards += (f'<article class="meet-card" data-meet="{data}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
+        cards += (f'<article class="meet-card{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
                   f'<header><div class="meet-portrait" aria-hidden="true">{port}</div><div><h3>{e(p["name"])}</h3>'
                   f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></div></header>'
-                  f'<p class="meet-intro">{e(p["intro"])}</p>'
+                  + scene + f'<p class="meet-intro">{e(p["intro"])}</p>'
                   + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')
                   + (f'<ul class="meet-world">{world}</ul>' if world else '')
                   + '<div class="meet-chat" role="log" aria-live="polite"></div><div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
-                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}</p>'
+                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
                   f'<noscript>{fallback}</noscript></article>')
     return ('<section id="meet" class="topic-section meet-section"><div class="section-kicker">Meet the people</div>'
             '<h2>Talk to someone who was there</h2>'
@@ -183,6 +187,8 @@ def dig_deeper(l):
     cards = ''
     for d in items:
         a = f' <a href="{e(d["href"])}" target="_blank" rel="noopener">{e(d.get("link_text", "Take a look"))} ↗</a>' if d.get('href') else ''
+        if d.get('links'):  # several links on one card: [[text, url], ...]; local PDFs and images are flagged on preview builds
+            a = ' ' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="noopener"{" data-preview-only=\"1\"" if u.startswith("/ewExternalFiles") else ""}>{e(t)} ↗</a>' for t, u in d['links'])
         cards += f'<details class="dig-card"><summary>{e(d["title"])}</summary><p>{e(d["text"])}{a}</p></details>'
     return f'<div class="dig-deeper"><h3>If you\'re curious</h3><p class="dig-tip">Optional. Open one if you want to go further.</p>{cards}</div>'
 

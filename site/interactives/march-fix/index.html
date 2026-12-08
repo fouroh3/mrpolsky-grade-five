@@ -1,81 +1,84 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fix the March West plan</title>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Commissioner's Orders: the March West, 1874</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
-<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
---sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
-html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
---sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
-h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
-.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
-#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
-.prov.off{fill:var(--off);stroke-dasharray:4 3}
-.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
-.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
-.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
-.panel p{margin:0 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
-.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.note{font-size:12.5px;color:var(--muted)}
-.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
-@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
-
-.app{grid-template-rows:auto auto minmax(0,1fr)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.stats div{background:var(--soft);border-radius:10px;padding:3px 4px;text-align:center;font-size:11px;line-height:1.15}.stats b{display:block;font:800 16px Manrope,sans-serif}
-.pane{min-height:0;overflow-y:auto}
-.big{font:800 18px/1.2 Manrope,sans-serif;margin:0 0 4px}
-.tag{display:inline-block;font:800 12px Manrope,sans-serif;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue);margin-bottom:4px}
-.ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
-.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
-.reveal{border-left:5px solid var(--gold);padding:4px 10px;margin-top:6px;background:var(--soft);border-radius:0 10px 10px 0}
-.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--off)}.dots i.on{background:var(--teal)}.dots i.cur{outline:2px solid var(--blue)}
-</style></head><body><div class="app">
-<div class="top"><h1>You are Commissioner French</h1><div class="dots" id="dots" aria-label="Progress"></div></div>
-<div class="stats" aria-label="The column"><div><b>302</b>police</div><div><b>338</b>horses</div><div><b>114</b>carts</div><div><b>8 km</b>long</div></div>
-<div class="pane panel" id="pane"></div></div>
+<style>:root{--navy:#14213d;--navy2:#1d3158;--scarlet:#b3202a;--gold:#d9b04a;--goldd:#8a6a12;--ink:#1b2438;--muted:#55607a;--paper:#fbf6e6;--paper2:#f3ead0;--line:#d8c9a0;--bg:#e9eef7;--ok:#1f6b4a;--bad:#a3182a;color-scheme:light}
+html.dark{--ink:#f1ead2;--muted:#c4bfae;--paper:#1a2744;--paper2:#223257;--line:#41557f;--bg:#0c1424;--gold:#e8c35e;--goldd:#e8c35e;--ok:#5fd3a0;--bad:#ff8a96;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:960px;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 18px rgba(20,33,61,.18)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(100deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--scarlet);position:relative}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;background:var(--gold)}
+.crest{width:46px;height:46px;flex:none}
+.bar h1{font:800 clamp(14px,2.4vw,19px)/1.1 Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0}
+.bar small{display:block;color:#e8d9a8;font:600 11.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.seals{margin-left:auto;display:flex;gap:5px}.seals i{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:transparent}.seals i.on{background:var(--gold)}.seals i.cur{box-shadow:0 0 0 3px rgba(217,176,74,.45)}
+.strength{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);color:#fff;margin-top:7px}
+.strength div{text-align:center;padding:7px 4px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#d9cfae;border-right:1px solid rgba(255,255,255,.12)}.strength div:last-child{border:0}
+.strength b{display:block;color:#fff;font:800 20px/1.1 Manrope,sans-serif;letter-spacing:0}
+.main{padding:18px 18px 20px;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(138,106,18,.07) 27px 28px)}
+.doc{position:relative;background:var(--paper2);border:2px solid var(--goldd);outline:1px solid var(--goldd);outline-offset:-7px;border-radius:6px;padding:18px 20px 16px}
+.mem{font:700 11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--scarlet);display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}html.dark .mem{color:#ff8a96}
+.doc h2{font:800 clamp(20px,3.6vw,28px)/1.15 Manrope,sans-serif;margin:4px 0 8px;color:var(--navy)}html.dark .doc h2{color:#fff}
+.doc p{margin:0 0 9px}
+.ask{font-weight:700;margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--scarlet)}html.dark .ask{color:#ff8a96}.ask::before{content:"";width:22px;height:3px;background:var(--scarlet)}
+.ch{display:grid;gap:8px;margin:8px 0 4px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);transition:transform .12s,border-color .12s}
+.ch button:hover:not(:disabled){border-color:var(--scarlet);transform:translateX(3px)}
+.ch .lt{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 14px Manrope,sans-serif;border:2px solid var(--gold)}
+.ch button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper))}.ch button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.ch button:disabled{cursor:default}
+.stamp{position:absolute;right:16px;top:36px;border:4px double;padding:2px 12px;border-radius:6px;font:800 clamp(15px,3vw,22px)/1.2 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-9deg);opacity:0;pointer-events:none}
+.stamp.show{animation:st .45s cubic-bezier(.2,1.6,.4,1) forwards}.stamp.ok{color:var(--ok);border-color:var(--ok)}.stamp.no{color:var(--bad);border-color:var(--bad)}
+@keyframes st{from{opacity:0;transform:rotate(-9deg) scale(2.2)}to{opacity:.92;transform:rotate(-9deg) scale(1)}}
+.report{margin-top:10px;border-left:6px solid var(--scarlet);background:var(--paper);padding:9px 12px;border-radius:0 8px 8px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.report .who{font:700 11.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--goldd);margin:0 0 3px}
+.potts{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--gold) 20%,var(--paper));border:1.5px solid var(--gold)}
+.potts svg{flex:none;width:44px;height:44px}.potts p{margin:0}
+.btn{min-height:46px;padding:8px 18px;border-radius:8px;border:2px solid var(--navy);background:var(--paper);font-weight:800;letter-spacing:.03em}
+.btn.pri{background:var(--scarlet);border-color:var(--scarlet);color:#fff;box-shadow:0 3px 0 #7b1219}.btn.pri:active{transform:translateY(2px);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.rank{display:flex;gap:12px;align-items:center;margin:10px 0;padding:10px 12px;background:var(--navy);color:#fff;border-radius:8px;border-bottom:4px solid var(--gold)}
+.rank b{font:800 18px Manrope,sans-serif;color:var(--gold)}.rank span{font-size:14px;color:#e5dfc8}
+.chev{width:40px;flex:none}
+.oath{font-style:italic;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:8px;font-size:14px}
+@media(max-width:560px){.main{padding:10px}.doc{padding:14px 13px}.stamp{top:auto;bottom:10px;right:8px}.seals{display:none}.bar small{font-size:10px}.strength div{font-size:10px}.strength b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.stamp.show{animation:none;opacity:.92}.ch button{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crest" viewBox="0 0 48 48"><circle cx="24" cy="27" r="19" fill="#b3202a" stroke="#d9b04a" stroke-width="3"/><circle cx="24" cy="27" r="14" fill="none" stroke="#d9b04a" stroke-width="1.2" stroke-dasharray="2 2"/>
+<path d="M24 15l3 7 8 .6-6 5 2 8-7-4.2-7 4.2 2-8-6-5 8-.6z" fill="#fbf6e6"/><path d="M14 9l3 4 4-3 3 4 3-4 4 3 3-4v6H14z" fill="#d9b04a" stroke="#8a6a12" stroke-width=".8"/></symbol>
+<symbol id="scout" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#14213d" stroke="#d9b04a" stroke-width="2.5"/><path d="M8 40c3-9 9-12 16-12s13 3 16 12" fill="#8a5a2b"/><circle cx="24" cy="19" r="7" fill="#c98f5b"/><path d="M15 17c1-8 17-9 18 0l-3-1c-3-3-9-3-12 1z" fill="#2a1d12"/><path d="M13 18h22l-2 3H15z" fill="#2a1d12"/><path d="M33 12l6-4" stroke="#d9b04a" stroke-width="2"/></symbol>
+<symbol id="chev" viewBox="0 0 40 30"><path d="M3 4l17 9 17-9v6L20 19 3 10zM3 14l17 9 17-9v6l-17 9L3 20z" fill="#d9b04a"/></symbol>
+</defs></svg>
+<div class="app">
+<div class="bar"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg><div><h1>North-West Mounted Police</h1><small>Office of the Commissioner · Fort Dufferin, Manitoba · July 1874</small></div><div class="seals" id="dots" role="img" aria-label="Progress"></div></div>
+<div class="strength" aria-label="The column under your command"><div><b>302</b>officers and men</div><div><b>338</b>horses</div><div><b>114</b>carts</div><div><b>8 km</b>column length</div></div>
+<div class="main"><div class="doc" id="pane"></div></div>
+</div>
 <script>(function(){
+function $(i){return document.getElementById(i)}
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
-var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
-function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
-window.G5={
- px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
- $:function(i){return document.getElementById(i)},
- NS:'http://www.w3.org/2000/svg',
- drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
-  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
-  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
- el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
-};
-})();
-</script>
-<script>
-(function(){var $=G5.$;
 var Q=[
-{t:'Water',s:'The prairie is dry. French’s plan packed no water barrels and no canteens. Men and animals drank from fouled sloughs.',q:'What would you do?',o:['Pack water barrels and give every rider a canteen','Hope there is a lake at each camp','Carry less food instead'],a:0,r:'French assumed there would be water at every campsite. There was not. Men got dysentery, and some had to be sent back. Water barrels and canteens would have helped a lot.'},
-{t:'Horses',s:'French chose tall, handsome horses from Ontario. They looked grand, but they were used to hay and grain.',q:'Which horses should he choose?',o:['Strong, tough prairie ponies','The tallest horses he can find','Whichever are cheapest'],a:0,r:'The eastern horses weakened and many died on the prairie grass. The local ponies stayed calm in a storm that stampeded the big horses.'},
-{t:'The route',s:'For the first 200 miles the column followed an old road. Then it went across land that was not mapped, using a map that was wrong.',q:'How should he find the way?',o:['Send scouts ahead and hire guides who know the land','Follow the sun','Guess'],a:0,r:'The force got lost and wasted time. The Métis guide Jerry Potts later led them to Fort Macleod. Knowing the land saved them.'},
-{t:'The carts',s:'Red River carts were made for the prairie by Métis builders, using wood and rawhide. The wheels squealed because they were not greased. French and his men hated the noise.',q:'Why were the wheels not greased?',o:['Grease would catch dust and ruin the wheels','They forgot','Grease was too costly'],a:0,r:'Dust sticks to grease and wears wheels out. Ungreased wheels were the smart choice, even if they were loud. The carts were designed by people who knew the plains.'},
-{t:'The supply line',s:'The men rode fast. The slow ox wagons with food were often hours behind. Men sometimes ate cold biscuits or nothing.',q:'How can he fix it?',o:['Keep supply wagons closer and plan food stops','Make the wagons faster','Leave the food behind'],a:0,r:'Oxen cannot keep up with horses. The 8 km long column stretched out and food arrived late. Good planning is as important as courage.'},
-{t:'Honest advice',s:'French warned the men: expect hardship, wet days, little food. He told anyone not ready to quit. Thirty-one recruits left.',q:'Was it a good idea to warn them?',o:['Yes, people can choose with full information','No, he should have hidden the truth','It does not matter'],a:0,r:'The men who stayed knew what to expect. French had hired 20 extra people, so the force was nearly full strength. Telling the truth built trust.'}];
-var i=0,score=0,done=[];
-function dots(){$('dots').innerHTML=Q.map(function(_,k){return '<i class="'+(done[k]?'on':'')+(k===i?' cur':'')+'"></i>'}).join('')}
-function draw(){var c=Q[i];dots();
- if(i>=Q.length){$('pane').innerHTML='<div class="big">You finished the plan</div><p>You made the better choice <b>'+score+' of '+Q.length+'</b> times. The real march made many of these mistakes and still got there, because of tough people, local guides and good luck. Hardship is part of the story, and so is learning from it.</p><p><button class="btn pri" id="again">Play again</button></p>';$('again').onclick=function(){i=0;score=0;done=[];draw()};return}
- $('pane').innerHTML='<span class="tag">Problem '+(i+1)+' of '+Q.length+'</span><div class="big">'+c.t+'</div><p>'+c.s+'</p><p><b>'+c.q+'</b></p><div class="ch">'+c.o.map(function(o,k){return '<button data-i="'+k+'">'+o+'</button>'}).join('')+'</div><div id="out" role="status"></div>';
- $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===c.a;if(ok)score++;done[i]=ok;b.classList.add(ok?'good':'bad');if(!ok)$('pane').querySelectorAll('.ch button')[c.a].classList.add('good');
-  $('pane').querySelectorAll('.ch button').forEach(function(x){x.disabled=true});
-  $('out').innerHTML='<p><b>'+(ok?'Good call.':'Not quite.')+'</b></p><div class="reveal"><p>'+c.r+'</p></div><p><button class="btn pri" id="nx">'+(i<Q.length-1?'Next problem →':'Finish')+'</button></p>';$('nx').onclick=function(){i++;draw()}}})}
-var st=location.search.match(/step=(\d+)/);if(st)i=Math.min(Q.length,+st[1]);draw();
+{t:'Water',from:'Quartermaster’s report',s:'The prairie is dry. The plan packs no water barrels and no canteens. Men and animals will have to drink from fouled sloughs.',q:'What are your orders, Commissioner?',o:['Pack water barrels and give every rider a canteen','Hope there is a lake at each camp','Carry less food instead'],a:0,r:'French assumed there would be water at every campsite. There was not. Men got dysentery, and some had to be sent back. Water barrels and canteens would have helped a lot.'},
+{t:'Horses',from:'Remount officer’s report',s:'Tall, handsome horses are on offer from Ontario. They look grand, but they are used to hay and grain, not prairie grass.',q:'Which horses will you order?',o:['Strong, tough prairie ponies','The tallest horses he can find','Whichever are cheapest'],a:0,r:'The eastern horses weakened and many died on the prairie grass. The local ponies stayed calm in a storm that stampeded the big horses.'},
+{t:'The route',from:'Scout’s report',s:'For the first 200 miles the column can follow an old road. After that it must cross land that has never been mapped, with a map that is wrong.',q:'How will you find the way?',o:['Send scouts ahead and hire guides who know the land','Follow the sun','Guess'],a:0,r:'The force got lost and wasted time. Jerry Potts, a Métis guide, was hired as chief guide and interpreter. He led them to Fort Whoop-Up, and knowing the land saved them.',potts:'Jerry Potts knew the rivers, the hills and the people of the southern plains. The Mounties came to depend on him for years.'},
+{t:'The carts',from:'Transport officer’s report',s:'Red River carts were built for the prairie by Métis builders, using wood and rawhide. The wheels squeal because they are not greased. Your men hate the noise.',q:'Should the wheels be greased?',o:['No. Grease would catch dust and ruin the wheels','Yes. Stop the squeal','Grease the wheels only on Sundays'],a:0,r:'Dust sticks to grease and wears wheels out. Ungreased wheels were the smart choice, even if they were loud. The carts were designed by people who knew the plains.'},
+{t:'The supply line',from:'Commissariat report',s:'The riders move fast. The slow ox wagons with the food are often hours behind. Men sometimes eat cold biscuits or nothing.',q:'How will you fix it?',o:['Keep supply wagons closer and plan food stops','Make the wagons faster','Leave the food behind'],a:0,r:'Oxen cannot keep up with horses. The 8 km long column stretched out and food arrived late. Good planning is as important as courage.'},
+{t:'Honest advice',from:'Your address to the men',s:'You know the march will be hard: wet days, little food, long miles. Some recruits may not be ready. You must decide what to tell them.',q:'Will you warn them?',o:['Yes, people can choose with full information','No, hide the truth until it is too late to turn back','It does not matter'],a:0,r:'French warned the men to expect hardship, wet days and little food, and told anyone not ready to quit. Thirty-one recruits left. The men who stayed knew what to expect, and telling the truth built trust.'}];
+var i=0,score=0,done=[],LET='ABC';
+function seals(){$('dots').innerHTML=Q.map(function(_,k){return '<i class="'+(done[k]!=null?'on':'')+(k===i-1?' cur':'')+'"></i>'}).join('')}
+function intro(){$('pane').innerHTML='<p class="mem"><span>Commission of appointment</span><span>Government of Canada · Ottawa</span></p><h2>You are Commissioner French</h2><p><b>By order of the Government of Canada, you are appointed Commissioner of the North-West Mounted Police.</b></p><p>It is July 1874. You command 302 officers and men, 338 horses and 114 carts at Fort Dufferin, Manitoba. Your task is to march about 1,300 km west across prairie that has never been properly mapped, bring law to the West, and bring your people home safe.</p><p>Six reports have arrived on your desk. Each one needs an order from you. The problems are real, and they come from the Galt Museum’s March West chapter.</p><div class="row"><button class="btn pri" id="go">Take command ▶</button></div><p class="oath">Every Commissioner’s orders were put in writing. Yours will be too.</p>';$('go').onclick=function(){i=1;draw()}}
+function draw(){seals();if(i<1)return intro();
+ if(i>Q.length)return finish();var n=i-1,c=Q[n];
+ $('pane').innerHTML='<div class="stamp" id="stamp"></div><p class="mem"><span>Dispatch '+i+' of '+Q.length+'</span><span>'+c.from+'</span></p><h2>'+c.t+'</h2><p>'+c.s+'</p><div class="ask">'+c.q+'</div><div class="ch">'+c.o.map(function(o,k){return '<button data-i="'+k+'"><span class="lt">'+LET[k]+'</span><span>'+o+'</span></button>'}).join('')+'</div><div id="out" role="status"></div>';
+ var bs=$('pane').querySelectorAll('.ch button');
+ bs.forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===c.a;if(ok)score++;done[n]=ok;b.classList.add(ok?'good':'bad');if(!ok)bs[c.a].classList.add('good');bs.forEach(function(x){x.disabled=true});seals();
+  var st=$('stamp');st.textContent=ok?'Order approved':'Order reconsidered';st.className='stamp show '+(ok?'ok':'no');
+  $('out').innerHTML='<div class="report"><p class="who">'+(ok?'Sound order':'Not the best order')+' · what really happened</p><p>'+c.r+'</p></div>'+(c.potts?'<div class="potts"><svg aria-hidden="true"><use href="#scout"/></svg><p><b>Scout Jerry Potts.</b> '+c.potts+'</p></div>':'')+'<div class="row"><button class="btn pri" id="nx">'+(n<Q.length-1?'Next dispatch ▶':'Send report to Ottawa ▶')+'</button></div>';
+  $('nx').onclick=function(){i++;draw()};$('nx').focus({preventScroll:true})}})}
+function finish(){var r=score>=5?['Commendation from Ottawa','Your orders would have saved men and horses.']:score>=3?['Report accepted','Most of your orders were sound. Look again at the ones that were not.']:['Ottawa asks for a review','Many of these problems really did happen. The real march made the same mistakes and still got there.'];
+ $('pane').innerHTML='<p class="mem"><span>Report to the Minister</span><span>Fort Macleod · October 1874</span></p><h2>The march is over</h2><div class="rank"><svg class="chev" aria-hidden="true"><use href="#chev"/></svg><div><b>'+r[0]+'</b><br><span>'+score+' of '+Q.length+' orders sound. '+r[1]+'</span></div></div><p>The real march made many of these mistakes and still got there, because of tough people, local guides and good luck. Hardship is part of the story, and so is learning from it.</p><div class="row"><button class="btn pri" id="again">Take command again</button></div>';$('again').onclick=function(){i=0;score=0;done=[];draw()}}
+var st=location.search.match(/step=(\d+)/);if(st)i=Math.min(Q.length+1,+st[1]);draw();
 })();
 </script></body></html>
