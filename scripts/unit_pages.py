@@ -184,7 +184,7 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + [('lessons', 'Lessons')] + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
+    secs = [('lessons', 'Lessons')] + ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
@@ -216,7 +216,7 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
-    parts = [extras.unit_big_picture(unit, L, journey=False), extras.story_strip(unit, L), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+    parts = [extras.unit_big_picture(unit, L, journey=False), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>', extras.story_strip(unit, L),
              extras.civ_files(unit, L),
              extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
