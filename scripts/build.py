@@ -271,6 +271,8 @@ def activities_section(frm, items, heading='Activities & extra help', sid='activ
         href = url if external else link(frm, url)
         is_pdf = url.lower().endswith('.pdf')
         opens = 'Opens another website' if external else ('Opens a PDF' if is_pdf else 'Opens on this site')
+        if not PROD and url.startswith('/ewExternalFiles'):
+            opens += ' (on the live site once published; not in this preview)'
         cards.append(f'<a class="activity-card" href="{e(href)}" target="_blank" rel="noopener">'
                      f'<span class="activity-type type-{a["type"]}">{e(TYPE_LABEL.get(a["type"], a["type"]))}</span>'
                      f'<strong>{e(a["title"])}</strong><span class="activity-desc">{e(a["desc"])}</span>'

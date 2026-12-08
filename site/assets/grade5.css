@@ -1457,3 +1457,53 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .idea-link b{font-size:.88rem}
 .idea-link small{white-space:nowrap}
 .idea-link{max-width:min(100%,34rem)}.idea-link b{flex:0 1 auto}
+
+/* ===== Talk to someone who was there: richer conversation cards (Dec 8) ===== */
+.meet-card{padding:0;overflow:hidden;gap:0;border-top:0;box-shadow:0 6px 22px rgba(15,35,70,.09)}
+.meet-card>*:not(header){margin-left:1.1rem;margin-right:1.1rem}
+.meet-card header{padding:1.1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--meet-accent) 18%,var(--g5-card)),var(--g5-card) 75%);border-bottom:4px solid var(--meet-accent);margin-bottom:.9rem;align-items:flex-end;gap:1rem}
+.meet-card .meet-portrait{width:88px;height:88px;box-shadow:0 0 0 3px var(--meet-accent),0 4px 12px rgba(0,0,0,.2)}
+.meet-card.has-photo .meet-portrait{width:112px;height:132px;border-radius:14px}
+.meet-card.has-photo .meet-portrait img{object-fit:cover;object-position:top center}
+.meet-card h3{font-size:1.4rem;line-height:1.15}
+.meet-scene{font-style:italic;color:var(--g5-muted);border-left:3px solid var(--meet-accent);padding-left:.7rem;margin-bottom:.6rem!important}
+.meet-intro{font-size:1.05rem;font-weight:550;margin-bottom:.7rem!important}
+.meet-mindset,.meet-world{margin-bottom:.7rem!important}
+.meet-chat{background:color-mix(in srgb,var(--meet-accent) 7%,var(--g5-soft));border-radius:16px;padding:.8rem;margin-bottom:.7rem!important;gap:.65rem;max-height:420px}
+.meet-row{display:flex;gap:.5rem;align-items:flex-end}.meet-row.is-you{justify-content:flex-end}
+.meet-avatar{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--meet-accent);border:2px solid var(--g5-card);display:grid;place-items:center;color:#fff;font:800 .95rem Manrope,sans-serif}
+.meet-avatar img,.meet-avatar svg{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}.meet-avatar .meet-initial{font-size:1rem}
+.meet-row .meet-bubble{max-width:calc(100% - 44px)}
+.meet-bubble.is-them{background:var(--g5-card);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.meet-bubble .dots{display:inline-flex;gap:4px;padding:.2rem 0}.meet-bubble .dots i{width:7px;height:7px;border-radius:50%;background:var(--meet-accent);animation:g5dot 1s infinite}
+.meet-bubble .dots i:nth-child(2){animation-delay:.15s}.meet-bubble .dots i:nth-child(3){animation-delay:.3s}
+@keyframes g5dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.meet-bubble.is-typing p{animation:none}
+.meet-progress{display:flex;align-items:center;gap:.7rem;font-size:.82rem;font-weight:650;color:var(--g5-muted);margin-bottom:.5rem!important}
+.meet-track{flex:1;height:8px;border-radius:99px;background:var(--g5-soft);overflow:hidden}.meet-bar{display:block;height:100%;width:0;background:var(--meet-accent);transition:width .4s}
+.meet-ask{display:flex;align-items:center;gap:.6rem}.meet-ask::before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:var(--meet-accent);color:#fff;display:grid;place-items:center;font:800 .9rem Manrope,sans-serif}
+.meet-asks{margin-bottom:.7rem!important}
+.meet-own{display:grid;gap:.5rem;margin-top:.4rem}.meet-own label{font-weight:700;display:grid;gap:.3rem}
+.meet-own textarea{font:inherit;padding:.6rem .75rem;border-radius:12px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:inherit;resize:vertical}
+.meet-own-note{margin:0;font-size:.8rem;color:var(--g5-muted)}
+.meet-again{justify-self:start;min-height:40px;padding:.4rem .9rem;border-radius:10px;border:1.5px solid var(--g5-line);background:var(--g5-card);color:inherit;font:inherit;font-weight:650;cursor:pointer}
+.meet-note{padding-bottom:1rem}
+@media(max-width:480px){.meet-card.has-photo .meet-portrait{width:92px;height:112px}.meet-card h3{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.meet-bubble .dots i{animation:none;opacity:.7}.meet-bar{transition:none}}
+
+/* ===== NWMP theme: scarlet, navy and gold. Only on lessons with "theme":"nwmp" (the March West and the Mounties). ===== */
+.theme-nwmp{--nw-scarlet:#b3202a;--nw-navy:#14213d;--nw-gold:#c9a227;--nw-paper:#fbf6e6}
+.theme-nwmp .immersive-heading{border-top:6px solid var(--nw-scarlet)!important;box-shadow:inset 0 -6px 0 var(--nw-gold)}
+.theme-nwmp .immersive-heading .breadcrumb:after{content:"North-West Mounted Police · Est. 1873";position:absolute;right:14px;top:-1px;z-index:2;white-space:nowrap;font:700 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nw-navy);background:var(--nw-gold);padding:6px 10px;border-radius:4px;border:1px solid #8a6a12}
+.theme-nwmp .immersive-heading h1{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.theme-nwmp .topic-section>.section-kicker,.theme-nwmp .big-picture>.section-kicker{display:flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.45rem;font:700 .74rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nw-scarlet);background:color-mix(in srgb,var(--nw-gold) 22%,transparent);border:1px solid var(--nw-gold);padding:.35rem .6rem;border-radius:3px}
+.theme-nwmp .topic-section>.section-kicker:before,.theme-nwmp .big-picture>.section-kicker:before{content:"\2605";color:var(--nw-gold)}
+.theme-nwmp .topic-section{border-top:3px double var(--nw-gold)}
+.theme-nwmp .topic-section h2{color:var(--nw-navy)}.dark .theme-nwmp .topic-section h2{color:#fff}
+.theme-nwmp .true-story,.theme-nwmp .story-beats{--story-accent:var(--nw-scarlet)}
+.theme-nwmp .go-further{border-left-color:var(--nw-scarlet)!important}
+.theme-nwmp .activity-card{border-top:4px solid var(--nw-scarlet)}
+.theme-nwmp .reference-columns .section-nav a[aria-current],.theme-nwmp .section-nav a:hover{border-color:var(--nw-scarlet)}
+.theme-nwmp .meet-card header{border-bottom-color:var(--nw-scarlet)}
+.theme-nwmp .primary{background:var(--nw-scarlet);border-color:var(--nw-scarlet)}
+@media(max-width:900px){.theme-nwmp .immersive-heading .breadcrumb:after{display:none}}
