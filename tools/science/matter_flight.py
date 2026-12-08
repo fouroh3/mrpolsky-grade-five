@@ -49,8 +49,8 @@ S['density-sink-or-float'] = (
  {'title': 'The sea you cannot sink in',
   'dek': 'People float in the Dead Sea like bobbers. Density is the reason.',
   'beats': [
-   B('The place', 'Lowest land on Earth', 'The Dead Sea lies between Israel and Jordan, about 430 m below sea level. It is not really a sea. It is a lake with no outlet to the ocean.', 'Middle East'),
-   B('The water', 'Salt, salt and more salt', 'Rivers flow in, but water only leaves by evaporating. The salt stays behind and builds up. The Dead Sea is roughly ten times saltier than the ocean.'),
+   B('The place', 'Lowest land on Earth', 'The Dead Sea lies between Israel and Jordan, more than 400 m below sea level. It is not really a sea. It is a lake with no outlet to the ocean.', 'Middle East'),
+   B('The water', 'Salt, salt and more salt', 'Rivers flow in, but water only leaves by evaporating. The salt stays behind and builds up. The Dead Sea is nearly ten times saltier than the ocean.'),
    B('The float', 'Easy to float, hard to dive', 'Salty water has more mass packed into every mL, so it is denser than your body. You bob on top. Visitors float on their backs and read a newspaper. Swimming on your front is awkward, and you must keep splashes out of your eyes.'),
    B('The catch', 'Where it is not so great', 'The salt that holds you up also means almost nothing lives in the water. That is how it got its name.'),
    B('Home test', 'Your turn', 'Stir salt into a glass of water, then slowly lower an egg in. An egg sinks in plain water. Add enough salt and it floats. You made a mini Dead Sea.')],
@@ -79,8 +79,8 @@ S['mixtures'] = (
  {'title': 'Gold in the pan',
   'dek': 'The Klondike Gold Rush was a separating-mixtures story. Gold is very, very dense.',
   'beats': [
-   B('Aug 1896', 'A shiny find', 'Skookum Jim Mason and Tagish Charlie, from the Tagish and Tlingit peoples, were fishing with George Carmack near Rabbit Creek in the Yukon. They spotted gold in the gravel. The creek was soon renamed Bonanza.', 'Yukon'),
-   B('1897–98', 'The stampede', 'News spread. Tens of thousands of people set out for the Yukon. Many hauled a tonne of supplies over the Chilkoot Pass. The Mounties made them bring enough food.'),
+   B('Aug 1896', 'A shiny find', 'Two Tagish men, Skookum Jim (Keish) and Tagish Charlie (Káa Goox), were travelling in the Yukon with George Carmack, near the Klondike River. They found gold in a creek that soon became world famous.', 'Yukon'),
+   B('1897–98', 'The stampede', 'When the news reached Seattle and San Francisco in 1897, about 100,000 people set out for the Klondike. Many hauled a tonne of supplies over the Chilkoot Pass. The Mounties made them bring enough food.'),
    B('The trick', 'Panning is separating', 'Creek gravel is a mixture of sand, gravel, water and a little gold. The miner swirls water in a shallow pan. Gold is nearly 20 times denser than water, so it sinks and stays. Lighter sand washes out.'),
    B('The tool', 'Sluice boxes', 'Big sluice boxes did the same job faster. Water carried the mixture down a long trough with small ridges. Heavy gold stuck behind the ridges.'),
    B('Today', 'Same idea, new tools', 'Water treatment plants, recycling centres and kitchens use the same trick: use a property that differs, such as size, density, or magnetism, to pull a mixture apart.')],
@@ -110,13 +110,13 @@ F['four-forces'] = (
   ['4', 'forces: lift, weight, thrust and drag, on every plane, bird and paper dart.']])
 F['thrust-and-drag'] = (
  {'title': 'The parachute Leonardo drew',
-  'dek': 'A 500-year-old sketch, a nervous skydiver and a very wooden parachute.',
+  'dek': 'A 500-year-old sketch, a daring skydiver and a very wooden parachute.',
   'beats': [
    B('About 1485', 'A sketch in a notebook', 'Leonardo da Vinci drew a parachute shaped like a pyramid, made of cloth stretched on a wooden frame. He wrote that a person could jump from any height and not get hurt.', 'Italy'),
    B('Centuries', 'Nobody tried it', 'For about 500 years, the drawing stayed a drawing. People argued over whether the shape could ever work.'),
-   B('2000', 'Someone tries it', 'Adrian Nicholas, a daring British skydiver, built a copy of Leonardo’s design from canvas, wood and rope. He rode a hot-air balloon up high over South Africa and jumped.', 'South Africa'),
-   B('The jump', 'It worked', 'The big pyramid caught the air and slowed Nicholas. The ride was smooth and steady. Drag from the wide cloth balanced his weight.'),
-   B('The catch', 'Heavy but real', 'The wood-and-canvas chute was heavy, so near the end he released it and used a modern parachute to land softly. Leonardo’s idea was right, 500 years early.')],
+   B('2000', 'Someone tries it', 'Adrian Nicholas, a British skydiver with thousands of jumps, built a copy of Leonardo’s design from cloth, wood and rope. In July 2000 he jumped with it.', 'South Africa'),
+   B('The jump', 'It worked', 'The big pyramid caught the air and slowed his fall. Drag from the wide cloth pushed back against his weight.'),
+   B('The catch', 'Heavy but real', 'It worked. It is now called the first working parachute of its kind. Leonardo’s idea was right, about 500 years early.')],
   'whatif': {'title': 'Test like Leonardo', 'text': 'Make two parachutes from the same cloth, one small and one big. Drop them from the same height with the same weight. Which falls slower? Which one has more drag? Does the shape matter?'},
   'sources': ['BBC News, “Leonardo’s parachute flies” (2000)', 'Encyclopaedia Britannica, “Parachute”']},
  [['1485', 'about when Leonardo drew his pyramid parachute.'],
@@ -130,7 +130,7 @@ F['lift-and-weight'] = (
    B('1870s–80s', 'Watching storks', 'Otto Lilienthal studied birds, especially storks, for years. He noticed that their wings were not flat. They curved. A curved wing makes more lift.', 'Germany'),
    B('1891', 'The first glide', 'Otto built a glider from willow and waxed cotton. He ran off a hill, jumped, and glided. He made hundreds of test flights and tried different wing shapes.'),
    B('1890s', 'A hill just for flying', 'Near Berlin he built a cone-shaped hill so he could launch into the wind from any direction. Newspapers published photographs of him soaring. People around the world saw that humans could fly.'),
-   B('1896', 'A last glide', 'A gust stalled the glider. Wings that tilt too steeply stop making lift. Otto crashed from a height of about 15 m and died the next day.'),
+   B('1896', 'A last glide', 'In August 1896 a gust stalled his glider. Wings that tilt too steeply stop making lift. He crashed and died the next day.'),
    B('Next', 'Others carried on', 'The Wright brothers read Otto’s books. They said his data about lift and curved wings helped them. His work remains a key link between birds and airplanes.')],
   'whatif': {'title': 'Feel lift', 'text': 'Hold a strip of paper under your lip and blow across the top. It rises. Faster air over the top means less pressure on top. Which force just beat weight?'},
   'sources': ['Smithsonian National Air and Space Museum, Otto Lilienthal', 'Encyclopaedia Britannica, “Otto Lilienthal”']},
@@ -143,15 +143,15 @@ F['flight-before-airplanes'] = (
   'dek': 'Long before engines, people designed spears and boomerangs that fly far and straight.',
   'beats': [
    B('About 30,000 years ago', 'A tusk that flew', 'In a cave in Poland, archaeologists found a curved boomerang carved from mammoth tusk. It is one of the oldest known, and was probably used as a throwing stick.', 'Poland'),
-   B('Over 20,000 years ago', 'The spear thrower', 'Hunters around the world used a spear thrower, called an atlatl (AT-lat-ul), a word from the Nahuatl language of Mexico. It acts like an extra-long arm and flings a dart much faster than an arm alone.'),
+   B('Thousands of years ago', 'The spear thrower', 'Hunters around the world used a spear thrower, called an atlatl (AT-lat-ul), a word from the Nahuatl language of Mexico. It acts like an extra-long arm and flings a dart much faster than an arm alone.'),
    B('Design', 'Why darts fly straight', 'Feathers at the back act like a weather vane. They create drag at the tail so the dart stays pointed forward, like the tail of an arrow. A longer lever adds speed, which is thrust.'),
    B('In the North', 'Inuit throwing boards', 'In the Arctic, Inuit hunters used a throwing board, a spear thrower for harpoons, to reach seals and walrus from a kayak. Different place, same physics.'),
    B('Today', 'Engineering from the past', 'People now hold atlatl contests, and engineers study traditional tools. The old designs use the same four forces that planes use.')],
   'whatif': {'title': 'Build and test', 'text': 'Make a paper dart with and without a tail. Which flies straighter? Which flies farther? What force is the tail fighting?'},
   'sources': ['Encyclopaedia Britannica, “Atlatl”', 'Canadian Museum of History, Inuit hunting tools']},
  [['30,000 yrs', 'old: one of the oldest boomerangs ever found.'],
-  ['20,000+', 'years ago, people were already using spear throwers.'],
-  ['100 km/h', 'a dart from an atlatl can travel faster than that.'],
+  ['Thousands', 'of years: people have used spear throwers.'],
+  ['Over 150 km/h', 'a spear thrower can launch a dart that fast.'],
   ['Feathers', 'at the back steady a dart, like fins on a rocket.']])
 F['buoyant-force'] = (
  {'title': 'The great rubber duck voyage',
@@ -160,12 +160,12 @@ F['buoyant-force'] = (
    B('Jan 1992', 'Lost at sea', 'A giant storm in the North Pacific tossed shipping containers off a cargo ship heading from Hong Kong to the United States. One held 28,800 bath toys: yellow ducks, red beavers, blue turtles and green frogs.', 'North Pacific'),
    B('Floating', 'They bobbed', 'Plastic toys are less dense than water. The water pushes up on them with a buoyant force bigger than their small weight. So they floated, and began to travel with the currents.'),
    B('Months later', 'Landfall', 'About ten months later, the first toys washed up on Alaska’s coast. Beachcombers found them and told scientists, including Curtis Ebbesmeyer, who studies ocean currents.'),
-   B('Years', 'The long trip', 'Some drifted into the Arctic and were trapped in ice. Years later, a few showed up on the Atlantic side. Their journey helped scientists test their maps of the ocean’s currents.'),
+   B('Years', 'The long trip', 'Others kept drifting for years. Scientists used the places where toys turned up to check their maps of the ocean’s currents.'),
    B('Boats', 'Same rule for ships', 'A steel ship floats because its shape pushes aside a huge amount of water. The water pushes back up with a force equal to the weight pushed aside.')],
   'whatif': {'title': 'Try the boat trick', 'text': 'A ball of plasticine sinks. Shape it into a boat and it floats. The material is the same. What changed? How much water does it push aside?'},
   'sources': ['NOAA, “Rubber duck spill”', 'Encyclopaedia Britannica, “Archimedes’ principle”']},
  [['28,800', 'toys fell into the Pacific in 1992.'],
-  ['Years', 'some toys drifted, going around the Arctic.'],
+  ['Years', 'some toys kept drifting after the spill, helping scientists map the currents.'],
   ['Weight of water', 'pushed aside = the buoyant force on a floating thing.'],
   ['Heavy ships', 'float because they are wide, hollow, and push aside tonnes of water.']])
 merge('flight-floating', F)
