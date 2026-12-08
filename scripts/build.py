@@ -667,12 +667,21 @@ def build_home():
     lab_tabs = ''.join(f'<button type="button" class="lab-tab{" on" if i == 0 else ""}" data-lab="{L("interactives/" + n + "/index.html")}" data-title="{e(t)}" data-text="{e(tx)}" data-unit="{L(UNITS[un]["path"])}" aria-pressed="{"true" if i == 0 else "false"}">{e(t)}<small>{sj}</small></button>'
                        for i, (n, t, sj, tx, un) in enumerate(LABS))
     lab0 = LABS[0]
-    seen, ph_html = set(), ''
+    # six photos, one per unit, taking turns across subjects so the shelf mixes Math, Social, Science and Language Arts
+    byj, seen_units = {}, set()
     for ph in photos:
-        pk = (ph['href'].split('/') + ['', '', ''])[2] or ph['href']
-        if pk in seen or len(seen) >= 6:
+        uk = ph['href'].rsplit('/', 1)[0]
+        if uk in seen_units:
             continue
-        seen.add(pk)
+        seen_units.add(uk)
+        byj.setdefault(ph['sid'], []).append(ph)
+    picked = []
+    while len(picked) < 6 and any(byj.values()):
+        for sid in list(byj):
+            if byj[sid] and len(picked) < 6:
+                picked.append(byj[sid].pop(len(byj[sid]) // 3))
+    ph_html = ''
+    for ph in picked:
         ph_html += (f'<figure class="photo-tile"><a href="{L(ph["href"])}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" width="{ph["w"]}" height="{ph["h"]}" style="object-position:{e(ph.get("pos", "50% 50%"))}">'
                     f'<figcaption><b>{e(ph["lesson"])}</b><span>{e(ph["caption"])}</span></figcaption></a><small>Photo: {e(ph["credit"])} · {e(ph["license"])}</small></figure>')
     data = json.dumps({'stories': [{**st, 'img': L(st['img']), 'href': L(st['href'])} for st in stories],
