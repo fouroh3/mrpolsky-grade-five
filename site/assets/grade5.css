@@ -1726,3 +1726,28 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
  .reference-unit .topic-heading.immersive-heading .hero-ghost{border:0!important;background:none!important;min-height:0;padding:.3rem 0!important;text-align:left;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;opacity:.9}
 }
 @media(max-width:760px){.home-hero2 h1,.reference-unit .topic-heading.immersive-heading h1{text-wrap:balance}}
+
+/* Phone: no stats bar, no sideways-scrolling rows (Daniel Dec 8) */
+@media(max-width:760px){
+ .hh-stats{display:none!important}
+ /* Jump in: tidy 2x2 */
+ .home-quick{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;margin:.9rem 0 0;padding:0;gap:.45rem}
+ .home-quick span{grid-column:1/-1;margin:0 0 .1rem}
+ .home-quick a{text-align:center;white-space:normal;padding:.55rem .5rem}
+ /* Lab picker: 2-up grid */
+ .lab-tabs{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;margin:1rem 0;padding:0;gap:.5rem}
+ .lab-tab{min-width:0}
+ /* Hub / lesson section chips wrap */
+ .unit-section-nav{flex-wrap:wrap!important;overflow:visible!important}
+ .unit-section-nav a{white-space:normal}
+}
+@media(max-width:560px){
+ /* True stories: compact stacked cards instead of a swipe row */
+ .story-shelf{display:grid!important;grid-template-columns:1fr!important;overflow:visible;margin-inline:0;padding:0;gap:.7rem;scroll-snap-type:none}
+ .story-shelf>*{flex:none}
+ .story-shelf .story-card{flex-direction:row;height:auto;border-radius:14px}
+ .story-shelf .sc-img{flex:0 0 36%;aspect-ratio:auto;min-height:112px}
+ .story-shelf .sc-body{padding:.7rem .85rem;gap:.15rem;justify-content:center}
+ .story-shelf .sc-body>span{display:none}
+ .story-shelf .sc-body strong{font-size:1rem}
+}
