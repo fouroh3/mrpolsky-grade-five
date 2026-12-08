@@ -396,6 +396,8 @@ if (hasAudio) {
     if (h) { const wrap = mk('div', 'read-row'); wrap.append(readBtn('Read Learn It to me', blocks, 'read-btn-wide')); h.after(wrap); }
     $$('.idea', sec).forEach(idea => { const t = $('h3', idea); (t || idea).append(readBtn('', () => [idea], 'read-btn-mini')); $('h3 .read-btn', idea)?.setAttribute('aria-label', 'Listen to “' + (t?.firstChild?.textContent || 'this idea') + '”'); });
   });
+  // Story panels: listen to one part at a time
+  $$('.story-panel').forEach(pn => { const t = $('h3', pn); if (t) t.append(readBtn('', () => [pn], 'read-btn-mini')); });
   // Callouts, misconceptions, region snapshots, challenges, video jobs
   $$('.context-callout, .story-item, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
     el.classList.add('has-read'); el.prepend(readBtn('', () => [el], 'read-btn-mini read-btn-corner'));
@@ -411,6 +413,27 @@ if (hasAudio) {
     }, 'read-btn-small'));
   });
 }
+
+/* ---------------- Storybook (lesson story openers) ---------------- */
+$$('[data-story]').forEach(book => {
+  const track = $('.story-track', book), panels = $$('.story-panel', track), n = panels.length; if (n < 2) return;
+  const nav = mk('div', 'story-nav'), prev = mk('button'), next = mk('button'), dots = mk('div', 'story-dots');
+  prev.type = next.type = 'button'; prev.textContent = '← Back'; prev.setAttribute('aria-label', 'Previous part'); next.setAttribute('aria-label', 'Next part');
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth});
+  const dotBtns = panels.map((p, i) => { const d = mk('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to part ' + (i + 1)); d.addEventListener('click', () => go(i)); dots.append(d); return d; });
+  nav.append(prev, dots, next); book.append(nav);
+  const sync = () => {
+    const i = idx(); prev.disabled = i <= 0; next.disabled = i >= n - 1;
+    dotBtns.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    next.textContent = (i === n - 2 && panels[n - 1].classList.contains('story-wonder')) ? 'Your turn →' : (i >= n - 1 ? 'The end' : 'Next →');
+  };
+  prev.addEventListener('click', () => go(idx() - 1)); next.addEventListener('click', () => go(idx() + 1));
+  track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(sync, 60); }, {passive: true});
+  track.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); go(idx() + 1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(idx() - 1); } });
+  addEventListener('resize', () => go(idx()));
+  sync();
+});
 
 /* ---------------- Word pills (lessons and word walls) ---------------- */
 // Tap a pill to open its meaning in the panel below the pills; tap it again to close. One word is open at a time.
