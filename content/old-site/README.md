@@ -126,3 +126,12 @@ Takeaways:
 - Each unit thread: replace dead outbound links rather than importing them (house rule).
 - After launch: compare Search Console clicks per old URL (baseline pulled before launch) at 2, 4 and 8 weeks; any page that drops more than 30% gets checked for redirect or content loss.
 - AdSense: no change to placement rules (non-intrusive, like Grade 8). Faster, mobile-friendly pages raise page views per visit, which matters more than ad density.
+
+## Publish rule for old files (GoDaddy)
+
+The PDFs and images under `ewExternalFiles/`, `News/ewExternalFiles/` and `regionsofcanada/ewExternalFiles/` are **not in this repo**; lessons link them at their old addresses, so they only work if those files stay on the server.
+
+- Publish the new site **on top of** the old one. Never clear or replace `ewExternalFiles/` folders.
+- Delete only the `gone` files listed in `content/redirects.json` (class lists, student names, consent forms, full-text novels).
+- Before and after launch run `python3 scripts/build.py && python3 tools/old_site/check_file_links.py` (offline: every linked file is a known old file and none is private). After publishing, run it again with `--live https://gradefive.mrpolsky.com/` to confirm every linked file answers 200.
+- Known unverified: `IMG_1925.jpg` (Reading Responses poster) is linked but is not in the inventory. Confirm it exists on the server, or upload it.
