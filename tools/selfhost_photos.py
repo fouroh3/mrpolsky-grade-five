@@ -7,7 +7,7 @@ Credits and the "Wikimedia Commons" licence links stay as they are. Adds the fil
 Exits non-zero if any photo can't be downloaded, so a broken photo never ships.
 Test without internet:  G5_FETCH_STUB=1 python3 tools/selfhost_photos.py   (writes 1-byte placeholders)
 """
-import hashlib, json, os, re, sys, time, urllib.request
+import hashlib, html, json, os, re, sys, time, urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -19,23 +19,23 @@ def fetch(url):
     if os.environ.get('G5_FETCH_STUB'):
         return b'0'
     req = urllib.request.Request(url, headers={'User-Agent': 'Grade5SiteBuild/1.0 (https://github.com/fouroh3/mrpolsky-grade-five; self-hosting open-licensed Commons photos)'})
-    for attempt in range(5):   # Wikimedia answers 429/5xx under load: honour Retry-After, then retry
+    for attempt in range(6):   # Wikimedia answers 429/5xx under load: honour Retry-After, then retry
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except Exception as ex:
-            if attempt == 4:
+            if attempt == 5:
                 raise
-            wait = 3 * (attempt + 1)
+            wait = 5 * (attempt + 1)
             ra = getattr(getattr(ex, 'headers', None), 'get', lambda k: None)('Retry-After')
             if ra and str(ra).isdigit():
-                wait = min(int(ra), 30)
+                wait = min(int(ra), 60)
             time.sleep(wait)
 
 def get_one(u):
     ext = Path(unquote(urlparse(u).path)).suffix.lower() or '.jpg'
     name = hashlib.sha1(u.encode()).hexdigest()[:12] + ext
-    data = fetch(u)
+    data = fetch(html.unescape(u))   # pages hold &#x27; etc.: ask Wikimedia for the real URL
     if len(data) < 1:
         raise ValueError('empty')
     (OUT / name).write_bytes(data)
@@ -48,7 +48,7 @@ def main():
     mapping, bad = {}, []
     from concurrent.futures import ThreadPoolExecutor, as_completed
     done = 0
-    with ThreadPoolExecutor(max_workers=1 if os.environ.get('G5_FETCH_STUB') else 4) as ex:
+    with ThreadPoolExecutor(max_workers=1 if os.environ.get('G5_FETCH_STUB') else 2) as ex:
         futs = {ex.submit(get_one, u): u for u in urls}
         for fu in as_completed(futs):
             u = futs[fu]
@@ -59,6 +59,16 @@ def main():
                 bad.append((u, str(e)))
             if done % 10 == 0 or done == len(urls):
                 print(f'{done}/{len(urls)} photos ({len(bad)} failed)', flush=True)
+    if bad and not os.environ.get('G5_FETCH_STUB'):   # slow second pass for anything Wikimedia throttled
+        time.sleep(45)
+        again, bad = bad, []
+        for u, _ in again:
+            try:
+                mapping[u] = get_one(u)
+            except Exception as e:
+                bad.append((u, str(e)))
+            time.sleep(2)
+        print(f'second pass: {len(again) - len(bad)} recovered, {len(bad)} still failing', flush=True)
     for f in pages:
         t = f.read_text(errors='ignore')
         rel = os.path.relpath(OUT, f.parent).replace(os.sep, '/')
