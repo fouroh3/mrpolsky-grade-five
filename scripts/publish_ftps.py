@@ -43,15 +43,32 @@ def plan():
     gone = [unquote(g) for g in json.loads((ROOT / 'content/redirects.json').read_text())['gone']]
     return files, gone
 
+_cur = {'dir': None}
+_made = set()
+
 def ensure_dir(ftp, remote_dir):
+    """Move into remote_dir, creating folders as needed. Only talks to the server when the folder changes."""
+    if _cur['dir'] == remote_dir:
+        return
     parts = [p for p in remote_dir.split('/') if p]
     ftp.cwd(ROOT_DIR)
+    path = ''
     for p in parts:
+        path += '/' + p
         try:
             ftp.cwd(p)
         except ftplib.error_perm:
             ftp.mkd(p)
             ftp.cwd(p)
+    _cur['dir'] = remote_dir
+
+def save_state(ftp, state):
+    try:
+        ftp.cwd(ROOT_DIR)
+        _cur['dir'] = None
+        ftp.storbinary('STOR ' + STATE, io.BytesIO(json.dumps(state, sort_keys=True).encode()))
+    except Exception as ex:
+        print('could not save publish state:', ex)
 
 def connect():
     global ROOT_DIR
@@ -109,7 +126,6 @@ def main():
     for f in todo:
         dest = BACKUP / f
         try:
-            ftp.cwd(ROOT_DIR)
             dest.parent.mkdir(parents=True, exist_ok=True)
             with open(dest, 'wb') as fh:
                 ftp.retrbinary('RETR ' + f, fh.write)
@@ -124,13 +140,10 @@ def main():
                 ftp.storbinary('STOR ' + os.path.basename(f), fh)
             new_state[f] = local[f]
             if i % 100 == 0:
-                print(f'  uploaded {i}/{len(todo)}')
+                print(f'  uploaded {i}/{len(todo)}', flush=True)
+                save_state(ftp, new_state)   # progress survives a timeout or cancel
     finally:   # keep progress even if the connection drops, so the next run resumes
-        try:
-            ftp.cwd(ROOT_DIR)
-            ftp.storbinary('STOR ' + STATE, io.BytesIO(json.dumps(new_state, sort_keys=True).encode()))
-        except Exception as ex:
-            print('could not save publish state:', ex)
+        save_state(ftp, new_state)
     print(f'uploaded {len(todo)} files')
     deleted = []
     for g in gone:
