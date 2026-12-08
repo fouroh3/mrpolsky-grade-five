@@ -160,7 +160,7 @@ def slug_of(path):
 
 def social_img(path, pin=False):
     """Name of the share card for this page (made by scripts/social_cards.py), or '' if there isn't one."""
-    n = slug_of(path) + ('-pin' if pin else '') + '.png'
+    n = slug_of(path) + ('-pin' if pin else '') + '.jpg'
     return n if (ROOT / 'site/assets/social' / n).exists() else ''
 
 def social_meta(path, title):
