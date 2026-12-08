@@ -44,8 +44,45 @@ h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4
 .end h2{font:800 clamp(22px,4vw,30px)/1.1 Manrope,sans-serif;margin:0 0 6px}
 @media(max-width:640px){.bins{grid-template-columns:1fr 1fr}.hint{display:none}.act .ic,.scene .ic{font-size:34px}.opt{grid-template-columns:1fr}}
 
+/*THEME*/
+
+body{background:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px) 4px 5px/12px 12px,#b98a56;box-shadow:inset 0 0 0 9px #7a4b1e,inset 0 0 0 11px #a8672a}
+html.dark body{background:radial-gradient(rgba(0,0,0,.3) 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 4px 5px/12px 12px,#6c4d2c;box-shadow:inset 0 0 0 9px #3d2610,inset 0 0 0 11px #5a3a1c}
+.app{padding:20px 22px;gap:14px}
+.bn{position:relative;background:#fffdf4;color:#2a2216;border-radius:3px;padding:10px 18px;transform:rotate(-.5deg);box-shadow:0 8px 14px rgba(0,0,0,.35);border-top:8px solid #c8102e;justify-content:flex-start;gap:14px}
+.bn::before,.bin::before,.act::before,.scene::before,.opt::before{content:"";position:absolute;top:-8px;left:50%;width:15px;height:15px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c81e1e 62%,#7f1111);box-shadow:0 3px 4px rgba(0,0,0,.45);z-index:2}
+.bn h1{font:800 clamp(19px,3vw,27px)/1.1 Manrope,sans-serif;color:#2a2216}
+.bn .kick{display:block;font:800 10.5px "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:#c8102e;margin-bottom:2px}
+.bn .hint{color:#6b5f45;margin-left:auto}
+.bn .ico{font-size:34px}
+.tabs .btn,.act,.bin,.opt,.pill,.panel,.row2 .pill{--ink:#2a2216;--muted:#6b5f45;--paper:#fffdf4;--line:#dccfa8;--soft:#f3ead0;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#2a2216}
+
+.tabs .btn{border-radius:3px;border:0;border-bottom:4px solid #c8102e;background:#fffdf4;box-shadow:0 4px 8px rgba(0,0,0,.3);font-family:Georgia,serif;letter-spacing:.03em}
+.tabs .btn[aria-pressed=true]{background:#fff3b0;border-bottom-color:#2a2216;transform:translateY(-2px) rotate(-.5deg)}
+.pill{background:#fffdf4;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.dots i{background:rgba(255,255,255,.4)}html.dark .dots i{background:rgba(255,255,255,.2)}
+.act,.opt,.panel{position:relative;border:0;border-radius:3px;box-shadow:0 8px 14px rgba(0,0,0,.35);padding-top:20px}
+.act{transform:rotate(-.4deg)}
+.act p,.opt{font-family:Georgia,serif}
+.act b{font-family:"DM Sans"}
+.bin{position:relative;border:0;border-top:10px solid var(--c);border-radius:3px;padding-top:18px;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.bin:nth-child(odd){transform:rotate(-.7deg)}.bin:nth-child(even){transform:rotate(.6deg)}
+.bin:hover:not(:disabled){transform:rotate(0) translateY(-3px)}
+.bin.good{background:#ecfdf3;box-shadow:0 0 0 4px #15803d,0 8px 14px rgba(0,0,0,.35)}
+.bin strong{font-family:Georgia,serif}
+.scene{position:relative;background:#fff;color:#2a2216;border-radius:3px;border:0;box-shadow:0 10px 18px rgba(0,0,0,.4);padding-top:24px;background-image:linear-gradient(135deg,#17304f 0 6px,transparent 6px),linear-gradient(#fffdf4,#fffdf4);transform:rotate(.3deg)}
+.scene b{opacity:1;color:#c8102e;font-family:Georgia,serif;letter-spacing:.14em}
+.scene p{font-family:Georgia,serif}
+.opt:hover{transform:rotate(-.4deg) translateY(-2px)}
+.opt .tg{background:#fff3b0;color:#5a3a05}
+.btn.pri{background:#c8102e;border-color:#9f1239;color:#fff}
+.end h2{font-family:Georgia,serif}
+.fb{background:#fffdf4;color:#2a2216}
+@media(max-width:640px){.app{padding:16px 14px}.bn .ico{display:none}}
+
+/*ENDTHEME*/
 </style></head><body><div class="app">
-<div class="top"><h1>Four ways to make a difference</h1><p class="hint">Share, donate, volunteer, speak up. Which fits?</p></div>
+<div class="top bn"><span class="ico" aria-hidden="true">📌</span><div><span class="kick">Community notice board</span><h1>Four ways to make a difference</h1></div><p class="hint">Share, donate, volunteer, speak up. Which fits?</p></div>
 <div class="tabs"><button class="btn" id="t0" aria-pressed="true">1. Sort the actions</button><button class="btn" id="t1" aria-pressed="false">2. Match action to problem</button></div><div class="wrap" id="wrap"></div>
 </div>
 <script>(function(){

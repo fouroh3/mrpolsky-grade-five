@@ -40,8 +40,46 @@ h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4
 .opts{display:grid;gap:6px}
 @media(max-width:700px){.grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}.hint{display:none}}
 
+/*THEME*/
+
+body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 52px),linear-gradient(#3b2818,#22160b);color:#f3e6c8}
+.app{padding:10px;gap:10px}
+.bn{position:relative;background:linear-gradient(#ecd49a,#dcbd7d);color:#3b2a14;border-radius:14px 14px 4px 4px;padding:10px 150px 10px 16px;border-bottom:5px solid #b99552;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.bn::before{content:"";position:absolute;left:18px;top:-9px;width:96px;height:14px;background:#dcbd7d;border-radius:8px 8px 0 0}
+.bn h1{font:700 clamp(17px,2.8vw,24px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:.02em;color:#2d1f0c}
+.bn .kick{display:block;font:800 11px "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:#7c2d12;margin-bottom:3px}
+.bn .hint{color:#6b4e22}
+.bn .stamp{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-7deg);border:3px double #b91c1c;color:#b91c1c;padding:3px 12px;font:800 15px/1 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;opacity:.88;border-radius:4px;mix-blend-mode:multiply}
+.paper{position:relative;background:radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.4),transparent 55%),radial-gradient(ellipse at 92% 94%,rgba(122,80,20,.28),transparent 55%),#eadcb6;color:#2a1f0e;border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 46px rgba(122,80,20,.38);transform:rotate(-.35deg);padding:16px 22px}
+.paper::before{content:"";position:absolute;inset:7px;border:1px solid rgba(60,40,10,.35);pointer-events:none}
+.mast b{font-size:clamp(24px,4.4vw,38px);letter-spacing:.06em}
+.mast b::before{content:"☾ ";font-size:.7em}.mast b::after{content:" ☽";font-size:.7em}
+.mast small{display:block;margin-top:2px;font-style:italic}
+.paper h2{border-top:1px solid #2a1f0e;border-bottom:1px solid #2a1f0e;padding:4px 0}
+.paper p:first-of-type::first-letter{float:left;font:700 3.1em/.85 Georgia,serif;margin:4px 8px 0 0}
+.hot{background:rgba(250,204,21,.5);border:0;border-bottom:3px solid #b45309;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 0 rgba(245,158,11,.0)}to{box-shadow:0 0 10px 2px rgba(245,158,11,.75)}}
+.hot.found{animation:none;background:rgba(20,184,166,.32);border-bottom-color:#0f766e;text-decoration:line-through;text-decoration-color:rgba(15,118,110,.0)}
+.retold{color:#6b5a3a}
+.side .panel{--ink:#33240f;--muted:#6e5a36;--paper:#f1dca6;--line:#caa968;--soft:#ead19a;--blue:#7c2d12;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#33240f}
+
+.side .panel{position:relative;border:1px solid #caa968;border-radius:4px 16px 6px 6px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.side .panel::before{content:"";position:absolute;top:-9px;right:26px;width:64px;height:17px;background:rgba(255,255,255,.45);transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.clue h2{color:#7c2d12;font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+.ask{color:#7c2d12}
+.slot{background:#e3c98d;border:2px dashed #b99552;color:#8a6d33}
+.slot.on{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c81e1e 62%,#7f1111);border:0;color:#fff;box-shadow:0 4px 6px rgba(0,0,0,.4)}
+.meter{background:#d8bc7e}.meter i{background:#b91c1c}
+.side .btn{background:#fff8e2;border-color:#caa968;color:#33240f}
+.side .btn:hover{border-color:#b91c1c}
+.side .btn.pri{background:#b91c1c;border-color:#7f1111;color:#fff;font-family:Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.side .btn.pri:disabled{background:#c9ae74;border-color:#b99552;color:#6b5a3a;text-transform:none;letter-spacing:0;font-family:inherit}
+.fb b:first-child{font-family:Georgia,serif}
+@media(max-width:700px){.bn{padding-right:16px}.bn .stamp{display:none}}
+
+/*ENDTHEME*/
 </style></head><body><div class="app">
-<div class="top"><h1>The newspaper that fooled New York</h1><p class="hint">Tap the glowing words. Each one is a clue.</p></div>
+<div class="top bn"><div><span class="kick">Case file No. 1835 · New York</span><h1>The newspaper that fooled New York</h1></div><p class="hint">Tap the glowing words. Each one is a clue.</p><span class="stamp">Unsolved</span></div>
 <div class="main"><div class="grid"><div class="paper" id="paper"><div class="mast"><b>THE NEW YORK SUN</b><small>TUESDAY, AUGUST 25, 1835</small></div>
 <h2>Great Astronomical Discoveries!</h2>
 <p>Wonderful news for our readers! <button class="hot" data-c="0">The famous astronomer Sir John Herschel has discovered life on the Moon.</button> <button class="hot" data-c="1">His helper, Dr. Andrew Grant, wrote the report.</button></p>
