@@ -68,8 +68,10 @@ def main():
         arts = [a for a in arts if a.exists()]
         if not arts:
             continue
-        kicker = ' · '.join(x for x in (subject, ent.get('unit')) if x) or 'Grade 5'
-        desc = ent.get('description', '') if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else ''
+        kicker = 'Grade 5 / ' + subject.upper() if subject else 'Grade 5'
+        desc = ent.get('description', '')
+        if rel == 'index.html':
+            desc = 'Free lessons, videos, games and practice for Math, Science, Social Studies and Language Arts.'
         cards.append({'slug': slug(rel), 'title': title, 'kicker': kicker, 'desc': desc, 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'vertical': ent.get('kind') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})

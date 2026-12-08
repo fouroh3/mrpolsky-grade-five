@@ -6,29 +6,35 @@ const cards = JSON.parse(fs.readFileSync(listFile, 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uri = f => 'data:image/svg+xml;base64,' + fs.readFileSync(f).toString('base64');
 
+const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(__dirname + '/../site/assets/favicon.svg').toString('base64');
+
 function html(c, v) {
   const W = v ? 800 : 1200, H = v ? 1200 : 630;
   const arts = c.arts.map(uri);
   const art = arts.length === 1
     ? `<div class="art" style="background-image:url(${arts[0]})"></div>`
     : `<div class="art fan">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
-  const fs0 = c.title.length > 60 ? (v ? 54 : 42) : c.title.length > 35 ? (v ? 64 : 50) : (v ? 76 : 60);
+  const fs0 = c.title.length > 60 ? (v ? 56 : 44) : c.title.length > 35 ? (v ? 66 : 52) : (v ? 80 : 64);
+  const pad = v ? 60 : 64;
   return `<!doctype html><meta charset=utf-8><style>
   *{box-sizing:border-box;margin:0}
   body{width:${W}px;height:${H}px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative}
-  .art{position:absolute;background-size:cover;background-position:right center;${v ? `left:0;top:0;width:${W}px;height:560px` : `right:0;top:0;width:640px;height:${H - 84}px`}}
-  .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4px;background:none}.art.fan div{background-size:cover;background-position:center}
-  .shade{position:absolute;${v ? `left:0;top:0;width:${W}px;height:560px;background:linear-gradient(180deg,#0000 55%,${c.dark} 100%)` : `left:0;top:0;width:${W}px;height:${H - 84}px;background:linear-gradient(90deg,${c.dark} 0%,${c.dark} 50%,#0000 68%)`}}
-  .stripe{position:absolute;left:0;top:0;bottom:84px;width:14px;background:${c.accent}}
-  .text{position:absolute;left:${v ? 56 : 62}px;${v ? `top:540px;width:${W - 112}px` : `top:0;bottom:84px;width:570px`};display:flex;flex-direction:column;justify-content:${v ? 'flex-start' : 'center'}}
-  .k{font-size:${v ? 26 : 24}px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${c.accent2};margin-bottom:${v ? 18 : 16}px}
+  .art{position:absolute;inset:0;background-size:cover;background-position:${v ? 'center top' : 'right center'}${v ? ';background-size:auto 70%;background-repeat:no-repeat' : ''}}
+  .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0;background:none}.art.fan div{background-size:cover;background-position:center}
+  .shade{position:absolute;inset:0;background:${v ? `linear-gradient(180deg,${c.dark}66 0%,${c.dark}00 18%,${c.dark}00 34%,${c.dark}cc 56%,${c.dark}f5 100%)` : `linear-gradient(90deg,${c.dark}f2 0%,${c.dark}e6 36%,${c.dark}59 62%,${c.dark}00 100%)`}}
+  .rim{position:absolute;inset:0;border-top:6px solid ${c.accent}}
+  .brand{position:absolute;left:${pad}px;top:${v ? 56 : 46}px;display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1em;font-size:${v ? 24 : 20}px}
+  .brand img{width:${v ? 56 : 46}px;height:${v ? 56 : 46}px;border-radius:12px}
+  .text{position:absolute;left:${pad}px;${v ? `bottom:150px;width:${W - 2 * pad}px` : `top:150px;width:640px`}}
+  .k{font-size:${v ? 24 : 20}px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${c.accent2};margin-bottom:${v ? 22 : 18}px}
   h1{font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
-  p{margin-top:${v ? 26 : 20}px;font-size:${v ? 30 : 26}px;line-height:1.35;color:#ffffffd9;display:-webkit-box;-webkit-line-clamp:${v ? 4 : 2};-webkit-box-orient:vertical;overflow:hidden}
-  .f{position:absolute;left:0;right:0;bottom:0;height:84px;background:${c.band};display:flex;align-items:center;justify-content:space-between;padding:0 ${v ? 56 : 62}px}
-  .f b{font-size:28px}.f span{font-size:24px;color:#ffffffcc}
-  </style>${art}<div class=shade></div><div class=stripe></div>
-  <div class=text><div class=k>${esc(c.kicker)}</div><h1>${esc(c.title)}</h1>${c.desc && v ? `<p>${esc(c.desc)}</p>` : ''}</div>
-  <div class=f><b>Free Grade 5 lessons</b><span>gradefive.mrpolsky.com</span></div>`;
+  p{margin-top:${v ? 28 : 22}px;font-size:${v ? 29 : 23}px;line-height:1.4;color:#ffffffeb;display:-webkit-box;-webkit-line-clamp:${v ? 4 : 2};-webkit-box-orient:vertical;overflow:hidden;font-weight:600;max-width:${v ? 680 : 600}px}
+  .btn{position:absolute;left:${pad}px;bottom:${v ? 62 : 46}px;background:${c.accent2};color:${c.dark};font-weight:800;letter-spacing:.07em;font-size:${v ? 21 : 18}px;padding:${v ? 15 : 12}px ${v ? 30 : 26}px;border-radius:999px;text-transform:uppercase}
+  .url{position:absolute;right:${pad}px;${v ? 'top:68px' : 'bottom:54px'};font-size:${v ? 24 : 20}px;font-weight:700;color:#fffffff0}
+  </style>${art}<div class=shade></div><div class=rim></div>
+  <div class=brand><img src="${logo}">MR. POLSKY</div>
+  <div class=text><div class=k>${esc(c.kicker)}</div><h1>${esc(c.title)}</h1>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>
+  <div class=btn>Explore the ideas \u2192</div><div class=url>gradefive.mrpolsky.com</div>`;
 }
 
 (async () => {
