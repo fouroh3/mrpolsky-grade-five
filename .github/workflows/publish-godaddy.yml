@@ -1,12 +1,16 @@
 # Publishes the production build to the LIVE gradefive.mrpolsky.com (GoDaddy) over FTPS.
-# Manual only. The default run is a DRY RUN that uploads nothing. A real publish needs:
-#   - the run to be started by hand with mode=publish and confirm="PUBLISH GRADE 5"
-#   - the "godaddy-production" environment's approval (set required reviewers in repo Settings > Environments)
+# Every push to main (i.e. every merged PR) publishes automatically, like the Grade 8 site.
+# Started by hand, the default run is a DRY RUN that uploads nothing; a manual real publish needs
+# mode=publish and confirm="PUBLISH GRADE 5". If the "godaddy-production" environment has required
+# reviewers, each run also waits for that approval (untick it in Settings > Environments for hands-off).
+# The pre-publish gate (links, tags, noindex, private files, photos) still runs first and blocks a bad build.
 #   - secrets G5_FTP_HOST, G5_FTP_USER, G5_FTP_PASS (and optionally G5_FTP_DIR) in that environment
 # See PUBLISHING.md.
 name: Grade 5 - publish to GoDaddy
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -21,6 +25,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: godaddy-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -40,15 +48,15 @@ jobs:
       - name: Pre-publish checks
         run: python3 tools/prepublish_check.py
       - name: Stop if publish was asked for without the confirmation text
-        if: ${{ inputs.mode == 'publish' && inputs.confirm != 'PUBLISH GRADE 5' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && inputs.confirm != 'PUBLISH GRADE 5' }}
         run: |
           echo 'To publish, type exactly: PUBLISH GRADE 5'
           exit 1
       - name: Dry run plan
-        if: ${{ inputs.mode != 'publish' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'publish' }}
         run: python3 scripts/publish_ftps.py
       - name: Publish (live)
-        if: ${{ inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5' }}
+        if: ${{ github.event_name == 'push' || (inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5') }}
         env:
           G5_FTP_HOST: ${{ secrets.G5_FTP_HOST }}
           G5_FTP_USER: ${{ secrets.G5_FTP_USER }}
@@ -56,7 +64,7 @@ jobs:
           G5_FTP_DIR: ${{ secrets.G5_FTP_DIR }}
         run: python3 scripts/publish_ftps.py --go
       - name: Keep the backup of replaced files and the log
-        if: ${{ always() && inputs.mode == 'publish' }}
+        if: ${{ always() && (github.event_name == 'push' || inputs.mode == 'publish') }}
         uses: actions/upload-artifact@v4
         with:
           name: publish-backup-and-log
