@@ -621,13 +621,21 @@ $$('[data-mission-filter]').forEach(row => {
       return Math.ceil(mb);
     };
     const set = h => { fr.style.transition = 'height .25s'; fr.style.height = Math.round(h) + 'px'; };
+    const over = d => {
+      let x = 0;
+      d.querySelectorAll('body *').forEach(e => {
+        const oy = fr.contentWindow.getComputedStyle(e).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && e.scrollHeight > e.clientHeight + 4) x = Math.max(x, e.scrollHeight - e.clientHeight);
+      });
+      return x;
+    };
     const fit = () => {
       try {
         const d = fr.contentDocument; if (!d || !d.body) return;
-        const cur = fr.getBoundingClientRect().height, need = bottom(d) + 32;
-        const sh = d.documentElement.scrollHeight;
-        if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
-        else if (sh > cur + 6 && (need > cur - 10 || grown++ < 3)) set(Math.min(Math.max(maxH, Math.min(Math.round(maxH * 1.5), Math.round(innerHeight * 0.92))), Math.max(need, sh)));
+        const cur = fr.getBoundingClientRect().height, hidden = over(d);
+        const need = bottom(d) + hidden + 32, cap = Math.max(maxH, Math.round(innerHeight * 0.95));
+        if (hidden > 0 || d.documentElement.scrollHeight > cur + 6) { if (need > cur + 4) set(Math.min(cap, need)); }
+        else if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
       } catch (e) { /* cross-origin: leave as is */ }
     };
     const arm = () => {
