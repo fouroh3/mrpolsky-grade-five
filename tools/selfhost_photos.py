@@ -18,34 +18,47 @@ PAT = re.compile(r'https://upload\.wikimedia\.org/[^"\'\s<>]+')
 def fetch(url):
     if os.environ.get('G5_FETCH_STUB'):
         return b'0'
-    req = urllib.request.Request(url, headers={'User-Agent': 'Grade5SiteBuild/1.0 (self-hosting open-licensed photos; contact via site owner)'})
-    for attempt in range(4):   # Wikimedia sometimes answers 429/5xx under load: wait and retry
+    req = urllib.request.Request(url, headers={'User-Agent': 'Grade5SiteBuild/1.0 (https://github.com/fouroh3/mrpolsky-grade-five; self-hosting open-licensed Commons photos)'})
+    for attempt in range(5):   # Wikimedia answers 429/5xx under load: honour Retry-After, then retry
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                data = r.read()
-            time.sleep(0.15)   # be polite to Wikimedia
-            return data
-        except Exception:
-            if attempt == 3:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as ex:
+            if attempt == 4:
                 raise
-            time.sleep(2 * (attempt + 1))
+            wait = 3 * (attempt + 1)
+            ra = getattr(getattr(ex, 'headers', None), 'get', lambda k: None)('Retry-After')
+            if ra and str(ra).isdigit():
+                wait = min(int(ra), 30)
+            time.sleep(wait)
+
+def get_one(u):
+    ext = Path(unquote(urlparse(u).path)).suffix.lower() or '.jpg'
+    name = hashlib.sha1(u.encode()).hexdigest()[:12] + ext
+    data = fetch(u)
+    if len(data) < 1:
+        raise ValueError('empty')
+    (OUT / name).write_bytes(data)
+    return name
 
 def main():
     pages = [f for f in DIST.rglob('*.html')]
     urls = sorted({m.group(0) for f in pages for m in PAT.finditer(f.read_text(errors='ignore'))})
     OUT.mkdir(parents=True, exist_ok=True)
     mapping, bad = {}, []
-    for u in urls:
-        ext = Path(unquote(urlparse(u).path)).suffix.lower() or '.jpg'
-        name = hashlib.sha1(u.encode()).hexdigest()[:12] + ext
-        try:
-            data = fetch(u)
-            if len(data) < 1 and not os.environ.get('G5_FETCH_STUB'):
-                raise ValueError('empty')
-            (OUT / name).write_bytes(data)
-            mapping[u] = name
-        except Exception as ex:
-            bad.append((u, str(ex)))
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    done = 0
+    with ThreadPoolExecutor(max_workers=1 if os.environ.get('G5_FETCH_STUB') else 4) as ex:
+        futs = {ex.submit(get_one, u): u for u in urls}
+        for fu in as_completed(futs):
+            u = futs[fu]
+            done += 1
+            try:
+                mapping[u] = fu.result()
+            except Exception as e:
+                bad.append((u, str(e)))
+            if done % 10 == 0 or done == len(urls):
+                print(f'{done}/{len(urls)} photos ({len(bad)} failed)', flush=True)
     for f in pages:
         t = f.read_text(errors='ignore')
         rel = os.path.relpath(OUT, f.parent).replace(os.sep, '/')

@@ -25,6 +25,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     environment: godaddy-production
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +35,7 @@ jobs:
       - name: Production build (launch pages included)
         run: python3 scripts/build.py --production --launch
       - name: Self-host the Wikimedia photos
+        timeout-minutes: 20
         run: python3 tools/selfhost_photos.py
       - name: Pre-publish checks
         run: python3 tools/prepublish_check.py
