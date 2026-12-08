@@ -1611,3 +1611,16 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .dark .profile-social .social-list a{color:#f1f4fa}
 .dark .profile-social .social-tiktok .social-badge,.dark .profile-social .social-x .social-badge{color:#111}
 @media(max-width:1699px){.profile-social .social-list strong{font-size:10px;letter-spacing:-.02em}}
+
+/* Layout pass 11: a lone last person card spans the row, with the questions beside the story; wide-box intro reads full width */
+@media(min-width:760px){
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head chat" "intro chat" "mind asks" "world asks" "note note";column-gap:var(--sp-6,32px);align-content:start}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>header{grid-area:head}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-intro{grid-area:intro}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-mindset{grid-area:mind}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-world{grid-area:world}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-chat{grid-area:chat}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-asks{grid-area:asks;align-self:start}
+  .meet-grid>.meet-card:last-child:nth-child(odd):not(:first-child)>.meet-note{grid-area:note}
+}
+.bp-rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}

@@ -53,7 +53,7 @@ ACT = {
   A('printable', 'Changing ways (Voices of Canada ch. 9)', 'The textbook chapter, to read and mark up.', V, '/ewExternalFiles/Ch%209%20Changing%20Ways.pdf'),
   A('printable', 'Promoting settlement in the West', 'Read the ads that persuaded people to come.', V, '/ewExternalFiles/Promoting%20Settlement%20in%20the%20West.pdf'),
   A('printable', 'Newcomers diary', 'Write a diary entry as a newcomer.', V, '/ewExternalFiles/Newcomers%20Diary%202016.pdf'),
-  A('printable', 'Where in the world does my family come from?', 'A family-history project.', V, '/ewExternalFiles/Where%20in%20the%20World%20does%20my%20Family%20come%20from.pdf'),
+  A('printable', 'Where in the world does my family come from?', 'A family-history project.', V, '/News/ewExternalFiles/Where%20in%20the%20World%20does%20my%20Family%20come%20from.pdf'),
   A('reference', 'Railways and immigration to Canada', 'How the railway brought newcomers west.', 'Exporail', 'https://histoiredurailhistory.ca/immigration_en.html'),
   A('video', '150 Years of Immigration', 'Canada’s immigration story in numbers.', 'Statistics Canada', 'https://www.statcan.gc.ca/en/sc/video/2016census-immigration'),
   A('reference', 'Culture trunks', 'What would you pack in a trunk from home?', 'Pier 21', 'https://pier21.ca/discoveries-everyone/culture-trunks')],
