@@ -9,8 +9,8 @@ Source: https://curriculum.learnalberta.ca/curriculum/en/gfc/LANENG/LANENG5 (K-6
 | Vocabulary | Word Study (word parts, origins, shades of meaning, context clues, figurative language); vocab pills everywhere | |
 | Comprehension | Reading Responses, novel units | inferring, evaluating, perspective and context |
 | Writing incl. research | Story Writing, Inform/Persuade/Present (research-detectives, write-to-inform, write-to-persuade) | |
-| Conventions | Grammar unit | subject/object pronouns, noun-pronoun agreement, adverb position, conjunctions, parentheses, abbreviations |
+| Conventions | Grammar unit | Grammar and Spelling, Grammar Toolbox (pronouns, joiners, adverbs, parentheses, abbreviations) | |
 
 Quick-quiz name is now "Did it click?" site-wide (Regions "Check what you know" removed).
 
-Next unit candidates: Grammar part 2 (conventions); Reading Between the Lines (inference, perspective); Genres (tall tales, sci-fi, drama, text features).
+Grammar Toolbox unit now covers pronoun cases, agreement, conjunctions, adverbs, parentheses and abbreviations. Next unit candidates: Reading Between the Lines (inference, perspective); Genres (tall tales, sci-fi, drama, text features).
