@@ -564,8 +564,13 @@ def build_home():
     def tile(s):
         ready = [u for u in s['units'] if u['id'] in UNITS]
         n = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
-        ims = [UNITS[u['id']]['art'] for u in ready if UNITS[u['id']].get('art')]
-        shots = ''.join(f'<img src="{L(i)}" alt="" loading="lazy" width="640" height="360">' for i in ims[:3])
+        us = sorted(ready, key=lambda u: u['id'] not in FEATURED)   # featured units lead
+        ims = []
+        for u in us:   # one scene per unit: the first lesson's picture card
+            cards = [l['card'] for l in UNITS[u['id']].get('lessons', []) if l.get('card')]
+            if cards:
+                ims.append(cards[0])
+        shots = ''.join(f'<img src="{L(i)}" alt="" loading="lazy" width="480" height="220">' for i in ims[:3])
         names = ' · '.join(e(u['title']) for u in ready[:3])
         return (f'<a class="home-subject home-subject-pic subj-{s["id"]}" href="{L(s["path"])}"><span class="hs-pics n{min(len(ims),3)}" aria-hidden="true">{shots}</span>'
                 f'<span class="hs-body">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{names} and more</small>'
