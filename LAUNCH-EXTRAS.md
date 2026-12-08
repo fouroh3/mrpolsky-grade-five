@@ -5,7 +5,7 @@ Everything below that can be automated is already in the build. This page is the
 ## Already built in (no action needed)
 - **sitemap.xml and robots.txt**: the production build allows crawling and lists every page with a last-changed date. The private review build is noindex and `Disallow: /`.
 - **Canonical URL** on every page (https://gradefive.mrpolsky.com/...).
-- **Share cards**: every page has its own 1200x630 card (`og:image`, `twitter:card=summary_large_image`) in `site/assets/social/`.
+- **Share cards**: every page has its own 1200x630 card showing that page's own hero picture and title in one shared layout (`og:image`, `twitter:card=summary_large_image`) in `site/assets/social/`.
 - **Pinterest**: every subject, unit and lesson page also has a tall 1000x1500 pin image (`pin:media`, Pinterest rich pins on) and a "Save to Pinterest" link in the footer.
 - **Home-screen pinning**: web app manifest (name, icons incl. maskable, subject shortcuts), `apple-touch-icon`, `favicon.ico` and SVG favicon, theme colour.
 - **Structured data**: WebSite, LearningResource (lessons), CollectionPage (hubs), BreadcrumbList, free-to-use and student audience.
@@ -13,7 +13,7 @@ Everything below that can be automated is already in the build. This page is the
 - **404 page** (`404.html`, noindex) wired up in `.htaccess`; private old files answer 404.
 - **Pre-publish check** (`tools/prepublish_check.py`) now also fails the run if a share image, pin image, web-app icon or sitemap entry is missing.
 
-When a lesson title or description changes, run `python3 scripts/build.py --production --launch`, then `python3 scripts/social_cards.py` (needs Pillow), and commit the new cards.
+When a lesson title or description changes, run `python3 scripts/build.py --production --launch`, then `python3 scripts/social_cards.py` (needs node and the playwright package; takes about 20 seconds), and commit the new cards.
 
 ## Right after the publish run finishes
 1. Open https://gradefive.mrpolsky.com/ , /sitemap.xml , /robots.txt , /manifest.webmanifest and a made-up address (should show the 404 page).
