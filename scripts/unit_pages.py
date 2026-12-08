@@ -101,7 +101,7 @@ def build_lesson(b, subj, unit, i, l):
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
-    secs = [('learn', 'Learn It')]
+    secs = ([('story', 'The story')] if l.get('story') else []) + [('learn', 'Learn It')]
     if l.get('quick_check'): secs.append(('check', 'Quick check'))
     if l.get('video'): secs.append(('video', 'Video'))
     if l.get('meet'): secs.append(('meet', 'Meet the people'))
@@ -116,8 +116,8 @@ def build_lesson(b, subj, unit, i, l):
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
-    parts = [extras.big_picture(l, secs, aside=aside), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + extras.story(l) + f'<div class="idea-list">{ideas}</div>' + extras.wow(l)
-             + extras.vocab_list(l.get('vocab')) + extras.dig_deeper(l)
+    parts = [extras.big_picture(l, secs, aside=aside), extras.story(l, L), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + extras.true_story(l) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
+             + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):
         parts.append(b.video_section(l['video']))
@@ -167,7 +167,7 @@ def build_lesson(b, subj, unit, i, l):
               else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, unit)}'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if l.get("story") else unit)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
@@ -179,7 +179,7 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('lessons', 'Lessons'), ('goals', 'Learning goals')]
+    secs = ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + [('lessons', 'Lessons')] + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
@@ -210,7 +210,8 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
-    parts = [extras.unit_big_picture(unit, L, journey=False), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+    parts = [extras.unit_big_picture(unit, L, journey=False), extras.story_strip(unit, L), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>',
+             extras.civ_files(unit, L),
              extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
              extras.word_wall(unit, L)]
