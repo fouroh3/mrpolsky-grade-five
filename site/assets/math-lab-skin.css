@@ -17,7 +17,7 @@ html.ml .ml-score span{background:rgba(255,255,255,.2);border-radius:999px;paddi
 html.ml .ml-score .hot{background:#fbbf24;color:#3b2200;animation:mlpop .5s}
 html.ml .pane,html.ml .panel{flex:1 1 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 6px 20px rgba(16,35,69,.07);font-size:clamp(15px,1.5vw,18px);overflow:visible}
 html.ml.dark .pane,html.ml.dark .panel{box-shadow:0 6px 20px rgba(0,0,0,.35)}
-html.ml .app>.panel{min-height:min(60vh,430px)}
+html.ml .app>.top+.panel:last-child{min-height:min(60vh,430px)}
 html.ml .panel .btn,html.ml .pane .btn{border-radius:12px;min-height:46px;font-weight:700;transition:transform .12s,box-shadow .12s,background .12s}
 html.ml .panel .btn:hover,html.ml .pane .btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,100,237,.18);border-color:var(--blue)}
 html.ml .panel .btn:active,html.ml .pane .btn:active{transform:translateY(1px)}
