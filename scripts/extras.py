@@ -212,7 +212,7 @@ def story(l, link_to):
     l['story'] = {kicker?, title, label?, panels[{img, alt, title, text, say?}], wonder?{title,text}, source?}.
     img is a path relative to the site root. Panels slide sideways (scroll-snap, works without JS); grade5.js adds buttons and dots."""
     st = l.get('story')
-    if not st:
+    if not st or 'panels' not in st:
         return ''
     n = len(st['panels'])
     panels = ''
@@ -232,7 +232,7 @@ def story(l, link_to):
 def wow(l):
     """'Did you know?' cards: l['wow'] = [{q, a}], each tap-to-reveal. Optional extension inside Learn It."""
     items = l.get('wow')
-    if not items:
+    if not items or not isinstance(items, list):
         return ''
     cards = ''.join(f'<details class="wow-card"><summary><span aria-hidden="true">?</span>{e(w["q"])}</summary><p>{e(w["a"])}</p></details>' for w in items)
     return f'<div class="wow-box"><h3>Did you know?</h3><p class="dig-tip">Tap a question to find out. Each one is true.</p><div class="wow-grid">{cards}</div></div>'
@@ -243,7 +243,7 @@ def story_strip(unit, link_to):
     tiles = ''
     for l in unit.get('lessons', []):
         st = l.get('story')
-        if not st:
+        if not st or 'panels' not in st:
             continue
         tiles += (f'<a class="story-tile" href="{e(link_to(l["path"]))}#story"><img src="{e(link_to(st["panels"][0]["img"]))}" alt="" loading="lazy" width="800" height="450">'
                   f'<span><small>{e(st.get("kicker", "A true story"))}</small>{e(st["title"])}</span></a>')
@@ -270,3 +270,33 @@ def civ_files(unit, link_to):
                   f'<div class="civ-links">{meets}{links}</div></div></details>')
     return ('<section id="files" class="topic-section civ-files"><div class="section-kicker">Reference</div><h2>Civilization files</h2>'
             f'<p>Who were they, when and where did they live, and what did they leave behind? Open a file for the quick facts, then jump to the lessons that use it.</p><div class="civ-grid">{cards}</div></section>')
+
+# ---- Story-first lessons (hiStories of Canada) ------------------------------------------------------------------------
+
+def story_beats(l):
+    """A true story told in beats, at the top of Learn It. l['story'] = {title, dek?, beats[{when, title, text, where?}],
+    whatif?{title?, text}, sources?[str]}. Beats are read aloud with the rest of Learn It. Opt-in."""
+    s = l.get('story')
+    if not s or 'beats' not in s:
+        return ''
+    beats = ''
+    for b in s['beats']:
+        beats += (f'<li class="idea beat"><div class="beat-when"><b>{e(b["when"])}</b>' + (f'<small>{e(b["where"])}</small>' if b.get('where') else '') + '</div>'
+                  f'<div class="beat-body"><h3>{e(b["title"])}</h3><p>{e(b["text"])}</p></div></li>')
+    wi = s.get('whatif')
+    out = ('<div class="story" id="story"><div class="story-head"><div class="section-kicker">The true story</div>'
+           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>'
+           f'<ol class="story-beats">{beats}</ol>')
+    if wi:
+        out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'
+    if s.get('sources'):
+        out += '<p class="story-src">Sources: ' + '; '.join(e(x) for x in s['sources']) + '</p>'
+    return out + '</div>'
+
+def wow_strip(l):
+    """'Wait, really?' strip of 3-4 true, surprising facts, each a big number or word plus one line. l['wow'] = {title?, items[[big, text]]}."""
+    w = l.get('wow')
+    if not w or not isinstance(w, dict):
+        return ''
+    items = ''.join(f'<li><strong>{e(b)}</strong><span>{e(t)}</span></li>' for b, t in w['items'])
+    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul>{items}</ul></section>'
