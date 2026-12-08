@@ -600,3 +600,45 @@ $$('[data-mission-filter]').forEach(row => {
 });
 })();
 })();
+
+/* Interactive frames: trim dead space under short labs, and grow again if a lab needs more room. Same-origin only; fails quietly. */
+(() => {
+  if (matchMedia('(max-width:700px)').matches) return;
+  document.querySelectorAll('.flagship-frame iframe').forEach(fr => {
+    const maxH = parseInt(getComputedStyle(fr.parentElement).getPropertyValue('--frame-h'), 10) || 560, minH = 360;
+    let shrunk = false, touched = false, grown = 0;
+    const bottom = d => {
+      let mb = 0;
+      d.querySelectorAll('body *').forEach(e => {
+        const t = e.tagName.toLowerCase();
+        if (e.children.length && !['svg', 'canvas', 'button', 'img'].includes(t)) return;
+        if (e.closest('svg') && t !== 'svg') return;
+        const s = fr.contentWindow.getComputedStyle(e);
+        if (s.display === 'none' || s.visibility === 'hidden' || s.position === 'fixed') return;
+        const r = e.getBoundingClientRect();
+        if (r.width && r.height) mb = Math.max(mb, r.bottom);
+      });
+      return Math.ceil(mb);
+    };
+    const set = h => { fr.style.transition = 'height .25s'; fr.style.height = Math.round(h) + 'px'; };
+    const fit = () => {
+      try {
+        const d = fr.contentDocument; if (!d || !d.body) return;
+        const cur = fr.getBoundingClientRect().height, need = bottom(d) + 32;
+        const sh = d.documentElement.scrollHeight;
+        if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
+        else if (sh > cur + 6 && (need > cur - 10 || grown++ < 3)) set(Math.min(Math.max(maxH, Math.min(Math.round(maxH * 1.5), Math.round(innerHeight * 0.92))), Math.max(need, sh)));
+      } catch (e) { /* cross-origin: leave as is */ }
+    };
+    const arm = () => {
+      setTimeout(fit, 500); setTimeout(fit, 1600);
+      try {
+        const d = fr.contentDocument;
+        ['click', 'input', 'change', 'keyup'].forEach(ev => d.addEventListener(ev, () => { touched = true; setTimeout(fit, 250); setTimeout(fit, 900); }, { passive: true }));
+        new fr.contentWindow.MutationObserver(() => { clearTimeout(fr._fit); fr._fit = setTimeout(fit, 200); }).observe(d.body, { childList: true, subtree: true, attributes: true });
+      } catch (e) { /* ignore */ }
+    };
+    fr.addEventListener('load', arm);
+    if (fr.contentDocument && fr.contentDocument.readyState === 'complete' && fr.src) arm();
+  });
+})();
