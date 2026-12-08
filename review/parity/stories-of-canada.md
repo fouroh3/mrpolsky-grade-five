@@ -65,3 +65,8 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - Internment: CE gives 8,579 men interned (5,954 of Austro-Hungarian origin, mostly Ukrainian) and about 80,000 registered as enemy aliens (text fixed).
 - Halifax Explosion about 2,000 deaths confirmed (CE: 1,946 by 2004). Troop movement in 1885: CE gives mobilization Mar 25 and arrival at Qu'Appelle by Apr 10, so "about two weeks" replaces "about 11 days".
 - Still not re-checked: Calgary regiment details and the 22,000 Japanese Canadian figure (standard figures).
+
+## Round 9 (interactive openings, Dec 8 2026)
+- Persons Case lab: opens on a drawn journey scene (Edmonton, Ottawa, London) where the five women's tokens travel stop to stop, YES/NO stamps drop in, with Back/Next. "Who could vote?" is now a timeline of six bars that fill as you drag the year; tap a bar for its story.
+- Mounties lab: each of the seven eras has a drawn scene (lone rider on a huge prairie, the marching column, Treaty 7 camps, the 1885 train, Chilkoot packers, the badge, the Musical Ride) with Back/Next.
+- Both checked at 375 and 1000 px, light and dark, no JS errors or sideways scroll.
