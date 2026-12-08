@@ -1,101 +1,97 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Design Cycle</title>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The design cycle</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
-<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
---sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
-html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
---sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#dfe7f3;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--violet:#6d4bd8;--sky1:#bfe3fb;--sky2:#eaf6ff;--grass:#7fb36b;--grass2:#6aa25a;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--violet:#b9a6ff;--sky1:#10294a;--sky2:#1b3a63;--grass:#3b6a3f;--grass2:#33603a;color-scheme:dark}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
+body{background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
-h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
-.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
-#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
-.prov.off{fill:var(--off);stroke-dasharray:4 3}
-.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
-.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
-.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
-.panel p{margin:0 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
-.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.note{font-size:12.5px;color:var(--muted)}
-.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
-@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
-
-.app{grid-template-rows:auto auto minmax(0,1fr)}.pane{overflow-y:auto}
-.steps{display:flex;gap:4px}.steps span{flex:1;text-align:center;font-size:11.5px;font-weight:800;padding:6px 2px;border-radius:8px;background:var(--soft);color:var(--muted)}.steps span.on{background:var(--blue);color:#fff}.steps span.done{background:color-mix(in srgb,var(--teal) 25%,var(--paper));color:var(--ink)}
-html.dark .steps span.on{color:#0d192b}
-.sc{font:700 16px/1.4 Manrope,sans-serif;padding:12px;border-radius:14px;background:var(--soft);margin:6px 0}
-.ch{display:grid;gap:6px}.ch button{text-align:left;min-height:46px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
-.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
-@media(max-width:420px){.steps span{font-size:10px}}
-
-/*g5-polish v1: roomier type, header band, card panels (Daniel: each interactive must look amazing)*/
-body{font-size:16px;background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg)}
-.app{max-width:1100px;margin:0 auto;padding:14px 18px;gap:12px}
-.top{padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7)}
-.top h1{color:#fff;font-size:clamp(20px,2.8vw,26px)}
-.top .hint{color:#eef3ff;font-size:15px}
+.app{height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 18px;max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7);flex:none}
 html.dark .top{background:linear-gradient(100deg,#1c3f7d,#3a2f80)}
-.panel,.stage{border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5)}
-.panel{padding:16px 18px}
-.btn{min-height:48px;font-size:16px;border-radius:14px;padding:8px 18px}
-.btn.pri{box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}
-.tabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .tabs .btn[aria-pressed=true]{color:#0d192b}
-.note{font-size:14.5px}
-.sent{font-size:clamp(19px,2.8vw,28px)!important;line-height:1.95!important;padding:18px 20px!important}
-.sent select{font-size:inherit!important;padding:4px 8px!important}
-.ch button,.ch2 button{font-size:16px!important;min-height:54px!important}
-.sc{font-size:clamp(17px,2.2vw,21px)!important;padding:18px!important}
-.steps span{font-size:13.5px!important;padding:10px 4px!important;border-radius:12px!important}
-table{font-size:15px!important}th,td{padding:6px 8px!important}.scroll{max-height:200px!important}
-.ctl label{font-size:14px!important}.ctl select{min-height:46px!important;font-size:16px!important}
-.blk{min-height:48px;font-size:17px;padding:6px 14px}
-.lab,.val{font-size:13px!important}svg.ch{max-height:330px!important}
-.fb{font-size:16px;padding:12px 14px}
-.hint{font-size:15px}
-@media(max-width:560px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.btn{min-height:44px;padding:6px 12px}.top .hint{display:block;font-size:13px}.sent{font-size:19px!important;padding:12px!important}}
-</style></head><body><div class="app">
-<div class="top"><h1>The design cycle</h1><p class="hint">Problem: our playground has no shade.</p></div>
-<div class="steps" id="st"></div><div class="pane panel" id="pane"></div></div>
+h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0;color:#fff}
+.hint{margin:0;color:#eef3ff;font-size:15px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5);min-height:0}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:6px}
+.stage svg{width:100%;height:100%;display:block}
+.side{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn[aria-pressed=true]{color:#0d192b}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:15px;color:var(--muted);margin:0}
+.fb{padding:12px 14px;border-radius:12px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper));font-size:16px}
+.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.lbl{font:800 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.hint{font-size:13px}.main{grid-template-columns:1fr;grid-template-rows:minmax(150px,.9fr) minmax(0,1.1fr)}.side{padding:10px 12px}}
+.stage{background:linear-gradient(var(--sky1),var(--sky2))}
+.steps{display:flex;gap:6px}.steps span{flex:1;text-align:center;font:800 13.5px/1.1 Manrope,sans-serif;padding:10px 2px;border-radius:12px;background:var(--soft);color:var(--muted)}
+.steps span.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 60%,#000)}html.dark .steps span.on{color:#0d192b}
+.steps span.done{background:color-mix(in srgb,var(--teal) 28%,var(--paper));color:var(--ink)}
+.sc{font:700 clamp(17px,2.1vw,20px)/1.4 Manrope,sans-serif;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.ch{display:grid;gap:8px}.ch button{text-align:left;min-height:54px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:16px}
+.ch button:hover{border-color:var(--blue)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--paper))}
+.gauge{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:700}
+.gauge .bar{flex:1;height:14px;border-radius:8px;background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444);position:relative}.gauge .bar i{position:absolute;top:-4px;width:6px;height:22px;border-radius:3px;background:var(--ink);transition:left .6s}
+.tod{display:grid;gap:4px}.tod input{width:100%;min-height:36px;accent-color:var(--blue)}
+.pane{display:flex;flex-direction:column;gap:10px}
+.fly{transition:opacity .5s,transform .6s}
+</style></head><body><div class="app"><div class="top"><h1>The design cycle</h1><p class="hint">Problem: our playground has no shade.</p></div>
+<div class="steps" id="st"></div>
+<div class="main"><div class="card stage"><svg id="sc" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A sunny playground, changing as the design cycle moves along"></svg></div><div class="card side pane" id="pane"></div></div></div>
+
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
-var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
-function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
-window.G5={
- px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
- $:function(i){return document.getElementById(i)},
- NS:'http://www.w3.org/2000/svg',
- drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
-  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
-  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
- el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
-};
-})();
-</script>
-<script>
-(function(){var $=G5.$;
+var $=function(i){return document.getElementById(i)};
+
 var S=['Problem','Ideas','Build','Test','Improve'];
 var Q=[
 {s:'Kids get hot on the playground in summer. Before you design, what should you do first?',c:[['Ask kids and teachers what they need, and name the problem clearly.',1,'Yes. Understanding the problem and the people comes first.'],['Build the biggest roof you can.',0,'Jumping to a solution skips understanding who it is for.'],['Pick the first idea you think of.',0,'The first idea is rarely the best one.']]},
 {s:'You know the problem: shade for 30 kids, cheap, safe, and it must not block the view. What next?',c:[['Brainstorm many ideas, including wild ones.',1,'Yes. More ideas means a better chance of a good one.'],['Stop at one idea.',0,'One idea gives you nothing to compare.'],['Ask a friend to do it all.',0,'Ideas from many people are great, but you still need to brainstorm.']]},
 {s:'You picked a shade sail idea. How do you try it out cheaply first?',c:[['Make a small model or sketch (a prototype) and test it.',1,'Yes. A prototype lets you test before spending big.'],['Build the full thing right away.',0,'If it fails, it costs a lot.'],['Skip testing.',0,'Without testing you do not know if it works.']]},
-{s:'Your model gives shade at noon but not at 3 pm, when the sun moves. What does that tell you?',c:[['Testing found a problem. Good.',1,'Yes. Finding problems early is the point of testing.'],['The design is perfect.',0,'The test showed a gap.'],['Designs never need changes.',0,'Real designers change designs many times.']]},
-{s:'You adjust the sail so it covers the area in the afternoon too. What now?',c:[['Test again, and share what you learned.',1,'Yes. Design is a cycle: test, improve, test again.'],['Never test again.',0,'Always check that the change worked.'],['Hide the first design.',0,'Sharing early versions helps others learn.']]}];
-var i=0;
-function draw(){$('st').innerHTML=S.map(function(n,k){return '<span class="'+(k===i?'on':k<i?'done':'')+'">'+n+'</span>'}).join('');
- if(i>=Q.length){$('pane').innerHTML='<div class="sc">You finished the design cycle! Designers go around again and again: problem, ideas, build, test, improve.</div><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;draw()};return}
- var q=Q[i];$('pane').innerHTML='<div class="sc">'+q.s+'</div><div class="ch">'+q.c.map(function(c,k){return '<button data-k="'+k+'">'+c[0]+'</button>'}).join('')+'</div><p id="fb" class="note" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
- $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var c=q.c[+b.dataset.k];b.classList.add(c[1]?'good':'bad');$('fb').textContent=c[2];if(c[1])$('nx').hidden=false}});$('nx').onclick=function(){i++;draw()}}
+{s:'Test your model: slide the Sun through the day. Does it keep the kids in shade? What does that tell you?',tod:1,c:[['Testing found a problem: the shade misses the kids late in the day. Good to know.',1,'Yes. Finding problems early is the point of testing.'],['The design is perfect.',0,'Look at the kids in the afternoon. The test showed a gap.'],['Designs never need changes.',0,'Real designers change designs many times.']]},
+{s:'You make the sail bigger and tilt it so it covers the area in the afternoon too. What now?',c:[['Test again, and share what you learned.',1,'Yes. Design is a cycle: test, improve, test again.'],['Never test again.',0,'Always check that the change worked.'],['Hide the first design.',0,'Sharing early versions helps others learn.']]}];
+var i=0,tod=0.5;
+function kid(x,y,col,hot){return '<g transform="translate('+x+' '+y+')"><circle cx="0" cy="-26" r="9" fill="#f3c9a0"/><rect x="-8" y="-17" width="16" height="22" rx="7" fill="'+col+'"/><rect x="-7" y="4" width="5" height="12" rx="2" fill="#3b4a66"/><rect x="2" y="4" width="5" height="12" rx="2" fill="#3b4a66"/>'+(hot?'<path d="M12 -34 q4 6 0 10 q-4 -4 0 -10z" fill="#38bdf8"/>':'')+'</g>'}
+function scene(){
+ var kids=[[120,318,'#f43f5e'],[190,334,'#f59e0b'],[250,312,'#8b5cf6'],[330,336,'#10b981'],[400,316,'#ef4444'],[470,332,'#0ea5e9']];
+ var sx=70+tod*500,sy=100+Math.abs(tod-.5)*130;           // sun path
+ var big=i>=4,hasSail=i>=2;
+ var sailX=big?90:210,sailW=big?460:170;               // sail over kids
+ var shadowX=sailX+(tod-.5)*-230*(big?.3:1), shadowW=sailW;     // shadow shifts opposite the sun
+ var inShade=function(x){return hasSail&&x>shadowX&&x<shadowX+shadowW};
+ var hot=0,n=0;kids.forEach(function(k){if(!inShade(k[0]))hot++});
+ var h='';
+ h+='<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--grass)"/><stop offset="1" stop-color="var(--grass2)"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#fbbf24"/></radialGradient></defs>';
+ h+='<rect y="270" width="640" height="131" fill="url(#gg)"/><rect y="270" width="640" height="18" fill="#b9a27a" opacity=".55"/>';
+ if(i>=3||i===0||true){h+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(i===0?58:44)+'" fill="url(#sg)" opacity=".35"/><circle cx="'+sx+'" cy="'+sy+'" r="30" fill="url(#sg)"/>'}
+ // playground bits
+ h+='<g opacity=".95"><path d="M520 340 L520 250 L600 250 L600 340" fill="none" stroke="#475569" stroke-width="6"/><path d="M540 250 L540 305 M580 250 L580 305" stroke="#94a3b8" stroke-width="3"/><rect x="532" y="305" width="16" height="6" rx="2" fill="#f59e0b"/><rect x="572" y="305" width="16" height="6" rx="2" fill="#f59e0b"/><path d="M30 340 L30 280 L110 340Z" fill="#fb7185" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/></g>';
+ // shadow
+ if(hasSail){h+='<ellipse cx="'+(shadowX+shadowW/2)+'" cy="346" rx="'+(shadowW/2)+'" ry="22" fill="#0b1d3a" opacity=".28" class="fly"/>'}
+ if(hasSail){var pro=i===2;h+='<g class="fly" opacity="'+(pro?.8:1)+'"><path d="M'+sailX+' 200 L'+(sailX+sailW)+' 170 L'+(sailX+sailW-20)+' 240 L'+(sailX+20)+' 250Z" fill="'+(pro?'none':'#38bdf8')+'" stroke="'+(pro?'#1464ed':'#0369a1')+'" stroke-width="'+(pro?3:4)+'" '+(pro?'stroke-dasharray="8 6"':'')+' stroke-linejoin="round" opacity="'+(pro?1:.92)+'"/><path d="M'+sailX+' 200 V330 M'+(sailX+sailW)+' 170 V330" stroke="#64748b" stroke-width="5"/></g>'}
+ kids.forEach(function(k){h+=kid(k[0],k[1],k[2],!inShade(k[0])&&(i===0||i>=3||!hasSail))});
+ if(i===1){var ideas=['⛱️ Umbrellas','🌳 Plant trees','⛵ Shade sail','🏠 Roof','💧 Misters','🧊 Water play'];var pos=[[60,60],[200,40],[340,52],[470,40],[90,130],[500,120]];ideas.forEach(function(t,k){h+='<g><rect x="'+pos[k][0]+'" y="'+pos[k][1]+'" width="130" height="34" rx="17" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/><text x="'+(pos[k][0]+65)+'" y="'+(pos[k][1]+22)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+t+'</text></g>'})}
+ if(i===2){h+='<text x="320" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="var(--blue)">Prototype: a small model of the sail</text>'}
+ if(i===0){h+='<text x="320" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="var(--red)">It is 38 °C and there is no shade!</text>'}
+ if(i>=3){h+='<text x="320" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">'+(hot?hot+' of 6 kids are in the Sun':'Everyone is in the shade!')+'</text>'}
+ $('sc').innerHTML=h;
+ var temp=i===0?38:(hasSail?(hot===0?27:Math.round(27+hot*2.6)):38);return temp}
+function draw(){$('st').innerHTML=S.map(function(n,k){return '<span class="'+(k===i?'on':k<i?'done':'')+'">'+(k<i?'✓ ':'')+n+'</span>'}).join('');
+ var done=i>=Q.length,temp=scene();
+ var g='<div class="gauge"><span>🌡️ '+temp+' °C</span><div class="bar"><i style="left:'+Math.max(0,Math.min(96,(temp-24)/16*96))+'%"></i></div></div>';
+ if(done){$('pane').innerHTML=g+'<div class="sc">You finished the design cycle! Designers go around again and again: problem, ideas, build, test, improve.</div><button class="btn pri" id="re">Play again</button>';$('re').onclick=function(){i=0;tod=.5;draw()};return}
+ var q=Q[i];
+ $('pane').innerHTML=g+'<div class="sc">'+q.s+'</div>'+(q.tod?'<div class="tod"><label class="lbl" for="td">Time of day: <span id="tl"></span></label><input type="range" id="td" min="0" max="1" step=".01" value="'+tod+'"></div>':'')+'<div class="ch">'+q.c.map(function(c,k){return '<button data-k="'+k+'">'+c[0]+'</button>'}).join('')+'</div><div id="fb" role="status"></div><button class="btn pri" id="nx" hidden>Next step →</button>';
+ function tl(){$('tl').textContent=tod<.25?'morning':tod<.7?'noon':'3 pm'}
+ if(q.tod){tl();$('td').oninput=function(){tod=+this.value;var t=scene();tl();document.querySelector('.gauge span').textContent='🌡️ '+t+' °C';document.querySelector('.gauge .bar i').style.left=Math.max(0,Math.min(96,(t-24)/16*96))+'%'}}
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var c=q.c[+b.dataset.k];b.classList.add(c[1]?'good':'bad');$('fb').innerHTML='<div class="fb'+(c[1]?'':' no')+'">'+c[2]+'</div>';if(c[1])$('nx').hidden=false}});
+ $('nx').onclick=function(){i++;if(i===4)tod=.5;draw()}}
 draw();
-})();
-</script></body></html>
+
+})();</script></body></html>
