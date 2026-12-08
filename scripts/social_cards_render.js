@@ -12,7 +12,7 @@ function html(c, v) {
   const W = v ? 800 : 1200, H = v ? 1200 : 630;
   const arts = c.arts.map(uri);
   // Picture area: right 58% on the wide card, top 56% on the pin. The picture is never dimmed or covered by text.
-  const area = v ? `left:0;top:0;width:${W}px;height:540px` : `right:0;top:0;width:620px;height:${H}px`;
+  const area = v ? `left:0;top:0;width:${W}px;height:540px` : arts.length > 1 ? `right:0;top:0;width:640px;height:${H}px` : `left:0;top:0;width:${W}px;height:${H}px`;
   const art = arts.length === 1
     ? `<div class="art" style="${area};background-image:url(${arts[0]});${c.fit ? `background-size:${c.fit[0]};background-position:${c.fit[1]};background-repeat:no-repeat;background-color:#0d1a2f` : ''}"></div>`
     : `<div class="art fan" style="${area}">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
@@ -24,11 +24,13 @@ function html(c, v) {
   body{width:${W}px;height:${H}px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative}
   .art{position:absolute;background-size:cover;background-position:${v ? 'right center' : 'right center'}}
   .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;background:${c.dark}}.art.fan div{background-size:cover;background-position:center}
-  .edge{position:absolute;${v ? `left:0;top:540px;width:${W}px;height:6px` : `left:${W - 620 - 6}px;top:0;width:6px;height:${H}px`};background:${c.accent}}
+  .edge{position:absolute;${v ? `left:0;top:540px;width:${W}px;height:6px;background:${c.accent}` : `inset:0;background:linear-gradient(90deg,${c.dark}f2 0%,${c.dark}e0 34%,${c.dark}c2 50%,${c.dark}59 68%,${c.dark}00 88%)`}}
   .rim{position:absolute;left:0;top:0;${v ? `width:${W}px;height:8px` : `width:12px;height:${H}px`};background:${c.accent}}
   .brand{position:absolute;left:${pad}px;top:${v ? 52 : 46}px;display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1em;font-size:${v ? 24 : 20}px;${v ? 'text-shadow:0 2px 8px #000a' : ''}}
   .brand img{width:${v ? 56 : 46}px;height:${v ? 56 : 46}px;border-radius:12px;box-shadow:0 2px 10px #0008}
   .text{position:absolute;left:${pad}px;${v ? `top:572px;width:${W - 2 * pad}px` : `top:128px;width:${470}px`}}
+  .text,.btn,.url,.brand{text-shadow:0 2px 14px ${c.dark}cc,0 1px 3px #0009}
+  .btn{text-shadow:none}
   .k{font-size:${v ? 24 : 19}px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${c.accent2}}
   .u{font-size:${v ? 24 : 18}px;font-weight:700;color:#ffffffbb;margin-top:6px}
   h1{margin-top:${v ? 22 : 18}px;font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
