@@ -6,7 +6,7 @@ var T={
 'fraction-lab':['🍕','#db2777','#ea580c'],'equivalent-lab':['🟰','#0f766e','#1464ed'],'mixed-lab':['🥧','#7c3aed','#db2777'],'compare-lab':['⚖️','#1464ed','#7c3aed'],'fraction-add-lab':['➕','#0891b2','#1464ed'],
 'polygon-lab':['⬡','#0f766e','#0891b2'],'triangle-lab':['🔺','#db2777','#7c3aed'],'protractor-lab':['📐','#ea580c','#ca8a04'],'net-lab':['📦','#7c3aed','#1464ed'],'shape-lab':['🔷','#1464ed','#0891b2'],
 'prism-lab':['🧊','#0891b2','#7c3aed'],'capacity-lab':['🥤','#0f766e','#1464ed'],'transform-lab':['🔄','#7c3aed','#db2777'],'likelihood-lab':['🎲','#db2777','#7c3aed'],'chance-lab':['🎰','#ea580c','#db2777'],
-'graph-lab':['📊','#1464ed','#7c3aed'],'bracket-lab':['🏆','#ca8a04','#ea580c']};
+'graph-lab':['📊','#1464ed','#7c3aed'],'bracket-lab':['🏆','#ca8a04','#ea580c'],'factor-lab':['🔢','#0f766e','#7c3aed']};
 var name=(location.pathname.match(/interactives\/([^\/]+)\//)||[])[1],t=T[name]||['✨','#1464ed','#7c3aed'];
 var h=document.documentElement;h.classList.add('ml');if(name==='graph-lab')h.classList.add('ml-nozoom');h.style.setProperty('--ml-a',t[1]);h.style.setProperty('--ml-b',t[2]);
 function init(){
