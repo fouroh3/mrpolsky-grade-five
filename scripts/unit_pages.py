@@ -112,6 +112,7 @@ def build_lesson(b, subj, unit, i, l):
     if l.get('practice'): secs.append(('practice', 'Practice'))
     if l.get('connections'): secs.append(('connections', 'Connections'))
     if l.get('challenge'): secs.append(('challenge', 'Go further'))
+    if l.get('missions'): secs.append(('missions', 'Missions'))
     if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
     ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
@@ -158,6 +159,7 @@ def build_lesson(b, subj, unit, i, l):
                      '<span class="write-saved" aria-live="polite"></span>'
                      f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>')
     parts.append(extras.challenge(l))
+    parts.append(extras.missions(l))
     if l.get('activities'):
         parts.append(b.activities_section(frm, l['activities']))
     parts.append(extras.grownups(l) + extras.lexicon(unit))
@@ -189,6 +191,7 @@ def build_hub(b, subj, unit):
     if unit.get('hub_video'): secs.append(('video', 'Video'))
     secs += [('review', 'Mixed review')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
+    if extras.mission_board(unit, L): secs.append(('missions', 'Missions'))
     if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
     secs.append(('helping', 'Helping with this unit?'))
     if all(l.get('card') for l in unit['lessons']):
@@ -230,6 +233,7 @@ def build_hub(b, subj, unit):
         ch = unit['challenge']
         parts.append(f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
                      f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>')
+    parts.append(extras.mission_board(unit, L))
     parts.append(b.ad(frm, 'reading-break'))
     if unit.get('activities'):
         parts.append(b.activities_section(frm, unit['activities']))

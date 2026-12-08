@@ -573,4 +573,16 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
     asks.append(b); }); };
   render();
 });
+// Mission board filter (hub). Without JS every mission stays visible.
+(() => {
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$$('[data-mission-filter]').forEach(row => {
+  const tiles = $$('.mission-tile', row.parentElement);
+  row.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-filter]'); if (!b) return;
+    $$('button', row).forEach(x => x.classList.toggle('is-on', x === b));
+    tiles.forEach(t => { t.hidden = b.dataset.filter !== 'all' && t.dataset.kind !== b.dataset.filter; });
+  });
+});
+})();
 })();
