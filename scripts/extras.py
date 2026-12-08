@@ -296,18 +296,58 @@ def wow(l):
     return f'<div class="wow-box"><h3>Did you know?</h3><p class="dig-tip">Tap a question to find out. Each one is true.</p><div class="wow-grid">{cards}</div></div>'
 
 
+# ---- Missions: apply / extend / investigate / explore / create (Language Arts, Dec 2026) ------------------------------
+MISSION_KINDS = {'apply': 'Apply it', 'extend': 'Extend it', 'investigate': 'Investigate', 'explore': 'Explore', 'create': 'Create'}
+MISSION_LEVELS = {1: 'Quick', 2: 'Medium', 3: 'Big project'}
+
+def missions(l):
+    """'Choose your mission': 3-5 optional tasks that apply, extend, investigate, explore or create. l['missions'] = [{kind, level 1-3, title, text, steps[]}]."""
+    items = l.get('missions')
+    if not items:
+        return ''
+    cards = ''
+    for m in items:
+        steps = ''.join(f'<li>{e(x)}</li>' for x in m.get('steps', []))
+        cards += (f'<article class="mission" data-kind="{e(m["kind"])}"><div class="mission-top"><span class="mission-kind k-{e(m["kind"])}">{e(MISSION_KINDS[m["kind"]])}</span>'
+                  f'<span class="mission-level" title="How big is it?">{e(MISSION_LEVELS[m.get("level", 2)])}</span></div>'
+                  f'<h3>{e(m["title"])}</h3><p>{e(m["text"])}</p>'
+                  + (f'<details><summary>Show the steps</summary><ol>{steps}</ol></details>' if steps else '') + '</article>')
+    return ('<section id="missions" class="topic-section missions-section"><div class="section-kicker">Choose your mission</div><h2>Apply it. Stretch it. Investigate it.</h2>'
+            '<p class="mission-lead">Pick one that sounds fun. Do not do them all. Each mission uses what you learned in this lesson.</p>'
+            f'<div class="mission-grid">{cards}</div></section>')
+
+def mission_board(unit, link_to):
+    """Hub: every lesson's missions in one place with filter chips. Built automatically from the lessons."""
+    rows = ''; kinds = set()
+    for l in unit.get('lessons', []):
+        for m in l.get('missions', []) or []:
+            kinds.add(m['kind'])
+            rows += (f'<a class="mission-tile" data-kind="{e(m["kind"])}" href="{e(link_to(l["path"]))}#missions"><span class="mission-kind k-{e(m["kind"])}">{e(MISSION_KINDS[m["kind"]])}</span>'
+                     f'<strong>{e(m["title"])}</strong><small>{e(l.get("nav_title") or l["title"])}</small></a>')
+    if not rows:
+        return ''
+    chips = '<button type="button" class="chip is-on" data-filter="all">All</button>' + ''.join(
+        f'<button type="button" class="chip" data-filter="{k}">{e(v)}</button>' for k, v in MISSION_KINDS.items() if k in kinds)
+    return ('<section id="missions" class="topic-section mission-board"><div class="section-kicker">Missions</div><h2>Things to do, build and investigate</h2>'
+            '<p>Short tasks and big projects for every lesson. Filter by the kind you feel like, then tap one to open its lesson.</p>'
+            f'<div class="chip-row" role="group" aria-label="Filter missions" data-mission-filter>{chips}</div><div class="mission-tiles">{rows}</div></section>')
+
 def story_strip(unit, link_to):
-    """Hub: one picture tile per lesson that opens with a story, linking straight to it."""
+    """Hub: one picture tile per lesson that opens with a story (storybook or true_story), linking straight to it."""
     tiles = ''
     for l in unit.get('lessons', []):
         st = l.get('story')
-        if not st or 'panels' not in st:
+        if st and 'panels' in st:
+            img, kicker, title, anchor = st['panels'][st.get('hero', 0)]['img'], st.get('kicker', 'A true story'), st['title'], '#story'
+        elif l.get('true_story') and l.get('card'):
+            ts = l['true_story']; img, kicker, title, anchor = l['card'], 'A true story', ts['title'], '#true-story'
+        else:
             continue
-        tiles += (f'<a class="story-tile" href="{e(link_to(l["path"]))}#story"><img src="{e(link_to(st["panels"][0]["img"]))}" alt="" loading="lazy" width="800" height="450">'
-                  f'<span><small>{e(st.get("kicker", "A true story"))}</small>{e(st["title"])}</span></a>')
+        tiles += (f'<a class="story-tile" href="{e(link_to(l["path"]))}{anchor}"><img src="{e(link_to(img))}" alt="" loading="lazy" width="800" height="450">'
+                  f'<span><small>{e(kicker)}</small>{e(title)}</span></a>')
     if not tiles:
         return ''
-    return (f'<section id="stories" class="topic-section story-strip"><div class="section-kicker">Start with a story</div><h2>{e(unit.get("stories_heading", "True stories from the ancient world"))}</h2>'
+    return (f'<section id="stories" class="topic-section story-strip"><div class="section-kicker">Start with a story</div><h2>{e(unit.get("stories_heading", "True stories to start with"))}</h2>'
             f'<p>Every lesson opens with a real story: a mystery, a mission, a near-disaster. Pick one that sounds amazing.</p><div class="story-strip-grid">{tiles}</div></section>')
 
 def civ_files(unit, link_to):

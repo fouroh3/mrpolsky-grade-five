@@ -1212,3 +1212,25 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 .story-photo figcaption{font-size:.95rem;line-height:1.45;color:var(--muted,#51607a)}
 .story-photo figcaption small{display:block;margin-top:.15rem;font-size:.78rem;opacity:.85}
 .story-photo figcaption small a{color:inherit;text-decoration:underline}
+
+/* Missions: apply / extend / investigate / explore / create */
+.missions-section .mission-lead{max-width:44rem}
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;margin-top:1rem}
+.mission{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--paper,#fff);border:1.5px solid var(--line,#dbe4f1)}
+.mission h3{margin:.1rem 0 0;font-size:1.08rem;line-height:1.25}
+.mission p{margin:0;line-height:1.5}
+.mission-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.mission-kind{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;color:#fff;background:#475569}
+.k-apply{background:#0f766e}.k-extend{background:#7c3aed}.k-investigate{background:#b45309}.k-explore{background:#1d4ed8}.k-create{background:#be185d}
+.mission-level{font-size:.75rem;color:var(--muted,#536481);font-weight:650}
+.mission details{margin-top:.2rem}.mission summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--unit-accent,#2563c5)}
+.mission ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem;font-size:.95rem}
+.mission-board .chip-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem}
+.mission-board .chip{border:1.5px solid var(--line,#dbe4f1);background:var(--paper,#fff);color:inherit;border-radius:999px;padding:.4rem .9rem;font:inherit;font-weight:650;cursor:pointer}
+.mission-board .chip.is-on{background:var(--unit-accent,#2563c5);border-color:transparent;color:#fff}
+.mission-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.7rem}
+.mission-tile{display:flex;flex-direction:column;gap:.3rem;padding:.8rem .9rem;border-radius:14px;background:var(--paper,#fff);border:1.5px solid var(--line,#dbe4f1);text-decoration:none;color:inherit}
+.mission-tile:hover{border-color:var(--unit-accent,#2563c5)}
+.mission-tile strong{line-height:1.25}.mission-tile small{color:var(--muted,#536481)}
+.mission-tile .mission-kind{align-self:flex-start}
+.mission-tile[hidden]{display:none}
