@@ -107,7 +107,7 @@ def main():
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice for Math, Science, Social Studies and Language Arts.'
         cards.append({'slug': slug(rel), 'title': title, 'kicker': kicker, 'unit': unit,
-                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 150 if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else 120), 'arts': [str(a) for a in arts],
+                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 125 if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else 110), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,
                       'vertical': ent.get('kind') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})
