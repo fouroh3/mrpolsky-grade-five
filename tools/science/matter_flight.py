@@ -129,7 +129,7 @@ F['lift-and-weight'] = (
   'beats': [
    B('1870s–80s', 'Watching storks', 'Otto Lilienthal studied birds, especially storks, for years. He noticed that their wings were not flat. They curved. A curved wing makes more lift.', 'Germany'),
    B('1891', 'The first glide', 'Otto built a glider from willow and waxed cotton. He ran off a hill, jumped, and glided. He made hundreds of test flights and tried different wing shapes.'),
-   B('1890s', 'A hill just for flying', 'Near Berlin he built a cone-shaped hill so he could launch into the wind from any direction. Newspapers published photographs of him soaring. People around the world saw that humans could fly.'),
+   B('1890s', 'A hill just for flying', 'Near Berlin he built an artificial hill so he could launch into the wind. Newspapers published photographs of him soaring. People around the world saw that humans could fly.'),
    B('1896', 'A last glide', 'In August 1896 a gust stalled his glider. Wings that tilt too steeply stop making lift. He crashed and died the next day.'),
    B('Next', 'Others carried on', 'The Wright brothers read Otto’s books. They said his data about lift and curved wings helped them. His work remains a key link between birds and airplanes.')],
   'whatif': {'title': 'Feel lift', 'text': 'Hold a strip of paper under your lip and blow across the top. It rises. Faster air over the top means less pressure on top. Which force just beat weight?'},
@@ -145,7 +145,6 @@ F['flight-before-airplanes'] = (
    B('About 30,000 years ago', 'A tusk that flew', 'In a cave in Poland, archaeologists found a curved boomerang carved from mammoth tusk. It is one of the oldest known, and was probably used as a throwing stick.', 'Poland'),
    B('Thousands of years ago', 'The spear thrower', 'Hunters around the world used a spear thrower, called an atlatl (AT-lat-ul), a word from the Nahuatl language of Mexico. It acts like an extra-long arm and flings a dart much faster than an arm alone.'),
    B('Design', 'Why darts fly straight', 'Feathers at the back act like a weather vane. They create drag at the tail so the dart stays pointed forward, like the tail of an arrow. A longer lever adds speed, which is thrust.'),
-   B('In the North', 'Inuit throwing boards', 'In the Arctic, Inuit hunters used a throwing board, a spear thrower for harpoons, to reach seals and walrus from a kayak. Different place, same physics.'),
    B('Today', 'Engineering from the past', 'People now hold atlatl contests, and engineers study traditional tools. The old designs use the same four forces that planes use.')],
   'whatif': {'title': 'Build and test', 'text': 'Make a paper dart with and without a tail. Which flies straighter? Which flies farther? What force is the tail fighting?'},
   'sources': ['Encyclopaedia Britannica, “Atlatl”', 'Canadian Museum of History, Inuit hunting tools']},
