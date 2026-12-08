@@ -35,7 +35,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .lg{font-size:12px;color:var(--muted)}.lg span{display:inline-block;width:12px;height:8px;border-radius:3px;margin:0 3px 0 8px}
 .mb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.mb .c{display:flex;align-items:center;gap:4px;font-weight:700}.mb .c button{min-width:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800}
 .dot{width:20px;height:20px;border-radius:50%;display:inline-block}
-</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+</style><style>.bag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:260px;margin:10px auto;padding:16px 18px;border-radius:12px 12px 50px 50px;background:linear-gradient(#d6b98a,#b8935a);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}.bag i{width:26px;height:26px;border-radius:50%;box-shadow:inset -4px -4px 7px rgba(0,0,0,.25),inset 3px 3px 5px rgba(255,255,255,.45)}.dice{font-size:44px;text-align:center;margin:8px}.draws{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.draws i{width:22px;height:22px;border-radius:50%;animation:mlpop .3s}.draws b{background:#ede9fe;color:#5b21b6;border-radius:8px;padding:2px 8px}html.dark .draws b{background:#3a2a66;color:#ddd6fe}</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
 <div class="top"><h1>Chance lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Marble bag</button><button class="btn" id="m2" aria-pressed="false">Two dice (sum)</button></div></div>
 <div class="pane panel" id="pane"></div></div>
 <script>(function(){
@@ -57,15 +57,17 @@ window.G5={
 </script>
 <script>
 (function(){var $=G5.$,mode=1,cnt={Red:3,Blue:2,Green:1},obs,N,cols={Red:'#dc2626',Blue:'#1464ed',Green:'#16a34a'};
-function reset(){obs={};N=0}
+var last=[];
+function reset(){obs={};N=0;last=[]}
 function outcomes(){if(mode===1){var o=[],t=0;for(var k in cnt)t+=cnt[k];for(var k in cnt)o.push({k:k,p:t?cnt[k]/t:0,c:cols[k],th:cnt[k]+'/'+t});return o}
  var o=[];for(var s=2;s<=12;s++){var w=6-Math.abs(7-s);o.push({k:String(s),p:w/36,c:'#7c3aed',th:w+'/36'})}return o}
 function draw1(){var t=cnt.Red+cnt.Blue+cnt.Green;if(t===0){cnt.Red=1;t=1}var o=outcomes();return mode===1?(function(){var r=Math.random()*t,a=0;for(var i=0;i<o.length;i++){a+=cnt[o[i].k];if(r<a)return o[i].k}return o[0].k})():String(1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6))}
-function run(n){for(var i=0;i<n;i++){var k=draw1();obs[k]=(obs[k]||0)+1;N++}render()}
+function run(n){for(var i=0;i<n;i++){var k=draw1();obs[k]=(obs[k]||0)+1;N++;last.push(k)}last=last.slice(-14);render()}
 function render(){var o=outcomes(),h='';
- if(mode===1){h+='<p style="margin:0">Set the bag. A marble is drawn, then put back.</p><div class="mb">'+Object.keys(cnt).map(function(k){return '<div class="c"><span class="dot" style="background:'+cols[k]+'"></span>'+k+' <button data-k="'+k+'" data-d="-1" aria-label="Fewer '+k+'">−</button><span>'+cnt[k]+'</span><button data-k="'+k+'" data-d="1" aria-label="More '+k+'">+</button></div>'}).join('')+'</div>'}
- else h+='<p style="margin:0">Roll two dice and add them. Which sums are most likely? Why?</p>';
+ if(mode===1){var bag='';Object.keys(cnt).forEach(function(k){for(var j=0;j<cnt[k];j++)bag+='<i style="background:'+cols[k]+'"></i>'});h+='<p style="margin:0">Set the bag. A marble is drawn, then put back.</p><div class="bag" aria-label="The bag holds '+(cnt.Red+cnt.Blue+cnt.Green)+' marbles">'+bag+'</div><div class="mb">'+Object.keys(cnt).map(function(k){return '<div class="c"><span class="dot" style="background:'+cols[k]+'"></span>'+k+' <button data-k="'+k+'" data-d="-1" aria-label="Fewer '+k+'">−</button><span>'+cnt[k]+'</span><button data-k="'+k+'" data-d="1" aria-label="More '+k+'">+</button></div>'}).join('')+'</div>'}
+ else h+='<p style="margin:0">Roll two dice and add them. Which sums are most likely? Why?</p><div class="dice" aria-hidden="true">🎲 🎲</div>';
  h+='<div class="row"><button class="btn pri" data-n="1">Draw 1</button><button class="btn" data-n="10">× 10</button><button class="btn" data-n="100">× 100</button><button class="btn" data-n="1000">× 1000</button><button class="btn" id="rs">Reset</button></div>';
+ if(last.length)h+='<div class="draws" aria-label="Recent draws">'+last.map(function(k){return mode===1?'<i style="background:'+cols[k]+'" title="'+k+'"></i>':'<b>'+k+'</b>'}).join('')+'</div>';
  h+='<div class="lg">Trials: <b>'+N+'</b><span style="background:#94a3b8"></span>expected<span style="background:#0f172a"></span>actual</div><div class="bars">';
  var mx=Math.max.apply(null,o.map(function(x){return x.p}));
  o.forEach(function(x){var f=N?(obs[x.k]||0)/N:0;h+='<div class="br"><span>'+x.k+'</span><div class="tr"><i style="width:'+(x.p/mx*100)+'%;background:#94a3b8"></i><b style="width:'+(f/mx*100)+'%;background:'+x.c+'"></b></div><span>'+x.th+' · '+(N?Math.round(f*100)+'%':'–')+'</span></div>'});
