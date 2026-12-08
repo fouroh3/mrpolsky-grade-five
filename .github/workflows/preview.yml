@@ -5,7 +5,7 @@ name: Grade 5 — review preview
 
 on:
   push:
-    branches: [claude/grade5-base]
+    branches: [main, claude/grade5-base]
   workflow_dispatch:
 
 permissions:

@@ -3,12 +3,12 @@
 Nothing here runs by itself. The live site only changes when Mr. Polsky approves a publish run.
 
 ## The safe path
-1. **Preview** (automatic): every merge into `claude/grade5-base` updates https://fouroh3.github.io/mrpolsky-grade-five/ (noindex). This never touches GoDaddy.
+1. **Preview** (automatic): every merge into `main` updates https://fouroh3.github.io/mrpolsky-grade-five/ (noindex). This never touches GoDaddy.
 2. **Dry run** (no approval needed, changes nothing): in GitHub, Actions > "Grade 5 - publish to GoDaddy" > Run workflow with mode `dry-run`. It does the production build, self-hosts the photos, runs the pre-publish checks and prints exactly what would be uploaded.
 3. **Publish**: same workflow, mode `publish`, confirm text `PUBLISH GRADE 5`. It also waits for approval in the `godaddy-production` environment.
 
 ## One-time setup (Daniel)
-- Repo Settings > Environments > New environment `godaddy-production`; add yourself as a required reviewer (the approval is asked on every run, including dry runs). The repo has no `main` branch: the default branch is `claude/grade5-base`, which is where the workflow lives and what it publishes.
+- Repo Settings > Environments > New environment `godaddy-production`; add yourself as a required reviewer (the approval is asked on every run, including dry runs). The default branch is `main`; the workflow lives there and publishes it.
 - Add these secrets to that environment: `G5_FTP_HOST`, `G5_FTP_USER`, `G5_FTP_PASS`, and `G5_FTP_DIR` if the site is not in the FTP root. Use an FTPS account limited to the gradefive site folder.
 - Run a dry run first.
 
