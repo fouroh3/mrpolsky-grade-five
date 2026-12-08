@@ -1,112 +1,105 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Graph Lab</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
-<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
---sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
-html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
---sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#dfe7f3;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--violet:#6d4bd8;--sky1:#bfe3fb;--sky2:#eaf6ff;--grass:#7fb36b;--grass2:#6aa25a;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--violet:#b9a6ff;--sky1:#10294a;--sky2:#1b3a63;--grass:#3b6a3f;--grass2:#33603a;color-scheme:dark}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
+body{background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
-h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
-.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
-#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
-.prov.off{fill:var(--off);stroke-dasharray:4 3}
-.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
-.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
-.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
-.panel p{margin:0 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
-.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.note{font-size:12.5px;color:var(--muted)}
-.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
-@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
-
-.app{grid-template-rows:auto auto minmax(0,1fr)}
-.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
-.pane{overflow-y:auto}
-svg.ch{width:100%;max-height:230px;display:block}
-.bar{transition:all .4s}.axis{stroke:var(--muted);stroke-width:1}.lab{font:600 11px "DM Sans";fill:var(--muted)}.val{font:700 11px "DM Sans";fill:var(--ink)}
-.ch2{display:grid;gap:6px;margin-top:6px}.ch2 button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:14px}
-.ch2 button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch2 button.bad{border-color:var(--red)}
-select{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
-
-/*g5-polish v1: roomier type, header band, card panels (Daniel: each interactive must look amazing)*/
-body{font-size:16px;background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg)}
-.app{max-width:1100px;margin:0 auto;padding:14px 18px;gap:12px}
-.top{padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7)}
-.top h1{color:#fff;font-size:clamp(20px,2.8vw,26px)}
-.top .hint{color:#eef3ff;font-size:15px}
+.app{height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 18px;max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7);flex:none}
 html.dark .top{background:linear-gradient(100deg,#1c3f7d,#3a2f80)}
-.panel,.stage{border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5)}
-.panel{padding:16px 18px}
-.btn{min-height:48px;font-size:16px;border-radius:14px;padding:8px 18px}
-.btn.pri{box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}
-.tabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .tabs .btn[aria-pressed=true]{color:#0d192b}
-.note{font-size:14.5px}
-.sent{font-size:clamp(19px,2.8vw,28px)!important;line-height:1.95!important;padding:18px 20px!important}
-.sent select{font-size:inherit!important;padding:4px 8px!important}
-.ch button,.ch2 button{font-size:16px!important;min-height:54px!important}
-.sc{font-size:clamp(17px,2.2vw,21px)!important;padding:18px!important}
-.steps span{font-size:13.5px!important;padding:10px 4px!important;border-radius:12px!important}
-table{font-size:15px!important}th,td{padding:6px 8px!important}.scroll{max-height:200px!important}
-.ctl label{font-size:14px!important}.ctl select{min-height:46px!important;font-size:16px!important}
-.blk{min-height:48px;font-size:17px;padding:6px 14px}
-.lab,.val{font-size:13px!important}svg.ch{max-height:330px!important}
-.fb{font-size:16px;padding:12px 14px}
-.hint{font-size:15px}
-@media(max-width:560px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.btn{min-height:44px;padding:6px 12px}.top .hint{display:block;font-size:13px}.sent{font-size:19px!important;padding:12px!important}}
-</style></head><body><div class="app">
-<div class="top"><h1>Graph lab</h1></div>
-<div class="tabs"><button class="btn" id="t1" aria-pressed="true">Make a graph</button><button class="btn" id="t2" aria-pressed="false">What can you say?</button></div>
-<div class="pane panel" id="pane"></div></div>
+h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0;color:#fff}
+.hint{margin:0;color:#eef3ff;font-size:15px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5);min-height:0}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:6px}
+.stage svg{width:100%;height:100%;display:block}
+.side{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn[aria-pressed=true]{color:#0d192b}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:15px;color:var(--muted);margin:0}
+.fb{padding:12px 14px;border-radius:12px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper));font-size:16px}
+.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.lbl{font:800 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.hint{font-size:13px}.main{grid-template-columns:1fr;grid-template-rows:minmax(150px,.9fr) minmax(0,1.1fr)}.side{padding:10px 12px}}
+.stage{background:linear-gradient(var(--paper),color-mix(in srgb,var(--soft) 60%,var(--paper)))}
+.tabs{display:flex;gap:8px;flex:none}.tabs .btn{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:42px;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14.5px;padding:4px 14px}
+.chips button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--paper))}
+.seg{display:flex;gap:6px}.seg .btn{flex:1;min-height:42px}
+.vals{display:grid;gap:4px}.vr{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;font-size:14.5px}.vr b{text-align:right}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:30px}
+.chk{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.chk li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:15px;cursor:pointer;background:var(--paper)}
+.chk li i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.chk li.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper))}.chk li.on i{background:var(--teal);border-color:var(--teal);color:#fff}
+.cl{display:grid;gap:8px}.cl button{text-align:left;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:16px;line-height:1.35}
+.cl button:hover{border-color:var(--blue)}.cl button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,var(--paper))}.cl button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--paper))}
+.bar{transition:y .35s,height .35s,cy .35s}
+.gt{font:800 15px Manrope,sans-serif;fill:var(--ink)}.ax{font:600 12px "DM Sans";fill:var(--muted)}.vl{font:800 13px "DM Sans";fill:var(--ink)}.al{font:700 12px "DM Sans";fill:var(--violet)}
+@media(max-width:760px){.vr{grid-template-columns:54px 1fr 30px;font-size:13.5px}.chk li{padding:6px 10px;font-size:14px}}
+</style></head><body><div class="app"><div class="top"><h1>Graph lab</h1><p class="hint">Build a graph that tells the truth, then say what it shows.</p></div>
+<div class="tabs"><button class="btn" id="t1" aria-pressed="true">1. Make a graph</button><button class="btn" id="t2" aria-pressed="false">2. What can you say?</button></div>
+<div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Graph"></svg></div>
+<div class="card side" id="side"></div></div></div>
+
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
-var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
-function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
-window.G5={
- px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
- $:function(i){return document.getElementById(i)},
- NS:'http://www.w3.org/2000/svg',
- drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
-  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
-  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
- el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
-};
-})();
-</script>
-<script>
-(function(){var $=G5.$;
-var DATA={
- 'Bean plant height (cm) over 6 days':{x:['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6'],y:[2,4,7,11,14,18],line:1,best:'line',why:'A line graph shows change over time.'},
- 'Favourite recess activity (votes)':{x:['Tag','Soccer','Swings','Chalk','Reading'],y:[9,12,6,5,3],line:0,best:'bar',why:'A bar graph compares separate groups.'},
- 'Temperature at noon (°C) over 5 days':{x:['Mon','Tue','Wed','Thu','Fri'],y:[-8,-5,-2,1,3],line:1,best:'line',why:'Temperature changing over days fits a line graph.'}};
-var KEY=Object.keys(DATA);var cur=KEY[0],type='bar';
-function chart(d,t){var W=320,H=180,m=34,n=d.y.length,mx=Math.max.apply(0,d.y),mn=Math.min(0,Math.min.apply(0,d.y)),sc=(H-2*m+10)/(mx-mn),zero=H-m+ mn*sc;
- var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(t==='bar'?'Bar':'Line')+' graph"><line class="axis" x1="'+m+'" y1="'+(H-m+10)+'" x2="'+(W-10)+'" y2="'+(H-m+10)+'"/><line class="axis" x1="'+m+'" y1="10" x2="'+m+'" y2="'+(H-m+10)+'"/>';
- var bw=(W-m-10)/n,pts=[];d.y.forEach(function(v,i){var x=m+i*bw+bw/2,h=(v-mn)*sc,y=H-m+10-h;
-  if(t==='bar')s+='<rect class="bar" x="'+(x-bw*.3)+'" y="'+y+'" width="'+bw*.6+'" height="'+h+'" fill="#1464ed" rx="3"/>';pts.push([x,y]);
-  s+='<text class="val" x="'+x+'" y="'+(y-4)+'" text-anchor="middle">'+v+'</text><text class="lab" x="'+x+'" y="'+(H-m+24)+'" text-anchor="middle">'+d.x[i]+'</text>'});
- if(t==='line'){s+='<path d="M'+pts.map(function(p){return p[0]+','+p[1]}).join('L')+'" fill="none" stroke="#1464ed" stroke-width="3"/>'+pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#1464ed"/>'}).join('')}
- return s+'</svg>'}
-function one(){var d=DATA[cur];$('pane').innerHTML='<div class="row"><select id="ds" aria-label="Data set">'+KEY.map(function(k){return '<option'+(k===cur?' selected':'')+'>'+k+'</option>'}).join('')+'</select><button class="btn" data-t="bar" aria-pressed="'+(type==='bar')+'">Bar</button><button class="btn" data-t="line" aria-pressed="'+(type==='line')+'">Line</button></div>'+chart(d,type)+'<p class="note" id="adv" role="status">'+(type===d.best?'<b>Good choice.</b> '+d.why:'Try the other type. Which one shows this data best?')+'</p>';
- $('ds').onchange=function(){cur=this.value;one()};$('pane').querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){type=b.dataset.t;one()}})}
+var $=function(i){return document.getElementById(i)};
+
+var NS='http://www.w3.org/2000/svg',sv=$('sv');
+var DATA=[
+{n:'Bean plant',t:'Bean plant height over 6 days',x:['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6'],y:[2,4,7,11,14,18],max:24,step:2,xl:'Day',yl:'Height (cm)',best:'line',why:'Height changes over time, so a line shows the growth.'},
+{n:'Recess',t:'Favourite recess activity',x:['Tag','Soccer','Swings','Chalk','Reading'],y:[9,12,6,5,3],max:16,step:1,xl:'Activity',yl:'Votes',best:'bar',why:'These are separate groups to compare, so bars are best.'},
+{n:'Noon temperature',t:'Noon temperature in one week',x:['Mon','Tue','Wed','Thu','Fri'],y:[-8,-5,-2,1,3],min:-10,max:6,step:1,xl:'Day',yl:'Temperature (°C)',best:'line',why:'Temperature changing day to day fits a line graph.'}];
+var ds=0,type='bar',vals=DATA.map(function(d){return d.y.slice()}),checks={title:0,axes:0,scale:0};
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+function draw(d,v,ty,o){o=o||{};sv.innerHTML='';var W=560,H=400,L=64,R=24,T=o.title?46:22,B=o.axes?72:52,pw=W-L-R,ph=H-T-B,n=v.length;
+ var mn=d.min!==undefined?d.min:0,mx=d.max,sc=ph/(mx-mn),y0=T+ph,Y=function(a){return y0-(a-mn)*sc};
+ if(o.title)mk('text',{x:W/2,y:28,'text-anchor':'middle',class:'gt'}).textContent=o.title;
+ var st=d.step*(mx-mn>12?2:1);for(var g=mn;g<=mx;g+=st){mk('line',{x1:L,x2:W-R,y1:Y(g),y2:Y(g),stroke:g===0?'var(--muted)':'var(--line)','stroke-width':g===0?1.5:1});mk('text',{x:L-8,y:Y(g)+4,'text-anchor':'end',class:'ax'}).textContent=g}
+ mk('line',{x1:L,x2:L,y1:T,y2:y0,stroke:'var(--muted)','stroke-width':1.5});
+ var bw=pw/n,pts=[];
+ v.forEach(function(a,i){var cx=L+bw*i+bw/2,hl=o.hl&&o.hl.indexOf(i)>=0,dim=o.hl&&!hl;
+  if(ty==='bar'){var h=Math.abs(a-(mn<0?0:mn))*sc,yy=a>=0||mn>=0?Y(a):Y(0);mk('rect',{class:'bar',x:cx-bw*.3,y:yy,width:bw*.6,height:Math.max(h,1),rx:5,fill:hl?'var(--gold)':'var(--blue)',opacity:dim?.3:1})}
+  pts.push([cx,Y(a)]);
+  mk('text',{x:cx,y:y0+(mn<0?(Y(mn)-y0):0)+20,'text-anchor':'middle',class:'ax'}).textContent=d.x[i];
+  if(ty==='bar')mk('text',{x:cx,y:Y(a)-7,'text-anchor':'middle',class:'vl',opacity:dim?.35:1}).textContent=a;});
+ if(ty==='line'){mk('path',{d:'M'+pts.map(function(p){return p[0]+','+p[1]}).join('L'),fill:'none',stroke:'var(--blue)','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'});
+  pts.forEach(function(p,i){var hl=o.hl&&o.hl.indexOf(i)>=0;mk('circle',{cx:p[0],cy:p[1],r:hl?9:6,fill:hl?'var(--gold)':'var(--blue)',stroke:'var(--paper)','stroke-width':2.5});mk('text',{x:p[0],y:p[1]-12,'text-anchor':'middle',class:'vl'}).textContent=v[i]})}
+ if(o.axes){mk('text',{x:L+pw/2,y:H-10,'text-anchor':'middle',class:'al'}).textContent=d.xl;var t=mk('text',{x:16,y:T+ph/2,'text-anchor':'middle',class:'al',transform:'rotate(-90 16 '+(T+ph/2)+')'});t.textContent=d.yl}}
+function side(){var d=DATA[ds],v=vals[ds],good=type===d.best;
+ var h='<span class="lbl">Pick a data set</span><div class="chips">'+DATA.map(function(x,i){return '<button data-d="'+i+'" aria-pressed="'+(i===ds)+'">'+x.n+'</button>'}).join('')+'</div>'+
+ '<span class="lbl">Graph type</span><div class="seg"><button class="btn" data-t="bar" aria-pressed="'+(type==='bar')+'">Bar</button><button class="btn" data-t="line" aria-pressed="'+(type==='line')+'">Line</button></div>'+
+ '<div class="fb'+(good?'':' no')+'" role="status">'+(good?'<b>Good choice.</b> '+d.why:'Not quite. '+d.why+' Try the other type.')+'</div>'+
+ '<span class="lbl">Change the data and watch the graph</span><div class="vals">'+v.map(function(a,i){return '<label class="vr"><span>'+d.x[i]+'</span><input type="range" min="'+(d.min!==undefined?d.min:0)+'" max="'+d.max+'" step="1" value="'+a+'" data-i="'+i+'" aria-label="'+d.x[i]+'"><b>'+a+'</b></label>'}).join('')+'</div>'+
+ '<span class="lbl">Graph checklist (tap to add)</span><ul class="chk">'+[['title','A clear title'],['axes','Both axes labelled'],['scale','Even scale starting at '+(d.min!==undefined?d.min:0)]].map(function(c){var on=checks[c[0]];return '<li data-c="'+c[0]+'" class="'+(on?'on':'')+'" role="button" tabindex="0"><i>'+(on?'✓':'')+'</i>'+c[1]+'</li>'}).join('')+'</ul>';
+ var all=checks.title&&checks.axes&&checks.scale&&good;
+ if(all)h+='<div class="fb"><b>Graph complete!</b> Title, labels, an even scale, and the right type. A reader can trust this one.</div>';
+ $('side').innerHTML=h;var P=$('side');
+ P.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){ds=+b.dataset.d;type=DATA[ds].best==='bar'?'line':'bar';checks={title:0,axes:0,scale:0};render()}});
+ P.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){type=b.dataset.t;render()}});
+ P.querySelectorAll('input[type=range]').forEach(function(r){r.oninput=function(){vals[ds][+r.dataset.i]=+r.value;r.nextElementSibling.textContent=r.value;paint()}});
+ P.querySelectorAll('[data-c]').forEach(function(l){var f=function(){checks[l.dataset.c]=checks[l.dataset.c]?0:1;render()};l.onclick=f;l.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function paint(){var d=DATA[ds];draw(d,vals[ds],type,{title:checks.title?d.t:'',axes:checks.axes})}
+function render(){side();paint()}
 var Q=[
-{d:{x:['Cold','Warm','Hot'],y:[3,7,12]},t:'bar',q:'Seeds sprouted in three rooms (number sprouted). What can you say?',c:[['Warmer rooms had more seeds sprout.',1,'Right: the data show more sprouts as the room got warmer.'],['Cold rooms kill every seed.',0,'The data show 3 sprouted in the cold room, so not every seed died.'],['Every seed will sprout in a hot room.',0,'12 sprouted, but we only tested this one group. Be careful with “every”.']]},
-{d:{x:['Mon','Tue','Wed','Thu'],y:[5,6,4,5]},t:'line',q:'Your pulse was measured (beats per 10 seconds) four days in a row. What can you say?',c:[['My pulse stays about the same on these days.',1,'Yes, the numbers stay close.'],['Pulse always goes up.',0,'The line is flat, not rising.'],['More days would prove nothing.',0,'More days would help us be more sure.']]}];
-var qi=0;
-function two(){var q=Q[qi%Q.length];$('pane').innerHTML=chart(q.d,q.t)+'<p><b>'+q.q+'</b></p><div class="ch2">'+q.c.map(function(c,i){return '<button data-i="'+i+'">'+c[0]+'</button>'}).join('')+'</div><p id="fb" class="note" role="status"></p><button class="btn pri" id="nx" hidden>Next data set</button>';
- $('pane').querySelectorAll('.ch2 button').forEach(function(b){b.onclick=function(){var c=q.c[+b.dataset.i];b.classList.add(c[1]?'good':'bad');$('fb').textContent=c[2];if(c[1]){$('nx').hidden=false}}});$('nx').onclick=function(){qi++;two()}}
-function show(t){$('t1').setAttribute('aria-pressed',t===1);$('t2').setAttribute('aria-pressed',t===2);t===1?one():two()}
-$('t1').onclick=function(){show(1)};$('t2').onclick=function(){show(2)};show(/mode=conclude/.test(location.search)?2:1);
-})();
-</script></body></html>
+{d:{x:['Cold','Cool','Warm','Hot'],y:[3,6,9,13],max:16,step:2,xl:'Room',yl:'Seeds sprouted'},t:'bar',q:'Seeds were planted in four rooms. How many sprouted in each? What can you say?',c:[['Warmer rooms had more seeds sprout.',1,'Right: the bars climb as the room gets warmer.',[0,1,2,3]],['No seeds sprout in a cold room.',0,'3 seeds sprouted in the cold room, so some did.',[0]],['Every seed will sprout in a hot room.',0,'13 sprouted in this test only. Be careful with the word “every”.',[3]]]},
+{d:{x:['Mon','Tue','Wed','Thu','Fri'],y:[5,6,4,5,5],max:8,step:1,xl:'Day',yl:'Beats per 10 s'},t:'line',q:'A pulse was measured (beats in 10 seconds) five days in a row. What can you say?',c:[['The pulse stayed about the same all week.',1,'Yes, the points stay close to the same height.',[0,1,2,3,4]],['The pulse always goes up.',0,'The line wiggles but does not rise.',[1]],['Wednesday proves the pulse is slowing down.',0,'One low day is not a pattern. We need more data.',[2]]]},
+{d:{x:['Mon','Tue','Wed','Thu','Fri'],y:[-8,-5,-2,1,3],min:-10,max:6,step:1,xl:'Day',yl:'Temperature (°C)'},t:'line',q:'Noon temperature was recorded for five days. What can you say?',c:[['The temperature rose every day, from -8 °C to 3 °C.',1,'Yes. Each point is higher than the one before.',[0,1,2,3,4]],['It will keep warming forever.',0,'The graph shows five days only. We cannot know what happens next.',[4]],['Thursday was the coldest day.',0,'Monday was the coldest, at -8 °C.',[3]]]}];
+var qi=0,done=0;
+function two(){var q=Q[qi%Q.length];draw(q.d,q.d.y,q.t,{});
+ $('side').innerHTML='<span class="lbl">Question '+(qi%Q.length+1)+' of '+Q.length+'</span><p style="margin:0;font-weight:700;font-size:17px">'+q.q+'</p><div class="cl">'+q.c.map(function(c,i){return '<button data-i="'+i+'">'+c[0]+'</button>'}).join('')+'</div><div id="fb" role="status"></div><div class="row"><button class="btn pri" id="nx" hidden>Next graph ▶</button></div>';
+ $('side').querySelectorAll('.cl button').forEach(function(b){b.onclick=function(){var c=q.c[+b.dataset.i];draw(q.d,q.d.y,q.t,{hl:c[3]});b.classList.add(c[1]?'good':'bad');$('fb').className='fb'+(c[1]?'':' no');$('fb').textContent=c[2]+(c[1]?'':' Look at the gold part of the graph.');if(c[1])$('nx').hidden=false}});
+ $('nx').onclick=function(){qi++;two()}}
+function show(t){$('t1').setAttribute('aria-pressed',t===1);$('t2').setAttribute('aria-pressed',t===2);t===1?render():two()}
+$('t1').onclick=function(){show(1)};$('t2').onclick=function(){show(2)};
+show(/mode=conclude/.test(location.search)?2:1);
+
+})();</script></body></html>
