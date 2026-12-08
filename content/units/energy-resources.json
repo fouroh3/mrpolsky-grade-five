@@ -3,7 +3,7 @@
  "subject": "science",
  "title": "Energy Resources",
  "path": "science/energy-resources/index.html",
- "symbol": "ϟ",
+ "symbol": "\u03df",
  "mark": "amber",
  "accent": "#b45309",
  "art": "assets/units/energy-resources/hero.svg",
@@ -77,7 +77,7 @@
  ],
  "hub_review": [
   {
-   "q": "A solar panel changes…",
+   "q": "A solar panel changes\u2026",
    "choices": [
     "light into electrical energy",
     "sound into heat",
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "q": "Energy is…",
+   "q": "Energy is\u2026",
    "choices": [
     "never made or used up, only changed",
     "used up by machines",
@@ -111,7 +111,7 @@
    ]
   },
   {
-   "q": "In a series circuit, if one bulb goes out…",
+   "q": "In a series circuit, if one bulb goes out\u2026",
    "choices": [
     "all the bulbs go out",
     "the others get brighter",
@@ -145,7 +145,7 @@
    ]
   },
   {
-   "q": "Like magnetic poles…",
+   "q": "Like magnetic poles\u2026",
    "choices": [
     "repel",
     "attract",
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "q": "To make an electromagnet stronger you can…",
+   "q": "To make an electromagnet stronger you can\u2026",
    "choices": [
     "add more coils of wire",
     "take away the battery",
@@ -295,7 +295,7 @@
    ],
    "quick_check": [
     {
-     "q": "A solar panel changes…",
+     "q": "A solar panel changes\u2026",
      "choices": [
       "light into electrical energy",
       "heat into sound",
@@ -310,7 +310,7 @@
      ]
     },
     {
-     "q": "An old light bulb turns most of its energy into…",
+     "q": "An old light bulb turns most of its energy into\u2026",
      "choices": [
       "heat",
       "light",
@@ -488,7 +488,7 @@
      ]
     },
     {
-     "q": "Energy is…",
+     "q": "Energy is\u2026",
      "choices": [
       "never made or used up, only changed",
       "used up when you turn a switch off",
@@ -604,7 +604,66 @@
      "title": "Energy is never used up",
      "text": "When you rub your hands together, motion energy turns into heat. The energy is not lost; it changes form."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The cannon that boiled water",
+    "dek": "A soldier-scientist noticed that drilling a cannon made heat from nothing but motion.",
+    "beats": [
+     {
+      "when": "1797\u201398",
+      "title": "A job at the arsenal",
+      "text": "Benjamin Thompson, called Count Rumford, ran a weapons factory in Munich. Workers drilled out cannon barrels using horses to turn the drill.",
+      "where": "Munich, Germany"
+     },
+     {
+      "when": "The puzzle",
+      "title": "Where does the heat come from?",
+      "text": "The metal got very hot. At the time, most people thought heat was a kind of invisible fluid stored in the metal. If so, it should run out. It did not. The longer the horses worked, the more heat appeared."
+     },
+     {
+      "when": "The test",
+      "title": "Boil a bucket",
+      "text": "Rumford put a blunt drill inside a box of cold water. The horses turned it. After about two and a half hours the water was boiling. Nobody had lit a fire."
+     },
+     {
+      "when": "The idea",
+      "title": "Motion becomes heat",
+      "text": "He argued that heat came from the motion of the drill rubbing the metal. Energy of movement was turning into heat. That is an energy change."
+     },
+     {
+      "when": "Later",
+      "title": "Everything changes form",
+      "text": "Other scientists agreed and showed that energy is never used up. It just changes: motion to heat, light to electricity, chemical to motion. Rub your hands together to feel it."
+     }
+    ],
+    "whatif": {
+     "title": "Track the energy",
+     "text": "A skateboarder rolls down a ramp and brakes at the bottom. List each form of energy at the top, in the middle and after braking. Where did the energy end up?"
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cBenjamin Thompson, Count Rumford\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "Heat",
+      "is made whenever things rub together. Try rubbing your hands."
+     ],
+     [
+      "About 90%",
+      "of the energy going into an old-fashioned light bulb becomes heat, not light."
+     ],
+     [
+      "About 8 min",
+      "it takes sunlight to reach Earth. Light is energy on the move."
+     ],
+     [
+      "Always conserved",
+      "Energy never disappears. It only changes form."
+     ]
+    ]
+   }
   },
   {
    "slug": "electric-circuits",
@@ -627,7 +686,7 @@
     {
      "title": "Series and parallel",
      "body": "In a series circuit there is one path. Bulbs share the push of the battery, so they are dimmer, and if one goes out they all go out. In a parallel circuit each bulb has its own path. They shine brightly and if one goes out, the others stay on. Houses are wired in parallel.",
-     "visual": "<svg viewBox=\"0 0 660 240\" width=\"660\" role=\"img\" aria-label=\"Two circuits. A series circuit has one path with two bulbs in a row. A parallel circuit gives each bulb its own path from the battery.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"165\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Series: one path</text><text x=\"495\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Parallel: two paths</text><path d=\"M40 60H290V190H40Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M34 104v44M46 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"26\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"54\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><rect x=\"110\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"128\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M121 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"190\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"208\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M201 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"165\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Bulbs share the push, so they are dimmer.</text><text x=\"165\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, all go out.</text><path d=\"M370 60H620V190H370Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M470 60V190M550 60V190\" stroke=\"#334155\" stroke-width=\"3.5\"/><rect x=\"356\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M364 104v44M376 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"356\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"384\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><rect x=\"452\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"470\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M463 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"532\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"550\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M543 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"495\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Each bulb has its own path: full brightness.</text><text x=\"495\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, the other stays on.</text></svg>"
+     "visual": "<svg viewBox=\"0 0 660 240\" width=\"660\" role=\"img\" aria-label=\"Two circuits. A series circuit has one path with two bulbs in a row. A parallel circuit gives each bulb its own path from the battery.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"165\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Series: one path</text><text x=\"495\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">Parallel: two paths</text><path d=\"M40 60H290V190H40Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M34 104v44M46 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"26\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"54\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">\u2212</text><rect x=\"110\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"128\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M121 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"190\" y=\"48\" width=\"36\" height=\"24\" fill=\"#f1f6fc\"/><circle cx=\"208\" cy=\"60\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M201 66l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"165\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Bulbs share the push, so they are dimmer.</text><text x=\"165\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, all go out.</text><path d=\"M370 60H620V190H370Z\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M470 60V190M550 60V190\" stroke=\"#334155\" stroke-width=\"3.5\"/><rect x=\"356\" y=\"106\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M364 104v44M376 114v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"356\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"384\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">\u2212</text><rect x=\"452\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"470\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M463 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect x=\"532\" y=\"112\" width=\"36\" height=\"28\" fill=\"#f1f6fc\"/><circle cx=\"550\" cy=\"126\" r=\"15\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M543 132l4 -9l3 9l3 -9l4 9\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><text x=\"495\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">Each bulb has its own path: full brightness.</text><text x=\"495\" y=\"227\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">If one goes out, the other stays on.</text></svg>"
     },
     {
      "title": "Electricity safety",
@@ -636,7 +695,7 @@
    ],
    "quick_check": [
     {
-     "q": "A bulb stays dark when the switch is…",
+     "q": "A bulb stays dark when the switch is\u2026",
      "choices": [
       "open",
       "closed",
@@ -751,7 +810,7 @@
       "explain": "Both go out."
      },
      {
-      "q": "To keep the other bulb lit, you would wire the bulbs in…",
+      "q": "To keep the other bulb lit, you would wire the bulbs in\u2026",
       "answers": [
        "parallel"
       ],
@@ -830,7 +889,7 @@
      ]
     },
     {
-     "q": "Adding a second bulb in series makes the first bulb…",
+     "q": "Adding a second bulb in series makes the first bulb\u2026",
      "choices": [
       "dimmer",
       "brighter",
@@ -946,7 +1005,66 @@
      "title": "Series or parallel?",
      "text": "Old-style holiday lights in a series circuit all go out if one bulb breaks. In a parallel circuit, the other bulbs stay lit."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The twitching frog legs",
+    "dek": "A dissected frog led to the invention of the battery.",
+    "beats": [
+     {
+      "when": "1780s",
+      "title": "A twitch in the lab",
+      "text": "Luigi Galvani, an Italian doctor, was working with the legs of a dead frog. When two different metals touched the leg, it twitched, even without life. He thought the energy came from the animal.",
+      "where": "Bologna, Italy"
+     },
+     {
+      "when": "1790s",
+      "title": "A rival",
+      "text": "Alessandro Volta, a physicist, tested the idea. He guessed the metals made the electricity, not the frog. The frog leg was just detecting it."
+     },
+     {
+      "when": "1800",
+      "title": "The first battery",
+      "text": "Volta stacked discs of zinc and copper, with cloth soaked in salty water between them. The stack, called the voltaic pile, made a steady electric current. It was the first battery."
+     },
+     {
+      "when": "Name",
+      "title": "The volt",
+      "text": "The unit of electrical push is named volt, in his honour. Today\u2019s batteries still follow the same big idea: two different materials, a liquid between them and a circuit."
+     },
+     {
+      "when": "Today",
+      "title": "Circuits everywhere",
+      "text": "Phones, flashlights, cars and toys all work because a battery pushes charge through a complete loop. Break the loop anywhere, and it stops."
+     }
+    ],
+    "whatif": {
+     "title": "Close the loop",
+     "text": "Make a circuit with a battery, a bulb and wires. Where must the wires touch for it to work? Sketch the loop. What happens if you add a gap or a switch?"
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cAlessandro Volta\u201d and \u201cLuigi Galvani\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1.5 V",
+      "is the push from an AA battery. It is safe to touch."
+     ],
+     [
+      "120 V",
+      "is the push in a Canadian wall outlet. Never poke anything into one."
+     ],
+     [
+      "1800",
+      "the year Volta announced the battery."
+     ],
+     [
+      "Electric eel",
+      "can zap with more than 800 volts, but it works as a living battery."
+     ]
+    ]
+   }
   },
   {
    "slug": "magnets",
@@ -974,7 +1092,7 @@
     {
      "title": "Electromagnets: switch-on magnets",
      "body": "When electric current flows through a coil of wire, the coil becomes a magnet. Wrap the coil around an iron nail and it gets much stronger. More coils, more battery cells and an iron core make it stronger. Switch the current off, and the magnetism goes away. Scrapyard cranes use big electromagnets to lift old cars.",
-     "visual": "<svg viewBox=\"0 0 680 220\" width=\"680\" role=\"img\" aria-label=\"An electromagnet: an iron nail wrapped in a coil of wire connected to a battery. It picks up paper clips while the current flows.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"680\" height=\"220\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">An electromagnet is a magnet you can switch on and off</text><rect x=\"170\" y=\"86\" width=\"260\" height=\"28\" rx=\"6\" fill=\"#94a3b8\"/><path d=\"M190 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M210 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M230 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M270 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M290 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M310 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M330 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M350 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M370 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M390 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M240 126V170H80M360 126V170H520\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\"/><rect x=\"520\" y=\"150\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M528 148v44M540 158v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"520\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"548\" y=\"152\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">−</text><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#dc2626\">N</text><text x=\"452\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#2563eb\">S</text><path d=\"M138 126h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M141 142h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M144 158h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"330\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">iron nail</text><text x=\"290\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\">coil of wire</text><text x=\"330\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">More coils, more battery cells and an iron core make it stronger. Switch off: it stops.</text></svg>"
+     "visual": "<svg viewBox=\"0 0 680 220\" width=\"680\" role=\"img\" aria-label=\"An electromagnet: an iron nail wrapped in a coil of wire connected to a battery. It picks up paper clips while the current flows.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"680\" height=\"220\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"330\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">An electromagnet is a magnet you can switch on and off</text><rect x=\"170\" y=\"86\" width=\"260\" height=\"28\" rx=\"6\" fill=\"#94a3b8\"/><path d=\"M190 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M210 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M230 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M270 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M290 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M310 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M330 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M350 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M370 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M390 76q12 24 0 48\" stroke=\"#f59e0b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M240 126V170H80M360 126V170H520\" stroke=\"#334155\" stroke-width=\"3.5\" fill=\"none\"/><rect x=\"520\" y=\"150\" width=\"30\" height=\"40\" fill=\"#f1f6fc\"/><path d=\"M528 148v44M540 158v24\" stroke=\"#0f1f33\" stroke-width=\"5\"/><text x=\"520\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#dc2626\">+</text><text x=\"548\" y=\"152\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2563eb\">\u2212</text><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#dc2626\">N</text><text x=\"452\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"900\" fill=\"#2563eb\">S</text><path d=\"M138 126h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M141 142h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M144 158h18a5 5 0 0 0 0 -10h-22\" stroke=\"#475569\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"330\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">iron nail</text><text x=\"290\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\">coil of wire</text><text x=\"330\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">More coils, more battery cells and an iron core make it stronger. Switch off: it stops.</text></svg>"
     }
    ],
    "quick_check": [
@@ -994,7 +1112,7 @@
      ]
     },
     {
-     "q": "An electromagnet gets stronger with…",
+     "q": "An electromagnet gets stronger with\u2026",
      "choices": [
       "more coils and more battery cells",
       "less wire",
@@ -1105,7 +1223,7 @@
    },
    "practice": [
     {
-     "q": "Opposite poles of two magnets…",
+     "q": "Opposite poles of two magnets\u2026",
      "choices": [
       "attract",
       "repel",
@@ -1139,7 +1257,7 @@
      ]
     },
     {
-     "q": "A compass needle points north because…",
+     "q": "A compass needle points north because\u2026",
      "choices": [
       "it lines up with Earth's magnetic field",
       "it is attracted to the North Star",
@@ -1156,7 +1274,7 @@
      ]
     },
     {
-     "q": "An electromagnet loses its magnetism when…",
+     "q": "An electromagnet loses its magnetism when\u2026",
      "choices": [
       "the current is switched off",
       "it gets old",
@@ -1287,9 +1405,70 @@
    "dig_deeper": [
     {
      "title": "Earth is a giant magnet",
-     "text": "A compass needle lines up with Earth’s magnetic field. People have used this to find their way for hundreds of years."
+     "text": "A compass needle lines up with Earth\u2019s magnetic field. People have used this to find their way for hundreds of years."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The North Pole that moves",
+    "dek": "Earth is a giant magnet. Its magnetic north pole is in Canada, and it is on the move.",
+    "beats": [
+     {
+      "when": "Long ago",
+      "title": "Stones that point",
+      "text": "People found a natural rock called lodestone that attracts iron. A needle rubbed on a lodestone and floated on water turns to point north-south. It became the compass."
+     },
+     {
+      "when": "1600",
+      "title": "A giant magnet",
+      "text": "William Gilbert, an English doctor, rolled a small lodestone ball and showed that a compass needle behaves on it the same way it does on Earth. His idea: Earth is a giant magnet.",
+      "where": "England"
+     },
+     {
+      "when": "1831",
+      "title": "Reaching the pole",
+      "text": "James Clark Ross led a team across the Arctic and found the north magnetic pole on the Boothia Peninsula, in what is now Nunavut. His compass needle pointed straight down.",
+      "where": "Nunavut"
+     },
+     {
+      "when": "Since then",
+      "title": "It wanders",
+      "text": "The pole is not fixed. It has drifted far north-west since 1831. In 2009 it was moving 55 to 60 km a year toward Russia, and it is still heading that way."
+     },
+     {
+      "when": "Today",
+      "title": "Why it matters",
+      "text": "Maps, phones and aircraft correct for this. Birds, turtles and some fish sense the field too, using it like a compass for long trips."
+     }
+    ],
+    "whatif": {
+     "title": "Test it",
+     "text": "Magnetize a needle by stroking it with a magnet in one direction, then float it on a leaf in water. Which way does it turn? How could you use it to find north?"
+    },
+    "sources": [
+     "Natural Resources Canada, Geomagnetism",
+     "Encyclopaedia Britannica, \u201cWilliam Gilbert\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1831",
+      "when the north magnetic pole was first reached, in Nunavut."
+     ],
+     [
+      "Moving",
+      "55\u201360 km a year in 2009, headed toward Russia."
+     ],
+     [
+      "Tens of thousands\u00d7",
+      "stronger than Earth\u2019s field is a hospital MRI magnet."
+     ],
+     [
+      "Birds",
+      "and sea turtles use Earth\u2019s magnetic field to find their way."
+     ]
+    ]
+   }
   },
   {
    "slug": "energy-resources",
@@ -1336,7 +1515,7 @@
      ]
     },
     {
-     "q": "Fossil fuels formed from…",
+     "q": "Fossil fuels formed from\u2026",
      "choices": [
       "ancient plants and animals",
       "rocks only",
@@ -1518,7 +1697,7 @@
      ]
     },
     {
-     "q": "A resource that takes millions of years to form is…",
+     "q": "A resource that takes millions of years to form is\u2026",
      "choices": [
       "non-renewable",
       "renewable",
@@ -1634,7 +1813,68 @@
      "title": "Solar farms in Alberta",
      "text": "Alberta is among the sunniest parts of Canada, which makes it a good place for solar panels."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "Leduc No. 1",
+    "dek": "After 133 dry holes, one oil well changed Alberta forever.",
+    "beats": [
+     {
+      "when": "1940s",
+      "title": "A long losing streak",
+      "text": "Imperial Oil spent years drilling across Western Canada. They drilled 133 holes and found nothing worth selling. The company was close to quitting.",
+      "where": "Alberta"
+     },
+     {
+      "when": "Feb 13, 1947",
+      "title": "Leduc No. 1",
+      "text": "Near Leduc, south of Edmonton, drillers struck oil deep underground. It was a huge discovery for Canada."
+     },
+     {
+      "when": "After",
+      "title": "A boom",
+      "text": "More wells followed. Towns grew, pipelines were built and Alberta changed from mostly farms and ranches to an energy province."
+     },
+     {
+      "when": "1993",
+      "title": "A new idea in the wind",
+      "text": "Near Pincher Creek, Alberta, Canada\u2019s first commercial wind farm began producing electricity. The foothills are windy, so there was lots of free energy.",
+      "where": "Pincher Creek"
+     },
+     {
+      "when": "Today",
+      "title": "Choices",
+      "text": "Oil and gas are non-renewable: made from ancient life over millions of years, and used up faster than they form. Wind and sun are renewable. Alberta now uses a mix, and you will help decide the future mix."
+     }
+    ],
+    "whatif": {
+     "title": "You decide",
+     "text": "List one good thing and one worry about each: oil, natural gas, wind and solar. Which would you pick for your town, and why?"
+    },
+    "sources": [
+     "The Canadian Encyclopedia, \u201cLeduc No. 1\u201d",
+     "Alberta Energy, wind power in Alberta"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "133",
+      "dry holes were drilled before Leduc No. 1."
+     ],
+     [
+      "1947",
+      "the year oil flowed at Leduc."
+     ],
+     [
+      "1993",
+      "the year Canada\u2019s first commercial wind farm began near Pincher Creek."
+     ],
+     [
+      "Millions of years",
+      "it took for oil and coal to form from ancient living things."
+     ]
+    ]
+   }
   },
   {
    "slug": "saving-energy",
@@ -1665,7 +1905,7 @@
    ],
    "quick_check": [
     {
-     "q": "Heat in a house in winter flows…",
+     "q": "Heat in a house in winter flows\u2026",
      "choices": [
       "from inside to the cold outside",
       "from outside in",
@@ -1680,7 +1920,7 @@
      ]
     },
     {
-     "q": "An LED bulb uses…",
+     "q": "An LED bulb uses\u2026",
      "choices": [
       "much less electricity than an old bulb",
       "more electricity",
@@ -1839,7 +2079,7 @@
      ]
     },
     {
-     "q": "A thermostat lowered by 2 degrees…",
+     "q": "A thermostat lowered by 2 degrees\u2026",
      "choices": [
       "saves about 10 percent of heating energy",
       "saves nothing",
@@ -1856,7 +2096,7 @@
      ]
     },
     {
-     "q": "Saving energy helps because it…",
+     "q": "Saving energy helps because it\u2026",
      "choices": [
       "saves money and burns less fuel",
       "makes the Sun brighter",
@@ -1944,7 +2184,80 @@
      "title": "Phantom power",
      "text": "Many devices use a little electricity even when they look turned off. Unplugging chargers and TVs can save energy."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The hour the lights went out",
+    "dek": "A city in Australia switched off, and the idea spread around the world.",
+    "beats": [
+     {
+      "when": "2007",
+      "title": "A single city",
+      "text": "A group in Sydney, Australia asked people to turn off their lights for one hour. Many homes and businesses joined in.",
+      "where": "Sydney, Australia"
+     },
+     {
+      "when": "2008",
+      "title": "It spreads",
+      "text": "The next year, many countries joined. Famous towers, bridges and buildings went dark for an hour."
+     },
+     {
+      "when": "Why",
+      "title": "More than an hour",
+      "text": "Turning off lights for an hour saves only a little. The real point is to get people to think about how they use energy every day."
+     },
+     {
+      "when": "At home",
+      "title": "Easy wins",
+      "text": "Switch off lights when you leave a room. Unplug chargers. Close the fridge door quickly. Put on a sweater before turning up the heat."
+     },
+     {
+      "when": "Lights",
+      "title": "Better bulbs",
+      "text": "Modern LED bulbs use roughly three-quarters less energy than old bulbs and last many years. Many homes have switched."
+     }
+    ],
+    "whatif": {
+     "title": "Be an energy detective",
+     "text": "Walk through your home and list five things that use energy. For each, decide: could we use it less, for less time, or in a smarter way? Share your best idea."
+    },
+    "sources": [
+     "Natural Resources Canada, Energy Efficiency",
+     "Earth Hour, history"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "2007",
+      "the year the first Earth Hour was held."
+     ],
+     [
+      "About 75% less",
+      "energy is used by LED bulbs than by old bulbs."
+     ],
+     [
+      "Standby",
+      "power: some devices use energy even when they look turned off."
+     ],
+     [
+      "You",
+      "can make the biggest difference by changing daily habits."
+     ]
+    ]
+   },
+   "video": {
+    "provider": "youtube",
+    "id": "bxf_sCOHgd0",
+    "title": "Energy Saving Tips for Kids | How to Save Energy | What is Phantom Energy?",
+    "channel": "LearningMole",
+    "minutes": 1,
+    "notice": "Listen for ways to use less energy at home. Which could your family start tonight?",
+    "watch_for": [
+     "Count how many energy-saving tips you hear.",
+     "Find out what \u201cphantom energy\u201d means.",
+     "Pick one tip your home does not do yet."
+    ]
+   }
   }
  ],
  "big_picture": {

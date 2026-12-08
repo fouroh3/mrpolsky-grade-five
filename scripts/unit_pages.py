@@ -102,8 +102,9 @@ def build_lesson(b, subj, unit, i, l):
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
     secs = ([('story', 'The story')] if l.get('story') else []) + [('learn', 'Learn It')]
-    if l.get('quick_check'): secs.append(('check', 'Quick check'))
     if l.get('video'): secs.append(('video', 'Video'))
+    if l.get('quick_check'): secs.append(('check', 'Quick check'))
+    if l.get('stories'): secs.append(('stories', 'True stories'))
     if l.get('meet'): secs.append(('meet', 'Meet the people'))
     if l.get('explore'): secs.append(('explore', 'Explore'))
     if l.get('examples'): secs.append(('examples', 'Look closer' if subj['id'] in ('social', 'la') else 'Examples'))
@@ -116,11 +117,13 @@ def build_lesson(b, subj, unit, i, l):
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
-    parts = [extras.big_picture(l, secs, aside=aside), extras.story(l, L), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
+    parts = [extras.big_picture(l, secs, aside=aside), extras.story(l, L), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + extras.true_story(l) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
              + extras.photos(l) + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
-             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>']
     if l.get('video'):
         parts.append(b.video_section(l['video']))
+    parts.append(extras.quick_check(l))  # Video sits directly under Learn It (CONTRIBUTING lesson order); the check follows
+    parts.append(extras.stories(l))
     parts.append(extras.meet(l))
     parts.append(b.ad(frm, 'early'))
     if l.get('explore'):
@@ -167,7 +170,7 @@ def build_lesson(b, subj, unit, i, l):
               else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if l.get("story") else unit)}'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") else unit)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')

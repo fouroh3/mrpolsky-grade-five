@@ -3,7 +3,7 @@
  "subject": "science",
  "title": "Coding & Design",
  "path": "science/coding-design/index.html",
- "symbol": "⌘",
+ "symbol": "\u2318",
  "mark": "teal",
  "accent": "#0f766e",
  "art": "assets/units/coding-design/hero.svg",
@@ -202,7 +202,7 @@
  ],
  "helping": {
   "parents": "Try an unplugged activity: give each other step-by-step instructions to draw a house. Ask: what bug did we find? Dinner-table question: what is something you design every day?",
-  "teachers": "Introduces computational thinking: sequence, loops, debugging and the design process. Classroom idea: have students swap algorithms and debug each other’s."
+  "teachers": "Introduces computational thinking: sequence, loops, debugging and the design process. Classroom idea: have students swap algorithms and debug each other\u2019s."
  },
  "curriculum_note": "Supports computational thinking and design ideas in Grade 5 science.",
  "lessons": [
@@ -224,7 +224,7 @@
     },
     {
      "title": "Computers need exact steps",
-     "body": "A computer cannot guess. “Go to the star” is too vague. “Forward, forward, turn left” is exact."
+     "body": "A computer cannot guess. \u201cGo to the star\u201d is too vague. \u201cForward, forward, turn left\u201d is exact."
     },
     {
      "title": "Order matters",
@@ -300,7 +300,7 @@
     }
    ],
    "misconception": {
-    "claim": "“Computers understand what you mean.”",
+    "claim": "\u201cComputers understand what you mean.\u201d",
     "why": "Computers only do exactly what the code says. That is why clear, exact steps matter."
    },
    "practice": [
@@ -464,7 +464,75 @@
      "title": "Algorithms in your day",
      "text": "Recipes, directions and board game rules are all algorithms. What makes one good is that anyone can follow it and get the same result."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The first computer program",
+    "dek": "Ada Lovelace wrote it for a machine that did not exist yet.",
+    "beats": [
+     {
+      "when": "1815",
+      "title": "A mathematical child",
+      "text": "Ada Lovelace was born in London. Her mother made sure she studied maths and science.",
+      "where": "England"
+     },
+     {
+      "when": "1833",
+      "title": "A strange machine",
+      "text": "She met Charles Babbage, who had designed a huge mechanical calculator. He called it the Analytical Engine."
+     },
+     {
+      "when": "1843",
+      "title": "The notes",
+      "text": "Ada translated an article about it and added her own notes, three times longer than the article. In them she wrote out a step-by-step plan for the machine to calculate a list of numbers."
+     },
+     {
+      "when": "Big idea",
+      "title": "More than numbers",
+      "text": "Ada imagined the machine could one day make music or art, if the steps were written clearly. That is the idea of an algorithm."
+     },
+     {
+      "when": "Later",
+      "title": "It worked",
+      "text": "The Analytical Engine was never built. But in 1991 the Science Museum in London built Babbage\u2019s Difference Engine No. 2 from his own plans, and it worked."
+     }
+    ],
+    "whatif": {
+     "title": "Write an algorithm",
+     "text": "Write exact steps for making a peanut-butter sandwich, so a robot could follow them. A friend reads them out loud, doing exactly what it says. What went wrong?"
+    },
+    "sources": [
+     "Science Museum, London, Ada Lovelace",
+     "Encyclopaedia Britannica, \u201cAda Lovelace\u201d"
+    ],
+    "photo": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Ada_lovelace.jpg",
+     "alt": "Portrait painting of Ada Lovelace.",
+     "caption": "Ada Lovelace, painted by Alfred Edward Chalon.",
+     "credit": "Alfred Edward Chalon",
+     "license": "Public domain",
+     "href": "https://commons.wikimedia.org/wiki/File:Ada_lovelace.jpg"
+    }
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1843",
+      "the year of the first published program."
+     ],
+     [
+      "Al-Khwarizmi",
+      "a mathematician from the 800s. The word algorithm comes from his name."
+     ],
+     [
+      "Algorithm",
+      "a list of steps to solve a problem."
+     ],
+     [
+      "Ada Lovelace Day",
+      "is celebrated each October."
+     ]
+    ]
+   }
   },
   {
    "slug": "loops",
@@ -472,14 +540,14 @@
    "card": "assets/units/coding-design/cards/loops.svg",
    "title": "Loops: Repeat Instead of Retyping",
    "seo_title": "What Is a Loop in Coding? Repeat Blocks for Kids (Grade 5)",
-   "intro": "Why write the same step ten times when you can say “repeat”? Loops make code shorter and smarter.",
+   "intro": "Why write the same step ten times when you can say \u201crepeat\u201d? Loops make code shorter and smarter.",
    "description": "Learn what a loop is and how repeat blocks make code shorter. Interactive robot coding for Grade 5.",
    "teaches": "Use loops to repeat instructions.",
    "learn_heading": "Say it once, do it many times",
    "learn": [
     {
      "title": "A loop repeats steps",
-     "body": "Instead of Forward, Forward, Forward, write “Repeat 3 times: Forward”.",
+     "body": "Instead of Forward, Forward, Forward, write \u201cRepeat 3 times: Forward\u201d.",
      "visual": "<div role=\"group\" aria-label=\"Without and with a loop\" style=\"display:flex;flex-wrap:wrap;gap:1rem\"><div style=\"flex:1 1 200px;border-top:5px solid #be123c;padding:.5rem .1rem\"><b style=\"color:#be123c\">Without</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>Forward</li><li>Forward</li><li>Forward</li></ul></div><div style=\"flex:1 1 200px;border-top:5px solid #0f766e;padding:.5rem .1rem\"><b style=\"color:#0f766e\">With</b><ul style=\"margin:.3rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.4\"><li>Repeat 3 times:</li><li>Forward</li></ul></div></div>"
     },
     {
@@ -546,20 +614,20 @@
     "title": "Robot coding: loops",
     "height": 600,
     "query": "level=2",
-    "description": "Repeat ×3 repeats the block after it."
+    "description": "Repeat \u00d73 repeats the block after it."
    },
    "examples": [
     {
      "title": "Look closer: finding the pattern",
      "steps": [
       "A dance: clap, stomp, clap, stomp, clap, stomp.",
-      "The pattern is “clap, stomp”, three times.",
+      "The pattern is \u201cclap, stomp\u201d, three times.",
       "Loop: repeat 3 times: clap, stomp."
      ]
     }
    ],
    "misconception": {
-    "claim": "“Loops make the code run slower.”",
+    "claim": "\u201cLoops make the code run slower.\u201d",
     "why": "A loop just makes the code shorter to write. The computer does the same steps."
    },
    "practice": [
@@ -579,7 +647,7 @@
      ]
     },
     {
-     "q": "What does “Repeat 4: clap” do?",
+     "q": "What does \u201cRepeat 4: clap\u201d do?",
      "choices": [
       "Clap 4 times",
       "Clap once",
@@ -609,7 +677,7 @@
      ]
     },
     {
-     "q": "A pattern of “A, B, A, B, A, B” can be:",
+     "q": "A pattern of \u201cA, B, A, B, A, B\u201d can be:",
      "choices": [
       "Repeat 3: A, B",
       "Repeat 6: A",
@@ -723,7 +791,66 @@
      "title": "Loops are everywhere",
      "text": "Every game uses a loop that checks, over and over, what you are pressing and updates the screen many times per second."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The loom that read cards",
+    "dek": "Cloth that repeats a pattern thousands of times, with no person to remember it.",
+    "beats": [
+     {
+      "when": "Before",
+      "title": "Slow weaving",
+      "text": "Weaving a pattern with many colours was slow. A helper pulled threads in the right order. One mistake spoiled the cloth.",
+      "where": "France"
+     },
+     {
+      "when": "1804",
+      "title": "Jacquard\u2019s idea",
+      "text": "Joseph Marie Jacquard made a loom controlled by cards with holes. Where there is a hole, a thread is lifted. No hole, no thread."
+     },
+     {
+      "when": "Loop",
+      "title": "Cards tied in a loop",
+      "text": "Cards were laced together in a long chain. For a repeating pattern the chain looped back to the start. The loom followed the same steps again and again."
+     },
+     {
+      "when": "Later",
+      "title": "A woven portrait",
+      "text": "Later, a silk picture of Jacquard himself was woven using thousands of punched cards."
+     },
+     {
+      "when": "Next",
+      "title": "Inspiring computers",
+      "text": "Babbage and Lovelace saw that punch cards could carry instructions for calculating. Early computers used cards for over a century."
+     }
+    ],
+    "whatif": {
+     "title": "Spot the loop",
+     "text": "Write a pattern of steps for drawing a square: forward, turn, forward, turn... Which steps repeat? How would you shorten it with a loop?"
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cJacquard loom\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1804",
+      "the Jacquard loom."
+     ],
+     [
+      "Thousands",
+      "of punched cards wove one silk portrait."
+     ],
+     [
+      "Billions",
+      "of steps per second: how fast a phone repeats loops."
+     ],
+     [
+      "Loop",
+      "saves typing and avoids mistakes."
+     ]
+    ]
+   }
   },
   {
    "slug": "debugging",
@@ -799,7 +926,7 @@
    ],
    "explore": {
     "heading": "Fix the buggy robot",
-    "text": "Open the 🐞 Fix it level. The program has a bug. Tap a wrong block to remove it and run again.",
+    "text": "Open the \ud83d\udc1e Fix it level. The program has a bug. Tap a wrong block to remove it and run again.",
     "type": "interactive",
     "name": "code-blocks",
     "title": "Robot debugging",
@@ -818,7 +945,7 @@
     }
    ],
    "misconception": {
-    "claim": "“If my program has a bug, I am bad at coding.”",
+    "claim": "\u201cIf my program has a bug, I am bad at coding.\u201d",
     "why": "Every coder has bugs. Fixing them is how you learn."
    },
    "practice": [
@@ -914,7 +1041,7 @@
     }
    ],
    "connections": {
-    "real_world": "Software teams test and fix bugs before an app is released. The first computer “bug” was a real moth found in a machine in 1947.",
+    "real_world": "Software teams test and fix bugs before an app is released. The first computer \u201cbug\u201d was a real moth found in a machine in 1947.",
     "think": "Tell about a time something you made did not work. How did you fix it?"
    },
    "activities": [
@@ -980,9 +1107,69 @@
    "dig_deeper": [
     {
      "title": "The first real bug",
-     "text": "In 1947 an engineer found an actual moth stuck in a computer. The term “bug” for a computer problem was already used before then, but this became a famous story."
+     "text": "In 1947 an engineer found an actual moth stuck in a computer. The term \u201cbug\u201d for a computer problem was already used before then, but this became a famous story."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The moth in the machine",
+    "dek": "A real bug in a real computer, and what it taught us about debugging.",
+    "beats": [
+     {
+      "when": "1947",
+      "title": "A giant computer",
+      "text": "At Harvard University, the Mark II computer filled a whole room. Grace Hopper, a U.S. Navy officer and programmer, worked with it.",
+      "where": "Harvard"
+     },
+     {
+      "when": "Sept 9",
+      "title": "Trouble",
+      "text": "The computer was giving wrong results. The team searched and found a moth stuck in one of the electrical switches (relays)."
+     },
+     {
+      "when": "The log",
+      "title": "First actual bug",
+      "text": "They taped the moth into their notebook and wrote: \u201cFirst actual case of bug being found.\u201d People already used \u201cbug\u201d to mean a problem, but the joke stuck."
+     },
+     {
+      "when": "1999",
+      "title": "A costly bug",
+      "text": "A NASA spacecraft, Mars Climate Orbiter, was lost because one team used metric units and another used imperial. Costly, and a lesson in checking."
+     },
+     {
+      "when": "Method",
+      "title": "Debug step by step",
+      "text": "Read the code. Guess where the problem is. Test one thing at a time. Fix it. Test again."
+     }
+    ],
+    "whatif": {
+     "title": "Be a bug hunter",
+     "text": "Look at a robot instruction list that has one mistake. Where is the first step that goes wrong? Fix it and trace the robot again."
+    },
+    "sources": [
+     "Smithsonian National Museum of American History, \u201cGrace Hopper\u2019s moth\u201d",
+     "NASA, Mars Climate Orbiter"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1947",
+      "the moth was found in the Mark II."
+     ],
+     [
+      "30 cm",
+      "the distance light travels in one billionth of a second. Grace Hopper handed out 30 cm pieces of wire to show it."
+     ],
+     [
+      "1999",
+      "Mars Climate Orbiter lost due to a units mix-up."
+     ],
+     [
+      "Bugs",
+      "happen to everyone. Debugging is a skill."
+     ]
+    ]
+   }
   },
   {
    "slug": "design-cycle",
@@ -1076,7 +1263,7 @@
     }
    ],
    "misconception": {
-    "claim": "“A good designer gets it right the first time.”",
+    "claim": "\u201cA good designer gets it right the first time.\u201d",
     "why": "Good designers test, find problems and improve. Changing a design is a strength."
    },
    "practice": [
@@ -1240,7 +1427,66 @@
      "title": "Constraints help",
      "text": "Designers often work with limits, like cost, size or materials. These limits push them to find clever ideas."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "5,127 tries",
+    "dek": "One inventor built thousands of prototypes before one worked well.",
+    "beats": [
+     {
+      "when": "Late 1970s",
+      "title": "A frustrating vacuum",
+      "text": "James Dyson was annoyed. His vacuum cleaner lost suction as the bag clogged with dust. He wanted one that would not.",
+      "where": "England"
+     },
+     {
+      "when": "Idea",
+      "title": "Spin the dust out",
+      "text": "He saw a sawmill that spun dust out of the air using a cone. He made a small copy from cardboard and tape. It worked a little."
+     },
+     {
+      "when": "Test, improve",
+      "title": "Again and again",
+      "text": "He tested, changed one thing, tested again. Over about five years he made 5,127 prototypes."
+     },
+     {
+      "when": "1993",
+      "title": "Ready",
+      "text": "His first cleaner without a bag went on sale in Japan. It sold well."
+     },
+     {
+      "when": "Lesson",
+      "title": "Failing helps",
+      "text": "Every prototype that failed told him something. That is the design cycle: ask, imagine, plan, build, test, improve."
+     }
+    ],
+    "whatif": {
+     "title": "Your challenge",
+     "text": "Design a way to protect a raw egg from a fall. Build version 1, test it, change one thing, test again. How many versions did you make?"
+    },
+    "sources": [
+     "James Dyson Foundation, \u201cThe story of the cyclone vacuum\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "5,127",
+      "prototypes before it worked."
+     ],
+     [
+      "6",
+      "steps in the cycle: ask, imagine, plan, build, test, improve."
+     ],
+     [
+      "Cardboard",
+      "was good enough for prototype 1."
+     ],
+     [
+      "5 years",
+      "of tests, 5,127 prototypes."
+     ]
+    ]
+   }
   }
  ],
  "big_picture": {

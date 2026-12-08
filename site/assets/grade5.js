@@ -399,7 +399,7 @@ if (hasAudio) {
   // Story panels: listen to one part at a time
   $$('.story-panel').forEach(pn => { const t = $('h3', pn); if (t) t.append(readBtn('', () => [pn], 'read-btn-mini')); });
   // Callouts, misconceptions, region snapshots, challenges, video jobs
-  $$('.context-callout, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
+  $$('.context-callout, .story-item, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
     el.classList.add('has-read'); el.prepend(readBtn('', () => [el], 'read-btn-mini read-btn-corner'));
   });
   // Quizzes: read the question and the choices

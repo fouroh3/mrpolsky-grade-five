@@ -329,14 +329,29 @@
           "choices": [
             "A circle",
             "A triangle",
-            "A hexagon"
+            "A rectangle"
           ],
           "answer": 0,
-          "explain": "A polygon has only straight sides.",
+          "explain": "Polygons have only straight sides. A circle is curved.",
           "feedback": [
             "",
-            "A triangle has 3 straight sides.",
-            "A hexagon has 6 straight sides."
+            "A triangle has 3 straight sides and is closed. It is a polygon.",
+            "A rectangle has 4 straight sides. It is a polygon."
+          ]
+        },
+        {
+          "q": "Two lines that never meet, however far they go, are:",
+          "choices": [
+            "Perpendicular",
+            "Intersecting",
+            "Parallel"
+          ],
+          "answer": 2,
+          "explain": "Parallel lines stay the same distance apart forever, like train tracks.",
+          "feedback": [
+            "Perpendicular lines meet at a right angle.",
+            "Intersecting lines cross each other.",
+            ""
           ]
         }
       ],
@@ -518,6 +533,13 @@
           "title": "Line vocabulary",
           "url": "/News/ewExternalFiles/Lesson%202%20-%20Line%20Vocabulary.pdf",
           "desc": "Parallel, perpendicular and more."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Polygons",
+          "url": "https://www.mathsisfun.com/geometry/polygons.html",
+          "desc": "Shapes with straight sides, with pictures of every kind."
         }
       ],
       "challenge": {
@@ -545,7 +567,78 @@
           "title": "Hunt for polygons",
           "text": "Find three polygons at home. Name each one."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "IaoZhhx_I9s",
+        "title": "Polygons",
+        "channel": "Math Antics",
+        "minutes": 7.4,
+        "notice": "Learn what makes a shape a polygon and how polygons get their names from the number of sides.",
+        "watch_for": [
+          "Find the rule that decides if a shape is a polygon.",
+          "Match the name to the number of sides: tri-, quad-, penta-, hexa-.",
+          "Spot the difference between regular and irregular polygons."
+        ],
+        "after": {
+          "q": "A shape has 6 straight sides. What is it called?",
+          "choices": [
+            "A pentagon",
+            "A hexagon",
+            "An octagon"
+          ],
+          "answer": 1,
+          "explain": "Hexa- means six, so a six-sided polygon is a hexagon.",
+          "feedback": [
+            "Penta- means 5. Hexa- means 6.",
+            "",
+            "Octa- means 8, like a stop sign."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "Why do bees build hexagons?",
+        "dek": "For about 1,600 years, people suspected bees were brilliant mathematicians. It took until 1999 to prove it.",
+        "beats": [
+          {
+            "when": "About 300 CE",
+            "title": "A Greek says bees “know” geometry",
+            "text": "The Greek mathematician Pappus noticed that honeycomb cells are all six-sided. He guessed that bees choose hexagons because they hold the most honey for the least wax, with no gaps between cells.",
+            "where": "Alexandria, Egypt"
+          },
+          {
+            "when": "The puzzle",
+            "title": "Which shape wins?",
+            "text": "Only three regular polygons tile a flat surface with no gaps: triangles, squares and hexagons. Of those, hexagons have the shortest total edge for the space they hold. Less wax, more honey."
+          },
+          {
+            "when": "1999",
+            "title": "Proved, at last",
+            "text": "American mathematician Thomas Hales finally proved the “honeycomb conjecture”: no shape of equal cells uses less wall than the hexagon. Bees had it right all along.",
+            "where": "University of Michigan, USA"
+          }
+        ],
+        "sources": [
+          "Encyclopaedia Britannica: honeycomb; Hales, T. C. (2001), “The Honeycomb Conjecture”, Discrete & Computational Geometry"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "6 sides",
+            "on every cell of a honeycomb. Each wall is shared by two cells."
+          ],
+          [
+            "8 sides",
+            "make an octagon, the shape of a stop sign."
+          ],
+          [
+            "5 sides",
+            "make a pentagon. The Pentagon building in the United States is shaped like one."
+          ]
+        ]
+      }
     },
     {
       "slug": "exploring-triangles",
@@ -640,6 +733,36 @@
             "",
             "Equilateral needs all three equal.",
             "Scalene needs none equal."
+          ]
+        },
+        {
+          "q": "Two angles in a triangle are 60° and 70°. What is the third?",
+          "choices": [
+            "130°",
+            "60°",
+            "50°"
+          ],
+          "answer": 2,
+          "explain": "180 − 60 − 70 = 50.",
+          "feedback": [
+            "60 + 70 = 130 is the sum of two angles. The third makes the total 180°.",
+            "60 + 70 + 60 = 190, which is too much.",
+            ""
+          ]
+        },
+        {
+          "q": "A triangle has one 90° angle. It is a:",
+          "choices": [
+            "Right triangle",
+            "Acute triangle",
+            "Obtuse triangle"
+          ],
+          "answer": 0,
+          "explain": "90° is a right angle, so it is a right triangle.",
+          "feedback": [
+            "",
+            "An acute triangle has all three angles less than 90°.",
+            "An obtuse triangle has one angle more than 90°."
           ]
         }
       ],
@@ -814,6 +937,13 @@
           "title": "Exploring triangles",
           "url": "/ewExternalFiles/Exploring%20Triangles.pdf",
           "desc": "Mr. Polsky’s notes and activity."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Triangles",
+          "url": "https://www.mathsisfun.com/triangle.html",
+          "desc": "Every kind of triangle, with clear pictures."
         }
       ],
       "challenge": {
@@ -841,7 +971,81 @@
           "title": "Triangle hunt",
           "text": "Find triangles in your world. Which kind are they?"
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "mLeNaZcy-hE",
+        "title": "Triangles",
+        "channel": "Math Antics",
+        "minutes": 7.7,
+        "notice": "Triangles come in different kinds. Watch how they are sorted by their sides and by their angles.",
+        "watch_for": [
+          "Find the three kinds of triangle sorted by sides.",
+          "Find the three kinds sorted by angles.",
+          "Spot what every triangle’s angles add up to."
+        ],
+        "after": {
+          "q": "A triangle has three equal sides. It is:",
+          "choices": [
+            "Isosceles",
+            "Scalene",
+            "Equilateral"
+          ],
+          "answer": 2,
+          "explain": "Equi- means equal and lateral means sides.",
+          "feedback": [
+            "Isosceles triangles have exactly two equal sides.",
+            "Scalene triangles have no equal sides.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The bridge made of triangles",
+        "dek": "In Lethbridge, Alberta, a railway bridge nearly 100 metres tall has stood for over 110 years. The secret is the triangle.",
+        "beats": [
+          {
+            "when": "1907–1909",
+            "title": "Building across a coulee",
+            "text": "The Canadian Pacific Railway built the Lethbridge Viaduct (also called the High Level Bridge) across the Oldman River valley. Workers built it from steel in about two years.",
+            "where": "Lethbridge, Alberta"
+          },
+          {
+            "when": "The numbers",
+            "title": "1,624 m long, 96 m high",
+            "text": "It is about 1.6 kilometres long and 96 metres high, one of the longest and highest railway bridges of its kind. Trains still cross it today."
+          },
+          {
+            "when": "The secret",
+            "title": "Triangles do not wobble",
+            "text": "Look at the steel frames: rows of triangles. A square can squash into a diamond, but a triangle cannot change shape without bending a side. That is why bridges, cranes, towers and bike frames are made of triangles."
+          }
+        ],
+        "whatif": {
+          "title": "Try it",
+          "text": "Make a square and a triangle with strips and brass fasteners. Push on each. Which one stays rigid?"
+        },
+        "sources": [
+          "The Canadian Encyclopedia: Lethbridge Viaduct; Heritage Canada / City of Lethbridge: High Level Bridge (1,624 m long, 96 m high, completed 1909)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "180°",
+            "is what the three angles of any triangle add up to, big or small."
+          ],
+          [
+            "3 sides",
+            "is the fewest a polygon can have. There is no 2-sided polygon."
+          ],
+          [
+            "4,500 years",
+            "ago, Egyptians built pyramids with triangular faces."
+          ]
+        ]
+      }
     },
     {
       "slug": "angles",
@@ -945,6 +1149,36 @@
             "",
             "60° is acute.",
             "90° is a right angle."
+          ]
+        },
+        {
+          "q": "How many degrees are in a straight line?",
+          "choices": [
+            "90°",
+            "360°",
+            "180°"
+          ],
+          "answer": 2,
+          "explain": "A straight angle is a half turn: 180°.",
+          "feedback": [
+            "90° is a quarter turn, like the corner of a page.",
+            "360° is a full turn.",
+            ""
+          ]
+        },
+        {
+          "q": "A clock’s hands at 3:00 make an angle of:",
+          "choices": [
+            "30°",
+            "180°",
+            "90°"
+          ],
+          "answer": 2,
+          "explain": "At 3:00 the hands make a right angle, 90°.",
+          "feedback": [
+            "30° is the angle between two hour marks, such as 12 and 1.",
+            "180° is a straight line, like at 6:00.",
+            ""
           ]
         }
       ],
@@ -1113,7 +1347,15 @@
         "real_world": "Ramps, roof slopes, skateboard tricks (a 180) and clock hands all use angles. A skateboarder who turns 360° has made a full turn.",
         "think": "What angle do the hands of a clock make at 2:00? Use a protractor or the 30° per hour rule."
       },
-      "activities": [],
+      "activities": [
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Angles",
+          "url": "https://www.mathsisfun.com/angles.html",
+          "desc": "Acute, obtuse, straight and right angles with pictures."
+        }
+      ],
       "challenge": {
         "title": "Angle scavenger hunt",
         "text": "Find 6 angles at home or at school. Estimate each one first, then measure with a protractor. Sort them: acute, right or obtuse."
@@ -1139,7 +1381,77 @@
           "title": "Angles around you",
           "text": "Find a right angle, an acute angle and an obtuse angle in your room."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "DGKwdHMiqCg",
+        "title": "Angle basics",
+        "channel": "Math Antics",
+        "minutes": 7.8,
+        "notice": "Learn what an angle is and how the names acute, right, obtuse and straight describe its size.",
+        "watch_for": [
+          "Find the vertex and the two rays in every angle.",
+          "Sort the angle names by size: smallest to largest.",
+          "Spot where angles appear around you."
+        ],
+        "after": {
+          "q": "An angle is 130°. It is:",
+          "choices": [
+            "Obtuse",
+            "Acute",
+            "Right"
+          ],
+          "answer": 0,
+          "explain": "Between 90° and 180° is obtuse.",
+          "feedback": [
+            "",
+            "Acute angles are less than 90°.",
+            "A right angle is exactly 90°."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "Why does a circle have 360 degrees?",
+        "dek": "Why not 100 or 10? The answer goes back to ancient Babylon.",
+        "beats": [
+          {
+            "when": "About 4,000 years ago",
+            "title": "Babylon counts in 60s",
+            "text": "The Babylonians used a number system based on 60. We still use it for 60 seconds in a minute and 60 minutes in an hour.",
+            "where": "Babylon (now Iraq)"
+          },
+          {
+            "when": "The sky",
+            "title": "A year is about 360 days (nearly)",
+            "text": "Historians think they noticed that the Sun’s path across the sky took about 360 days to go around once. Dividing a circle into 360 parts, one for each day, made sense."
+          },
+          {
+            "when": "Why it stuck",
+            "title": "360 divides almost evenly",
+            "text": "360 can be divided by 2, 3, 4, 5, 6, 8, 9, 10, 12 and many more. That makes angles easy to split. Historians are not certain about the story, but 360 stuck for thousands of years."
+          }
+        ],
+        "sources": [
+          "Encyclopaedia Britannica: degree (angle); historians’ explanations differ, so the “360 days” reason is a likely guess, not a proven fact"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "about 4°",
+            "is how much the Leaning Tower of Pisa tilts today after engineers worked on it. It used to lean more than 5°."
+          ],
+          [
+            "90°",
+            "is the angle at a corner of this page: a right angle."
+          ],
+          [
+            "360°",
+            "is one full turn. If you turn all the way around, you turn 360°."
+          ]
+        ]
+      }
     },
     {
       "slug": "nets-of-3d-objects",
@@ -1221,6 +1533,36 @@
             "",
             "That is the number of vertices.",
             "That is the number of edges."
+          ]
+        },
+        {
+          "q": "Which 3D shape has a net of 4 triangles?",
+          "choices": [
+            "Cube",
+            "Cylinder",
+            "Triangular pyramid (tetrahedron)"
+          ],
+          "answer": 2,
+          "explain": "A tetrahedron has 4 triangular faces.",
+          "feedback": [
+            "A cube’s net has 6 squares.",
+            "A cylinder’s net has 2 circles and 1 rectangle.",
+            ""
+          ]
+        },
+        {
+          "q": "A net has 2 circles and 1 rectangle. It folds into a:",
+          "choices": [
+            "Cylinder",
+            "Cone",
+            "Sphere"
+          ],
+          "answer": 0,
+          "explain": "The rectangle wraps around to make the side, and the circles are the ends.",
+          "feedback": [
+            "",
+            "A cone’s net has 1 circle and a curved sector.",
+            "A sphere has no flat net. It is round everywhere."
           ]
         }
       ],
@@ -1389,7 +1731,15 @@
         "real_world": "Cereal boxes, tents and gift boxes are all made from nets. A pizza box is a net with flaps that folds into a rectangular prism.",
         "think": "Open a cereal box flat. What shapes are the faces? How many?"
       },
-      "activities": [],
+      "activities": [
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Polyhedra",
+          "url": "https://www.mathsisfun.com/geometry/polyhedron.html",
+          "desc": "Faces, edges and corners of 3D shapes."
+        }
+      ],
       "challenge": {
         "title": "Build a box",
         "text": "Draw a net for a box on card. Cut, fold and tape it. Count the faces, edges and vertices."
@@ -1415,7 +1765,81 @@
           "title": "Test a net",
           "text": "Draw a different net for a cube. Cut and fold it to test."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "s7GrS0b3FRw",
+        "title": "Nets of 3D shapes explained",
+        "channel": "Minity Maths",
+        "minutes": 3.2,
+        "notice": "See how a flat shape can fold up into a 3D object.",
+        "watch_for": [
+          "Count the faces in each net before it folds.",
+          "Find which nets fold into a cube.",
+          "Notice the edges that meet when the net folds."
+        ],
+        "after": {
+          "q": "A net folds into a cube. How many square faces does it have?",
+          "choices": [
+            "6",
+            "4",
+            "8"
+          ],
+          "answer": 0,
+          "explain": "A cube has 6 faces, so its net has 6 squares.",
+          "feedback": [
+            "",
+            "A cube has top, bottom and four sides. That is 6.",
+            "A cube has 8 vertices but 6 faces."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The artist who first printed the net",
+        "dek": "In 1525, a famous German artist taught people how to flatten 3D shapes onto paper.",
+        "beats": [
+          {
+            "when": "1525",
+            "title": "Dürer’s book",
+            "text": "Albrecht Dürer, famous for his engravings, published a book about measuring and drawing. In it he printed the first nets of 3D solids: flat shapes that fold up into polyhedrons.",
+            "where": "Nuremberg, Germany"
+          },
+          {
+            "when": "Why a net?",
+            "title": "Craftsmen needed patterns",
+            "text": "A net is a pattern. Sculptors, builders and papermakers could cut it flat from a sheet and fold it up into a 3D shape."
+          },
+          {
+            "when": "Today",
+            "title": "Every box starts as a net",
+            "text": "The cereal box in your kitchen began as a flat cut-out. Factories print it flat, then fold and glue it. Designers choose a net that wastes the least cardboard."
+          }
+        ],
+        "whatif": {
+          "title": "Design it",
+          "text": "Draw a net for a cube with 3 cm sides. Cut it out and fold it. How many different cube nets can you find? (There are 11.)"
+        },
+        "sources": [
+          "Encyclopaedia Britannica: Albrecht Dürer, Underweysung der Messung (1525); there are exactly 11 different nets of a cube"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "11",
+            "different nets fold into a cube. Can you find them all?"
+          ],
+          [
+            "2D → 3D",
+            "is the trick of every flat-pack furniture box and every origami crane."
+          ],
+          [
+            "6 faces",
+            "on a cube, a rectangular prism, and every dice you roll."
+          ]
+        ]
+      }
     },
     {
       "slug": "perimeter",
@@ -1515,6 +1939,36 @@
             "",
             "That is the area, 8 × 3.",
             "You added the length and width once."
+          ]
+        },
+        {
+          "q": "A garden is 8 m long and 3 m wide. How much fence goes all the way round?",
+          "choices": [
+            "24 m",
+            "11 m",
+            "22 m"
+          ],
+          "answer": 2,
+          "explain": "8 + 3 + 8 + 3 = 22 m.",
+          "feedback": [
+            "24 is the area. Fence goes around the edge: 8 + 3 + 8 + 3.",
+            "That is one length plus one width. The fence goes all the way around.",
+            ""
+          ]
+        },
+        {
+          "q": "A square has a perimeter of 24 cm. How long is each side?",
+          "choices": [
+            "12 cm",
+            "8 cm",
+            "6 cm"
+          ],
+          "answer": 2,
+          "explain": "24 ÷ 4 = 6 cm.",
+          "feedback": [
+            "12 × 4 = 48. Try dividing 24 by 4.",
+            "8 × 4 = 32, which is too big.",
+            ""
           ]
         }
       ],
@@ -1689,6 +2143,13 @@
           "title": "Perimeter",
           "url": "/ewExternalFiles/Perimeter.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Area of plane shapes",
+          "url": "https://www.mathsisfun.com/area.html",
+          "desc": "Area and perimeter of many shapes, with pictures."
         }
       ],
       "challenge": {
@@ -1716,7 +2177,78 @@
           "title": "Fence it",
           "text": "A farmer has 20 m of fence. Which rectangle holds the most space?"
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "dlHyZ1Hme1s",
+        "title": "Finding the perimeter",
+        "channel": "Math with Mr. J",
+        "minutes": 6.8,
+        "notice": "Perimeter is the distance all the way around a shape. Watch how the sides are added.",
+        "watch_for": [
+          "Find the sides the teacher adds, and the ones that are already given.",
+          "Notice the unit on the answer.",
+          "See how a rectangle’s perimeter can use a shortcut."
+        ],
+        "after": {
+          "q": "A rectangle is 7 cm long and 3 cm wide. What is its perimeter?",
+          "choices": [
+            "21 cm",
+            "10 cm",
+            "20 cm"
+          ],
+          "answer": 2,
+          "explain": "7 + 3 + 7 + 3 = 20 cm.",
+          "feedback": [
+            "21 is the area (7 × 3). Perimeter adds all four sides.",
+            "You added only one length and one width. Add all four sides: 7 + 3 + 7 + 3.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The longer you measure, the longer the coast gets",
+        "dek": "Canada has the longest coastline of any country. But how long is it? It depends on your ruler.",
+        "beats": [
+          {
+            "when": "243 042 km",
+            "title": "Canada’s coastline",
+            "text": "Natural Resources Canada measures Canada’s coastline, with all its islands and inlets, at about 243,000 km. That is long enough to circle the Earth about six times.",
+            "where": "Canada"
+          },
+          {
+            "when": "The puzzle",
+            "title": "A shorter ruler gives a longer coast",
+            "text": "Imagine measuring a jagged coast with a 100 km ruler, then a 1 km ruler. The small ruler follows every bay and inlet, so the coast gets longer. A 1 cm ruler would make it longer still."
+          },
+          {
+            "when": "The name",
+            "title": "The coastline paradox",
+            "text": "Scientist Lewis Fry Richardson noticed this in the 1950s. Later, Benoit Mandelbrot wrote a famous 1967 paper called “How Long Is the Coast of Britain?”. The idea led to the maths of fractals."
+          }
+        ],
+        "sources": [
+          "Natural Resources Canada: Canada’s coastline (243,042 km)",
+          "Mandelbrot, B. (1967), Science: How Long Is the Coast of Britain?"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "4 sides",
+            "to add for any rectangle: or 2 × (length + width)."
+          ],
+          [
+            "about 6 times",
+            "around the Earth is how long Canada’s coastline is."
+          ],
+          [
+            "40 000 km",
+            "is how far it is around the Earth at the equator. That is a perimeter, too!"
+          ]
+        ]
+      }
     },
     {
       "slug": "area",
@@ -1822,6 +2354,36 @@
             "",
             "That is the perimeter and the wrong unit.",
             "You added instead of multiplying."
+          ]
+        },
+        {
+          "q": "How many square centimetres are in a 5 cm × 5 cm square?",
+          "choices": [
+            "25",
+            "20",
+            "10"
+          ],
+          "answer": 0,
+          "explain": "5 × 5 = 25 square centimetres.",
+          "feedback": [
+            "",
+            "20 is the perimeter. Area is 5 × 5.",
+            "5 + 5 = 10 is not an area."
+          ]
+        },
+        {
+          "q": "A rectangle has an area of 48 m² and a width of 6 m. How long is it?",
+          "choices": [
+            "42 m",
+            "288 m",
+            "8 m"
+          ],
+          "answer": 2,
+          "explain": "48 ÷ 6 = 8 m.",
+          "feedback": [
+            "Do not subtract. Area ÷ width = length.",
+            "48 × 6 = 288 is multiplying. Divide instead.",
+            ""
           ]
         }
       ],
@@ -2000,6 +2562,13 @@
           "title": "Area",
           "url": "/ewExternalFiles/Area.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Area of plane shapes",
+          "url": "https://www.mathsisfun.com/area.html",
+          "desc": "Area formulas for many shapes, with pictures."
         }
       ],
       "challenge": {
@@ -2027,7 +2596,81 @@
           "title": "Same perimeter, different area",
           "text": "Draw two rectangles with perimeter 16. Compare their areas."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "_ejDO6aPPzU",
+        "title": "How to find the area of rectangles and squares",
+        "channel": "Math with Mr. J",
+        "minutes": 7.0,
+        "notice": "Area is how many squares cover a shape. Watch how multiplying length by width counts them for you.",
+        "watch_for": [
+          "See the square units covering a rectangle.",
+          "Find the multiplication shortcut.",
+          "Notice the unit on the answer: square centimetres, square metres."
+        ],
+        "after": {
+          "q": "A rectangle is 9 m by 4 m. What is its area?",
+          "choices": [
+            "36 m²",
+            "26 m²",
+            "13 m²"
+          ],
+          "answer": 0,
+          "explain": "9 × 4 = 36 square metres.",
+          "feedback": [
+            "",
+            "26 is the perimeter (9 + 4 + 9 + 4). Area multiplies.",
+            "You added 9 + 4. Area is 9 × 4."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "A national park bigger than a country",
+        "dek": "Wood Buffalo National Park, in northern Alberta and the Northwest Territories, is huge.",
+        "beats": [
+          {
+            "when": "44 807 km²",
+            "title": "Bigger than Switzerland",
+            "text": "Wood Buffalo is Canada’s largest national park. Its area is about 44,807 square kilometres. Switzerland is about 41,285 square kilometres, so the park is bigger than the whole country of Switzerland.",
+            "where": "Alberta and Northwest Territories"
+          },
+          {
+            "when": "Why it matters",
+            "title": "Home to giants",
+            "text": "It has one of the world’s largest herds of free-roaming wood bison, and it is the natural nesting place of the last wild, migrating whooping cranes. In 1983 UNESCO named it a World Heritage Site."
+          },
+          {
+            "when": "The skill",
+            "title": "Area measures covering",
+            "text": "Area tells you how much space a flat shape covers. A field might be measured in square metres, a park in square kilometres. 1 square kilometre is a square 1 km on each side."
+          }
+        ],
+        "whatif": {
+          "title": "Estimate it",
+          "text": "How many football fields (about 7 000 m² each) would fit in 1 km²? Estimate: 1 000 000 ÷ 7 000."
+        },
+        "sources": [
+          "Parks Canada: Wood Buffalo National Park (44,807 km²); UNESCO World Heritage listing, 1983; Switzerland’s area: Swiss Federal Statistical Office"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1 km²",
+            "is the same as 1 000 000 m²."
+          ],
+          [
+            "9.98 million km²",
+            "is Canada’s total area. It is the second-biggest country on Earth by total area."
+          ],
+          [
+            "2D",
+            "Area is two-dimensional: length times width. Length is 1D, and volume is 3D."
+          ]
+        ]
+      }
     },
     {
       "slug": "volume",
@@ -2130,6 +2773,36 @@
             "",
             "You added.",
             "That is only one layer."
+          ]
+        },
+        {
+          "q": "Which unit measures volume?",
+          "choices": [
+            "square centimetres (cm²)",
+            "centimetres (cm)",
+            "cubic centimetres (cm³)"
+          ],
+          "answer": 2,
+          "explain": "Volume is the space inside a 3D shape, counted in cubes.",
+          "feedback": [
+            "Square units measure area, covering a flat surface.",
+            "Centimetres measure length.",
+            ""
+          ]
+        },
+        {
+          "q": "A cube has sides of 5 cm. What is its volume?",
+          "choices": [
+            "125 cm³",
+            "15 cm³",
+            "25 cm³"
+          ],
+          "answer": 0,
+          "explain": "5 × 5 × 5 = 125 cubic centimetres.",
+          "feedback": [
+            "",
+            "5 + 5 + 5 = 15 is not volume. Multiply 5 × 5 × 5.",
+            "5 × 5 is one layer. There are 5 layers."
           ]
         }
       ],
@@ -2306,6 +2979,13 @@
           "title": "Volume",
           "url": "/ewExternalFiles/Volume.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Volume",
+          "url": "https://www.mathsisfun.com/geometry/volume.html",
+          "desc": "How much space is inside a 3D shape."
         }
       ],
       "challenge": {
@@ -2333,7 +3013,81 @@
           "title": "Build it",
           "text": "Build a box from 24 cubes. How many different boxes can you make?"
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "By7sVb2IhFs",
+        "title": "Volume of rectangular prisms",
+        "channel": "Math with Mr. J",
+        "minutes": 5.8,
+        "notice": "Volume is the number of cubes that fill a box. Watch how layers of cubes make the formula.",
+        "watch_for": [
+          "See one layer of cubes, then count the layers.",
+          "Find the three numbers that are multiplied.",
+          "Notice the unit on the answer: cubic centimetres."
+        ],
+        "after": {
+          "q": "A box is 4 cm long, 3 cm wide and 2 cm tall. What is its volume?",
+          "choices": [
+            "9 cm³",
+            "12 cm³",
+            "24 cm³"
+          ],
+          "answer": 2,
+          "explain": "4 × 3 × 2 = 24 cubic centimetres.",
+          "feedback": [
+            "4 + 3 + 2 = 9. Volume multiplies the three sides.",
+            "4 × 3 = 12 is one layer. Multiply by the 2 layers.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The king’s crown and the overflowing bath",
+        "dek": "A famous story says a bath gave a Greek scientist the answer to a royal puzzle.",
+        "beats": [
+          {
+            "when": "About 250 BCE",
+            "title": "Is the crown pure gold?",
+            "text": "The king of Syracuse had a new crown made. He suspected the goldsmith had mixed in cheaper silver. He asked Archimedes to find out without damaging the crown.",
+            "where": "Syracuse, Sicily"
+          },
+          {
+            "when": "Eureka!",
+            "title": "The water rose",
+            "text": "The story says that Archimedes stepped into a full bath and water spilled over. He realized that the water that spilled out had the same volume as his body. He supposedly ran through the streets shouting “Eureka!” (“I have found it!”)."
+          },
+          {
+            "when": "The method",
+            "title": "Measure by displacement",
+            "text": "Gold is heavier than silver, so a gold crown of the same weight takes up less space. Compare the water a crown moves with the water a lump of pure gold moves. The story is a legend, but the idea is real and we still use it to find volumes of odd-shaped objects."
+          }
+        ],
+        "whatif": {
+          "title": "Try it",
+          "text": "Drop a toy into a measuring cup of water. How much does the water level rise? That rise is the toy’s volume."
+        },
+        "sources": [
+          "Told by the Roman writer Vitruvius more than 100 years later; historians think the details are a legend. The idea (displacement) is real."
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "2 500 m³",
+            "is the volume of an Olympic swimming pool (50 m × 25 m × 2 m), about 2 500 000 litres."
+          ],
+          [
+            "1 000 cm³",
+            "is 1 litre. A 10 cm cube holds exactly one litre."
+          ],
+          [
+            "about 2.6 million m³",
+            "is the volume of the Great Pyramid of Giza."
+          ]
+        ]
+      }
     },
     {
       "slug": "capacity",
@@ -2432,6 +3186,36 @@
             "",
             "That is centi.",
             "Too small."
+          ]
+        },
+        {
+          "q": "Which is the best estimate for the capacity of a juice box?",
+          "choices": [
+            "250 mL",
+            "250 L",
+            "2 mL"
+          ],
+          "answer": 0,
+          "explain": "A juice box holds about 200 to 250 millilitres.",
+          "feedback": [
+            "",
+            "250 L would fill a bathtub.",
+            "2 mL is less than half a teaspoon."
+          ]
+        },
+        {
+          "q": "A jug holds 3.5 L. How many millilitres is that?",
+          "choices": [
+            "350 mL",
+            "35 mL",
+            "3 500 mL"
+          ],
+          "answer": 2,
+          "explain": "3.5 × 1 000 = 3 500 mL.",
+          "feedback": [
+            "Multiply by 1 000 to change litres into millilitres.",
+            "That is far too small. 1 L is 1 000 mL.",
+            ""
           ]
         }
       ],
@@ -2599,7 +3383,15 @@
         "real_world": "Cooks use mL and L for liquids. A sports bottle holds about 750 mL. A swimming pool holds thousands of litres.",
         "think": "Find three containers at home. Which would hold more than 1 L? How could you check?"
       },
-      "activities": [],
+      "activities": [
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Volume",
+          "url": "https://www.mathsisfun.com/geometry/volume.html",
+          "desc": "How much space is inside a 3D shape."
+        }
+      ],
       "challenge": {
         "title": "Water bottle test",
         "text": "Measure the volume of a bottle in cm³ by measuring its sides if it is a box shape, or fill it with a measuring cup. Compare the two answers."
@@ -2625,7 +3417,82 @@
           "title": "Kitchen hunt",
           "text": "Find five containers with capacity written on them. Put them in order."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "tUFRbPtze8A",
+        "title": "Capacity: millilitres and litres",
+        "channel": "Amazesphere Kids",
+        "minutes": 3.9,
+        "notice": "Capacity is how much a container holds. Watch the sizes of a millilitre and a litre.",
+        "watch_for": [
+          "Find things that hold about 1 litre.",
+          "Find things measured in millilitres.",
+          "Note how many millilitres fit in one litre."
+        ],
+        "after": {
+          "q": "How many millilitres are in 2 litres?",
+          "choices": [
+            "200 mL",
+            "20 mL",
+            "2 000 mL"
+          ],
+          "answer": 2,
+          "explain": "1 L = 1 000 mL, so 2 L = 2 000 mL.",
+          "feedback": [
+            "1 L is 1 000 mL, so 2 L is 2 000 mL.",
+            "A litre is much bigger than 10 millilitres.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The airplane that ran out of fuel, and the bad conversion",
+        "dek": "In 1983, a brand new Air Canada jet glided to a landing at a racetrack in Manitoba. A units mix-up put it there.",
+        "beats": [
+          {
+            "when": "July 23, 1983",
+            "title": "Both engines stop",
+            "text": "Air Canada Flight 143, a Boeing 767, was flying from Montreal to Edmonton. Over northern Ontario, both engines stopped at about 12 000 metres. The plane had run out of fuel. There were 61 passengers and 8 crew on board.",
+            "where": "Over Ontario"
+          },
+          {
+            "when": "The mistake",
+            "title": "Pounds, not kilograms",
+            "text": "Fuel is measured by mass. Crews had to convert litres to kilograms, but they used a number for pounds. The plane took less than half the fuel it needed."
+          },
+          {
+            "when": "The landing",
+            "title": "Gliding into Gimli",
+            "text": "Captain Bob Pearson was an experienced glider pilot. First Officer Maurice Quintal knew Gimli from his air force days. Together they glided the jet to the old air force base there, which was being used for a car race that day. Everyone survived. The plane became known as the Gimli Glider.",
+            "where": "Gimli, Manitoba"
+          }
+        ],
+        "whatif": {
+          "title": "The lesson",
+          "text": "When you measure capacity, always write the unit and double-check conversions. 1 L = 1 000 mL. A mistake in units can be a really big mistake."
+        },
+        "sources": [
+          "Transportation Safety Board of Canada and The Canadian Encyclopedia: Gimli Glider"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1 L",
+            "of water has a mass of 1 kg. That connects capacity and mass in the metric system."
+          ],
+          [
+            "5 mL",
+            "is one teaspoon. 15 mL is one tablespoon."
+          ],
+          [
+            "250 mL",
+            "is one cup, in many recipes."
+          ]
+        ]
+      }
     },
     {
       "slug": "transformations",
@@ -2711,6 +3578,36 @@
             "",
             "That is a flip.",
             "That is a turn."
+          ]
+        },
+        {
+          "q": "A shape moves 3 units right and 2 units up without turning. This is a:",
+          "choices": [
+            "Translation",
+            "Reflection",
+            "Rotation"
+          ],
+          "answer": 0,
+          "explain": "Sliding is a translation.",
+          "feedback": [
+            "",
+            "A reflection flips the shape.",
+            "A rotation turns the shape."
+          ]
+        },
+        {
+          "q": "Which letter looks the same after a 180° rotation?",
+          "choices": [
+            "E",
+            "L",
+            "N"
+          ],
+          "answer": 2,
+          "explain": "N has rotational symmetry. It looks the same upside down.",
+          "feedback": [
+            "E turned upside down looks different.",
+            "L turned upside down looks different.",
+            ""
           ]
         }
       ],
@@ -2893,6 +3790,13 @@
           "title": "Transformations notes (2017 copy)",
           "url": "/News/ewExternalFiles/Transformations%20Notes%202017.pdf",
           "desc": "Older copy of the notes."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Transformations",
+          "url": "https://www.mathsisfun.com/geometry/transformations.html",
+          "desc": "Slide, flip and turn, with moving pictures."
         }
       ],
       "challenge": {
@@ -2920,7 +3824,81 @@
           "title": "Make a pattern",
           "text": "Make a pattern by transforming one shape four times."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "YD3HIMUae_4",
+        "title": "Translations, reflections and rotations",
+        "channel": "Math Defined",
+        "minutes": 4.1,
+        "notice": "Watch how a shape can slide, flip and turn without changing its size.",
+        "watch_for": [
+          "Find the move that is a slide, a flip and a turn.",
+          "Check: does the shape change size in any of them?",
+          "Say the direction of each translation."
+        ],
+        "after": {
+          "q": "A shape is flipped over a line. This is a:",
+          "choices": [
+            "Reflection",
+            "Translation",
+            "Rotation"
+          ],
+          "answer": 0,
+          "explain": "A flip over a line is a reflection.",
+          "feedback": [
+            "",
+            "A translation slides the shape without flipping.",
+            "A rotation turns the shape around a point."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The artist who copied a palace",
+        "dek": "M.C. Escher visited a palace in Spain twice, and the patterns changed his art forever.",
+        "beats": [
+          {
+            "when": "1922 and 1936",
+            "title": "Escher at the Alhambra",
+            "text": "Dutch artist M.C. Escher visited the Alhambra, a 14th-century palace in Granada, Spain. Its walls are covered in tiles that repeat with no gaps and no overlaps.",
+            "where": "Granada, Spain"
+          },
+          {
+            "when": "The method",
+            "title": "Slide, flip and turn",
+            "text": "Escher copied the tile patterns for days. Then he began changing the shapes into lizards, birds and fish. Each animal tile can slide (translate), flip (reflect) or turn (rotate) to fit next to its neighbours."
+          },
+          {
+            "when": "The result",
+            "title": "Art made of transformations",
+            "text": "A pattern like this is a tessellation. Escher’s tessellations are famous all over the world. Every one is built from the three moves you are learning."
+          }
+        ],
+        "whatif": {
+          "title": "Make one",
+          "text": "Cut a notch from one side of a square and tape it to the opposite side. Trace the new shape again and again. You just made a tessellation."
+        },
+        "sources": [
+          "Escher Museum, The Hague; Encyclopaedia Britannica: M.C. Escher"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "3 moves",
+            "slide, flip and turn are enough to make any tessellation pattern."
+          ],
+          [
+            "regular hexagons",
+            "tessellate. So do squares and equilateral triangles, but regular pentagons do not."
+          ],
+          [
+            "0 changes",
+            "in size or shape. A slide, a flip or a turn moves a shape but does not stretch it."
+          ]
+        ]
+      }
     }
   ],
   "big_picture": {

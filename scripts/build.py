@@ -267,7 +267,7 @@ def video_section(v, sid='video', kicker='Watch and think'):
             f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
             f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-title">{e(v["title"])}</span></button></div>'
-            f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
+            f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minute{"" if v["minutes"] == 1 else "s"} · '
             f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>{extras.video_after(v)}</section>')
 
 def quiz_section(questions, sid, kicker, heading, intro):
@@ -352,12 +352,35 @@ def region_lab(frm, l):
     return (f'<section id="lab" class="topic-section"><div class="section-kicker">Try it</div><h2>{e(x["heading"])}</h2>'
             f'<p>{e(x["lead"])}</p>{unit_pages.explore_block(sys.modules[__name__], frm, x)}</section>')
 
+def region_look_closer(l):
+    """'Look closer' mystery (clue by clue) and 'Spot the mistake' for a region lesson."""
+    import unit_pages
+    out = ''
+    if l.get('examples'):
+        out += ('<section id="examples" class="topic-section example-section"><div class="section-kicker">Think like a detective</div><h2>Look closer</h2>'
+                f'<p>Reveal one clue at a time. Guess what comes next before you tap.</p>{unit_pages.worked(l["examples"], e, True)}</section>')
+    if l.get('misconception'):
+        m = l['misconception']
+        out += (f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2>'
+                f'<details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>')
+    return out
+
+def region_write(unit, l):
+    wp = l.get('write_prompt')
+    if not wp:
+        return ''
+    wid = f'{unit["id"]}-{l["slug"]}-write'
+    return (f'<section id="write" class="topic-section"><div class="section-kicker">In your own words</div><h2>{e(wp["q"])}</h2>'
+            f'<div class="write-q"><textarea id="{wid}" class="write-box" data-save="answer:{wid}" rows="4" placeholder="Type your answer in full sentences…" aria-label="{e(wp["q"])}"></textarea>'
+            '<span class="write-saved" aria-live="polite"></span>'
+            f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>')
+
 def build_region_lesson(unit, i, l):
     subj = subject_of(unit['subject'])
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map'), ('practice', 'Practice'), ('connections', 'Connections')] \
+    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('stories', 'True stories')] if l.get('stories') else []) + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map')] + ([('examples', 'Look closer')] if l.get('examples') else []) + [('practice', 'Practice'), ('connections', 'Connections')] + ([('write', 'In your words')] if l.get('write_prompt') else []) \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
     import region_visuals
@@ -378,15 +401,17 @@ def build_region_lesson(unit, i, l):
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs, aside=glance)}'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
-            f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
+            f'{extras.quick_check(l)}{video_section(l["video"])}{video_section(l["video2"], 'video2', 'More to watch') if l.get('video2') else ''}{extras.stories(l)}{extras.meet(l)}'
             f'{ad(frm, "early")}'
             f'{region_visit(frm, l)}{region_lab(frm, l)}'
             f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
             f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
+            + region_look_closer(l)
             + quiz_section(l['check'], 'practice', 'Your turn', 'Check what you know', 'Choose an answer. You will see why it is right or what to rethink.')
             + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
             f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
             f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
+            + region_write(unit, l) +
             f'{extras.challenge(l)}{ad(frm, "reading-break")}'
             f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
@@ -394,17 +419,42 @@ def build_region_lesson(unit, i, l):
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
          crumbs=[(c[0], c[1]) for c in crumbs], kind='LearningResource', teaches=l['teaches'])
 
+def region_compare(unit, L):
+    """Hub section: the six regions side by side, from Environment Canada 1991-2020 normals (one city each) plus each lesson's lead story."""
+    import json as _json, pathlib
+    d = _json.loads((pathlib.Path(__file__).resolve().parent.parent / 'review/data/ec-normals-1991-2020.json').read_text())['stations']
+    city = {'cordillera': 'Vancouver', 'interior-plains': 'Regina', 'canadian-shield': 'Sudbury', 'great-lakes': 'Toronto', 'atlantic': 'Halifax', 'arctic': 'Iqaluit'}
+    rows = []
+    for l in unit['lessons']:
+        c = city.get(l['slug'])
+        if not c or c not in d:
+            return ''
+        st = d[c]
+        rows.append((l, c, st['avg'][0], st['avg'][6], round(sum(st['pr']))))
+    top = max(r[4] for r in rows)
+    body = ''
+    for l, c, jan, jul, pr in rows:
+        story = (l.get('stories') or {}).get('items', [{}])[0]
+        body += (f'<tr><th scope="row"><a href="{L(l["path"])}">{e(l["nav_title"])}</a><small>{e(c)}</small></th><td>{jan:+.0f} °C</td><td>{jul:+.0f} °C</td>'
+                 f'<td><span class="cmp-bar" style="--w:{pr / top * 100:.0f}%"><i></i></span><b>{pr:,} mm</b></td>'
+                 f'<td>{e(story.get("title", ""))}</td></tr>')
+    return ('<section id="compare" class="topic-section compare-section"><div class="section-kicker">Compare</div><h2>Six regions, side by side</h2>'
+            '<p>One city stands for each region. Look for patterns: which is wettest? Which has the biggest gap between January and July? Which is the driest?</p>'
+            '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Region</th><th>January</th><th>July</th><th>Rain and snow in a year</th><th>A story to read</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>'
+            '<p class="muted">Average daily temperatures and yearly precipitation (rain and snow melted into water), 1991 to 2020. Source: Environment and Climate Change Canada climate normals.</p></section>')
+
 def build_regions_hub(unit):
     subj = subject_of(unit['subject'])
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('regions', 'The six regions'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
+    secs = [('regions', 'The six regions'), ('compare', 'Compare'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')

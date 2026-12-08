@@ -25,3 +25,11 @@ Count: 35 old files and 7 old pages. 32 files are now linked (all but the three 
 2. A region explorer on a real map plus picture cards for each lesson.
 3. Checks that explain every wrong answer, and read-aloud on every idea.
 4. A slider lab in every lesson (rain shadow, a Prairie year, the ice sheet, the Welland locks, Fundy tides, midnight sun), round 5.
+
+## Round 6 (true stories and deeper investigation)
+Added to every region lesson, with a source link on each fact (Canadian Encyclopedia, Parks Canada, NRCan, NASA, Alberta Energy Heritage and others):
+- **True stories** (new shared component `stories`): 17 stories in all, e.g. Frank Slide, Burgess Shale, Snag −63 °C, the Pincher Creek chinook, Head-Smashed-In, Leduc No. 1, Acasta gneiss, the Sudbury impact, Niagara stopping in 1848, Bay of Fundy tides, the 1929 tsunami, Gander, Erebus and Terror, Alert, Nunavut.
+- **Look closer**: one clue-by-clue mystery per region using Environment Canada 1991-2020 normals (Vancouver, Regina, Sudbury, Toronto, Halifax, Iqaluit).
+- **Spot the mistake** and an **In your own words** writing prompt with a strong-answer check, per lesson.
+- More **If you're curious** extensions and 2 more linked resources per lesson (old Roadblock, chapter and question PDFs are unchanged).
+Not verified in this build environment: no new videos were added (YouTube is blocked here); existing video IDs are unchanged.

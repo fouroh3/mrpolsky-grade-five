@@ -3,7 +3,7 @@
  "subject": "science",
  "title": "Matter & Particles",
  "path": "science/matter/index.html",
- "symbol": "●",
+ "symbol": "\u25cf",
  "mark": "blue",
  "accent": "#4f46e5",
  "art": "assets/units/matter/hero.svg",
@@ -21,7 +21,7 @@
   "nav": "Particle Lab",
   "kicker": "Start here: zoom in",
   "heading": "Particle Lab: heat it, cool it, watch it change",
-  "text": "Everything in this unit comes back to these tiny particles. Slide the heat from cold to hot and watch a solid melt into a liquid and boil into a gas. Then turn on “Show attraction” to see what holds a solid together.",
+  "text": "Everything in this unit comes back to these tiny particles. Slide the heat from cold to hot and watch a solid melt into a liquid and boil into a gas. Then turn on \u201cShow attraction\u201d to see what holds a solid together.",
   "name": "particle-lab",
   "title": "Particle Lab: heat and cool particles to see solids, liquids and gases",
   "height": 600,
@@ -201,7 +201,7 @@
    ]
   },
   {
-   "q": "Salt water is an example of…",
+   "q": "Salt water is an example of\u2026",
    "choices": [
     "a solution",
     "a pure substance",
@@ -412,7 +412,7 @@
     }
    ],
    "misconception": {
-    "claim": "“Particles in a solid don't move at all.”",
+    "claim": "\u201cParticles in a solid don't move at all.\u201d",
     "why": "Particles are always moving, even in a solid. In a solid they can't move around, but they vibrate (jiggle) in place. If you cool something down, its particles slow down, but they never fully stop."
    },
    "guided": {
@@ -626,7 +626,68 @@
      "title": "A dot the size of a full stop",
      "text": "A single full stop on this page holds millions of particles. That is why we need models and diagrams to study them."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The pollen that would not sit still",
+    "dek": "A botanist, a microscope and a puzzle that took almost 80 years to solve.",
+    "beats": [
+     {
+      "when": "About 400 BCE",
+      "title": "A big guess",
+      "text": "A Greek thinker named Democritus wondered what would happen if you kept cutting something in half, again and again. He guessed you would reach a piece too small to cut. He called it \u201catomos\u201d, which means \u201cuncuttable\u201d. He had no microscope. It was just a guess.",
+      "where": "Ancient Greece"
+     },
+     {
+      "when": "1827",
+      "title": "Dancing dust",
+      "text": "Robert Brown, a Scottish plant scientist, put tiny grains of pollen in water and looked through his microscope. The grains jiggled and zig-zagged, again and again. Was pollen alive?",
+      "where": "London"
+     },
+     {
+      "when": "1827",
+      "title": "Dead dust dances too",
+      "text": "Brown tried old, dead pollen. It still jiggled. He tried crushed rock dust. It jiggled too! Whatever was pushing the grains was not life. Nobody could say what it was."
+     },
+     {
+      "when": "1905",
+      "title": "The invisible shoves",
+      "text": "A young scientist named Albert Einstein did the maths. The grains were being bumped from every side by water particles far too small to see. A few more bumps on one side, and the grain jumps the other way."
+     },
+     {
+      "when": "1908",
+      "title": "Proof",
+      "text": "Jean Perrin, a French scientist, measured the jiggling carefully. His numbers matched Einstein\u2019s. Particles were real. Perrin won a Nobel Prize for it in 1926."
+     }
+    ],
+    "whatif": {
+     "title": "Try to picture it",
+     "text": "You are a pollen grain, as big as a beach ball. Imagine thousands of tiny invisible ping-pong balls hitting you from every side, all day. Which way would you wobble? Why does a bigger grain wobble less?"
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cBrownian motion\u201d",
+     "Nobel Prize, Jean Perrin (Physics 1926)"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1827",
+      "the year Robert Brown watched pollen jiggle in water."
+     ],
+     [
+      "Over a billion trillion",
+      "water particles are in one single drop of water."
+     ],
+     [
+      "1905",
+      "Einstein explained the jiggling, with no microscope in sight."
+     ],
+     [
+      "Atomos",
+      "ancient Greek for \u201cuncuttable\u201d. It is where the word atom comes from."
+     ]
+    ]
+   }
   },
   {
    "slug": "solids-liquids-gases",
@@ -658,7 +719,7 @@
     {
      "title": "Changing states",
      "body": "Add heat energy and particles move faster: a solid melts into a liquid, and a liquid boils or evaporates into a gas. Take heat away and particles slow down: a gas condenses into a liquid, and a liquid freezes into a solid.",
-     "visual": "<svg viewBox=\"0 0 620 236\" width=\"620\" role=\"img\" aria-label=\"Changes of state. Adding heat makes a solid melt into a liquid and a liquid evaporate into a gas. Removing heat makes a gas condense into a liquid and a liquid freeze into a solid.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"236\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"40\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#7dd3fc\" fill-opacity=\".25\" stroke=\"#7dd3fc\" stroke-width=\"3\"/><text x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Solid</text><rect x=\"250\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#60a5fa\" fill-opacity=\".25\" stroke=\"#60a5fa\" stroke-width=\"3\"/><text x=\"310\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Liquid</text><rect x=\"460\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#a78bfa\" fill-opacity=\".25\" stroke=\"#a78bfa\" stroke-width=\"3\"/><text x=\"520\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Gas</text><path d=\"M160 70Q205.0 6.0 250 70\" stroke=\"#dc2626\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M250 70L240 62.8L244 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"205.0\" y=\"28.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">melting</text><path d=\"M370 70Q415.0 6.0 460 70\" stroke=\"#dc2626\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M460 70L450 62.8L454 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"415.0\" y=\"28.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">evaporating</text><path d=\"M250 140Q205.0 204.0 160 140\" stroke=\"#2563eb\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M160 140L170 147.2L166 152\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"205.0\" y=\"196.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">freezing</text><path d=\"M460 140Q415.0 204.0 370 140\" stroke=\"#2563eb\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M370 140L380 147.2L376 152\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"415.0\" y=\"196.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">condensing</text><text x=\"310\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">Add heat → particles move faster</text><text x=\"310\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">Remove heat → particles slow down</text></svg>"
+     "visual": "<svg viewBox=\"0 0 620 236\" width=\"620\" role=\"img\" aria-label=\"Changes of state. Adding heat makes a solid melt into a liquid and a liquid evaporate into a gas. Removing heat makes a gas condense into a liquid and a liquid freeze into a solid.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"236\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"40\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#7dd3fc\" fill-opacity=\".25\" stroke=\"#7dd3fc\" stroke-width=\"3\"/><text x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Solid</text><rect x=\"250\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#60a5fa\" fill-opacity=\".25\" stroke=\"#60a5fa\" stroke-width=\"3\"/><text x=\"310\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Liquid</text><rect x=\"460\" y=\"70\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#a78bfa\" fill-opacity=\".25\" stroke=\"#a78bfa\" stroke-width=\"3\"/><text x=\"520\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1f33\">Gas</text><path d=\"M160 70Q205.0 6.0 250 70\" stroke=\"#dc2626\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M250 70L240 62.8L244 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"205.0\" y=\"28.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">melting</text><path d=\"M370 70Q415.0 6.0 460 70\" stroke=\"#dc2626\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M460 70L450 62.8L454 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"415.0\" y=\"28.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">evaporating</text><path d=\"M250 140Q205.0 204.0 160 140\" stroke=\"#2563eb\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M160 140L170 147.2L166 152\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"205.0\" y=\"196.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">freezing</text><path d=\"M460 140Q415.0 204.0 370 140\" stroke=\"#2563eb\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M370 140L380 147.2L376 152\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"415.0\" y=\"196.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">condensing</text><text x=\"310\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">Add heat \u2192 particles move faster</text><text x=\"310\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">Remove heat \u2192 particles slow down</text></svg>"
     }
    ],
    "vocab": [
@@ -718,7 +779,7 @@
     "name": "particle-lab",
     "title": "Particle Lab: heat and cool particles to see solids, liquids and gases",
     "height": 600,
-    "text": "Slide the heat from cold to hot and watch the particles. Turn on “Show attraction” to see which particles are pulling on each other, and “Follow one” to track a single particle. Can you find the moment the solid starts to melt?",
+    "text": "Slide the heat from cold to hot and watch the particles. Turn on \u201cShow attraction\u201d to see which particles are pulling on each other, and \u201cFollow one\u201d to track a single particle. Can you find the moment the solid starts to melt?",
     "description": "This is a real particle simulation. The particles pull on each other when they're close and push apart when they're too close. Nobody tells them to be a solid, liquid or gas: that comes from the heat you give them."
    },
    "examples": [
@@ -742,7 +803,7 @@
     }
    ],
    "misconception": {
-    "claim": "“Steam is the white cloud you see above a boiling kettle.”",
+    "claim": "\u201cSteam is the white cloud you see above a boiling kettle.\u201d",
     "why": "Water vapour is a gas, and you can't see it. Look closely at a kettle: there's a clear gap right at the spout. The white cloud forms a little higher up, where the vapour cools and condenses into tiny drops of liquid water."
    },
    "guided": {
@@ -938,7 +999,67 @@
      "title": "Is toothpaste a solid or a liquid?",
      "text": "Some materials do not fit neatly. Think about slime, toothpaste or sand that pours. Which behaviours of solids and liquids does each one have?"
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The spoon that melted in the tea",
+    "dek": "A metal that turns to liquid in your hand, and the prank that made it famous.",
+    "beats": [
+     {
+      "when": "1875",
+      "title": "A new metal",
+      "text": "A French chemist, Paul-\u00c9mile Lecoq de Boisbaudran, found a new silvery metal. He named it gallium after Gallia, the Latin name for France.",
+      "where": "Paris, France"
+     },
+     {
+      "when": "Hands-on",
+      "title": "A solid that gives up",
+      "text": "Most metals stay solid even on a hot day. Gallium melts at about 30 \u00b0C. Your hand is warmer than that. Hold a lump and the particles start to slide past each other. The solid becomes a shiny puddle."
+     },
+     {
+      "when": "The prank",
+      "title": "The vanishing spoon",
+      "text": "Science teachers love a trick. Make a spoon from gallium and hand it to a friend with a cup of hot tea. When they stir, the spoon melts into the cup. It looks like magic. It is particles gaining energy."
+     },
+     {
+      "when": "Safety first",
+      "title": "Stay a solid scientist",
+      "text": "Gallium is safe to look at, but it stains skin and can ruin other metals. This is a demo for a teacher to run, not something to try alone. You can see the same change safely with ice or chocolate."
+     },
+     {
+      "when": "Today",
+      "title": "Gallium in your pocket",
+      "text": "Parts of phones, LED lights and solar panels use gallium. A metal that changes state so easily turns out to be useful for electronics."
+     }
+    ],
+    "whatif": {
+     "title": "Think about it",
+     "text": "Ice melts at 0 \u00b0C, gallium at about 30 \u00b0C, and iron at over 1,500 \u00b0C. What is different about the particles of each? Draw how you would picture them just before melting."
+    },
+    "sources": [
+     "Royal Society of Chemistry, Gallium",
+     "Encyclopaedia Britannica, \u201cGallium\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "About 30 \u00b0C",
+      "is all it takes to melt gallium. A warm hand does it."
+     ],
+     [
+      "\u221279 \u00b0C",
+      "dry ice is that cold. It goes from solid straight to gas and never turns to liquid."
+     ],
+     [
+      "Mercury",
+      "is the only metal that is a liquid at normal room temperature."
+     ],
+     [
+      "3 states",
+      "are on the pond in winter: ice (solid), water (liquid) and the steam-like vapour above it (gas)."
+     ]
+    ]
+   }
   },
   {
    "slug": "mass-and-volume",
@@ -970,7 +1091,7 @@
     },
     {
      "title": "Volume by displacement",
-     "body": "How do you find the volume of a rock? Read the water level, drop the rock in, and read the new level. The water goes up by exactly the rock's volume, because the rock pushed (displaced) that much water out of the way. New level − old level = volume of the rock."
+     "body": "How do you find the volume of a rock? Read the water level, drop the rock in, and read the new level. The water goes up by exactly the rock's volume, because the rock pushed (displaced) that much water out of the way. New level \u2212 old level = volume of the rock."
     }
    ],
    "vocab": [
@@ -1054,13 +1175,13 @@
       "Pour water into a graduated cylinder. Read the bottom of the meniscus: 30 mL.",
       "Gently tip the cylinder and slide the rock in so it doesn't splash or crack the glass.",
       "Read the new level: 38 mL.",
-      "New level − old level: 38 − 30 = 8.",
-      "The rock's volume is 8 mL. (Scientists also write this as 8 cm³, because 1 mL = 1 cm³.)"
+      "New level \u2212 old level: 38 \u2212 30 = 8.",
+      "The rock's volume is 8 mL. (Scientists also write this as 8 cm\u00b3, because 1 mL = 1 cm\u00b3.)"
      ]
     }
    ],
    "misconception": {
-    "claim": "“Air has no mass because it's invisible.”",
+    "claim": "\u201cAir has no mass because it's invisible.\u201d",
     "why": "Air is matter, so it has mass. A flat soccer ball has less mass than the same ball pumped full of air: you can try it on a kitchen scale or in the Measuring Lab. Air's mass is small for its size, but it's real. A classroom full of air has a mass of about 200 kg!"
    },
    "guided": {
@@ -1093,8 +1214,8 @@
        "9 ml",
        "9ml"
       ],
-      "hint": "New level − old level.",
-      "explain": "33 − 24 = 9, so the dinosaur's volume is 9 mL."
+      "hint": "New level \u2212 old level.",
+      "explain": "33 \u2212 24 = 9, so the dinosaur's volume is 9 mL."
      }
     ]
    },
@@ -1176,7 +1297,7 @@
       "82 mL"
      ],
      "answer": 0,
-     "explain": "42 − 40 = 2. The marble displaced 2 mL of water.",
+     "explain": "42 \u2212 40 = 2. The marble displaced 2 mL of water.",
      "feedback": [
       null,
       "40 mL is the water before the marble. Subtract to find the change.",
@@ -1247,11 +1368,11 @@
       "68 mL"
      ],
      "answer": 0,
-     "explain": "38 − 30 = 8 mL. The water rose by the stone's volume.",
+     "explain": "38 \u2212 30 = 8 mL. The water rose by the stone's volume.",
      "feedback": [
       null,
       "38 mL is the water plus the stone. Subtract the starting 30 mL.",
-      "Subtract, do not add: 38 − 30."
+      "Subtract, do not add: 38 \u2212 30."
      ]
     }
    ],
@@ -1281,7 +1402,68 @@
      "title": "Measuring an odd shape",
      "text": "You can find the volume of a rock by dropping it in water and seeing how much the water level rises. A Greek thinker is said to have used this idea in a bath."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The kilogram that lived under glass",
+    "dek": "For 130 years, the world\u2019s mass was a metal cylinder locked in a vault.",
+    "beats": [
+     {
+      "when": "1790s",
+      "title": "A plan to share measurements",
+      "text": "Before the metric system, every town measured differently. French scientists wanted a system based on nature. They defined the kilogram using water: the mass of one litre of it.",
+      "where": "France"
+     },
+     {
+      "when": "1889",
+      "title": "One true kilogram",
+      "text": "Scientists made a small shiny cylinder of platinum and iridium, the size of a plum. They said it was exactly one kilogram. It was called the International Prototype Kilogram, and nicknamed \u201cLe Grand K\u201d.",
+      "where": "near Paris"
+     },
+     {
+      "when": "A century of care",
+      "title": "Locked up tight",
+      "text": "Le Grand K lived in a vault under three glass bells. It was taken out only a handful of times. Copies were made and sent to countries around the world, including Canada, for comparing."
+     },
+     {
+      "when": "Uh-oh",
+      "title": "Is it changing?",
+      "text": "When scientists weighed the copies against the original, they noticed tiny differences. The kilogram that defined every kilogram might itself be changing, by an amount smaller than a speck of dust."
+     },
+     {
+      "when": "2019",
+      "title": "No more cylinder",
+      "text": "In May 2019 the world agreed on a new definition built on a constant of nature. Now any lab, anywhere, can recreate a kilogram. The old cylinder is still kept as a museum treasure."
+     }
+    ],
+    "whatif": {
+     "title": "Try this",
+     "text": "A litre of water is about one kilogram. Fill a one-litre bottle and lift it. Then lift a litre of cooking oil. Does it feel the same? Same volume, but not the same mass. You will find out why in the next lesson."
+    },
+    "sources": [
+     "Bureau international des poids et mesures (BIPM), \u201cThe kilogram\u201d",
+     "National Research Council Canada, redefinition of the kilogram (2019)"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "1 L",
+      "of water has a mass of about 1 kg. That was the plan from the start."
+     ],
+     [
+      "1889",
+      "the year the metal cylinder became the world\u2019s kilogram."
+     ],
+     [
+      "2019",
+      "the year the kilogram stopped being a lump of metal."
+     ],
+     [
+      "1 cm\u00b3",
+      "of water has a mass of about 1 g, and it takes up exactly 1 mL."
+     ]
+    ]
+   }
   },
   {
    "slug": "density-sink-or-float",
@@ -1295,12 +1477,12 @@
    "learn": [
     {
      "title": "Density compares mass and volume",
-     "body": "Density tells you how much mass is packed into a certain amount of space. If two objects have the same volume, the one with more mass is denser. We say it is “denser” or “less dense.”"
+     "body": "Density tells you how much mass is packed into a certain amount of space. If two objects have the same volume, the one with more mass is denser. We say it is \u201cdenser\u201d or \u201cless dense.\u201d"
     },
     {
      "title": "Compare objects with the same volume",
      "body": "The fair way to compare density is to use objects that are the same size. Imagine four blocks that are all 50 mL. The steel block has a lot more mass than the wood block, so steel is denser. 50 mL of water has a mass of 50 g, so any 50 mL block with less than 50 g floats, and any block with more sinks.",
-     "visual": "<svg viewBox=\"0 0 660 256\" width=\"660\" role=\"img\" aria-label=\"Four blocks with the same volume of 50 millilitres in water. Pine wood, 25 grams, and candle wax, 45 grams, float. Hard plastic, 59 grams, and steel, 395 grams, sink. 50 millilitres of water has a mass of 50 grams.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"256\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"20\" y=\"96\" width=\"620\" height=\"78\" fill=\"#93c5fd\" opacity=\".35\"/><path d=\"M20 96h620\" stroke=\"#3b82f6\" stroke-width=\"2\"/><rect x=\"65\" y=\"68\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#f3cf8f\" stroke=\"#c99a4f\" stroke-width=\"2.5\"/><text x=\"93\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Pine wood</text><text x=\"93\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL · 25 g</text><text x=\"93\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#15803d\">Floats</text><rect x=\"225\" y=\"88\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#fdf6e3\" stroke=\"#d9c9a3\" stroke-width=\"2.5\"/><text x=\"253\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Candle wax</text><text x=\"253\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL · 45 g</text><text x=\"253\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#15803d\">Floats</text><rect x=\"385\" y=\"118\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"413\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Hard plastic</text><text x=\"413\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL · 59 g</text><text x=\"413\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b91c1c\">Sinks</text><rect x=\"545\" y=\"118\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"573\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Steel</text><text x=\"573\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL · 395 g</text><text x=\"573\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b91c1c\">Sinks</text><text x=\"330\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Same volume (50 mL). 50 mL of water has a mass of 50 g.</text></svg>"
+     "visual": "<svg viewBox=\"0 0 660 256\" width=\"660\" role=\"img\" aria-label=\"Four blocks with the same volume of 50 millilitres in water. Pine wood, 25 grams, and candle wax, 45 grams, float. Hard plastic, 59 grams, and steel, 395 grams, sink. 50 millilitres of water has a mass of 50 grams.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"256\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"20\" y=\"96\" width=\"620\" height=\"78\" fill=\"#93c5fd\" opacity=\".35\"/><path d=\"M20 96h620\" stroke=\"#3b82f6\" stroke-width=\"2\"/><rect x=\"65\" y=\"68\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#f3cf8f\" stroke=\"#c99a4f\" stroke-width=\"2.5\"/><text x=\"93\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Pine wood</text><text x=\"93\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL \u00b7 25 g</text><text x=\"93\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#15803d\">Floats</text><rect x=\"225\" y=\"88\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#fdf6e3\" stroke=\"#d9c9a3\" stroke-width=\"2.5\"/><text x=\"253\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Candle wax</text><text x=\"253\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL \u00b7 45 g</text><text x=\"253\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#15803d\">Floats</text><rect x=\"385\" y=\"118\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"413\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Hard plastic</text><text x=\"413\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL \u00b7 59 g</text><text x=\"413\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b91c1c\">Sinks</text><rect x=\"545\" y=\"118\" width=\"56\" height=\"56\" rx=\"5\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"573\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Steel</text><text x=\"573\" y=\"219\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">50 mL \u00b7 395 g</text><text x=\"573\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b91c1c\">Sinks</text><text x=\"330\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f1f33\">Same volume (50 mL). 50 mL of water has a mass of 50 g.</text></svg>"
     },
     {
      "title": "Less dense things float",
@@ -1398,7 +1580,7 @@
     }
    ],
    "misconception": {
-    "claim": "“Heavy things sink and light things float.”",
+    "claim": "\u201cHeavy things sink and light things float.\u201d",
     "why": "A giant ship made of steel floats, and a tiny pebble sinks. What matters is density, not just mass. A ship's hull is shaped to hold lots of air inside, so the whole ship (steel plus air) is less dense than water. You'll explore this more in the Flight and Floating unit."
    },
    "guided": {
@@ -1455,7 +1637,7 @@
      ]
     },
     {
-     "q": "An object will float in water if it is…",
+     "q": "An object will float in water if it is\u2026",
      "choices": [
       "less dense than water",
       "denser than water",
@@ -1595,7 +1777,75 @@
      "title": "Floating in the Dead Sea",
      "text": "The Dead Sea is so salty and dense that people float easily with no effort. Salt water has more mass in the same volume than fresh water."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "The sea you cannot sink in",
+    "dek": "People float in the Dead Sea like bobbers. Density is the reason.",
+    "beats": [
+     {
+      "when": "The place",
+      "title": "Lowest land on Earth",
+      "text": "The Dead Sea lies between Israel and Jordan, more than 400 m below sea level. It is not really a sea. It is a lake with no outlet to the ocean.",
+      "where": "Middle East"
+     },
+     {
+      "when": "The water",
+      "title": "Salt, salt and more salt",
+      "text": "Rivers flow in, but water only leaves by evaporating. The salt stays behind and builds up. The Dead Sea is nearly ten times saltier than the ocean."
+     },
+     {
+      "when": "The float",
+      "title": "Easy to float, hard to dive",
+      "text": "Salty water has more mass packed into every mL, so it is denser than your body. You bob on top. Visitors float on their backs and read a newspaper. Swimming on your front is awkward, and you must keep splashes out of your eyes."
+     },
+     {
+      "when": "The catch",
+      "title": "Where it is not so great",
+      "text": "The salt that holds you up also means almost nothing lives in the water. That is how it got its name."
+     },
+     {
+      "when": "Home test",
+      "title": "Your turn",
+      "text": "Stir salt into a glass of water, then slowly lower an egg in. An egg sinks in plain water. Add enough salt and it floats. You made a mini Dead Sea."
+     }
+    ],
+    "whatif": {
+     "title": "Predict first",
+     "text": "If you added more salt to the glass, would the egg float higher, lower or the same? What is changing about the water? Test it, then explain with the words mass, volume and density."
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cDead Sea\u201d",
+     "USGS Water Science School, \u201cWater density\u201d"
+    ],
+    "photo": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Dead_sea_newspaper.jpg/960px-Dead_sea_newspaper.jpg",
+     "alt": "A person floating on the Dead Sea while reading a newspaper.",
+     "caption": "Floating in the very dense Dead Sea.",
+     "credit": "Pete",
+     "license": "CC BY-SA 3.0",
+     "href": "https://commons.wikimedia.org/wiki/File:Dead_sea_newspaper.jpg"
+    }
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "430 m",
+      "below sea level. The Dead Sea shore is the lowest dry land on Earth."
+     ],
+     [
+      "About 10\u00d7",
+      "saltier than ocean water, so about as dense as a very heavy soup."
+     ],
+     [
+      "1 g/mL",
+      "is the density of fresh water. Anything denser sinks in it; anything less dense floats."
+     ],
+     [
+      "Ice floats",
+      "because frozen water is less dense than liquid water. Lakes freeze from the top, so fish survive below."
+     ]
+    ]
+   }
   },
   {
    "slug": "compressibility",
@@ -1614,7 +1864,7 @@
     {
      "title": "The syringe test",
      "body": "Fill a syringe with air, cover the end with your finger and push the plunger. It moves in! Now try it with water. The plunger hardly moves at all, no matter how hard you push.",
-     "visual": "<svg viewBox=\"0 0 720 240\" width=\"720\" role=\"img\" aria-label=\"Two sealed syringes pushed equally hard. The air squeezes from 60 millilitres to 20 millilitres because its particles move closer together. The water stays at 60 millilitres because its particles are already touching.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"720\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"40\" y=\"22\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Air: 60 mL → 20 mL</text><rect x=\"26\" y=\"48\" width=\"14\" height=\"24\" rx=\"3\" fill=\"#ef4444\"/><rect x=\"40\" y=\"30\" width=\"372\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"95.2\" cy=\"62.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"142.4\" cy=\"58.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"68.5\" cy=\"60.5\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"113.0\" cy=\"71.7\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"59.1\" cy=\"72.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"119.3\" cy=\"41.7\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"148.2\" cy=\"78.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"65.7\" cy=\"40.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"102.8\" cy=\"42.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"58.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"81.5\" cy=\"49.2\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"126.6\" cy=\"56.0\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"32\" width=\"7\" height=\"56\" fill=\"#334155\"/><rect x=\"167\" y=\"55\" width=\"180\" height=\"10\" fill=\"#94a3b8\"/><rect x=\"347\" y=\"24\" width=\"12\" height=\"72\" rx=\"4\" fill=\"#f59e0b\"/><path d=\"M397 60h-28m0 0l9-8m-9 8l9 8\" stroke=\"#ef4444\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"40\" y=\"132\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Water: 60 mL → 60 mL</text><rect x=\"26\" y=\"158\" width=\"14\" height=\"24\" rx=\"3\" fill=\"#ef4444\"/><rect x=\"40\" y=\"140\" width=\"372\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"41\" y=\"141\" width=\"359\" height=\"58\" fill=\"#bfdbfe\"/><circle cx=\"47.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"60.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"73.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"86.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"99.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"112.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"125.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"138.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"151.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"164.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"177.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"190.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"203.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"216.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"229.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"242.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"255.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"268.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"281.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"294.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"307.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"320.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"333.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"346.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"359.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"372.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"385.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"66.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"79.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"92.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"105.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"118.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"131.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"144.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"157.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"170.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"183.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"196.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"209.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"222.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"235.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"248.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"261.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"274.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"287.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"300.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"313.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"326.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"339.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"352.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"365.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"378.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"391.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"47.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"60.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"73.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"86.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"99.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"112.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"125.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"138.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"151.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"164.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"177.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"190.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"203.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"216.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"229.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"242.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"255.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"268.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"281.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"294.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"307.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"320.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"333.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"346.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"359.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"372.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"385.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"66.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"79.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"92.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"105.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"118.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"131.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"144.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"157.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"170.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"183.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"196.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"209.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"222.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"235.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"248.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"261.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"274.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"287.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"300.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"313.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"326.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"339.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"352.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"365.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"378.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"391.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"400\" y=\"142\" width=\"7\" height=\"56\" fill=\"#334155\"/><rect x=\"407\" y=\"165\" width=\"180\" height=\"10\" fill=\"#94a3b8\"/><rect x=\"587\" y=\"134\" width=\"12\" height=\"72\" rx=\"4\" fill=\"#f59e0b\"/><path d=\"M637 170h-28m0 0l9-8m-9 8l9 8\" stroke=\"#ef4444\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>"
+     "visual": "<svg viewBox=\"0 0 720 240\" width=\"720\" role=\"img\" aria-label=\"Two sealed syringes pushed equally hard. The air squeezes from 60 millilitres to 20 millilitres because its particles move closer together. The water stays at 60 millilitres because its particles are already touching.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"720\" height=\"240\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"40\" y=\"22\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Air: 60 mL \u2192 20 mL</text><rect x=\"26\" y=\"48\" width=\"14\" height=\"24\" rx=\"3\" fill=\"#ef4444\"/><rect x=\"40\" y=\"30\" width=\"372\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"95.2\" cy=\"62.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"142.4\" cy=\"58.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"68.5\" cy=\"60.5\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"113.0\" cy=\"71.7\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"59.1\" cy=\"72.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"119.3\" cy=\"41.7\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"148.2\" cy=\"78.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"65.7\" cy=\"40.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"102.8\" cy=\"42.4\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"58.6\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"81.5\" cy=\"49.2\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><circle cx=\"126.6\" cy=\"56.0\" r=\"6\" fill=\"#a5b4fc\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"32\" width=\"7\" height=\"56\" fill=\"#334155\"/><rect x=\"167\" y=\"55\" width=\"180\" height=\"10\" fill=\"#94a3b8\"/><rect x=\"347\" y=\"24\" width=\"12\" height=\"72\" rx=\"4\" fill=\"#f59e0b\"/><path d=\"M397 60h-28m0 0l9-8m-9 8l9 8\" stroke=\"#ef4444\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"40\" y=\"132\" font-size=\"15\" font-weight=\"800\" fill=\"#0f1f33\">Water: 60 mL \u2192 60 mL</text><rect x=\"26\" y=\"158\" width=\"14\" height=\"24\" rx=\"3\" fill=\"#ef4444\"/><rect x=\"40\" y=\"140\" width=\"372\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"41\" y=\"141\" width=\"359\" height=\"58\" fill=\"#bfdbfe\"/><circle cx=\"47.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"60.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"73.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"86.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"99.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"112.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"125.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"138.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"151.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"164.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"177.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"190.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"203.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"216.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"229.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"242.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"255.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"268.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"281.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"294.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"307.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"320.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"333.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"346.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"359.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"372.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"385.0\" cy=\"148.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"66.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"79.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"92.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"105.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"118.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"131.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"144.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"157.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"170.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"183.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"196.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"209.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"222.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"235.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"248.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"261.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"274.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"287.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"300.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"313.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"326.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"339.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"352.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"365.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"378.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"391.0\" cy=\"162.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"47.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"60.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"73.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"86.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"99.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"112.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"125.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"138.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"151.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"164.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"177.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"190.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"203.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"216.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"229.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"242.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"255.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"268.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"281.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"294.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"307.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"320.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"333.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"346.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"359.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"372.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"385.0\" cy=\"177.0\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"53.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"66.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"79.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"92.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"105.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"118.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"131.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"144.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"157.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"170.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"183.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"196.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"209.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"222.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"235.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"248.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"261.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"274.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"287.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"300.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"313.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"326.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"339.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"352.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"365.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"378.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"391.0\" cy=\"191.5\" r=\"6\" fill=\"#7cc4ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"400\" y=\"142\" width=\"7\" height=\"56\" fill=\"#334155\"/><rect x=\"407\" y=\"165\" width=\"180\" height=\"10\" fill=\"#94a3b8\"/><rect x=\"587\" y=\"134\" width=\"12\" height=\"72\" rx=\"4\" fill=\"#f59e0b\"/><path d=\"M637 170h-28m0 0l9-8m-9 8l9 8\" stroke=\"#ef4444\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>"
     },
     {
      "title": "Gases are very compressible",
@@ -1622,7 +1872,7 @@
     },
     {
      "title": "Liquids (and solids) barely compress",
-     "body": "In a liquid, the particles are already close together, almost touching. There is almost no empty space to squeeze out, so the volume stays the same. Solids are the same way. Scientists say liquids are “almost incompressible.”"
+     "body": "In a liquid, the particles are already close together, almost touching. There is almost no empty space to squeeze out, so the volume stays the same. Solids are the same way. Scientists say liquids are \u201calmost incompressible.\u201d"
     },
     {
      "title": "Putting it to work",
@@ -1707,7 +1957,7 @@
     }
    ],
    "misconception": {
-    "claim": "“When you compress air, some of the air disappears.”",
+    "claim": "\u201cWhen you compress air, some of the air disappears.\u201d",
     "why": "No particles disappear. In a sealed syringe, all of the air particles are still there. They're just closer together. When you let go, they spread back out and the plunger slides back. The mass of the air doesn't change, only its volume."
    },
    "guided": {
@@ -1914,7 +2164,67 @@
      "title": "Why scuba tanks work",
      "text": "Divers store a lot of air in a small tank by squeezing it under high pressure. The air particles are pushed much closer together."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "Eleven kilometres down",
+    "dek": "Two men sat in a steel ball under the weight of an ocean. Water barely squished at all.",
+    "beats": [
+     {
+      "when": "Jan 23, 1960",
+      "title": "The deepest dive",
+      "text": "Jacques Piccard and Don Walsh climbed into the bathyscaphe Trieste. Their goal was the bottom of the Challenger Deep in the Pacific Ocean, nearly 11 km down. It is the deepest known place in the ocean.",
+      "where": "Mariana Trench"
+     },
+     {
+      "when": "Going down",
+      "title": "Pressure builds",
+      "text": "Every metre down, the water above weighs more. The crew could hear and feel the ship creak. At the bottom the pressure was more than 1,000 times what you feel at the surface."
+     },
+     {
+      "when": "Crack!",
+      "title": "A window cracks",
+      "text": "On the way down, a loud bang shook the sphere. An outer window pane had cracked. They kept going anyway, and nobody knew whether the steel ball would hold."
+     },
+     {
+      "when": "The bottom",
+      "title": "20 minutes at the deepest place",
+      "text": "They stayed for about 20 minutes, stirring up soft mud. They reported seeing a flat fish, which showed life can exist there. The trip took nearly five hours down and a few more back."
+     },
+     {
+      "when": "Big idea",
+      "title": "Water hardly squishes",
+      "text": "Even at that crushing pressure, the water at the bottom is squeezed by less than 5 percent. Liquid particles are already touching, so there is almost no space left to squeeze."
+     }
+    ],
+    "whatif": {
+     "title": "Compare",
+     "text": "Squeeze the air in a syringe. It goes down easily. Now try with water in the syringe. Why does the same push do so little? Use the particle model to explain."
+    },
+    "sources": [
+     "Encyclopaedia Britannica, \u201cTrieste\u201d",
+     "U.S. Naval History and Heritage Command, \u201cTrieste dive, 1960\u201d"
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "10.9 km",
+      "about how deep Challenger Deep is, deeper than Mount Everest is tall."
+     ],
+     [
+      "1,000\u00d7",
+      "more pressure at the bottom than at the surface."
+     ],
+     [
+      "Under 5%",
+      "is how much water is squeezed at that depth."
+     ],
+     [
+      "20 min",
+      "the crew spent at the bottom, in the dark."
+     ]
+    ]
+   }
   },
   {
    "slug": "mixtures",
@@ -1944,7 +2254,7 @@
     {
      "title": "Acids and bases",
      "body": "Some solutions are acids, like lemon juice and vinegar. They taste sour. Others are bases, like baking soda in water and soap. Scientists measure them on the pH scale from 0 to 14. Below 7 is acidic, 7 is neutral, and above 7 is basic.",
-     "visual": "<svg viewBox=\"0 0 620 170\" width=\"620\" role=\"img\" aria-label=\"The pH scale from 0 to 14. Acids like lemon juice, about 2, and vinegar, about 3, are below 7. Pure water is neutral at 7. Bases like baking soda, about 9, and soapy water, about 12, are above 7.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"170\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"25\" y=\"70\" width=\"38\" height=\"40\" fill=\"#dc2626\"/><text x=\"44\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">0</text><rect x=\"63\" y=\"70\" width=\"38\" height=\"40\" fill=\"#ea580c\"/><text x=\"82\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">1</text><rect x=\"101\" y=\"70\" width=\"38\" height=\"40\" fill=\"#f97316\"/><text x=\"120\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">2</text><rect x=\"139\" y=\"70\" width=\"38\" height=\"40\" fill=\"#f59e0b\"/><text x=\"158\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">3</text><rect x=\"177\" y=\"70\" width=\"38\" height=\"40\" fill=\"#eab308\"/><text x=\"196\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">4</text><rect x=\"215\" y=\"70\" width=\"38\" height=\"40\" fill=\"#facc15\"/><text x=\"234\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">5</text><rect x=\"253\" y=\"70\" width=\"38\" height=\"40\" fill=\"#a3e635\"/><text x=\"272\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">6</text><rect x=\"291\" y=\"70\" width=\"38\" height=\"40\" fill=\"#22c55e\"/><text x=\"310\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">7</text><rect x=\"329\" y=\"70\" width=\"38\" height=\"40\" fill=\"#14b8a6\"/><text x=\"348\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">8</text><rect x=\"367\" y=\"70\" width=\"38\" height=\"40\" fill=\"#06b6d4\"/><text x=\"386\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">9</text><rect x=\"405\" y=\"70\" width=\"38\" height=\"40\" fill=\"#0ea5e9\"/><text x=\"424\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">10</text><rect x=\"443\" y=\"70\" width=\"38\" height=\"40\" fill=\"#3b82f6\"/><text x=\"462\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">11</text><rect x=\"481\" y=\"70\" width=\"38\" height=\"40\" fill=\"#6366f1\"/><text x=\"500\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">12</text><rect x=\"519\" y=\"70\" width=\"38\" height=\"40\" fill=\"#7c3aed\"/><text x=\"538\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">13</text><rect x=\"557\" y=\"70\" width=\"38\" height=\"40\" fill=\"#6d28d9\"/><text x=\"576\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">14</text><path d=\"M120 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"120\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">lemon juice</text><path d=\"M158 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"158\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">vinegar</text><path d=\"M310 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"310\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">pure water</text><path d=\"M386 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"386\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">baking soda</text><path d=\"M500 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"500\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">soapy water</text><text x=\"120\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#dc2626\">← Acids</text><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#15803d\">Neutral</text><text x=\"500\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#6d28d9\">Bases →</text></svg>"
+     "visual": "<svg viewBox=\"0 0 620 170\" width=\"620\" role=\"img\" aria-label=\"The pH scale from 0 to 14. Acids like lemon juice, about 2, and vinegar, about 3, are below 7. Pure water is neutral at 7. Bases like baking soda, about 9, and soapy water, about 12, are above 7.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"170\" rx=\"14\" fill=\"#f1f6fc\"/><rect x=\"25\" y=\"70\" width=\"38\" height=\"40\" fill=\"#dc2626\"/><text x=\"44\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">0</text><rect x=\"63\" y=\"70\" width=\"38\" height=\"40\" fill=\"#ea580c\"/><text x=\"82\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">1</text><rect x=\"101\" y=\"70\" width=\"38\" height=\"40\" fill=\"#f97316\"/><text x=\"120\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">2</text><rect x=\"139\" y=\"70\" width=\"38\" height=\"40\" fill=\"#f59e0b\"/><text x=\"158\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">3</text><rect x=\"177\" y=\"70\" width=\"38\" height=\"40\" fill=\"#eab308\"/><text x=\"196\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">4</text><rect x=\"215\" y=\"70\" width=\"38\" height=\"40\" fill=\"#facc15\"/><text x=\"234\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">5</text><rect x=\"253\" y=\"70\" width=\"38\" height=\"40\" fill=\"#a3e635\"/><text x=\"272\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">6</text><rect x=\"291\" y=\"70\" width=\"38\" height=\"40\" fill=\"#22c55e\"/><text x=\"310\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">7</text><rect x=\"329\" y=\"70\" width=\"38\" height=\"40\" fill=\"#14b8a6\"/><text x=\"348\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">8</text><rect x=\"367\" y=\"70\" width=\"38\" height=\"40\" fill=\"#06b6d4\"/><text x=\"386\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">9</text><rect x=\"405\" y=\"70\" width=\"38\" height=\"40\" fill=\"#0ea5e9\"/><text x=\"424\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">10</text><rect x=\"443\" y=\"70\" width=\"38\" height=\"40\" fill=\"#3b82f6\"/><text x=\"462\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">11</text><rect x=\"481\" y=\"70\" width=\"38\" height=\"40\" fill=\"#6366f1\"/><text x=\"500\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">12</text><rect x=\"519\" y=\"70\" width=\"38\" height=\"40\" fill=\"#7c3aed\"/><text x=\"538\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">13</text><rect x=\"557\" y=\"70\" width=\"38\" height=\"40\" fill=\"#6d28d9\"/><text x=\"576\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">14</text><path d=\"M120 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"120\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">lemon juice</text><path d=\"M158 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"158\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">vinegar</text><path d=\"M310 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"310\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">pure water</text><path d=\"M386 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"386\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">baking soda</text><path d=\"M500 112v18\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"500\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">soapy water</text><text x=\"120\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#dc2626\">\u2190 Acids</text><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#15803d\">Neutral</text><text x=\"500\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#6d28d9\">Bases \u2192</text></svg>"
     }
    ],
    "quick_check": [
@@ -2292,7 +2602,75 @@
      "title": "Getting salt from the sea",
      "text": "People have made salt by letting sea water evaporate for thousands of years. The water leaves as vapour and the salt stays behind."
     }
-   ]
+   ],
+   "true_story": {
+    "title": "Gold in the pan",
+    "dek": "The Klondike Gold Rush was a separating-mixtures story. Gold is very, very dense.",
+    "beats": [
+     {
+      "when": "Aug 1896",
+      "title": "A shiny find",
+      "text": "Two Tagish men, Skookum Jim (Keish) and Tagish Charlie (K\u00e1a Goox), were travelling in the Yukon with George Carmack, near the Klondike River. They found gold in a creek that soon became world famous.",
+      "where": "Yukon"
+     },
+     {
+      "when": "1897\u201398",
+      "title": "The stampede",
+      "text": "When the news reached Seattle and San Francisco in 1897, about 100,000 people set out for the Klondike. Many hauled a tonne of supplies over the Chilkoot Pass. The Mounties made them bring enough food."
+     },
+     {
+      "when": "The trick",
+      "title": "Panning is separating",
+      "text": "Creek gravel is a mixture of sand, gravel, water and a little gold. The miner swirls water in a shallow pan. Gold is nearly 20 times denser than water, so it sinks and stays. Lighter sand washes out."
+     },
+     {
+      "when": "The tool",
+      "title": "Sluice boxes",
+      "text": "Big sluice boxes did the same job faster. Water carried the mixture down a long trough with small ridges. Heavy gold stuck behind the ridges."
+     },
+     {
+      "when": "Today",
+      "title": "Same idea, new tools",
+      "text": "Water treatment plants, recycling centres and kitchens use the same trick: use a property that differs, such as size, density, or magnetism, to pull a mixture apart."
+     }
+    ],
+    "whatif": {
+     "title": "Design a plan",
+     "text": "You have a jar of sand, salt, iron filings and small pebbles. List the steps you would use to separate all four, and which property you use at each step."
+    },
+    "sources": [
+     "The Canadian Encyclopedia, \u201cKlondike Gold Rush\u201d",
+     "Parks Canada, Klondike Gold Rush"
+    ],
+    "photo": {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Man%2C_identified_as_Gorst%2C_with_gold_pan%2C_sluicing_for_gold_near_Dawson_City%2C_Yukon_Territory%2C_ca_1898_%28CURTIS_1826%29.jpeg",
+     "alt": "A man holding a gold pan beside a sluice near Dawson City, Yukon, around 1898.",
+     "caption": "Panning and sluicing for gold near Dawson City, about 1898.",
+     "credit": "Asahel Curtis",
+     "license": "Public domain",
+     "href": "https://commons.wikimedia.org/wiki/File:Man,_identified_as_Gorst,_with_gold_pan,_sluicing_for_gold_near_Dawson_City,_Yukon_Territory,_ca_1898_(CURTIS_1826).jpeg"
+    }
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "About 19\u00d7",
+      "denser than water is gold, so it sinks fast in a pan."
+     ],
+     [
+      "1896",
+      "the year the Klondike gold was found."
+     ],
+     [
+      "1 tonne",
+      "of supplies each person was required to bring over the Chilkoot Pass."
+     ],
+     [
+      "Salt water",
+      "is a solution, a mixture where one thing disappears into another. Boil it off and the salt is left."
+     ]
+    ]
+   }
   }
  ],
  "big_picture": {
