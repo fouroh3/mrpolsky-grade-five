@@ -401,7 +401,7 @@ def build_region_lesson(unit, i, l):
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs, aside=glance)}'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
-            f'{extras.quick_check(l)}{video_section(l["video"])}{extras.stories(l)}{extras.meet(l)}'
+            f'{extras.quick_check(l)}{video_section(l["video"])}{video_section(l["video2"], 'video2', 'More to watch') if l.get('video2') else ''}{extras.stories(l)}{extras.meet(l)}'
             f'{ad(frm, "early")}'
             f'{region_visit(frm, l)}{region_lab(frm, l)}'
             f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
