@@ -597,9 +597,10 @@ def build_home():
     lab0 = LABS[0]
     seen, ph_html = set(), ''
     for ph in photos:
-        if ph['href'].split('/')[2] in seen or len(seen) >= 6:
+        pk = (ph['href'].split('/') + ['', '', ''])[2] or ph['href']
+        if pk in seen or len(seen) >= 6:
             continue
-        seen.add(ph['href'].split('/')[2])
+        seen.add(pk)
         ph_html += (f'<figure class="photo-tile"><a href="{L(ph["href"])}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" width="{ph["w"]}" height="{ph["h"]}" style="object-position:{e(ph.get("pos", "50% 50%"))}">'
                     f'<figcaption><b>{e(ph["lesson"])}</b><span>{e(ph["caption"])}</span></figcaption></a><small>Photo: {e(ph["credit"])} · {e(ph["license"])}</small></figure>')
     data = json.dumps({'stories': [{**st, 'img': L(st['img']), 'href': L(st['href'])} for st in stories],
