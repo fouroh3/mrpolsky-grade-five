@@ -33,7 +33,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 120
     environment: godaddy-production
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +54,11 @@ jobs:
           exit 1
       - name: Dry run plan
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'publish' }}
+        env:
+          G5_FTP_HOST: ${{ secrets.G5_FTP_HOST }}
+          G5_FTP_USER: ${{ secrets.G5_FTP_USER }}
+          G5_FTP_PASS: ${{ secrets.G5_FTP_PASS }}
+          G5_FTP_DIR: ${{ secrets.G5_FTP_DIR }}
         run: python3 scripts/publish_ftps.py
       - name: Publish (live)
         if: ${{ github.event_name == 'push' || (inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5') }}

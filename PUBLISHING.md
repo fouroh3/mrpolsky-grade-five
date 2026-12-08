@@ -2,6 +2,8 @@
 
 **Automatic publishing (from the first launch on):** every merge into `main` builds, checks and publishes to the live site, the same as the Grade 8 site. The pre-publish gate blocks a broken build, and each run backs up what it replaces (artifact `publish-backup-and-log`, kept 90 days). To make it fully hands-off, untick Required reviewers on the `godaddy-production` environment; with it ticked, each run waits for one approval click. To pause auto-publishing, disable the workflow in the Actions tab.
 
+**Only changed files are uploaded.** The server keeps a small `.g5-publish-state.json` (a fingerprint per file); each publish uploads just the files whose fingerprint changed, backs up only those, and a dry run lists them. The very first publish (or if that file is ever deleted) uploads everything once.
+
 The manual steps below still work for dry runs and one-off publishes.
 
 ## The safe path
