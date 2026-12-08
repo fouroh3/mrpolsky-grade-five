@@ -19,6 +19,7 @@ Nothing here runs by itself. The live site only changes when Mr. Polsky approves
 - `scripts/publish_ftps.py`: add-only upload. It backs up every live file it replaces (kept 90 days as the workflow artifact `publish-backup-and-log`), uploads `.htaccess` last, deletes only the 19 private files, and never touches any `ewExternalFiles/` folder.
 
 ## After publishing
+Full checklist (Search Console sitemap, Google removal of private files, Pinterest, home-screen test): see [LAUNCH-EXTRAS.md](LAUNCH-EXTRAS.md).
 1. `python3 tools/old_site/check_file_links.py --live https://gradefive.mrpolsky.com/` (every linked old PDF answers 200).
 2. Spot-check the top old Google addresses redirect correctly (Regions hub, Cordillera, Interior Plains, the Hatchet question PDFs).
 3. File the Google removal request for the private files (student names, class list, consent forms).

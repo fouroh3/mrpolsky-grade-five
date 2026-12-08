@@ -42,6 +42,12 @@ def main():
                 err(f'no AdSense loader: {f}')
             if f != '404.html' and f'<link rel="canonical" href="https://{site["host"]}/' not in t:
                 err(f'canonical missing or wrong host: {f}')
+        if not interactive:
+            for m in re.finditer(r'(?:og:image|twitter:image|pin:media)" content="https://' + re.escape(site['host']) + r'/([^"]+)"', t):
+                if not (DIST / m.group(1)).exists():
+                    err(f'share image missing ({m.group(1)}): {f}')
+            if f != '404.html' and 'og:image:width' not in t:
+                warns.append(f'no page share card (run scripts/social_cards.py), using the logo instead: {f}')
         if 'g5-mode" content="review' in t or 'Ad space preview' in t:
             err(f'review-mode marker or ad placeholder: {f}')
         if 'upload.wikimedia.org' in t:
@@ -69,6 +75,14 @@ def main():
         err('robots.txt blocks crawling')
     if 'Sitemap:' not in rb:
         err('robots.txt has no sitemap')
+    sm = (DIST / 'sitemap.xml').read_text()
+    for loc in re.findall(r'<loc>https://' + re.escape(site['host']) + r'/([^<]*)</loc>', sm):
+        if not (DIST / (loc or 'index.html')).exists():
+            err(f'sitemap lists a page that is not built: {loc}')
+    wm = json.loads((DIST / 'manifest.webmanifest').read_text())
+    for ic in wm['icons']:
+        if not (DIST / ic['src']).exists():
+            err(f'web app icon missing: {ic["src"]}')
     for need in ('ads.txt', '.htaccess', 'sitemap.xml'):
         if need not in man:
             err(f'{need} not in manifest')
@@ -76,6 +90,10 @@ def main():
     if r.returncode:
         err('old-file link check failed:\n' + r.stdout[-600:])
     print(f'{len(man)} files, {len(pages)} html files checked')
+    for w in warns[:20]:
+        print('WARN', w)
+    if len(warns) > 20:
+        print(f'... and {len(warns) - 20} more warnings')
     for e in errs[:60]:
         print('FAIL', e)
     if len(errs) > 60:
