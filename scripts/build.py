@@ -529,18 +529,44 @@ def build_subject(subj):
             f'{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
+def home_data():
+    """Stories, wow facts and real photos gathered from every unit, for the home page."""
+    stories, facts, photos = [], [], []
+    for sj in SITE['subjects']:
+        for u in sj['units']:
+            d = UNITS.get(u['id'])
+            if not d:
+                continue
+            for l in d.get('lessons', []):
+                ts = l.get('true_story')
+                if ts and l.get('card') and ts.get('title') and ts.get('dek'):
+                    stories.append({'t': ts['title'], 'd': ts['dek'], 's': sj['title'], 'sid': sj['id'], 'u': u['title'], 'img': l['card'], 'href': l['path'] + '#true-story', 'lesson': l['title']})
+                wf = l.get('wow_facts')
+                for it in (wf or {}).get('items', []):
+                    if isinstance(it, (list, tuple)) and len(it) == 2 and len(it[0]) <= 14 and len(it[1]) <= 120 and any(c.isdigit() for c in it[0]) and not it[0].endswith('-'):
+                        facts.append({'k': it[0], 'v': it[1], 's': sj['title'], 'sid': sj['id'], 'href': l['path'], 'lesson': l['title']})
+                for ph in l.get('photos', []) or []:
+                    photos.append({**ph, 's': sj['title'], 'sid': sj['id'], 'href': l['path'], 'lesson': l['title']})
+    return stories, facts, photos
+
+LABS = [('moon-phases-lab', 'Moon phases', 'Science', 'Spin the Moon around Earth and see why it changes shape.', 'sun-moon-sky'),
+        ('particle-lab', 'Particle lab', 'Science', 'Heat it, cool it, squeeze it. Watch the particles move.', 'matter'),
+        ('place-value-studio', 'Place value studio', 'Math', 'Build giant numbers from ones, tens and hundreds.', 'place-value'),
+        ('chance-lab', 'Chance lab', 'Math', 'Flip, spin and roll. How lucky can you get?', 'data-probability')]
+
 def build_home():
     frm = 'index.html'
     L = lambda p: link(frm, p)
     h = SITE['home']
+    stories, facts, photos = home_data()
+    nlessons = sum(len(d.get('lessons', [])) for d in UNITS.values())
     def tile(s):
         ready = [u for u in s['units'] if u['id'] in UNITS]
         n = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
         ims = [UNITS[u['id']]['art'] for u in ready if UNITS[u['id']].get('art')]
-        pick = [i for i in ims if any(k in i for k in ())] or ims
-        shots = ''.join(f'<img src="{L(i)}" alt="" loading="lazy" width="640" height="360">' for i in pick[:3])
+        shots = ''.join(f'<img src="{L(i)}" alt="" loading="lazy" width="640" height="360">' for i in ims[:3])
         names = ' · '.join(e(u['title']) for u in ready[:3])
-        return (f'<a class="home-subject home-subject-pic subj-{s["id"]}" href="{L(s["path"])}"><span class="hs-pics n{min(len(pick),3)}" aria-hidden="true">{shots}</span>'
+        return (f'<a class="home-subject home-subject-pic subj-{s["id"]}" href="{L(s["path"])}"><span class="hs-pics n{min(len(ims),3)}" aria-hidden="true">{shots}</span>'
                 f'<span class="hs-body">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{names} and more</small>'
                 f'<em>{len(ready)} {"unit" if len(ready) == 1 else "units"} · {n} lessons <span aria-hidden="true">→</span></em></span></a>')
     tiles = ''.join(tile(s) for s in SITE['subjects'] if any(u['id'] in UNITS for u in s['units']))
@@ -549,19 +575,57 @@ def build_home():
              ('Parents', 'I am helping at home', 'What each unit covers, and a question to ask at the dinner table.', 'grown-ups.html#parents', 'parent'),
              ('Teachers', 'I am teaching a class', 'Lessons you can project, review questions and ideas for class.', 'grown-ups.html#teachers', 'teacher')]
     audience = ''.join(f'<a class="audience-card aud-{k}" href="{L(href)}"><span class="aud-tag">{who}</span><strong>{e(t)}</strong><small>{e(d)}</small><em aria-hidden="true">→</em></a>' for who, t, d, href, k in paths)
-    art = hero_art(frm, ['regions-of-canada', 'ancient-civilizations', 'place-value'])
-    body = (f'<div class="home-landing"><header class="subject-hero home-hero{" has-art" if art else ""}"><div class="hero-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
+    # one story per subject first, so the shelf and the daily story mix subjects
+    by = {}
+    for st in stories:
+        by.setdefault(st['sid'], []).append(st)
+    shelf, i = [], 0
+    while len(shelf) < 8 and any(by.values()):
+        for sid in list(by):
+            if by[sid] and len(shelf) < 8:
+                shelf.append(by[sid].pop(len(by[sid]) // 2 if i % 2 else 0))
+        i += 1
+    first = next((st for st in stories if st['sid'] == 'social'), stories[0] if stories else None)
+    def story_card(st, big=False):
+        return (f'<a class="story-card subj-{st["sid"]}{" big" if big else ""}" href="{L(st["href"])}"><span class="sc-img"><img src="{L(st["img"])}" alt="" loading="{"eager" if big else "lazy"}" width="480" height="220"></span>'
+                f'<span class="sc-body"><small>True story · {e(st["s"])}</small><strong>{e(st["t"])}</strong><span>{e(st["d"])}</span><em>Read the story <span aria-hidden="true">→</span></em></span></a>')
+    shelf_html = ''.join(story_card(st) for st in shelf)
+    fact_cards = ''.join(f'<a class="fact-card subj-{f["sid"]}" href="{L(f["href"])}"><b>{e(f["k"])}</b><span>{e(f["v"])}</span><small>{e(f["lesson"])}</small></a>' for f in facts[:4])
+    lab_tabs = ''.join(f'<button type="button" class="lab-tab{" on" if i == 0 else ""}" data-lab="{L("interactives/" + n + "/index.html")}" data-title="{e(t)}" data-text="{e(tx)}" data-unit="{L(UNITS[un]["path"])}" aria-pressed="{"true" if i == 0 else "false"}">{e(t)}<small>{sj}</small></button>'
+                       for i, (n, t, sj, tx, un) in enumerate(LABS))
+    lab0 = LABS[0]
+    seen, ph_html = set(), ''
+    for ph in photos:
+        if ph['href'].split('/')[2] in seen or len(seen) >= 6:
+            continue
+        seen.add(ph['href'].split('/')[2])
+        ph_html += (f'<figure class="photo-tile"><a href="{L(ph["href"])}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" width="{ph["w"]}" height="{ph["h"]}" style="object-position:{e(ph.get("pos", "50% 50%"))}">'
+                    f'<figcaption><b>{e(ph["lesson"])}</b><span>{e(ph["caption"])}</span></figcaption></a><small>Photo: {e(ph["credit"])} · {e(ph["license"])}</small></figure>')
+    data = json.dumps({'stories': [{**st, 'img': L(st['img']), 'href': L(st['href'])} for st in stories],
+                       'facts': [{**f, 'href': L(f['href'])} for f in facts]}, ensure_ascii=False).replace('</', '<\\/')
+    hero_story = story_card(first, True) if first else ''
+    body = (f'<div class="home-landing"><header class="home-hero2"><div class="hh-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1>'
+            f'<p>True stories, real photos, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
             f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button>'
-            f'<p class="home-quick"><span>Not sure where to start?</span><a href="{L(UNITS["regions-of-canada"]["path"])}">Explore Canada’s regions</a><a href="{L(UNITS["ancient-civilizations"]["path"])}">Travel to ancient cities</a><a href="{L(UNITS["weather-climate"]["path"])}">Run a weather station</a><a href="{L(UNITS["hatchet"]["path"])}">Survive with Brian</a></p></div>{art}</header>'
+            f'<ul class="hh-stats"><li><b>{nlessons}</b> lessons</li><li><b>{len(stories)}</b> true stories</li><li><b>{len(facts)}</b> “wait, really?” facts</li><li><b>{len(photos)}</b> real photos</li></ul>'
+            f'<p class="home-quick"><span>Jump in:</span><a href="{L(UNITS["regions-of-canada"]["path"])}">Canada’s regions</a><a href="{L(UNITS["ancient-civilizations"]["path"])}">Ancient cities</a><a href="{L(UNITS["weather-climate"]["path"])}">Weather</a><a href="{L(UNITS["hatchet"]["path"])}">Hatchet</a></p></div>'
+            f'<div class="hh-story" aria-live="polite"><div class="hh-story-head"><span>Story of the day</span><button type="button" class="hh-shuffle" aria-label="Show another true story">Another story ↻</button></div><div id="hh-story-slot">{hero_story}</div></div></header>'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
-            f'<section class="topic-section"><div class="section-kicker">Four subjects, {sum(len(d.get('lessons', [])) for d in UNITS.values())} lessons</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
+            f'<section class="topic-section home-facts"><div class="section-kicker">Wait, really?</div><h2>Facts that sound made up (but aren’t)</h2><div class="fact-grid" id="fact-grid">{fact_cards}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">True stories</div><h2>Near-misses, mysteries and big ideas</h2><div class="story-shelf">{shelf_html}</div></section>'
+            f'<section class="topic-section home-play"><div class="section-kicker">Try it right now</div><h2>Play with a lab</h2><div class="lab-tabs" role="group" aria-label="Choose a lab">{lab_tabs}</div>'
+            f'<div class="lab-stage"><div class="flagship-frame" style="--frame-h:600px"><iframe id="lab-frame" src="" data-src="{L("interactives/" + lab0[0] + "/index.html")}" title="{e(lab0[1])}" loading="lazy"></iframe></div>'
+            f'<p class="lab-caption"><span id="lab-text">{e(lab0[3])}</span> <a id="lab-unit" href="{L(UNITS[lab0[4]]["path"])}">Open the whole unit →</a></p></div></section>'
+            f'<section class="topic-section home-photos"><div class="section-kicker">Real places, real people</div><h2>See the real thing</h2><div class="photo-mosaic">{ph_html}</div></section>'
             f'<section class="topic-section"><div class="section-kicker">Great places to start</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
             f'<section class="topic-section home-regions"><div class="hr-text"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
             f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region on the map to start.</p>'
             f'<a class="primary hr-link" href="{L(UNITS["regions-of-canada"]["path"])}">Open Regions of Canada <span aria-hidden="true">→</span></a></div><div class="hr-map">{region_map(frm)}</div></section>'
             f'{ad(frm, "home")}'
-            f'<section class="topic-section home-audience" aria-label="Choose your path"><div class="section-kicker">New here?</div><h2>Who is this site for?</h2><div class="audience-row">{audience}</div></section></div>')
-    page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True))
+            f'<section class="topic-section home-audience" aria-label="Choose your path"><div class="section-kicker">New here?</div><h2>Who is this site for?</h2><div class="audience-row">{audience}</div></section>'
+            f'<script type="application/json" id="home-data">{data}</script></div>')
+    page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',))
 
 FEATURED = {'regions-of-canada', 'ancient-civilizations', 'place-value', 'weather-climate', 'hatchet', 'sun-moon-sky'}
 
