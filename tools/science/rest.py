@@ -72,7 +72,7 @@ S['stars-and-constellations'] = (
   'whatif': {'title': 'Make your own', 'text': 'Pick 5 bright stars and join them into your own constellation. What is it? What story does it tell? Which way would it point a sailor?'},
   'sources': ['Polynesian Voyaging Society, Hōkūle‘a', 'Parks Canada, Jasper Dark Sky Preserve']},
  [['400+ years', 'Polaris’ light left the star long ago.'],
-  ['2011', 'Jasper became a Dark Sky Preserve, one of the largest in the world.'],
+  ['2011', 'the year Jasper National Park became a Dark Sky Preserve, a great place to see stars.'],
   ['Stars', 'are suns that are very far away.'],
   ['4,000 km', 'the 1976 star-guided canoe trip.']])
 merge('sun-moon-sky', S)
@@ -145,7 +145,7 @@ Bd['plant-parts'] = (
    B('The look', 'A grove of aspens', 'In Utah, USA, there is a stand of quaking aspen trees called Pando. It looks like a forest of 47,000 trees covering about 43 hectares.', 'Utah, USA'),
    B('The surprise', 'One plant', 'Scientists found that every trunk is genetically identical. They all grew from a single root system. The whole grove is one giant living thing.'),
    B('The roots', 'A hidden network', 'Roots do more than hold the plant up and soak up water. In aspens they also send up new shoots. Even if the trunks above are cut or burned, the roots can start again.'),
-   B('Big', 'Heavy and old', 'Pando may weigh about 6,000 tonnes, one of the heaviest living things. Scientists think it may be thousands of years old.'),
+   B('Big', 'Very old', 'Scientists think Pando is at least thousands of years old, perhaps 9,000 years or more.'),
    B('Alberta', 'Aspens here too', 'Trembling aspen is common in Alberta. Some groves around you can also be clones of one root.')],
   'whatif': {'title': 'Match the jobs', 'text': 'Roots, stem, leaves, flower: give each one’s job. How does water travel from roots to leaves? What happens to the plant if the roots are damaged?'},
   'sources': ['USDA Forest Service, Pando', 'Natural Resources Canada, trembling aspen']},
@@ -159,7 +159,7 @@ Bd['photosynthesis'] = (
   'beats': [
    B('1640s', 'The question', 'Plants grow big. Where does the weight come from? Most people thought plants “ate” soil.', 'Belgium'),
    B('The test', 'A willow in a pot', 'Jan Baptist van Helmont weighed dry soil, put it in a pot, and planted a small willow. He watered it for five years and nothing else.'),
-   B('Result', 'The soil barely changed', 'The willow grew from about 2 kg to about 77 kg. The soil lost only a tiny bit. He thought the tree’s weight came from water. He was partly right.'),
+   B('Result', 'The soil barely changed', 'The willow gained about 74 kg. The soil lost only 57 grams. He thought the tree’s weight came from water. He was partly right.'),
    B('1771', 'Fresh air from mint', 'Joseph Priestley put a mint plant in a closed jar with a candle that had gone out. Days later the candle could burn again. Plants refresh air.'),
    B('1779', 'It needs light', 'Jan Ingenhousz showed plants make this fresh air only in sunlight, and only in the green parts.')],
   'whatif': {'title': 'Put it together', 'text': 'Photosynthesis uses sunlight, water and carbon dioxide to make sugar and oxygen. Where does most of a tree’s weight really come from? (Hint: carbon dioxide in the air.)'},
@@ -287,11 +287,11 @@ I['conclusions'] = (
    B('1668', 'Redi’s jars', 'Francesco Redi, an Italian, put meat in three jars: one open, one covered with gauze, one sealed. Flies laid eggs and maggots appeared on the meat in the open jar, and only on the gauze in the covered one.', 'Italy'),
    B('But', 'Still doubts', 'People said tiny microbes in broth were different. They said air was needed to create life.'),
    B('1860s', 'Pasteur’s swan necks', 'Louis Pasteur boiled broth in flasks with long, curved necks. Air could get in, but dust and microbes got trapped in the bend. The broth stayed clear.'),
-   B('1864', 'The conclusion', 'Pasteur told scientists in Paris that the doctrine of spontaneous generation would never recover from this simple experiment. His evidence was clear, so everyone could check it.')],
+   B('1860s', 'The conclusion', 'The broth stayed clear, and the argument was settled. His evidence was clear, so everyone could check it.')],
   'whatif': {'title': 'Write a conclusion', 'text': 'Use this pattern: “My hypothesis was ___. The data showed ___. This supports or does not support my hypothesis because ___.”'},
   'sources': ['Encyclopaedia Britannica, “Spontaneous generation”', 'Institut Pasteur']},
  [['1668', 'Redi’s jars.'],
-  ['1864', 'Pasteur’s talk in Paris.'],
+  ['Swan neck', 'the curved flask that settled a 200-year argument.'],
   ['Evidence', 'beats opinion.'],
   ['Share', 'results so others can repeat them.']])
 merge('investigations', I)
@@ -305,12 +305,12 @@ Wt['what-is-a-wetland'] = (
    B('The nursery', 'A duck factory', 'These small wetlands are where a large share of North America’s ducks hatch each year. Food and cover are close together.'),
    B('1930s', 'Drought', 'In the Dust Bowl years the prairies dried. Wetlands disappeared, and duck numbers crashed.'),
    B('1938', 'Taking action', 'Hunters, farmers and scientists formed a group, Ducks Unlimited Canada, to save and rebuild wetlands.'),
-   B('Today', 'Still at risk', 'In the farmland of southern and central Alberta, more than half of the original wetlands have been lost. Protecting them protects ducks, frogs and water.')],
+   B('Today', 'Still at risk', 'Across the Prairies, many wetlands have been drained for farms and towns. Protecting the ones that remain protects ducks, frogs and water.')],
   'whatif': {'title': 'Look closer', 'text': 'Name three living things that need a wetland for part of their life. What might happen to them if it dried out?'},
   'sources': ['Ducks Unlimited Canada, history', 'Alberta Environment, Wetlands']},
  [['1938', 'the year Ducks Unlimited Canada began.'],
   ['10,000+', 'years ago glaciers carved the potholes.'],
-  ['A quarter', 'of the world’s wetlands are in Canada.'],
+  ['Potholes', 'are dents left by glaciers about 10,000 years ago.'],
   ['Wetland', 'is a land that is wet part or most of the year.']])
 Wt['food-chains-webs'] = (
  {'title': 'The otters that saved the kelp',
@@ -347,13 +347,13 @@ Wt['wetland-sponges'] = (
   'dek': 'New York City found that protecting nature beat building a giant filter.',
   'beats': [
    B('1990s', 'A big bill coming', 'New York City’s water came from the Catskill mountains, cleaned naturally by forests and wetlands. Rules said they had to build a huge filter plant if the water got dirtier.', 'New York'),
-   B('The choice', 'Build or protect?', 'A treatment plant would be very costly. Instead, the city put money into protecting the land and wetlands that clean the water.'),
+   B('The choice', 'Build or protect?', 'A new filter plant would have cost billions. Instead, the city put money into protecting the land that cleans the water.'),
    B('Result', 'It worked', 'Wetlands soak up rain like a sponge and slow floods. Plants and soil trap dirt and some pollution, like a filter.'),
    B('Alberta', 'Peace-Athabasca Delta', 'In northern Alberta, the Peace-Athabasca Delta is the largest inland freshwater delta in North America. It lies partly inside Wood Buffalo National Park.', 'Alberta'),
    B('Idea', 'Free services', 'Wetlands provide clean water, flood control and habitat. Protecting them is often cheaper than replacing them.')],
   'whatif': {'title': 'Make a model', 'text': 'Pour water onto a tray of bare soil and onto a tray with moss or sponge. Which holds the water? Which stays clean? What does that tell you about wetlands?'},
   'sources': ['Alberta Environment, Wetland values', 'Ramsar Convention, Peace-Athabasca Delta']},
- [['Cheaper', 'protecting a watershed can cost less than building a filter plant.'],
+ [['$10 billion+', 'is what New York has said it saved by protecting its watershed instead of building a filter plant.'],
   ['Sponge', 'wetlands soak up floods.'],
   ['Filter', 'plants and soil trap dirt.'],
   ['Largest', 'national park in Canada: Wood Buffalo, which holds the cranes’ nesting marshes.']])

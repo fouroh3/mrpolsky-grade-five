@@ -240,6 +240,11 @@ def true_story(l):
     out = ('<div class="story" id="true-story"><div class="story-head"><div class="section-kicker">The true story</div>'
            f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>'
            f'<ol class="story-beats">{beats}</ol>')
+    ph = s.get('photo')
+    if ph:
+        cr = f'<small>Photo: {e(ph["credit"])}' + (f' · <a href="{e(ph["href"])}" rel="noopener">{e(ph["license"])}</a>' if ph.get('href') else f' · {e(ph["license"])}') + '</small>'
+        out += (f'<figure class="story-photo"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
+                f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
     if wi:
         out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'
     if s.get('sources'):
