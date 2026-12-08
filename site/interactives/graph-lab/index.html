@@ -43,7 +43,21 @@ input[type=range]{width:100%;accent-color:var(--blue);min-height:30px}
 .bar{transition:y .35s,height .35s,cy .35s}
 .gt{font:800 15px Manrope,sans-serif;fill:var(--ink)}.ax{font:600 12px "DM Sans";fill:var(--muted)}.vl{font:800 13px "DM Sans";fill:var(--ink)}.al{font:700 12px "DM Sans";fill:var(--violet)}
 @media(max-width:760px){.vr{grid-template-columns:54px 1fr 30px;font-size:13.5px}.chk li{padding:6px 10px;font-size:14px}}
-</style></head><body><div class="app"><div class="top"><h1>Graph lab</h1><p class="hint">Build a graph that tells the truth, then say what it shows.</p></div>
+</style><style id="g5-theme">
+/* topic theme: clipboard */
+:root{--bg:#d9dde3;--panel:#fffffb;--ink:#1c2430;--muted:#515d6d;--line:#b6c4d6;--accent:#c0392b;--accent-soft:#fbe4df;--chip:#eef2f7}
+html.dark{--bg:#14171c;--panel:#1f242c;--ink:#eceff4;--muted:#aab4c2;--line:#38414e;--accent:#ff8a78;--accent-soft:#3a2420;--chip:#2a303a;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#c0392b;color:#fff;font-family:"Courier New",ui-monospace,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(90,120,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,170,.10) 1px,transparent 1px);background-size:20px 20px}
+.card,.side>.card,.panel{border-radius:3px;border-left:5px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.08);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,120,170,.12) 23px 24px)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Courier New",ui-monospace,monospace}
+.stage{position:relative}
+.stage::after{content:"DATA SHEET";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#c0392b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Graph lab</h1><p class="hint">Build a graph that tells the truth, then say what it shows.</p></div>
 <div class="tabs"><button class="btn" id="t1" aria-pressed="true">1. Make a graph</button><button class="btn" id="t2" aria-pressed="false">2. What can you say?</button></div>
 <div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Graph"></svg></div>
 <div class="card side" id="side"></div></div></div>

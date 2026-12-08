@@ -71,6 +71,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 }
 @media (max-width:380px){.seg button{font-size:12px}}
 </style>
+<style id="g5-theme">
+/* topic theme: weather */
+:root{--bg:#dfe9f2;--panel:#f6f9fc;--ink:#12283d;--muted:#486178;--line:#9db4c9;--accent:#1d6fb8;--accent-soft:#d7e8f7;--chip:#e8f0f8}
+html.dark{--bg:#0c1520;--panel:#14212f;--ink:#e6eef7;--muted:#a3b6ca;--line:#27415a;--accent:#6fb4f2;--accent-soft:#183552;--chip:#1a2a3b}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(29,111,184,.05) 0 2px,transparent 2px 26px)}
+.card,.side>.card,.panel{border-radius:8px;box-shadow:inset 0 4px 0 #1d6fb8,inset 0 5px 0 #f2b632}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"WEATHER STATION";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#12283d;color:#f2b632;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
 </head>
 <body>
 <div class="app">

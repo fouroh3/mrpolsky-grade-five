@@ -57,6 +57,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 @media (max-width:620px){.hud{top:30px;left:34px;gap:3px}.hud span{font-size:11px;padding:1px 5px}.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,40%) minmax(0,1fr);gap:8px;padding:8px}.side{gap:6px}.card{padding:7px 10px}.hide-sm{display:none}.where{display:none}.status{font-size:14px}p{font-size:13px;margin-top:2px}.col{gap:6px}}
 @media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
 </style>
+<style id="g5-theme">
+/* topic theme: atlas */
+:root{--bg:#ecdfc2;--panel:#f8f0dc;--ink:#3a2812;--muted:#6a5436;--line:#c8b383;--accent:#a8442b;--accent-soft:#f0dcc0;--chip:#f1e5c8}
+html.dark{--bg:#1b150c;--panel:#2a2013;--ink:#f3e6c9;--muted:#c9b48b;--line:#4f3f24;--accent:#e58a63;--accent-soft:#3a2a17;--chip:#33271a}
+html,body{background-color:var(--bg);background-image:radial-gradient(rgba(120,80,30,.08) 1px,transparent 1.5px);background-size:14px 14px}
+.card,.side>.card,.panel{border-radius:4px;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"ENERGY ATLAS";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#a8442b;color:#fff7e6;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
 </head>
 <body>
 <div class="app">

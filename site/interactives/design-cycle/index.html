@@ -40,7 +40,21 @@ h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;ma
 .tod{display:grid;gap:4px}.tod input{width:100%;min-height:36px;accent-color:var(--blue)}
 .pane{display:flex;flex-direction:column;gap:10px}
 .fly{transition:opacity .5s,transform .6s}
-</style></head><body><div class="app"><div class="top"><h1>The design cycle</h1><p class="hint">Problem: our playground has no shade.</p></div>
+</style><style id="g5-theme">
+/* topic theme: blueprint */
+:root{--bg:#0f3a66;--panel:#14477a;--ink:#eaf4ff;--muted:#b6d2f0;--line:#5f93c7;--accent:#ffd23f;--accent-soft:#1d5a96;--chip:#1b5389;--good:#6ee7a0;--bad:#ff9a9a}
+html.dark{--bg:#082644;--panel:#0d3560;--ink:#eaf4ff;--muted:#a9c8ea;--line:#3f7ab5;--accent:#ffd23f;--accent-soft:#134a80;--chip:#124273;--good:#6ee7a0;--bad:#ff9a9a;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#ffd23f;color:#0f3a66;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+.card,.side>.card,.panel{border-radius:2px;border:1px dashed var(--line);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(255,255,255,.18)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.stage{position:relative}
+.stage::after{content:"DESIGN BRIEF";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#ffd23f;color:#0f3a66;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>The design cycle</h1><p class="hint">Problem: our playground has no shade.</p></div>
 <div class="steps" id="st"></div>
 <div class="main"><div class="card stage"><svg id="sc" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A sunny playground, changing as the design cycle moves along"></svg></div><div class="card side pane" id="pane"></div></div></div>
 
