@@ -47,7 +47,8 @@ def main():
         if 'upload.wikimedia.org' in t:
             err(f'photo still hotlinked (run tools/selfhost_photos.py): {f}')
         if not interactive:
-            for m in re.finditer(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', t):
+            markup = re.sub(r'<script\b[^>]*>.*?</script>', '', t, flags=re.S)   # links built by scripts are not static links
+            for m in re.finditer(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', markup):
                 u = m.group(1).replace('&amp;', '&')
                 if re.match(r'(https?:|mailto:|tel:|data:|javascript:|//)', u) or u.startswith('{'):
                     continue

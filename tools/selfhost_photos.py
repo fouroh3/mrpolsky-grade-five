@@ -7,7 +7,7 @@ Credits and the "Wikimedia Commons" licence links stay as they are. Adds the fil
 Exits non-zero if any photo can't be downloaded, so a broken photo never ships.
 Test without internet:  G5_FETCH_STUB=1 python3 tools/selfhost_photos.py   (writes 1-byte placeholders)
 """
-import hashlib, json, os, re, sys, urllib.request
+import hashlib, json, os, re, sys, time, urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -19,8 +19,16 @@ def fetch(url):
     if os.environ.get('G5_FETCH_STUB'):
         return b'0'
     req = urllib.request.Request(url, headers={'User-Agent': 'Grade5SiteBuild/1.0 (self-hosting open-licensed photos; contact via site owner)'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    for attempt in range(4):   # Wikimedia sometimes answers 429/5xx under load: wait and retry
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            time.sleep(0.15)   # be polite to Wikimedia
+            return data
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 def main():
     pages = [f for f in DIST.rglob('*.html')]
