@@ -11,7 +11,7 @@ URL so the same build works on GoDaddy and on a private review site.
 The look matches the Grade 8 site: its stylesheets are copied into
 site/assets/ from fouroh3/mrpolsky-grade-eight (see site/assets/README.md).
 """
-import hashlib, html, json, re, shutil, sys
+import datetime, hashlib, html, json, re, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras
@@ -21,6 +21,7 @@ from posixpath import relpath, dirname
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 PROD = '--production' in sys.argv
+TODAY = datetime.date.today().isoformat()
 LAUNCH = '--launch' in sys.argv   # launch build: review-only hubs (publish:false in site.json) are published too
 SITE = json.loads((ROOT / 'content/site.json').read_text())
 HOST = SITE['host']
@@ -125,6 +126,16 @@ def sitemap_cols(frm):
         cols += f'<div><h3><a href="{L(s["path"])}">{e(s["title"])}</a></h3><ul>{items}</ul></div>'
     return cols
 
+def pin_link(frm):
+    """'Save to Pinterest' for pages with a tall pin image (teachers and parents pin lessons to boards)."""
+    from urllib.parse import quote
+    if not social_img(frm, True) or frm == '404.html':
+        return ''
+    page_url = BASE + ('' if frm == 'index.html' else frm)
+    href = ('https://www.pinterest.com/pin/create/button/?url=' + quote(page_url, safe='') + '&media=' + quote(BASE + 'assets/social/' + social_img(frm, True), safe='')
+            + '&description=' + quote('Free Grade 5 lesson from Mr. Polsky', safe=''))
+    return f'<a class="footer-pin" href="{href}" target="_blank" rel="noopener nofollow">Save to Pinterest</a>'
+
 def footer(frm, active):
     L = lambda p: link(frm, p)
     url = BASE + frm.replace('index.html', '') if frm != 'index.html' else BASE
@@ -137,12 +148,32 @@ def footer(frm, active):
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
             f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li>'
             f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
-            f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span><a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
+            f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
             '<dialog id="search-dialog" class="dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">What are you curious about?</h2>'
             '<button class="icon-button" data-close-dialog aria-label="Close search">✕</button></div><div class="dialog-body">'
             f'<form class="search-form" id="dialog-search" role="search">{icon("search")}<input id="dialog-query" type="search" aria-label="Search all topics" placeholder="Try regions, Arctic, place value…" autocomplete="off"><button class="primary">Search</button></form>'
             f'<div class="results" id="search-results" aria-live="polite"><p class="muted">Search lessons and units.</p></div>{quick}</div></dialog>')
+
+def slug_of(path):
+    return re.sub(r'[^a-z0-9]+', '-', path.lower().replace('.html', '')).strip('-') or 'home'
+
+def social_img(path, pin=False):
+    """Name of the share card for this page (made by scripts/social_cards.py), or '' if there isn't one."""
+    n = slug_of(path) + ('-pin' if pin else '') + '.png'
+    return n if (ROOT / 'site/assets/social' / n).exists() else ''
+
+def social_meta(path, title):
+    """Open Graph + Twitter large card using the page's own 1200x630 card; Pinterest gets the tall 2:3 pin through pin:media."""
+    img, pin = social_img(path), social_img(path, True)
+    if not img:
+        return (f'<meta property="og:image" content="{BASE}assets/icons/icon-512.png"><meta name="twitter:card" content="summary">'), ''
+    out = (f'<meta property="og:image" content="{BASE}assets/social/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+           f'<meta property="og:image:alt" content="{e(title)}: free Grade 5 lesson"><meta name="twitter:card" content="summary_large_image">'
+           f'<meta name="twitter:image" content="{BASE}assets/social/{img}">')
+    if pin:
+        out += f'<meta name="pin:media" content="{BASE}assets/social/{pin}"><meta name="pinterest-rich-pin" content="true">'
+    return out, pin
 
 def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=()):
     """Write one complete HTML page."""
@@ -159,6 +190,13 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     if crumbs:
         ld['@graph'].append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + p} for i, (n, p) in enumerate([('Home', ''), *crumbs])]})
+    social, pin = social_meta(path, title)
+    if social_img(path):
+        ld['@graph'][1]['image'] = BASE + 'assets/social/' + social_img(path)
+    ld['@graph'][0]['publisher'] = {'@type': 'Person', 'name': 'Mr. Polsky'}
+    ld['@graph'][1].update({'isAccessibleForFree': True, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'}})
+    if kind == 'LearningResource':
+        ld['@graph'][1].update({'learningResourceType': 'lesson', 'interactivityType': 'mixed', 'typicalAgeRange': '10-11'})
     v = asset_version
     analytics = ''
     if PROD:
@@ -173,8 +211,8 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">'
            f'<meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(description)}">'
            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Mr. Polsky"><meta property="og:locale" content="en_CA">'
-           f'<meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{BASE}assets/icons/icon-512.png">'
-           f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(description)}">'
+           f'<meta property="og:url" content="{e(canonical)}">{social}'
+           f'<meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(description)}">'
            f'<meta name="site-root" content="{root}">'
            + ('' if PROD else '<meta name="g5-mode" content="review">') +
            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
@@ -782,7 +820,7 @@ def build_404():
 
 def write_support_files():
     pub = [p for p in PAGES if p['publish']]
-    urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc></url>' for p in pub if p.get('index', True))
+    urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc><lastmod>{TODAY}</lastmod></url>' for p in pub if p.get('index', True))
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n' if PROD else 'User-agent: *\nDisallow: /\n')
     # Search index: each lesson and unit knows its subject, unit, kind and vocabulary so results can be grouped and found by word-wall terms.
@@ -806,6 +844,9 @@ def write_support_files():
         idx.append({'path': p['path'], 'title': p['title'], 'description': p['description'], **m})
     (DIST / 'search-index.json').write_text(json.dumps(idx, ensure_ascii=False))
     (DIST / 'manifest.webmanifest').write_text(json.dumps({
+        'id': './', 'lang': 'en-CA', 'scope': './', 'categories': ['education', 'kids'],
+        'description': 'Free Grade 5 lessons, videos, games and practice for Math, Social Studies, Science and Language Arts.',
+        'shortcuts': [{'name': s['title'], 'url': s['path']} for s in SITE['subjects'] if s['units']],
         'name': 'Mr. Polsky Grade 5', 'short_name': 'Grade 5', 'start_url': './', 'display': 'standalone',
         'background_color': '#f4f7fb', 'theme_color': '#102640',
         'icons': [{'src': f'assets/icons/icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)]
