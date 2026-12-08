@@ -1317,3 +1317,10 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .worked-card .worked-actions{margin-top:1rem}
 .unit-system .guided-step input.g-sized,.guided-step input.g-sized,.integer-pathway .guided-step input.g-sized{flex:0 1 var(--w,16ch);width:var(--w,16ch);max-width:100%;font-size:1.05rem}
 .guided-step>div{align-items:center}
+
+/* Layout pass 2: true-story beats use the column; "Did you know" cards stay an even grid */
+.story .beat-body p{max-width:84ch;font-size:1.04rem;line-height:1.65}
+.story .beat-body h3{font-size:1.3rem}
+.wow-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));align-items:stretch}
+.wow-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.wow-grid:has(>:nth-child(4):last-child){grid-template-columns:1fr}}
