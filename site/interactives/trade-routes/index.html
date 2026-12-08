@@ -60,7 +60,8 @@ html.dark .mapwrap::after{box-shadow:inset 0 0 70px rgba(0,0,0,.45)}
 .lakes{fill:var(--sea);stroke:var(--land-edge)}
 .rivers path{fill:none;stroke:var(--river);stroke-linecap:round;stroke-linejoin:round}
 .grat{stroke:var(--grat);fill:none}
-.outside{fill:var(--outside)}
+.outside{fill:var(--outside);opacity:.3}
+.worldctx{stroke-width:.6px;vector-effect:non-scaling-stroke}
 .rlab{font-family:Georgia,"Times New Roman",serif;font-style:italic;text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-opacity:.6;stroke-linejoin:round}
 .rlab.sea{fill:var(--lab-sea);stroke:none;letter-spacing:.12em}
 .rlab.land{fill:var(--lab-land);font-style:normal;font-family:Manrope,"DM Sans",sans-serif;font-weight:700;letter-spacing:.2em;opacity:.75}
@@ -299,6 +300,7 @@ html.ideas #marker{opacity:.15}
         <title id="mapTitle">Map of the trade route</title>
         <defs><path id="landPath" d=""/></defs>
         <rect class="sea" x="-3000" y="-3000" width="7200" height="6500"/>
+        <path class="land worldctx" id="worldctx" d="" transform="translate(-1280 -280) scale(2.6666667)"/>
         <g id="grat"></g>
         <use href="#landPath" class="coast" id="coastUse"/>
         <use href="#landPath" class="land" id="landUse"/>
@@ -675,6 +677,7 @@ function refit(dur){flyTo(fitBox(routeBox(),46),dur);}
 function drawStatic(data){
   var a=data.ancient;
   $('landPath').setAttribute('d',a.land);
+  if(data.world&&data.world.land)$('worldctx').setAttribute('d',data.world.land);
   $('lakes').setAttribute('d',a.lakes||'');
   var rv=$('rivers');
   Object.keys(a.rivers).forEach(function(k){var p=el('path',{d:a.rivers[k]},rv);reg(p,'stroke-width',k==='Nile'||k==='Yangtze'||k==='Yellow River'?1.7:1.4);});
