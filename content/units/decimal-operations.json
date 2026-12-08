@@ -277,6 +277,36 @@
             "4.05 has 0 tenths and 5 hundredths. It is smaller.",
             "45.0 is ten times bigger."
           ]
+        },
+        {
+          "q": "What is 6 − 2.47?",
+          "choices": [
+            "4.47",
+            "3.47",
+            "3.53"
+          ],
+          "answer": 2,
+          "explain": "6.00 − 2.47 = 3.53. Check: 3.53 + 2.47 = 6.",
+          "feedback": [
+            "Write 6 as 6.00 and line up the decimal points. You cannot subtract 2 from 6 only.",
+            "Regroup carefully. 6.00 − 2.47: the hundredths column needs regrouping.",
+            ""
+          ]
+        },
+        {
+          "q": "Estimate 7.89 + 4.12 by rounding to the nearest whole number.",
+          "choices": [
+            "12",
+            "11",
+            "13"
+          ],
+          "answer": 0,
+          "explain": "8 + 4 = 12. The exact sum is 12.01.",
+          "feedback": [
+            "",
+            "7.89 rounds to 8 and 4.12 rounds to 4. 8 + 4 = 12.",
+            "7.89 rounds to 8, not 9."
+          ]
         }
       ],
       "explore": {
@@ -452,6 +482,13 @@
           "title": "Decimal place value (tenths, hundredths, thousandths)",
           "url": "/math/place-value/tenths-hundredths-thousandths.html",
           "desc": "Review the place value you need first."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Adding and subtracting decimals",
+          "url": "https://www.mathsisfun.com/decimals.html",
+          "desc": "Start from the decimals page, with clear explanations and examples."
         }
       ],
       "challenge": {
@@ -479,7 +516,81 @@
           "title": "A flyer sum",
           "text": "Add three prices from a store flyer. Estimate first."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "PnwLv6khwk8",
+        "title": "Adding and subtracting decimals",
+        "channel": "Math with Mr. J",
+        "minutes": 6.1,
+        "notice": "Watch how the decimal points line up in a straight column, and where zeros can be added to help.",
+        "watch_for": [
+          "Find the line the decimal points make down the page.",
+          "Spot where a placeholder zero is added.",
+          "Estimate each answer before the teacher finishes."
+        ],
+        "after": {
+          "q": "Which way sets up 4.5 + 0.32 correctly?",
+          "choices": [
+            "Line up the decimal points",
+            "Line up the last digits on the right",
+            "Line up the first digits on the left"
+          ],
+          "answer": 0,
+          "explain": "Add 4.50 + 0.32 = 4.82. Zeros hold empty places so every digit has a partner.",
+          "feedback": [
+            "",
+            "That lines up 5 tenths with 2 hundredths. Only digits in the same place can be added.",
+            "The first digits are different places here. Line up the decimal points instead."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The gold medal decided by one hundredth of a second",
+        "dek": "At the 2008 Olympics, a hundredth of a second was the difference between winning and losing.",
+        "beats": [
+          {
+            "when": "August 16, 2008",
+            "title": "The 100 m butterfly final",
+            "text": "American swimmer Michael Phelps was going for his seventh gold medal in Beijing. Serbia’s Milorad Čavić led almost the whole race. At the very end, Phelps was behind.",
+            "where": "Beijing, China"
+          },
+          {
+            "when": "The last stroke",
+            "title": "A half stroke, a glide",
+            "text": "Phelps took a short, quick final stroke. Čavić glided into the wall. The scoreboard showed Phelps 50.58 seconds and Čavić 50.59 seconds."
+          },
+          {
+            "when": "0.01 s",
+            "title": "What 0.01 looks like",
+            "text": "The gap was 50.59 − 50.58 = 0.01 seconds. That is about 1 centimetre of water. Sports clocks measure to the hundredth so that places like first and second can be told apart fairly."
+          }
+        ],
+        "whatif": {
+          "title": "Subtract it yourself",
+          "text": "A swimmer finishes in 52.70 s and another in 52.58 s. Line up the decimal points and find the difference."
+        },
+        "sources": [
+          "Olympics.com: Beijing 2008 men’s 100 m butterfly results (50.58 and 50.59)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "0.01 s",
+            "is the smallest difference Olympic swimming timers report."
+          ],
+          [
+            "9.58 s",
+            "is the world record for the 100 m sprint, set by Usain Bolt in 2009."
+          ],
+          [
+            "0.1 + 0.2",
+            "is exactly 0.3 in maths, but some computers get 0.30000000000000004. Computers store decimals in a different way!"
+          ]
+        ]
+      }
     },
     {
       "slug": "multiply-divide-by-10",
@@ -583,6 +694,36 @@
             "",
             "3.450 is the same as 3.45.",
             "That is dividing by 10."
+          ]
+        },
+        {
+          "q": "What is 52.8 ÷ 10?",
+          "choices": [
+            "528",
+            "0.528",
+            "5.28"
+          ],
+          "answer": 2,
+          "explain": "Dividing by 10 moves every digit 1 place right: 52.8 → 5.28.",
+          "feedback": [
+            "Dividing makes numbers smaller. The decimal point moves left.",
+            "That is a division by 100. Dividing by 10 moves the point only one place.",
+            ""
+          ]
+        },
+        {
+          "q": "How many millimetres are in 4.2 cm?",
+          "choices": [
+            "0.42 mm",
+            "42 mm",
+            "420 mm"
+          ],
+          "answer": 1,
+          "explain": "1 cm = 10 mm, so 4.2 × 10 = 42 mm.",
+          "feedback": [
+            "1 cm is 10 mm, so millimetres are smaller and there are more of them.",
+            "",
+            "4.2 × 10 = 42, not 420."
           ]
         }
       ],
@@ -757,6 +898,13 @@
           "title": "Decimal place value (tenths, hundredths, thousandths)",
           "url": "/math/place-value/tenths-hundredths-thousandths.html",
           "desc": "Review the place value you need first."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Decimals",
+          "url": "https://www.mathsisfun.com/decimals.html",
+          "desc": "A simple overview of decimals and place value."
         }
       ],
       "challenge": {
@@ -784,7 +932,81 @@
           "title": "Convert",
           "text": "2.5 km is how many metres? Use what you know. It is 2,500 m."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "qJB19dAZPpY",
+        "title": "Multiply and divide by powers of 10",
+        "channel": "Math Antics",
+        "minutes": 4.9,
+        "notice": "See why the digits stay the same but the decimal point seems to move.",
+        "watch_for": [
+          "Count how many places the decimal point moves for 10, 100 and 1000.",
+          "Notice the direction of the move for multiplying and for dividing.",
+          "Find the zeros that get added when there are no digits left."
+        ],
+        "after": {
+          "q": "What is 3.4 × 100?",
+          "choices": [
+            "340",
+            "34",
+            "3.400"
+          ],
+          "answer": 0,
+          "explain": "Each digit becomes 100 times bigger and moves 2 places left: 3.4 → 340.",
+          "feedback": [
+            "",
+            "Multiplying by 100 moves digits 2 places. 3.4 × 10 = 34 and one more ×10 gives 340.",
+            "This did not change the value. The digits must shift two places left."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "A French plan to measure everything in tens",
+        "dek": "Before the 1790s, a “foot” could be a different length in every town. France decided to fix that, with tens.",
+        "beats": [
+          {
+            "when": "1790s",
+            "title": "Fix the chaos",
+            "text": "France was in the middle of a revolution. Scientists were asked to invent measurements that were the same for everyone, and easy to use. Their idea: build everything on powers of 10.",
+            "where": "Paris, France"
+          },
+          {
+            "when": "1791",
+            "title": "The metre",
+            "text": "They defined the metre as one ten-millionth of the distance from the North Pole to the equator, measured along a line through Paris. Then came the prefixes: kilo means 1 000, centi means 1/100, milli means 1/1 000."
+          },
+          {
+            "when": "Today",
+            "title": "Almost everyone uses it",
+            "text": "Canada went metric in the 1970s. Because it is based on 10, changing units is just moving the decimal point: 2.5 m is 250 cm, and 4 500 g is 4.5 kg."
+          }
+        ],
+        "whatif": {
+          "title": "Convert it",
+          "text": "A pencil is 17.5 cm long. How many millimetres is that? Multiply by 10."
+        },
+        "sources": [
+          "Encyclopaedia Britannica: metric system; The Canadian Encyclopedia: Metric System"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "3 countries",
+            "out of about 195 do not officially use the metric system: the United States, Liberia and Myanmar (Burma)."
+          ],
+          [
+            "1999",
+            "is when NASA lost a spacecraft, the Mars Climate Orbiter, partly because one team used metric units and another used imperial units."
+          ],
+          [
+            "1 000 000",
+            "micrometres fit in a metre. Prefixes keep going all the way down, powers of 10 at a time."
+          ]
+        ]
+      }
     },
     {
       "slug": "multiply-decimals",
@@ -874,6 +1096,36 @@
             "",
             "That is the decimal itself.",
             "That is hundredths."
+          ]
+        },
+        {
+          "q": "Estimate: is 4.8 × 0.5 more or less than 4.8?",
+          "choices": [
+            "More than 4.8",
+            "Exactly 4.8",
+            "Less than 4.8"
+          ],
+          "answer": 2,
+          "explain": "0.5 is half, so 4.8 × 0.5 = 2.4, less than 4.8.",
+          "feedback": [
+            "Multiplying by a number less than 1 makes the answer smaller.",
+            "Only multiplying by exactly 1 keeps a number the same.",
+            ""
+          ]
+        },
+        {
+          "q": "What is 1.5 × 0.2?",
+          "choices": [
+            "3.0",
+            "0.030",
+            "0.30"
+          ],
+          "answer": 2,
+          "explain": "15 × 2 = 30. Two decimal places in total gives 0.30, or 0.3.",
+          "feedback": [
+            "15 × 2 = 30, but there are 2 decimal places in total.",
+            "There are only 2 places in total, not 3.",
+            ""
           ]
         }
       ],
@@ -1049,6 +1301,13 @@
           "title": "Decimal place value (tenths, hundredths, thousandths)",
           "url": "/math/place-value/tenths-hundredths-thousandths.html",
           "desc": "Review the place value you need first."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Decimals",
+          "url": "https://www.mathsisfun.com/decimals.html",
+          "desc": "A simple overview of decimals and place value."
         }
       ],
       "challenge": {
@@ -1076,7 +1335,81 @@
           "title": "Price times quantity",
           "text": "3 notebooks at $1.75 each is $5.25."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "Dm028SSei88",
+        "title": "Multiply a decimal by a decimal",
+        "channel": "Math with Mr. J",
+        "minutes": 3.9,
+        "notice": "Watch how the teacher multiplies as if there were no decimal points, then puts the point back in.",
+        "watch_for": [
+          "Find the step where the decimal points are ignored.",
+          "Count the digits after the decimal points in both numbers.",
+          "Estimate first: is the final answer smaller or bigger than each number?"
+        ],
+        "after": {
+          "q": "What is 0.3 × 0.4?",
+          "choices": [
+            "1.2",
+            "0.012",
+            "0.12"
+          ],
+          "answer": 2,
+          "explain": "3 × 4 = 12. There are 2 decimal places in total, so the answer is 0.12.",
+          "feedback": [
+            "3 × 4 = 12, but 0.3 and 0.4 are tenths. Tenths times tenths gives hundredths.",
+            "Two decimals places total gives hundredths: 0.12, not thousandths.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "A 40 kg kid on the Moon",
+        "dek": "On July 20, 1969, people stood on the Moon for the first time and found that they could bounce.",
+        "beats": [
+          {
+            "when": "July 20, 1969",
+            "title": "The first steps",
+            "text": "Neil Armstrong and Buzz Aldrin walked on the Moon during NASA’s Apollo 11 mission. They wore heavy spacesuits and backpacks, but they could still hop along.",
+            "where": "The Moon"
+          },
+          {
+            "when": "The multiplier",
+            "title": "The Moon pulls 0.165 times as hard",
+            "text": "The Moon’s gravity is about 0.165 times Earth’s. Multiply what you feel on Earth by 0.165 to find what you would feel on the Moon."
+          },
+          {
+            "when": "Do the maths",
+            "title": "40 × 0.165",
+            "text": "A 40 kg student would feel as if they weighed 40 × 0.165 = 6.6 kg. A spacesuit that is heavy on Earth felt light enough to bounce around in. Your mass stays the same, but the pull changes."
+          }
+        ],
+        "whatif": {
+          "title": "Your turn",
+          "text": "About how heavy would you feel on the Moon? Multiply your mass in kg by 0.165. Estimate first: it is about one sixth."
+        },
+        "sources": [
+          "NASA: Apollo 11 mission overview; NASA: Moon facts (surface gravity about 1.62 m/s², 16.5% of Earth’s)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "0.165",
+            "is the Moon’s gravity as a decimal of Earth’s. That is about 1/6."
+          ],
+          [
+            "0.38",
+            "is Mars’s gravity compared with Earth’s."
+          ],
+          [
+            "2.5",
+            "times Earth’s gravity is roughly what Jupiter’s cloud tops pull with. A 40 kg kid would feel like 100 kg there."
+          ]
+        ]
+      }
     },
     {
       "slug": "divide-decimals",
@@ -1164,6 +1497,36 @@
             "",
             "That is the decimal.",
             "That is hundredths."
+          ]
+        },
+        {
+          "q": "What is 6.4 ÷ 0.8?",
+          "choices": [
+            "8",
+            "0.8",
+            "80"
+          ],
+          "answer": 0,
+          "explain": "Multiply both by 10: 64 ÷ 8 = 8.",
+          "feedback": [
+            "",
+            "Estimate: 0.8 fits into 6.4 many times. Answer 8, not 0.8.",
+            "0.8 × 80 = 64, not 6.4."
+          ]
+        },
+        {
+          "q": "A 2.4 m ribbon is cut into pieces 0.3 m long. How many pieces?",
+          "choices": [
+            "7 pieces",
+            "8 pieces",
+            "0.8 pieces"
+          ],
+          "answer": 1,
+          "explain": "2.4 ÷ 0.3 = 24 ÷ 3 = 8.",
+          "feedback": [
+            "0.3 × 7 = 2.1, which leaves a leftover piece.",
+            "",
+            "The answer is a count of pieces. 24 ÷ 3 = 8."
           ]
         }
       ],
@@ -1339,6 +1702,13 @@
           "title": "Decimal place value (tenths, hundredths, thousandths)",
           "url": "/math/place-value/tenths-hundredths-thousandths.html",
           "desc": "Review the place value you need first."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Decimals",
+          "url": "https://www.mathsisfun.com/decimals.html",
+          "desc": "A simple overview of decimals and place value."
         }
       ],
       "challenge": {
@@ -1366,7 +1736,82 @@
           "title": "Unit rate",
           "text": "If 4 muffins cost $5.00, one costs $1.25."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "Val4TmjHXRY",
+        "title": "How to divide a decimal by a decimal",
+        "channel": "Math with Mr. J",
+        "minutes": 6.7,
+        "notice": "Watch how the teacher shifts both numbers so that the divisor becomes a whole number.",
+        "watch_for": [
+          "Find out what is done to both numbers at the very start.",
+          "Notice where the decimal point goes in the answer.",
+          "See how the answer is checked by multiplying."
+        ],
+        "after": {
+          "q": "To divide 4.5 ÷ 0.9, you can multiply both numbers by 10. What do you divide?",
+          "choices": [
+            "4.5 ÷ 9",
+            "45 ÷ 9",
+            "45 ÷ 0.9"
+          ],
+          "answer": 1,
+          "explain": "45 ÷ 9 = 5, which is the same answer as 4.5 ÷ 0.9.",
+          "feedback": [
+            "Both numbers must be multiplied by the same number, so both change.",
+            "",
+            "The divisor 0.9 also needs to become 9."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The boy with one leg who ran across Canada",
+        "dek": "In 1980, Terry Fox started a run that has helped raise billions of dollars for cancer research.",
+        "beats": [
+          {
+            "when": "April 12, 1980",
+            "title": "Dipping a shoe in the ocean",
+            "text": "Terry Fox, 21 years old, dipped his artificial leg in the Atlantic Ocean at St. John’s, Newfoundland. His goal was to run across Canada to raise money for cancer research. He called it the Marathon of Hope.",
+            "where": "St. John’s, Newfoundland"
+          },
+          {
+            "when": "143 days",
+            "title": "A marathon every day",
+            "text": "Terry ran about 5,373 km in 143 days. To find his average daily distance, divide: 5 373 ÷ 143 = 37.6 km a day. A marathon is 42.2 km. He ran almost that far every single day, with one leg and one artificial one."
+          },
+          {
+            "when": "September 1, 1980",
+            "title": "Stopped near Thunder Bay",
+            "text": "The cancer came back and Terry had to stop. He died in June 1981 at age 22. Every year, people across Canada and around the world still run in his name.",
+            "where": "Thunder Bay, Ontario"
+          }
+        ],
+        "whatif": {
+          "title": "Do the division",
+          "text": "If Terry ran 5,373 km in 143 days, how far was that per week? Find a week by multiplying the daily distance by 7."
+        },
+        "sources": [
+          "Terry Fox Foundation: Marathon of Hope (5,373 km, 143 days); The Canadian Encyclopedia: Terry Fox"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "$1 each",
+            "was Terry’s goal: one dollar from every Canadian, about 24 million people. By February 1981 the Marathon of Hope fund had reached $24.17 million."
+          ],
+          [
+            "September",
+            "is when schools and communities hold Terry Fox Runs, which have raised hundreds of millions of dollars."
+          ],
+          [
+            "37.6 km",
+            "is Terry’s average distance per day. That is almost a marathon every day."
+          ]
+        ]
+      }
     },
     {
       "slug": "decimals-and-money",
@@ -1474,6 +1919,36 @@
             "",
             "That is 5 dollars and 3 dimes.",
             "That is 3 dimes and 5 pennies."
+          ]
+        },
+        {
+          "q": "You buy a $3.75 snack and pay with a $5 bill. What is your change?",
+          "choices": [
+            "$1.75",
+            "$2.25",
+            "$1.25"
+          ],
+          "answer": 2,
+          "explain": "$5.00 − $3.75 = $1.25. Check: $3.75 + $1.25 = $5.00.",
+          "feedback": [
+            "$5.00 − $3.75: line up the decimal points and regroup.",
+            "$3.75 + $2.25 = $6.00, which is more than $5.",
+            ""
+          ]
+        },
+        {
+          "q": "Which price is the best deal per item? 4 for $5.20, or 3 for $4.50?",
+          "choices": [
+            "3 for $4.50",
+            "4 for $5.20",
+            "They cost the same"
+          ],
+          "answer": 1,
+          "explain": "$5.20 ÷ 4 = $1.30 and $4.50 ÷ 3 = $1.50. Buy 4 for $5.20.",
+          "feedback": [
+            "$4.50 ÷ 3 = $1.50 each, which is more than $1.30.",
+            "",
+            "$5.20 ÷ 4 = $1.30 each. $4.50 ÷ 3 = $1.50 each."
           ]
         }
       ],
@@ -1651,6 +2126,13 @@
           "title": "Decimal place value (tenths, hundredths, thousandths)",
           "url": "/math/place-value/tenths-hundredths-thousandths.html",
           "desc": "Review the place value you need first."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Decimals",
+          "url": "https://www.mathsisfun.com/decimals.html",
+          "desc": "A simple overview of decimals and place value."
         }
       ],
       "challenge": {
@@ -1678,11 +2160,99 @@
           "title": "Make a menu",
           "text": "Make a menu with five prices. Choose three items. Add them and find the change from $20."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "fxCXHQBUidU",
+        "title": "Decimal place value song: tenths and hundredths",
+        "channel": "Numberock",
+        "minutes": 3.4,
+        "notice": "Money is the decimal you already know. See how cents are hundredths of a dollar.",
+        "watch_for": [
+          "Find where tenths and hundredths appear in $3.45.",
+          "Sing or tap along to the tenths-then-hundredths pattern.",
+          "Think: a dime is how many cents? A penny?"
+        ],
+        "after": {
+          "q": "How many cents are in $0.07?",
+          "choices": [
+            "7 cents",
+            "70 cents",
+            "0.07 cents"
+          ],
+          "answer": 0,
+          "explain": "Cents are hundredths of a dollar, so $0.07 is 7 cents.",
+          "feedback": [
+            "",
+            "$0.07 is 7 hundredths of a dollar. $0.70 would be 70 cents.",
+            "The 7 is in the hundredths place, so it is 7 cents."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The day Canada changed its money",
+        "dek": "Before 1858, people in the Province of Canada counted pounds, shillings and pence. Then came decimals.",
+        "beats": [
+          {
+            "when": "Before 1858",
+            "title": "A messy mix of coins",
+            "text": "People used British pounds, shillings and pence, but also American dollars and Spanish coins. A pound had 20 shillings, and a shilling had 12 pence. Doing sums was slow.",
+            "where": "The Province of Canada"
+          },
+          {
+            "when": "1858",
+            "title": "Dollars and cents",
+            "text": "The Province of Canada switched to a decimal system: 100 cents in a dollar. The first Canadian cents were issued that year. Now every price could be written as a decimal."
+          },
+          {
+            "when": "February 4, 2013",
+            "title": "The penny retires",
+            "text": "The last penny was made in 2012. Since 2013, cash totals are rounded to the nearest 5 cents. A total of $4.52 becomes $4.50. A total of $4.53 becomes $4.55.",
+            "where": "Canada"
+          }
+        ],
+        "whatif": {
+          "title": "Round it",
+          "text": "Your total is $6.38 and you pay cash. What is the rounded total? Is it closer to $6.40 or $6.35?"
+        },
+        "sources": [
+          "Bank of Canada Museum and the Royal Canadian Mint: history of the Canadian cent; Government of Canada: Canada’s penny phase-out"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "100",
+            "cents make 1 dollar. Cent comes from the Latin “centum”, which means one hundred."
+          ],
+          [
+            "$0.05",
+            "is the nickel. It is Canada’s smallest coin since the penny stopped."
+          ],
+          [
+            "1987",
+            "is when the loonie, our one-dollar coin, started. The two-dollar toonie arrived in 1996."
+          ]
+        ]
+      }
     }
   ],
   "big_picture": {
     "hook": "Money, measuring and sports times are all decimals. The skills are place value in action.",
     "question": "How do the operations work when numbers have decimal points?"
+  },
+  "hub_video": {
+    "provider": "youtube",
+    "id": "fxCXHQBUidU",
+    "title": "Decimal place value song: tenths and hundredths",
+    "channel": "Numberock",
+    "minutes": 3.4,
+    "notice": "Decimals are just place value that keeps going to the right of the point.",
+    "watch_for": [
+      "Find tenths and hundredths in the song.",
+      "Notice the decimal point is the “middle” of every number.",
+      "Say what each place is worth."
+    ]
   }
 }
