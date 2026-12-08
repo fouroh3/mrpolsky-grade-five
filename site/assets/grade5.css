@@ -1364,3 +1364,14 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 @media(min-width:900px){.activity-grid>:last-child:nth-child(3n+1):not(:first-child){grid-column:1/-1}}
 /* A lesson group with one card: image left, text right, never a full-column 16:9 slab */
 @media(min-width:701px){.lesson-card-grid>.lesson-card:last-child:nth-child(odd):first-child{flex-direction:row;align-items:stretch}.lesson-card-grid>.lesson-card:last-child:nth-child(odd):first-child .lesson-card-art{flex:0 0 42%}}
+
+/* Layout pass 7: wide single photos never push past their column; 2/5/8-tile story strips fill the last row */
+@media(min-width:900px){
+  .photo-row[data-n="1"] .real-photo-img{aspect-ratio:auto!important;min-width:0;width:100%}
+  .photo-row[data-n="1"] .real-photo-img img{height:100%;min-height:340px}
+}
+@media(min-width:700px){
+  .story-strip-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .story-strip-grid>*{grid-column:span 2}
+  .story-strip-grid>:nth-last-child(2):nth-child(3n+1),.story-strip-grid>:last-child:nth-child(3n+2){grid-column:span 3}
+}
