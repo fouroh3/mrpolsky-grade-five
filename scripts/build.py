@@ -74,6 +74,16 @@ def unit_path(uid):
     u = UNITS.get(uid)
     return u['path'] if u else None
 
+SOCIALS = [('instagram', 'Instagram', '@mr.polsky', 'https://www.instagram.com/mr.polsky'),
+           ('tiktok', 'TikTok', '@mr_polsky', 'https://www.tiktok.com/@mr_polsky'),
+           ('facebook', 'Facebook', 'mrpolsky.yyc', 'https://www.facebook.com/mrpolsky.yyc'),
+           ('youtube', 'YouTube', '@mr.polsky', 'https://www.youtube.com/@mr.polsky'),
+           ('x', 'X', '@mr_polsky', 'https://x.com/mr_polsky')]
+HEADER_SOCIALS = ('instagram', 'tiktok', 'facebook')  # YouTube and X appear on the About page only
+
+def social_icon(k):
+    return f'<svg class="social-icon" aria-hidden="true" focusable="false"><use href="{{ROOT}}assets/social-icons.svg#{k}"/></svg>'
+
 def header(frm, active):
     L = lambda p: link(frm, p)
     grades = ''.join(
@@ -97,6 +107,9 @@ def header(frm, active):
             f'<nav class="grade-navigation" aria-label="Choose a grade">{grades}</nav></div>'
             f'<nav class="desktop-nav" aria-label="Main navigation">{"".join(menus)}</nav>'
             f'<button class="header-search" data-open-search aria-label="Open topic search">{icon("search")}<span>Search anything…</span></button>'
+            f'<nav class="header-social" aria-label="Mr. Polsky on social media">' + ''.join(
+                f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n} (opens in a new tab)" title="{n}">{social_icon(k)}</a>'
+                for k, n, h, u in SOCIALS if k in HEADER_SOCIALS) + '</nav>'
             f'<button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">{icon("sun")}</button>'
             '</div></header>')
 
@@ -123,7 +136,7 @@ def footer(frm, active):
              f'<p class="search-quick-links"><a href="{L("start-here.html")}">Start here (students)</a><a href="{L("grown-ups.html")}">Parents and teachers</a></p></div>')
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
             f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li>'
-            f'<li><a href="https://gradeeight.mrpolsky.com/about.html">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
+            f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
             f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span><a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
             '<dialog id="search-dialog" class="dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">What are you curious about?</h2>'
@@ -816,6 +829,8 @@ def main():
     build_student_start()
     build_grownups()
     build_math_glossary()
+    import about_page
+    about_page.build(sys.modules[__name__])
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']
