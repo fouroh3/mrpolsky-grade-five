@@ -121,9 +121,12 @@ def build_lesson(b, subj, unit, i, l):
     blocks.append(('stories', 'stories', extras.stories(l)))
     blocks.append(('meet', 'meet', extras.meet(l)))
     blocks.append(('ad_early', '', b.ad(frm, 'early')))
+    if l.get('geo'):
+        x = l['geo']
+        blocks.append(('geo', 'explore', f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
     if l.get('explore'):
         x = l['explore']
-        blocks.append(('explore', 'explore', f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
+        blocks.append(('explore', '' if l.get('geo') else 'explore', f'<section id="{'explore2' if l.get('geo') else 'explore'}" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
     if l.get('examples'):
         head, kick, tip = (('Look closer', 'Think like a detective', 'Reveal one clue at a time. Guess what comes next before you tap.') if humanities
                            else ('Worked examples', 'See the thinking', 'Try to predict each step before you reveal it.'))
