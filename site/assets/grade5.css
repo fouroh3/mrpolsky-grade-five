@@ -1234,3 +1234,6 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 .mission-tile strong{line-height:1.25}.mission-tile small{color:var(--muted,#536481)}
 .mission-tile .mission-kind{align-self:flex-start}
 .mission-tile[hidden]{display:none}
+
+/* Wide diagrams (600-799px viewBox) keep readable labels on phones: scroll inside the card, never the page */
+@media(max-width:600px){.idea-visual:has(>svg[width^="6"],>svg[width^="7"]){overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.idea-visual>svg[width^="6"],.idea-visual>svg[width^="7"]{min-width:480px;max-width:none}.idea-visual:has(>svg[width^="6"],>svg[width^="7"])::after{content:"Swipe sideways to see the whole diagram \2194";display:block;position:sticky;left:0;width:min(336px,calc(100vw - 54px));text-align:center;font-weight:700;font-size:12px;line-height:1.2;color:var(--muted,#536481);padding:6px 0 2px}.idea:has(.idea-visual>svg[width^="6"],.idea-visual>svg[width^="7"]){min-width:0;max-width:100%}.idea:has(.idea-visual>svg[width^="6"],.idea-visual>svg[width^="7"])>div{min-width:0;max-width:100%}}
