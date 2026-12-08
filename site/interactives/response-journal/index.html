@@ -37,6 +37,28 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line
 .fb.ok{background:var(--ok-soft);border-color:var(--ok)}
 .sr{position:absolute;left:-9999px}
 @media (max-width:640px){.main{grid-template-columns:1fr}.tab{font-size:11px;min-height:52px}.tab span{font-size:18px}.tabs{gap:4px}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#efe3cc;--card:#fffaf0;--ink:#2c1c0e;--muted:#76603f;--line:#dcc9a4;--soft:#f6ecd5;--accent:#92400e;--paper:#fffaf0;--band:repeating-linear-gradient(45deg,#4a2c14 0 3px,#523219 3px 6px);--band2:#d4a937;--thfont:"Iowan Old Style","Palatino Linotype",Georgia,serif;--thhead:"Iowan Old Style",Georgia,serif}
+html.dark,.dark{--page:#17100a;--card:#251a0f;--ink:#f4e8d2;--muted:#cdb893;--line:#58402a;--soft:#1d140b;--accent:#fbbf77;--paper:#251a0f}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%2226%22 y=%228%22 width=%2256%22 height=%2254%22 rx=%224%22/%3E%3Cpath d=%22M60 8 v34 l-8 -8 -8 8 V8%22/%3E%3Cpath d=%22M110 24 h90 M110 36 h70 M110 48 h80%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(146,64,14,.12) 27px 28px)!important}
+/*END-LA-THEME*/
 </style>
 </head>
 <body>

@@ -35,6 +35,28 @@ textarea{resize:vertical;line-height:1.45}
 .sr{position:absolute;left:-9999px}
 @media (max-width:640px){.main{grid-template-columns:1fr}}
 .mode{display:flex;gap:6px}.mode button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .mode button[aria-pressed="true"]{color:#06142e}label.l{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.fld{display:grid;gap:3px}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#eef1f8;--card:#ffffff;--ink:#101c3a;--muted:#4d5a7a;--line:#cfd7ea;--soft:#f1f4fb;--accent:#1e3a8a;--paper:#ffffff;--band:linear-gradient(100deg,#0f1e45,#1e3a8a);--band2:#b45309;--thfont:Georgia,"Times New Roman",serif;--thhead:Georgia,"Times New Roman",serif}
+html.dark,.dark{--page:#0b1226;--card:#131d3a;--ink:#eaf0ff;--muted:#b0bde3;--line:#2b3b6e;--soft:#0f1730;--accent:#fbbf24;--paper:#131d3a}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22250%22 viewBox=%220 0 420 250%22%3E%3Crect x=%2230%22 y=%2290%22 width=%2222%22 height=%22150%22 fill=%22rgba(30,58,138,.15)%22/%3E%3Crect x=%2224%22 y=%2284%22 width=%2234%22 height=%2210%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%2224%22 y=%22236%22 width=%2234%22 height=%228%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22110%22 y=%2290%22 width=%2222%22 height=%22150%22 fill=%22rgba(30,58,138,.15)%22/%3E%3Crect x=%22104%22 y=%2284%22 width=%2234%22 height=%2210%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22104%22 y=%22236%22 width=%2234%22 height=%228%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22190%22 y=%2290%22 width=%2222%22 height=%22150%22 fill=%22rgba(30,58,138,.15)%22/%3E%3Crect x=%22184%22 y=%2284%22 width=%2234%22 height=%2210%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22184%22 y=%22236%22 width=%2234%22 height=%228%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22270%22 y=%2290%22 width=%2222%22 height=%22150%22 fill=%22rgba(30,58,138,.15)%22/%3E%3Crect x=%22264%22 y=%2284%22 width=%2234%22 height=%2210%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22264%22 y=%22236%22 width=%2234%22 height=%228%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22350%22 y=%2290%22 width=%2222%22 height=%22150%22 fill=%22rgba(30,58,138,.15)%22/%3E%3Crect x=%22344%22 y=%2284%22 width=%2234%22 height=%2210%22 fill=%22rgba(180,83,9,.3)%22/%3E%3Crect x=%22344%22 y=%22236%22 width=%2234%22 height=%228%22 fill=%22rgba(180,83,9,.3)%22/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:420px 250px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M60 10 v50 M30 60 h60 M30 22 h60 M30 22 l-14 22 h28z M90 22 l-14 22 h28z%22/%3E%3Cpath d=%22M150 40 h60 M150 52 h40%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+
+/*END-LA-THEME*/
 </style>
 </head>
 <body>

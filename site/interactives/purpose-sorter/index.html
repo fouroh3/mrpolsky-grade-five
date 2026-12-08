@@ -35,6 +35,28 @@ textarea{resize:vertical;line-height:1.45}
 .sr{position:absolute;left:-9999px}
 @media (max-width:640px){.main{grid-template-columns:1fr}}
 .q{font-size:18px;line-height:1.5;font-weight:600;padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts .btn{min-height:54px}.opts .btn.right{background:var(--ok-soft);border-color:var(--ok)}.opts .btn.wrong{background:var(--bad-soft);border-color:var(--bad)}.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}@media (max-width:420px){.opts{grid-template-columns:1fr}.opts .btn{min-height:46px}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f0eee6;--card:#fbfaf5;--ink:#171717;--muted:#5a5a52;--line:#d4d1c4;--soft:#f3f1e9;--accent:#b91c1c;--paper:#fbfaf5;--band:linear-gradient(100deg,#161616,#2b2b2b);--band2:#b91c1c;--thfont:Georgia,"Times New Roman",serif;--thhead:Georgia,"Times New Roman",serif}
+html.dark,.dark{--page:#121212;--card:#1c1c1c;--ink:#efeee8;--muted:#bdbbb0;--line:#3a3a36;--soft:#171717;--accent:#f87171;--paper:#1c1c1c}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ctext x=%2220%22 y=%2246%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 font-size=%2226%22 fill=%22rgba(255,255,255,.22)%22 stroke=%22none%22%3EEXTRA%21%3C/text%3E%3Cpath d=%22M150 18 h70 M150 30 h70 M150 42 h46%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px)!important;background-size:6px 6px!important}.top h1{font-variant:small-caps;letter-spacing:.04em}
+/*END-LA-THEME*/
 </style>
 </head>
 <body>

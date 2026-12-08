@@ -89,6 +89,28 @@ svg#wh{display:block;width:100%;height:auto;max-height:330px}
 .tray .opt.used{opacity:.35}
 .picks{display:flex;gap:6px}
 @media (max-width:520px){.stage{grid-template-columns:1fr}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f4ead2;--card:#fffaf0;--ink:#2b2a1f;--muted:#665f45;--line:#d8c9a2;--soft:#f7efd9;--accent:#0f766e;--paper:#fffaf0;--band:linear-gradient(100deg,#14532d,#0f766e);--band2:#d4a937;--thfont:Georgia,"Iowan Old Style",serif;--thhead:Georgia,"Iowan Old Style",serif}
+html.dark,.dark{--page:#0f1b18;--card:#17302a;--ink:#f1ead2;--muted:#bfc6ab;--line:#2f5a4d;--soft:#12241f;--accent:#5eead4;--paper:#17302a}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22260%22 viewBox=%220 0 420 260%22%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2212%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2226%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2240%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2254%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2268%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2282%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2296%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%22110%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Cpath d=%22M340 260 q20 -50 40 -90%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M346 260 q14 -60 40 -98%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M352 260 q8 -70 40 -106%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M358 260 q2 -80 40 -114%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M364 260 q-4 -90 40 -122%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M370 260 q-10 -100 40 -130%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M150 120 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M200 170 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M250 90 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M120 200 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:420px 260px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 60 q10 -40 50 -44 q-2 36 -50 44z M30 60 l36 -34%22/%3E%3Cpath d=%22M150 14 q10 18 0 28 q-10 -10 0 -28z M190 30 q8 14 0 22 q-8 -8 0 -22z%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.card,.opt,.panel{border:3px double var(--line)!important;border-radius:4px!important}
+/*END-LA-THEME*/
 </style>
 </head>
 <body>
