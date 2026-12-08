@@ -23,3 +23,11 @@ Immersive, creative and text-light (EXCELLENCE.md section 1b). People are one op
 - **Matter**: picture cards for every lesson, 2+ visuals per lesson, tighter Particle Lab box, round-2 fields, parity audit (Mixtures, Acids & Bases, pH, Scientific Method, Study Guide must land somewhere).
 - **Hatchet / Story Writing**: chapter questions become writing boxes saved on the device with "compare with a strong answer", Learn It visuals, one hands-on Explore per chapter lesson.
 - **Ancient Civilizations**: hero scene + centrepiece, picture cards, round-2 fields, pronunciations for names.
+
+## Targeted check, Dec 8 2026 (base at ee0cddb, PR #70)
+Scope: home, 4 subject pages, every unit hub and the first lesson of each of the 24 units, at 375 and 1440 wide, plus one dark check of the home page. Automated: page errors, sideways scroll, broken images, HTTP status, and whether each first lesson has a big-picture opener. Visual: home in dark mode only. The table above is still the Dec 1 view; this check did not re-score each column.
+
+- 24 of 24 hubs and first lessons: no page errors, no sideways scroll, no broken images at 375 or 1440, HTTP 200.
+- Every first lesson has a big-picture opener.
+- Not checked: lessons beyond the first in each unit, dark mode beyond the home page, 320px, video embeds playing, interactives, and the live-edit units' newest changes (six threads are still merging content).
+- Open before launch: re-score the columns above per unit once the content threads finish; full-width Playwright sweep (all lessons, 320/375/768/1366/1920, light and dark).
