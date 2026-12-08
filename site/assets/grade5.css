@@ -1010,3 +1010,36 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 }
 .hr-map .region-map{margin:0}
 @media(min-width:1151px){.home-landing .unit-card-grid:not([data-n]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---- Story-first lessons: "The true story" beats and "Wait, really?" strip (opt-in via lesson.story / lesson.wow) ---- */
+.story{margin:var(--sp-4,1.5rem) 0 var(--sp-7,3rem);padding:var(--sp-5,2rem) 0;border-top:4px solid var(--unit-accent,#b45309);border-bottom:1px solid var(--g5-line)}
+.story-title{font:800 clamp(1.5rem,3.2vw,2.2rem)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:.2rem 0 .4rem}
+.story-dek{font-size:1.1rem;line-height:1.55;color:var(--g5-muted);max-width:60ch;margin:0}
+.story-beats{list-style:none;margin:var(--sp-5,2rem) 0 0;padding:0;position:relative;display:grid;gap:var(--sp-4,1.5rem)}
+.story-beats::before{content:"";position:absolute;left:5.1rem;top:.6rem;bottom:.6rem;width:3px;background:linear-gradient(var(--unit-accent,#b45309),transparent);border-radius:3px;opacity:.45}
+.story .beat{display:grid;grid-template-columns:4.6rem minmax(0,1fr);column-gap:1.7rem;align-items:start;padding:0;border:0;position:relative}
+.story .beat::before{content:"";position:absolute;left:4.8rem;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--unit-accent,#b45309);box-shadow:0 0 0 4px var(--g5-card,#fff)}
+.beat-when{text-align:right;line-height:1.15}
+.beat-when b{display:block;font:800 1.15rem/1.1 Manrope,system-ui,sans-serif;color:var(--unit-accent,#b45309)}
+.beat-when small{display:block;font-size:.78rem;color:var(--g5-muted);margin-top:.15rem}
+.beat-body h3{font:800 1.2rem/1.25 Manrope,system-ui,sans-serif;margin:0 0 .25rem}
+.beat-body p{margin:0;line-height:1.65;max-width:62ch}
+.story-whatif{margin-top:var(--sp-5,2rem);padding:var(--sp-4,1.5rem) var(--sp-5,2rem);border-radius:16px;background:var(--g5-soft);border-left:5px solid var(--unit-accent,#b45309)}
+.story-whatif strong{display:block;font:800 1.1rem/1.3 Manrope,system-ui,sans-serif;margin-bottom:.3rem}
+.story-whatif p{margin:0;line-height:1.6;max-width:64ch}
+.story-src{font-size:.82rem;color:var(--g5-muted);margin:var(--sp-3,1rem) 0 0}
+.wow{margin:var(--sp-6,2.5rem) 0}
+.wow h3{font:800 1.3rem/1.2 Manrope,system-ui,sans-serif;margin:0 0 var(--sp-3,1rem)}
+.wow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--sp-4,1.5rem)}
+.wow li{padding-top:.7rem;border-top:4px solid var(--unit-accent,#b45309)}
+.wow strong{display:block;font:800 clamp(1.7rem,4vw,2.4rem)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:var(--unit-accent,#b45309)}
+.wow span{display:block;margin-top:.35rem;line-height:1.5;font-size:.97rem}
+.dark .story-dek{color:#b9c6d9}
+.dark .beat-when b,.dark .wow strong{color:#fbbf24}
+.dark .story .beat::before{box-shadow:0 0 0 4px #0b1a2e}
+@media(max-width:600px){
+ .story-beats::before{left:.45rem}
+ .story .beat{grid-template-columns:minmax(0,1fr);padding-left:1.7rem}
+ .story .beat::before{left:0;top:.35rem}
+ .beat-when{text-align:left;display:flex;gap:.5rem;align-items:baseline;margin-bottom:.2rem}
+}

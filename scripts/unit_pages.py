@@ -116,7 +116,7 @@ def build_lesson(b, subj, unit, i, l):
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
-    parts = [extras.big_picture(l, secs, aside=aside), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2><div class="idea-list">{ideas}</div>'
+    parts = [extras.big_picture(l, secs, aside=aside), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + extras.story(l) + f'<div class="idea-list">{ideas}</div>' + extras.wow(l)
              + extras.vocab_list(l.get('vocab')) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>', extras.quick_check(l)]
     if l.get('video'):

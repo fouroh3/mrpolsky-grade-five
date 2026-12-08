@@ -205,3 +205,34 @@ def unit_big_picture(unit, link_to, journey=True):
     if steps:
         out += f'<h3 class="bp-journey-h">Your journey</h3><ol class="bp-journey">{steps}</ol>'
     return out + '</section>'
+
+
+# ---- Story-first lessons (hiStories of Canada) ------------------------------------------------------------------------
+
+def story(l):
+    """A true story told in beats, at the top of Learn It. l['story'] = {title, dek?, beats[{when, title, text, where?}],
+    whatif?{title?, text}, sources?[str]}. Beats are read aloud with the rest of Learn It. Opt-in."""
+    s = l.get('story')
+    if not s:
+        return ''
+    beats = ''
+    for b in s['beats']:
+        beats += (f'<li class="idea beat"><div class="beat-when"><b>{e(b["when"])}</b>' + (f'<small>{e(b["where"])}</small>' if b.get('where') else '') + '</div>'
+                  f'<div class="beat-body"><h3>{e(b["title"])}</h3><p>{e(b["text"])}</p></div></li>')
+    wi = s.get('whatif')
+    out = ('<div class="story" id="story"><div class="story-head"><div class="section-kicker">The true story</div>'
+           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>'
+           f'<ol class="story-beats">{beats}</ol>')
+    if wi:
+        out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'
+    if s.get('sources'):
+        out += '<p class="story-src">Sources: ' + '; '.join(e(x) for x in s['sources']) + '</p>'
+    return out + '</div>'
+
+def wow(l):
+    """'Wait, really?' strip of 3-4 true, surprising facts, each a big number or word plus one line. l['wow'] = {title?, items[[big, text]]}."""
+    w = l.get('wow')
+    if not w:
+        return ''
+    items = ''.join(f'<li><strong>{e(b)}</strong><span>{e(t)}</span></li>' for b, t in w['items'])
+    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul>{items}</ul></section>'
