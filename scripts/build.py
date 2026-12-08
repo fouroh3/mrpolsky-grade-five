@@ -528,8 +528,13 @@ def build_home():
     def tile(s):
         ready = [u for u in s['units'] if u['id'] in UNITS]
         n = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
-        return (f'<a class="home-subject subj-{s["id"]}" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong>'
-                f'<small>{e(s["description"])}</small><em>{len(ready)} {"unit" if len(ready) == 1 else "units"} · {n} lessons <span aria-hidden="true">→</span></em></a>')
+        ims = [UNITS[u['id']]['art'] for u in ready if UNITS[u['id']].get('art')]
+        pick = [i for i in ims if any(k in i for k in ())] or ims
+        shots = ''.join(f'<img src="{L(i)}" alt="" loading="lazy" width="640" height="360">' for i in pick[:3])
+        names = ' · '.join(e(u['title']) for u in ready[:3])
+        return (f'<a class="home-subject home-subject-pic subj-{s["id"]}" href="{L(s["path"])}"><span class="hs-pics n{min(len(pick),3)}" aria-hidden="true">{shots}</span>'
+                f'<span class="hs-body">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{names} and more</small>'
+                f'<em>{len(ready)} {"unit" if len(ready) == 1 else "units"} · {n} lessons <span aria-hidden="true">→</span></em></span></a>')
     tiles = ''.join(tile(s) for s in SITE['subjects'] if any(u['id'] in UNITS for u in s['units']))
     feats = ''.join(unit_card(frm, u, s) for s in SITE['subjects'] for u in s['units'] if u['id'] in UNITS and u['id'] in FEATURED)
     paths = [('Students', 'I am learning', 'Start here: how a lesson works, and where to begin.', 'start-here.html', 'student'),
@@ -538,15 +543,16 @@ def build_home():
     audience = ''.join(f'<a class="audience-card aud-{k}" href="{L(href)}"><span class="aud-tag">{who}</span><strong>{e(t)}</strong><small>{e(d)}</small><em aria-hidden="true">→</em></a>' for who, t, d, href, k in paths)
     art = hero_art(frm, ['regions-of-canada', 'ancient-civilizations', 'place-value'])
     body = (f'<div class="home-landing"><header class="subject-hero home-hero{" has-art" if art else ""}"><div class="hero-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1><p>{e(h["intro"])}</p>'
-            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button></div>{art}</header>'
-            f'<section class="audience-row" aria-label="Choose your path">{audience}</section>'
+            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button>'
+            f'<p class="home-quick"><span>Not sure where to start?</span><a href="{L(UNITS["regions-of-canada"]["path"])}">Explore Canada’s regions</a><a href="{L(UNITS["ancient-civilizations"]["path"])}">Travel to ancient cities</a><a href="{L(UNITS["weather-climate"]["path"])}">Run a weather station</a><a href="{L(UNITS["hatchet"]["path"])}">Survive with Brian</a></p></div>{art}</header>'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
-            f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>Choose a subject</h2><div class="home-subjects">{tiles}</div></section>'
-            f'<section class="topic-section"><div class="section-kicker">Popular right now</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Four subjects, {sum(len(d.get('lessons', [])) for d in UNITS.values())} lessons</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
+            f'<section class="topic-section"><div class="section-kicker">Great places to start</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
             f'<section class="topic-section home-regions"><div class="hr-text"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
             f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region on the map to start.</p>'
             f'<a class="primary hr-link" href="{L(UNITS["regions-of-canada"]["path"])}">Open Regions of Canada <span aria-hidden="true">→</span></a></div><div class="hr-map">{region_map(frm)}</div></section>'
-            f'{ad(frm, "home")}</div>')
+            f'{ad(frm, "home")}'
+            f'<section class="topic-section home-audience" aria-label="Choose your path"><div class="section-kicker">New here?</div><h2>Who is this site for?</h2><div class="audience-row">{audience}</div></section></div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True))
 
 FEATURED = {'regions-of-canada', 'ancient-civilizations', 'place-value', 'weather-climate', 'hatchet', 'sun-moon-sky'}
