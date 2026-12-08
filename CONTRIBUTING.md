@@ -88,3 +88,8 @@ Also: `path, title, intro, description, teaches`, and optional `seo_title` (hub 
   - follows the parent page's `.dark` class
 - Verify in a real browser (Playwright) at 320, 375, 768 and 1366px before opening a PR.
 - Never change or remove the analytics or AdSense IDs.
+
+## Lesson backbone (scripts/backbone.py)
+Every lesson builder gives its blocks to `backbone.assemble()`. Same order and same "On this page" labels on every lesson:
+Start here, Learn It, Video (then the quick check "Did it click?"), Explore (true stories, people, labs, maps, interactives), Examples ("Look closer" in Social and LA), Guided practice, Practice (and writing), Connections (real world, go further, missions), Activities & extra help.
+Do not add a new top-level section: add a block with an existing key, or give `backbone.ORDER` a new key inside the right step. Hubs: Lessons first, then stories, Try it, Word wall, Video, Mixed review, Challenge, Activities, For grown-ups.
