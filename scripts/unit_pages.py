@@ -3,6 +3,7 @@ Learn It, Video, Explore, Examples, Guided Practice, Practice, Connections,
 Activities & extra help (only sections with real content are shown)."""
 import json
 import extras
+import backbone
 import viz
 
 def build(b):
@@ -101,68 +102,60 @@ def build_lesson(b, subj, unit, i, l):
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
-    secs = ([('story', 'The story')] if l.get('story') else []) + [('learn', 'Learn It')]
-    if l.get('video'): secs.append(('video', 'Video'))
-    if l.get('quick_check'): secs.append(('check', 'Quick check'))
-    if l.get('stories'): secs.append(('stories', 'True stories'))
-    if l.get('meet'): secs.append(('meet', 'Meet the people'))
-    if l.get('explore'): secs.append(('explore', 'Explore'))
-    if l.get('examples'): secs.append(('examples', 'Look closer' if subj['id'] in ('social', 'la') else 'Examples'))
-    if l.get('guided'): secs.append(('guided', 'Guided Practice'))
-    if l.get('practice'): secs.append(('practice', 'Practice'))
-    if l.get('connections'): secs.append(('connections', 'Connections'))
-    if l.get('challenge'): secs.append(('challenge', 'Go further'))
-    if l.get('missions'): secs.append(('missions', 'Missions'))
-    if l.get('activities'): secs.append(('activities', 'Activities & extra help'))
+    humanities = subj['id'] in ('social', 'la')
     ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>'
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
                     for n, x in enumerate(l['learn']))
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
-    parts = [extras.big_picture(l, secs, aside=aside), extras.story(l, L), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + ('' if l.get('story') else extras.true_story(l)) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
+    blocks = [('story', 'story', extras.story(l, L)), ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + ('' if l.get('story') else extras.true_story(l)) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
              + extras.photos(l) + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
-             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>']
+             + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>')]
+    # Backbone (scripts/backbone.py): every block says which step it belongs to; assemble() orders them the same way on every page.
     if l.get('video'):
-        parts.append(b.video_section(l['video']))
-    parts.append(extras.quick_check(l))  # Video sits directly under Learn It (CONTRIBUTING lesson order); the check follows
-    parts.append(extras.stories(l))
-    parts.append(extras.meet(l))
-    parts.append(b.ad(frm, 'early'))
+        blocks.append(('video', 'video', b.video_section(l['video'])))
+    blocks.append(('check', 'check', extras.quick_check(l)))
+    blocks.append(('stories', 'stories', extras.stories(l)))
+    blocks.append(('meet', 'meet', extras.meet(l)))
+    blocks.append(('ad_early', '', b.ad(frm, 'early')))
     if l.get('explore'):
         x = l['explore']
-        parts.append(f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>')
+        blocks.append(('explore', 'explore', f'<section id="explore" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
     if l.get('examples'):
-        humanities = subj['id'] in ('social', 'la')
         head, kick, tip = (('Look closer', 'Think like a detective', 'Reveal one clue at a time. Guess what comes next before you tap.') if humanities
                            else ('Worked examples', 'See the thinking', 'Try to predict each step before you reveal it.'))
-        parts.append(f'<section id="examples" class="topic-section example-section"><div class="section-kicker">{kick}</div><h2>{head}</h2>'
-                     f'<p>{tip}</p>{worked(l["examples"], e, humanities)}</section>')
+        blocks.append(('examples', 'examples', f'<section id="examples" class="topic-section example-section"><div class="section-kicker">{kick}</div><h2>{head}</h2>'
+                     f'<p>{tip}</p>{worked(l["examples"], e, humanities)}</section>'))
     if l.get('misconception'):
         m = l['misconception']
-        parts.append(f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2><details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>')
+        blocks.append(('misconception', '', f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2><details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>'))
     if l.get('guided'):
         g = l['guided']
-        parts.append(f'<section id="guided" class="guided-section"><div class="section-kicker">Try together</div><h2>Guided practice</h2>'
-                     f'<p class="guided-problem">{e(g["problem"])}</p>{guided(g, e)}</section>')
-    parts.append(b.ad(frm, 'reading-break'))
+        blocks.append(('guided', 'guided', f'<section id="guided" class="guided-section"><div class="section-kicker">Try together</div><h2>Guided practice</h2>'
+                     f'<p class="guided-problem">{e(g["problem"])}</p>{guided(g, e)}</section>'))
+    blocks.append(('ad_break', '', b.ad(frm, 'reading-break')))
     if l.get('practice'):
-        parts.append(b.quiz_section(l['practice'], 'practice', 'Your turn', 'Practice', 'Choose an answer. If you miss one, the feedback explains the thinking.'))
+        blocks.append(('practice', 'practice', b.quiz_section(l['practice'], 'practice', 'Your turn', 'Practice', 'Choose an answer. If you miss one, the feedback explains the thinking.')))
     if l.get('connections'):
         c = l['connections']
-        parts.append(f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
+        blocks.append(('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                      f'<div class="context-callout"><strong>Where you see it</strong><p>{e(c["real_world"])}</p></div>'
-                     + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>')
+                     + (f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(c["think"])}</p></div>' if c.get('think') else '') + '</section>'))
     if l.get('write_prompt'):
         wp = l['write_prompt']
         wid = f'{unit["id"]}-{l["slug"]}-write'
-        parts.append(f'<section id="write" class="topic-section"><div class="section-kicker">In your own words</div><h2>{e(wp["q"])}</h2>'
+        blocks.append(('write', 'write', f'<section id="write" class="topic-section"><div class="section-kicker">In your own words</div><h2>{e(wp["q"])}</h2>'
                      f'<div class="write-q"><textarea id="{wid}" class="write-box" data-save="answer:{wid}" rows="4" placeholder="Type your answer in full sentences…" aria-label="{e(wp["q"])}"></textarea>'
                      '<span class="write-saved" aria-live="polite"></span>'
-                     f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>')
-    parts.append(extras.challenge(l))
-    parts.append(extras.missions(l))
+                     f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>'))
+    blocks.append(('challenge', 'challenge', extras.challenge(l)))
+    blocks.append(('missions', 'missions', extras.missions(l)))
     if l.get('activities'):
-        parts.append(b.activities_section(frm, l['activities']))
-    parts.append(extras.grownups(l) + extras.lexicon(unit))
+        blocks.append(('activities', 'activities', b.activities_section(frm, l['activities'])))
+    blocks.append(('grownups', '', extras.grownups(l) + extras.lexicon(unit)))
+    # The big picture shows "Your path" from the sections that exist, so assemble once without it, then again with it.
+    _, secs = backbone.assemble(blocks + ([('big_picture', 'big-picture', '<i></i>')] if l.get('big_picture') else []), humanities)
+    blocks.append(('big_picture', 'big-picture', extras.big_picture(l, secs, aside=aside)))
+    page_html, secs = backbone.assemble(blocks, humanities)
     prev_l = unit['lessons'][i - 1] if i > 0 else None
     next_l = unit['lessons'][i + 1] if i + 1 < len(unit['lessons']) else None
     pager = '<nav class="lesson-pager" aria-label="Previous and next lesson">'
@@ -173,7 +166,7 @@ def build_lesson(b, subj, unit, i, l):
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{b.lesson_steps(frm, unit, i)}{pager}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{page_html}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     b.page(frm, l.get('seo_title', l['title']), l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
@@ -185,7 +178,7 @@ def build_hub(b, subj, unit):
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
     secs = [('lessons', 'Lessons')] + ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
-    if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav']))
+    if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav'] if unit.get('hub_explore') else 'Try it'))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
@@ -193,7 +186,7 @@ def build_hub(b, subj, unit):
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
     if extras.mission_board(unit, L): secs.append(('missions', 'Missions'))
     if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
-    secs.append(('helping', 'Helping with this unit?'))
+    secs.append(('helping', 'For grown-ups'))
     if all(l.get('card') for l in unit['lessons']):
         # optional visual lesson cards: each lesson gives a picture ('card') drawn in code
         cards = ''.join(f'<a class="lesson-card" href="{L(l["path"])}"><span class="lesson-card-art"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></span>'

@@ -15,6 +15,7 @@ import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras
+import backbone
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -317,7 +318,7 @@ def region_explorer(frm, unit):
         cards += (f'<article class="rx-card region-{l["region"]}" data-card="{l["region"]}"{"" if n == 0 else " hidden"}>'
                   f'<span class="rx-kicker">Region {n + 1} of {len(unit["lessons"])}</span><h3>{e(l["title"])}</h3><p class="rx-tagline">{e(l["tagline"])}</p>'
                   f'<dl class="rx-facts">{facts}</dl><a class="rx-open" href="{L(l["path"])}">Open the {e(l["nav_title"])} lesson <span aria-hidden="true">→</span></a></article>')
-    return (f'<section id="regions" class="rx" data-region-explorer><div class="rx-head"><div class="section-kicker">Start exploring</div>'
+    return (f'<section id="regions" class="rx" data-region-explorer><div class="rx-head"><div class="section-kicker">Lessons: start exploring</div>'
             f'<h2>Six regions, one huge country</h2><p>A physical region is an area where the land, climate and plants are alike. Tap a region on the map, or pick one below.</p></div>'
             f'<div class="rx-stage"><div class="rx-map">{region_map(frm)}</div>'
             f'<div class="rx-panel" aria-live="polite">{cards}</div></div>'
@@ -384,8 +385,6 @@ def build_region_lesson(unit, i, l):
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('stories', 'True stories')] if l.get('stories') else []) + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map')] + ([('examples', 'Look closer')] if l.get('examples') else []) + [('practice', 'Practice'), ('connections', 'Connections')] + ([('write', 'In your words')] if l.get('write_prompt') else []) \
-        + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
     import region_visuals
     def vis(n, x):
@@ -400,24 +399,33 @@ def build_region_lesson(unit, i, l):
     pager += f'<a class="pager-prev" href="{L(prev_l["path"])}"><small>← Previous region</small><strong>{e(prev_l["nav_title"])}</strong></a>' if prev_l else f'<a class="pager-prev" href="{L(unit["path"])}"><small>← Back to</small><strong>All regions</strong></a>'
     pager += f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next region →</small><strong>{e(next_l["nav_title"])}</strong></a>' if next_l else f'<a class="pager-next" href="{L(unit["path"])}"><small>Finished? →</small><strong>Mixed review</strong></a>'
     pager += '</nav>'
+    blocks = [
+        ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
+                           f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'),
+        ('check', 'check', extras.quick_check(l)),
+        ('video', 'video', video_section(l['video'])),
+        ('video2', 'video2', video_section(l['video2'], 'video2', 'More to watch') if l.get('video2') else ''),
+        ('stories', 'stories', extras.stories(l)), ('meet', 'meet', extras.meet(l)),
+        ('ad_early', '', ad(frm, 'early')),
+        ('visit', 'explore', region_visit(frm, l)), ('lab', 'lab', region_lab(frm, l)),
+        ('map', 'map', f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
+                       f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'),
+        ('examples', 'examples', region_look_closer(l)),
+        ('practice', 'practice', quiz_section(l['check'], 'practice', 'Your turn', 'Practice', 'Choose an answer. You will see why it is right or what to rethink.')),
+        ('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
+                                       f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
+                                       f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'),
+        ('write', 'write', region_write(unit, l)),
+        ('challenge', 'challenge', extras.challenge(l)), ('ad_break', '', ad(frm, 'reading-break')),
+        ('activities', 'activities', activities_section(frm, l['activities'])),
+        ('grownups', '', extras.grownups(l)),
+    ]
+    _, secs = backbone.assemble(blocks + [('big_picture', 'big-picture', '<i></i>')], True)
+    blocks.append(('big_picture', 'big-picture', extras.big_picture(l, secs, aside=glance)))
+    page_html, secs = backbone.assemble(blocks, True)
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs, aside=glance)}'
-            f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
-            f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
-            f'{extras.quick_check(l)}{video_section(l["video"])}{video_section(l["video2"], 'video2', 'More to watch') if l.get('video2') else ''}{extras.stories(l)}{extras.meet(l)}'
-            f'{ad(frm, "early")}'
-            f'{region_visit(frm, l)}{region_lab(frm, l)}'
-            f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
-            f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
-            + region_look_closer(l)
-            + quiz_section(l['check'], 'practice', 'Your turn', 'Check what you know', 'Choose an answer. You will see why it is right or what to rethink.')
-            + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
-            f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
-            f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
-            + region_write(unit, l) +
-            f'{extras.challenge(l)}{ad(frm, "reading-break")}'
-            f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
@@ -453,7 +461,7 @@ def build_regions_hub(unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('regions', 'The six regions'), ('compare', 'Compare'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'Helping with this unit?')]
+    secs = [('regions', 'Lessons'), ('compare', 'Compare'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'For grown-ups')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
@@ -562,7 +570,7 @@ def build_student_start():
     L = lambda p: link(frm, p)
     flow = [('Learn It', 'Short ideas with pictures. Press Listen to hear any idea read out loud.'), ('Video', 'A short video with a job to do while you watch.'),
             ('Explore', 'Touch it, drag it, change it. See how it works.'), ('Examples', 'See the thinking, one step at a time.'),
-            ('Guided Practice', 'Try it with hints beside you.'), ('Practice', 'Questions that explain every mistake.'),
+            ('Guided practice', 'Try it with hints beside you.'), ('Practice', 'Questions that explain every mistake.'),
             ('Connections', 'Spot it in the real world.'), ('Activities & extra help', 'Games, printables and more help.')]
     steps = ''.join(f'<li><b>{i}</b><span><strong>{t}</strong>{d}</span></li>' for i, (t, d) in enumerate(flow, 1))
     subj = ''.join(f'<a class="home-subject subj-{s["id"]}" href="{L(s["path"])}">{icon(s["icon"])}<strong>{e(s["title"])}</strong><small>{e(s["intro"])}</small></a>'
@@ -574,7 +582,7 @@ def build_student_start():
     body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Start here</span></nav>'
             '<p class="eyebrow">For students</p><h1>Start here</h1><p>Every lesson works the same way, so once you learn one you know them all. Pick a subject, pick a unit, and follow the steps.</p></header>'
             f'<section class="topic-section"><div class="section-kicker">Every lesson</div><h2>Eight steps in every lesson</h2><ol class="flow-steps">{steps}</ol>'
-            '<p class="muted">Some lessons also open with a true story or a quick quiz, and Social Studies calls the Examples step “Look closer”. You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
+            '<p class="muted">Every lesson opens with <b>Start here</b>: the big picture and, in many lessons, a story. The quick check (“Did it click?”) sits right after the video. True stories, people, labs and maps live inside <b>Explore</b>. Social Studies and Language Arts call Examples “Look closer”. You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
             f'<section class="topic-section"><div class="section-kicker">Pick one</div><h2>Where do you want to go?</h2><div class="home-subjects">{subj}</div></section>'
             f'<section class="topic-section"><div class="section-kicker">Helpful buttons</div><h2>Things that make learning easier</h2><ul class="tool-list">{tl}</ul></section></div>')
     page(frm, 'Start here: how to use this site', 'A quick guide for students: how Grade 5 lessons work, where to begin and what the Listen, search and progress buttons do.', body, active='home', crumbs=[('Start here', frm)], publish=True)
