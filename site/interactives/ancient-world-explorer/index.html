@@ -269,6 +269,14 @@ html.dark .btn.pri{color:#06201d}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+.explore-list{margin-top:14px}
+.el-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}.el-head b{font-family:Manrope,sans-serif;font-size:14px}.el-count{color:var(--muted);font-size:12px}
+.el-bar{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 4px;overflow:hidden}.el-bar i{display:block;height:100%;background:var(--teal,#0f766e);border-radius:3px;transition:width .5s}
+.explore-list .afl button{display:inline-flex;align-items:center;gap:6px}
+.explore-list .afl button.seen{background:var(--soft);font-weight:700}
+.gd{width:9px;height:9px;border-radius:50%;flex:none;background:#8a98ae}.gd.river{background:#4c9a2a}.gd.coast{background:#1b8fb8}.gd.desert{background:#c98a1b}.gd.other{background:#b45309}
+@media (max-width:939px){.explore-list{display:none}}
 </style>
 </head>
 <body class="m-rivers">
@@ -759,7 +767,9 @@ function cardHTML(c){
      <span class="row"><button class="btn sm" data-act="prev" aria-label="Previous place">${IC.prev}</button><button class="btn sm" data-act="zoomto">Zoom in</button><button class="btn sm" data-act="next" aria-label="Next place">${IC.next}</button></span></div>
   </div>`;
 }
+const SEEN=new Set();
 function renderPanel(){
+  if(S.sel&&BYID[S.sel])SEEN.add(S.sel);
   panel.setAttribute('aria-labelledby','tab-'+S.mode);
   let h='';
   if(S.mode!=='coords' && S.sel && visibleMarker(S.sel)){ h=cardHTML(BYID[S.sel]); }
@@ -774,6 +784,9 @@ function renderPanel(){
      ${S.layers.fertile?'<p class="small lnote"><b style="color:var(--fertile)">Green glow</b> = fertile land (soil good for farming) in the four great river valleys.</p>':''}
      ${S.layers.coast?'<p class="small lnote"><b style="color:var(--coast)">Blue glow</b> = the Mediterranean coast, where people traded by ship.</p>':''}
      <div class="legend"><span><i></i>Ancient (about 3000 BCE to 500 CE)</span>${S.layers.later?'<span><i class="g"></i>Later (after 500 CE)</span>':''}<span><i class="r"></i>Great rivers</span></div>
+     <div class="explore-list"><div class="el-head"><b>Places to explore</b><span class="el-count">${[...SEEN].filter(id=>!BYID[id].later).length} of ${CIVS.filter(c=>!c.later).length} visited</span></div>
+      <div class="el-bar"><i style="width:${Math.round([...SEEN].filter(id=>!BYID[id].later).length/CIVS.filter(c=>!c.later).length*100)}%"></i></div>
+      <div class="afl">${CIVS.filter(c=>!c.later).map(c=>`<button class="btn${SEEN.has(c.id)?' seen':''}" data-act="open" data-id="${c.id}"><span class="gd ${c.group}"></span>${esc(c.label)}${SEEN.has(c.id)?' ✓':''}</button>`).join('')}</div></div>
      <div class="challenge${S.reveal?' rev':''}"><div class="ch-q"><span><b>Challenge</b>Most early civilizations grew beside a river or a coast. Can you find one that did not?</span>${S.reveal?'':'<button class="btn sm" data-act="reveal"><span class="lg">Show the answer</span><span class="sh">Answer</span></button>'}</div>
        ${S.reveal?`<div class="ch-q" style="margin-top:6px"><span><b style="display:inline">Answer:</b> every place here had a river or the sea nearby. <b style="display:inline">Petra</b> comes closest to breaking the rule. It was a desert city that saved rare rainwater and grew rich from camel caravans.</span><button class="btn sm" data-act="open" data-id="petra">Show Petra</button></div>`
        :''}
