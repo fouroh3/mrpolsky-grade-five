@@ -684,6 +684,7 @@ def build_home():
             f'<ul class="hh-stats"><li><b>{nlessons}</b> lessons</li><li><b>{len(stories)}</b> true stories</li><li><b>{len(facts)}</b> “wait, really?” facts</li><li><b>{nvideos}</b> videos</li></ul>'
             f'<p class="home-quick"><span>Jump in:</span><a href="{L(UNITS["regions-of-canada"]["path"])}">Canada’s regions</a><a href="{L(UNITS["ancient-civilizations"]["path"])}">Ancient cities</a><a href="{L(UNITS["weather-climate"]["path"])}">Weather</a><a href="{L(UNITS["hatchet"]["path"])}">Hatchet</a></p></div>'
             f'<div class="hh-story" aria-live="polite"><div class="hh-story-head"><span>Story of the day</span><button type="button" class="hh-shuffle" aria-label="Show another true story">Another story ↻</button></div><div id="hh-story-slot">{hero_story}</div></div></header>'
+            f'{ad(frm, "home")}'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
             f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
             f'<section class="topic-section home-facts"><div class="section-kicker">Wait, really?</div><h2>Facts that sound made up (but aren’t)</h2><div class="fact-grid" id="fact-grid">{fact_cards}</div></section>'
@@ -696,7 +697,6 @@ def build_home():
             f'<section class="topic-section home-regions"><div class="hr-text"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
             f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region on the map to start.</p>'
             f'<a class="primary hr-link" href="{L(UNITS["regions-of-canada"]["path"])}">Open Regions of Canada <span aria-hidden="true">→</span></a></div><div class="hr-map">{region_map(frm)}</div></section>'
-            f'{ad(frm, "home")}'
             f'<section class="topic-section home-audience" aria-label="Choose your path"><div class="section-kicker">New here?</div><h2>Who is this site for?</h2><div class="audience-row">{audience}</div></section>'
             f'<script type="application/json" id="home-data">{data}</script></div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',))
