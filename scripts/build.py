@@ -251,8 +251,20 @@ def lesson_picker(frm, unit, current_path):
 TYPE_LABEL = {'video': 'Video', 'interactive': 'Interactive activity', 'game': 'Game', 'explanation': 'Step-by-step explanation',
               'reference': 'Illustrated reference', 'printable': 'Printable', 'practice': 'Practice'}
 
+def inline_links(frm, items, n):
+    """Activities marked "idea": N sit under Learn It idea N as small link chips instead of in the bottom grid."""
+    mine = [a for a in items if a.get('idea') == n]
+    if not mine:
+        return ''
+    icon = {'video': '\u25b6', 'interactive': '\u25c9', 'printable': '\u2193'}
+    chips = ''.join(
+        f'<a class="idea-link type-{a["type"]}" href="{e(a["url"] if a["url"].startswith("http") else link(frm, a["url"]))}" target="_blank" rel="noopener" title="{e(a["desc"])}">'
+        f'<span aria-hidden="true">{icon.get(a["type"], chr(0x2197))}</span><b>{e(a["title"])}</b><small>{e(a["provider"])}</small></a>' for a in mine)
+    return f'<div class="idea-links"><span>Go deeper</span>{chips}</div>'
+
 def activities_section(frm, items, heading='Activities & extra help', sid='activities'):
     cards = []
+    items = [a for a in items if not a.get('idea')]
     for a in items:
         url = a['url']
         external = url.startswith('http')

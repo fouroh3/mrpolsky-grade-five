@@ -1436,3 +1436,24 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
   .idea-visual:has(.rv-stat),.idea-visual:has(>div[role=img]){align-self:stretch!important;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-4);border-radius:16px;background:var(--g5-soft,rgba(37,99,197,.07))}
 }
 @media(min-width:900px){.idea-visual>div[role=img]{flex-direction:column!important;align-items:flex-start!important;gap:.5rem!important}}
+
+/* Links worked into the lesson: chips under the Learn It idea they belong to */
+.idea-links{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
+.idea-links>span{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:.2rem}
+.idea-link{display:inline-flex;flex-direction:column;gap:.05rem;padding:.5rem .8rem .5rem 2rem;position:relative;border-radius:12px;border:1.5px solid var(--g5-line,#d9dee7);background:var(--paper,#fff);text-decoration:none;color:inherit;max-width:100%;transition:border-color .15s,transform .15s}
+.idea-link>span{position:absolute;left:.75rem;top:.55rem;font-size:.85rem;color:var(--accent,#2563c5)}
+.idea-link b{font-size:.92rem;line-height:1.25}
+.idea-link small{font-size:.76rem;opacity:.7}
+.idea-link:hover,.idea-link:focus-visible{border-color:var(--accent,#2563c5);transform:translateY(-1px)}
+.idea-link.type-video>span{color:#b91c1c}
+.dark .idea-link{background:rgba(255,255,255,.04)}
+@media(min-width:900px){
+  .idea>div:has(>.idea-visual)>.idea-links{grid-column:1/-1!important;grid-row:3}
+  .idea>div:has(>.idea-visual .idea-links)>.idea-visual,.idea>div:has(>.idea-links):has(>.idea-visual)>.idea-visual{grid-row:1/span 2!important}
+}
+.idea-link{max-width:min(100%,22rem)}
+.idea-link{flex-direction:row;align-items:baseline;gap:.45rem;padding:.4rem .8rem .4rem 1.9rem;border-radius:999px}
+.idea-link>span{top:.45rem}
+.idea-link b{font-size:.88rem}
+.idea-link small{white-space:nowrap}
+.idea-link{max-width:min(100%,34rem)}.idea-link b{flex:0 1 auto}
