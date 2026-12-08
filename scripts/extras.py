@@ -251,3 +251,22 @@ def story_strip(unit, link_to):
         return ''
     return ('<section id="stories" class="topic-section story-strip"><div class="section-kicker">Start with a story</div><h2>True stories from the ancient world</h2>'
             f'<p>Every lesson opens with a real story: a mystery, a mission, a near-disaster. Pick one that sounds amazing.</p><div class="story-strip-grid">{tiles}</div></section>')
+
+def civ_files(unit, link_to):
+    """Hub reference: 'Civilization files'. unit['files'] = [{name, tag, accent, when, where, ideas[], wow, legacy, meet[slugs], lessons[slugs]}].
+    Cards open one at a time; each links to the lessons and 'Meet' pages that use it."""
+    files = unit.get('files')
+    if not files:
+        return ''
+    by = {l['slug']: l for l in unit.get('lessons', [])}
+    cards = ''
+    for f in files:
+        ideas = ''.join(f'<li>{e(i)}</li>' for i in f['ideas'])
+        links = ''.join(f'<a href="{e(link_to(by[s]["path"]))}">{e(by[s]["title"])}</a>' for s in f.get('lessons', []) if s in by)
+        meets = ''.join(f'<a class="civ-meet" href="{e(link_to(by[s]["path"]))}">Meet: {e(by[s]["title"].replace("Meet ", ""))}</a>' for s in f.get('meet', []) if s in by)
+        cards += (f'<details class="civ-card" style="--civ:{e(f["accent"])}" name="civ-file"><summary><span class="civ-name">{e(f["name"])}</span><span class="civ-tag">{e(f["tag"])}</span>'
+                  f'<span class="civ-when">{e(f["when"])}</span></summary><div class="civ-body"><p class="civ-where"><b>Where:</b> {e(f["where"])}</p>'
+                  f'<ul class="civ-ideas">{ideas}</ul><p class="civ-wow"><b>Wow:</b> {e(f["wow"])}</p><p class="civ-legacy"><b>Still with us:</b> {e(f["legacy"])}</p>'
+                  f'<div class="civ-links">{meets}{links}</div></div></details>')
+    return ('<section id="files" class="topic-section civ-files"><div class="section-kicker">Reference</div><h2>Civilization files</h2>'
+            f'<p>Who were they, when and where did they live, and what did they leave behind? Open a file for the quick facts, then jump to the lessons that use it.</p><div class="civ-grid">{cards}</div></section>')

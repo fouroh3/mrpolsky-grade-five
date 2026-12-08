@@ -1071,3 +1071,23 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 .story-tile:hover img{transform:scale(1.05)}
 .story-tile:focus-visible{outline:3px solid var(--unit-accent,#0f766e);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.story-tile img{transition:none}}
+
+/* ---- Civilization files ---- */
+.civ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.75rem;margin-top:.9rem;align-items:start}
+.civ-card{border:1.5px solid var(--line,#dbe4f1);border-top:6px solid var(--civ,#0f766e);border-radius:16px;background:var(--paper,#fff)}
+.civ-card summary{list-style:none;cursor:pointer;padding:.85rem 1rem;display:grid;gap:.1rem;min-height:44px}
+.civ-card summary::-webkit-details-marker{display:none}
+.civ-name{font-weight:750;font-size:1.08rem;line-height:1.25}
+.civ-tag{color:var(--civ,#0f766e);font-weight:650;font-size:.88rem}
+.civ-when{font-size:.84rem;color:var(--muted,#536481)}
+.civ-card summary::after{content:"Open the file +";margin-top:.35rem;font-size:.8rem;font-weight:700;color:var(--civ,#0f766e)}
+.civ-card[open] summary::after{content:"Close −"}
+.civ-body{padding:0 1rem 1rem;line-height:1.5}
+.civ-body p{margin:.5rem 0}
+.civ-ideas{margin:.4rem 0 .5rem;padding-left:1.15rem}.civ-ideas li{margin:.3rem 0}
+.civ-wow{padding:.55rem .7rem;border-radius:10px;background:color-mix(in srgb,var(--civ,#0f766e) 10%,transparent)}
+.civ-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.civ-links a{font-size:.84rem;padding:.35rem .65rem;border-radius:999px;border:1.5px solid var(--line,#dbe4f1);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.civ-links a.civ-meet{border-color:var(--civ,#0f766e);color:var(--civ,#0f766e);font-weight:650}
+.civ-links a:hover{background:color-mix(in srgb,var(--civ,#0f766e) 10%,transparent)}
+.civ-card summary:focus-visible,.civ-links a:focus-visible{outline:3px solid var(--civ,#0f766e);outline-offset:2px}
