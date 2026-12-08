@@ -9,7 +9,7 @@ Source: https://curriculum.learnalberta.ca/curriculum/en/gfc/LANENG/LANENG5 (K-6
 | Vocabulary | Word Study (word parts, origins, shades of meaning, context clues, figurative language); vocab pills everywhere | |
 | Comprehension | Reading Responses, novel units | inferring, evaluating, perspective and context |
 | Writing incl. research | Story Writing, Inform/Persuade/Present (research-detectives, write-to-inform, write-to-persuade) | |
-| Conventions | Grammar unit | Grammar and Spelling, Grammar Toolbox (pronouns, joiners, adverbs, parentheses, abbreviations) | |
+| Conventions | Grammar and Spelling; Grammar Toolbox (pronouns, joiners, adverbs, parentheses, abbreviations) | |
 
 Quick-quiz name is now "Did it click?" site-wide (Regions "Check what you know" removed).
 
