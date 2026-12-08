@@ -1010,3 +1010,84 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 }
 .hr-map .region-map{margin:0}
 @media(min-width:1151px){.home-landing .unit-card-grid:not([data-n]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---- Storybook: a true, illustrated story that opens a lesson ---- */
+.story-section{--sb-bg:#0d1526;--sb-ink:#f4efe3}
+.story-label{margin:.1rem 0 .9rem;font-size:.92rem;color:var(--muted,#536481)}
+.storybook{position:relative;border-radius:22px;background:var(--sb-bg);color:var(--sb-ink);box-shadow:0 18px 40px -22px rgba(8,15,35,.55);overflow:hidden}
+.story-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;container-type:inline-size;outline-offset:-3px}
+.story-track::-webkit-scrollbar{display:none}
+.story-panel{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.story-panel figure{margin:0;aspect-ratio:16/9;background:#0b1220;position:relative}
+.story-panel img{display:block;width:100%;height:100%;object-fit:cover}
+.story-text{padding:1.1rem 1.25rem 4.3rem}
+.story-step{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f6c667;margin-bottom:.35rem}
+.story-text h3{margin:0 0 .45rem;font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.2;color:#fff}
+.story-text p{margin:0;font-size:1.06rem;line-height:1.6;max-width:62ch;color:#eae4d4}
+.story-wonder{background:linear-gradient(135deg,#143b3a,#0d1526 70%);align-content:center}
+.story-wonder .story-text{padding:2rem 1.5rem 4.5rem}
+.story-wonder h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.story-nav{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1rem;background:linear-gradient(transparent,rgba(8,13,28,.92) 55%)}
+.story-nav button{min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 1rem}
+.story-nav button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.story-nav button:disabled{opacity:.35;cursor:default}
+.story-nav button:focus-visible{outline:3px solid #f6c667;outline-offset:2px}
+.story-dots{display:flex;gap:.55rem;align-items:center}
+.story-nav .story-dots button{min-width:0;min-height:0;width:12px;height:12px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);position:relative}
+.story-nav .story-dots button[aria-current="true"]{background:#f6c667;transform:scale(1.3)}
+.story-nav .story-dots button::after{content:"";position:absolute;inset:-16px -6px}
+.story-source{margin:.8rem 0 0;font-size:.88rem;color:var(--muted,#536481);max-width:70ch}
+@container (min-width:700px){
+  .story-panel{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr}
+  .story-panel figure{aspect-ratio:auto;min-height:340px}
+  .story-text{align-self:center;padding:1.5rem 1.6rem 4.6rem}
+  .story-wonder{grid-template-columns:minmax(0,1fr)}
+}
+.story-text .read-btn-mini{margin-left:.35rem;vertical-align:middle;color:#fff}
+@media (prefers-reduced-motion:reduce){.story-track{scroll-behavior:auto}}
+@media print{.story-nav{display:none}.story-track{display:block}.story-panel{break-inside:avoid;margin-bottom:1rem}}
+
+/* ---- Did you know? cards ---- */
+.wow-box{margin-top:var(--sp-6,2rem)}
+.wow-box h3{margin:0 0 .15rem}
+.wow-grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.7rem;margin-top:.7rem}
+.wow-card{border:1.5px solid var(--line,#dbe4f1);border-radius:16px;background:var(--paper,#fff);overflow:hidden}
+.wow-card summary{list-style:none;cursor:pointer;display:flex;gap:.65rem;align-items:flex-start;padding:.9rem 1rem;font-weight:650;line-height:1.35;min-height:44px}
+.wow-card summary::-webkit-details-marker{display:none}
+.wow-card summary span{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--unit-accent,#0f766e);color:#fff;font-weight:800;font-size:.95rem}
+.wow-card[open]{border-color:var(--unit-accent,#0f766e);background:color-mix(in srgb,var(--unit-accent,#0f766e) 7%,var(--paper,#fff))}
+.wow-card[open] summary span{transform:rotate(12deg)}
+.wow-card p{margin:0;padding:0 1rem 1rem 3.3rem;line-height:1.55}
+.wow-card summary:focus-visible{outline:3px solid var(--unit-accent,#0f766e);outline-offset:-3px}
+
+/* ---- Hub: the unit's true stories ---- */
+.story-strip{margin-top:var(--sp-6,2rem)}
+.story-strip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.8rem;margin-top:.8rem}
+.story-tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;color:#fff;text-decoration:none;background:#0d1526;box-shadow:0 10px 24px -16px rgba(8,15,35,.6)}
+.story-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.story-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,10,24,.88))}
+.story-tile span{position:absolute;left:.8rem;right:.8rem;bottom:.7rem;z-index:1;font-weight:700;line-height:1.25;font-size:.98rem}
+.story-tile small{display:block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem;color:#f6c667;margin-bottom:.15rem}
+.story-tile:hover img{transform:scale(1.05)}
+.story-tile:focus-visible{outline:3px solid var(--unit-accent,#0f766e);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.story-tile img{transition:none}}
+
+/* ---- Civilization files ---- */
+.civ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.75rem;margin-top:.9rem;align-items:start}
+.civ-card{border:1.5px solid var(--line,#dbe4f1);border-top:6px solid var(--civ,#0f766e);border-radius:16px;background:var(--paper,#fff)}
+.civ-card summary{list-style:none;cursor:pointer;padding:.85rem 1rem;display:grid;gap:.1rem;min-height:44px}
+.civ-card summary::-webkit-details-marker{display:none}
+.civ-name{font-weight:750;font-size:1.08rem;line-height:1.25}
+.civ-tag{color:var(--civ,#0f766e);font-weight:650;font-size:.88rem}
+.civ-when{font-size:.84rem;color:var(--muted,#536481)}
+.civ-card summary::after{content:"Open the file +";margin-top:.35rem;font-size:.8rem;font-weight:700;color:var(--civ,#0f766e)}
+.civ-card[open] summary::after{content:"Close −"}
+.civ-body{padding:0 1rem 1rem;line-height:1.5}
+.civ-body p{margin:.5rem 0}
+.civ-ideas{margin:.4rem 0 .5rem;padding-left:1.15rem}.civ-ideas li{margin:.3rem 0}
+.civ-wow{padding:.55rem .7rem;border-radius:10px;background:color-mix(in srgb,var(--civ,#0f766e) 10%,transparent)}
+.civ-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.civ-links a{font-size:.84rem;padding:.35rem .65rem;border-radius:999px;border:1.5px solid var(--line,#dbe4f1);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.civ-links a.civ-meet{border-color:var(--civ,#0f766e);color:var(--civ,#0f766e);font-weight:650}
+.civ-links a:hover{background:color-mix(in srgb,var(--civ,#0f766e) 10%,transparent)}
+.civ-card summary:focus-visible,.civ-links a:focus-visible{outline:3px solid var(--civ,#0f766e);outline-offset:2px}
