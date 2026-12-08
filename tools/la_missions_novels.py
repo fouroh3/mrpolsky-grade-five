@@ -11,13 +11,13 @@ HATCHET = {
 ],
 "chapters-6-10": [
  M("apply", 1, "Design a shelter on paper", "Brian needs shelter. Draw a simple shelter you could build with branches and rocks, and label how it keeps out wind and rain.", "Sketch the shape.", "Label three parts and what each one does.", "Say which part took the most thinking."),
- M("investigate", 2, "Fire triangle test", "A fire needs fuel, heat and oxygen. With a grown-up and a safe, supervised candle, see what happens when one side of the triangle is taken away.", "Light a tea light on a heat-safe plate with a grown-up.", "Cover it with a jar. What happens, and which side did you take away?", "Write what you learned in one sentence."),
- M("explore", 1, "Berry safety hunt", "Many wild berries look the same but are not safe. Find out which berries are safe in your area and who knows for sure.", "Ask a grown-up or librarian for a local plant guide.", "Find two safe berries and two to avoid.", "Write the golden rule about eating wild plants."),
+ M("investigate", 2, "Fire triangle test", "A fire needs fuel, heat and oxygen. With a grown-up and a safe, supervised candle, see what happens when one side of the triangle is taken away.", "With a grown-up, light a tea light on a heat-safe plate. Tie back long hair and clear everything flammable away.", "Cover it with a jar. What happens, and which side did you take away?", "Write what you learned in one sentence."),
+ M("explore", 1, "Berry safety hunt", "Many wild berries look the same but are not safe. Find out which berries are safe in your area and who knows for sure.", "Ask a grown-up or librarian for a local plant guide.", "Find two safe berries and two to avoid.", "Write the golden rule: never eat a wild plant unless an adult who knows for sure says it is safe."),
  M("create", 2, "Survival cartoon: the porcupine problem", "Make a short comic that explains how to stay safe around wild animals like porcupines and bears.", "Pick one animal.", "Show 3 safe steps.", "Share it with a younger student."),
 ],
 "chapters-11-15": [
  M("apply", 1, "STOP, Think, Observe, Plan", "Use the S.T.O.P. method on a made-up problem, such as being lost at the mall or in a park.", "Write the situation.", "Fill in Stop, Think, Observe, Plan.", "Trade with a partner and add one idea."),
- M("investigate", 2, "How light bends in water", "Brian misses fish because of refraction. Test it yourself with a pencil in a glass of water.", "Put a pencil in a clear glass of water. Look from the side.", "Draw what you see.", "Write why a fisher would aim lower than where the fish seems to be."),
+ M("investigate", 2, "Why fish are not where they seem", "Fish look closer to the surface than they really are. Test the bending of light yourself with a pencil in a glass of water.", "Put a pencil in a clear glass of water. Look from the side.", "Draw what you see.", "Write why a fisher would aim lower than where the fish seems to be."),
  M("extend", 3, "Compare two survivors", "Compare Brian with Juliane Koepcke, a real teenager who survived in the Amazon. Make a chart of what each did to stay alive.", "Read the true story on this page.", "Make a two-column chart: the same, different.", "Write a paragraph: what helped each one most?"),
  M("create", 2, "Write a diary entry as Brian", "Write a short diary entry for one day in chapters 11 to 15. Use your own words, not the book's. Show how his thinking is changing.", "Pick the day.", "Write 5 to 7 sentences.", "Underline one sentence that shows he has changed."),
 ],
@@ -96,7 +96,7 @@ TUCK = {
 ],
 "ch-12-16-the-wheel-and-the-bargain": [
  M("apply", 2, "Water cycle wheel", "Make a wheel diagram of the water cycle with arrows and labels.", "Draw a circle.", "Add evaporation, condensation, precipitation, collection.", "Write one sentence for each."),
- M("investigate", 2, "Make a cloud", "Make a cloud in a jar with hot water, ice and a spray of hairspray, with a grown-up.", "Pour hot water in a jar.", "Place ice on the lid.", "Watch what forms and explain it."),
+ M("investigate", 2, "Make a mini cloud", "Make a mini cloud in a jar with a grown-up, using warm (not boiling) water and ice.", "A grown-up pours warm water into a jar.", "Place a plate of ice on top.", "Watch the mist form and explain it using the water cycle."),
  M("explore", 1, "Pond watch", "Visit a pond, creek or puddle and record changes over a few days.", "Draw it each day.", "Note the changes.", "Write what stays the same."),
  M("create", 3, "Fair or unfair bargain?", "Write a story with a bargain. Is it fair? Why?", "Plan two characters.", "Write the deal.", "Decide the ending."),
 ],
