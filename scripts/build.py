@@ -21,6 +21,7 @@ from posixpath import relpath, dirname
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 PROD = '--production' in sys.argv
+LAUNCH = '--launch' in sys.argv   # launch build: review-only hubs (publish:false in site.json) are published too
 SITE = json.loads((ROOT / 'content/site.json').read_text())
 HOST = SITE['host']
 BASE = f'https://{HOST}/'
@@ -135,6 +136,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     frm = path
     root = link(frm, 'x')[:-1]  # relative prefix to the site root ('' or '../')
     full_title = f'{title} | Mr. Polsky'
+    publish = publish or LAUNCH
     canonical = BASE + ('' if path == 'index.html' else path)
     robots = '' if PROD and publish else '<meta name="robots" content="noindex,nofollow">'
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -778,10 +780,12 @@ def write_support_files():
         'icons': [{'src': f'assets/icons/icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)]
                  + [{'src': 'assets/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=1))
     (DIST / 'ads.txt').write_text('google.com, pub-1733322131653865, DIRECT, f08c47fec0942fa0\n')
-    # Pages that are review-only must never reach GoDaddy.
-    (DIST / 'publish-manifest.json').write_text(json.dumps(sorted(
-        [p['path'] for p in pub] + ['.htaccess', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'ads.txt', 'favicon.ico', 'apple-touch-icon.png']
-        + [str(f.relative_to(DIST)) for f in (DIST / 'assets').rglob('*') if f.is_file()]), indent=1))
+    # Everything that may go to GoDaddy: every built file except review-only pages and this manifest.
+    # (The search index and all interactives must ship too; they are not pages in PAGES.)
+    review_only = {p['path'] for p in PAGES if not p['publish']}
+    files = sorted(str(f.relative_to(DIST)) for f in DIST.rglob('*') if f.is_file()
+                   and str(f.relative_to(DIST)) not in review_only and f.name != 'publish-manifest.json')
+    (DIST / 'publish-manifest.json').write_text(json.dumps(files, indent=1))
 
 def main():
     if DIST.exists():
