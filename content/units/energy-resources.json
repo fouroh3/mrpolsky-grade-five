@@ -7,10 +7,11 @@
  "mark": "amber",
  "accent": "#b45309",
  "art": "assets/units/energy-resources/hero.svg",
- "description": "Grade 5 science: forms of energy, energy changes, electric circuits, magnets and electromagnets, renewable and non-renewable energy resources, and saving energy. Five interactive labs.",
- "intro": "Follow energy from a power plant to a light bulb, build circuits, make an electromagnet, power Alberta for a day and shrink a home's energy bill. Five hands-on labs.",
+ "description": "Grade 5 science: forms of energy, energy changes, static electricity, electric circuits, magnets and electromagnets, renewable and non-renewable energy resources, and saving energy. Six interactive labs.",
+ "intro": "Follow energy from a power plant to a light bulb, rub balloons, build circuits, make an electromagnet, power Alberta for a day and shrink a home's energy bill. Six hands-on labs.",
  "goals": [
   "I can name forms of energy and describe energy changes.",
+  "I can explain static electricity and use the rule that like charges repel and opposite charges attract.",
   "I can build and explain series and parallel circuits, and sort conductors and insulators.",
   "I can describe how magnets and electromagnets work.",
   "I can classify energy resources as renewable or non-renewable and explain trade-offs.",
@@ -36,7 +37,9 @@
   "how does Alberta make electricity",
   "saving energy at home",
   "Alberta grade 5 science energy",
-  "electricity and magnetism grade 5"
+  "electricity and magnetism grade 5",
+  "static electricity for kids",
+  "why does a balloon stick to the wall"
  ],
  "activities": [
   {
@@ -631,7 +634,7 @@
      "Energy is the ability to cause change.",
      "Things move, heat up and glow."
     ],
-    "fits": "Lesson 1 of 5. Every later lesson uses the idea of energy changing form."
+    "fits": "Lesson 1 of 6. Every later lesson uses the idea of energy changing form."
    },
    "builds": "Energy comes in many forms and changes between them",
    "dig_deeper": [
@@ -696,6 +699,369 @@
      [
       "Always conserved",
       "Energy never disappears. It only changes form."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "static-electricity",
+   "card": "assets/units/energy-resources/lesson-static.svg",
+   "title": "Static Electricity",
+   "nav_title": "Static electricity",
+   "intro": "Why does a balloon stick to the wall, and why does your hair stand up? Rub, charge and find out what the charges are doing.",
+   "description": "Grade 5 science: static electricity, electric charge, how rubbing moves electrons, why like charges repel and opposite charges attract, and lightning, with a static electricity lab.",
+   "teaches": "Explain how rubbing makes static charge, use the rule that like charges repel and opposite charges attract, and explain static sparks and lightning.",
+   "learn_heading": "What makes static electricity?",
+   "learn": [
+    {
+     "title": "Everything is made of tiny charges",
+     "body": "Atoms hold tiny positive charges and tiny negative charges called electrons. Usually the two kinds are balanced, so an object is neutral. Static electricity means the charges got out of balance, so there is extra charge sitting still on an object. That is why it is called static: it stays in one place."
+    },
+    {
+     "title": "Rubbing moves electrons",
+     "body": "When you rub a balloon on wool, electrons jump from the wool to the balloon. The balloon ends up with extra negative charge. The wool is missing electrons, so it ends up with extra positive charge. Nothing new is made. The charges only moved.",
+     "visual": "<svg viewBox=\"0 0 620 230\" width=\"620\" role=\"img\" aria-label=\"Rubbing a balloon on wool moves electrons to the balloon. The balloon ends up with extra negative charges and the wool with extra positive charges. A neutral wall is attracted because its charges shift.\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,sans-serif\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"620\" height=\"230\" rx=\"14\" fill=\"#f1f6fc\"/><text x=\"100\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">1. Before: neutral</text><rect x=\"30\" y=\"50\" width=\"70\" height=\"120\" rx=\"12\" fill=\"#f59e0b\"/><ellipse cx=\"150\" cy=\"105\" rx=\"30\" ry=\"40\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"65\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">wool</text><text x=\"310\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">2. Rub: electrons move</text><rect x=\"240\" y=\"50\" width=\"70\" height=\"120\" rx=\"12\" fill=\"#f59e0b\"/><ellipse cx=\"370\" cy=\"105\" rx=\"34\" ry=\"44\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/><path d=\"M312 90h18\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M312 110h18M312 130h18\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"310\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">electrons \u2192</text><text x=\"520\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1f33\">3. After: charged</text><rect x=\"440\" y=\"50\" width=\"70\" height=\"120\" rx=\"12\" fill=\"#f59e0b\"/><ellipse cx=\"570\" cy=\"105\" rx=\"30\" ry=\"40\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"475\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#fff\">+ +</text><text x=\"570\" y=\"112\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#1d4ed8\">\u2212 \u2212</text><text x=\"475\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">extra +</text><text x=\"570\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">extra \u2212</text></svg>"
+    },
+    {
+     "title": "Push or pull?",
+     "body": "Charges follow one big rule. Like charges repel: two negatives push apart, and two positives push apart. Opposite charges attract: a negative and a positive pull together. A charged object can even pull on a neutral one, because the neutral object's charges shift a little. That is why a charged balloon sticks to a wall."
+    },
+    {
+     "title": "Sparks and lightning",
+     "body": "Charge can build up until it jumps through the air as a spark. That is the little shock from a doorknob on a dry winter day. Dry air lets charge build up more than damp air does. Lightning is the same thing on a giant scale: a huge spark between a cloud and the ground, or between clouds. It heats the air around it to about 30,000 \u00b0C."
+    },
+    {
+     "title": "Staying safe",
+     "body": "A tiny static shock is harmless, but lightning is dangerous. When thunder roars, go indoors. Never fly kites or play near power lines. Static is different from the electricity in wall outlets, which is never safe to touch."
+    }
+   ],
+   "quick_check": [
+    {
+     "q": "Rubbing a balloon on wool gives the balloon a\u2026",
+     "choices": [
+      "negative charge",
+      "positive charge",
+      "no charge"
+     ],
+     "answer": 0,
+     "explain": "Electrons move onto the balloon, so it gets extra negative charge.",
+     "feedback": [
+      null,
+      "The wool is left with extra positive charge. The balloon gains electrons.",
+      "Rubbing moves charge, so the balloon is no longer neutral."
+     ]
+    },
+    {
+     "q": "Two balloons with the same kind of charge will\u2026",
+     "choices": [
+      "push apart",
+      "pull together",
+      "do nothing"
+     ],
+     "answer": 0,
+     "explain": "Like charges repel.",
+     "feedback": [
+      null,
+      "Opposite charges attract. These are the same.",
+      "Charges push or pull whenever they are close enough."
+     ]
+    }
+   ],
+   "vocab": [
+    [
+     "Static electricity",
+     "Extra electric charge that stays on an object instead of flowing."
+    ],
+    [
+     "Electric charge",
+     "A property of tiny particles. It can be positive or negative."
+    ],
+    [
+     "Electron",
+     "A tiny particle with negative charge. Electrons can move from one object to another.",
+     "ee-LEK-tron"
+    ],
+    [
+     "Neutral",
+     "Having equal amounts of positive and negative charge."
+    ],
+    [
+     "Repel",
+     "To push apart."
+    ],
+    [
+     "Attract",
+     "To pull together."
+    ],
+    [
+     "Friction",
+     "Rubbing between two things that touch."
+    ],
+    [
+     "Lightning",
+     "A huge static spark between a cloud and the ground or between clouds."
+    ]
+   ],
+   "explore": {
+    "heading": "Static Electricity Lab",
+    "type": "interactive",
+    "name": "static-lab",
+    "title": "Static Electricity Lab: rub, stick, push and pull",
+    "height": 600,
+    "text": "Rub a balloon on a sweater and watch the charges. See why it sticks to the wall, test two balloons for push or pull, and make paper bits jump to a comb.",
+    "description": "Three short experiments. Each one shows what the charges are doing."
+   },
+   "examples": [
+    {
+     "title": "Why does a balloon stick to a wall?",
+     "steps": [
+      "Rubbing gives the balloon extra negative charge.",
+      "The negative charges push the wall's electrons away a tiny bit, so the wall's surface near the balloon is positive.",
+      "Opposite charges attract, and the pull is stronger than the balloon's weight, so it sticks."
+     ]
+    },
+    {
+     "title": "Why do I get a shock from a doorknob?",
+     "steps": [
+      "Walking on carpet rubs electrons onto you, so you build up extra charge.",
+      "The metal doorknob lets that charge move.",
+      "The charge jumps across the gap as a tiny spark. You feel it as a zap."
+     ]
+    }
+   ],
+   "misconception": {
+    "claim": "\"Rubbing makes electricity out of nothing.\"",
+    "why": "Rubbing does not create charge. It moves electrons from one material to the other. One object gains extra negative charge, and the other is left with extra positive charge."
+   },
+   "guided": {
+    "problem": "You rub a plastic comb on wool. The comb picks up electrons.",
+    "steps": [
+     {
+      "q": "What charge does the comb have now? (positive or negative)",
+      "answers": [
+       "negative"
+      ],
+      "hint": "Electrons are negative.",
+      "explain": "The comb gained electrons, so it is negative."
+     },
+     {
+      "q": "What charge does the wool have now? (positive or negative)",
+      "answers": [
+       "positive"
+      ],
+      "hint": "The wool lost electrons.",
+      "explain": "Losing electrons leaves the wool positive."
+     },
+     {
+      "q": "Will the comb and the wool attract or repel? (attract or repel)",
+      "answers": [
+       "attract"
+      ],
+      "hint": "They have opposite charges.",
+      "explain": "Opposite charges attract."
+     }
+    ]
+   },
+   "practice": [
+    {
+     "q": "What moves when you rub a balloon on your hair?",
+     "choices": [
+      "Electrons",
+      "Whole atoms",
+      "Light",
+      "Magnets"
+     ],
+     "answer": 0,
+     "explain": "Electrons are the tiny charges that move.",
+     "feedback": [
+      null,
+      "Atoms stay in place. Only electrons move.",
+      "Light is not involved.",
+      "Magnets are a different thing."
+     ]
+    },
+    {
+     "q": "Two positive objects are brought close together. They\u2026",
+     "choices": [
+      "repel",
+      "attract",
+      "become neutral",
+      "make light"
+     ],
+     "answer": 0,
+     "explain": "Like charges repel.",
+     "feedback": [
+      null,
+      "Opposite charges attract.",
+      "They keep their charge.",
+      "Nothing lights up."
+     ]
+    },
+    {
+     "q": "Why is it called static electricity?",
+     "choices": [
+      "The charge stays in one place",
+      "It makes a loud sound",
+      "It only works on wool",
+      "It is very slow"
+     ],
+     "answer": 0,
+     "explain": "Static means staying still.",
+     "feedback": [
+      null,
+      "The name is about staying still, not sound.",
+      "Many materials can be charged.",
+      "Speed is not the reason."
+     ]
+    },
+    {
+     "q": "A charged comb picks up bits of neutral paper because\u2026",
+     "choices": [
+      "the paper's charges shift, so it is pulled",
+      "paper is magnetic",
+      "the comb is sticky",
+      "paper has no charges"
+     ],
+     "answer": 0,
+     "explain": "A neutral object's charges can shift, so a charged object can pull on it.",
+     "feedback": [
+      null,
+      "Paper is not magnetic.",
+      "It is not glue. Charge does the pulling.",
+      "Paper has charges. They are just balanced."
+     ]
+    },
+    {
+     "q": "Lightning is\u2026",
+     "choices": [
+      "a giant static spark",
+      "a kind of battery",
+      "a magnet in the sky",
+      "only heat"
+     ],
+     "answer": 0,
+     "explain": "Charge builds up in the clouds and jumps as a spark.",
+     "feedback": [
+      null,
+      "A battery is a different way to push charge.",
+      "It is not a magnet.",
+      "It makes light, heat and sound."
+     ]
+    },
+    {
+     "q": "Which day is best for a static shock from a doorknob?",
+     "choices": [
+      "A cold, dry day",
+      "A rainy day",
+      "A foggy day",
+      "A humid day"
+     ],
+     "answer": 0,
+     "explain": "Dry air lets charge build up.",
+     "feedback": [
+      null,
+      "Damp air lets charge leak away.",
+      "Fog means damp air.",
+      "Humid air lets charge leak away."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Alberta winters are cold and dry, so doorknob zaps are common. Lightning storms happen on warm summer afternoons. Airplane and fuel-truck crews use ground wires to carry extra charge safely away so that no spark jumps near fuel.",
+    "think": "Why might touching a metal object first, instead of the carpet, help drain static charge safely?"
+   },
+   "challenge": {
+    "title": "Go further: the static detective",
+    "text": "With an adult, test which materials charge best.",
+    "steps": [
+     "Rub a balloon on three different materials: wool, cotton and plastic bag.",
+     "Hold it near tiny paper bits each time.",
+     "Count how many bits jump. Record your results in a table.",
+     "Which material gave the most charge? Fair test tip: rub the same number of times each time."
+    ]
+   },
+   "activities": [
+    {
+     "type": "interactive",
+     "provider": "PhET Interactive Simulations",
+     "title": "PhET: Balloons and Static Electricity",
+     "url": "https://phet.colorado.edu/",
+     "desc": "Search for \"Balloons and Static Electricity\" to rub a virtual balloon on a sweater and watch the charges move. Free, from the University of Colorado."
+    },
+    {
+     "type": "website",
+     "provider": "NASA Science for Kids",
+     "title": "NASA Science for Kids",
+     "url": "https://science.nasa.gov/kids/",
+     "desc": "Kid-friendly articles and videos about Earth, energy and space."
+    }
+   ],
+   "grownups": "This lesson is about static charge. A balloon, a plastic comb and a wool sweater are all you need. Try it on a dry day. Ask: what is moving when you rub the balloon, and why does it stick to the wall?",
+   "path": "science/energy-resources/static-electricity.html",
+   "big_picture": {
+    "hook": "Rub a balloon on your hair and it sticks to the wall. Nothing glues it. Tiny invisible charges are doing the work.",
+    "question": "What is static electricity and what do the charges do?",
+    "outcome": "Explain how rubbing makes static charge and use the rule that like charges repel and opposite charges attract.",
+    "know": [
+     "Everything is made of tiny particles (Matter & Particles unit).",
+     "Energy can change from one form to another (lesson 1)."
+    ],
+    "fits": "Lesson 2 of 6. It starts with charge that stays still, before lesson 3 shows charge that flows."
+   },
+   "builds": "Rubbing moves electrons, and charges push or pull",
+   "dig_deeper": [
+    {
+     "title": "Why does the word electric come from amber?",
+     "text": "The ancient Greek word for amber was elektron. Rubbed amber picks up feathers and bits of cloth, and that is where our words electric and electricity come from."
+    }
+   ],
+   "true_story": {
+    "title": "The stone that picked up feathers",
+    "dek": "The word electricity comes from a rubbed gemstone.",
+    "beats": [
+     {
+      "when": "About 600 BCE",
+      "title": "A strange gemstone",
+      "text": "In ancient Greece, thinkers noticed that amber, the hard golden resin from trees, could pick up light things like feathers after it was rubbed. Thales of Miletus is one of the thinkers linked to these observations.",
+      "where": "Miletus, Greece"
+     },
+     {
+      "when": "Long ago",
+      "title": "A name from amber",
+      "text": "The Greek word for amber was elektron. Much later, scholars used a new Latin word, electricus, meaning like amber, for this power to attract after rubbing. English words electric and electricity grew from it."
+     },
+     {
+      "when": "Today",
+      "title": "Same idea, bigger scale",
+      "text": "Rubbing moves electrons, and charged objects push or pull. When charge builds up in a storm cloud, it jumps as lightning, a giant static spark that heats the air to about 30,000 \u00b0C."
+     }
+    ],
+    "whatif": {
+     "title": "Test it yourself",
+     "text": "Rub a plastic comb on wool and hold it above tiny paper bits. How is a comb like amber? Why do you think it is harder to do on a damp day?"
+    },
+    "sources": [
+     "Wikipedia, \"Electricity\" and \"Static electricity\"",
+     "Wikipedia, \"Lightning\""
+    ]
+   },
+   "wow_facts": {
+    "items": [
+     [
+      "30,000 \u00b0C",
+      "is how hot the air around a lightning bolt gets, more than five times hotter than the surface of the Sun."
+     ],
+     [
+      "Elektron",
+      "is the ancient Greek word for amber. Our word electricity comes from it."
+     ],
+     [
+      "3,000 V",
+      "is about the smallest static charge a person can feel. Walking on carpet can build up thousands of volts."
+     ],
+     [
+      "Electrons",
+      "move when you rub. Nothing new is made. Charges only change places."
      ]
     ]
    }
@@ -1046,7 +1412,7 @@
      "Electrical energy can turn into light and heat (lesson 1).",
      "Some materials let electricity pass through."
     ],
-    "fits": "Lesson 2 of 5. It looks closely at how electrical energy travels."
+    "fits": "Lesson 3 of 6. It looks closely at how electrical energy travels."
    },
    "builds": "Electricity flows around a complete loop",
    "dig_deeper": [
@@ -1445,10 +1811,10 @@
     "question": "How do magnets and electromagnets work?",
     "outcome": "Describe magnetic poles and forces and show how electricity can make a magnet.",
     "know": [
-     "Electric current can flow in a wire (lesson 2).",
+     "Electric current can flow in a wire (lesson 3).",
      "Some metals are attracted to magnets."
     ],
-    "fits": "Lesson 3 of 5. It links electricity and magnetism."
+    "fits": "Lesson 4 of 6. It links electricity and magnetism."
    },
    "builds": "Electricity and magnetism are connected",
    "dig_deeper": [
@@ -1854,7 +2220,7 @@
      "Energy changes form (lesson 1).",
      "A resource is something useful that comes from nature."
     ],
-    "fits": "Lesson 4 of 5. It takes the energy ideas out into the real world."
+    "fits": "Lesson 5 of 6. It takes the energy ideas out into the real world."
    },
    "builds": "Energy sources are renewable or non-renewable",
    "dig_deeper": [
@@ -2222,10 +2588,10 @@
     "question": "How can we save energy at home and at school?",
     "outcome": "Find ways energy is wasted and choose actions that save it.",
     "know": [
-     "Where electricity comes from (lesson 4).",
+     "Where electricity comes from (lesson 5).",
      "Energy costs money and can have effects on the environment."
     ],
-    "fits": "Lesson 5 of 5. It turns what you know into action."
+    "fits": "Lesson 6 of 6. It turns what you know into action."
    },
    "builds": "Small choices add up to big savings",
    "dig_deeper": [
