@@ -115,3 +115,4 @@ for l in d['lessons']:
         if c['title'] not in have: dd.append(c)
     if dd: l['dig_deeper'] = dd
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=True, indent=1)
+# The NWMP theme keys and chip placements live in tools/stories/nwmp_theme.py

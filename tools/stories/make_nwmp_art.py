@@ -8,7 +8,7 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAsp
  f'<rect width="{W}" height="{H}" fill="url(#sky)"/>']
 for _ in range(60):
     o.append(f'<circle cx="{random.randint(0,W)}" cy="{random.randint(0,230)}" r="{random.choice([1,1,1.5,2])}" fill="#fff" opacity="{random.uniform(.3,.8):.2f}"/>')
-o.append('<circle cx="1180" cy="355" r="150" fill="url(#sun)"/><circle cx="1180" cy="365" r="52" fill="#ffe29a"/>')
+o.append('<circle cx="1000" cy="345" r="150" fill="url(#sun)"/><circle cx="1000" cy="360" r="50" fill="#ffe29a"/>')
 # hills
 o.append('<path d="M0 395 C220 350 380 372 560 385 C800 402 980 350 1200 380 C1400 405 1500 372 1600 380 L1600 520 L0 520Z" fill="#3a2a3f"/>')
 o.append('<path d="M0 430 C260 405 480 440 720 428 C980 415 1240 445 1600 420 L1600 520 L0 520Z" fill="#241a2a"/>')
@@ -24,10 +24,10 @@ def cart(x, y, s=1.0):
     return (f'<g transform="translate({x} {y}) scale({s})" fill="#120d16"><rect x="-38" y="-30" width="76" height="26" rx="3" fill="#2a1d12"/><path d="M-40 -30 q40 -34 80 0z" fill="#e8d7b0"/>'
             '<circle cx="-24" cy="2" r="20" fill="none" stroke="#120d16" stroke-width="5"/><circle cx="24" cy="2" r="20" fill="none" stroke="#120d16" stroke-width="5"/>'
             '<path d="M-24 -18v40M-44 2h40M24 -18v40M4 2h40" stroke="#120d16" stroke-width="3"/></g>')
-o.append(cart(210, 452, .9)); o.append(rider(330, 440, 1.0)); o.append(rider(470, 450, .95)); o.append(cart(610, 458, .85))
-o.append(rider(740, 448, 1.0, True)); o.append(rider(880, 455, .9)); o.append(cart(1010, 462, .8)); o.append(rider(1120, 458, .85))
+o.append(cart(690, 458, .85)); o.append(rider(800, 446, 1.0)); o.append(rider(930, 454, .95)); o.append(cart(1050, 462, .8))
+o.append(rider(1170, 450, 1.05, True)); o.append(rider(1300, 457, .9)); o.append(rider(1420, 460, .85))
 # faint crest watermark
-o.append('<g transform="translate(1440 140)" opacity=".9"><circle r="62" fill="#b3202a" stroke="#d9b04a" stroke-width="6"/><circle r="48" fill="none" stroke="#d9b04a" stroke-width="2.5" stroke-dasharray="4 4"/>'
+o.append('<g transform="translate(1500 120) scale(.8)" opacity=".9"><circle r="62" fill="#b3202a" stroke="#d9b04a" stroke-width="6"/><circle r="48" fill="none" stroke="#d9b04a" stroke-width="2.5" stroke-dasharray="4 4"/>'
          '<path d="M0 -34l10 22 24 2-18 16 6 24-22-13-22 13 6-24-18-16 24-2z" fill="#fbf6e6"/><path d="M-30 -78l9 12 12-9 9 12 9-12 12 9 9-12v18h-60z" fill="#d9b04a" stroke="#8a6a12" stroke-width="2"/></g>')
 o.append('</svg>')
 open('site/assets/units/stories-of-canada/nwmp-hero.svg', 'w').write(''.join(o))

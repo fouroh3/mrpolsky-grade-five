@@ -251,14 +251,28 @@ def lesson_picker(frm, unit, current_path):
 TYPE_LABEL = {'video': 'Video', 'interactive': 'Interactive activity', 'game': 'Game', 'explanation': 'Step-by-step explanation',
               'reference': 'Illustrated reference', 'printable': 'Printable', 'practice': 'Practice'}
 
+def inline_links(frm, items, n):
+    """Activities marked "idea": N sit under Learn It idea N as small link chips instead of in the bottom grid."""
+    mine = [a for a in items if a.get('idea') == n]
+    if not mine:
+        return ''
+    icon = {'video': '\u25b6', 'interactive': '\u25c9', 'printable': '\u2193'}
+    chips = ''.join(
+        f'<a class="idea-link type-{a["type"]}" href="{e(a["url"] if a["url"].startswith("http") else link(frm, a["url"]))}" target="_blank" rel="noopener" title="{e(a["desc"])}">'
+        f'<span aria-hidden="true">{icon.get(a["type"], chr(0x2197))}</span><b>{e(a["title"])}</b><small>{e(a["provider"])}</small></a>' for a in mine)
+    return f'<div class="idea-links"><span>Go deeper</span>{chips}</div>'
+
 def activities_section(frm, items, heading='Activities & extra help', sid='activities'):
     cards = []
+    items = [a for a in items if not a.get('idea')]
     for a in items:
         url = a['url']
         external = url.startswith('http')
         href = url if external else link(frm, url)
         is_pdf = url.lower().endswith('.pdf')
         opens = 'Opens another website' if external else ('Opens a PDF' if is_pdf else 'Opens on this site')
+        if not PROD and url.startswith('/ewExternalFiles'):
+            opens += ' (on the live site once published; not in this preview)'
         cards.append(f'<a class="activity-card" href="{e(href)}" target="_blank" rel="noopener">'
                      f'<span class="activity-type type-{a["type"]}">{e(TYPE_LABEL.get(a["type"], a["type"]))}</span>'
                      f'<strong>{e(a["title"])}</strong><span class="activity-desc">{e(a["desc"])}</span>'
@@ -743,7 +757,11 @@ def build_404():
             f'<a href="{link("404.html", "regionsofcanada/regions-index.html")}">Regions of Canada</a> · <a href="{link("404.html", "math.html")}">Math</a></p></section></div>')
     page('404.html', 'Page not found', 'This page could not be found on the Grade 5 site.', body, publish=True, kind='WebPage')
     f = DIST / '404.html'   # served at any depth, so its relative links must resolve from the site root
-    t = f.read_text().replace('<head>', '<head><base href="/">', 1) if PROD else f.read_text()
+    # This page is served at any depth, so it needs a base. GoDaddy serves the site at the domain root; the GitHub Pages preview
+    # serves it under /<repo>/, so the base is worked out in the browser before any stylesheet or link loads.
+    bs = ('<script>document.write(\'<base href="\'+(location.hostname.slice(-9)==="github.io"?"/"+location.pathname.split("/")[1]+"/":"/")+\'">\')</script>'
+          '<noscript><base href="/"></noscript>')
+    t = f.read_text().replace('<head>', '<head>' + bs, 1)
     if '<meta name="robots"' not in t:
         t = t.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
     f.write_text(t)

@@ -568,24 +568,36 @@ document.querySelectorAll('textarea[data-save]').forEach(box => {
 });
 })();
 
-/* Meet the people: tap a question, the person answers (imagined conversation built from evidence) */
+window.g5ImgFail = img => { const s = document.createElement('span'); s.className = 'meet-initial'; s.textContent = img.dataset.i || ''; img.replaceWith(s); };
+/* Meet the people: tap a question, the person answers (imagined conversation built from evidence).
+   Replies show the person's picture and a typing pause, a progress bar tracks the questions, and the student can jot a question of their own. */
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   let qa = []; try { qa = JSON.parse(card.dataset.meet); } catch { return; }
   const chat = card.querySelector('.meet-chat'), asks = card.querySelector('.meet-asks');
-  const name = card.querySelector('h3').textContent, asked = new Set();
-  const bubble = (cls, who, text) => { const b = document.createElement('div'); b.className = 'meet-bubble ' + cls;
-    const w = document.createElement('b'); w.textContent = who; const p = document.createElement('p'); p.textContent = text; b.append(w, p); chat.append(b); return b; };
+  const name = card.querySelector('h3').textContent, asked = new Set(), key = 'g5-meet-' + (card.dataset.meetId || name);
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const prog = mk('div', 'meet-progress'), bar = mk('span', 'meet-bar'), count = mk('span', 'meet-count');
+  prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
+  const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${name.split(' ')[0]}`; };
+  const avatar = () => { const a = mk('span', 'meet-avatar'); const src = card.querySelector('.meet-portrait'); if (src) a.innerHTML = src.innerHTML; return a; };
+  const bubble = (cls, who, text) => { const row = mk('div', 'meet-row ' + cls), b = mk('div', 'meet-bubble ' + cls);
+    b.append(mk('b', '', who), mk('p', '', text)); if (cls === 'is-them') row.append(avatar()); row.append(b); chat.append(row); return b; };
+  const own = () => { const box = mk('div', 'meet-own'); const lab = mk('label', '', `Your own question for ${name.split(' ')[0]}`); const ta = mk('textarea'); ta.rows = 2; ta.placeholder = 'What else would you want to know?';
+    try { ta.value = localStorage.getItem(key) || ''; } catch {} ta.addEventListener('input', () => { try { localStorage.setItem(key, ta.value); } catch {} });
+    lab.append(ta); const again = mk('button', 'meet-again', 'Start the conversation again'); again.type = 'button';
+    again.addEventListener('click', () => { asked.clear(); chat.replaceChildren(); render(); upd(); });
+    box.append(lab, mk('p', 'meet-own-note', 'Saved on this device only. Try finding the answer in the sources below.'), again); return box; };
   const render = () => { asks.replaceChildren(); qa.forEach((x, i) => { if (asked.has(i)) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'meet-ask'; b.textContent = x.q;
-    b.addEventListener('click', () => { asked.add(i); bubble('is-you', 'You', x.q);
-      const reply = bubble('is-them', name, '…'); reply.classList.add('is-typing');
+    const b = mk('button', 'meet-ask', x.q); b.type = 'button';
+    b.addEventListener('click', () => { asked.add(i); upd(); bubble('is-you', 'You', x.q);
+      const reply = bubble('is-them', name, ''); reply.classList.add('is-typing'); reply.querySelector('p').innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+      chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(y => y.disabled = true);
       setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a; chat.scrollTop = chat.scrollHeight; render();
-        if (asked.size === qa.length) { const d = document.createElement('p'); d.className = 'meet-done'; d.textContent = `You asked ${name} everything. What else would you want to know?`; asks.append(d); } }, reduce ? 0 : 650);
-      chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(x => x.disabled = true); });
+        if (asked.size === qa.length) { asks.replaceChildren(mk('p', 'meet-done', `You asked ${name.split(' ')[0]} everything.`), own()); } }, reduce ? 0 : 900); });
     asks.append(b); }); };
-  render();
+  render(); upd();
 });
 // Mission board filter (hub). Without JS every mission stays visible.
 (() => {
@@ -621,13 +633,21 @@ $$('[data-mission-filter]').forEach(row => {
       return Math.ceil(mb);
     };
     const set = h => { fr.style.transition = 'height .25s'; fr.style.height = Math.round(h) + 'px'; };
+    const over = d => {
+      let x = 0;
+      d.querySelectorAll('body *').forEach(e => {
+        const oy = fr.contentWindow.getComputedStyle(e).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && e.scrollHeight > e.clientHeight + 4) x = Math.max(x, e.scrollHeight - e.clientHeight);
+      });
+      return x;
+    };
     const fit = () => {
       try {
         const d = fr.contentDocument; if (!d || !d.body) return;
-        const cur = fr.getBoundingClientRect().height, need = bottom(d) + 32;
-        const sh = d.documentElement.scrollHeight;
-        if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
-        else if (sh > cur + 6 && (need > cur - 10 || grown++ < 3)) set(Math.min(Math.max(maxH, Math.min(Math.round(maxH * 1.5), Math.round(innerHeight * 0.92))), Math.max(need, sh)));
+        const cur = fr.getBoundingClientRect().height, hidden = over(d);
+        const need = bottom(d) + hidden + 32, cap = Math.max(maxH, Math.round(innerHeight * 0.95));
+        if (hidden > 0 || d.documentElement.scrollHeight > cur + 6) { if (need > cur + 4) set(Math.min(cap, need)); }
+        else if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
       } catch (e) { /* cross-origin: leave as is */ }
     };
     const arm = () => {

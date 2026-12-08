@@ -1005,7 +1005,7 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 }
 /* Home: the regions map beside its words */
 @media(min-width:900px){
- .home-regions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:var(--sp-6);align-items:center}
+ .home-regions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:var(--sp-6);align-items:start}
  .home-regions .hr-link{display:inline-flex;margin-top:var(--sp-3)}
 }
 .hr-map .region-map{margin:0}
@@ -1361,7 +1361,7 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 /* Visual chip grids with exactly four items: 2x2, never 3 + 1 */
 .idea-visual :is(ul,div)[style*="grid-template-columns"]:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 /* Activity cards: a lone last card spans the row */
-@media(min-width:900px){.activity-grid>:last-child:nth-child(3n+1):not(:first-child){grid-column:1/-1}}
+@media(min-width:900px){.activity-grid:not(:has(>:nth-child(4):last-child))>:last-child:nth-child(3n+1):not(:first-child){grid-column:1/-1}}
 /* A lesson group with one card: image left, text right, never a full-column 16:9 slab */
 @media(min-width:701px){.lesson-card-grid>.lesson-card:last-child:nth-child(odd):first-child{flex-direction:row;align-items:stretch}.lesson-card-grid>.lesson-card:last-child:nth-child(odd):first-child .lesson-card-art{flex:0 0 42%}}
 
@@ -1406,3 +1406,104 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .reference-unit .reference-content>#learn>h2:has(+.read-row){margin-bottom:-22px!important}
 .reference-unit .reference-content>#learn>.read-row{margin-top:0}
 @media(max-width:760px){.reference-unit .reference-content>#learn{gap:26px}}
+
+/* Layout pass 9: balanced Start here and Learn It. */
+@media(min-width:900px){
+  .big-picture.has-aside{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:var(--sp-6);row-gap:var(--sp-4);align-items:stretch}
+  .big-picture.has-aside>.bp-main{display:contents}
+  .big-picture.has-aside .section-kicker{grid-column:1/-1;margin:0}
+  .big-picture.has-aside .bp-hook{grid-column:1;grid-row:2;margin:0;align-self:end}
+  .big-picture.has-aside .bp-question{grid-column:1;grid-row:3;margin:0;align-self:start}
+  .big-picture.has-aside>.bp-aside{grid-column:2;grid-row:2/span 2;display:flex}
+  .big-picture.has-aside .bp-scene{margin:0;flex:1;display:flex}
+  .big-picture.has-aside .bp-scene img{width:100%;height:100%;min-height:220px;aspect-ratio:auto;object-fit:cover}
+  .big-picture.has-aside .bp-rows{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--g5-line)}
+}
+@media(min-width:900px){
+  .idea>div:has(>.idea-visual),.idea:nth-of-type(even)>div:has(>.idea-visual){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:var(--sp-6);align-items:start}
+  .idea>div:has(>.idea-visual)>:not(.idea-visual),.idea:nth-of-type(even)>div:has(>.idea-visual)>:not(.idea-visual){grid-column:1}
+  .idea>div:has(>.idea-visual)>.idea-visual,.idea:nth-of-type(even)>div:has(>.idea-visual)>.idea-visual{grid-column:2;grid-row:1/span 6;align-self:start;margin-top:.2rem}
+.rv-stat strong{white-space:nowrap}
+}
+.idea>div:not(:has(>.idea-visual))>p{max-width:none}
+@media(min-width:1000px){
+  .idea-list:not(:has(.idea-visual)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}
+  .idea-list:not(:has(.idea-visual))>.idea:last-child:nth-child(odd){grid-column:1/-1}
+}
+.idea-visual>div[role=img]>div:first-child{white-space:nowrap;flex:none}
+@media(min-width:900px){
+  .idea>div:has(>.idea-visual .rv-stat),.idea>div:has(>.idea-visual>div[role=img]){grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .idea-visual:has(.rv-stat),.idea-visual:has(>div[role=img]){align-self:stretch!important;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-4);border-radius:16px;background:var(--g5-soft,rgba(37,99,197,.07))}
+}
+@media(min-width:900px){.idea-visual>div[role=img]{flex-direction:column!important;align-items:flex-start!important;gap:.5rem!important}}
+
+/* Links worked into the lesson: chips under the Learn It idea they belong to */
+.idea-links{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
+.idea-links>span{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:.2rem}
+.idea-link{display:inline-flex;flex-direction:column;gap:.05rem;padding:.5rem .8rem .5rem 2rem;position:relative;border-radius:12px;border:1.5px solid var(--g5-line,#d9dee7);background:var(--paper,#fff);text-decoration:none;color:inherit;max-width:100%;transition:border-color .15s,transform .15s}
+.idea-link>span{position:absolute;left:.75rem;top:.55rem;font-size:.85rem;color:var(--accent,#2563c5)}
+.idea-link b{font-size:.92rem;line-height:1.25}
+.idea-link small{font-size:.76rem;opacity:.7}
+.idea-link:hover,.idea-link:focus-visible{border-color:var(--accent,#2563c5);transform:translateY(-1px)}
+.idea-link.type-video>span{color:#b91c1c}
+.dark .idea-link{background:rgba(255,255,255,.04)}
+@media(min-width:900px){
+  .idea>div:has(>.idea-visual)>.idea-links{grid-column:1/-1!important;grid-row:3}
+  .idea>div:has(>.idea-visual .idea-links)>.idea-visual,.idea>div:has(>.idea-links):has(>.idea-visual)>.idea-visual{grid-row:1/span 2!important}
+}
+.idea-link{max-width:min(100%,22rem)}
+.idea-link{flex-direction:row;align-items:baseline;gap:.45rem;padding:.4rem .8rem .4rem 1.9rem;border-radius:999px}
+.idea-link>span{top:.45rem}
+.idea-link b{font-size:.88rem}
+.idea-link small{white-space:nowrap}
+.idea-link{max-width:min(100%,34rem)}.idea-link b{flex:0 1 auto}
+
+/* ===== Talk to someone who was there: richer conversation cards (Dec 8) ===== */
+.meet-card{padding:0;overflow:hidden;gap:0;border-top:0;box-shadow:0 6px 22px rgba(15,35,70,.09)}
+.meet-card>*:not(header){margin-left:1.1rem;margin-right:1.1rem}
+.meet-card header{padding:1.1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--meet-accent) 18%,var(--g5-card)),var(--g5-card) 75%);border-bottom:4px solid var(--meet-accent);margin-bottom:.9rem;align-items:flex-end;gap:1rem}
+.meet-card .meet-portrait{width:88px;height:88px;box-shadow:0 0 0 3px var(--meet-accent),0 4px 12px rgba(0,0,0,.2)}
+.meet-card.has-photo .meet-portrait{width:112px;height:132px;border-radius:14px}
+.meet-card.has-photo .meet-portrait img{object-fit:cover;object-position:top center}
+.meet-card h3{font-size:1.4rem;line-height:1.15}
+.meet-scene{font-style:italic;color:var(--g5-muted);border-left:3px solid var(--meet-accent);padding-left:.7rem;margin-bottom:.6rem!important}
+.meet-intro{font-size:1.05rem;font-weight:550;margin-bottom:.7rem!important}
+.meet-mindset,.meet-world{margin-bottom:.7rem!important}
+.meet-chat{background:color-mix(in srgb,var(--meet-accent) 7%,var(--g5-soft));border-radius:16px;padding:.8rem;margin-bottom:.7rem!important;gap:.65rem;max-height:420px}
+.meet-row{display:flex;gap:.5rem;align-items:flex-end}.meet-row.is-you{justify-content:flex-end}
+.meet-avatar{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--meet-accent);border:2px solid var(--g5-card);display:grid;place-items:center;color:#fff;font:800 .95rem Manrope,sans-serif}
+.meet-avatar img,.meet-avatar svg{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}.meet-avatar .meet-initial{font-size:1rem}
+.meet-row .meet-bubble{max-width:calc(100% - 44px)}
+.meet-bubble.is-them{background:var(--g5-card);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.meet-bubble .dots{display:inline-flex;gap:4px;padding:.2rem 0}.meet-bubble .dots i{width:7px;height:7px;border-radius:50%;background:var(--meet-accent);animation:g5dot 1s infinite}
+.meet-bubble .dots i:nth-child(2){animation-delay:.15s}.meet-bubble .dots i:nth-child(3){animation-delay:.3s}
+@keyframes g5dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.meet-bubble.is-typing p{animation:none}
+.meet-progress{display:flex;align-items:center;gap:.7rem;font-size:.82rem;font-weight:650;color:var(--g5-muted);margin-bottom:.5rem!important}
+.meet-track{flex:1;height:8px;border-radius:99px;background:var(--g5-soft);overflow:hidden}.meet-bar{display:block;height:100%;width:0;background:var(--meet-accent);transition:width .4s}
+.meet-ask{display:flex;align-items:center;gap:.6rem}.meet-ask::before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:var(--meet-accent);color:#fff;display:grid;place-items:center;font:800 .9rem Manrope,sans-serif}
+.meet-asks{margin-bottom:.7rem!important}
+.meet-own{display:grid;gap:.5rem;margin-top:.4rem}.meet-own label{font-weight:700;display:grid;gap:.3rem}
+.meet-own textarea{font:inherit;padding:.6rem .75rem;border-radius:12px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:inherit;resize:vertical}
+.meet-own-note{margin:0;font-size:.8rem;color:var(--g5-muted)}
+.meet-again{justify-self:start;min-height:40px;padding:.4rem .9rem;border-radius:10px;border:1.5px solid var(--g5-line);background:var(--g5-card);color:inherit;font:inherit;font-weight:650;cursor:pointer}
+.meet-note{padding-bottom:1rem}
+@media(max-width:480px){.meet-card.has-photo .meet-portrait{width:92px;height:112px}.meet-card h3{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.meet-bubble .dots i{animation:none;opacity:.7}.meet-bar{transition:none}}
+
+/* ===== NWMP theme: scarlet, navy and gold. Only on lessons with "theme":"nwmp" (the March West and the Mounties). ===== */
+.theme-nwmp{--nw-scarlet:#b3202a;--nw-navy:#14213d;--nw-gold:#c9a227;--nw-paper:#fbf6e6}
+.theme-nwmp .immersive-heading{border-top:6px solid var(--nw-scarlet)!important;box-shadow:inset 0 -6px 0 var(--nw-gold)}
+.theme-nwmp .immersive-heading .breadcrumb:after{content:"North-West Mounted Police · Est. 1873";position:absolute;right:14px;top:-1px;z-index:2;white-space:nowrap;font:700 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nw-navy);background:var(--nw-gold);padding:6px 10px;border-radius:4px;border:1px solid #8a6a12}
+.theme-nwmp .immersive-heading h1{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.theme-nwmp .topic-section>.section-kicker,.theme-nwmp .big-picture>.section-kicker{display:flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.45rem;font:700 .74rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nw-scarlet);background:color-mix(in srgb,var(--nw-gold) 22%,transparent);border:1px solid var(--nw-gold);padding:.35rem .6rem;border-radius:3px}
+.theme-nwmp .topic-section>.section-kicker:before,.theme-nwmp .big-picture>.section-kicker:before{content:"\2605";color:var(--nw-gold)}
+.theme-nwmp .topic-section{border-top:3px double var(--nw-gold)}
+.theme-nwmp .topic-section h2{color:var(--nw-navy)}.dark .theme-nwmp .topic-section h2{color:#fff}
+.theme-nwmp .true-story,.theme-nwmp .story-beats{--story-accent:var(--nw-scarlet)}
+.theme-nwmp .go-further{border-left-color:var(--nw-scarlet)!important}
+.theme-nwmp .activity-card{border-top:4px solid var(--nw-scarlet)}
+.theme-nwmp .reference-columns .section-nav a[aria-current],.theme-nwmp .section-nav a:hover{border-color:var(--nw-scarlet)}
+.theme-nwmp .meet-card header{border-bottom-color:var(--nw-scarlet)}
+.theme-nwmp .primary{background:var(--nw-scarlet);border-color:var(--nw-scarlet)}
+@media(max-width:900px){.theme-nwmp .immersive-heading .breadcrumb:after{display:none}}
