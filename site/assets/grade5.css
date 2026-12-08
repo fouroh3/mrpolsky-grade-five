@@ -1358,3 +1358,7 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 /* Hub/lesson banner: Listen button gets breathing room; intro text stays clear of the artwork */
 .immersive-heading .read-btn{margin:1rem 0 .3rem}
 @media(min-width:1100px){.immersive-heading>p{max-width:min(42%,36rem)}}
+/* Visual chip grids with exactly four items: 2x2, never 3 + 1 */
+.idea-visual :is(ul,div)[style*="grid-template-columns"]:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* Activity cards: a lone last card spans the row */
+@media(min-width:900px){.activity-grid>:last-child:nth-child(3n+1):not(:first-child){grid-column:1/-1}}
