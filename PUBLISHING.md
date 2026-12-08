@@ -8,7 +8,7 @@ Nothing here runs by itself. The live site only changes when Mr. Polsky approves
 3. **Publish**: same workflow, mode `publish`, confirm text `PUBLISH GRADE 5`. It also waits for approval in the `godaddy-production` environment.
 
 ## One-time setup (Daniel)
-- Repo Settings > Environments > New environment `godaddy-production`; add yourself as a required reviewer.
+- Repo Settings > Environments > New environment `godaddy-production`; add yourself as a required reviewer (the approval is asked on every run, including dry runs). The repo has no `main` branch: the default branch is `claude/grade5-base`, which is where the workflow lives and what it publishes.
 - Add these secrets to that environment: `G5_FTP_HOST`, `G5_FTP_USER`, `G5_FTP_PASS`, and `G5_FTP_DIR` if the site is not in the FTP root. Use an FTPS account limited to the gradefive site folder.
 - Run a dry run first.
 
