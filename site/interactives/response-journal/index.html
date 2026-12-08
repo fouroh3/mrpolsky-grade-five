@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Response Journal: the six reading responses</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#0f766e;--accent-soft:#ccfbf1;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--warn:#b45309;--warn-soft:#fef3c7;--paper:#fffdf5}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#2dd4bf;--accent-soft:#0f2e2c;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--warn:#fbbf24;--warn-soft:#3a2a0a;--paper:#17263d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tab{min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:5px 4px;font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative}
+.tab span{font-size:20px;line-height:1}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .tab[aria-selected="true"]{color:#04201e}
+.tab.done:after{content:"✓";position:absolute;top:2px;right:6px;font-size:12px;color:var(--ok)}.tab[aria-selected="true"].done:after{color:#fff}.dark .tab[aria-selected="true"].done:after{color:#04201e}
+.main{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.how{border-left:4px solid var(--accent);padding:2px 10px;font-size:14px;background:var(--soft);border-radius:0 10px 10px 0}
+.starts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--soft);padding:5px 11px;font-size:13px;font-weight:600;min-height:34px}
+.chip:hover{border-color:var(--accent)}
+textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 11px;font-size:15px;line-height:1.5}
+.checks{display:grid;gap:4px;font-size:13.5px}
+.checks div{display:flex;gap:7px;align-items:flex-start}
+.checks i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block;margin-top:1px;font-style:normal;font-size:11px;line-height:14px;text-align:center}
+.checks .on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px;font-weight:700;font-size:13.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#04201e}
+.fb{border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);min-height:40px}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.main{grid-template-columns:1fr}.tab{font-size:10.5px;min-height:52px}.tab span{font-size:18px}.tabs{gap:4px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="tabs" role="tablist" aria-label="The six reading responses" id="tabs"></div>
+ <div class="main" id="main"></div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Pick a book you are reading, then try a response. Your journal stays in this browser.</div>
+</div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const $=(s,r=document)=>r.querySelector(s);
+const R=[
+{id:'feeling',icon:'♥',name:'Feeling',how:'Name a feeling you had (or a character had) and say <b>why</b>. The word “because” is where your thinking lives.',starts:['I feel ___ because ___.','The character feels ___ because ___.','I was surprised when ___ because ___.'],
+ checks:[['Names a feeling',t=>/\b(feel|felt|feeling|sad|happy|angry|scared|afraid|nervous|worried|excited|proud|lonely|surprised|hopeful|jealous|upset|confused|brave|calm|guilty|embarrassed)\b/i.test(t)],['Says “because”',t=>/\bbecause\b/i.test(t)],['Points to something in the story',t=>/\b(when|after|before|in the story|in the book|chapter|page|he|she|they|the character|is|was)\b/i.test(t)||/ [A-Z][a-z]+/.test(t)]]},
+{id:'prediction',icon:'→',name:'Prediction',how:'Say what you think will happen next and <b>why</b>. Use a clue from the story or something you already know.',starts:['I predict ___ because ___.','I think ___ will happen because ___.','I bet that ___ because the author wrote ___.'],
+ checks:[['Says what will happen',t=>/\b(predict|think|bet|guess|will|going to|probably|might)\b/i.test(t)],['Says “because”',t=>/\bbecause\b/i.test(t)],['Uses a clue',t=>/\b(clue|author|wrote|already|earlier|when|since|the story|the book|chapter)\b/i.test(t)]]},
+{id:'question',icon:'?',name:'Question',how:'Ask questions about what is happening. Good readers ask “Why?”, “What if?” and “How come?” as they read.',starts:['Why did ___?','I wonder what will happen if ___.','What does ___ mean?'],
+ checks:[['Asks a real question',t=>/\?/.test(t)||/\bI wonder\b/i.test(t)],['Is about the story',t=>/\b(why|what|how|who|when|where|wonder)\b/i.test(t)],['Has more than five words',t=>(t.match(/\S+/g)||[]).length>5]]},
+{id:'connection',icon:'C',name:'Connection',how:'Say what the story reminds you of: your life (text-to-self), another book or movie (text-to-text), or the world (text-to-world).',starts:['This reminds me of ___.','Text-to-self: I once ___ too.','Text-to-world: This is like ___ in real life.'],
+ checks:[['Says “reminds me” or “like”',t=>/\b(reminds? me|remind|like|same as|connect|similar|too)\b/i.test(t)],['Names what it connects to',t=>/\b(I |my |movie|book|world|news|life|friend|family|school)\b/i.test(t)],['Says how they match',t=>/\b(because|both|same|also|too|just like)\b/i.test(t)]]},
+{id:'painter',icon:'✎',name:'Story Painter',how:'Paint the picture in your head with <b>words</b>, then sketch it on paper. Use sight, sound, smell, touch and taste.',starts:['I can see ___.','I can hear ___ and smell ___.','The place looks like ___ and feels ___.'],
+ checks:[['Uses a sense word',t=>/\b(see|saw|hear|heard|smell|smelled|taste|feel|felt|touch|cold|warm|hot|bright|dark|loud|quiet|rough|soft|sticky|sour|sweet)\b/i.test(t)],['Describes with at least two details',t=>(t.match(/,| and /gi)||[]).length>=1],['Is 15 words or more',t=>(t.match(/\S+/g)||[]).length>=15]]},
+{id:'summary',icon:'S',name:'Summary',how:'Retell the whole thing in your own words: <b>who</b> (main character), <b>where</b> (setting), the <b>problem</b>, two or three <b>main events</b>, and the <b>ending</b>.',starts:['The main character is ___. The story takes place ___.','The main problem is ___.','First ___. Then ___. In the end ___.'],
+ checks:[['Names the main character',t=>/\b(main character|character|is a|was a|named|boy|girl|he|she)\b/i.test(t)],['Says where and when',t=>/\b(takes place|set in|setting|in the|at the|lake|school|town|forest|house|city)\b/i.test(t)],['States the problem',t=>/\b(problem|but|trouble|struggle|must|needs? to|wants? to)\b/i.test(t)],['Tells events in order',t=>/\b(first|then|next|after|finally|later)\b/i.test(t)],['Tells how it ends',t=>/\b(end|ending|finally|solved|in the end|at last|solution)\b/i.test(t)]]}];
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('rj-'+k)||'';localStorage.setItem('rj-'+k,v)}catch(e){return ''}};
+const tabs=$('#tabs'),main=$('#main'),fb=$('#fb');let cur=0;
+const want=new URLSearchParams(location.search).get('mode');const wi=R.findIndex(r=>r.id===want);if(wi>=0)cur=wi;
+R.forEach((r,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.id='tab-'+r.id;b.innerHTML='<span aria-hidden="true">'+r.icon+'</span>'+r.name;b.onclick=()=>show(i);tabs.append(b)});
+function ok(r,t){return r.checks.filter(c=>c[1](t)).length}
+function mark(){R.forEach(r=>{const t=store(r.id);$('#tab-'+r.id).classList.toggle('done',t.trim().length>0&&ok(r,t)===r.checks.length)})}
+function show(i){cur=i;const r=R[i];R.forEach((x,j)=>$('#tab-'+x.id).setAttribute('aria-selected',j===i));
+ main.innerHTML=`<div class="box"><h2>${r.name}</h2><div class="how">${r.how}</div><div class="starts" role="group" aria-label="Sentence starters">${r.starts.map(s=>`<button class="chip" type="button">${s}</button>`).join('')}</div><label class="sr" for="t">Your ${r.name} response</label><textarea id="t" placeholder="Type or use a starter..."></textarea></div>
+ <div class="box"><h2>Does it have everything?</h2><div class="checks" id="ck"></div><div class="row"><button class="btn primary" id="copy" type="button">Copy my whole journal</button><button class="btn" id="clr" type="button">Clear this one</button></div></div>`;
+ const t=$('#t');t.value=store(r.id);
+ const upd=()=>{store(r.id,t.value);$('#ck').innerHTML=r.checks.map(c=>`<div class="${c[1](t.value)?'on':''}"><i aria-hidden="true">${c[1](t.value)?'✓':''}</i><span>${c[0]}</span></div>`).join('');const n=ok(r,t.value);mark();
+  if(!t.value.trim())fb.className='fb',fb.textContent='Use a starter, or write your own. Say why you think it.';else if(n===r.checks.length)fb.className='fb ok',fb.textContent='Strong response! It has every part. Read it aloud to a partner.';else fb.className='fb',fb.textContent=n+' of '+r.checks.length+' parts so far. Look at the unchecked boxes for what to add.'};
+ t.addEventListener('input',upd);document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{t.value=(t.value?t.value+' ':'')+c.textContent.replace(/___/g,'…');t.focus();upd()});
+ $('#clr').onclick=()=>{t.value='';upd()};
+ $('#copy').onclick=async()=>{const txt=R.map(x=>x.name+': '+(store(x.id)||'(not written yet)')).join('\n\n');try{await navigator.clipboard.writeText(txt);fb.className='fb ok';fb.textContent='Copied! Paste it into your reading journal or a document.'}catch(e){fb.className='fb';fb.textContent='Your browser blocked copying. Select the text in each box and copy it.'}};
+ upd()}
+show(cur);mark();
+</script>
+</body>
+</html>
