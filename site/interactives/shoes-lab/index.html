@@ -1,0 +1,76 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Walk in their shoes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .btn{min-height:40px;padding:4px 12px}
+.steps{display:flex;gap:6px;margin:8px 0}.steps span{flex:1;text-align:center;padding:4px 2px;border-radius:99px;background:var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}.steps span.on{background:var(--blue);color:#fff}html.dark .steps span.on{color:#0d192b}.steps span.done{background:var(--teal);color:#fff}html.dark .steps span.done{color:#0d192b}
+.story{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.opts{display:grid;gap:6px;margin-top:8px}.feel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.feel .btn{min-height:44px;text-align:center}
+ul.notice{margin:6px 0 0;padding-left:18px}ul.notice li{margin:3px 0}
+.loop{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.loop .tag{background:var(--teal);color:#fff}html.dark .loop .tag{color:#0d192b}
+
+</style></head><body><div class="app">
+<div class="top"><h1>Walk in their shoes</h1><p class="hint">Look. Wonder. Do. Three real-life situations.</p></div><div class="main" id="main"></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var S=[
+{t:'The new classmate',st:'Sam joined your class in January. Sam moved to Canada from another country a few weeks ago and speaks only a little English.',
+ look:['At lunch, Sam sits alone.','Sam looks at the clock a lot.','Sam smiled when someone said hello.'],
+ feels:['Nervous','Lonely','Excited','Tired','Hopeful'],
+ wonder:'You cannot know exactly how Sam feels. But you can think about what is likely. It could be more than one feeling at the same time.',
+ acts:[['Invite Sam to sit with you. Use easy words, smile, and ask about a favourite game.','Yes! It is kind, simple and respectful. Sam can say yes or no.','g'],['Ask Sam loudly in front of everyone why they do not speak English well.','This could make Sam feel embarrassed. Empathy means thinking about how your words land.','b'],['Leave Sam alone. They will work it out.','Sam may be waiting for someone to start. A small step from you could matter a lot.','m']]},
+{t:'After the wildfire',st:'In May 2016 a huge wildfire reached Fort McMurray, Alberta. Upwards of 88,000 people had to leave fast, many with only what they could carry. Imagine a student from there joins your school for a few weeks.',
+ look:['The student has only a small bag.','They check a phone often for news from home.','They are very quiet during a class talk about home.'],
+ feels:['Worried','Grateful','Scared','Sad','Brave'],
+ wonder:'Most evacuees did not know when they could go home. Many felt worried and grateful at once. Their feelings may change from day to day.',
+ acts:[['Welcome them, show them around, and ask what would help. Do not push them to talk about the fire.','Yes! You offer help and let them choose how much to share.','g'],['Ask many questions about the fire so you can tell your friends.','The fire may be hard to talk about. Let them lead the conversation.','b'],['Tell them to cheer up because everything is fine now.','Their home and routine are still upside down. Listening matters more than fixing feelings.','m']]},
+{t:'Three steps too many',st:'Noor, a classmate who uses a wheelchair, wants to join the new chess club. The club meets in a room up three steps.',
+ look:['Noor looks at the steps, then at the poster.','Noor says, “I will just skip it.”','The club leader has not noticed the problem.'],
+ feels:['Left out','Frustrated','Embarrassed','Determined','Disappointed'],
+ wonder:'Noor might feel left out, not because of the wheelchair, but because of the steps. Empathy helps us notice barriers that other people face.',
+ acts:[['Ask Noor what would help. Then talk to the club leader and teacher about a ground-floor room.','Yes! You ask the person first, then speak up with them to fix the barrier.','g'],['Offer to carry Noor’s wheelchair up the steps.','That could be unsafe and takes away Noor’s choice. Always ask first.','b'],['Say nothing. It is not your problem.','Informed citizens notice problems in their community and help find solutions.','m']]}];
+var si=0,P={};
+function draw(){var d=S[si],p=P[si]=P[si]||{step:0,feel:{},act:null},done=Object.keys(P).filter(function(k){return P[k].act!=null}).length;
+ var h='<div class="tabs">'+S.map(function(x,i){return '<button class="btn" data-s="'+i+'" aria-pressed="'+(i===si)+'">'+esc(x.t)+(P[i]&&P[i].act!=null?' ✓':'')+'</button>'}).join('')+'</div>';
+ h+='<div class="steps" aria-label="Steps">'+['1 Look','2 Wonder','3 Do'].map(function(x,i){return '<span class="'+(p.step===i?'on':(i<p.step?'done':''))+'">'+x+'</span>'}).join('')+'</div>';
+ h+='<div class="story">'+esc(d.st)+'</div>';
+ if(p.step===0){h+='<div class="panel"><b>What do you notice?</b><ul class="notice">'+d.look.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><button class="btn pri" id="nx" style="margin-top:10px">Next: wonder how they feel →</button></div>'}
+ else if(p.step===1){h+='<div class="panel"><b>How might they feel? Tap one or two.</b><div class="feel">'+d.feels.map(function(f){return '<button class="btn" data-f="'+f+'" aria-pressed="'+(!!p.feel[f])+'">'+f+'</button>'}).join('')+'</div>'+(Object.keys(p.feel).length?'<div class="fb mid" style="margin-top:8px">'+esc(d.wonder)+'</div><button class="btn pri" id="nx" style="margin-top:8px">Next: what could you do? →</button>':'')+'</div>'}
+ else{h+='<div class="panel"><b>What could you do?</b><div class="opts">'+d.acts.map(function(a,i){return '<button class="btn" data-a="'+i+'"'+(p.act!=null?' disabled':'')+'>'+esc(a[0])+'</button>'}).join('')+'</div>'+(p.act!=null?'<div class="fb'+(d.acts[p.act][2]==='g'?'':(d.acts[p.act][2]==='b'?' no':' mid'))+'"><b>'+(d.acts[p.act][2]==='g'?'Helpful!':(d.acts[p.act][2]==='b'?'Hmm.':'Almost.'))+'</b> '+esc(d.acts[p.act][1])+'</div><div class="row" style="margin-top:8px"><button class="btn" id="redo">Try a different choice</button>'+(done<3?'<button class="btn pri" id="nxs">Next situation →</button>':'')+'</div>':'')+'</div>'}
+ if(done===3)h+='<div class="panel" style="margin-top:8px"><b>The empathy loop</b><p style="margin:4px 0">Every time, the best choice did the same four things:</p><div class="loop"><span class="tag">Notice</span><span class="tag">Imagine</span><span class="tag">Ask</span><span class="tag">Act</span></div></div>';
+ $('main').innerHTML=h;
+ document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){si=+b.dataset.s;draw()}});
+ var nx=$('nx');if(nx)nx.onclick=function(){p.step++;draw()};
+ document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){var f=b.dataset.f;if(p.feel[f])delete p.feel[f];else p.feel[f]=1;draw()}});
+ document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){p.act=+b.dataset.a;draw()}});
+ if($('redo'))$('redo').onclick=function(){p.act=null;draw()};
+ if($('nxs'))$('nxs').onclick=function(){for(var k=0;k<3;k++){if(!P[k]||P[k].act==null){si=k;break}}draw()}}
+draw();
+})();</script></body></html>
