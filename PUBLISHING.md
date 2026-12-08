@@ -1,6 +1,8 @@
 # Publishing the Grade 5 site to GoDaddy
 
-Nothing here runs by itself. The live site only changes when Mr. Polsky approves a publish run.
+**Automatic publishing (from the first launch on):** every merge into `main` builds, checks and publishes to the live site, the same as the Grade 8 site. The pre-publish gate blocks a broken build, and each run backs up what it replaces (artifact `publish-backup-and-log`, kept 90 days). To make it fully hands-off, untick Required reviewers on the `godaddy-production` environment; with it ticked, each run waits for one approval click. To pause auto-publishing, disable the workflow in the Actions tab.
+
+The manual steps below still work for dry runs and one-off publishes.
 
 ## The safe path
 1. **Preview** (automatic): every merge into `main` updates https://fouroh3.github.io/mrpolsky-grade-five/ (noindex). This never touches GoDaddy.
