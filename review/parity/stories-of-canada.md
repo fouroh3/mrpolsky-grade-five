@@ -50,3 +50,9 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - The two Famous Five Heritage Minutes carry an honest-history note about the Alberta sterilization law.
 - None yet for Almost Not Canada or the March West. Tools: tools/stories/add_videos.py.
 - Photos still open (Wikimedia is blocked from the build container).
+
+## Round 6 (fact and reading-level pass on the older lesson text, Dec 8 2026)
+- Checked every number in the Learn It ideas against what we had verified. Fixed: 1871 population (3.7 million, was 3.5), Cypress Hills deaths now "about 20 to more than 30", an unsourced "31 recruits quit" removed, "that court said yes" now names the Privy Council, and Asian Canadian voting dates now read 1947 (Chinese, South Asian) and 1948 (Japanese).
+- Split five over-long sentences (26 to 50 words) into short ones.
+- Still not source-verified: Pig War British ship and sailor counts, "about 11 days" for the 1885 troop movement, Halifax Explosion and internment totals, Calgary regiment details (all standard figures, but not re-checked against a cited page this round).
+- Photos: four public-domain Commons images were identified (Charlottetown delegates 1864, Ross's last-spike photo, Chilkoot packers, Harry Colebourn and Winnie) but not added; saving files from the browser to the computer was blocked.
