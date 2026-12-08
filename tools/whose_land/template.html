@@ -119,23 +119,23 @@ function km(la1,lo1,la2,lo2){var r=Math.PI/180,dl=(la2-la1)*r,dn=(lo2-lo1)*r,a=M
 var TR={
 '4':{n:'Treaty 4',yr:1874,where:'Fort Qu’Appelle, Saskatchewan',nations:['Cree','Saulteaux','Nakota (Assiniboine)'],lang:['Cree','Saulteaux','Nakoda'],
  story:'Treaty 4 was signed in Saskatchewan. Only a small corner of southeast Alberta, near the Cypress Hills, is inside its area.',
- gov:'The written treaty says the chiefs gave up their rights to the land in return for reserves, payments and farming help.',
- ind:'Elders and historians remind us that Indigenous leaders spoke of sharing the land and of a lasting relationship, not of giving it away forever.'},
-'6':{n:'Treaty 6',yr:1876,where:'Fort Carlton and Fort Pitt, Saskatchewan',nations:['Cree (Plains and Woodland)','Nakota Sioux (Stoney)','Saulteaux'],lang:['Cree (nêhiyawêsin)','Nakota','Saulteaux'],
- story:'Disease and the loss of the bison had left many Nations hungry and sick. Cree leaders asked for help, and Treaty 6 included a “medicine chest” and aid during famine. Chief Big Bear (Mistahimaskwa) refused to sign at first because he wanted better terms.',
- gov:'The written treaty says the Nations gave up the land. In return they received reserves, farm tools, annual payments and the medicine chest.',
- ind:'Many Cree Elders say the chiefs agreed to share the land and to be treated as partners. They remember promises that were made out loud at the treaty talks.'},
+ gov:'The government understood the treaty to mean the Nations gave up their rights to the land. In return there would be reserves, payments and farming help.',
+ ind:'Indigenous leaders have said that treaties were about sharing the land and a lasting relationship, not about giving it away forever.'},
+'6':{n:'Treaty 6',yr:1876,where:'Fort Carlton and Fort Pitt, Saskatchewan',nations:['Cree (Plains and Woodland)','Nakota (Assiniboine and Stoney)','Saulteaux (Ojibwe)'],lang:['Cree (nêhiyawêwin)','Nakota','Saulteaux'],
+ story:'Disease and the loss of the bison had left many Nations hungry and sick. Cree leaders asked for help, and Treaty 6 included a medicine chest and food in times of “famine and pestilence.” Chief Big Bear (Mistahimaskwa) was away when the treaty was signed. He later called it a “rope” around his neck, and he did not sign until 1882.',
+ gov:'The government understood the treaty to mean the Nations gave up the land. In return there would be reserves, farm tools, yearly payments and the medicine chest.',
+ ind:'Reports by First Nations organizations in the 1970s and 1980s said the chiefs believed they were sharing the land, not giving it all up. Many promises were made out loud at the talks.'},
 '7':{n:'Treaty 7',yr:1877,where:'Blackfoot Crossing on the Bow River',nations:['Siksika','Kainai (Blood)','Piikani (Peigan)','Tsuut’ina','Stoney Nakoda'],lang:['Blackfoot (Niitsi’powahsin)','Tsuut’ina','Nakoda'],
- story:'Treaty 7 was signed on September 22, 1877, at Blackfoot Crossing. The Blackfoot leader Crowfoot (Isapo-muxika) spoke to the other chiefs before the Nations agreed. Calgary is built inside this treaty area.',
- gov:'The written treaty says the Nations gave up their land. In return they would receive reserves, money and supplies.',
- ind:'Elders of the Treaty 7 Nations say the chiefs agreed to share the land, not to give it up. They say the treaty was a promise between nations.'},
+ story:'Treaty 7 was signed on September 22, 1877, at Blackfoot Crossing. The Siksika leader Crowfoot (Isapo-muxika) spoke for the Blackfoot side and explained the terms to Kainai chief Red Crow. Calgary is built inside this treaty area.',
+ gov:'The government understood the treaty to mean the Nations gave up their land. In return there would be reserves, yearly payments, and supplies such as cattle.',
+ ind:'Elders of the Treaty 7 Nations say it was a peace agreement. The Nations agreed to share the land and live side by side, but they did not think they were giving it up.'},
 '8':{n:'Treaty 8',yr:1899,where:'Lesser Slave Lake, Alberta',nations:['Cree','Dene Suline','Dene Tha’','Dane-zaa (Beaver)'],lang:['Cree','Dene languages','Dane-zaa'],
- story:'In 1898 the Klondike Gold Rush sent thousands of travellers through the north. Canada wanted safe travel and a treaty, so a treaty party travelled north in 1899. It is the biggest treaty area in Alberta. A scrip commission travelled with it to offer Métis families money or land.',
- gov:'The written treaty says the Nations gave up the land. In return they would receive reserves, payments, and the right to keep hunting and fishing.',
- ind:'Many northern Elders say their leaders were promised that their way of life would not change and they could keep hunting and fishing as always.'},
+ story:'The Klondike Gold Rush of 1897–1898 sent thousands of newcomers through the north. Canada wanted a treaty before more arrived, so a treaty party travelled north and signed first at Lesser Slave Lake on June 21, 1899. A scrip commission came along to offer Métis families money or land.',
+ gov:'The written treaty promised reserves, payments, and the right to hunt, trap and fish, with some government rules. The government understood the Nations to have given up the land.',
+ ind:'The treaty commissioners promised out loud that the people\u2019s way of life would not be forced to change. Many people say later rules about hunting broke that promise.'},
 '10':{n:'Treaty 10',yr:1906,where:'Isle à la Crosse and Canoe Lake, Saskatchewan',nations:['Cree','Dene'],lang:['Cree','Dene'],
  story:'Treaty 10 was signed in Saskatchewan. Only a small piece of northeast Alberta, near Cold Lake and Bonnyville, is in this treaty area on this map.',
- gov:'The written treaty follows the pattern of the other numbered treaties: reserves and payments in return for the land.',
+ gov:'The written treaty follows the pattern of the other numbered treaties: reserves and payments, and the government understood the Nations to have given up the land.',
  ind:'Indigenous leaders have always said treaties are about sharing and about respect between peoples.'}
 };
 var LBL={'4':[-110.55,49.6],'6':[-113.3,53.6],'7':[-112.3,50.75],'8':[-115.6,57.6],'10':[-110.75,55.0]};
@@ -194,7 +194,7 @@ function showTreaty(k,town,lon,lat){
  card.innerHTML='<div class="cseal" aria-hidden="true">'+k+'</div><h2>'+esc(head)+'</h2><p class="sub">'+esc(t.n)+' · signed in '+t.yr+' at '+esc(t.where)+'</p>'+
  '<div class="grid"><div class="box"><h3>Nations in this treaty</h3>'+pills(t.nations)+'</div><div class="box"><h3>Languages</h3>'+pills(t.lang)+'</div>'+
  '<div class="box wide"><h3>The story</h3><p>'+esc(t.story)+'</p></div>'+
- '<div class="box wide"><h3>Two ways of remembering</h3><div class="two"><div><b>The written treaty</b>'+esc(t.gov)+'</div><div><b>Indigenous oral history</b>'+esc(t.ind)+'</div></div></div>'+
+ '<div class="box wide"><h3>Two ways of remembering</h3><div class="two"><div><b>What the government understood</b>'+esc(t.gov)+'</div><div><b>Indigenous oral history</b>'+esc(t.ind)+'</div></div></div>'+
  '<div class="box wide near"><span class="diamond" aria-hidden="true"></span><p><b>Closest Métis Settlement:</b> '+esc(n.m[0])+', about '+(near<10?'10':near)+' km away. Only Alberta has Métis Settlements.</p></div>'+
  '<div class="box wide"><h3>Think about it</h3><p class="think">Indigenous peoples lived on this land for thousands of years before any treaty. Why is it important to know whose land you live and learn on?</p></div></div>'+DISC;
 }
