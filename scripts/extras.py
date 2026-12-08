@@ -183,6 +183,8 @@ def dig_deeper(l):
     cards = ''
     for d in items:
         a = f' <a href="{e(d["href"])}" target="_blank" rel="noopener">{e(d.get("link_text", "Take a look"))} ↗</a>' if d.get('href') else ''
+        if d.get('links'):  # several links on one card: [[text, url], ...]; local PDFs and images are flagged on preview builds
+            a = ' ' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="noopener"{" data-preview-only=\"1\"" if u.startswith("/ewExternalFiles") else ""}>{e(t)} ↗</a>' for t, u in d['links'])
         cards += f'<details class="dig-card"><summary>{e(d["title"])}</summary><p>{e(d["text"])}{a}</p></details>'
     return f'<div class="dig-deeper"><h3>If you\'re curious</h3><p class="dig-tip">Optional. Open one if you want to go further.</p>{cards}</div>'
 

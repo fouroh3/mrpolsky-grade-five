@@ -168,8 +168,10 @@ def build_lesson(b, subj, unit, i, l):
     pager += (f'<a class="pager-next" href="{L(next_l["path"])}"><small>Next lesson →</small><strong>{e(next_l["title"])}</strong></a>' if next_l
               else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
     pager += '</nav>'
-    body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit)}'
+    theme = l.get('theme')  # optional per-lesson theme, e.g. "nwmp": adds a class so CSS can be scoped to those pages only
+    unit_h = dict(unit, art=l['hero_art'] if l.get('hero_art') else unit.get('art'), accent=l.get('accent', unit.get('accent', '#2563c5'))) if (l.get('hero_art') or l.get('accent')) else unit
+    body = (f'<div class="unit-system unit-lesson{" theme-" + theme if theme else ""}" style="--unit-accent:{unit_h.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit_h)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{page_html}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
