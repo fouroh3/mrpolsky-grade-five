@@ -10,7 +10,7 @@ DATA['polygons-and-lines'] = {
    ['Find the rule that decides if a shape is a polygon.', 'Match the name to the number of sides: tri-, quad-, penta-, hexa-.', 'Spot the difference between regular and irregular polygons.'],
    mc('A shape has 6 straight sides. What is it called?', 'A hexagon', [('A pentagon', 'Penta- means 5. Hexa- means 6.'), ('An octagon', 'Octa- means 8, like a stop sign.')], 0, 'Hexa- means six, so a six-sided polygon is a hexagon.')),
  'true_story': story('Why do bees build hexagons?', 'For about 1,600 years, people suspected bees were brilliant mathematicians. It took until 1999 to prove it.', [
-   ('About 300 CE', 'A Greek says bees “know” geometry', 'The Greek mathematician Pappus noticed that honeycomb cells are all six-sided. He guessed that bees choose hexagons because they hold the most honey for the least wax, with no gaps between cells.', 'Alexandria, Egypt'),
+   ('About 300 CE', 'A Greek says bees “know” geometry', 'The Greek mathematician Pappus is often given credit for noticing that honeycomb cells are all six-sided. He guessed that bees choose hexagons because they hold the most honey for the least wax, with no gaps between cells.', 'Alexandria, Egypt'),
    ('The puzzle', 'Which shape wins?', 'Only three regular polygons tile a flat surface with no gaps: triangles, squares and hexagons. Of those, hexagons have the shortest total edge for the space they hold. Less wax, more honey.'),
    ('1999', 'Proved, at last', 'American mathematician Thomas Hales finally proved the “honeycomb conjecture”: no shape of equal cells uses less wall than the hexagon. Bees had it right all along.', 'University of Michigan, USA')],
    sources=['Encyclopaedia Britannica: honeycomb; Hales, T. C. (2001), “The Honeycomb Conjecture”, Discrete & Computational Geometry']),
@@ -28,10 +28,10 @@ DATA['exploring-triangles'] = {
    mc('A triangle has three equal sides. It is:', 'Equilateral', [('Isosceles', 'Isosceles triangles have exactly two equal sides.'), ('Scalene', 'Scalene triangles have no equal sides.')], 0, 'Equi- means equal and lateral means sides.')),
  'true_story': story('The bridge made of triangles', 'In Lethbridge, Alberta, a railway bridge nearly 100 metres tall has stood for over 110 years. The secret is the triangle.', [
    ('1907–1909', 'Building across a coulee', 'The Canadian Pacific Railway built the Lethbridge Viaduct (also called the High Level Bridge) across the Oldman River valley. Workers built it from steel in about two years.', 'Lethbridge, Alberta'),
-   ('The numbers', '1,624 m long, 96 m high', 'It is about 1.6 kilometres long and 96 metres high, one of the longest and highest railway bridges of its kind. Trains still cross it today.'),
+   ('The numbers', '1,624 m long, 96 m high', 'It is about 1.6 kilometres long and 96 metres high, the largest railway structure in Canada. Trains still cross it today.'),
    ('The secret', 'Triangles do not wobble', 'Look at the steel frames: rows of triangles. A square can squash into a diamond, but a triangle cannot change shape without bending a side. That is why bridges, cranes, towers and bike frames are made of triangles.')],
    whatif=('Try it', 'Make a square and a triangle with strips and brass fasteners. Push on each. Which one stays rigid?'),
-   sources=['The Canadian Encyclopedia: Lethbridge Viaduct; Heritage Canada / City of Lethbridge: High Level Bridge (1,624 m long, 96 m high, completed 1909)']),
+   sources=['The Canadian Encyclopedia: Lethbridge Viaduct; Wikipedia: Lethbridge Viaduct (1,624 m long, about 96 m high, built 1907 to 1909)']),
  'wow_facts': wow(('180°', 'is what the three angles of any triangle add up to, big or small.'), ('3 sides', 'is the fewest a polygon can have. There is no 2-sided polygon.'), ('4,500 years', 'ago, Egyptians built pyramids with triangular faces.')),
  'quick_check': [
    mc('Two angles in a triangle are 60° and 70°. What is the third?', '50°', [('130°', '60 + 70 = 130 is the sum of two angles. The third makes the total 180°.'), ('60°', '60 + 70 + 60 = 190, which is too much.')], 0, '180 − 60 − 70 = 50.'),
@@ -61,12 +61,12 @@ DATA['nets-of-3d-objects'] = {
    'See how a flat shape can fold up into a 3D object.',
    ['Count the faces in each net before it folds.', 'Find which nets fold into a cube.', 'Notice the edges that meet when the net folds.'],
    mc('A net folds into a cube. How many square faces does it have?', '6', [('4', 'A cube has top, bottom and four sides. That is 6.'), ('8', 'A cube has 8 vertices but 6 faces.')], 0, 'A cube has 6 faces, so its net has 6 squares.')),
- 'true_story': story('The artist who first printed the net', 'In 1525, a famous German artist taught people how to flatten 3D shapes onto paper.', [
-   ('1525', 'Dürer’s book', 'Albrecht Dürer, famous for his engravings, published a book about measuring and drawing. In it he printed the first nets of 3D solids: flat shapes that fold up into polyhedrons.', 'Nuremberg, Germany'),
+ 'true_story': story('The artist who printed early nets', 'In 1525, a famous German artist printed some of the earliest nets of 3D shapes.', [
+   ('1525', 'Dürer’s book', 'Albrecht Dürer, famous for his engravings, published a book about measuring and drawing. In it he printed some of the earliest nets of 3D solids: flat shapes that fold up into polyhedrons.', 'Nuremberg, Germany'),
    ('Why a net?', 'Craftsmen needed patterns', 'A net is a pattern. Sculptors, builders and papermakers could cut it flat from a sheet and fold it up into a 3D shape.'),
    ('Today', 'Every box starts as a net', 'The cereal box in your kitchen began as a flat cut-out. Factories print it flat, then fold and glue it. Designers choose a net that wastes the least cardboard.')],
    whatif=('Design it', 'Draw a net for a cube with 3 cm sides. Cut it out and fold it. How many different cube nets can you find? (There are 11.)'),
-   sources=['Encyclopaedia Britannica: Albrecht Dürer, Underweysung der Messung (1525); there are exactly 11 different nets of a cube']),
+   sources=['Wikipedia: Net (polyhedron) (Dürer, Underweysung der Messung, 1525, is an early example); a cube has exactly 11 different nets']),
  'wow_facts': wow(('11', 'different nets fold into a cube. Can you find them all?'), ('2D → 3D', 'is the trick of every flat-pack furniture box and every origami crane.'), ('6 faces', 'on a cube, a rectangular prism, and every dice you roll.')),
  'quick_check': [
    mc('Which 3D shape has a net of 4 triangles?', 'Triangular pyramid (tetrahedron)', [('Cube', 'A cube’s net has 6 squares.'), ('Cylinder', 'A cylinder’s net has 2 circles and 1 rectangle.')], 0, 'A tetrahedron has 4 triangular faces.'),
@@ -80,11 +80,11 @@ DATA['perimeter'] = {
    ['Find the sides the teacher adds, and the ones that are already given.', 'Notice the unit on the answer.', 'See how a rectangle’s perimeter can use a shortcut.'],
    mc('A rectangle is 7 cm long and 3 cm wide. What is its perimeter?', '20 cm', [('21 cm', '21 is the area (7 × 3). Perimeter adds all four sides.'), ('10 cm', 'You added only one length and one width. Add all four sides: 7 + 3 + 7 + 3.')], 0, '7 + 3 + 7 + 3 = 20 cm.')),
  'true_story': story('The longer you measure, the longer the coast gets', 'Canada has the longest coastline of any country. But how long is it? It depends on your ruler.', [
-   ('243 042 km', 'Canada’s coastline', 'Natural Resources Canada measures Canada’s coastline, with all its islands and inlets, at about 243,000 km. That is long enough to circle the Earth about six times.', 'Canada'),
+   ('200 000 km or more', 'Canada’s coastline', 'Canada has the longest coastline of any country, counting all its islands and inlets. Estimates run from about 200,000 km to more than 260,000 km, which is five or six times around the Earth. Even the experts do not agree, and the next beat shows why.', 'Canada'),
    ('The puzzle', 'A shorter ruler gives a longer coast', 'Imagine measuring a jagged coast with a 100 km ruler, then a 1 km ruler. The small ruler follows every bay and inlet, so the coast gets longer. A 1 cm ruler would make it longer still.'),
    ('The name', 'The coastline paradox', 'Scientist Lewis Fry Richardson noticed this in the 1950s. Later, Benoit Mandelbrot wrote a famous 1967 paper called “How Long Is the Coast of Britain?”. The idea led to the maths of fractals.')],
-   sources=['Natural Resources Canada: Canada’s coastline (243,042 km)', 'Mandelbrot, B. (1967), Science: How Long Is the Coast of Britain?']),
- 'wow_facts': wow(('4 sides', 'to add for any rectangle: or 2 × (length + width).'), ('about 6 times', 'around the Earth is how long Canada’s coastline is.'), ('40 000 km', 'is how far it is around the Earth at the equator. That is a perimeter, too!')),
+   sources=['Wikipedia: List of countries by length of coastline (World Resources Institute about 265,500 km; CIA World Factbook about 202,100 km)', 'Mandelbrot, B. (1967), Science: How Long Is the Coast of Britain?']),
+ 'wow_facts': wow(('4 sides', 'to add for any rectangle: or 2 × (length + width).'), ('5 to 6 times', 'around the Earth is how long Canada’s coastline is, depending on who measures.'), ('40 000 km', 'is how far it is around the Earth at the equator. That is a perimeter, too!')),
  'quick_check': [
    mc('A square has a perimeter of 24 cm. How long is each side?', '6 cm', [('12 cm', '12 × 4 = 48. Try dividing 24 by 4.'), ('8 cm', '8 × 4 = 32, which is too big.')], 0, '24 ÷ 4 = 6 cm.'),
    mc('A garden is 8 m long and 3 m wide. How much fence goes all the way round?', '22 m', [('24 m', '24 is the area. Fence goes around the edge: 8 + 3 + 8 + 3.'), ('11 m', 'That is one length plus one width. The fence goes all the way around.')], 1, '8 + 3 + 8 + 3 = 22 m.')],
@@ -97,11 +97,11 @@ DATA['area'] = {
    ['See the square units covering a rectangle.', 'Find the multiplication shortcut.', 'Notice the unit on the answer: square centimetres, square metres.'],
    mc('A rectangle is 9 m by 4 m. What is its area?', '36 m²', [('26 m²', '26 is the perimeter (9 + 4 + 9 + 4). Area multiplies.'), ('13 m²', 'You added 9 + 4. Area is 9 × 4.')], 0, '9 × 4 = 36 square metres.')),
  'true_story': story('A national park bigger than a country', 'Wood Buffalo National Park, in northern Alberta and the Northwest Territories, is huge.', [
-   ('44 807 km²', 'Bigger than Switzerland', 'Wood Buffalo is Canada’s largest national park. Its area is about 44,807 square kilometres. Switzerland is about 41,285 square kilometres, so the park is bigger than the whole country of Switzerland.', 'Alberta and Northwest Territories'),
-   ('Why it matters', 'Home to giants', 'It has one of the world’s largest herds of free-roaming wood bison, and it is the natural nesting place of the last wild, migrating whooping cranes. In 1983 UNESCO named it a World Heritage Site.'),
+   ('about 44 800 km²', 'Bigger than Switzerland', 'Wood Buffalo is Canada’s largest national park. Its area is about 44,800 square kilometres. Switzerland is about 41,285 square kilometres, so the park is bigger than the whole country of Switzerland.', 'Alberta and Northwest Territories'),
+   ('Why it matters', 'Home to giants', 'It has one of the world’s largest herds of free-roaming wood bison, and it is the natural nesting place of the last wild, migrating whooping cranes. In 1983 it became a World Heritage Site.'),
    ('The skill', 'Area measures covering', 'Area tells you how much space a flat shape covers. A field might be measured in square metres, a park in square kilometres. 1 square kilometre is a square 1 km on each side.')],
    whatif=('Estimate it', 'How many football fields (about 7 000 m² each) would fit in 1 km²? Estimate: 1 000 000 ÷ 7 000.'),
-   sources=['Parks Canada: Wood Buffalo National Park (44,807 km²); UNESCO World Heritage listing, 1983; Switzerland’s area: Swiss Federal Statistical Office']),
+   sources=['The Canadian Encyclopedia: Wood Buffalo National Park (about 44,800 km², World Heritage Site 1983); Switzerland’s area: Swiss Federal Statistical Office']),
  'wow_facts': wow(('1 km²', 'is the same as 1 000 000 m².'), ('9.98 million km²', 'is Canada’s total area. It is the second-biggest country on Earth by total area.'), ('2D', 'Area is two-dimensional: length times width. Length is 1D, and volume is 3D.')),
  'quick_check': [
    mc('How many square centimetres are in a 5 cm × 5 cm square?', '25', [('20', '20 is the perimeter. Area is 5 × 5.'), ('10', '5 + 5 = 10 is not an area.')], 0, '5 × 5 = 25 square centimetres.'),
@@ -162,5 +162,11 @@ DATA['transformations'] = {
    mc('Which letter looks the same after a 180° rotation?', 'N', [('E', 'E turned upside down looks different.'), ('L', 'L turned upside down looks different.')], 0, 'N has rotational symmetry. It looks the same upside down.')],
  'activities': [MIF('Transformations', 'https://www.mathsisfun.com/geometry/transformations.html', 'Slide, flip and turn, with moving pictures.')],
 }
+DATA['_hub'] = {
+ 'hub_video': video('Ux_kLd7qAcY', 'Shapes!', 'Scratch Garden', 7.9,
+   'A tour of the shapes around us, flat and solid, and the words we use to describe them.',
+   ['Count how many different shapes you can name.', 'Listen for words about sides, corners and faces.', 'Spot a shape in the room around you.']),
+}
+
 if __name__ == '__main__':
     apply('geometry-measurement', DATA)
