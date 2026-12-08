@@ -40,6 +40,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,.mass-piece:focus-
 @media (max-width:340px){.app{gap:6px!important}.card{padding:7px 9px!important}}
 @media (max-width:720px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(190px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:9px 11px}.tabs button{max-width:none;min-height:38px;font-size:14px}.hide-sm{display:none}.grid button,.row button,select{min-height:36px}.row{margin-top:6px}#vHelp{font-size:13px}.answer{margin-top:4px}}
 </style>
+<style id="g5-theme">
+/* topic theme: clipboard */
+:root{--bg:#d9dde3;--panel:#fffffb;--ink:#1c2430;--muted:#515d6d;--line:#b6c4d6;--accent:#c0392b;--accent-soft:#fbe4df;--chip:#eef2f7}
+html.dark{--bg:#14171c;--panel:#1f242c;--ink:#eceff4;--muted:#aab4c2;--line:#38414e;--accent:#ff8a78;--accent-soft:#3a2420;--chip:#2a303a}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(90,120,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,170,.10) 1px,transparent 1px);background-size:20px 20px}
+.card,.side>.card,.panel{border-radius:3px;border-left:5px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.08);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,120,170,.12) 23px 24px)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Courier New",ui-monospace,monospace}
+.stage{position:relative}
+.stage::after{content:"MEASURE LOG";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#c0392b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
 </head>
 <body>
 <div class="app">

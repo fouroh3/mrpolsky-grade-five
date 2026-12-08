@@ -34,7 +34,21 @@ h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;ma
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);font-weight:700}.keys b{font-size:16px}
 .neg{color:#2563eb}.pos{color:#dc2626}
 html.dark .neg{color:#93c5fd}html.dark .pos{color:#fca5a5}
-</style></head><body><div class="app"><div class="top"><h1>Static electricity lab</h1><p class="hint">Rub it, then see what the charges do.</p></div>
+</style><style id="g5-theme">
+/* topic theme: control */
+:root{--bg:#1d2331;--panel:#272f43;--ink:#f1f3f8;--muted:#b4bdd0;--line:#46506b;--accent:#ffb020;--accent-soft:#3a3623;--chip:#323b52;--good:#4ade80;--bad:#fb7185}
+html.dark{--bg:#12161f;--panel:#1c2232;--ink:#f1f3f8;--muted:#a9b3c7;--line:#38415a;--accent:#ffb020;--accent-soft:#33301f;--chip:#262d42;--good:#4ade80;--bad:#fb7185;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#ffb020;color:#1d2331;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(255,176,32,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,176,32,.06) 1px,transparent 1px);background-size:24px 24px}
+.card,.side>.card,.panel{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 3px 0 #ffb020;background-image:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.stage{position:relative}
+.stage::after{content:"STATIC LAB";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#ffb020;color:#1d2331;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Static electricity lab</h1><p class="hint">Rub it, then see what the charges do.</p></div>
 <div class="tabs"><button class="btn" data-x="1" aria-pressed="true">1. Balloon and wall</button><button class="btn" data-x="2" aria-pressed="false">2. Push or pull?</button><button class="btn" data-x="3" aria-pressed="false">3. Paper jumpers</button></div>
 <div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Static electricity scene"></svg></div>
 <div class="card side" id="side"></div></div></div>

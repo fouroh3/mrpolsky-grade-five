@@ -1,0 +1,16 @@
+/* Archaeology case file: kraft folder, typewriter labels, evidence stamp */
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+:root{--bg:#e6d6b2;--paper:#fffaf0;--line:#cdb685;--mat:#f3e6c4;--ink:#2a2010;--muted:#665332}
+.dark,html.dark{--ink:#f3e8cf;--muted:#cdbb94;--bg:#14110c;--paper:#221b12;--line:#54432a;--mat:#2b2216}
+h1,h2,h3,.tab{font-family:"Special Elite","Courier New",monospace;letter-spacing:.02em}
+.top{padding:8px 12px;border-radius:12px;background:linear-gradient(#c9a766,#b8924f);color:#2a1a06;border-bottom:3px solid #7a5622;position:relative}
+.dark .top,html.dark .top{background:linear-gradient(#4a3a1f,#382b16);color:#f6e3b8}
+.top::after{content:"CASE FILE";margin-left:auto;font:700 10px "Special Elite",monospace;letter-spacing:.2em;color:#a61f1f;border:2px solid #a61f1f;padding:2px 7px;transform:rotate(3deg);opacity:.8}
+@media(max-width:760px){.top::after{display:none}}
+.dark .top::after{color:#ff8f8f;border-color:#ff8f8f}
+.tabs{background:rgba(255,250,235,.5)}
+.tab{background:transparent;border:1px solid rgba(60,40,10,.4)}
+.tab[aria-selected="true"]{background:#fffaf0;color:#2a1a06}
+.tab{color:#2a1a06}
+.dark .tab,html.dark .tab{color:#f6e3b8}
+.tab[aria-selected="true"],.dark .tab[aria-selected="true"]{color:#2a1a06}

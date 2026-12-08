@@ -35,8 +35,36 @@ dl{margin:8px 0 0;display:grid;gap:8px}dt{font-weight:800;color:var(--blue);font
 .bars{margin-top:10px}.bar{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:13px;margin:3px 0}.bar i{display:block;height:14px;border-radius:7px;background:var(--line)}.bar i b{display:block;height:100%;border-radius:7px;background:var(--ac)}.bar.on i b{background:var(--gold)}
 @media(max-width:560px){.who{grid-template-columns:1fr}.age{width:70px;height:70px}.pt small{font-size:10px}.hint{display:none}}
 
+/*THEME*/
+
+body{background:radial-gradient(rgba(245,158,11,.28) 2.5px,transparent 3px) 0 0/18px 18px,#fff0c2}
+html.dark body{background:radial-gradient(rgba(167,139,250,.22) 2.5px,transparent 3px) 0 0/18px 18px,#1a1030}
+.app{padding:12px;gap:14px}
+.bn{position:relative;background:#e9c88e;color:#2a1a08;border:4px solid #2a1a08;border-radius:6px;padding:10px 20px;transform:rotate(-.8deg);box-shadow:6px 6px 0 #2a1a08;justify-content:flex-start;gap:14px;margin-bottom:6px}
+.bn::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:26px;margin-left:-6px;background:#8c5a24;border:3px solid #2a1a08;border-top:0}
+.bn h1{font:800 clamp(22px,4vw,34px)/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#2a1a08;-webkit-text-stroke:0}
+.bn .hint{color:#4a3010;margin-left:auto;font-weight:700}
+.bn .ico{font-size:38px;transform:rotate(-12deg)}
+.panel,.rail .pt,.who{--ink:#2a1a08;--muted:#5f4a2c;--paper:#fffdf6;--line:#e3d6b6;--soft:#fff3c4;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#2a1a08}
+
+.rail::before{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#c8102e 0 14px,#fff 14px 28px);top:28px;border:2px solid #2a1a08;box-sizing:content-box;margin-top:-2px}
+.pt{border:3px solid #2a1a08!important;box-shadow:3px 3px 0 #2a1a08!important;background:#2563eb;color:#fff!important;font-weight:800}
+.pt[aria-pressed=true]{background:var(--ac2,#f59e0b)!important;box-shadow:3px 3px 0 #2a1a08,0 0 0 4px #fff!important}
+.pt small{color:var(--ink);font-weight:700}
+html.dark .pt small{color:#efe6ff}
+.panel{position:relative;border:5px solid var(--ac,#2a1a08);border-radius:6px;box-shadow:7px 7px 0 var(--ac,#2a1a08);background:#fffdf6;transform:rotate(-.3deg)}
+.panel::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,235,160,.8);transform:rotate(-2deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.panel h2{font:800 clamp(20px,3vw,28px)/1.05 Manrope,sans-serif;text-transform:uppercase}
+.age{background:var(--ac);color:#fff;border:4px solid #2a1a08;box-shadow:4px 4px 0 #2a1a08;border-radius:50%}
+.age b{color:#fff}.age small{color:#fff;opacity:.9}
+dt{color:var(--ac,#1d4ed8);font-weight:800}
+.bar i{background:#eadfc0;border:2px solid #2a1a08}
+.btn.pri{background:#c8102e;border-color:#2a1a08;color:#fff}
+@media(max-width:560px){.bn .ico{display:none}.bn{padding:8px 14px}}
+
+/*ENDTHEME*/
 </style></head><body><div class="app">
-<div class="top"><h1>Young voices, big impact</h1><p class="hint">Tap a person on the timeline.</p></div><div class="main" id="main"></div>
+<div class="top bn"><span class="ico" aria-hidden="true">📣</span><h1>Young voices, big impact</h1><p class="hint">Tap a person on the timeline.</p></div><div class="main" id="main"></div>
 </div>
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}

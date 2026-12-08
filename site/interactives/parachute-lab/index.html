@@ -63,6 +63,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 }
 @media (max-width:350px){.seg button{font-size:12px;padding:2px 1px}.field{grid-template-columns:70px 1fr}}
 </style>
+<style id="g5-theme">
+/* topic theme: flight */
+:root{--bg:#d6e9f6;--panel:#fbfdff;--ink:#14293d;--muted:#4a6379;--line:#a7c4da;--accent:#e4572e;--accent-soft:#fde3d9;--chip:#e9f2f9}
+html.dark{--bg:#0b1623;--panel:#13243a;--ink:#e8f0f9;--muted:#a5b9ce;--line:#27425f;--accent:#ff8a63;--accent-soft:#3b2318;--chip:#1a2d45}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(228,87,46,.07) 0 10px,transparent 10px 20px)}
+.card,.side>.card,.panel{border-radius:8px;border-top:6px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"DROP LOG";position:absolute;top:8px;right:auto;left:50%;margin-left:-40px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#e4572e;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
 </head>
 <body>
 <div class="app">

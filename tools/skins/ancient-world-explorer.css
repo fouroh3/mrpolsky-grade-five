@@ -1,0 +1,13 @@
+/* Explorer's field journal: canvas-green cover, stitched edge, brass */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap');
+:root{--bg:#e9e2cd;--paper:#fffaf0;--line:#cdbf96;--ink:#23200f;--muted:#60583a;--brass:#c9a24a}
+html.dark{--bg:#10170f;--paper:#1a2417;--line:#3d4a2c;--soft:#243322}
+.top{background:linear-gradient(#35502f,#273d24);color:#f5ecc8;border-bottom:3px solid var(--brass);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:0;border-bottom:2px dashed rgba(245,236,200,.7);transform:translateY(-6px)}
+.brand{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;color:#fff3c9}
+.brand small{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:0;color:#d9e6b8}
+.modes{background:rgba(0,0,0,.22)}
+.modes button{background:rgba(255,255,255,.07);border-color:rgba(245,236,200,.45);color:#f5ecc8}
+.modes [aria-selected="true"]{background:var(--brass);color:#25200c;border-color:#fff1bf}
+.presets{background:#f2ead2;border-bottom:1px dashed #bda96b}
+html.dark .presets{background:#1c2619}

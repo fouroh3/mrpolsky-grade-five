@@ -46,7 +46,21 @@ html.dark .blk{color:#0d192b}html.dark .blk.f{background:#7fb0ff}html.dark .blk.
 #bot{transition:transform .38s cubic-bezier(.4,.1,.3,1)}#botr{transition:transform .3s}
 @keyframes pulse{50%{transform:scale(1.18)}}#star{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#bot,#botr,#star,.conf i{animation:none;transition:none}}
-</style></head><body><div class="app"><div class="top"><h1>Program the robot</h1><p class="hint" id="goal">Give the robot step-by-step instructions.</p></div>
+</style><style id="g5-theme">
+/* topic theme: console */
+:root{--bg:#08140e;--panel:#0f2218;--ink:#d8ffe6;--muted:#8fc9a4;--line:#1f4d34;--accent:#39ff88;--accent-soft:#12331f;--chip:#143022;--good:#39ff88;--bad:#ff7b7b}
+html.dark{--bg:#050d09;--panel:#0b1a12;--ink:#d8ffe6;--muted:#86c29b;--line:#1a4129;--accent:#39ff88;--accent-soft:#0f2a1a;--chip:#102619;--good:#39ff88;--bad:#ff7b7b;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#39ff88;color:#08140e;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(57,255,136,.04) 0 1px,transparent 1px 4px)}
+.card,.side>.card,.panel{border-radius:4px;box-shadow:inset 0 0 0 1px rgba(57,255,136,.12),0 0 14px rgba(57,255,136,.06)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.stage{position:relative}
+.stage::after{content:"CODE CONSOLE";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#39ff88;color:#08140e;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Program the robot</h1><p class="hint" id="goal">Give the robot step-by-step instructions.</p></div>
 <div class="main"><div class="card stage" id="stage"><svg id="g" viewBox="0 0 400 400" role="img" aria-label="A 5 by 5 grid with a robot and a star"></svg></div>
 <div class="card side"><div class="lvs" id="lv" role="group" aria-label="Levels"></div><div class="goalbox" id="goalbox"></div>
 <div class="lbl">Your program <span id="cnt" style="text-transform:none;letter-spacing:0;font-weight:700"></span></div><div class="prog" id="prog" aria-label="Your program"></div>

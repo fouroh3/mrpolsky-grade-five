@@ -35,8 +35,57 @@ h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4
 .q{margin-top:10px}.q .btn{display:block;width:100%;margin-top:6px}
 @media(max-width:560px){.lenses{grid-template-columns:1fr}.lens{grid-template-columns:auto 1fr;justify-items:start;text-align:left;min-height:56px;align-items:center;column-gap:10px}.lens .dot{grid-row:span 2}.hint{display:none}}
 
+/*THEME*/
+
+body{background:linear-gradient(#e6cd96,#c99a57)}
+body[data-case="1"]{background:repeating-linear-gradient(90deg,#2f7d3a 0 64px,#378a43 64px 128px)}
+html.dark body{background:linear-gradient(#5a4524,#3a2c16)}
+html.dark body[data-case="1"]{background:repeating-linear-gradient(90deg,#1c4a24 0 64px,#215428 64px 128px)}
+.app{padding:10px;gap:14px}
+.bn{position:relative;background:linear-gradient(#1f3f8f,#162a63);color:#fde68a;border:3px solid #d4a017;border-radius:8px;padding:10px 14px;box-shadow:0 6px 14px rgba(0,0,0,.3);justify-content:flex-start;flex-wrap:nowrap}
+.bn::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-12px;height:7px;background:repeating-linear-gradient(90deg,#d4a017 0 10px,#1f3f8f 10px 20px);border-radius:2px}
+.bn h1{color:#fde68a;font-family:Georgia,serif;letter-spacing:.04em}
+.bn .hint{color:#dbe4ff;margin-left:auto;text-align:right}
+.bn .ico{flex:0 0 auto;color:#fde68a;display:block}
+.bn .ico.s{display:none}
+body[data-case="1"] .bn{background:#2f7d3a;border-color:#fff;border-radius:6px}
+body[data-case="1"] .bn::after{background:repeating-linear-gradient(90deg,#fff 0 20px,transparent 20px 40px);height:4px;bottom:-10px}
+body[data-case="1"] .bn h1{color:#fff;font-family:Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+body[data-case="1"] .bn .hint{color:#e6ffe9}
+body[data-case="1"] .bn .ico.e{display:none}
+body[data-case="1"] .bn .ico.s{display:block;color:#14532d}
+.tabs .btn{border-radius:6px 6px 0 0;font-family:Georgia,serif;background:#f0dba4;border-color:#b8893a;color:#3b2a10}
+.tabs .btn[aria-pressed=true]{background:#fffaf0;border-bottom-color:#fffaf0}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:130px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='640' cy='46' r='26' fill='%23f59e0b' opacity='.8'/%3E%3Cpolygon points='80,120 230,28 380,120' fill='%23a97a3a'/%3E%3Cpolygon points='230,28 380,120 300,120' fill='%238c6429'/%3E%3Cpolygon points='330,120 450,52 570,120' fill='%23b8893a'/%3E%3Cpolygon points='450,52 570,120 500,120' fill='%239a7230'/%3E%3Crect x='0' y='108' width='800' height='12' fill='%23a97a3a'/%3E%3C/svg%3E") bottom/cover no-repeat;pointer-events:none;opacity:.55}
+body[data-case="1"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' opacity='.8'%3E%3Ccircle cx='400' cy='150' r='80'/%3E%3Cline x1='0' y1='118' x2='800' y2='118'/%3E%3Crect x='330' y='60' width='140' height='60'/%3E%3C/g%3E%3C/svg%3E")}
+.app{position:relative;z-index:1}
+body[data-case="1"] .tabs .btn{font-family:Manrope,sans-serif;background:#d7f0da;border-color:#14532d;color:#14532d}
+body[data-case="1"] .tabs .btn[aria-pressed=true]{background:#fff}
+.event,.lens,.panel,.card3,.tabs .btn{--ink:#3b2a10;--muted:#6e5420;--paper:#f6e7bb;--line:#c79a4a;--soft:#efd9a0;--blue:#7c2d12;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#3b2a10}
+
+.event{position:relative;background:linear-gradient(#f8ecc6,#f0dc9f);border:2px solid #b8893a;border-radius:6px;box-shadow:0 4px 0 #b8893a,0 10px 16px rgba(0,0,0,.25)}
+.event b{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:#7c2d12}
+.lens{position:relative;border:2px solid #b8893a;border-radius:8px;background:linear-gradient(#f7e9be,#ecd493);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 4px 0 #a47a2d;font-family:Georgia,serif}
+.lens[aria-pressed=true]{background:#fffaf0;border-color:#7c2d12}
+.lens:hover{border-color:#7c2d12}
+.lens small{font-family:"DM Sans"}
+.card3{border:2px solid #b8893a;background:#fffaf0;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.card3 dt{font-family:Georgia,serif;color:#7c2d12}
+.q{border:2px solid #b8893a;border-radius:8px;background:#fffaf0}
+.q .btn{background:#f6e7bb;border-color:#c79a4a}
+body[data-case="1"] .event{background:#fff;border:3px solid #2f7d3a;box-shadow:0 4px 0 #14532d;border-radius:8px 8px 4px 4px;font-family:"DM Sans"}
+body[data-case="1"] .event b{color:#14532d;font-family:Manrope,sans-serif}
+body[data-case="1"] .lens{background:#fff;border:3px solid #14532d;border-radius:12px;box-shadow:0 4px 0 #14532d;font-family:Manrope,sans-serif}
+body[data-case="1"] .lens[aria-pressed=true]{background:#fef9c3;border-color:#ca8a04}
+body[data-case="1"] .card3,body[data-case="1"] .q{border:3px solid #14532d;background:#fff;border-radius:10px}
+body[data-case="1"] .card3 dt{color:#14532d;font-family:Manrope,sans-serif}
+body[data-case="1"] .q .btn{background:#ecfdf0;border-color:#14532d}
+.btn.pri{background:#7c2d12;border-color:#7c2d12;color:#fff}
+@media(max-width:560px){.bn .ico{display:none!important}.bn .hint{display:none}}
+
+/*ENDTHEME*/
 </style></head><body><div class="app">
-<div class="top"><h1>The perspective lens</h1><p class="hint">Same event. Different stories. Look through each lens.</p></div>
+<div class="top bn"><span class="ico e"><svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true"><path d="M3 20C14 6 50 6 61 20 50 34 14 34 3 20Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="20" r="8" fill="currentColor"/><path d="M8 32 20 38M32 30 32 39M56 32 62 36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ico s"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M20 12l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M20 12V4M27 17l9-3M24 25l5 8M16 25l-5 8M13 17 4 14" stroke="currentColor" stroke-width="2"/></svg></span><h1>The perspective lens</h1><p class="hint">Same event. Different stories. Look through each lens.</p></div>
 <div class="main" id="main"></div>
 </div>
 <script>(function(){
@@ -63,7 +112,7 @@ var D=[
  a:['Listen to all three, share the facts, and look for a plan that helps everyone.','Let the loudest group decide.','Ask only the principal, because the principal is in charge.'],
  r:0,f:['Yes! Understanding every perspective, then using facts, is how informed citizens solve problems.','The loudest voice is not always the one with the best reasons.','The principal’s view matters, but other people are affected and have facts too.']}];
 var ci=0,seen={};
-function draw(){var d=D[ci],s=seen[ci]=seen[ci]||{},h='<div class="tabs" role="tablist">'+D.map(function(x,i){return '<button class="btn" role="tab" aria-selected="'+(i===ci)+'" aria-pressed="'+(i===ci)+'" data-ci="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>';
+function draw(){document.body.setAttribute('data-case',ci);var d=D[ci],s=seen[ci]=seen[ci]||{},h='<div class="tabs" role="tablist">'+D.map(function(x,i){return '<button class="btn" role="tab" aria-selected="'+(i===ci)+'" aria-pressed="'+(i===ci)+'" data-ci="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>';
  h+='<div class="event"><b>What happened</b>'+esc(d.ev)+'</div><div class="lenses">'+d.lenses.map(function(l,i){return '<button class="btn lens" data-l="'+i+'" aria-pressed="'+(s.cur===i)+'"><span class="dot" style="background:'+l.c+'" aria-hidden="true">'+(s[i]?'✓':i+1)+'</span><span>'+esc(l.n)+'</span><small>'+esc(l.s)+'</small></button>'}).join('')+'</div>';
  if(s.cur!=null){var l=d.lenses[s.cur];h+='<div class="panel card3" style="border-top:5px solid '+l.c+'"><h2>'+esc(l.n)+'</h2><dl><div><dt>Who made it?</dt><dd>'+esc(l.who)+'</dd></div><div><dt>What it says</dt><dd>'+esc(l.says)+'</dd></div><div><dt>Why it was made</dt><dd>'+esc(l.why)+'</dd></div><div><dt>What it might leave out</dt><dd>'+esc(l.miss)+'</dd></div></dl></div>'}
  else h+='<div class="panel"><p style="margin:0">Tap a lens to see the story from that point of view.</p></div>';
