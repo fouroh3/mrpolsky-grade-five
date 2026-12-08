@@ -229,10 +229,14 @@ def hub_actions(frm, unit):
 def lesson_steps(frm, unit, i, title_key='title'):
     """Where am I? A row of numbered dots, one per lesson, with the current one marked. Sits above the previous/next buttons."""
     L = lambda p: link(frm, p)
-    n = len(unit['lessons'])
-    dots = ''.join(f'<a href="{L(l["path"])}" data-lesson-path="{e(l["path"])}"{" aria-current=\"page\"" if k == i else ""} aria-label="Lesson {k + 1}: {e(l.get(title_key) or l["title"])}" title="{e(l.get(title_key) or l["title"])}">{k + 1}</a>'
-                   for k, l in enumerate(unit['lessons']))
-    return (f'<nav class="lesson-steps" aria-label="Lessons in {e(unit["title"])}"><p>Lesson {i + 1} of {n} in <a href="{L(unit["path"])}">{e(unit["title"])}</a></p>'
+    # "Meet ..." character pages are extras, not numbered lessons.
+    core = [(k, l) for k, l in enumerate(unit['lessons']) if not l['path'].rsplit('/', 1)[-1].startswith('meet-')]
+    n = len(core)
+    dots = ''.join(f'<a href="{L(l["path"])}" data-lesson-path="{e(l["path"])}"{" aria-current=\"page\"" if k == i else ""} aria-label="Lesson {j + 1}: {e(l.get(title_key) or l["title"])}" title="{e(l.get(title_key) or l["title"])}">{j + 1}</a>'
+                   for j, (k, l) in enumerate(core))
+    pos = next((j + 1 for j, (k, l) in enumerate(core) if k == i), None)
+    lead = f'Lesson {pos} of {n} in' if pos else 'A character page in'
+    return (f'<nav class="lesson-steps" aria-label="Lessons in {e(unit["title"])}"><p>{lead} <a href="{L(unit["path"])}">{e(unit["title"])}</a></p>'
             f'<div class="step-dots">{dots}</div></nav>')
 
 def lesson_picker(frm, unit, current_path):
