@@ -36,7 +36,21 @@ h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;ma
 table{width:100%;border-collapse:collapse;font-size:14.5px}th{font:800 11.5px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 6px}td{padding:6px;border-top:1px solid var(--line)}
 .flag{font-weight:800;color:var(--red)}.ok{font-weight:800;color:var(--teal)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:700}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
-</style></head><body><div class="app"><div class="top"><h1>Fair test: paper helicopters</h1><p class="hint">Which wings make it fall slowest? Change ONE thing at a time.</p></div>
+</style><style id="g5-theme">
+/* topic theme: clipboard */
+:root{--bg:#d9dde3;--panel:#fffffb;--ink:#1c2430;--muted:#515d6d;--line:#b6c4d6;--accent:#c0392b;--accent-soft:#fbe4df;--chip:#eef2f7}
+html.dark{--bg:#14171c;--panel:#1f242c;--ink:#eceff4;--muted:#aab4c2;--line:#38414e;--accent:#ff8a78;--accent-soft:#3a2420;--chip:#2a303a;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#c0392b;color:#fff;font-family:"Courier New",ui-monospace,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(90,120,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,170,.10) 1px,transparent 1px);background-size:20px 20px}
+.card,.side>.card,.panel{border-radius:3px;border-left:5px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.08);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,120,170,.12) 23px 24px)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Courier New",ui-monospace,monospace}
+.stage{position:relative}
+.stage::after{content:"FAIR TEST REPORT";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#c0392b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Fair test: paper helicopters</h1><p class="hint">Which wings make it fall slowest? Change ONE thing at a time.</p></div>
 <div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two paper helicopters falling side by side"></svg></div>
 <div class="card side"><div class="grp"><span class="lbl">Wing length</span><div class="seg" id="g_w" data-k="w"></div></div>
 <div class="grp"><span class="lbl">Paper</span><div class="seg" id="g_p" data-k="p"></div></div>

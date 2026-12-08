@@ -38,7 +38,21 @@ h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;ma
 .chip i{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
 .sub{font-size:14px;color:var(--muted);margin:0}
 .verdict{position:absolute;left:14px;right:14px;bottom:12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);font-weight:700;font-size:15px;text-align:center}
-</style></head><body><div class="app"><div class="top"><h1>Build a hypothesis</h1><p class="hint">A hypothesis is a testable guess with a reason.</p></div>
+</style><style id="g5-theme">
+/* topic theme: clipboard */
+:root{--bg:#d9dde3;--panel:#fffffb;--ink:#1c2430;--muted:#515d6d;--line:#b6c4d6;--accent:#c0392b;--accent-soft:#fbe4df;--chip:#eef2f7}
+html.dark{--bg:#14171c;--panel:#1f242c;--ink:#eceff4;--muted:#aab4c2;--line:#38414e;--accent:#ff8a78;--accent-soft:#3a2420;--chip:#2a303a;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#c0392b;color:#fff;font-family:"Courier New",ui-monospace,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(90,120,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,170,.10) 1px,transparent 1px);background-size:20px 20px}
+.card,.side>.card,.panel{border-radius:3px;border-left:5px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.08);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,120,170,.12) 23px 24px)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Courier New",ui-monospace,monospace}
+.stage{position:relative}
+.stage::after{content:"HYPOTHESIS FORM";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#c0392b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Build a hypothesis</h1><p class="hint">A hypothesis is a testable guess with a reason.</p></div>
 <div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Your experiment"></svg><div class="verdict" id="vd">Build your hypothesis, then press Test it.</div></div>
 <div class="card side"><div class="tabs" id="tabs" role="group" aria-label="Experiments"></div>
 <div class="sent" id="sent"></div><div class="chips" id="chips"></div>

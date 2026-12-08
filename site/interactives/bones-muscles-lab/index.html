@@ -61,6 +61,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offse
 @media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
 @media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
 </style>
+<style id="g5-theme">
+/* topic theme: body */
+:root{--bg:#f3e6e0;--panel:#fffaf6;--ink:#3a1c22;--muted:#74504f;--line:#dcbdb6;--accent:#b3263e;--accent-soft:#f8dfe0;--chip:#f8ece7}
+html.dark{--bg:#1a0e11;--panel:#27161a;--ink:#f6e6e4;--muted:#cfaaa6;--line:#4d2b31;--accent:#ff8097;--accent-soft:#3d1c24;--chip:#321c21}
+html,body{background-color:var(--bg);background-image:radial-gradient(rgba(179,38,62,.07) 1.5px,transparent 2px);background-size:18px 18px}
+.card,.side>.card,.panel{border-radius:16px;box-shadow:inset 0 3px 0 var(--accent),0 2px 8px rgba(179,38,62,.08)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"SKELETON CHART";position:absolute;right:8px;top:auto;bottom:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#b3263e;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
 </head>
 <body>
 <div class="app">
