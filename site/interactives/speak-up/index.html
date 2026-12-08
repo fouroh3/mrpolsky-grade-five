@@ -43,8 +43,42 @@ html.dark .letter{background:#f4efe0}
 @media(max-width:760px){.wrap{display:block;overflow-y:auto}.col{overflow:visible}.paperwrap{margin-top:10px}.hint{display:none}.opts.grid2{grid-template-columns:1fr}}
 @media print{body{overflow:visible;background:#fff}.top,.col:first-child,.meter,.seal,.env{display:none!important}.wrap{display:block}.letter{box-shadow:none;overflow:visible}}
 
+/*THEME*/
+
+body{background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.5),transparent 60%),#e6dcc6}
+html.dark body{background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.06),transparent 60%),#25211a}
+.app{padding:10px;gap:10px}
+.bn{position:relative;border-radius:8px;padding:10px;background:repeating-linear-gradient(135deg,#c8102e 0 14px,#fffdf6 14px 28px,#1d4ed8 28px 42px,#fffdf6 42px 56px);box-shadow:0 6px 16px rgba(0,0,0,.25);justify-content:flex-start}
+.bn>div,.bn>p{background:#fffdf6;color:#2a2216;border-radius:6px;padding:5px 14px}
+.bn h1{font:700 clamp(19px,3vw,26px)/1.1 Georgia,"Times New Roman",serif;color:#2a2216}
+.bn .kick{display:block;font:800 10.5px "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:#c8102e;margin-bottom:2px}
+.bn .hint{color:#5a4d33}
+.bn .pm{margin-left:auto;width:58px;height:58px;border-radius:50%;border:3px solid rgba(30,30,60,.7);color:rgba(30,30,60,.8);display:grid;place-items:center;text-align:center;font:800 8.5px/1.15 "DM Sans";letter-spacing:.08em;text-transform:uppercase;background:#fffdf6;transform:rotate(-12deg)}
+.step,.checks div.off,.env{--ink:#2a2216;--muted:#6b5f45;--paper:#fffdf4;--line:#d9cba5;--soft:#f3ead0;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#2a2216}
+
+.step{position:relative;border:1px solid #d9cba5;border-top:5px solid #c8102e;border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.14)}
+.step h2{font-family:Georgia,serif}
+.step h2 i{background:#1d4ed8;color:#fff!important;border-radius:50%}
+.step .btn{background:#fffdf4}
+.step .btn[aria-pressed=true],.step .btn.on{background:#e8efff;border-color:#1d4ed8}
+input[type=text]{background:#fffdf4;color:#2a2216;border-color:#d9cba5}
+.letter{position:relative;background:#fffdf6;border:12px solid transparent;border-image:repeating-linear-gradient(135deg,#c8102e 0 12px,#fffdf6 12px 24px,#1d4ed8 24px 36px,#fffdf6 36px 48px) 12;border-radius:0;padding:14px 20px 18px;box-shadow:0 12px 30px rgba(0,0,0,.28);background-image:repeating-linear-gradient(transparent 0 25px,rgba(29,78,216,.08) 25px 26px);background-clip:padding-box}
+html.dark .letter{background-color:#f6f0df}
+.letter::before{content:"🍁";float:right;width:54px;height:66px;display:grid;place-items:center;font-size:26px;background:#fff;border:4px double #c8102e;outline:2px dotted #c8102e;outline-offset:-9px;margin:0 0 8px 12px;transform:rotate(3deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.checks div{border-radius:4px;border:1.5px dashed rgba(90,77,51,.5);background:rgba(255,253,244,.6);color:#5a4d33}
+html.dark .checks div{background:rgba(255,255,255,.08);color:#d9cba5;border-color:rgba(217,203,165,.4)}
+.checks div.on{background:#15803d;border:1.5px solid #14532d;color:#fff;transform:rotate(-1.5deg);font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+html.dark .checks div.on{color:#fff}
+.env{border:2px solid #c8102e;border-radius:6px;background:#fffdf4;color:#2a2216;position:relative}
+.env span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,#ef4444,#991b1b 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.btn.pri{background:#c8102e;border-color:#9f1239;color:#fff;font-family:Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+html.dark .btn.pri{color:#fff}
+.btn.pri:disabled{background:#b9a98a;border-color:#a59574;color:#fff}
+@media(max-width:760px){.bn .pm{display:none}}
+
+/*ENDTHEME*/
 </style></head><body><div class="app">
-<div class="top"><h1>Letter studio</h1><p class="hint">Build a clear, polite letter. Nothing is sent anywhere.</p></div><div class="wrap" id="wrap"></div>
+<div class="top bn"><div><span class="kick">Dear decision-maker…</span><h1>Letter studio</h1></div><p class="hint">Build a clear, polite letter. Nothing is sent anywhere.</p><span class="pm" aria-hidden="true">Your<br>voice<br>counts</span></div><div class="wrap" id="wrap"></div>
 </div>
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
