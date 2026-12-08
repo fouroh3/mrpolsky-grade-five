@@ -38,7 +38,15 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
 .dot{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;margin-right:6px;vertical-align:middle}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-</style></head><body><div class="app">
+/*theme:start*/
+:root{--paper:#162036;--bg:#0b1220;--ink:#f1f4fa;--muted:#b8c2d6;--line:#33415e;--soft:#22304f;--blue:#ff6b63;--edge:#6a7894;color-scheme:dark}
+body{background:radial-gradient(circle at 50% -20%,#243457,#0b1220 70%)}
+.top{display:block;text-align:center;padding:8px 0 6px}
+.top::before{content:"";display:block;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1a1a1a 0 15%,#d81f26 16% 100%);box-shadow:0 0 0 3px #fff2,0 0 20px #d81f2688}
+h1{font:900 clamp(22px,4vw,32px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.04em;color:#fff}
+.tabs button{background:#1d2a47;color:#e8edf8;border-color:#33415e;font-weight:700}.tabs button[aria-selected=true]{background:#d81f26;border-color:#d81f26;color:#fff}
+.panel{border-color:#33415e;background:#162036}.big{font:900 22px/1.15 "Playfair Display",Georgia,serif;color:#fff}.pane p{font-family:Georgia,serif;font-size:16px}
+.btn.pri{background:#d81f26;border-color:#d81f26;color:#fff}.ch button{background:#1d2a47;color:#f1f4fa;border-color:#33415e}.ch button.good{background:#14532d;border-color:#4ade80}.ch button.bad{border-color:#ff6b63}.card{background:#1d2a47;border-color:#33415e}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
 <div class="top"><h1>Remembrance</h1></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="pane panel" id="pane"></div></div>

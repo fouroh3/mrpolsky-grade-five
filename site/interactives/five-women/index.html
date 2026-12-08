@@ -38,7 +38,13 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
 .dot{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;margin-right:6px;vertical-align:middle}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-</style></head><body><div class="app">
+/*theme:start*/
+:root{--blue:#5b21b6;--gold:#f5b301}
+.top{background:linear-gradient(110deg,#4c1d95,#6d28d9);border-radius:8px;padding:8px 14px;border-bottom:5px solid #f5b301;position:relative;overflow:hidden}
+.top::after{content:"VOTES FOR WOMEN";position:absolute;right:-18px;top:6px;transform:rotate(8deg);background:#f5b301;color:#2e1065;font:900 10px Manrope,sans-serif;letter-spacing:.15em;padding:3px 24px}
+h1{font:900 clamp(21px,3.4vw,30px)/1.05 "Playfair Display",Georgia,serif;color:#fff}.hint{color:#e9d5ff}
+.tabs button[aria-selected=true]{background:#5b21b6;color:#fff;border-color:#5b21b6}.btn.pri{background:#5b21b6;border-color:#5b21b6;color:#fff}
+.panel{border-left:6px solid #f5b301}.big{font:900 22px/1.15 "Playfair Display",Georgia,serif}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
 <div class="top"><h1>The Famous Five</h1></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="tabs"><button class="btn" id="m-learn" aria-pressed="true">Meet them</button><button class="btn" id="m-quiz" aria-pressed="false">Who am I?</button></div>

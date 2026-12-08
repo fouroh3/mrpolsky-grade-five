@@ -40,7 +40,21 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
 .ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.mini div{padding:6px 8px;border-radius:10px;background:var(--soft);font-size:13px}.mini b{display:block;font:800 18px Manrope,sans-serif}
-</style></head><body><div class="app">
+/*theme:start*/
+:root{--paper:#fbf6e8;--bg:#e9dfc4;--ink:#2a2118;--muted:#6b5a41;--line:#cdb98c;--soft:#f1e7c8;--blue:#7a1f1f;--gold:#8a5a12;--edge:#8a6d3b}
+html.dark{--paper:#2a2418;--bg:#1b1710;--ink:#f1e6c8;--muted:#cdbb96;--line:#5a4b2e;--soft:#3a301c;--blue:#f0a8a0;--edge:#a58a58}
+body{background:var(--bg) repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 5px)}
+.panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line)}
+.tabs button,.steps button,.btn{border-radius:4px}
+
+:root{--paper:#f7efd9;--bg:#cfd9d6;--blue:#1c4f7a}html.dark{--bg:#102029}
+body{background:var(--bg)}
+.top{background:linear-gradient(#143a5c,#1c4f7a);color:#fff;border-radius:6px;padding:8px 12px;border-bottom:4px solid #b7791f}
+.top::before{content:"⚓";font-size:26px;margin-right:8px}.top{justify-content:flex-start}.top h1{margin-right:auto}
+h1{font:900 clamp(20px,3.4vw,28px)/1.05 "Playfair Display",Georgia,serif;color:#fff}.hint{color:#cfe0ee}
+.steps button{font-family:"Special Elite",monospace;font-weight:400}.steps button[aria-selected=true]{background:#143a5c;border-color:#143a5c;color:#fff}
+.big{font:900 22px/1.15 "Playfair Display",Georgia,serif}.pane .lab,.pane p{font-family:Georgia,serif}.big::before{content:"Ship’s log · ";font:400 12px "Special Elite",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block}
+.meter{border:2px solid var(--ink);border-radius:4px;height:16px}.meter i{border-radius:0}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
 <div class="top"><h1>The Pig War, 1859</h1><p class="hint">Step through. Watch the danger meter. Make the call.</p></div>
 <div class="steps" id="steps" role="tablist"></div>
 <div class="pane panel" id="pane"></div></div>
