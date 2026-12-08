@@ -45,7 +45,7 @@ HATCHET = {
    B("Dec 24, 1971", "A plane breaks apart", "Juliane Koepcke was 17 and flying over the Peruvian rainforest when her plane was struck by lightning and broke apart high in the sky. Sadly, most people on board did not survive.", "Peru"),
    B("The first night", "Alone, hurt and afraid", "She was still strapped to her row of seats on the forest floor. She had a broken collarbone, a hurt knee and many cuts, and almost nothing with her."),
    B("Her training", "Her parents were scientists", "Her parents studied rainforest animals and Juliane had lived at a research station there. She remembered a key lesson: small streams lead to bigger streams, and bigger streams lead to people."),
-   B("About 11 days", "Follow the water", "She followed a creek to a river, slowly, day after day, through insect bites and rain. After about nine days she found a camp that forest workers had set up. They came back, found her, and took her by canoe to help."),
+   B("About 11 days", "Follow the water", "She followed a creek to a river, slowly, day after day, through insect bites and hurt arm. After about nine days she found a camp that forest workers had set up. They came back, found her, and took her by canoe to help."),
    B("Today", "She became a scientist", "Juliane grew up to study bats and other mammals. She says what saved her was staying calm and thinking step by step."),
   ],
   "whatif": {"title": "Think about it", "text": "Brian also has to decide to stop feeling sorry for himself and start thinking. What is the difference between panicking and planning?"},
