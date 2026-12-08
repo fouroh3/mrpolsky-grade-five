@@ -411,7 +411,7 @@ def build_region_lesson(unit, i, l):
         ('map', 'map', f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
                        f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'),
         ('examples', 'examples', region_look_closer(l)),
-        ('practice', 'practice', quiz_section(l['check'], 'practice', 'Your turn', 'Practice', 'Choose an answer. You will see why it is right or what to rethink.')),
+        ('practice', 'practice', quiz_section(l['check'], 'practice', 'Quick check', 'Did it click?', 'Choose an answer. You will see why it is right or what to rethink.')),
         ('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                                        f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
                                        f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'),

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Writing Builder: inform or persuade</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#1d4ed8;--accent-soft:#dbeafe;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b45309;--bad-soft:#fef3c7;--paper:#fffdf5}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#60a5fa;--accent-soft:#12284a;--ok:#4ade80;--ok-soft:#12301f;--bad:#fbbf24;--bad-soft:#3a2a0a;--paper:#17263d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:16px;margin:0 auto 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px;background:var(--soft)}
+.main{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 13px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#06142e}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.fb{border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);min-height:40px}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+input[type=text],textarea,select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px;font-size:15px}
+textarea{resize:vertical;line-height:1.45}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6;overflow:auto}
+.paper h3{margin:8px 0 2px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}.paper h3:first-child{margin-top:0}.paper p{margin:0 0 4px}
+.checks{display:grid;gap:4px;font-size:13.5px}.checks div{display:flex;gap:7px;align-items:flex-start}
+.checks i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block;margin-top:1px;font-style:normal;font-size:11px;line-height:14px;text-align:center}
+.checks .on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--soft);padding:5px 11px;font-size:13px;font-weight:600;min-height:34px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.main{grid-template-columns:1fr}}
+.mode{display:flex;gap:6px}.mode button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .mode button[aria-pressed="true"]{color:#06142e}label.l{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.fld{display:grid;gap:3px}
+</style>
+</head>
+<body>
+<div class="app"><div class="top"><h1>Writing Builder</h1><div class="mode" role="group" aria-label="Kind of writing"><button class="btn" data-m="inform" aria-pressed="false" type="button">Inform</button><button class="btn" data-m="persuade" aria-pressed="false" type="button">Persuade</button></div></div>
+<div class="main"><div class="box" id="form"></div><div class="box"><h2>Your draft takes shape</h2><div class="paper" id="out"></div><div class="checks" id="ck"></div><div class="row"><button class="btn primary" id="copy" type="button">Copy my draft</button></div></div></div>
+<div class="fb" id="fb" role="status" aria-live="polite"></div></div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const $=(s,r=document)=>r.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const words=t=>((t||'').match(/\S+/g)||[]).length;const has=(t,re)=>re.test(t);
+const M={
+inform:{fields:[['topic','Topic','text','e.g. Beavers'],['hook','Hook: an interesting first sentence','text','e.g. A beaver can change a whole landscape.'],['main','Main idea: what will your report explain?','text','e.g. Beavers are builders that change their habitat.'],['s1','Subtopic 1 (one word or phrase)','text','e.g. Dams'],['f1','Two facts about subtopic 1','area','Write in your own words.'],['s2','Subtopic 2','text','e.g. Lodges'],['f2','Two facts about subtopic 2','area',''],['s3','Subtopic 3 (optional)','text','e.g. Food'],['f3','Facts about subtopic 3','area',''],['end','Conclusion: what should readers remember?','area','']],
+ build(v){const p=[];p.push(['Introduction',[v.hook,v.main].filter(Boolean).join(' ')]);[['s1','f1','One important part of '+(v.topic||'the topic')+' is '],['s2','f2','Another important part is '],['s3','f3','Finally, readers should know about ']].forEach(([s,f,lead])=>{if(v[s]||v[f])p.push([v[s]||'Details',(v[s]?lead+v[s].toLowerCase()+'. ':'')+(v[f]||'')])});p.push(['Conclusion',v.end?('In conclusion, '+v.end.replace(/^in conclusion,?\s*/i,'')):''] );return p},
+ checks:v=>[['A hook that makes readers curious',words(v.hook)>5],['A clear main idea',words(v.main)>6],['At least two subtopics with facts',[1,2,3].filter(n=>words(v['s'+n]||'')>0&&words(v['f'+n]||'')>5).length>=2],['Facts in my own words (not copied)',true],['A conclusion that ends the report',words(v.end)>6]]},
+persuade:{fields:[['topic','Topic','text','e.g. School gardens'],['pos','My position: what do I believe?','text','e.g. Every school should have a garden.'],['r1','Reason 1','text','e.g. Gardens teach kids where food comes from.'],['e1','Evidence for reason 1 (a fact, example or number)','area','e.g. In one study...'],['r2','Reason 2','text',''],['e2','Evidence for reason 2','area',''],['ctr','Counterpoint: what might someone say against it?','text','e.g. Some people say gardens cost too much.'],['rep','My reply to the counterpoint','text','e.g. But a garden can start with seeds and old buckets.'],['end','Conclusion: what should readers do?','area','e.g. Let us plant a garden this spring.']],
+ build(v){const p=[];p.push(['Introduction',[v.topic?('Let us talk about '+v.topic.toLowerCase()+'.'):'',v.pos].filter(Boolean).join(' ')]);if(v.r1||v.e1)p.push(['First reason','First, '+(v.r1||'')+' '+(v.e1||'')]);if(v.r2||v.e2)p.push(['Second reason','Second, '+(v.r2||'')+' '+(v.e2||'')]);if(v.ctr||v.rep)p.push(['Other side',(v.ctr||'')+' '+(v.rep||'')]);p.push(['Conclusion',v.end?('In conclusion, '+v.end.replace(/^in conclusion,?\s*/i,'')):'']);return p},
+ checks:v=>[['A clear position',words(v.pos)>4],['At least two reasons',words(v.r1)>3&&words(v.r2)>3],['Evidence for each reason',words(v.e1)>4&&words(v.e2)>4],['A counterpoint and a reply',words(v.ctr)>4&&words(v.rep)>4],['A conclusion that tells readers what to do',words(v.end)>5]]}};
+let mode=new URLSearchParams(location.search).get('mode')==='persuade'?'persuade':'inform';const vals={inform:{},persuade:{}};
+try{Object.assign(vals,JSON.parse(localStorage.getItem('wb-vals')||'{}'))}catch(e){}
+function render(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));const m=M[mode],v=vals[mode];
+ $('#form').innerHTML='<h2>'+(mode==='inform'?'Plan your report':'Plan your argument')+'</h2>'+m.fields.map(([k,l,t,ph])=>`<div class="fld"><label class="l" for="f-${k}">${l}</label>${t==='text'?`<input type="text" id="f-${k}" placeholder="${esc(ph)}">`:`<textarea id="f-${k}" rows="2" placeholder="${esc(ph)}"></textarea>`}</div>`).join('');
+ m.fields.forEach(([k])=>{const el=$('#f-'+k);el.value=v[k]||'';el.addEventListener('input',()=>{v[k]=el.value;try{localStorage.setItem('wb-vals',JSON.stringify(vals))}catch(e){}draw()})});draw()}
+function draw(){const m=M[mode],v=vals[mode];$('#out').innerHTML=m.build(v).map(([h,t])=>`<h3>${esc(h)}</h3><p>${t.trim()?esc(t.trim()):'<span style="color:var(--muted)">…</span>'}</p>`).join('');
+ const ck=m.checks(v);$('#ck').innerHTML=ck.map(([l,ok])=>`<div class="${ok?'on':''}"><i aria-hidden="true">${ok?'✓':''}</i><span>${l}</span></div>`).join('');const n=ck.filter(c=>c[1]).length;const fb=$('#fb');
+ fb.className='fb'+(n===ck.length?' ok':'');fb.textContent=n===ck.length?'Every part is here! Now revise: read it aloud, add transitions and check your spelling.':n+' of '+ck.length+' parts so far. Look at the unchecked boxes for what to add next.'}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render()});
+$('#copy').onclick=async()=>{const t=M[mode].build(vals[mode]).map(([h,x])=>h+'\n'+x.trim()).join('\n\n');try{await navigator.clipboard.writeText(t);$('#fb').className='fb ok';$('#fb').textContent='Copied! Paste it into your document and keep revising.'}catch(e){$('#fb').textContent='Your browser blocked copying. Select the draft text and copy it.'}};
+render();
+</script>
+</body>
+</html>
