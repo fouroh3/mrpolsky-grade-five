@@ -1,11 +1,11 @@
 from common import B, merge
 S = {}
 S['day-and-night'] = (
- {'title': 'You are invited to see the Earth turn',
-  'dek': 'In 1851 a Paris scientist hung a ball from a church roof and proved the Earth spins.',
+ {'title': 'The pendulum that showed the Earth turn',
+  'dek': 'In 1851 a Paris scientist hung a heavy ball from a dome and showed the Earth spins.',
   'beats': [
-   B('Feb 1851', 'The invitation', 'Léon Foucault sent out cards that read: “You are invited to see the Earth turn.” People came to a Paris building called the Panthéon.', 'Paris'),
-   B('The pendulum', 'A giant swing', 'He hung a heavy iron ball, about 28 kg, from a wire nearly 67 m long under the huge dome. He started it swinging in one direction.'),
+   B('1851', 'A show in Paris', 'Léon Foucault showed the public his experiment inside a huge building in Paris called the Panthéon.', 'Paris'),
+   B('The pendulum', 'A giant swing', 'He hung a heavy brass-coated ball, about 28 kg, from a wire 67 m long under the huge dome. He started it swinging in one direction.'),
    B('Hours later', 'It slowly turned', 'Slowly the line of swing seemed to rotate on the floor. The pendulum was swinging in the same direction. It was the floor, and the Earth beneath it, that was turning.'),
    B('Proof', 'No telescope needed', 'People had known the Earth spun for a long time from the sky. Foucault showed it with a simple swing, in a room, that anyone could watch.'),
    B('Today', 'Pendulums around the world', 'Science centres and universities have Foucault pendulums. At a spot in Paris, the swing takes about 32 hours to go all the way around.')],
@@ -23,7 +23,7 @@ S['seasons'] = (
    B('Fact', 'January surprise', 'Earth is closest to the Sun in early January, about 147 million km away. In early July, it is farthest at about 152 million km. Canada’s coldest month comes when Earth is closest.'),
    B('Real cause', 'The tilt', 'Earth’s axis is tilted about 23.5°. In July, the north end tips toward the Sun. Sunlight comes in steeper and days are long. In January it leans away and the light is weak and low.'),
    B('Far north', 'Sun that won’t set', 'In Inuvik, Northwest Territories, the Sun stays up for weeks in summer. In winter, it does not rise for about a month. Then comes a celebration when it finally returns.', 'Inuvik, NWT'),
-   B('Southern half', 'Flip it', 'In Australia, January is summer. The tilt tips their half toward the Sun when ours leans away.')],
+   B('South', 'Flip it', 'In Australia, January is summer. The tilt tips their half toward the Sun when ours leans away.')],
   'whatif': {'title': 'Try it', 'text': 'Shine a flashlight straight down on a table, then at a slant. Which spot is brighter and smaller? Which spreads thinner? Why is summer sunlight stronger?'},
   'sources': ['NASA, “What causes the seasons?”', 'Government of the Northwest Territories, Inuvik']},
  [['23.5°', 'is the tilt of Earth’s axis.'],
@@ -100,7 +100,7 @@ Bd['heart-blood-breathing'] = (
    B('1816', 'An awkward moment', 'René Laennec, a French doctor, had to examine a young woman. Pressing his ear to her chest felt improper. He rolled a sheet of paper into a tube and listened through it.', 'Paris'),
    B('Surprise', 'Louder and clearer', 'He heard the heartbeat more clearly than ever. He made a wooden tube, the first stethoscope.'),
    B('Your heart', 'A tireless pump', 'Your heart is a muscle about the size of your fist. It beats around 100,000 times a day to push blood to your lungs and body.'),
-   B('1950', 'A Canadian pacemaker', 'In Toronto, doctor Wilfred Bigelow and engineer John Hopps built a device that sent tiny electric pulses to start a heart that beat too slowly. It was an early pacemaker.', 'Toronto'),
+   B('Early 1950s', 'A Canadian pacemaker', 'In Toronto, doctors Wilfred Bigelow and John Callaghan worked with engineer John Hopps. In 1951 they built the world’s first external artificial pacemaker, which sent tiny electric pulses to a heart.', 'Toronto'),
    B('Today', 'Tiny and long-lasting', 'Modern pacemakers fit under the skin and run for years.')],
   'whatif': {'title': 'Take your pulse', 'text': 'Count your pulse at rest for 30 seconds, then do 30 jumping jacks and count again. What changed? Why does your body need more blood when you exercise?'},
   'sources': ['Encyclopaedia Britannica, “Stethoscope”', 'The Canadian Encyclopedia, “Pacemaker”']},
@@ -112,7 +112,7 @@ Bd['digestion'] = (
  {'title': 'The man with a window in his stomach',
   'dek': 'A fur trader’s accident taught the world how digestion works.',
   'beats': [
-   B('June 6, 1822', 'An accident', 'Alexis St. Martin, a young Canadian fur trader, was accidentally shot in the stomach at a trading post on Mackinac Island. Army doctor William Beaumont was nearby.', 'Michigan'),
+   B('1822', 'An accident', 'Alexis St. Martin, a young Canadian fur trader, was accidentally shot in the stomach at a trading post on Mackinac Island. Army doctor William Beaumont was nearby.', 'Michigan'),
    B('Healing', 'A hole that stayed', 'St. Martin survived, but the wound did not close fully. A small opening stayed, letting someone see inside his stomach.'),
    B('The tests', 'Food on a string', 'Beaumont tied bits of food to a string and lowered them in. He pulled them out to see what changed. He saw stomach juices breaking food down.'),
    B('Findings', 'Chemistry, not just squeezing', 'Beaumont showed that digestion is mostly chemical. Juices in the stomach turn food into a thick liquid.'),
@@ -146,7 +146,7 @@ Bd['plant-parts'] = (
    B('The surprise', 'One plant', 'Scientists found that every trunk is genetically identical. They all grew from a single root system. The whole grove is one giant living thing.'),
    B('The roots', 'A hidden network', 'Roots do more than hold the plant up and soak up water. In aspens they also send up new shoots. Even if the trunks above are cut or burned, the roots can start again.'),
    B('Big', 'Heavy and old', 'Pando may weigh about 6,000 tonnes, one of the heaviest living things. Scientists think it may be thousands of years old.'),
-   B('Alberta', 'Aspens here too', 'Trembling aspen is common in Alberta. Many groves around you may also be clones of one root.')],
+   B('Alberta', 'Aspens here too', 'Trembling aspen is common in Alberta. Some groves around you can also be clones of one root.')],
   'whatif': {'title': 'Match the jobs', 'text': 'Roots, stem, leaves, flower: give each one’s job. How does water travel from roots to leaves? What happens to the plant if the roots are damaged?'},
   'sources': ['USDA Forest Service, Pando', 'Natural Resources Canada, trembling aspen']},
  [['47,000', 'trunks in Pando, all one plant.'],
@@ -179,7 +179,7 @@ C['algorithms'] = (
    B('1833', 'A strange machine', 'She met Charles Babbage, who had designed a huge mechanical calculator. He called it the Analytical Engine.'),
    B('1843', 'The notes', 'Ada translated an article about it and added her own notes, three times longer than the article. In them she wrote out a step-by-step plan for the machine to calculate a list of numbers.'),
    B('Big idea', 'More than numbers', 'Ada imagined the machine could one day make music or art, if the steps were written clearly. That is the idea of an algorithm.'),
-   B('Later', 'It worked', 'The Analytical Engine was never finished. But in 1991 people built a part of Babbage’s design from the original plans, and it worked.')],
+   B('Later', 'It worked', 'The Analytical Engine was never built. But in 1991 the Science Museum in London built Babbage’s Difference Engine No. 2 from his own plans, and it worked.')],
   'whatif': {'title': 'Write an algorithm', 'text': 'Write exact steps for making a peanut-butter sandwich, so a robot could follow them. A friend reads them out loud, doing exactly what it says. What went wrong?'},
   'sources': ['Science Museum, London, Ada Lovelace', 'Encyclopaedia Britannica, “Ada Lovelace”']},
  [['1843', 'the year of the first published program.'],
@@ -193,12 +193,12 @@ C['loops'] = (
    B('Before', 'Slow weaving', 'Weaving a pattern with many colours was slow. A helper pulled threads in the right order. One mistake spoiled the cloth.', 'France'),
    B('1804', 'Jacquard’s idea', 'Joseph Marie Jacquard made a loom controlled by cards with holes. Where there is a hole, a thread is lifted. No hole, no thread.'),
    B('Loop', 'Cards tied in a loop', 'Cards were laced together in a long chain. For a repeating pattern the chain looped back to the start. The loom followed the same steps again and again.'),
-   B('1839', 'A woven portrait', 'A silk picture of Jacquard himself was woven using about 24,000 punched cards.'),
+   B('Later', 'A woven portrait', 'Later, a silk picture of Jacquard himself was woven using thousands of punched cards.'),
    B('Next', 'Inspiring computers', 'Babbage and Lovelace saw that punch cards could carry instructions for calculating. Early computers used cards for over a century.')],
   'whatif': {'title': 'Spot the loop', 'text': 'Write a pattern of steps for drawing a square: forward, turn, forward, turn... Which steps repeat? How would you shorten it with a loop?'},
   'sources': ['Encyclopaedia Britannica, “Jacquard loom”']},
  [['1804', 'the Jacquard loom.'],
-  ['24,000', 'cards for one woven portrait.'],
+  ['Thousands', 'of punched cards wove one silk portrait.'],
   ['Billions', 'of steps per second: how fast a phone repeats loops.'],
   ['Loop', 'saves typing and avoids mistakes.']])
 C['debugging'] = (
@@ -220,9 +220,9 @@ C['design-cycle'] = (
  {'title': '5,127 tries',
   'dek': 'One inventor built thousands of prototypes before one worked well.',
   'beats': [
-   B('1978', 'A frustrating vacuum', 'James Dyson was annoyed. His vacuum cleaner lost suction as the bag clogged with dust. He wanted one that would not.', 'England'),
+   B('Late 1970s', 'A frustrating vacuum', 'James Dyson was annoyed. His vacuum cleaner lost suction as the bag clogged with dust. He wanted one that would not.', 'England'),
    B('Idea', 'Spin the dust out', 'He saw a sawmill that spun dust out of the air using a cone. He made a small copy from cardboard and tape. It worked a little.'),
-   B('Test, improve', 'Again and again', 'He tested, changed one thing, tested again. Over about 15 years he made 5,127 prototypes.'),
+   B('Test, improve', 'Again and again', 'He tested, changed one thing, tested again. Over about five years he made 5,127 prototypes.'),
    B('1993', 'Ready', 'His first cleaner without a bag went on sale in Japan. It sold well.'),
    B('Lesson', 'Failing helps', 'Every prototype that failed told him something. That is the design cycle: ask, imagine, plan, build, test, improve.')],
   'whatif': {'title': 'Your challenge', 'text': 'Design a way to protect a raw egg from a fall. Build version 1, test it, change one thing, test again. How many versions did you make?'},
@@ -230,7 +230,7 @@ C['design-cycle'] = (
  [['5,127', 'prototypes before it worked.'],
   ['6', 'steps in the cycle: ask, imagine, plan, build, test, improve.'],
   ['Cardboard', 'was good enough for prototype 1.'],
-  ['15 years', 'Dyson took to get it right.']])
+  ['5 years', 'of tests, 5,127 prototypes.']])
 merge('coding-design', C)
 
 I = {}
@@ -240,7 +240,7 @@ I['ask-a-question'] = (
   'beats': [
    B('1980s', 'A stomach puzzle', 'Doctors believed stress and spicy food caused stomach ulcers. Barry Marshall and Robin Warren, in Australia, saw a tiny spiral-shaped germ in many ulcer patients.', 'Australia'),
    B('Question', 'Could a germ cause ulcers?', 'Most scientists laughed. Germs, they said, cannot live in stomach acid.'),
-   B('1984', 'Marshall’s test', 'Marshall tried to infect animals, but it did not work. So he swallowed a drink containing the germ. Within days he felt very sick.'),
+   B('1984', 'Marshall’s test', 'Marshall tried to infect animals, but it did not work. So he swallowed a drink containing the germ. In just three days he began to feel sick.'),
    B('Then', 'Medicine fixes it', 'Antibiotics cured his stomach. Soon doctors treated ulcers with antibiotics, and millions of people were cured.'),
    B('2005', 'Nobel Prize', 'Marshall and Warren won the Nobel Prize. A good question changed medicine.')],
   'whatif': {'title': 'Ask your own', 'text': 'Write a question you can test about something around you, like “Does a ball bounce higher on grass or carpet?” Then make a prediction with a reason.'},
@@ -253,7 +253,7 @@ I['fair-tests'] = (
  {'title': 'Twelve sailors and a lemon',
   'dek': 'A sea doctor ran one of history’s first fair tests.',
   'beats': [
-   B('1740s', 'A deadly disease', 'On long voyages, many sailors got scurvy. They became weak, and their gums bled. It killed more British sailors than battles did.', 'At sea'),
+   B('1740s', 'A deadly disease', 'On long voyages, many sailors got scurvy. They became weak, and their gums bled. Over 300 years it killed at least two million sailors.', 'At sea'),
    B('1747', 'James Lind’s plan', 'Lind, a ship’s doctor on HMS Salisbury, picked 12 sick sailors. They were all in the same place and ate the same food.'),
    B('The test', 'Six treatments', 'He split them into six pairs. Each pair got a different treatment: cider, vinegar, seawater, a spice paste, a medicine, and oranges and lemons.'),
    B('Result', 'Citrus wins', 'The two sailors who ate oranges and lemons got better quickly. The others did not.'),
@@ -262,7 +262,7 @@ I['fair-tests'] = (
   'sources': ['Royal College of Physicians of Edinburgh, James Lind', 'The James Lind Library']},
  [['12', 'sailors in Lind’s test.'],
   ['1 variable', 'changed at a time in a fair test.'],
-  ['1795', 'the Royal Navy began issuing lemon juice.'],
+  ['2 million', 'sailors may have died of scurvy between 1500 and 1800.'],
   ['Controls', 'are the things you keep the same.']])
 I['data-and-graphs'] = (
  {'title': 'The nurse who drew with data',
@@ -335,7 +335,7 @@ Wt['adaptations'] = (
    B('Winter', 'Ice forms', 'When temperatures fall below freezing, ice crystals form in the frog’s body. Its liver releases a lot of sugar, which acts like antifreeze and protects its cells.'),
    B('Frozen', 'Heart stops', 'Up to about two-thirds of the water in its body turns to ice. Its heart stops. It does not breathe. It looks dead.'),
    B('Spring', 'Thaw', 'When the weather warms, the frog thaws, the heart restarts and it hops to a pond to find a mate.'),
-   B('Science', 'Studied in Canada', 'Researchers, including Kenneth Storey at Carleton University, study the wood frog hoping to learn how to keep human organs safe for transplants.')],
+   B('Science', 'Studied in Canada', 'Researchers, including Kenneth Storey at Carleton University, study freeze-proof frogs to learn how cells survive extreme cold.')],
   'whatif': {'title': 'Match the adaptation', 'text': 'Choose a wetland animal and name one structure and one behaviour that help it live there. Why would it struggle in a desert?'},
   'sources': ['Canadian Wildlife Federation, wood frog', 'Carleton University, Kenneth Storey']},
  [['Two-thirds', 'of a wood frog’s body water can freeze.'],
@@ -347,29 +347,29 @@ Wt['wetland-sponges'] = (
   'dek': 'New York City found that protecting nature beat building a giant filter.',
   'beats': [
    B('1990s', 'A big bill coming', 'New York City’s water came from the Catskill mountains, cleaned naturally by forests and wetlands. Rules said they had to build a huge filter plant if the water got dirtier.', 'New York'),
-   B('The choice', 'Build or protect?', 'A treatment plant would cost billions. Instead, the city paid to protect the land and wetlands that clean the water.'),
+   B('The choice', 'Build or protect?', 'A treatment plant would be very costly. Instead, the city put money into protecting the land and wetlands that clean the water.'),
    B('Result', 'It worked', 'Wetlands soak up rain like a sponge and slow floods. Plants and soil trap dirt and some pollution, like a filter.'),
-   B('Alberta', 'Peace-Athabasca Delta', 'In northern Alberta, the Peace-Athabasca Delta is one of the largest inland freshwater deltas in the world, protected as a wetland of international importance.', 'Alberta'),
+   B('Alberta', 'Peace-Athabasca Delta', 'In northern Alberta, the Peace-Athabasca Delta is the largest inland freshwater delta in North America. It lies partly inside Wood Buffalo National Park.', 'Alberta'),
    B('Idea', 'Free services', 'Wetlands provide clean water, flood control and habitat. Protecting them is often cheaper than replacing them.')],
   'whatif': {'title': 'Make a model', 'text': 'Pour water onto a tray of bare soil and onto a tray with moss or sponge. Which holds the water? Which stays clean? What does that tell you about wetlands?'},
   'sources': ['Alberta Environment, Wetland values', 'Ramsar Convention, Peace-Athabasca Delta']},
- [['Billions', 'of dollars saved by protecting nature.'],
+ [['Cheaper', 'protecting a watershed can cost less than building a filter plant.'],
   ['Sponge', 'wetlands soak up floods.'],
   ['Filter', 'plants and soil trap dirt.'],
-  ['Ramsar', 'a list of important wetlands in the world.']])
+  ['Largest', 'national park in Canada: Wood Buffalo, which holds the cranes’ nesting marshes.']])
 Wt['save-the-wetlands'] = (
- {'title': 'Fifteen birds and a secret nest',
+ {'title': 'Twenty-one birds and a secret nest',
   'dek': 'The tallest bird in North America nearly vanished. Alberta wetlands hid its nest.',
   'beats': [
-   B('1941', 'Almost gone', 'Only about 15 whooping cranes were left in the wild. These huge white birds stand about 1.5 m tall. Nobody knew where they nested.', 'North America'),
+   B('1941', 'Almost gone', 'Only 21 whooping cranes were left in the wild. These huge white birds stand about 1.5 m tall. Nobody knew where they nested.', 'North America'),
    B('1954', 'The secret nest', 'A search party flying over northern Canada finally found their nesting marshes in Wood Buffalo National Park, in Alberta and the Northwest Territories.', 'Wood Buffalo'),
    B('Rescue', 'Protecting a path', 'Canada and the United States protected the nesting area, the winter home in Texas and the long path between them, about 4,000 km each way.'),
    B('Helpers', 'People in the wetlands', 'Scientists raised chicks in captivity and released them. Landowners and farmers kept wetlands along the way.'),
-   B('Today', 'Still rare, but back', 'The wild flock that nests in Wood Buffalo now has more than 500 birds. Wetlands made this recovery possible.')],
+   B('Today', 'Still rare, but back', 'The wild flock that nests in Wood Buffalo now has about 560 birds. Wetlands made this recovery possible.')],
   'whatif': {'title': 'You can help', 'text': 'Choose one action for your school or family to protect a wetland. Who could you tell? What would you say?'},
   'sources': ['Parks Canada, Wood Buffalo National Park', 'Environment and Climate Change Canada, whooping crane recovery']},
- [['15', 'whooping cranes were left in 1941.'],
-  ['500+', 'in the Wood Buffalo flock today.'],
+ [['21', 'wild whooping cranes were left in 1941.'],
+  ['About 560', 'in the Wood Buffalo flock today.'],
   ['4,000 km', 'one-way migration to Texas.'],
   ['1.5 m', 'how tall a whooping crane stands.']])
 merge('wetland-ecosystems', Wt)

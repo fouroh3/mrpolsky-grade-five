@@ -37,12 +37,12 @@ E['magnets'] = (
    B('Long ago', 'Stones that point', 'People found a natural rock called lodestone that attracts iron. A needle rubbed on a lodestone and floated on water turns to point north-south. It became the compass.'),
    B('1600', 'A giant magnet', 'William Gilbert, an English doctor, rolled a small lodestone ball and showed that a compass needle behaves on it the same way it does on Earth. His idea: Earth is a giant magnet.', 'England'),
    B('1831', 'Reaching the pole', 'James Clark Ross led a team across the Arctic and found the north magnetic pole on the Boothia Peninsula, in what is now Nunavut. His compass needle pointed straight down.', 'Nunavut'),
-   B('Since then', 'It wanders', 'The pole is not fixed. It has drifted far north-west since 1831. In the early 2000s it moved around 50 km a year, and it is heading toward Siberia.'),
+   B('Since then', 'It wanders', 'The pole is not fixed. It has drifted far north-west since 1831. In 2009 it was moving 55 to 60 km a year toward Russia, and it is still heading that way.'),
    B('Today', 'Why it matters', 'Maps, phones and aircraft correct for this. Birds, turtles and some fish sense the field too, using it like a compass for long trips.')],
   'whatif': {'title': 'Test it', 'text': 'Magnetize a needle by stroking it with a magnet in one direction, then float it on a leaf in water. Which way does it turn? How could you use it to find north?'},
   'sources': ['Natural Resources Canada, Geomagnetism', 'Encyclopaedia Britannica, “William Gilbert”']},
  [['1831', 'when the north magnetic pole was first reached, in Nunavut.'],
-  ['Moving', 'about 50 km a year at its fastest, headed to Siberia.'],
+  ['Moving', '55–60 km a year in 2009, headed toward Russia.'],
   ['Tens of thousands×', 'stronger than Earth’s field is a hospital MRI magnet.'],
   ['Birds', 'and sea turtles use Earth’s magnetic field to find their way.']])
 E['energy-resources'] = (
@@ -50,7 +50,7 @@ E['energy-resources'] = (
   'dek': 'After 133 dry holes, one oil well changed Alberta forever.',
   'beats': [
    B('1940s', 'A long losing streak', 'Imperial Oil spent years drilling across Western Canada. They drilled 133 holes and found nothing worth selling. The company was close to quitting.', 'Alberta'),
-   B('Feb 13, 1947', 'Leduc No. 1', 'Near Leduc, south of Edmonton, drillers hit oil about 1,500 m underground. The oil shot up under pressure. Crews burned off the gas, and a bright flame lit the winter night.'),
+   B('Feb 13, 1947', 'Leduc No. 1', 'Near Leduc, south of Edmonton, drillers struck oil deep underground. It was a huge discovery for Canada.'),
    B('After', 'A boom', 'More wells followed. Towns grew, pipelines were built and Alberta changed from mostly farms and ranches to an energy province.'),
    B('1993', 'A new idea in the wind', 'Near Pincher Creek, Alberta, Canada’s first commercial wind farm began producing electricity. The foothills are windy, so there was lots of free energy.', 'Pincher Creek'),
    B('Today', 'Choices', 'Oil and gas are non-renewable: made from ancient life over millions of years, and used up faster than they form. Wind and sun are renewable. Alberta now uses a mix, and you will help decide the future mix.')],
@@ -64,7 +64,7 @@ E['saving-energy'] = (
  {'title': 'The hour the lights went out',
   'dek': 'A city in Australia switched off, and the idea spread around the world.',
   'beats': [
-   B('2007', 'A single city', 'A group in Sydney, Australia asked people to turn off their lights for one hour. About 2 million homes and businesses did.', 'Sydney, Australia'),
+   B('2007', 'A single city', 'A group in Sydney, Australia asked people to turn off their lights for one hour. Many homes and businesses joined in.', 'Sydney, Australia'),
    B('2008', 'It spreads', 'The next year, many countries joined. Famous towers, bridges and buildings went dark for an hour.'),
    B('Why', 'More than an hour', 'Turning off lights for an hour saves only a little. The real point is to get people to think about how they use energy every day.'),
    B('At home', 'Easy wins', 'Switch off lights when you leave a room. Unplug chargers. Close the fridge door quickly. Put on a sweater before turning up the heat.'),
@@ -99,7 +99,7 @@ W['water-cycle'] = (
   'beats': [
    B('Long ago', 'A secret tunnel?', 'Many early thinkers believed seawater travelled through hidden tunnels under the mountains and rose again as springs. Rain, they thought, could not possibly be enough.'),
    B('1670s', 'Count the rain', 'Pierre Perrault, a French scientist, measured how much rain and snow fell on one river basin in a year. Then he measured how much water flowed in the river. The rain was far more than the river needed.', 'France'),
-   B('1687', 'Evaporation counts', 'Edmond Halley, who also named a famous comet, measured how much water evaporates from a warm pan. He showed that ocean water could be lifted into the air in huge amounts.'),
+   B('1580', 'Evaporation counts', 'Bernard Palissy, a French potter and thinker, had guessed in 1580 that springs are fed by rain and snow soaking into the ground. Perrault’s numbers backed up that idea.'),
    B('So', 'A cycle', 'Water evaporates, rises, condenses into clouds, falls as rain or snow, and flows back to the ocean. The Sun is the engine that runs it.'),
    B('Wow', 'The same water', 'There is about the same amount of water on Earth today as there was for the dinosaurs. The water in your glass has been through this cycle many times.')],
   'whatif': {'title': 'Make your own', 'text': 'Put a little water in a clear bag and tape it to a sunny window. Over the day, watch it evaporate, condense and drip. Draw the cycle you see.'},
@@ -114,7 +114,7 @@ W['clouds'] = (
   'beats': [
    B('1790s', 'A cloud watcher', 'Luke Howard worked in a London pharmacy, but his true love was the sky. He watched and sketched clouds for years. Everyone said clouds were too changeable to name.', 'London'),
    B('1802', 'Four Latin names', 'He gave a talk proposing names: cirrus (curl of hair), cumulus (heap), stratus (layer) and nimbus (rain). Different clouds can be mixed, like cumulonimbus.'),
-   B('After', 'Famous fans', 'Scientists everywhere began using his names. The German poet Goethe even wrote poems about Howard’s clouds.'),
+   B('After', 'It spreads', 'Scientists everywhere began using his names.'),
    B('Today', 'Still in use', 'Weather forecasters, pilots and cloud-watchers use Howard’s names around the world. Each type tells a story about the air.'),
    B('Spot them', 'What they tell you', 'Wispy cirrus clouds high up may mean weather is changing. Puffy cumulus mean fair weather. Tall cumulonimbus bring storms, thunder or hail.')],
   'whatif': {'title': 'Be a cloud scientist', 'text': 'Go outside and sketch the clouds you see. Name them with Howard’s words. Which ones might bring rain? Check again in an hour. What changed?'},
@@ -131,25 +131,25 @@ W['wind-and-fronts'] = (
    B('How it works', 'Over the mountains', 'Moist air from the Pacific rises up the west side of the Rockies, cools and drops its snow. It rushes down the east side, getting warmer and drier. It arrives in Alberta as a warm, gusty wind.'),
    B('The sign', 'A Chinook arch', 'Look west: a clear stripe of blue sky between a long band of cloud, called the Chinook arch, can signal that the warm air is coming.'),
    B('Record', 'Fast changes', 'In January 1972 in Loma, Montana, the temperature climbed from −48 °C to 9 °C in a single day. That is a rise of about 57 °C.', 'Montana'),
-   B('Fronts', 'A word from war', 'When warm and cold air meet, they form a front. Meteorologists chose that word during the First World War because the two air masses seemed to “fight” like armies.')],
+   B('Fronts', 'A word from war', 'When warm and cold air meet, they form a front. A cold front is cold air pushing under warm air and lifting it fast. That is why storms often arrive with one.')],
   'whatif': {'title': 'Predict', 'text': 'A cold front is coming. Wind direction changes, pressure drops, then clouds roll in. Make a three-step forecast using what you know about wind and pressure.'},
   'sources': ['Environment and Climate Change Canada, Chinooks', 'Encyclopaedia Britannica, “Chinook”']},
  [['57 °C', 'the rise in one day at Loma, Montana, in 1972.'],
   ['Snow eater', 'the Blackfoot name for the warm Chinook wind.'],
   ['High to low', 'wind always flows from high pressure to low pressure.'],
-  ['Front', 'was borrowed from war: a battle line between two air masses.']])
+  ['Cold front', 'cold air pushes under warm air and lifts it fast.']])
 W['climate'] = (
  {'title': 'The jars in the sunshine',
   'dek': 'How a woman’s simple experiment hinted at climate change 170 years ago.',
   'beats': [
-   B('1856', 'Eunice Foote’s experiment', 'Eunice Foote, an American scientist, set two glass jars in the sun. One held plain air. The other held carbon dioxide. The jar with carbon dioxide got hotter and stayed warm longer.', 'New York State'),
-   B('Back then', 'Not heard', 'Women were not allowed to present at the science meeting, so a man read her paper aloud. Her work was nearly forgotten.'),
+   B('1856', 'Eunice Foote’s experiment', 'Eunice Foote, an American scientist, put glass cylinders with thermometers in the sun. One held plain air. The other held carbon dioxide. The jar with carbon dioxide got hotter and stayed warm longer.', 'New York State'),
+   B('Back then', 'Not heard', 'At the 1856 science meeting in Albany, her paper was read to the audience by Joseph Henry of the Smithsonian. Her work was nearly forgotten.'),
    B('1958', 'Counting the air', 'Charles Keeling began measuring carbon dioxide in the air on a Hawaiian mountain. His graph zig-zags each year as plants grow, and slowly climbs higher.', 'Hawaii'),
    B('Now', 'More than ever', 'At first, the air held about 315 parts of carbon dioxide per million. Today it is over 420. Burning fossil fuels adds more.'),
    B('Canada', 'A warming north', 'Canada is warming about twice as fast as the world as a whole. Understanding climate helps us choose how to act.')],
   'whatif': {'title': 'Weather or climate?', 'text': 'Sort each into weather or climate: “It rained today.” “Calgary has cold, dry winters.” “Last January was warm.” “The Arctic is getting warmer.” How do you know?'},
   'sources': ['NASA, Climate Change evidence', 'Environment and Climate Change Canada, Canada’s Changing Climate Report']},
- [['1856', 'Eunice Foote tested heat and CO₂ in jars.'],
+ [['1856', 'Eunice Foote tested heat and CO₂ in glass cylinders.'],
   ['315 → 420+', 'parts per million of CO₂ in the air since 1958.'],
   ['2×', 'Canada is warming about twice as fast as the world on average.'],
   ['30 years', 'of weather is the usual time used to describe a place’s climate.']])
