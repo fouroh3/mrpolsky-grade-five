@@ -7,7 +7,7 @@
  "mark": "blue",
  "accent": "#1464ed",
  "art": "assets/units/informed-citizenship/hero.svg",
- "description": "Grade 5 Informed Citizenship: how the past explains today, fact and opinion, sources and perspectives, trustworthy news, levels of government, empathy and taking action. Games, videos and a letter builder.",
+ "description": "Grade 5 Informed Citizenship: how the past explains today, fact and opinion, sources and perspectives, trustworthy news, levels of government, empathy, Indigenous voices and taking action. Games, videos and a letter builder.",
  "intro": "Informed citizens ask questions, check the facts, listen to other points of view, and then do something. Meet a pharaoh who bragged, a newspaper that fooled New York, and young Canadians who spoke to the world.",
  "goals": [
   "I can explain how learning about the past helps me understand today.",
@@ -16,6 +16,7 @@
   "I can check whether news is reliable and spot misinformation.",
   "I can name what federal, Alberta, local and Indigenous governments do.",
   "I can explain empathy and use it to understand others.",
+  "I can explain why listening to Indigenous voices helps me understand Canada, and name one respectful way to learn and act.",
   "I can describe ways citizens take action: sharing information, donating and volunteering.",
   "I can plan a respectful message to the right leader."
  ],
@@ -46,6 +47,15 @@
    "lessons": [
     "who-is-in-charge",
     "empathy"
+   ]
+  },
+  {
+   "title": "Many voices, many stories",
+   "text": "Listen to Indigenous voices: who they are, the Métis, and the truth about residential schools.",
+   "lessons": [
+    "indigenous-voices",
+    "metis-nation",
+    "truth-and-reconciliation"
    ]
   },
   {
@@ -232,6 +242,51 @@
     "",
     "She was much younger than that.",
     "Ryan Hreljac was six when he began helping."
+   ]
+  },
+  {
+   "q": "Which treaties cover Alberta?",
+   "choices": [
+    "Treaties 6, 7 and 8",
+    "Treaties 1, 2 and 3",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Alberta is covered by Treaties 6, 7 and 8.",
+   "feedback": [
+    "",
+    "Those treaties are mostly in Manitoba and Ontario.",
+    "Alberta is covered by three treaties."
+   ]
+  },
+  {
+   "q": "What is special about Alberta’s Métis Settlements?",
+   "choices": [
+    "Alberta is the only province with a recognized Métis land base",
+    "They are Alberta’s biggest cities",
+    "They are in the Arctic"
+   ],
+   "answer": 0,
+   "explain": "Alberta has eight Métis Settlements.",
+   "feedback": [
+    "",
+    "They are communities, not big cities.",
+    "They are in the north and centre of Alberta."
+   ]
+  },
+  {
+   "q": "Why do people wear orange on September 30?",
+   "choices": [
+    "To honour residential school survivors and remember the children",
+    "It is a team colour",
+    "It is a fall colour"
+   ],
+   "answer": 0,
+   "explain": "Orange Shirt Day honours survivors and remembers the children.",
+   "feedback": [
+    "",
+    "It is not a team colour.",
+    "It is not about the season."
    ]
   }
  ],
@@ -657,7 +712,7 @@
      "Ancient civilizations were early, large societies with cities, laws and writing.",
      "A clue is a piece of evidence you can study."
     ],
-    "fits": "Lesson 1 of 9. Start here: the past gives us a way to understand everything else in this unit."
+    "fits": "Lesson 1 of 12. Start here: the past gives us a way to understand everything else in this unit."
    },
    "builds": "The past gives us clues to understand today",
    "dig_deeper": [
@@ -1000,7 +1055,7 @@
      "To check means to find out if something is true.",
      "A source is where information comes from."
     ],
-    "fits": "Lesson 2 of 9. This is your first detective tool. Everything after it uses it."
+    "fits": "Lesson 2 of 12. This is your first detective tool. Everything after it uses it."
    },
    "builds": "The first detective tool: can it be checked?",
    "dig_deeper": [
@@ -1365,7 +1420,7 @@
      "A fact can be checked.",
      "People see things differently depending on who they are."
     ],
-    "fits": "Lesson 3 of 9. You can now check a claim. Next, learn to compare whole stories."
+    "fits": "Lesson 3 of 12. You can now check a claim. Next, learn to compare whole stories."
    },
    "builds": "Compare sources and points of view when stories disagree",
    "dig_deeper": [
@@ -1764,7 +1819,7 @@
      "A fact can be checked.",
      "A source is where information comes from."
     ],
-    "fits": "Lesson 4 of 9. You can tell fact from opinion and compare points of view. Now use both on today’s news."
+    "fits": "Lesson 4 of 12. You can tell fact from opinion and compare points of view. Now use both on today’s news."
    },
    "builds": "Check the news and stop false stories",
    "dig_deeper": [
@@ -2150,7 +2205,7 @@
      "A government is the group that makes and enforces rules.",
      "A community is a group of people who live in the same place."
     ],
-    "fits": "Lesson 5 of 9. Now you know how to check information. Next, find out who can act on a problem."
+    "fits": "Lesson 5 of 12. Now you know how to check information. Next, find out who can act on a problem."
    },
    "builds": "Who is in charge of what, and who to tell",
    "dig_deeper": [
@@ -2521,7 +2576,7 @@
      "A perspective is how a person sees things.",
      "A community is a group of people who live together."
     ],
-    "fits": "Lesson 6 of 9. You can find truth and know who is in charge. Now add the heart: care about people."
+    "fits": "Lesson 6 of 12. You can find truth and know who is in charge. Now add the heart: care about people."
    },
    "builds": "Empathy turns understanding into care",
    "dig_deeper": [
@@ -2534,6 +2589,892 @@
      "text": "Some of the oldest laws and stories show rulers caring for the weak. Find one example in the Ancient Civilizations unit."
     }
    ]
+  },
+  {
+   "slug": "indigenous-voices",
+   "path": "social/informed-citizenship/indigenous-voices.html",
+   "card": "assets/units/informed-citizenship/cards/indigenous-voices.svg",
+   "title": "Whose Story Is It? Listening to Indigenous Voices",
+   "seo_title": "Indigenous Peoples in Alberta and Canada: Whose Story Is It? (Grade 5)",
+   "intro": "Canada has many storytellers. Meet the three Indigenous peoples of Canada, find out which treaties cover Alberta, and see why oral history counts as real evidence.",
+   "description": "Grade 5 Social Studies, Informed Citizenship: First Nations, Métis and Inuit, Treaties 6, 7 and 8 in Alberta, and why oral history is evidence. Includes a quick check, practice and a listening challenge.",
+   "teaches": "Name First Nations, Métis and Inuit as distinct Indigenous peoples, explain that Alberta is covered by Treaties 6, 7 and 8, and explain why oral history is evidence and why we listen to many voices.",
+   "learn_heading": "Many peoples, many stories",
+   "builds": "Listen for the voices that are often missing",
+   "learn": [
+    {
+     "title": "Three Indigenous peoples in Canada",
+     "body": "First Nations, Métis and Inuit are the three Indigenous peoples in Canada. Each has its own languages, cultures and history. “Indigenous” means the first peoples of a land. We write it with a capital I, the way we write the names of other peoples."
+    },
+    {
+     "title": "Indigenous peoples were here first",
+     "body": "Indigenous peoples lived in the land now called Alberta long before Canada was a country. At Head-Smashed-In Buffalo Jump, Indigenous peoples hunted bison for nearly 6,000 years. Today there are more than 40 First Nations and eight Métis Settlements in Alberta."
+    },
+    {
+     "title": "You live on treaty land",
+     "body": "A treaty is a written agreement between nations. Alberta is covered by Treaty 6 (1876), Treaty 7 (1877) and Treaty 8 (1899). Treaty 6 is in the middle of Alberta, Treaty 7 is in the south and Treaty 8 is in the north."
+    },
+    {
+     "title": "Oral history is real evidence",
+     "body": "Many Indigenous peoples keep history by telling it. Elders pass it on to young people, one telling at a time. In 1997 the Supreme Court of Canada said oral history is important evidence that courts must treat as equal to other types of evidence."
+    },
+    {
+     "title": "Ask: whose voice is missing?",
+     "body": "An informed citizen checks more than facts. They ask who is telling the story, and who is not. For a long time, many books about Canada were written by people who were not Indigenous. Listening to Indigenous voices gives a fuller picture."
+    }
+   ],
+   "vocab": [
+    [
+     "Indigenous",
+     "The first peoples of a land.",
+     "in-DIJ-uh-nus"
+    ],
+    [
+     "First Nations",
+     "Indigenous peoples in Canada who are not Métis or Inuit. There are many different First Nations."
+    ],
+    [
+     "Métis",
+     "A distinct Indigenous people with their own history, culture and language, who grew up in the fur trade.",
+     "may-TEE"
+    ],
+    [
+     "Inuit",
+     "Indigenous people whose homeland is in the Arctic.",
+     "IN-oo-it"
+    ],
+    [
+     "Treaty",
+     "A written agreement between nations.",
+     "TREE-tee"
+    ],
+    [
+     "Elder",
+     "A respected person who carries knowledge and teaches others."
+    ],
+    [
+     "Oral history",
+     "History passed on by speaking and telling."
+    ],
+    [
+     "Perspective",
+     "The way someone sees an event, shaped by who they are."
+    ]
+   ],
+   "quick_check": [
+    {
+     "q": "Which treaties cover Alberta?",
+     "choices": [
+      "Treaties 6, 7 and 8",
+      "Treaties 1, 2 and 3",
+      "There are no treaties in Alberta"
+     ],
+     "answer": 0,
+     "explain": "Treaty 6 (1876), Treaty 7 (1877) and Treaty 8 (1899) cover Alberta.",
+     "feedback": [
+      "",
+      "Treaties 1, 2 and 3 are mostly in Manitoba and Ontario. Alberta is Treaties 6, 7 and 8.",
+      "Alberta is covered by three treaties."
+     ]
+    },
+    {
+     "q": "What did the Supreme Court say in 1997 about oral history?",
+     "choices": [
+      "It is important evidence that must be treated as equal to other evidence",
+      "It cannot be used as evidence",
+      "It only counts if it is also written down"
+     ],
+     "answer": 0,
+     "explain": "The court said oral history counts as real evidence.",
+     "feedback": [
+      "",
+      "The court said the opposite. Oral history is evidence.",
+      "The court said oral history must be treated as equal to other types of evidence."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "Look closer: one treaty, two kinds of evidence",
+     "steps": [
+      "A government document records the words of a treaty. That is a written source.",
+      "Many First Nations Elders tell the story of the same treaty in their own words. That is oral history.",
+      "The written paper and the Elders’ telling can stress different things. Many Elders describe treaties as sacred promises to share the land and live side by side.",
+      "An informed citizen listens to both. Together they give a fuller story than either one alone."
+     ]
+    },
+    {
+     "title": "Look closer: who is telling this story?",
+     "steps": [
+      "Pick a story about your town or about Alberta’s past.",
+      "Ask who wrote it, and who it is about.",
+      "Ask whose voice is missing. Could an Indigenous voice add something?",
+      "Look for a source made by an Indigenous person or nation, such as a First Nation’s own website."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "q": "How many Indigenous peoples in Canada does this lesson name?",
+     "choices": [
+      "Three: First Nations, Métis and Inuit",
+      "One",
+      "Two"
+     ],
+     "answer": 0,
+     "explain": "First Nations, Métis and Inuit are three distinct Indigenous peoples.",
+     "feedback": [
+      "",
+      "There is not one Indigenous people. There are three, and each has many communities.",
+      "There are three: First Nations, Métis and Inuit."
+     ]
+    },
+    {
+     "q": "What is a treaty?",
+     "choices": [
+      "A written agreement between nations",
+      "A kind of map",
+      "A school rule"
+     ],
+     "answer": 0,
+     "explain": "Treaties are agreements between nations.",
+     "feedback": [
+      "",
+      "A map shows places. A treaty is an agreement.",
+      "A treaty is an agreement between nations, not a school rule."
+     ]
+    },
+    {
+     "q": "Why is oral history evidence?",
+     "choices": [
+      "It is knowledge carefully passed on by people who were there or heard it from them",
+      "Because it is always written in books",
+      "It is not evidence"
+     ],
+     "answer": 0,
+     "explain": "Elders carry history and pass it on carefully.",
+     "feedback": [
+      "",
+      "Oral history does not have to be written down to count.",
+      "The Supreme Court of Canada said it is important evidence."
+     ]
+    },
+    {
+     "q": "You read a book about your town. Which question is the best detective question?",
+     "choices": [
+      "Whose voice is missing?",
+      "Is the book thick?",
+      "Is the cover pretty?"
+     ],
+     "answer": 0,
+     "explain": "Asking whose voice is missing helps you see more of the story.",
+     "feedback": [
+      "",
+      "The size of the book does not tell you whose story is missing.",
+      "A pretty cover does not tell you if the story is complete."
+     ]
+    },
+    {
+     "q": "Which is true about Métis Settlements in Alberta?",
+     "choices": [
+      "Alberta has eight of them",
+      "Alberta has none",
+      "Alberta has 40"
+     ],
+     "answer": 0,
+     "explain": "Alberta has eight Métis Settlements, found in the north and centre of the province.",
+     "feedback": [
+      "",
+      "Alberta has eight Métis Settlements.",
+      "There are eight Métis Settlements. Alberta has more than 40 First Nations."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Many places in Alberta have Indigenous names. Wetaskiwin comes from a Cree word. Some schools and city councils begin meetings with a land acknowledgement, a way of saying whose land they are on. It means most when it comes with real listening and action.",
+    "think": "Whose story about your community have you already heard? Whose voice might be missing?"
+   },
+   "challenge": {
+    "title": "Be a listening detective",
+    "text": "Practise listening for voices that are often missing.",
+    "steps": [
+     "Find out which treaty area you live in. Use the treaty map in Activities & extra help.",
+     "Find one place near you with an Indigenous name. What language does it come from, and what does it mean?",
+     "With your teacher’s help, write three respectful questions you would ask an Elder or a guest speaker.",
+     "Share one new thing you learned with someone at home."
+    ]
+   },
+   "grownups": "This lesson introduces Indigenous peoples, treaties and oral history. Ask: whose voice is missing from the stories we know? Follow your child’s curiosity and use sources made by Indigenous people and nations when you can.",
+   "wow": [
+    {
+     "q": "How long did people use Head-Smashed-In Buffalo Jump?",
+     "a": "Indigenous peoples hunted bison there for nearly 6,000 years. It is a UNESCO World Heritage Site in southern Alberta."
+    },
+    {
+     "q": "Which province has a recognized Métis land base?",
+     "a": "Alberta. It is the only province in Canada with one, made up of eight Métis Settlements."
+    },
+    {
+     "q": "What did the Supreme Court say about oral history?",
+     "a": "In 1997 it said oral history is important evidence that courts must treat as equal to other types of evidence."
+    },
+    {
+     "q": "Which three treaties cover Alberta?",
+     "a": "Treaty 6 (1876), Treaty 7 (1877) and Treaty 8 (1899)."
+    }
+   ],
+   "dig_deeper": [
+    {
+     "title": "Land acknowledgements",
+     "text": "A land acknowledgement names the Indigenous peoples whose land you are on. Ask your teacher how your school does one. What would make it more than words?"
+    },
+    {
+     "title": "Names on the map",
+     "text": "Many Alberta places, rivers and cities have Indigenous names. Look up one near you. Who named it, and what does it mean?"
+    }
+   ],
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "Indigenous Services Canada",
+     "title": "Historic treaties in Alberta (map)",
+     "url": "https://cirnac.gc.ca/eng/1371838546703/1611597643794",
+     "desc": "See which treaty area you live in."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Numbered treaties: plain language summary",
+     "url": "https://www.thecanadianencyclopedia.ca/en/article/numbered-treaties-plain-language-summary",
+     "desc": "A short, clear summary of the treaties that cover much of Canada, including Alberta."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Reserves in Alberta",
+     "url": "https://www.thecanadianencyclopedia.ca/en/article/reserves-in-alberta",
+     "desc": "First Nations in Alberta and the treaties they belong to."
+    }
+   ],
+   "big_picture": {
+    "hook": "Some of the oldest stories in Alberta were never written down. They were told, again and again, by Elders. Can a story that is spoken be as strong as one in a book?",
+    "question": "Whose voices do we need to hear to understand Canada?",
+    "outcome": "Name three Indigenous peoples, say which treaties cover Alberta, and explain why oral history is evidence.",
+    "know": [
+     "An informed citizen uses more than one source.",
+     "Sources can be written, spoken or made by hand."
+    ],
+    "fits": "Lesson 7 of 12. You have learned to check facts and sources. Now listen for the voices that are often missing."
+   }
+  },
+  {
+   "slug": "metis-nation",
+   "path": "social/informed-citizenship/metis-nation.html",
+   "card": "assets/units/informed-citizenship/cards/metis-nation.svg",
+   "title": "The Métis: A People Born in the Fur Trade",
+   "seo_title": "Who Are the Métis? Michif, the Infinity Flag and Alberta Métis Settlements (Grade 5)",
+   "intro": "The Métis are one of the three Indigenous peoples in Canada. Learn their story, their language, their symbols, and why Alberta has something no other province has: Métis Settlements.",
+   "description": "Grade 5 Social Studies, Informed Citizenship: who the Métis are, the Michif language, the infinity flag and sash, the Red River Resistance, and Alberta’s eight Métis Settlements.",
+   "teaches": "Explain who the Métis are, describe some Métis symbols and traditions, and explain why Alberta’s Métis Settlements are special.",
+   "learn_heading": "A people with their own story",
+   "builds": "Learn one Indigenous people’s story from their own point of view",
+   "learn": [
+    {
+     "title": "Who are the Métis?",
+     "body": "The Métis are one of the three Indigenous peoples in Canada. They have Indigenous and European ancestors, but mixed ancestry alone does not make someone Métis. The Métis are a distinct people with their own history, culture and language."
+    },
+    {
+     "title": "A people born in the fur trade",
+     "body": "Over 200 years ago, many fur traders from France and Britain married Indigenous women. Their children and grandchildren grew up with both worlds and formed their own communities and culture. In the 1800s many Métis lived at the Red River Settlement, near today’s Winnipeg."
+    },
+    {
+     "title": "Michif, the sash and the flag",
+     "body": "The Métis have their own language, Michif. Their flag shows an infinity symbol, which suggests the Métis will exist forever. The colourful woven sash is the best-known part of Métis dress. It held a coat closed, but could also be a towrope, a towel or even a sewing kit."
+    },
+    {
+     "title": "Carts, jigs and flower beadwork",
+     "body": "Métis families travelled in Red River carts, and the wooden wheels shrieked so loudly they announced a traveller from far away. The Red River Jig is the most popular Métis dance. The Métis are called the “flower beadwork people” for their floral beadwork. Fiddle music is a big part of gatherings."
+    },
+    {
+     "title": "Standing up for rights",
+     "body": "In 1869 and 1870 the Métis of the Red River resisted when Canada took over the land without asking them. Led by Louis Riel, they stood up for their rights, and Manitoba became a province in 1870. In 1982 the Métis were recognized as one of Canada’s three Indigenous peoples."
+    },
+    {
+     "title": "Alberta’s Métis Settlements",
+     "body": "Alberta is the only province in Canada with a recognized Métis land base: eight Métis Settlements in the north and centre of the province. They are Buffalo Lake, East Prairie, Elizabeth, Fishing Lake, Gift Lake, Kikino, Paddle Prairie and Peavine. Together they cover 1.25 million acres. More than 127,000 Métis people live in Alberta."
+    }
+   ],
+   "vocab": [
+    [
+     "Métis",
+     "A distinct Indigenous people with their own history, culture and language.",
+     "may-TEE"
+    ],
+    [
+     "Michif",
+     "The language of the Métis.",
+     "mih-SHEEF"
+    ],
+    [
+     "Sash",
+     "A long woven belt worn by Métis people, a symbol of Métis culture."
+    ],
+    [
+     "Settlement",
+     "A community. Alberta’s Métis Settlements are Métis communities with their own land."
+    ],
+    [
+     "Fur trade",
+     "The business of trading animal furs, important in Canada’s early history."
+    ],
+    [
+     "Resistance",
+     "Standing up against something you believe is unfair."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "YvulIRnPE3Y",
+    "title": "Métis 101: Who Are the Métis?",
+    "channel": "Rupertsland Institute’s Teaching & Learning Team",
+    "minutes": 7,
+    "notice": "This video comes from the Métis-led Rupertsland Institute in Alberta. Listen to how the Métis describe themselves.",
+    "watch_for": [
+     "One thing that makes the Métis a distinct people",
+     "A symbol or tradition the video mentions"
+    ],
+    "after": {
+     "q": "Why does listening to the Métis tell their own story matter?",
+     "choices": [
+      "They can explain their own history and culture best",
+      "It does not matter who tells a story",
+      "Because videos are always short"
+     ],
+     "answer": 0,
+     "explain": "People know their own story best, so we should listen to them.",
+     "feedback": [
+      "",
+      "It does matter. A story told by the people it is about adds the voice that is often missing.",
+      "The length of a video does not tell us whose voice we are hearing."
+     ]
+    }
+   },
+   "quick_check": [
+    {
+     "q": "Which is a symbol of the Métis?",
+     "choices": [
+      "The infinity flag",
+      "A snowman",
+      "A green maple key"
+     ],
+     "answer": 0,
+     "explain": "The Métis flag shows an infinity symbol. It suggests the Métis will exist forever.",
+     "feedback": [
+      "",
+      "A snowman is not a Métis symbol. The Métis flag shows an infinity symbol.",
+      "The infinity symbol is on the Métis flag."
+     ]
+    },
+    {
+     "q": "How many Métis Settlements are in Alberta?",
+     "choices": [
+      "Eight",
+      "One",
+      "Twenty"
+     ],
+     "answer": 0,
+     "explain": "Alberta has eight Métis Settlements, the only recognized Métis land base in Canada.",
+     "feedback": [
+      "",
+      "There is more than one. Alberta has eight Métis Settlements.",
+      "Alberta has eight Métis Settlements."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "Look closer: one sash, many uses",
+     "steps": [
+      "A sash is a long woven belt in many colours.",
+      "People wore it to hold a coat closed.",
+      "On the trail it could be a towrope, a tumpline, a towel or a sewing kit.",
+      "Today it is a proud symbol of Métis culture and heritage."
+     ]
+    },
+    {
+     "title": "Look closer: reading a Métis source",
+     "steps": [
+      "Find who made the source. Is it Métis-led, such as the Métis Nation of Alberta or the Rupertsland Institute?",
+      "Look for the Métis voice: do they tell their own story?",
+      "Compare with a general encyclopedia. Where do they agree?",
+      "Decide which sources you can trust most, and say why."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "q": "The Métis are best described as…",
+     "choices": [
+      "A distinct Indigenous people with their own history, culture and language",
+      "People who have a mix of ancestors and nothing else",
+      "A group that only lives in cities"
+     ],
+     "answer": 0,
+     "explain": "The Métis are a distinct people. Mixed ancestry alone does not make someone Métis.",
+     "feedback": [
+      "",
+      "Mixed ancestry alone does not make someone Métis. The Métis are a distinct people.",
+      "Métis people live in many places, including Alberta’s Métis Settlements."
+     ]
+    },
+    {
+     "q": "What is Michif?",
+     "choices": [
+      "The language of the Métis",
+      "A kind of sash",
+      "A dance"
+     ],
+     "answer": 0,
+     "explain": "Michif is the Métis language.",
+     "feedback": [
+      "",
+      "The sash is a woven belt. Michif is a language.",
+      "The Red River Jig is a dance. Michif is a language."
+     ]
+    },
+    {
+     "q": "Where did the Métis story begin?",
+     "choices": [
+      "In the fur trade, when families from different worlds came together",
+      "On the moon",
+      "In a modern city"
+     ],
+     "answer": 0,
+     "explain": "Métis communities grew from the fur trade.",
+     "feedback": [
+      "",
+      "Métis history began on Earth, in the fur trade.",
+      "Métis communities grew from the fur trade over 200 years ago."
+     ]
+    },
+    {
+     "q": "What makes Alberta special for the Métis?",
+     "choices": [
+      "It is the only province with a recognized Métis land base",
+      "It has the most beaches",
+      "It was the first province"
+     ],
+     "answer": 0,
+     "explain": "Alberta has eight Métis Settlements.",
+     "feedback": [
+      "",
+      "The special thing is the Métis Settlements, not beaches.",
+      "Alberta’s Métis Settlements make it special."
+     ]
+    },
+    {
+     "q": "In 1982 what happened for the Métis?",
+     "choices": [
+      "They were recognized as one of Canada’s three Indigenous peoples",
+      "They moved to Manitoba",
+      "Their language ended"
+     ],
+     "answer": 0,
+     "explain": "In 1982 the Métis were recognized as one of Canada’s three Indigenous peoples.",
+     "feedback": [
+      "",
+      "Nothing like that happened. In 1982 the Métis were recognized as one of three Indigenous peoples.",
+      "Michif is still spoken. In 1982 the Métis were recognized as one of three Indigenous peoples."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "You can find Métis culture across Alberta: fiddle music and jigging at gatherings, beautiful beadwork, and eight Métis Settlements, such as Paddle Prairie and Kikino.",
+    "think": "Why might a people want a flag, a language and their own land? What do these things say about who they are?"
+   },
+   "challenge": {
+    "title": "Show what you learned",
+    "text": "Make something that shows what you learned, and be careful to credit Métis sources.",
+    "steps": [
+     "Pick a topic: the sash, the flag, Michif, the Red River cart, beadwork or a Métis Settlement.",
+     "Find two sources made by Métis people or organizations.",
+     "Make a poster, a short talk or a sketch with three facts.",
+     "Add “Where I learned this” at the bottom, with your sources."
+    ]
+   },
+   "grownups": "This lesson shares facts about the Métis from Métis and government sources. Ask: why does it matter that the Métis can tell their own story? Please avoid dress-up or crafts that copy sacred items; celebrate by learning and listening.",
+   "wow": [
+    {
+     "q": "What does the Métis flag’s infinity symbol mean?",
+     "a": "It suggests that the Métis will exist forever. The flag also symbolizes the creation of a new society."
+    },
+    {
+     "q": "What could a sash do?",
+     "a": "It held a coat closed. It could also be a towrope, a towel or a sewing kit."
+    },
+    {
+     "q": "Why were Red River carts so loud?",
+     "a": "The wooden wheels shrieked. People could hear a traveller coming from far away."
+    },
+    {
+     "q": "What is special about Alberta?",
+     "a": "It is the only province with a recognized Métis land base: eight Métis Settlements."
+    }
+   ],
+   "dig_deeper": [
+    {
+     "title": "The Red River Jig",
+     "text": "The Red River Jig is the most popular Métis dance. It is a structured dance for two partners, often with fiddle music. Look for a video of a jigging competition."
+    },
+    {
+     "title": "Flower beadwork people",
+     "text": "The Métis are known as the “flower beadwork people.” Look at pictures of Métis beadwork. What patterns do you notice?"
+    }
+   ],
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Métis: plain language summary",
+     "url": "https://thecanadianencyclopedia.ca/en/article/metis-plain-language-summary",
+     "desc": "A short, clear summary of Métis history."
+    },
+    {
+     "type": "reference",
+     "provider": "Government of Alberta",
+     "title": "Métis Relations",
+     "url": "https://www.alberta.ca/metis-relations",
+     "desc": "Métis communities in Alberta, including the eight Settlements."
+    },
+    {
+     "type": "reference",
+     "provider": "Métis Nation of Alberta",
+     "title": "Métis symbols of culture",
+     "url": "https://albertametis.com/culture/symbols-of-culture/",
+     "desc": "The flag, the sash, the Red River cart, the jig, beadwork and Michif, explained by the Métis themselves."
+    },
+    {
+     "type": "video",
+     "provider": "Rupertsland Institute",
+     "title": "K-3 Social: Métis History & Identity",
+     "url": "https://www.youtube.com/watch?v=YRBxFN3iczg",
+     "desc": "A longer Métis-led video (about 18 minutes) for a deeper look."
+    }
+   ],
+   "big_picture": {
+    "hook": "Imagine a people whose wooden carts shrieked so loudly you could hear them coming for kilometres. Their symbol is a sideways eight that never ends. Who are they?",
+    "question": "Who are the Métis, and why does their story belong in Alberta’s story?",
+    "outcome": "Explain who the Métis are and describe at least two Métis symbols or traditions.",
+    "know": [
+     "There are three Indigenous peoples in Canada.",
+     "We listen to people tell their own stories."
+    ],
+    "fits": "Lesson 8 of 12. Now go deeper with one people’s story, told as much as possible by the people themselves."
+   }
+  },
+  {
+   "slug": "truth-and-reconciliation",
+   "path": "social/informed-citizenship/truth-and-reconciliation.html",
+   "card": "assets/units/informed-citizenship/cards/truth-and-reconciliation.svg",
+   "title": "Orange Shirt Day: Truth and Reconciliation",
+   "seo_title": "Orange Shirt Day and Residential Schools Explained for Grade 5",
+   "intro": "On September 30, Canada marks the National Day for Truth and Reconciliation. Learn what residential schools were, why Phyllis Webstad’s orange shirt matters, and what an informed citizen can do.",
+   "description": "Grade 5 Social Studies, Informed Citizenship: Orange Shirt Day, what residential schools were, the Truth and Reconciliation Commission and what students can do. Written carefully, with a note for grown-ups.",
+   "teaches": "Explain what residential schools were and why Orange Shirt Day and the National Day for Truth and Reconciliation matter, and describe respectful ways to learn and take action.",
+   "learn_heading": "Telling the truth about hard history",
+   "builds": "Face hard history with empathy, then take respectful action",
+   "learn": [
+    {
+     "title": "A shirt with a story",
+     "body": "Phyllis Webstad is from the Stswecem’c Xgat’tem First Nation. When she was six, in 1973, she was sent to a residential school. Her grandmother had bought her a bright orange shirt for her first day. At school, staff took away her clothes, including the orange shirt. She never wore it again."
+    },
+    {
+     "title": "What were residential schools?",
+     "body": "For over 150 years, the government of Canada and churches ran residential schools for Indigenous children. The first church-run school opened in 1831. More than 150,000 First Nations, Métis and Inuit children were forced to go. The last one closed in 1996."
+    },
+    {
+     "title": "Why it was wrong",
+     "body": "The schools were meant to separate children from their families, languages and cultures. Children were taken far from home and forbidden to speak their own languages. Many children were hurt, and many never came home. These harms still affect families and communities today."
+    },
+    {
+     "title": "Truth and reconciliation",
+     "body": "Survivors, the people who lived through the schools, bravely told their stories. In 2008 Canada’s Prime Minister, Stephen Harper, formally apologized. The Truth and Reconciliation Commission listened to survivors, and in 2015 its report gave 94 Calls to Action. Reconciliation means rebuilding a respectful relationship after harm."
+    },
+    {
+     "title": "September 30",
+     "body": "Orange Shirt Day began in 2013, when Phyllis told her story. Every September 30, people wear orange to honour survivors and remember the children who did not come home. Since 2021 it has also been a federal holiday, the National Day for Truth and Reconciliation."
+    },
+    {
+     "title": "What can you do?",
+     "body": "You can listen to survivors’ own words, learn the true history, wear orange on September 30, learn a word in an Indigenous language, and read books by Indigenous authors. Learning the truth is the first step of reconciliation."
+    }
+   ],
+   "vocab": [
+    [
+     "Residential school",
+     "A school run by the government and churches where Indigenous children were sent far from their families."
+    ],
+    [
+     "Survivor",
+     "A person who lived through the residential school system."
+    ],
+    [
+     "Truth and Reconciliation Commission",
+     "A group that listened to survivors and wrote a report with 94 Calls to Action."
+    ],
+    [
+     "Reconciliation",
+     "Rebuilding a respectful relationship after harm.",
+     "rek-un-sil-ee-AY-shun"
+    ],
+    [
+     "Apology",
+     "Saying you are sorry for what you did wrong."
+    ],
+    [
+     "Call to Action",
+     "A step that governments and citizens are asked to take."
+    ]
+   ],
+   "video": {
+    "provider": "youtube",
+    "id": "2otE0jv09Ic",
+    "title": "Orange Shirt Day founder Phyllis Webstad answers kids’ questions",
+    "channel": "CBC Kids News",
+    "minutes": 10,
+    "notice": "Phyllis Webstad answers questions from kids. This video is about hard history. It is okay to pause or to watch with a grown-up.",
+    "watch_for": [
+     "What the orange shirt means to Phyllis",
+     "What Phyllis says kids can do"
+    ],
+    "after": {
+     "q": "Why do people wear orange on September 30?",
+     "choices": [
+      "To honour survivors and remember the children who did not come home",
+      "Because orange is a team colour",
+      "Because it is a fall colour"
+     ],
+     "answer": 0,
+     "explain": "Orange Shirt Day honours survivors and remembers the children.",
+     "feedback": [
+      "",
+      "It is not about a team. People wear orange to honour survivors and remember the children.",
+      "It is not about the season. People wear orange to honour survivors and remember the children."
+     ]
+    }
+   },
+   "quick_check": [
+    {
+     "q": "What does reconciliation mean?",
+     "choices": [
+      "Rebuilding a respectful relationship after harm",
+      "Winning an argument",
+      "Forgetting the past"
+     ],
+     "answer": 0,
+     "explain": "Reconciliation starts with the truth.",
+     "feedback": [
+      "",
+      "It is not about winning. It is about rebuilding trust.",
+      "It is the opposite. Reconciliation starts with remembering the truth."
+     ]
+    },
+    {
+     "q": "How many Calls to Action did the Truth and Reconciliation Commission give in 2015?",
+     "choices": [
+      "94",
+      "5",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "The final report in 2015 gave 94 Calls to Action.",
+     "feedback": [
+      "",
+      "There were many more than 5. The report gave 94.",
+      "There were 94 Calls to Action."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "Look closer: why one shirt matters",
+     "steps": [
+      "It was a new shirt, chosen by her grandmother for her first day.",
+      "At the school it was taken away, along with her other clothes.",
+      "For many people the shirt now stands for what children lost: their families, their languages and their sense of belonging.",
+      "That is why a plain orange shirt now stands for remembering and for “Every Child Matters.”"
+     ]
+    },
+    {
+     "title": "Look closer: listening with respect",
+     "steps": [
+      "Give survivors’ stories your full attention.",
+      "Do not ask for details a person has not chosen to share.",
+      "Say thank you for sharing.",
+      "Ask yourself what you can learn and do next."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "q": "Who ran the residential schools?",
+     "choices": [
+      "The government of Canada and churches",
+      "Indigenous communities",
+      "Only teachers from each town"
+     ],
+     "answer": 0,
+     "explain": "The schools were run by churches and funded by the federal government.",
+     "feedback": [
+      "",
+      "Indigenous families did not run the schools. Children were taken from their communities.",
+      "The schools were run by churches and the government."
+     ]
+    },
+    {
+     "q": "Roughly how many children were forced to attend?",
+     "choices": [
+      "More than 150,000",
+      "About 50",
+      "About 1,000"
+     ],
+     "answer": 0,
+     "explain": "More than 150,000 First Nations, Métis and Inuit children attended.",
+     "feedback": [
+      "",
+      "It was far more. More than 150,000 children attended.",
+      "It was far more. More than 150,000 children attended."
+     ]
+    },
+    {
+     "q": "When did the last residential school close?",
+     "choices": [
+      "1996",
+      "1850",
+      "2020"
+     ],
+     "answer": 0,
+     "explain": "The last school, Gordon’s in Saskatchewan, closed in 1996.",
+     "feedback": [
+      "",
+      "The first church-run school opened in 1831 and schools ran for over 150 years.",
+      "The last one closed in 1996."
+     ]
+    },
+    {
+     "q": "What is a good way to respond to a survivor’s story?",
+     "choices": [
+      "Listen respectfully and say thank you",
+      "Ask for every detail",
+      "Look away"
+     ],
+     "answer": 0,
+     "explain": "Respectful listening is a way to show care.",
+     "feedback": [
+      "",
+      "Survivors choose what they share. We do not ask for every detail.",
+      "Listening shows respect."
+     ]
+    },
+    {
+     "q": "What is the National Day for Truth and Reconciliation?",
+     "choices": [
+      "September 30, a day to honour survivors and learn the truth",
+      "A holiday in July",
+      "A sports day"
+     ],
+     "answer": 0,
+     "explain": "It is held on September 30 and has been a federal holiday since 2021.",
+     "feedback": [
+      "",
+      "It is on September 30.",
+      "It is a day to remember and learn."
+     ]
+    }
+   ],
+   "connections": {
+    "real_world": "Many Alberta schools hold Orange Shirt Day assemblies each September. The apology in 2008 and the 94 Calls to Action are part of why schools across Canada now teach this history.",
+    "think": "Why is it important to tell the truth about hard parts of history? What does a respectful listener do?"
+   },
+   "challenge": {
+    "title": "Take one respectful step",
+    "text": "Choose a step you can really take, with the help of a teacher or grown-up.",
+    "steps": [
+     "Listen to a survivor’s own words, in a video chosen by your teacher.",
+     "Learn one word in an Indigenous language of Alberta, such as Cree or Blackfoot, and learn how to say it respectfully.",
+     "Read a book by an Indigenous author.",
+     "Plan how your class could mark September 30. Remember: listening and learning matter more than a costume."
+    ]
+   },
+   "grownups": "This lesson covers hard history in a gentle, age-appropriate way. Please read it first. Some children have family connected to residential schools, and strong feelings are normal. Pause when needed, and let your child lead the questions. If you or someone you know needs support, the Hope for Wellness Helpline offers free counselling to Indigenous people in Canada: 1-855-242-3310, 24 hours a day, 7 days a week.",
+   "wow": [
+    {
+     "q": "How many years did residential schools run?",
+     "a": "For over 150 years. The first church-run school opened in 1831 and the last one closed in 1996."
+    },
+    {
+     "q": "When did Orange Shirt Day begin?",
+     "a": "In 2013, when Phyllis Webstad shared her story. Today it is marked on September 30."
+    },
+    {
+     "q": "How many Calls to Action are there?",
+     "a": "94. They came from the Truth and Reconciliation Commission’s report in 2015."
+    },
+    {
+     "q": "When did Canada say sorry?",
+     "a": "On June 11, 2008, Prime Minister Stephen Harper gave a formal apology on behalf of Canada."
+    }
+   ],
+   "dig_deeper": [
+    {
+     "title": "Every Child Matters",
+     "text": "The words “Every Child Matters” appear on many orange shirts. What do they mean to you?"
+    },
+    {
+     "title": "Why it is called “Truth” first",
+     "text": "The Commission’s name begins with “Truth.” Why might telling the truth have to come before reconciliation?"
+    }
+   ],
+   "activities": [
+    {
+     "type": "reference",
+     "provider": "Orange Shirt Society",
+     "title": "Phyllis’s story",
+     "url": "https://orangeshirtday.org/about/phyllis-story/",
+     "desc": "Phyllis Webstad’s own words."
+    },
+    {
+     "type": "reference",
+     "provider": "CBC Kids News",
+     "title": "Orange Shirt Day founder answers kids’ questions",
+     "url": "https://www.cbc.ca/kidsnews/post/watch-kids-asked-and-orange-shirt-day-founder-phyllis-webstad-answered",
+     "desc": "Kids ask Phyllis questions. Read or watch her answers."
+    },
+    {
+     "type": "reference",
+     "provider": "National Centre for Truth and Reconciliation",
+     "title": "Residential school history",
+     "url": "https://nctr.ca/education/residential-school-history/",
+     "desc": "A trusted source on the history, from the centre that holds survivors’ statements. Best read with a grown-up."
+    },
+    {
+     "type": "reference",
+     "provider": "The Canadian Encyclopedia",
+     "title": "Residential schools in Canada: plain language summary",
+     "url": "https://www.thecanadianencyclopedia.ca/en/article/residential-schools-in-canada-plain-language-summary",
+     "desc": "A short, clear summary. Best read with a grown-up."
+    }
+   ],
+   "big_picture": {
+    "hook": "A little girl’s new orange shirt was taken away on her first day of school. Years later, that shirt became a symbol people wear across Canada every September 30. Why?",
+    "question": "Why does Canada take a day each year to tell the truth about residential schools?",
+    "outcome": "Explain what residential schools were, why Orange Shirt Day matters, and name one respectful action you can take.",
+    "know": [
+     "Empathy means understanding how others feel.",
+     "This lesson is about hard history. It is okay to feel sad. Talk with a grown-up."
+    ],
+    "fits": "Lesson 9 of 12. You have listened for missing voices and learned about the Métis. Now face a hard part of Canada’s story with care and take action."
+   }
   },
   {
    "slug": "ways-to-help",
@@ -2912,7 +3853,7 @@
      "Empathy is understanding what someone needs.",
      "Facts must be checked before you share them."
     ],
-    "fits": "Lesson 7 of 9. You noticed, understood, and cared. Now act."
+    "fits": "Lesson 10 of 12. You noticed, understood, and cared. Now act."
    },
    "builds": "Share, give and volunteer: turning care into action",
    "dig_deeper": [
@@ -3291,7 +4232,7 @@
      "Citizens can share, donate, volunteer and speak up.",
      "A clear ask is stronger than a vague one."
     ],
-    "fits": "Lesson 8 of 9. You have seen how adults and kids take action. Next: plan your own."
+    "fits": "Lesson 11 of 12. You have seen how adults and kids take action. Next: plan your own."
    },
    "builds": "Young Canadians who spoke up, and what made it work",
    "dig_deeper": [
@@ -3666,7 +4607,7 @@
      "Each level of government has different jobs.",
      "A fact makes an argument stronger than an opinion alone."
     ],
-    "fits": "Lesson 9 of 9. Put it all together: check, understand, care, then speak up."
+    "fits": "Lesson 12 of 12. Put it all together: check, understand, care, then speak up."
    },
    "builds": "Put it together: speak up to the right person",
    "dig_deeper": [

@@ -47,5 +47,6 @@ def assemble(blocks, humanities=False):
         st = STEP_OF[k]
         if st not in seen and sid:
             seen.add(st)
-            nav.append((sid, label(st, humanities)))
+            # a lesson with a quick check but no video: the step is just "Quick check"
+            nav.append((sid, 'Quick check' if (st == 'video' and k == 'check') else label(st, humanities)))
     return ''.join(b[2] for b in ordered), nav
