@@ -10,7 +10,7 @@ DATA['proper-fractions'] = {
    ['Find what the bottom number (denominator) counts.', 'Find what the top number (numerator) counts.', 'Notice why the parts must be equal.'],
    mc('A pizza is cut into 8 equal slices and you eat 3. What fraction did you eat?', '3/8', [('8/3', 'The bottom number is the total number of equal parts: 8.'), ('3/5', '5 is the slices that are left. The bottom number counts all the slices, 8.')], 0, '3 parts out of 8 equal parts is 3/8.')),
  'true_story': story('Egypt’s unit fractions and the oldest fraction table', 'The Egyptians loved fractions with 1 on top, and they wrote down tables to find them.', [
-   ('About 1550 BCE', 'Everything is a piece of 1', 'Egyptian scribes wrote most fractions as unit fractions: ones with 1 on top, such as 1/2, 1/3 or 1/10. To write 3/4 they wrote 1/2 + 1/4. There was one exception: they also had a special sign for 2/3.', 'Egypt'),
+   ('About 1550 BCE', 'Everything is a piece of 1', 'Egyptian scribes wrote most fractions as unit fractions: ones with 1 on top, such as 1/2, 1/3 or 1/10. To write 3/4 they wrote 1/2 + 1/4. There was one exception: 2/3 was used as it was.', 'Egypt'),
    ('The table', 'A cheat sheet for sharing', 'The Rhind Papyrus starts with a long table that shows how to write 2 divided by every odd number from 3 to 101 as unit fractions. Scribes used it to share bread and beer fairly.'),
    ('Today', 'Fractions everywhere', 'Our top and bottom numbers (numerator and denominator) came later. Fractions are still how we share pizza, tell time (a quarter past) and read music (a half note).')],
    whatif=('Try it', 'Show 3/4 as 1/2 + 1/4 with two paper strips. Is there another way to write 3/4 as unit fractions?'),
@@ -65,7 +65,7 @@ DATA['improper-fractions'] = {
    ('1959', 'A tune in 5/4 time', 'Dave Brubeck’s quartet recorded “Take Five”, written by saxophonist Paul Desmond. The title tells you the secret: five quarter-note beats in every bar. That is the fraction 5/4, an improper fraction.', 'New York, USA'),
    ('Listen for it', 'Count 1-2-3-4-5', 'Most songs feel like 4/4: four beats of one quarter note each. In “Take Five”, each bar has one extra beat, so it feels like it keeps tripping forward.'),
    ('Improper? No way', 'More than a whole is just fine', '5/4 means more than one whole bar of 4/4. That is what “improper” means: the top is bigger than the bottom. It is not wrong, just bigger than 1.')],
-   sources=['Encyclopaedia Britannica: Dave Brubeck; Library of Congress: “Take Five” (National Recording Registry)']),
+   sources=['Wikipedia: Take Five (recorded July 1, 1959, CBS 30th Street Studio, New York)']),
  'wow_facts': wow(('5/4', 'is the time signature of “Take Five”. “Time signatures” look like fractions!'), ('7/4', 'The song “Money” by Pink Floyd is in 7/4 time.'), ('4/4', 'is called “common time” and is the most common time signature in popular music.')),
  'quick_check': [
    mc('Which is an improper fraction?', '9/7', [('7/9', 'The top is smaller than the bottom. That is a proper fraction.'), ('1 2/7', 'This is a mixed number, not a fraction with the top bigger than the bottom.')], 0, '9/7 is more than 1 because 9 is more than 7.'),

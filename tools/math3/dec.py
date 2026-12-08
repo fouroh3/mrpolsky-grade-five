@@ -33,7 +33,7 @@ DATA['multiply-divide-by-10'] = {
    ('Today', 'Almost everyone uses it', 'Canada went metric in the 1970s. Because it is based on 10, changing units is just moving the decimal point: 2.5 m is 250 cm, and 4 500 g is 4.5 kg.')],
    whatif=('Convert it', 'A pencil is 17.5 cm long. How many millimetres is that? Multiply by 10.'),
    sources=['Encyclopaedia Britannica: metric system; The Canadian Encyclopedia: Metric System']),
- 'wow_facts': wow(('3 countries', 'out of about 195 do not officially use the metric system: the United States, Liberia and Myanmar (Burma).'), ('1999', 'is when NASA lost a spacecraft, the Mars Climate Orbiter, partly because one team used metric units and another used imperial units.'), ('1 000 000', 'micrometres fit in a metre. Prefixes keep going all the way down, powers of 10 at a time.')),
+ 'wow_facts': wow(('1 big exception', 'Almost every country uses the metric system. The United States is the big one that mostly does not.'), ('1999', 'is when NASA lost the Mars Climate Orbiter because one piece of software used pound-force seconds and another expected newton-seconds. A units mix-up.'), ('1 000 000', 'micrometres fit in a metre. Prefixes keep going all the way down, powers of 10 at a time.')),
  'quick_check': [
    mc('What is 52.8 ÷ 10?', '5.28', [('528', 'Dividing makes numbers smaller. The decimal point moves left.'), ('0.528', 'That is a division by 100. Dividing by 10 moves the point only one place.')], 0, 'Dividing by 10 moves every digit 1 place right: 52.8 → 5.28.'),
    mc('How many millimetres are in 4.2 cm?', '42 mm', [('0.42 mm', '1 cm is 10 mm, so millimetres are smaller and there are more of them.'), ('420 mm', '4.2 × 10 = 42, not 420.')], 0, '1 cm = 10 mm, so 4.2 × 10 = 42 mm.')],
