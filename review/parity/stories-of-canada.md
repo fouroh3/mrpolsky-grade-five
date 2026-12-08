@@ -56,3 +56,6 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - Split five over-long sentences (26 to 50 words) into short ones.
 - Still not source-verified: Pig War British ship and sailor counts, "about 11 days" for the 1885 troop movement, Halifax Explosion and internment totals, Calgary regiment details (all standard figures, but not re-checked against a cited page this round).
 - Photos: four public-domain Commons images were identified (Charlottetown delegates 1864, Ross's last-spike photo, Chilkoot packers, Harry Colebourn and Winnie) but not added; saving files from the browser to the computer was blocked.
+
+## Round 7 (photos, Dec 8 2026)
+- Four public-domain Wikimedia Commons photos, linked directly with credit and licence (shared `photo` field; self-host at the GoDaddy publish): Charlottetown delegates 1864 (Roberts, LAC), the last spike 1885 (Ross, LAC), packers on the Chilkoot Pass about 1898 (Hegg, MOHAI), Harry Colebourn and Winnie 1914 (Manitoba Provincial Archives). Each URL was loaded in the browser (all returned images). Not rendered in the build container, which cannot reach Commons.
