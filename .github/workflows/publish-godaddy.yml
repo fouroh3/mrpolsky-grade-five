@@ -1,0 +1,65 @@
+# Publishes the production build to the LIVE gradefive.mrpolsky.com (GoDaddy) over FTPS.
+# Manual only. The default run is a DRY RUN that uploads nothing. A real publish needs:
+#   - the run to be started by hand with mode=publish and confirm="PUBLISH GRADE 5"
+#   - the "godaddy-production" environment's approval (set required reviewers in repo Settings > Environments)
+#   - secrets G5_FTP_HOST, G5_FTP_USER, G5_FTP_PASS (and optionally G5_FTP_DIR) in that environment
+# See PUBLISHING.md.
+name: Grade 5 - publish to GoDaddy
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run (default) uploads nothing; publish goes live'
+        type: choice
+        options: [dry-run, publish]
+        default: dry-run
+      confirm:
+        description: 'To publish, type exactly: PUBLISH GRADE 5'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: godaddy-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Production build (launch pages included)
+        run: python3 scripts/build.py --production --launch
+      - name: Self-host the Wikimedia photos
+        run: python3 tools/selfhost_photos.py
+      - name: Pre-publish checks
+        run: python3 tools/prepublish_check.py
+      - name: Stop if publish was asked for without the confirmation text
+        if: ${{ inputs.mode == 'publish' && inputs.confirm != 'PUBLISH GRADE 5' }}
+        run: |
+          echo 'To publish, type exactly: PUBLISH GRADE 5'
+          exit 1
+      - name: Dry run plan
+        if: ${{ inputs.mode != 'publish' }}
+        run: python3 scripts/publish_ftps.py
+      - name: Publish (live)
+        if: ${{ inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5' }}
+        env:
+          G5_FTP_HOST: ${{ secrets.G5_FTP_HOST }}
+          G5_FTP_USER: ${{ secrets.G5_FTP_USER }}
+          G5_FTP_PASS: ${{ secrets.G5_FTP_PASS }}
+          G5_FTP_DIR: ${{ secrets.G5_FTP_DIR }}
+        run: python3 scripts/publish_ftps.py --go
+      - name: Keep the backup of replaced files and the log
+        if: ${{ always() && inputs.mode == 'publish' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-backup-and-log
+          path: |
+            backup/
+            publish-log.json
+          if-no-files-found: ignore
+          retention-days: 90
