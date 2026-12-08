@@ -593,7 +593,7 @@ def build_subject(subj):
     body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
             f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
             f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}</div></div>{art}</header>'
-            f'{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
+            f'{ad(frm, "subject-top")}{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
 def home_data():
