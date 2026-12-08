@@ -116,3 +116,13 @@ html[data-theme=treasure] .top .btn[aria-pressed=true]{background:#f4c542;color:
 html[data-theme=treasure] .pane,html[data-theme=treasure] .panel{--paper:#f6e7bf;--soft:#ead3a0;--line:#c9a56b;--blue:#b45309;--ink:#3b2208;--muted:#6b4a1d;background:radial-gradient(ellipse at 20% 10%,#fbefcf,#eed9a6 70%,#d9bd82);border:3px solid #7c4a1d;border-radius:6px;color:#3b2208;box-shadow:inset 0 0 40px rgba(124,74,29,.35)}
 html[data-theme=treasure] .pane .btn.pri,html[data-theme=treasure] .panel .btn.pri{background:#b45309;border-color:#7c2d12;color:#fff;box-shadow:0 3px 0 #7c2d12}
 html.dark[data-theme=treasure] .pane,html.dark[data-theme=treasure] .panel{--ink:#3b2208;--muted:#6b4a1d;--paper:#f6e7bf;color:#3b2208}
+
+/* ---------- glass: mirror lab ---------- */
+html[data-theme=glass] body{background:linear-gradient(135deg,#1e1b4b,#4c1d95 60%,#831843)}
+html[data-theme=glass] .top{background:conic-gradient(from 200deg,#7c3aed,#ec4899,#f59e0b,#10b981,#2563eb,#7c3aed);border:3px solid #1e1b4b;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+html[data-theme=glass] .top h1{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+html[data-theme=glass] .top .btn{background:rgba(30,27,75,.55);color:#fff;border:2px solid rgba(255,255,255,.7)}
+html[data-theme=glass] .top .btn[aria-pressed=true]{background:#fff;color:#4c1d95}
+html[data-theme=glass] .pane,html[data-theme=glass] .panel{--paper:#fdf7ff;--soft:#f1e4fb;--line:#d8b4fe;--blue:#7c3aed;background:#fdf7ff;border:4px solid transparent;border-radius:14px;background-image:linear-gradient(#fdf7ff,#fdf7ff),conic-gradient(from 90deg,#7c3aed,#ec4899,#f59e0b,#10b981,#2563eb,#7c3aed);background-origin:border-box;background-clip:padding-box,border-box}
+html[data-theme=glass] .pane .btn.pri,html[data-theme=glass] .panel .btn.pri{background:linear-gradient(135deg,#7c3aed,#ec4899);border-color:#6d28d9;color:#fff}
+html.dark[data-theme=glass] .pane,html.dark[data-theme=glass] .panel{--paper:#2a1a45;--soft:#3b2860;--line:#6d4aa8;background-image:linear-gradient(#2a1a45,#2a1a45),conic-gradient(from 90deg,#7c3aed,#ec4899,#f59e0b,#10b981,#2563eb,#7c3aed)}
