@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Whose Land Is This? Treaty Map of Alberta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#2b1f12;--muted:#6b5a43;--line:#c9b68a;--paper:#f7eed6;--paper2:#efe2bd;--bg:#d9c9a0;--sea:#e8dcb8;--land:#f3e9c9;--edge:#7a5c2e;--ribbon:#8c2f2f;--seal:#a32b2b;--blue:#2f5d8a;--ok:#2f6b3a;--bad:#a32b2b;
+--t4:#b99a6e;--t6:#6f9a86;--t7:#d08a45;--t8:#7d8fb4;--t10:#b5748c;--me:#7a1f3d}
+html.dark{--ink:#f3e7c8;--muted:#cdbb96;--line:#5a4b2e;--paper:#2a2418;--paper2:#352c1b;--bg:#17130c;--sea:#1d1810;--land:#2a2418;--edge:#a58a58;--ribbon:#b44a4a;--seal:#c24545;--blue:#8ab4e6;--ok:#7bd48a;--bad:#ff8a80;
+--t4:#8c7350;--t6:#4d7664;--t7:#a96a30;--t8:#5b6c91;--t10:#8c566b;--me:#e58aa8;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg) repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 5px);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(#5b2a2a,#3f1c1c);color:#f8e9c4;border-radius:12px;padding:8px 12px;border-bottom:3px solid #c9a24a;position:relative}
+.top h1{font:900 clamp(18px,3.4vw,26px)/1.1 "Playfair Display",Georgia,serif;margin:0;letter-spacing:.01em}
+.top p{margin:0;font:13px "Special Elite",Georgia,serif;color:#ecd9a8;flex:1 1 220px}
+.seal{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9534f,#8e1f1f 70%);box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.15);display:grid;place-items:center;color:#f6d9d0;font:700 16px "Playfair Display",serif;flex:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--edge);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:36px;font-weight:650;font-size:13px}
+.chip[aria-pressed="true"],.chip.on{background:var(--ribbon);border-color:var(--ribbon);color:#fff}
+html.dark .chip[aria-pressed="true"],html.dark .chip.on{color:#1b1010}
+.find{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;font-weight:650}
+.find select{min-height:36px;border:1.5px solid var(--edge);border-radius:9px;background:var(--paper);padding:4px 8px;max-width:180px}
+.main{display:grid;grid-template-columns:minmax(200px,30%) 1fr;grid-template-rows:minmax(0,1fr);gap:10px;min-height:0}
+.mapbox{overflow:hidden;background:var(--sea);border:2px solid var(--edge);border-radius:14px;position:relative;padding:6px;display:grid;place-items:center;min-height:0;box-shadow:inset 0 0 30px rgba(120,90,40,.25)}
+.mapbox:before{content:"";position:absolute;inset:5px;border:1px dashed var(--line);border-radius:10px;pointer-events:none}
+svg{display:block;width:100%;height:100%;touch-action:manipulation}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.05}
+.tr{stroke:var(--edge);stroke-width:.03;cursor:pointer;opacity:.92;transition:opacity .15s,filter .15s}
+.tr:hover,.tr:focus-visible{opacity:1;filter:brightness(1.1)}
+.tr.sel{opacity:1;stroke:var(--ink);stroke-width:.07}
+.dim .tr:not(.sel){opacity:.45}
+.tlab{font:900 .42px "Playfair Display",serif;fill:#2b1f12;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,248,225,.75);stroke-width:.06}
+html.dark .tlab{fill:#fff3d0;stroke:rgba(0,0,0,.55)}
+.town{fill:#2b1f12;stroke:#fff6d8;stroke-width:.04;cursor:pointer}
+html.dark .town{fill:#fff3d0;stroke:#17130c}
+.town:hover,.town:focus-visible{fill:var(--ribbon)}
+.me{fill:var(--me);stroke:#fff;stroke-width:.04;cursor:pointer}
+.pin{pointer-events:none}
+.pin circle{fill:var(--ribbon);stroke:#fff;stroke-width:.05}
+.pulse{fill:none;stroke:var(--ribbon);stroke-width:.05;animation:pl 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.hint{position:absolute;left:10px;bottom:8px;font:12px "Special Elite",Georgia,serif;color:var(--muted);background:rgba(247,238,214,.85);padding:2px 8px;border-radius:8px}
+html.dark .hint{background:rgba(23,19,12,.8)}
+.card{background:var(--paper) repeating-linear-gradient(0deg,transparent 0 25px,rgba(122,92,46,.08) 25px 26px);border:2px solid var(--edge);border-radius:14px;padding:12px 14px 14px;position:relative;overflow:auto;min-height:0;box-shadow:0 3px 10px rgba(60,40,10,.25)}
+.card h2{font:900 clamp(19px,2.6vw,25px)/1.15 "Playfair Display",Georgia,serif;margin:0 44px 2px 0}
+.card .sub{margin:0 0 8px;font:13px "Special Elite",Georgia,serif;color:var(--muted)}
+.cseal{position:absolute;top:10px;right:12px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9534f,#8e1f1f 70%);box-shadow:0 2px 4px rgba(0,0,0,.45);display:grid;place-items:center;color:#f6d9d0;font:900 17px "Playfair Display",serif;border:2px dashed rgba(255,255,255,.35)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.box{background:rgba(255,255,255,.35);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+html.dark .box{background:rgba(255,255,255,.04)}
+.box h3{margin:0 0 3px;font:700 11px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--ribbon)}
+html.dark .box h3{color:#f0a8a0}
+.box p{margin:0;font-size:14px}
+.wide{grid-column:1/-1}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:13px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two div{border-left:4px solid var(--ribbon);padding:2px 8px;font-size:14px;background:rgba(255,255,255,.3)}
+.two div+div{border-left-color:var(--blue)}
+.two b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.near{display:flex;gap:8px;align-items:center}
+.diamond{width:12px;height:12px;background:var(--me);transform:rotate(45deg);flex:none;border:1.5px solid #fff}
+.think{font-style:italic}
+.quizrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fine{font-size:12px;color:var(--muted);line-height:1.35}
+.fine a{color:var(--blue);font-weight:650}
+.qq{font:700 18px/1.25 "Playfair Display",serif;margin:2px 0 6px}
+.res{font-weight:700;margin:4px 0}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.btn{border:1.5px solid var(--edge);background:var(--ribbon);color:#fff;border-radius:9px;padding:6px 12px;min-height:36px;font-weight:700;font-size:13px}
+html.dark .btn{color:#1b1010}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.score{font:700 13px "Special Elite",serif;color:var(--muted)}
+@media (max-width:720px){
+ .app{height:auto;min-height:100%}
+ .main{grid-template-columns:1fr;grid-template-rows:none}
+ .mapbox{height:460px}
+ .card{overflow:visible}
+ .grid,.two{grid-template-columns:1fr}
+ .find{margin-left:0;width:100%}.find select{flex:1;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="seal" aria-hidden="true">🪶</div><h1>Whose Land Is This?</h1><p>Treaty lands and Métis Settlements of Alberta. Tap the map, tap a town, or pick one from the list.</p></header>
+ <div class="bar" role="toolbar" aria-label="Map tools">
+  <button class="chip" id="bTreaty" aria-pressed="true" type="button">Treaty areas</button>
+  <button class="chip" id="bMetis" aria-pressed="true" type="button">Métis Settlements ◆</button>
+  <button class="chip" id="bQuiz" aria-pressed="false" type="button">Quiz me</button>
+  <label class="find">Find a town <select id="selTown" aria-label="Find a town"><option value="">Pick a town…</option></select></label>
+ </div>
+ <div class="main">
+  <div class="mapbox"><svg id="map" role="group" aria-label="Map of Alberta showing treaty areas and Métis Settlements"></svg><span class="hint" id="hint">Tap the map</span></div>
+  <section class="card" id="card" aria-live="polite"></section>
+ </div>
+</div>
+<script>
+/*MAPDATA*/
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+
+var K=Math.cos(55*Math.PI/180),NS='http://www.w3.org/2000/svg';
+function px(lon){return (lon+120)*K}function py(lat){return 60-lat}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function path(pts){return 'M'+pts.map(function(p){return px(p[0]).toFixed(3)+' '+py(p[1]).toFixed(3)}).join('L')+'Z'}
+function pip(lon,lat,poly){var c=false,n=poly.length;for(var i=0,j=n-1;i<n;j=i++){var a=poly[i],b=poly[j];if((a[1]>lat)!==(b[1]>lat)&&lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function km(la1,lo1,la2,lo2){var r=Math.PI/180,dl=(la2-la1)*r,dn=(lo2-lo1)*r,a=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dn/2)*Math.sin(dn/2);return 12742*Math.asin(Math.sqrt(a))}
+
+var TR={
+'4':{n:'Treaty 4',yr:1874,where:'Fort Qu’Appelle, Saskatchewan',nations:['Cree','Saulteaux','Nakota (Assiniboine)'],lang:['Cree','Saulteaux','Nakoda'],
+ story:'Treaty 4 was signed in Saskatchewan. Only a small corner of southeast Alberta, near the Cypress Hills, is inside its area.',
+ gov:'The written treaty says the chiefs gave up their rights to the land in return for reserves, payments and farming help.',
+ ind:'Elders and historians remind us that Indigenous leaders spoke of sharing the land and of a lasting relationship, not of giving it away forever.'},
+'6':{n:'Treaty 6',yr:1876,where:'Fort Carlton and Fort Pitt, Saskatchewan',nations:['Cree (Plains and Woodland)','Nakota Sioux (Stoney)','Saulteaux'],lang:['Cree (nêhiyawêsin)','Nakota','Saulteaux'],
+ story:'Disease and the loss of the bison had left many Nations hungry and sick. Cree leaders asked for help, and Treaty 6 included a “medicine chest” and aid during famine. Chief Big Bear (Mistahimaskwa) refused to sign at first because he wanted better terms.',
+ gov:'The written treaty says the Nations gave up the land. In return they received reserves, farm tools, annual payments and the medicine chest.',
+ ind:'Many Cree Elders say the chiefs agreed to share the land and to be treated as partners. They remember promises that were made out loud at the treaty talks.'},
+'7':{n:'Treaty 7',yr:1877,where:'Blackfoot Crossing on the Bow River',nations:['Siksika','Kainai (Blood)','Piikani (Peigan)','Tsuut’ina','Stoney Nakoda'],lang:['Blackfoot (Niitsi’powahsin)','Tsuut’ina','Nakoda'],
+ story:'Treaty 7 was signed on September 22, 1877, at Blackfoot Crossing. The Blackfoot leader Crowfoot (Isapo-muxika) spoke to the other chiefs before the Nations agreed. Calgary is built inside this treaty area.',
+ gov:'The written treaty says the Nations gave up their land. In return they would receive reserves, money and supplies.',
+ ind:'Elders of the Treaty 7 Nations say the chiefs agreed to share the land, not to give it up. They say the treaty was a promise between nations.'},
+'8':{n:'Treaty 8',yr:1899,where:'Lesser Slave Lake, Alberta',nations:['Cree','Dene Suline','Dene Tha’','Dane-zaa (Beaver)'],lang:['Cree','Dene languages','Dane-zaa'],
+ story:'In 1898 the Klondike Gold Rush sent thousands of travellers through the north. Canada wanted safe travel and a treaty, so a treaty party travelled north in 1899. It is the biggest treaty area in Alberta. A scrip commission travelled with it to offer Métis families money or land.',
+ gov:'The written treaty says the Nations gave up the land. In return they would receive reserves, payments, and the right to keep hunting and fishing.',
+ ind:'Many northern Elders say their leaders were promised that their way of life would not change and they could keep hunting and fishing as always.'},
+'10':{n:'Treaty 10',yr:1906,where:'Isle à la Crosse and Canoe Lake, Saskatchewan',nations:['Cree','Dene'],lang:['Cree','Dene'],
+ story:'Treaty 10 was signed in Saskatchewan. Only a small piece of northeast Alberta, near Cold Lake and Bonnyville, is in this treaty area on this map.',
+ gov:'The written treaty follows the pattern of the other numbered treaties: reserves and payments in return for the land.',
+ ind:'Indigenous leaders have always said treaties are about sharing and about respect between peoples.'}
+};
+var LBL={'4':[-110.55,49.6],'6':[-113.3,53.6],'7':[-112.3,50.75],'8':[-115.6,57.6],'10':[-110.75,55.0]};
+var TOWNS=[['Calgary',51.05,-114.07],['Edmonton',53.55,-113.49],['Lethbridge',49.69,-112.84],['Banff',51.18,-115.57],['Canmore',51.09,-115.36],['Okotoks',50.73,-113.98],['Fort Macleod',49.72,-113.4],['Cardston',49.2,-113.3],['Taber',49.79,-112.15],['Brooks',50.56,-111.9],['Drumheller',51.46,-112.71],['Camrose',53.02,-112.83],['Wetaskiwin',52.97,-113.37],['Edson',53.58,-116.44],['Whitecourt',54.14,-115.68],['Athabasca',54.72,-113.29],['Lac La Biche',54.77,-111.97],['Cold Lake',54.46,-110.18],['Slave Lake',55.28,-114.77],['Grande Prairie',55.17,-118.8],['Peace River',56.23,-117.29],['Fort McMurray',56.73,-111.38],['High Level',58.52,-117.14],['Fort Chipewyan',58.72,-111.15]];
+TOWNS.sort(function(a,b){return a[0]<b[0]?-1:1});
+var METIS=[['Paddle Prairie',57.87,-117.37],['Peavine',55.85,-116.29],['Gift Lake',55.85,-115.6],['East Prairie',55.17,-116.13],['Buffalo Lake',54.51,-112.45],['Kikino',54.43,-112.03],['Fishing Lake',53.97,-110.23],['Elizabeth',54.13,-110.16]];
+function treatyAt(lon,lat){var order=['8','7','6','4','10'];for(var i=0;i<order.length;i++){if(pip(lon,lat,MAP.treaties[order[i]]))return order[i]}return null}
+
+var svg=document.getElementById('map'),W=6.1,H=11.5;
+svg.setAttribute('viewBox','-0.2 -0.2 '+W+' '+H);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+el('path',{d:path(MAP.outline),'class':'land'},svg);
+var gT=el('g',{},svg),gL=el('g',{},svg),gM=el('g',{},svg),gTown=el('g',{},svg),gPin=el('g',{'class':'pin'},svg);
+var col={'4':'--t4','6':'--t6','7':'--t7','8':'--t8','10':'--t10'},pol={};
+Object.keys(MAP.treaties).forEach(function(k){
+ var p=el('path',{d:path(MAP.treaties[k]),'class':'tr',tabindex:'0',role:'button','aria-label':TR[k].n+' area. Press to learn more.'},gT);
+ p.style.fill='var('+col[k]+')';pol[k]=p;
+ p.addEventListener('click',function(ev){ev.stopPropagation();pick(coord(ev),null)});
+ p.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();var c=MAP.treaties[k].reduce(function(a,q){return[a[0]+q[0],a[1]+q[1]]},[0,0]);var b=LBL[k];pickTreaty(k,b)}});
+ var l=el('text',{x:px(LBL[k][0]),y:py(LBL[k][1]),'class':'tlab'},gL);l.textContent=k==='4'||k==='10'?k:'Treaty '+k;if(k==='4'||k==='10')l.setAttribute('font-size','.34')
+});
+var townEl={};
+TOWNS.forEach(function(t){var c=el('circle',{cx:px(t[2]),cy:py(t[1]),r:.11,'class':'town',tabindex:'0',role:'button','aria-label':t[0]},gTown);townEl[t[0]]=c;
+ c.addEventListener('click',function(ev){ev.stopPropagation();pick([t[2],t[1]],t[0])});
+ c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick([t[2],t[1]],t[0])}});
+ var tt=el('title',{},c);tt.textContent=t[0]});
+METIS.forEach(function(m){var d=el('rect',{x:px(m[2])-.13,y:py(m[1])-.13,width:.26,height:.26,'class':'me',transform:'rotate(45 '+px(m[2])+' '+py(m[1])+')',tabindex:'0',role:'button','aria-label':m[0]+' Métis Settlement'},gM);
+ d.addEventListener('click',function(ev){ev.stopPropagation();showMetis(m)});
+ d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showMetis(m)}});
+ var tt=el('title',{},d);tt.textContent=m[0]+' Métis Settlement'});
+function coord(ev){var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());return [q.x/K-120,60-q.y]}
+svg.addEventListener('click',function(ev){pick(coord(ev),null)});
+
+var card=document.getElementById('card'),hint=document.getElementById('hint'),selTown=document.getElementById('selTown');
+TOWNS.forEach(function(t){var o=document.createElement('option');o.value=t[0];o.textContent=t[0];selTown.appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pills(a){return '<div class="pills">'+a.map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join('')+'</div>'}
+var DISC='<p class="fine"><b>Please remember:</b> this is a simplified classroom map, not an official or legal map. Treaty areas are drawn as lines, but Indigenous Nations have homelands that overlap and cannot be shown as neat borders. Many Nations are not named here. To explore the traditional territories of Indigenous peoples around the world, visit <a href="https://native-land.ca" target="_blank" rel="noopener">Native Land Digital (native-land.ca)</a>, a map made by an Indigenous-led organization.</p><p class="fine">Treaty areas and Métis Settlement locations: Government of Alberta open data, simplified. Contains information licensed under the Open Government Licence – Alberta. Alberta outline: Natural Earth (public domain).</p>';
+var state={treaty:true,metis:true,quiz:false,q:null,score:0,asked:0,sel:null};
+
+function setPin(lon,lat){gPin.innerHTML='';if(lon==null)return;var x=px(lon),y=py(lat);el('circle',{cx:x,cy:y,r:.15,'class':'pulse'},gPin);el('circle',{cx:x,cy:y,r:.12},gPin)}
+function markSel(k){Object.keys(pol).forEach(function(j){pol[j].classList.toggle('sel',j===k)});gT.parentNode.classList.toggle('dim',!!k)}
+function nearest(lon,lat){var b=null;METIS.forEach(function(m){var d=km(lat,lon,m[1],m[2]);if(!b||d<b.d)b={m:m,d:d}});return b}
+function pick(c,townName){
+ var lon=c[0],lat=c[1];
+ if(lon<-120||lon>-110||lat<48.9||lat>60.1||!pip(lon,lat,MAP.outline)){return}
+ if(state.quiz){return quizTap(lon,lat)}
+ var k=treatyAt(lon,lat);state.sel=k;setPin(lon,lat);markSel(k);hint.textContent=townName||'Your spot';
+ if(townName)selTown.value=townName;else selTown.value='';
+ showTreaty(k,townName,lon,lat);
+}
+function pickTreaty(k,b){if(state.quiz){return quizTap(b[0],b[1])}state.sel=k;setPin(b[0],b[1]);markSel(k);selTown.value='';showTreaty(k,null,b[0],b[1])}
+function showTreaty(k,town,lon,lat){
+ if(!k){card.innerHTML='<h2>Edge of the map</h2><p>Try tapping closer to the middle of Alberta.</p>';return}
+ var t=TR[k],n=nearest(lon,lat),near=Math.round(n.d/10)*10;
+ var head=town?town+' is in '+t.n+' land':'You are in '+t.n+' land';
+ card.innerHTML='<div class="cseal" aria-hidden="true">'+k+'</div><h2>'+esc(head)+'</h2><p class="sub">'+esc(t.n)+' · signed in '+t.yr+' at '+esc(t.where)+'</p>'+
+ '<div class="grid"><div class="box"><h3>Nations in this treaty</h3>'+pills(t.nations)+'</div><div class="box"><h3>Languages</h3>'+pills(t.lang)+'</div>'+
+ '<div class="box wide"><h3>The story</h3><p>'+esc(t.story)+'</p></div>'+
+ '<div class="box wide"><h3>Two ways of remembering</h3><div class="two"><div><b>The written treaty</b>'+esc(t.gov)+'</div><div><b>Indigenous oral history</b>'+esc(t.ind)+'</div></div></div>'+
+ '<div class="box wide near"><span class="diamond" aria-hidden="true"></span><p><b>Closest Métis Settlement:</b> '+esc(n.m[0])+', about '+(near<10?'10':near)+' km away. Only Alberta has Métis Settlements.</p></div>'+
+ '<div class="box wide"><h3>Think about it</h3><p class="think">Indigenous peoples lived on this land for thousands of years before any treaty. Why is it important to know whose land you live and learn on?</p></div></div>'+DISC;
+}
+function showMetis(m){
+ state.sel=null;markSel(null);setPin(m[2],m[1]);selTown.value='';hint.textContent=m[0];
+ var k=treatyAt(m[2],m[1]);
+ card.innerHTML='<div class="cseal" style="background:radial-gradient(circle at 35% 30%,#c45a82,#7a1f3d 70%)" aria-hidden="true">◆</div><h2>'+esc(m[0])+' Métis Settlement</h2><p class="sub">One of Alberta’s eight Métis Settlements</p>'+
+ '<div class="grid"><div class="box wide"><h3>Only in Alberta</h3><p>Alberta is the only province with a recognized Métis land base: eight Métis Settlements in the north and centre of the province. Together they cover about 1.25 million acres. Métis people also live in cities and towns all across Canada.</p></div>'+
+ '<div class="box"><h3>Language</h3>'+pills(['Michif','English','French'])+'</div><div class="box"><h3>Where is it?</h3><p>It sits inside the area of '+esc(k?TR[k].n:'the map')+'. The Métis Settlements have their own land and local government.</p></div>'+
+ '<div class="box wide"><h3>Think about it</h3><p class="think">The Métis have their own flag, language and land. Why do these things matter to a people?</p></div></div>'+DISC;
+}
+function intro(){
+ card.innerHTML='<div class="cseal" aria-hidden="true">?</div><h2>Start here</h2><p class="sub">Whose land do you live and learn on?</p>'+
+ '<div class="grid"><div class="box wide"><h3>Before the treaties</h3><p>First Nations, Inuit and Métis peoples have lived in what is now Alberta for thousands of years. In the 1870s and 1890s, the Government of Canada made numbered treaties with many First Nations on the prairies and in the north. Newcomers could then settle, farm and build railways. Treaties are still promises that matter today.</p></div>'+
+ '<div class="box"><h3>Try this</h3><p>Tap a town, or tap anywhere on the map to see which treaty area it is in.</p></div><div class="box"><h3>Look for</h3><p>The pink diamonds ◆ are Alberta’s eight Métis Settlements. Tap one.</p></div></div>'+DISC;
+}
+selTown.addEventListener('change',function(){var t=TOWNS.filter(function(x){return x[0]===selTown.value})[0];if(t){if(state.quiz)setQuiz(false);pick([t[2],t[1]],t[0])}});
+
+function layer(){gT.style.display=state.treaty?'':'none';gL.style.display=(state.treaty&&!state.quiz)?'':'none';gM.style.display=state.metis?'':'none'}
+var bT=document.getElementById('bTreaty'),bM=document.getElementById('bMetis'),bQ=document.getElementById('bQuiz');
+bT.addEventListener('click',function(){state.treaty=!state.treaty;bT.setAttribute('aria-pressed',state.treaty);layer()});
+bM.addEventListener('click',function(){state.metis=!state.metis;bM.setAttribute('aria-pressed',state.metis);layer()});
+
+// Quiz: "Tap the area where ... is"
+var QT=[['Calgary','7'],['Edmonton','6'],['Grande Prairie','8'],['Lethbridge','7'],['Camrose','6'],['Fort McMurray','8'],['Banff','7'],['Peace River','8'],['Cold Lake','6'],['Cardston','7']];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var deck=[];
+function setQuiz(on){state.quiz=on;bQ.setAttribute('aria-pressed',on);bQ.textContent=on?'Stop quiz':'Quiz me';selTown.value='';
+ if(on){state.score=0;state.asked=0;deck=shuffle(QT).slice(0,6);state.treaty=true;bT.setAttribute('aria-pressed',true);layer();setPin();markSel(null);nextQ()}else{layer();setPin();markSel(null);intro();hint.textContent='Tap the map'}}
+function nextQ(){
+ if(!deck.length){var s=state.score,m=s>=5?'Map master! You really know Alberta’s treaty areas.':s>=3?'Nice work. Try again to find the ones you missed.':'Good try. Explore the map, then quiz again.';
+  card.innerHTML='<div class="cseal" aria-hidden="true">★</div><h2>Quiz finished</h2><p class="res ok">You got '+s+' out of '+state.asked+'.</p><p>'+m+'</p><p><button class="btn" id="again" type="button">Quiz again</button> <button class="btn ghost" id="stop" type="button">Back to exploring</button></p>'+DISC;
+  document.getElementById('again').onclick=function(){setQuiz(true)};document.getElementById('stop').onclick=function(){setQuiz(false)};return}
+ state.q=deck.shift();var t=TOWNS.filter(function(x){return x[0]===state.q[0]})[0];setPin(t[2],t[1]);hint.textContent=state.q[0];
+ card.innerHTML='<div class="cseal" aria-hidden="true">'+(state.asked+1)+'</div><h2>Quiz: which treaty area?</h2><p class="sub">Question '+(state.asked+1)+' of 6</p><p class="qq">'+esc(state.q[0])+' is marked on the map. Tap the treaty area it is inside.</p><p class="score">Score: '+state.score+'</p><p class="fine">Keyboard: press a treaty area and press Enter.</p>';state.wait=false}
+function quizTap(lon,lat){
+ if(state.wait)return;var k=treatyAt(lon,lat);if(!k)return;state.wait=true;var ok=k===state.q[1];gL.style.display='';state.asked++;if(ok)state.score++;
+ markSel(state.q[1]);
+ card.innerHTML='<div class="cseal" aria-hidden="true">'+(ok?'✓':'✗')+'</div><h2>'+(ok?'Yes!':'Not quite.')+'</h2><p class="res '+(ok?'ok':'bad')+'">'+esc(state.q[0])+' is in '+TR[state.q[1]].n+' land.'+(ok?'':' You tapped '+TR[k].n+'.')+'</p><p>'+esc(TR[state.q[1]].story.split('. ')[0])+'.</p><p class="score">Score: '+state.score+' out of '+state.asked+'</p><p><button class="btn" id="nx" type="button">'+(deck.length?'Next question':'See my score')+'</button></p>';
+ document.getElementById('nx').onclick=function(){markSel(null);layer();nextQ()};document.getElementById('nx').focus()}
+bQ.addEventListener('click',function(){setQuiz(!state.quiz)});
+
+var qs=location.search;intro();
+var m=qs.match(/[?&]focus=(\d+)/);if(m&&TR[m[1]]){var b=LBL[m[1]];var tt={'6':['Edmonton'],'7':['Calgary'],'8':['Grande Prairie']}[m[1]];if(tt){var T=TOWNS.filter(function(x){return x[0]===tt[0]})[0];pick([T[2],T[1]],T[0])}else pickTreaty(m[1],b)}
+var mm=qs.match(/[?&]metis=([^&]+)/);if(mm){var nm=decodeURIComponent(mm[1]);METIS.forEach(function(x){if(x[0]===nm)showMetis(x)})}
+})();
+</script>
+</body>
+</html>
