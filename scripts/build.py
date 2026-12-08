@@ -352,12 +352,35 @@ def region_lab(frm, l):
     return (f'<section id="lab" class="topic-section"><div class="section-kicker">Try it</div><h2>{e(x["heading"])}</h2>'
             f'<p>{e(x["lead"])}</p>{unit_pages.explore_block(sys.modules[__name__], frm, x)}</section>')
 
+def region_look_closer(l):
+    """'Look closer' mystery (clue by clue) and 'Spot the mistake' for a region lesson."""
+    import unit_pages
+    out = ''
+    if l.get('examples'):
+        out += ('<section id="examples" class="topic-section example-section"><div class="section-kicker">Think like a detective</div><h2>Look closer</h2>'
+                f'<p>Reveal one clue at a time. Guess what comes next before you tap.</p>{unit_pages.worked(l["examples"], e, True)}</section>')
+    if l.get('misconception'):
+        m = l['misconception']
+        out += (f'<aside class="misconception"><div class="section-kicker">Spot the mistake</div><h2>{e(m["claim"])}</h2>'
+                f'<details><summary>Why doesn’t that work?</summary><p>{e(m["why"])}</p></details></aside>')
+    return out
+
+def region_write(unit, l):
+    wp = l.get('write_prompt')
+    if not wp:
+        return ''
+    wid = f'{unit["id"]}-{l["slug"]}-write'
+    return (f'<section id="write" class="topic-section"><div class="section-kicker">In your own words</div><h2>{e(wp["q"])}</h2>'
+            f'<div class="write-q"><textarea id="{wid}" class="write-box" data-save="answer:{wid}" rows="4" placeholder="Type your answer in full sentences…" aria-label="{e(wp["q"])}"></textarea>'
+            '<span class="write-saved" aria-live="polite"></span>'
+            f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>')
+
 def build_region_lesson(unit, i, l):
     subj = subject_of(unit['subject'])
     frm = l['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['nav_title'], l['path'])]
-    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map'), ('practice', 'Practice'), ('connections', 'Connections')] \
+    secs = [('learn', 'Learn It')] + ([('check', 'Quick check')] if l.get('quick_check') else []) + [('video', 'Video')] + ([('stories', 'True stories')] if l.get('stories') else []) + ([('meet', 'Meet the people')] if l.get('meet') else []) + ([('explore', 'Explore')] if l.get('place') else []) + ([('lab', 'Try it')] if l.get('lab') else []) + [('map', 'Map')] + ([('examples', 'Look closer')] if l.get('examples') else []) + [('practice', 'Practice'), ('connections', 'Connections')] + ([('write', 'In your words')] if l.get('write_prompt') else []) \
         + ([('challenge', 'Go further')] if l.get('challenge') else []) + [('activities', 'Activities & extra help')]
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in l['facts'])
     import region_visuals
@@ -378,15 +401,17 @@ def build_region_lesson(unit, i, l):
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.big_picture(l, secs, aside=glance)}'
             f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
             f'<div class="idea-list">{ideas}</div>{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'
-            f'{extras.quick_check(l)}{video_section(l["video"])}{extras.meet(l)}'
+            f'{extras.quick_check(l)}{video_section(l["video"])}{extras.stories(l)}{extras.meet(l)}'
             f'{ad(frm, "early")}'
             f'{region_visit(frm, l)}{region_lab(frm, l)}'
             f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'
             f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'
+            + region_look_closer(l)
             + quiz_section(l['check'], 'practice', 'Your turn', 'Check what you know', 'Choose an answer. You will see why it is right or what to rethink.')
             + f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
             f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
             f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'
+            + region_write(unit, l) +
             f'{extras.challenge(l)}{ad(frm, "reading-break")}'
             f'{activities_section(frm, l["activities"])}{extras.grownups(l)}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'

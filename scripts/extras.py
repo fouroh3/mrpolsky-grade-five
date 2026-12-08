@@ -205,3 +205,21 @@ def unit_big_picture(unit, link_to, journey=True):
     if steps:
         out += f'<h3 class="bp-journey-h">Your journey</h3><ol class="bp-journey">{steps}</ol>'
     return out + '</section>'
+
+
+def stories(l):
+    """True stories for the lesson. l['stories'] = {heading?, lead?, items:[{big, big_label, kicker, title, text, ask?, source?:{name,url}}]}.
+    Open, unboxed editorial rows: a big number or fact on one side, the story on the other. Every fact must have a source."""
+    st = l.get('stories')
+    if not st:
+        return ''
+    rows = ''
+    for n, it in enumerate(st['items'], 1):
+        src = it.get('source')
+        cite = (f'<p class="story-source">Source: <a href="{e(src["url"])}" target="_blank" rel="noopener">{e(src["name"])} ↗</a></p>' if src else '')
+        ask = f'<p class="story-ask"><b>Think about it:</b> {e(it["ask"])}</p>' if it.get('ask') else ''
+        rows += (f'<article class="story-item"><div class="story-fact" aria-hidden="false"><strong>{e(it["big"])}</strong><span>{e(it["big_label"])}</span></div>'
+                 f'<div class="story-body"><p class="story-kicker">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{ask}{cite}</div></article>')
+    return ('<section id="stories" class="topic-section stories-section"><div class="section-kicker">True stories</div>'
+            f'<h2>{e(st.get("heading", "Stories you will want to tell someone"))}</h2>'
+            + (f'<p>{e(st["lead"])}</p>' if st.get('lead') else '') + f'<div class="story-list">{rows}</div></section>')

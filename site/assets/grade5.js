@@ -397,7 +397,7 @@ if (hasAudio) {
     $$('.idea', sec).forEach(idea => { const t = $('h3', idea); (t || idea).append(readBtn('', () => [idea], 'read-btn-mini')); $('h3 .read-btn', idea)?.setAttribute('aria-label', 'Listen to “' + (t?.firstChild?.textContent || 'this idea') + '”'); });
   });
   // Callouts, misconceptions, region snapshots, challenges, video jobs
-  $$('.context-callout, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
+  $$('.context-callout, .story-item, .misconception, .chapter-recap, .rx-card, .video-notice, .watch-for, .go-further, .challenge-section, .hub-goals > div').forEach(el => {
     el.classList.add('has-read'); el.prepend(readBtn('', () => [el], 'read-btn-mini read-btn-corner'));
   });
   // Quizzes: read the question and the choices

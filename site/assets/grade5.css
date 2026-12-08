@@ -1010,3 +1010,15 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 }
 .hr-map .region-map{margin:0}
 @media(min-width:1151px){.home-landing .unit-card-grid:not([data-n]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* True stories (regions lessons): open editorial rows, a big fact beside each story */
+.stories-section .story-list{display:grid;gap:var(--sp-6);margin-top:var(--sp-5)}
+.story-item{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,.7fr);column-gap:var(--sp-6);align-items:start;padding-top:var(--sp-5);border-top:2px solid var(--unit-accent,#2563c5)}
+.story-fact strong{display:block;font:800 clamp(2.2rem,4.6vw,3.6rem)/1 Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:var(--unit-accent,#2563c5)}
+.story-fact span{display:block;margin-top:.4rem;font-weight:700;color:var(--g5-muted);line-height:1.35}
+.story-kicker{margin:0 0 .2rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g5-muted)}
+.story-body h3{margin:0 0 .5rem;font:800 1.5rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+.story-body p{line-height:1.65;max-width:68ch}
+.story-ask{padding-left:.9rem;border-left:4px solid var(--unit-accent,#2563c5)}
+.story-source{font-size:.82rem;color:var(--g5-muted)}
+@media(max-width:760px){.story-item{grid-template-columns:1fr;row-gap:var(--sp-2)}}
