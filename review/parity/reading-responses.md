@@ -4,7 +4,7 @@ Source: `languagearts.html` on gradefive.mrpolsky.com and the class poster `/ewE
 
 | # | Old item | Where it lives now |
 |---|---|---|
-| 1 | "The 6 Reading Responses" poster (Feeling, Prediction, Question, Connection, Story Painter, Summary) | Hub activities (photo kept at old URL) + lessons 1 to 3 (one response each, with the poster's wording) + Response Journal tabs |
+| 1 | "The 6 Reading Responses" poster (Feeling, Prediction, Question, Connection, Story Painter, Summary) | Hub and lesson 1 activities: redrawn as a clean picture in the repo (assets/units/reading-responses/six-responses.svg). The original photo of the classroom board (live on the old site, IMG_1925.jpg) is not reused, so nothing depends on it at launch + lessons 1 to 3 (one response each, with the poster's wording) + Response Journal tabs |
 | 2 | Novel-study description (journaling in Reading Response Journals) | Hub intro and challenge |
 | 3 | Book club description ("we are all members of a book club") | Lesson 4 |
 | 4 | Text to Self / Text to World / Text to Text (ReadWriteThink PDFs) | Lesson 2 activities at the new ReadWriteThink addresses (all three PDFs checked, 200 OK) + lesson 2 Learn It |
