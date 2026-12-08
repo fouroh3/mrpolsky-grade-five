@@ -1252,3 +1252,17 @@ a.home-subject-pic:hover .hs-pics img{transform:scale(1.05)}
 .home-quick a{padding:.4rem .85rem;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:650;font-size:.92rem}
 .home-quick a:hover{background:#fff;color:#102640}
 .home-audience .audience-row{margin:1rem 0 0}
+
+/* Math Glossary */
+.gloss-search{display:block;margin:14px 0 8px;max-width:560px}.gloss-search input{width:100%;font:600 18px/1.2 inherit;padding:14px 18px;border-radius:999px;border:2px solid var(--line,#d6e0f0);background:var(--paper,#fff);color:inherit}
+.gloss-search input:focus{outline:none;border-color:#1464ed;box-shadow:0 0 0 4px rgba(20,100,237,.18)}
+.gloss-jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.gloss-jump a{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);font-weight:800;text-decoration:none;color:inherit}
+.gloss-group{margin:26px 0}.gloss-group h2{font-size:34px;color:#1464ed;border-bottom:3px solid #1464ed;display:inline-block;padding-right:18px;margin:0 0 12px}
+.gloss-group dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0}
+.gloss-card{background:var(--paper,#fff);border:1px solid var(--line,#d6e0f0);border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(16,35,69,.06)}
+.gloss-card dt{font:800 20px/1.2 Manrope,sans-serif;margin:0 0 6px}.gloss-card dd{margin:0}.gloss-card p{margin:0 0 8px}
+.gloss-ex{background:rgba(20,100,237,.08);border-radius:10px;padding:8px 12px}.gloss-more{font-weight:700}
+.gloss-pdfs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.gloss-pdfs a{display:flex;flex-direction:column;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line,#d6e0f0);text-decoration:none;background:var(--paper,#fff)}.gloss-pdfs span{opacity:.75;font-size:14px}
+.gloss-card[hidden],.gloss-group[hidden]{display:none}
+.gloss-search input{color:#102345;background:#fff}.gloss-search>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.dark .gloss-search input{color:#edf4ff;background:#13243e}

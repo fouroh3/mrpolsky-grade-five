@@ -618,6 +618,40 @@ def build_grownups():
             f'<p>Questions or ideas? <a href="mailto:{e(SITE["contact"])}">Email Mr. Polsky</a>.</p></section></div>')
     page(frm, 'For parents and teachers', 'How parents and teachers can use the free Grade 5 lessons, plus what every unit covers and how to help at home or in class.', body, active='home', crumbs=[('Parents and teachers', frm)], publish=True)
 
+def build_math_glossary():
+    """Math Glossary: searchable kid-friendly definitions (content/math-glossary.json) plus the old dictionary PDFs."""
+    gp = ROOT / 'content/math-glossary.json'
+    if not gp.exists():
+        return
+    G = json.loads(gp.read_text())
+    frm = 'math/glossary.html'
+    L = lambda p: link(frm, p)
+    letters = sorted({t['term'][0].upper() for t in G['terms']})
+    jump = ''.join(f'<a href="#g-{c}">{c}</a>' for c in letters)
+    groups = ''
+    for c in letters:
+        cards = ''
+        for t in G['terms']:
+            if t['term'][0].upper() != c:
+                continue
+            more = f'<a class="gloss-more" href="{e(L(t["lesson"]))}">See the lesson <span aria-hidden="true">→</span></a>' if t.get('lesson') else ''
+            cards += (f'<div class="gloss-card" data-term="{e(t["term"].lower())} {e(t["meaning"].lower())}"><dt>{e(t["term"])}</dt>'
+                      f'<dd><p>{e(t["meaning"])}</p><p class="gloss-ex"><b>Example:</b> {e(t["example"])}</p>{more}</dd></div>')
+        groups += f'<section class="gloss-group" id="g-{c}" data-letter="{c}"><h2>{c}</h2><dl>{cards}</dl></section>'
+    pdfs = ''.join(f'<li><a href="{e(p["url"])}" target="_blank" rel="noopener"><strong>{e(p["title"])}</strong><span>{e(p["range"])}</span></a></li>' for p in G['pdfs'])
+    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("math.html")}">Math</a><span>›</span><span aria-current="page">Math Glossary</span></nav>'
+            f'<p class="eyebrow">Grade 5 Math</p><h1>Math Glossary</h1><p>{len(G["terms"])} math words explained in plain language, each with an example. Type a word to find it, or tap a letter.</p>'
+            '<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="Search: fraction, angle, remainder ..." autocomplete="off"></label>'
+            f'<p class="gloss-jump" aria-label="Jump to a letter">{jump}</p></header>'
+            f'<p id="gloss-none" class="muted" hidden>No match yet. Try a shorter word, or check the dictionary PDFs at the bottom of this page.</p>'
+            f'<div id="gloss-list">{groups}</div>'
+            f'<section class="topic-section"><div class="section-kicker">Want even more words?</div><h2>Mr. Polsky\u2019s Math Dictionary (PDF)</h2>'
+            f'<p>The original printable dictionary has pictures and extra words. Open the part you need.</p><ul class="gloss-pdfs">{pdfs}</ul></section></div>'
+            '<script>(function(){var q=document.getElementById("gloss-q"),n=document.getElementById("gloss-none");if(!q)return;'
+            'q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll(".gloss-group").forEach(function(g){var s=0;'
+            'g.querySelectorAll(".gloss-card").forEach(function(c){var m=!v||c.dataset.term.indexOf(v)>-1;c.hidden=!m;if(m)s++});g.hidden=!s;if(s)any=true});n.hidden=any})})();</script>')
+    page(frm, 'Math Glossary', 'Grade 5 math words in plain language with examples: place value, fractions, decimals, geometry, measurement and probability. Search any word.', body, active='math', crumbs=[('Math', 'math.html'), ('Math Glossary', frm)], publish=True)
+
 # ---------------------------------------------------------------- run
 
 def build_404():
@@ -680,6 +714,7 @@ def main():
     build_home()
     build_student_start()
     build_grownups()
+    build_math_glossary()
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']
