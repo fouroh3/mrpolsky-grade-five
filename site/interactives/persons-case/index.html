@@ -8,92 +8,112 @@ html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d1
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+
+html.dark{--sk1:#14233f;--sk2:#2a3f66;--hill:#39507a;--bld:#c9d6ea;--bld2:#8da3c6}
+:root{--sk1:#bfdcf5;--sk2:#fdf1d6;--hill:#d8c79a;--bld:#f7f1e4;--bld2:#b8a67a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{display:grid;gap:8px;padding:8px;max-width:1100px;margin:0 auto}
 h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
 .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
 .hint{color:var(--muted);font-size:13px;margin:0}
-.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
-#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
-.prov.off{fill:var(--off);stroke-dasharray:4 3}
-.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
-.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
-.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
-.panel p{margin:0 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
 .btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.note{font-size:12.5px;color:var(--muted)}
-.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
-@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
-
-.app{grid-template-rows:auto auto minmax(0,1fr)}
 .tabs{display:flex;gap:6px}.tabs .btn{flex:1}
-.pane{min-height:0;overflow-y:auto}
-.yr{font:800 32px/1 Manrope,sans-serif;color:var(--blue)}
-.grp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;margin:5px 0;background:var(--paper);border:1.5px solid var(--line)}
-.grp .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
-.grp.yes{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--paper))}
-.grp .s{font-weight:800;font-size:13px}.grp small{display:block;color:var(--muted);font-size:12px}
-.steps{display:flex;gap:4px;margin:4px 0}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
+.stage{position:relative;height:clamp(170px,38vh,270px);border-radius:14px;overflow:hidden;background:var(--sk1)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.stage .yr{position:absolute;left:12px;top:8px;font:800 clamp(26px,5vw,38px)/1 Manrope,sans-serif;color:var(--ink);text-shadow:0 1px 0 var(--paper)}
+.stage .tip{position:absolute;right:10px;bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.steps{display:flex;gap:4px}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
 .steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
-.big{font:800 20px/1.2 Manrope,sans-serif}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.panel p{margin:0 0 6px}.big{font:800 20px/1.2 Manrope,sans-serif;margin:0 0 4px}
+.nav{display:flex;gap:8px;margin-top:6px}.nav .btn{flex:1}
 .verdict{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;color:#fff}
 .ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
 .ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
-.five{display:flex;gap:4px;margin:6px 0}.five span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.note{font-size:12.5px;color:var(--muted)}
+.yrbig{font:800 30px/1 Manrope,sans-serif;color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tok{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.stamp{transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.tok,.stamp{transition:none;animation:none}}
+.rowbtn{cursor:pointer}.rowbtn:focus-visible rect.hit{stroke:var(--blue);stroke-width:3}
 </style></head><body><div class="app">
-<div class="top"><h1>Who counted as a person?</h1></div>
-<div class="tabs" role="tablist"><button class="btn" role="tab" id="t-case" aria-pressed="true">The Persons Case</button><button class="btn" role="tab" id="t-vote" aria-pressed="false">Who could vote?</button></div>
-<div class="pane panel" id="pane"></div></div>
+<div class="top"><h1>Who counted as a person?</h1><p class="hint">Follow the case, then see who could vote.</p></div>
+<div class="tabs" role="group" aria-label="Choose a view"><button class="btn" id="t-case" aria-pressed="true">The Persons Case</button><button class="btn" id="t-vote" aria-pressed="false">Who could vote?</button></div>
+<div class="stage" id="stage"></div>
+<div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
+<div class="panel" id="pane"></div></div>
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
 syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
-var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
-function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
-window.G5={
- px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
- $:function(i){return document.getElementById(i)},
- NS:'http://www.w3.org/2000/svg',
- drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
-  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
-  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
- el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
-};
 })();
 </script>
 <script>
-(function(){var $=G5.$;
+(function(){var $=function(i){return document.getElementById(i)};
 var STEPS=[
-{y:'1916',h:'A judge is told she is not “a person”',b:'Emily Murphy became a judge (a magistrate) in Edmonton, the first woman in the British Empire. Lawyers kept saying her court was not legal, because under old law women were not “persons”.'},
-{y:'1927',h:'Five Alberta women ask the question',b:'Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby asked the Supreme Court of Canada: does “persons” in the law include women? This is the question that mattered: could a woman be named to the Senate?'},
-{y:'1928',h:'The Supreme Court says no',b:'Five judges looked at the old words from 1867 and decided “persons” meant men only, because that is what people thought in 1867.'},
-{y:'1929',h:'The final court says yes',b:'The women appealed to the highest court of the British Empire in London. On October 18, 1929 it ruled women are persons. Its judge, Lord Sankey, said the Constitution is like “a living tree” that can grow.'},
-{y:'1930',h:'Canada’s first woman senator',b:'Cairine Wilson was named to the Senate. Alberta celebrates Persons Day every October 18.'}];
+{y:'1916',h:'A judge is told she is not “a person”',b:'Emily Murphy became a judge (a magistrate) in Edmonton, the first woman in the British Empire. A lawyer said her court was not legal, because under old law women were not “persons”.',at:0,tip:'Edmonton, Alberta'},
+{y:'1927',h:'Five Alberta women ask the question',b:'Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby asked the Supreme Court of Canada: does “persons” in the law include women? Could a woman be named to the Senate?',at:0,tip:'The petition'},
+{y:'1928',h:'The Supreme Court says no',b:'Five judges looked at the old words from 1867 and decided “persons” meant men only, because that is what people thought in 1867.',at:1,verdict:'NO',tip:'Ottawa'},
+{y:'1929',h:'The final court says yes',b:'The women appealed to the highest court of the British Empire, in London. On October 18, 1929 it ruled women are persons. Lord Sankey said the Constitution is like “a living tree” that can grow.',at:2,verdict:'YES',tip:'London, England'},
+{y:'1930',h:'Canada’s first woman senator',b:'Cairine Wilson was named to the Senate. Alberta celebrates Persons Day every October 18.',at:1,tip:'Ottawa again'}];
 var GROUPS=[
 ['Men who owned property',1867,'#1464ed','M','Could vote from 1867, if they owned enough property.'],
 ['Most women',1918,'#be123c','W','Won the federal vote in 1918 after a long fight. Some provinces gave it earlier: Alberta in 1916.'],
-['Chinese and Indian Canadians',1947,'#b45309','C','Kept out by laws until 1947.'],
+['Chinese and South Asian Canadians',1947,'#b45309','C','Kept out by laws until 1947.'],
 ['Japanese Canadians',1948,'#0f766e','J','Not allowed to vote until 1948, after the war.'],
 ['Inuit',1950,'#7c3aed','I','Could vote from 1950 in federal elections.'],
 ['First Nations people on reserves',1960,'#0e7490','F','Could not vote federally until 1960, unless they gave up their status.']];
-var tab='case',step=0,yr=1900;
-function drawCase(){var s=STEPS[step],h='<div class="steps" role="tablist">'+STEPS.map(function(x,i){return '<button role="tab" aria-selected="'+(i===step)+'" data-i="'+i+'">'+x.y+'</button>'}).join('')+'</div>';
- h+='<div class="big">'+s.h+'</div><p>'+s.b+'</p>';
- if(step===1)h+='<div class="five" aria-label="The Famous Five">'+[['E','#be123c'],['N','#1464ed'],['L','#0f766e'],['H','#b45309'],['I','#7c3aed']].map(function(p){return '<span style="background:'+p[1]+'">'+p[0]+'</span>'}).join('')+'</div>';
- if(step===2||step===3)h+='<p><span class="verdict" style="background:'+(step===2?'#be123c':'#0f766e')+'">'+(step===2?'NO':'YES')+'</span></p>';
+var FIVE=[['E','#be123c'],['N','#1464ed'],['L','#0f766e'],['H','#b45309'],['I','#7c3aed']];
+var tab='case',step=0,yr=1900,pick=-1;
+var X=[110,320,530]; // Edmonton, Ottawa, London
+function bld(x,kind,on){var c=on?'':' opacity=".7"';var g='<g transform="translate('+x+' 150)"'+c+'>';
+ if(kind==='court'){g+='<rect x="-48" y="-42" width="96" height="42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-56,-42 0,-70 56,-42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/>';for(var i=-36;i<=36;i+=24)g+='<rect x="'+(i-4)+'" y="-38" width="8" height="38" fill="var(--bld2)"/>';g+='<rect x="-7" y="-20" width="14" height="20" fill="var(--bld2)"/>'}
+ if(kind==='hill'){g+='<rect x="-60" y="-34" width="120" height="34" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><rect x="-14" y="-76" width="28" height="42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-18,-76 0,-104 18,-76" fill="#3f8f86" stroke="var(--bld2)" stroke-width="2"/><circle cx="0" cy="-60" r="6" fill="var(--bld2)"/>';for(var k=-48;k<=48;k+=24)g+='<rect x="'+(k-5)+'" y="-24" width="10" height="16" fill="var(--bld2)"/>'}
+ if(kind==='tower'){g+='<rect x="-42" y="-30" width="84" height="30" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><rect x="-16" y="-96" width="32" height="66" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-20,-96 0,-124 20,-96" fill="#8b5e34" stroke="var(--bld2)" stroke-width="2"/><circle cx="0" cy="-76" r="10" fill="var(--paper)" stroke="var(--bld2)" stroke-width="2"/><path d="M0 -76 v-6 M0 -76 l5 3" stroke="var(--ink)" stroke-width="2"/>'}
+ return g+'</g>'}
+function stage(){var s=STEPS[step],px=X[s.at];
+ var h='<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A journey from Edmonton to Ottawa to London"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sk1)"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient></defs>';
+ h+='<rect x="-1200" width="3040" height="260" fill="url(#sk)"/><rect x="-1200" y="200" width="3040" height="200" fill="var(--hill)"/><circle cx="560" cy="48" r="22" fill="#f6c667" opacity=".8"/>';
+ h+='<path d="M0 190 Q120 160 240 182 T480 176 T640 186 V260 H0Z" fill="var(--hill)"/>';
+ h+='<path d="M'+X[0]+' 196 Q215 222 '+X[1]+' 196 T'+X[2]+' 196" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/>';
+ h+=bld(X[0],'court',step<2)+bld(X[1],'hill',step===2||step===4)+bld(X[2],'tower',step===3);
+ var lab=[['Edmonton',X[0]],['Ottawa',X[1]],['London',X[2]]];lab.forEach(function(l){h+='<text x="'+l[1]+'" y="236" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="16" fill="var(--ink)" stroke="var(--sk2)" stroke-width="3" paint-order="stroke">'+l[0]+'</text>'});
+ h+='<g class="tok" style="transform:translate('+px+'px,0)"><g transform="translate(-40 176)">'+FIVE.map(function(f,i){return '<circle cx="'+(i*20)+'" cy="'+(i%2?-4:0)+'" r="10" fill="'+f[1]+'" stroke="#fff" stroke-width="2"/><text x="'+(i*20)+'" y="'+((i%2?-4:0)+4)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">'+f[0]+'</text>'}).join('')+'</g></g>';
+ if(s.verdict){var ok=s.verdict==='YES';h+='<g class="stamp" transform="translate('+(px+(ok?0:0))+' 92)"><rect x="-44" y="-22" width="88" height="44" rx="8" fill="none" stroke="'+(ok?'#0f766e':'#be123c')+'" stroke-width="5"/><text x="0" y="12" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="32" fill="'+(ok?'#0f766e':'#be123c')+'">'+s.verdict+'</text></g>'}
+ $('stage').innerHTML=h+'</svg><div class="yr">'+s.y+'</div><div class="tip">'+s.tip+'</div>'}
+function drawCase(){var s=STEPS[step];
+ $('steps').innerHTML=STEPS.map(function(x,i){return '<button role="tab" aria-selected="'+(i===step)+'" data-i="'+i+'">'+x.y+'</button>'}).join('');
+ var h='<div class="big">'+s.h+'</div><p>'+s.b+'</p>';
  if(step===2){h+='<p><b>You be the judge:</b> should a law be read with its 1867 meaning, or the meaning for today?</p><div class="ch"><button data-a="0">1867 meaning only</button><button data-a="1">Meaning for today</button></div><p class="fb note" role="status"></p>'}
- $('pane').innerHTML=h;
- $('pane').querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){step=+b.dataset.i;drawCase()}});
- $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.a==='1'?'good':'bad');$('pane').querySelector('.fb').textContent=b.dataset.a==='1'?'That is what the final court decided in 1929: the law can grow with the times.':'That is what the Supreme Court of Canada decided in 1928. The final court later disagreed.'}})}
-function drawVote(){var n=GROUPS.filter(function(g){return yr>=g[1]}).length;
- var h='<div class="row" style="justify-content:space-between"><div class="yr">'+yr+'</div><div><b>'+n+' of 6</b> groups can vote in federal elections</div></div><input type="range" id="sl" min="1867" max="1965" step="1" value="'+yr+'" aria-label="Year">';
- GROUPS.forEach(function(g){var y=yr>=g[1];h+='<div class="grp'+(y?' yes':'')+'"><div class="dot" style="background:'+g[2]+'">'+g[3]+'</div><div><b>'+g[0]+'</b><small>'+(y?g[4]:'Not yet. Voting rights arrive in '+g[1]+'.')+'</small></div><div class="s">'+(y?'✔ can vote':'✘ no vote')+'</div></div>'});
- h+='<p class="note">Simplified. Rules differed by province and changed over time. Everyone in this list was a person, and everyone was part of Canada.</p>';
- $('pane').innerHTML=h;$('sl').oninput=function(){yr=+this.value;var f=document.activeElement===this;drawVote();$('sl').focus()}}
+ h+='<div class="nav"><button class="btn" id="bk"'+(step?'':' disabled')+'>← Back</button><button class="btn pri" id="nx"'+(step<4?'':' disabled')+'>'+(step<4?'Next: '+STEPS[step+1].y+' →':'The end')+'</button></div>';
+ $('pane').innerHTML=h;stage();
+ document.querySelectorAll('#steps button').forEach(function(b){b.onclick=function(){step=+b.dataset.i;drawCase()}});
+ $('bk').onclick=function(){if(step>0){step--;drawCase()}};$('nx').onclick=function(){if(step<4){step++;drawCase()}};
+ document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.a==='1'?'good':'bad');$('pane').querySelector('.fb').textContent=b.dataset.a==='1'?'That is what the final court decided in 1929: the law can grow with the times.':'That is what the Supreme Court of Canada decided in 1928. The final court later disagreed.'}})}
+var Y0=1867,Y1=1965,W=640,L=190,R=620;function xs(y){return L+(R-L)*(y-Y0)/(Y1-Y0)}
+function voteStage(){var h='<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Timeline of when each group could vote in federal elections"><rect x="-1200" y="-200" width="3040" height="700" fill="var(--paper)"/>';
+ [1867,1900,1925,1950,1965].forEach(function(y){h+='<line x1="'+xs(y)+'" x2="'+xs(y)+'" y1="34" y2="240" stroke="var(--line)" stroke-width="1.5"/><text x="'+xs(y)+'" y="26" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="700" fill="var(--muted)">'+y+'</text>'});
+ GROUPS.forEach(function(g,i){var y0=44+i*33,on=yr>=g[1],sel=pick===i;
+  h+='<g class="rowbtn" data-i="'+i+'" tabindex="0" role="button" aria-label="'+g[0]+': can vote from '+g[1]+'"><rect class="hit" x="4" y="'+(y0-6)+'" width="632" height="32" rx="8" fill="'+(sel?'var(--soft)':'transparent')+'"/>';
+  h+='<circle cx="22" cy="'+(y0+10)+'" r="11" fill="'+g[2]+'"/><text x="22" y="'+(y0+14.5)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#fff">'+g[3]+'</text>';
+  h+='<text x="40" y="'+(y0+14)+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="11.5" fill="var(--ink)">'+g[0].replace('First Nations people on reserves','First Nations (reserves)').replace('Chinese and South Asian Canadians','Chinese, South Asian').replace('Men who owned property','Property-owning men')+'</text>';
+  h+='<rect x="'+L+'" y="'+(y0+3)+'" width="'+(R-L)+'" height="14" rx="7" fill="var(--off)"/>';
+  var xv=Math.min(xs(yr),R);if(on){h+='<rect x="'+xs(g[1])+'" y="'+(y0+3)+'" width="'+Math.max(2,xv-xs(g[1]))+'" height="14" rx="7" fill="'+g[2]+'"/>'}
+  h+='<circle cx="'+xs(g[1])+'" cy="'+(y0+10)+'" r="5" fill="#fff" stroke="'+g[2]+'" stroke-width="3"/></g>'});
+ h+='<line x1="'+xs(yr)+'" x2="'+xs(yr)+'" y1="32" y2="248" stroke="var(--ink)" stroke-width="3"/><circle cx="'+xs(yr)+'" cy="248" r="6" fill="var(--ink)"/></svg>';
+ $('stage').innerHTML=h;document.querySelectorAll('.rowbtn').forEach(function(r){var go=function(){pick=+r.dataset.i;drawVote(true)};r.onclick=go;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+function drawVote(keep){var n=GROUPS.filter(function(g){return yr>=g[1]}).length;$('steps').innerHTML='';
+ var g=pick>=0?GROUPS[pick]:null;
+ var h='<div class="row"><div class="yrbig">'+yr+'</div><div><b>'+n+' of 6</b> groups can vote in federal elections</div></div><input type="range" id="sl" min="1867" max="1965" step="1" value="'+yr+'" aria-label="Year">';
+ h+=g?'<p><b>'+g[0]+':</b> '+g[4]+'</p>':'<p class="note">Drag the year. Tap a group to learn more. Everyone on this list was a person, and everyone was part of Canada. Rules differed by province and changed over time.</p>';
+ $('pane').innerHTML=h;voteStage();$('sl').oninput=function(){yr=+this.value;var ph=$('sl');drawVote();$('sl').focus()}}
 function show(t){tab=t;$('t-case').setAttribute('aria-pressed',t==='case');$('t-vote').setAttribute('aria-pressed',t==='vote');t==='case'?drawCase():drawVote()}
 $('t-case').onclick=function(){show('case')};$('t-vote').onclick=function(){show('vote')};
 var m=location.search.match(/mode=(\w+)/);var st=location.search.match(/step=(\d+)/);if(st)step=Math.min(4,+st[1]);var yy=location.search.match(/year=(\d+)/);if(yy)yr=+yy[1];show(m&&m[1]==='vote'?'vote':'case');
