@@ -136,3 +136,20 @@ html[data-theme=notebook] .top .btn[aria-pressed=true]{background:#fde047;color:
 html[data-theme=notebook] .pane,html[data-theme=notebook] .panel{--paper:#fffef5;--soft:#e0f2fe;--line:#93c5fd;--blue:#0369a1;font-family:"Indie Flower","DM Sans",cursive;font-size:17px;background:#fffef5;border:0;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.2),inset 46px 0 0 #fffef5;background-image:linear-gradient(90deg,transparent 38px,#fca5a5 38px,#fca5a5 40px,transparent 40px),repeating-linear-gradient(transparent 0 27px,#bfdbfe 27px 28px);padding-left:52px}
 html[data-theme=notebook] .pane .btn.pri,html[data-theme=notebook] .panel .btn.pri{background:#0369a1;border-color:#075985;color:#fff}
 html.dark[data-theme=notebook] .pane,html.dark[data-theme=notebook] .panel{--ink:#102345;--muted:#536481;color:#102345}
+
+/* ---------- newsroom: graph lab ---------- */
+html[data-theme=newsroom] body{background:#d9d2c0}
+html[data-theme=newsroom] .top{background:#f5efdd;color:#1c1a16;border:0;border-top:6px double #1c1a16;border-bottom:3px double #1c1a16;border-radius:0;box-shadow:none;text-align:center}
+html[data-theme=newsroom] .top h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:30px;letter-spacing:.5px;color:#1c1a16}
+html[data-theme=newsroom] .top .ml-tag,html[data-theme=newsroom] .top .hint,html[data-theme=newsroom] .top p{font-family:"Special Elite",Georgia,serif;color:#3b372e}
+html[data-theme=newsroom] .top .btn{background:transparent;color:#1c1a16;border:2px solid #1c1a16;border-radius:0}
+html[data-theme=newsroom] .top .btn[aria-pressed=true]{background:#1c1a16;color:#f5efdd}
+html[data-theme=newsroom] .card{--paper:#faf6e8;--soft:#efe7cf;--line:#b9ad8c;--ink:#1c1a16;--muted:#4a4538;--blue:#8a1c1c;background:#faf6e8;color:#1c1a16;border:1px solid #1c1a16;border-radius:0;box-shadow:3px 3px 0 #1c1a16;font-family:"Special Elite",Georgia,serif}
+html[data-theme=newsroom] .card .btn{border-radius:0}
+html[data-theme=newsroom] .card .btn.pri{background:#8a1c1c;border-color:#5f1111;color:#fff}
+html.dark[data-theme=newsroom] .card{--ink:#1c1a16;--muted:#4a4538;color:#1c1a16}
+html[data-theme=newsroom] .tabs .btn{background:#f5efdd;color:#1c1a16;border:2px solid #1c1a16;border-radius:0;font-family:"Playfair Display",Georgia,serif;font-weight:700}
+html[data-theme=newsroom] .tabs .btn[aria-pressed=true],html[data-theme=newsroom] .tabs .btn.on,html[data-theme=newsroom] .tabs .btn[aria-selected=true]{background:#1c1a16;color:#f5efdd}
+html[data-theme=newsroom] .stage{background:#faf6e8;box-shadow:3px 3px 0 #1c1a16}
+@media(max-width:760px){html[data-theme=newsroom] .main{grid-template-rows:auto auto}html[data-theme=newsroom] .stage{aspect-ratio:4/3;min-height:0}}
+html[data-theme=newsroom] .card .btn.pri,html.dark[data-theme=newsroom] .card .btn.pri,html.dark[data-theme=newsroom] .card .btn[aria-pressed=true]{color:#fff}
