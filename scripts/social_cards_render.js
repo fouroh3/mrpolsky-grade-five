@@ -11,29 +11,33 @@ const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(__dirname + '/../sit
 function html(c, v) {
   const W = v ? 800 : 1200, H = v ? 1200 : 630;
   const arts = c.arts.map(uri);
+  // Picture area: right 58% on the wide card, top 56% on the pin. The picture is never dimmed or covered by text.
+  const area = v ? `left:0;top:0;width:${W}px;height:540px` : arts.length > 1 ? `right:0;top:0;width:640px;height:${H}px` : `right:0;top:0;width:700px;height:${H}px`;
   const art = arts.length === 1
-    ? `<div class="art" style="background-image:url(${arts[0]})"></div>`
-    : `<div class="art fan">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
-  const fs0 = c.title.length > 60 ? (v ? 56 : 44) : c.title.length > 35 ? (v ? 66 : 52) : (v ? 80 : 64);
+    ? `<div class="art" style="${area};background-image:url(${arts[0]});${c.fit ? `background-size:${c.fit[0]};background-position:${c.fit[1]};background-repeat:no-repeat;background-color:#0d1a2f` : ''}"></div>`
+    : `<div class="art fan" style="${area}">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
+  const n = c.title.length;
+  const fs0 = v ? (n > 60 ? 52 : n > 38 ? 60 : 70) : (n > 60 ? 40 : n > 38 ? 46 : n > 24 ? 54 : 62);
   const pad = v ? 60 : 64;
   return `<!doctype html><meta charset=utf-8><style>
   *{box-sizing:border-box;margin:0}
   body{width:${W}px;height:${H}px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative}
-  .art{position:absolute;inset:0;background-size:cover;background-position:${v ? 'center top' : 'right center'}${v ? ';background-size:auto 70%;background-repeat:no-repeat' : ''}}
-  .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0;background:none}.art.fan div{background-size:cover;background-position:center}
-  .shade{position:absolute;inset:0;background:${v ? `linear-gradient(180deg,${c.dark}66 0%,${c.dark}00 18%,${c.dark}00 34%,${c.dark}cc 56%,${c.dark}f5 100%)` : `linear-gradient(90deg,${c.dark}f2 0%,${c.dark}e6 36%,${c.dark}59 62%,${c.dark}00 100%)`}}
-  .rim{position:absolute;inset:0;border-top:6px solid ${c.accent}}
-  .brand{position:absolute;left:${pad}px;top:${v ? 56 : 46}px;display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1em;font-size:${v ? 24 : 20}px}
-  .brand img{width:${v ? 56 : 46}px;height:${v ? 56 : 46}px;border-radius:12px}
-  .text{position:absolute;left:${pad}px;${v ? `bottom:150px;width:${W - 2 * pad}px` : `top:150px;width:640px`}}
-  .k{font-size:${v ? 24 : 20}px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${c.accent2};margin-bottom:${v ? 22 : 18}px}
-  h1{font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
-  p{margin-top:${v ? 28 : 22}px;font-size:${v ? 29 : 23}px;line-height:1.4;color:#ffffffeb;display:-webkit-box;-webkit-line-clamp:${v ? 4 : 2};-webkit-box-orient:vertical;overflow:hidden;font-weight:600;max-width:${v ? 680 : 600}px}
-  .btn{position:absolute;left:${pad}px;bottom:${v ? 62 : 46}px;background:${c.accent2};color:${c.dark};font-weight:800;letter-spacing:.07em;font-size:${v ? 21 : 18}px;padding:${v ? 15 : 12}px ${v ? 30 : 26}px;border-radius:999px;text-transform:uppercase}
-  .url{position:absolute;right:${pad}px;${v ? 'top:68px' : 'bottom:54px'};font-size:${v ? 24 : 20}px;font-weight:700;color:#fffffff0}
-  </style>${art}<div class=shade></div><div class=rim></div>
+  .art{position:absolute;background-size:cover;background-position:${v ? 'right center' : 'right center'}}
+  .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;background:${c.dark}}.art.fan div{background-size:cover;background-position:center}
+  .edge{position:absolute;${v ? `left:0;top:440px;width:${W}px;height:100px;background:linear-gradient(180deg,${c.dark}00,${c.dark})` : `left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(90deg,${c.dark} 0,${c.dark} ${arts.length > 1 ? 540 : 500}px,${c.dark}00 ${arts.length > 1 ? 580 : 640}px)`}}
+  .rim{position:absolute;left:0;top:0;${v ? `width:${W}px;height:8px` : `width:12px;height:${H}px`};background:${c.accent}}
+  .brand{position:absolute;left:${pad}px;top:${v ? 52 : 46}px;display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1em;font-size:${v ? 24 : 20}px;${v ? 'text-shadow:0 2px 8px #000a' : ''}}
+  .brand img{width:${v ? 56 : 46}px;height:${v ? 56 : 46}px;border-radius:12px;box-shadow:0 2px 10px #0008}
+  .text{position:absolute;left:${pad}px;${v ? `top:572px;width:${W - 2 * pad}px` : `top:128px;width:${arts.length > 1 ? 480 : 520}px`}}
+  .k{font-size:${v ? 24 : 19}px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${c.accent2}}
+  .u{font-size:${v ? 24 : 18}px;font-weight:700;color:#ffffffbb;margin-top:6px}
+  h1{margin-top:${v ? 22 : 18}px;font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:${v ? 3 : 2};margin-top:${v ? 22 : 18}px;font-size:${v ? 28 : 22}px;line-height:1.4;color:#ffffffe6;font-weight:500}
+  .btn{position:absolute;left:${pad}px;bottom:${v ? 62 : 44}px;background:${c.accent2};color:${c.dark};font-weight:800;letter-spacing:.07em;font-size:${v ? 21 : 17}px;padding:${v ? 15 : 12}px ${v ? 30 : 26}px;border-radius:999px;text-transform:uppercase}
+  .url{position:absolute;${v ? `right:${pad}px;top:68px` : `right:34px;bottom:30px;text-shadow:0 2px 8px #000c`};font-size:${v ? 24 : 19}px;font-weight:700;color:#fff}
+  </style>${art}<div class=edge></div><div class=rim></div>
   <div class=brand><img src="${logo}">MR. POLSKY</div>
-  <div class=text><div class=k>${esc(c.kicker)}</div><h1>${esc(c.title)}</h1>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>
+  <div class=text><div class=k>${esc(c.kicker)}</div>${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${(v ? c.desc : c.desc_wide) ? `<p>${esc(v ? c.desc : c.desc_wide)}</p>` : ''}</div>
   <div class=btn>Explore the ideas \u2192</div><div class=url>gradefive.mrpolsky.com</div>`;
 }
 
