@@ -337,6 +337,14 @@ h1,h2,h3{font-family:Manrope,"DM Sans",system-ui,sans-serif;margin:0;letter-spac
 .stamp{animation:pop .25s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .fade{animation:rise .25s ease-out}
+
+.bin{position:relative;flex-wrap:wrap;align-content:center}
+.bstack{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin-top:4px}
+.bstack em{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);animation:bsin .3s ease}
+.bstack em.ok{background:color-mix(in srgb,#16a34a 16%,var(--paper));color:var(--ink)}
+.bstack em.no{background:color-mix(in srgb,#dc2626 14%,var(--paper))}
+@keyframes bsin{from{opacity:0;transform:scale(.85)}}
+@media (max-width:760px){.bstack{display:none}}
 </style>
 </head>
 <body>
@@ -384,8 +392,8 @@ h1,h2,h3{font-family:Manrope,"DM Sans",system-ui,sans-serif;margin:0;letter-spac
       </div>
       <p class="sr" id="cardhelp">Press P for primary or S for secondary. Left and right arrows move between sources.</p>
       <div class="bins">
-        <button class="bin p" id="bin-p" data-k="p"><div class="bi">P</div><div><b>Primary</b><span>Made at the time, by people who were there</span><span class="bincount" id="cnt-p"></span></div></button>
-        <button class="bin s" id="bin-s" data-k="s"><div class="bi">S</div><div><b>Secondary</b><span>Made later, by someone studying the past</span><span class="bincount" id="cnt-s"></span></div></button>
+        <button class="bin p" id="bin-p" data-k="p"><div class="bi">P</div><div><b>Primary</b><span>Made at the time, by people who were there</span><span class="bincount" id="cnt-p"></span></div><div class="bstack" id="bs-p"></div></button>
+        <button class="bin s" id="bin-s" data-k="s"><div class="bi">S</div><div><b>Secondary</b><span>Made later, by someone studying the past</span><span class="bincount" id="cnt-s"></span></div><div class="bstack" id="bs-s"></div></button>
       </div>
     </div>
 
@@ -576,6 +584,7 @@ function renderDots(){$('#dots').innerHTML=order.map(function(id,i){var a=ans[id
   var n=Object.keys(ans).length,right=order.filter(function(id){return ans[id]===byId[id].k}).length;
   $('#score').textContent=n===12?(right+' / 12 right'):(n+' / 12 sorted');
   var cp=0,cs=0;order.forEach(function(id){if(ans[id]==='p')cp++;if(ans[id]==='s')cs++});
+  ['p','s'].forEach(function(k){var el=document.getElementById('bs-'+k);if(el)el.innerHTML=order.filter(function(id){return ans[id]===k}).map(function(id){return '<em class="'+(byId[id].k===k?'ok':'no')+'">'+(byId[id].k===k?'\u2713 ':'\u2717 ')+byId[id].name+'</em>'}).join('')});
   $('#cnt-p').textContent=cp+' in this bin';$('#cnt-s').textContent=cs+' in this bin';
 }
 function renderCard(anim){var id=order[cur],s=byId[id],a=ans[id];
