@@ -159,5 +159,14 @@ r['dig_deeper'] = r['dig_deeper'][:0] + [
 r['activities'] += [ACT('reference', 'Parks Canada', 'Inuit traditional knowledge and the Franklin ships', 'https://www.parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/inuit/qaujimajatuqangit', 'How Inuit knowledge helped solve a 170-year-old mystery.'),
  ACT('reference', 'The Canadian Encyclopedia', 'Nunavut', CE('nunavut'), 'Facts on Canada’s newest territory.')]
 
+V2 = {
+ 'cordillera': ('f2fBp0qxrl4', 'Explore the Burgess Shale with a Paleontologist', 'Parks Canada', 4, 'A paleontologist takes you to the fossil beds you read about in the Burgess Shale story.', ['Listen for one thing the paleontologist says about the fossils.', 'Notice where the fossils are found. Why is that surprising?']),
+ 'interior-plains': ('yBs54VXKfsQ', 'Head-Smashed-In Buffalo Jump: the story behind the site', 'APTN News', 4, 'APTN News visits the site you read about in the buffalo jump story.', ['Listen for who tells the story of this place.', 'Notice how the land itself helped the hunters.']),
+ 'canadian-shield': ('6XhoOe_5pcY', 'Discover Sudbury: Meteorite Impact', 'Science North', 4, 'Science North explains the crash behind Sudbury’s nickel.', ['Listen for what happened when the object hit.', 'Find one way the crash still matters to Sudbury today.']),
+ 'great-lakes': ('dyGR8lNm10w', 'How the Great Lakes Were Formed', 'Mr Cognito', 3, 'A short look at how the lakes were made.', ['Listen for what carved out the lake basins.', 'Which part of the story connects to the ice sheets in the Shield lesson?']),
+ 'atlantic': ('wC6m2KNpcto', 'This Bay Moves 100 Billion Tons of Water Every Day', 'PBS Terra', 9, 'PBS Terra explains the Bay of Fundy tides. It is a little longer, so pause when you need to.', ['Listen for why the water here swings so high.', 'Compare what you hear with the swing story above.']),
+ 'arctic': ('oBpHC4ZQ3Ok', 'Meet the Inuit historian who helped find the Franklin shipwreck', 'The Canadian Press', 3, 'The Canadian Press meets the Inuit historian whose knowledge helped searchers.', ['Listen for how Inuit knowledge helped the search.', 'Why do you think it took so long for others to listen?'])}
+for slug, (vid, title, ch, mins, notice, jobs) in V2.items():
+    L[slug]['video2'] = {'provider': 'youtube', 'id': vid, 'title': title, 'channel': ch, 'minutes': mins, 'notice': notice, 'watch_for': jobs}
 P.write_text(json.dumps(u, ensure_ascii=False, indent=2) + '\n')
 print('ok')

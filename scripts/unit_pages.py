@@ -118,7 +118,7 @@ def build_lesson(b, subj, unit, i, l):
                     for n, x in enumerate(l['learn']))
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
     parts = [extras.big_picture(l, secs, aside=aside), extras.story(l, L), f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + extras.true_story(l) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
-             + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
+             + extras.photos(l) + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>']
     if l.get('video'):
         parts.append(b.video_section(l['video']))

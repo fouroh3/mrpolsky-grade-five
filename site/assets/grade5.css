@@ -1137,6 +1137,29 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 .civ-links a:hover{background:color-mix(in srgb,var(--civ,#0f766e) 10%,transparent)}
 .civ-card summary:focus-visible,.civ-links a:focus-visible{outline:3px solid var(--civ,#0f766e);outline-offset:2px}
 
+/* ---- See the real thing: credited photographs ---- */
+.real-photos{margin-top:var(--sp-7,2.5rem)}
+.real-photos h3{margin:0 0 .8rem}
+.photo-row{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.photo-row[data-n="1"]{grid-template-columns:minmax(0,640px)}
+.real-photo{margin:0;border-radius:16px;overflow:hidden;background:var(--paper,#fff);border:1.5px solid var(--line,#dbe4f1)}
+.real-photo-img{display:block;aspect-ratio:4/3;background:#0b1220;overflow:hidden}
+.real-photo-img img{display:block;width:100%;height:100%;object-fit:cover}
+.real-photo figcaption{padding:.8rem 1rem 1rem;display:grid;gap:.4rem;line-height:1.45}
+.real-photo-cap{font-weight:650}
+.real-photo-notice{color:var(--ink-soft,#334766);font-size:.97rem}
+.real-photo-credit{color:var(--muted,#536481);font-size:.78rem}
+.real-photo-credit a{color:inherit}
+.real-photo-img:focus-visible{outline:3px solid var(--unit-accent,#0f766e);outline-offset:-3px}
+
+/* ---- Story: optional "want to see more?" video, kept small and under the story ---- */
+.story-video{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:1rem;align-items:center;margin-top:1.1rem;padding:.8rem;border-radius:16px;border:1.5px solid var(--line,#dbe4f1);background:var(--paper,#fff)}
+.story-video .video-frame{border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.story-video-text{display:grid;gap:.25rem;line-height:1.4}
+.story-video-kicker{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--unit-accent,#0f766e)}
+.story-video-text small{color:var(--muted,#536481)}
+@media(max-width:640px){.story-video{grid-template-columns:minmax(0,1fr)}}
+
 /* ---- Story-first lessons: "The true story" beats and "Wait, really?" strip (opt-in via lesson.story / lesson.wow) ---- */
 .story{margin:var(--sp-4,1.5rem) 0 var(--sp-7,3rem);padding:var(--sp-5,2rem) 0;border-top:4px solid var(--unit-accent,#b45309);border-bottom:1px solid var(--g5-line)}
 .story-title{font:800 clamp(1.5rem,3.2vw,2.2rem)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:.2rem 0 .4rem}
@@ -1170,3 +1193,20 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
  .beat-when{text-align:left;display:flex;gap:.5rem;align-items:baseline;margin-bottom:.2rem}
 }
 
+
+/* Regions hub: compare table with precipitation bars */
+.cmp-wrap{overflow-x:auto;margin:var(--sp-4) 0}
+.cmp-table{width:100%;border-collapse:collapse;min-width:640px}
+.cmp-table th,.cmp-table td{padding:.8rem .6rem;text-align:left;border-bottom:1px solid var(--g5-line);vertical-align:middle}
+.cmp-table thead th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--g5-muted)}
+.cmp-table tbody th a{font-weight:800;font-size:1.05rem}
+.cmp-table tbody th small{display:block;color:var(--g5-muted);font-weight:500}
+.cmp-bar{display:inline-block;width:110px;height:10px;border-radius:6px;background:var(--g5-soft);vertical-align:middle;margin-right:.5rem;overflow:hidden}
+.cmp-bar i{display:block;height:100%;width:var(--w);background:var(--unit-accent,#2563c5);border-radius:6px}
+
+/* Science story photo: one real photo, sparingly, with credit */
+.story-photo{margin:1.25rem 0 0;display:grid;gap:.5rem;max-width:44rem}
+.story-photo img{width:100%;max-height:26rem;object-fit:cover;object-position:50% 25%;border-radius:14px;background:#e8eef6}
+.story-photo figcaption{font-size:.95rem;line-height:1.45;color:var(--muted,#51607a)}
+.story-photo figcaption small{display:block;margin-top:.15rem;font-size:.78rem;opacity:.85}
+.story-photo figcaption small a{color:inherit;text-decoration:underline}

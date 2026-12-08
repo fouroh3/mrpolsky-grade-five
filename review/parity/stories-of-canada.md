@@ -43,4 +43,25 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - All 12 lessons now open with a true, checked story: the circus at Charlottetown, Newfoundland's 6,989-vote result, the pig war, the bent last spike, the police who could not find Fort Whoop-Up, the one-tonne Klondike rule, Winnie the bear, Private Price's last two minutes, the Barr colony and Lloydminster, Judge Murphy's first day, the Senate seat that was not theirs, and the 1914 Women's Parliament.
 - Sources checked this round: Canadian Encyclopedia, Heritage Newfoundland, US National Park Service, Veterans Affairs Canada, Galt Museum NWMP site, CBC. Content is in tools/stories/add_true_stories.py (re-runnable).
 - Dropped as unconfirmed: locust swarms on the March West, a Chilkoot Maxim gun, the "living tree" quote.
-- Still open: photos (Wikimedia is blocked from this build environment), new video embeds.
+
+
+## Round 5 (videos, Dec 8 2026)
+- 10 of 12 lessons now embed a video verified in the browser (oembed OK, playableInEmbed true, description read): Heritage Minutes for Macdonald, Nitro (Chinese CPR workers), Sam Steele, Vimy Ridge, John McCrae, Soddie, Emily Murphy and Nellie McClung; Cascade PBS on the Pig War; Famous 5 Foundation on the tea story. Each has "watch for" jobs and an after-video question. Winnie (Heritage Minute) is an extra link in the war lesson.
+- The two Famous Five Heritage Minutes carry an honest-history note about the Alberta sterilization law.
+- None yet for Almost Not Canada or the March West. Tools: tools/stories/add_videos.py.
+- Photos still open (Wikimedia is blocked from the build container).
+
+## Round 6 (fact and reading-level pass on the older lesson text, Dec 8 2026)
+- Checked every number in the Learn It ideas against what we had verified. Fixed: 1871 population (3.7 million, was 3.5), Cypress Hills deaths now "about 20 to more than 30", an unsourced "31 recruits quit" removed, "that court said yes" now names the Privy Council, and Asian Canadian voting dates now read 1947 (Chinese, South Asian) and 1948 (Japanese).
+- Split five over-long sentences (26 to 50 words) into short ones.
+- Still not source-verified: Pig War British ship and sailor counts, "about 11 days" for the 1885 troop movement, Halifax Explosion and internment totals, Calgary regiment details (all standard figures, but not re-checked against a cited page this round).
+- Photos: four public-domain Commons images were identified (Charlottetown delegates 1864, Ross's last-spike photo, Chilkoot packers, Harry Colebourn and Winnie) but not added; saving files from the browser to the computer was blocked.
+
+## Round 7 (photos, Dec 8 2026)
+- Four public-domain Wikimedia Commons photos, linked directly with credit and licence (shared `photo` field; self-host at the GoDaddy publish): Charlottetown delegates 1864 (Roberts, LAC), the last spike 1885 (Ross, LAC), packers on the Chilkoot Pass about 1898 (Hegg, MOHAI), Harry Colebourn and Winnie 1914 (Manitoba Provincial Archives). Each URL was loaded in the browser (all returned images). Not rendered in the build container, which cannot reach Commons.
+
+## Round 8 (figures re-checked against cited pages, Dec 8 2026)
+- Pig War: CE says peak was more than 400 American soldiers and five British warships with more than 1,000 men (text fixed; was 460 and 2,000). The "100 each" joint-occupation figure is unsourced, so it now says "a small force".
+- Internment: CE gives 8,579 men interned (5,954 of Austro-Hungarian origin, mostly Ukrainian) and about 80,000 registered as enemy aliens (text fixed).
+- Halifax Explosion about 2,000 deaths confirmed (CE: 1,946 by 2004). Troop movement in 1885: CE gives mobilization Mar 25 and arrival at Qu'Appelle by Apr 10, so "about two weeks" replaces "about 11 days".
+- Still not re-checked: Calgary regiment details and the 22,000 Japanese Canadian figure (standard figures).
