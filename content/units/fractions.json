@@ -302,6 +302,36 @@
             "The top number counts the parts you have.",
             "The fraction is less than 1 whole."
           ]
+        },
+        {
+          "q": "Which fraction is largest?",
+          "choices": [
+            "1/4",
+            "3/8",
+            "3/4"
+          ],
+          "answer": 2,
+          "explain": "3/4 is the largest. 1/4 and 3/8 are both less than 1/2.",
+          "feedback": [
+            "Same size parts, but 1 part is smaller than 3 parts.",
+            "8 parts means each part is smaller than a quarter. 3/8 is less than 3/4.",
+            ""
+          ]
+        },
+        {
+          "q": "What does the 5 mean in 2/5?",
+          "choices": [
+            "You have 5 parts",
+            "There are 5 wholes",
+            "The whole is cut into 5 equal parts"
+          ],
+          "answer": 2,
+          "explain": "The bottom number says how many equal parts the whole is cut into.",
+          "feedback": [
+            "You have 2 parts. The 5 tells how many equal parts make the whole.",
+            "It is 1 whole cut into 5 equal parts.",
+            ""
+          ]
         }
       ],
       "explore": {
@@ -475,6 +505,20 @@
           "title": "1. Proper fractions",
           "url": "/ewExternalFiles/1.%20Proper%20Fractions.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Fractions",
+          "url": "https://www.mathsisfun.com/fractions_menu.html",
+          "desc": "Mathsisfun’s fractions menu with simple explanations."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Fractions",
+          "url": "https://www.mathsisfun.com/fractions.html",
+          "desc": "Clear, friendly explanations of fractions with pictures."
         }
       ],
       "challenge": {
@@ -502,7 +546,81 @@
           "title": "Draw a fraction wall",
           "text": "Draw strips divided into halves, thirds, fourths and eighths. What do you notice?"
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "CA9XLJpQp3c",
+        "title": "Fractions are parts",
+        "channel": "Math Antics",
+        "minutes": 5.3,
+        "notice": "See a fraction as equal parts of one whole. Watch what the top and the bottom number each tell you.",
+        "watch_for": [
+          "Find what the bottom number (denominator) counts.",
+          "Find what the top number (numerator) counts.",
+          "Notice why the parts must be equal."
+        ],
+        "after": {
+          "q": "A pizza is cut into 8 equal slices and you eat 3. What fraction did you eat?",
+          "choices": [
+            "8/3",
+            "3/5",
+            "3/8"
+          ],
+          "answer": 2,
+          "explain": "3 parts out of 8 equal parts is 3/8.",
+          "feedback": [
+            "The bottom number is the total number of equal parts: 8.",
+            "5 is the slices that are left. The bottom number counts all the slices, 8.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "Egypt’s unit fractions and the oldest fraction table",
+        "dek": "The Egyptians loved fractions with 1 on top, and they wrote down tables to find them.",
+        "beats": [
+          {
+            "when": "About 1550 BCE",
+            "title": "Everything is a piece of 1",
+            "text": "Egyptian scribes wrote most fractions as unit fractions: ones with 1 on top, such as 1/2, 1/3 or 1/10. To write 3/4 they wrote 1/2 + 1/4. There was one exception: they also had a special sign for 2/3.",
+            "where": "Egypt"
+          },
+          {
+            "when": "The table",
+            "title": "A cheat sheet for sharing",
+            "text": "The Rhind Papyrus starts with a long table that shows how to write 2 divided by every odd number from 3 to 101 as unit fractions. Scribes used it to share bread and beer fairly."
+          },
+          {
+            "when": "Today",
+            "title": "Fractions everywhere",
+            "text": "Our top and bottom numbers (numerator and denominator) came later. Fractions are still how we share pizza, tell time (a quarter past) and read music (a half note)."
+          }
+        ],
+        "whatif": {
+          "title": "Try it",
+          "text": "Show 3/4 as 1/2 + 1/4 with two paper strips. Is there another way to write 3/4 as unit fractions?"
+        },
+        "sources": [
+          "British Museum and Encyclopaedia Britannica: Rhind Papyrus and Egyptian fractions"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1/2",
+            "is half. A “half note” in music lasts half as long as a whole note."
+          ],
+          [
+            "1/4",
+            "of an hour is 15 minutes. That is why we say “quarter past”."
+          ],
+          [
+            "about 1202",
+            "is when Fibonacci helped to bring the fraction bar (the line between top and bottom) to Europe from the Arab world."
+          ]
+        ]
+      }
     },
     {
       "slug": "equivalent-fractions",
@@ -593,6 +711,36 @@
             "",
             "The top and bottom were not multiplied by the same number.",
             "Only the bottom changed."
+          ]
+        },
+        {
+          "q": "Which fraction is equal to 3/5?",
+          "choices": [
+            "6/15",
+            "3/15",
+            "9/15"
+          ],
+          "answer": 2,
+          "explain": "3/5 × 3/3 = 9/15.",
+          "feedback": [
+            "Top and bottom both need to be multiplied by 3: 3 × 3 = 9.",
+            "The bottom changed (5 → 15) but the top did not.",
+            ""
+          ]
+        },
+        {
+          "q": "Simplify 12/16.",
+          "choices": [
+            "3/4",
+            "6/8",
+            "4/3"
+          ],
+          "answer": 0,
+          "explain": "Divide the top and bottom by 4: 3/4.",
+          "feedback": [
+            "",
+            "That is equivalent, but it is not in simplest form. Divide by 4, not 2.",
+            "The top and bottom are flipped."
           ]
         }
       ],
@@ -767,6 +915,13 @@
           "title": "2. Equivalent fractions",
           "url": "/ewExternalFiles/2.%20Equivalent%20Fractions.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Equivalent Fractions",
+          "url": "https://www.mathsisfun.com/equivalent_fractions.html",
+          "desc": "Pictures and rules for equivalent fractions."
         }
       ],
       "challenge": {
@@ -794,7 +949,77 @@
           "title": "Find three",
           "text": "Find three fractions equal to 2/3. Try 4/6, 6/9 and 8/12."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "dBZ2QGZBH6M",
+        "title": "Equivalent fractions",
+        "channel": "Math with Mr. J",
+        "minutes": 6.5,
+        "notice": "Watch how the same amount can be written with different tops and bottoms.",
+        "watch_for": [
+          "Find the number the top and bottom are multiplied by.",
+          "Notice that the fraction looks different but the amount does not change.",
+          "Try a fraction on your own before the teacher does."
+        ],
+        "after": {
+          "q": "Which fraction is equivalent to 2/3?",
+          "choices": [
+            "8/12",
+            "3/4",
+            "2/6"
+          ],
+          "answer": 0,
+          "explain": "2/3 × 4/4 = 8/12.",
+          "feedback": [
+            "",
+            "Not the same amount. 3/4 is 9/12, and 2/3 is 8/12.",
+            "Only the bottom was multiplied by 2. The top must change too."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "Six loaves, ten hungry men",
+        "dek": "A 3,500-year-old Egyptian maths problem about sharing bread equally.",
+        "beats": [
+          {
+            "when": "About 1550 BCE",
+            "title": "A problem on a papyrus",
+            "text": "The Rhind Papyrus has this problem: share 6 loaves of bread equally among 10 men. How much does each man get?",
+            "where": "Egypt"
+          },
+          {
+            "when": "The answer",
+            "title": "Each gets 6/10",
+            "text": "Each man gets 6 ÷ 10 = 6/10 of a loaf. The scribe wrote it as 1/2 + 1/10, because he only used unit fractions."
+          },
+          {
+            "when": "The check",
+            "title": "6/10 = 3/5 = 5/10 + 1/10",
+            "text": "5/10 is the same as 1/2, and 1/10 stays 1/10. 5/10 + 1/10 = 6/10, so the scribe’s answer and ours are equivalent fractions: different names for the same amount of bread."
+          }
+        ],
+        "sources": [
+          "Rhind Mathematical Papyrus, Problem 3 (British Museum EA 10058)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1/2 = 2/4 = 4/8",
+            "You can find these on any tape measure or ruler. Carpenters use them all day."
+          ],
+          [
+            "50%",
+            "is another name for 1/2. Fractions, decimals and percents are all names for amounts."
+          ],
+          [
+            "Infinite",
+            "There are infinitely many fractions equal to 1/2: 1/2, 2/4, 3/6, 4/8, 5/10 and so on forever."
+          ]
+        ]
+      }
     },
     {
       "slug": "mixed-numbers",
@@ -884,6 +1109,36 @@
             "",
             "Multiplying is not what it means.",
             "The fraction 1/2 stays together."
+          ]
+        },
+        {
+          "q": "What is 3 2/5 as an improper fraction?",
+          "choices": [
+            "15/5",
+            "17/5",
+            "32/5"
+          ],
+          "answer": 1,
+          "explain": "3 × 5 = 15, and 15 + 2 = 17. So 3 2/5 = 17/5.",
+          "feedback": [
+            "3 wholes are 15/5, but you forgot the 2/5 left over.",
+            "",
+            "Do not join the digits. 3 × 5 = 15, then add 2."
+          ]
+        },
+        {
+          "q": "Where is 2 3/4 on a number line?",
+          "choices": [
+            "Between 3 and 4",
+            "Between 2 and 3, closer to 2",
+            "Between 2 and 3, closer to 3"
+          ],
+          "answer": 2,
+          "explain": "2 3/4 is three quarters of the way from 2 to 3.",
+          "feedback": [
+            "The whole number part is 2, so it is just past 2.",
+            "3/4 is more than half, so it is closer to 3.",
+            ""
           ]
         }
       ],
@@ -1050,6 +1305,13 @@
           "title": "3. Mixed numbers",
           "url": "/ewExternalFiles/3.%20Mixed%20Numbers.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Mixed Fractions",
+          "url": "https://www.mathsisfun.com/mixed-fractions.html",
+          "desc": "Mixed fractions explained with pictures."
         }
       ],
       "challenge": {
@@ -1077,7 +1339,77 @@
           "title": "How many fourths?",
           "text": "2 3/4 is the same as how many fourths? It is 11."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "96NOYcnmThU",
+        "title": "Mixed numbers to improper fractions",
+        "channel": "Math with Mr. J",
+        "minutes": 4.3,
+        "notice": "See a mixed number as whole pieces plus some extra pieces.",
+        "watch_for": [
+          "Notice how the whole number is changed into fraction pieces.",
+          "Find the step where the extra pieces are added.",
+          "Check the answer by changing it back."
+        ],
+        "after": {
+          "q": "How many quarters are in 2 1/4 dollars?",
+          "choices": [
+            "9 quarters",
+            "8 quarters",
+            "6 quarters"
+          ],
+          "answer": 0,
+          "explain": "2 × 4 = 8 quarters plus 1 more = 9 quarters.",
+          "feedback": [
+            "",
+            "2 dollars is 8 quarters, but you also have 1 more quarter.",
+            "Each whole dollar is 4 quarters, not 3."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The fraction that gave us “ounce” and “inch”",
+        "dek": "The Romans loved the number 12 so much that their fractions were all twelfths.",
+        "beats": [
+          {
+            "when": "Ancient Rome",
+            "title": "A whole is 12 parts",
+            "text": "The Romans used fractions with 12 on the bottom. One twelfth was called an “uncia”. Their coin, the “as”, was split into 12 unciae.",
+            "where": "Rome"
+          },
+          {
+            "when": "The word",
+            "title": "Uncia travels",
+            "text": "The word “uncia” turned into our words “ounce” (one twelfth of a Roman pound) and “inch” (one twelfth of a foot)."
+          },
+          {
+            "when": "Mixed numbers",
+            "title": "A foot and a bit",
+            "text": "That is why a mixed measurement like 2 feet 5 inches feels natural: 2 5/12 feet. A mixed number is just whole units plus a fraction of one."
+          }
+        ],
+        "sources": [
+          "Oxford English Dictionary and Encyclopaedia Britannica: Roman fractions; the origins of the words ounce and inch"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "2 1/2",
+            "cups of flour is a very common recipe amount, a mixed number."
+          ],
+          [
+            "12",
+            "is a great denominator: it splits into halves, thirds, quarters and sixths."
+          ],
+          [
+            "3 1/7",
+            "was a very old fraction used to estimate pi, the number you get when you divide a circle’s distance around by its distance across."
+          ]
+        ]
+      }
     },
     {
       "slug": "improper-fractions",
@@ -1176,6 +1508,36 @@
             "",
             "The top is smaller.",
             "The top is smaller."
+          ]
+        },
+        {
+          "q": "Which is an improper fraction?",
+          "choices": [
+            "7/9",
+            "9/7",
+            "1 2/7"
+          ],
+          "answer": 1,
+          "explain": "9/7 is more than 1 because 9 is more than 7.",
+          "feedback": [
+            "The top is smaller than the bottom. That is a proper fraction.",
+            "",
+            "This is a mixed number, not a fraction with the top bigger than the bottom."
+          ]
+        },
+        {
+          "q": "Change 13/5 to a mixed number.",
+          "choices": [
+            "3 2/5",
+            "2 3/5",
+            "2 5/3"
+          ],
+          "answer": 1,
+          "explain": "13 ÷ 5 = 2 remainder 3, so it is 2 3/5.",
+          "feedback": [
+            "13 ÷ 5 = 2 with a remainder of 3.",
+            "",
+            "The remainder goes over the original bottom number, 5."
           ]
         }
       ],
@@ -1350,6 +1712,13 @@
           "title": "4. Improper fractions",
           "url": "/ewExternalFiles/4.%20Imroper%20Fractions.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Improper Fractions",
+          "url": "https://www.mathsisfun.com/improper-fractions.html",
+          "desc": "Improper fractions and mixed numbers explained."
         }
       ],
       "challenge": {
@@ -1377,7 +1746,77 @@
           "title": "Which is easier?",
           "text": "Is 3 1/2 cups or 7/2 cups easier to measure? Why?"
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "EpXCr2iax5E",
+        "title": "Improper fractions to mixed numbers",
+        "channel": "Math with Mr. J",
+        "minutes": 5.9,
+        "notice": "See how many wholes are hiding inside a fraction with a big top number.",
+        "watch_for": [
+          "Find the division the teacher does with the top and bottom numbers.",
+          "Say what the quotient and the remainder each become.",
+          "Check by drawing the wholes."
+        ],
+        "after": {
+          "q": "What is 11/4 as a mixed number?",
+          "choices": [
+            "2 1/4",
+            "3 2/4",
+            "2 3/4"
+          ],
+          "answer": 2,
+          "explain": "11 ÷ 4 = 2 remainder 3, so it is 2 3/4.",
+          "feedback": [
+            "11 ÷ 4 = 2 with 3 left, not 1.",
+            "4 × 3 = 12, which is bigger than 11.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "Five beats in a bar: the jazz song that was “wrong”",
+        "dek": "Most songs count 4 beats in a bar. In 1959, a jazz band recorded one with 5.",
+        "beats": [
+          {
+            "when": "1959",
+            "title": "A tune in 5/4 time",
+            "text": "Dave Brubeck’s quartet recorded “Take Five”, written by saxophonist Paul Desmond. The title tells you the secret: five quarter-note beats in every bar. That is the fraction 5/4, an improper fraction.",
+            "where": "New York, USA"
+          },
+          {
+            "when": "Listen for it",
+            "title": "Count 1-2-3-4-5",
+            "text": "Most songs feel like 4/4: four beats of one quarter note each. In “Take Five”, each bar has one extra beat, so it feels like it keeps tripping forward."
+          },
+          {
+            "when": "Improper? No way",
+            "title": "More than a whole is just fine",
+            "text": "5/4 means more than one whole bar of 4/4. That is what “improper” means: the top is bigger than the bottom. It is not wrong, just bigger than 1."
+          }
+        ],
+        "sources": [
+          "Encyclopaedia Britannica: Dave Brubeck; Library of Congress: “Take Five” (National Recording Registry)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "5/4",
+            "is the time signature of “Take Five”. “Time signatures” look like fractions!"
+          ],
+          [
+            "7/4",
+            "The song “Money” by Pink Floyd is in 7/4 time."
+          ],
+          [
+            "4/4",
+            "is called “common time” and is the most common time signature in popular music."
+          ]
+        ]
+      }
     },
     {
       "slug": "compare-and-order",
@@ -1482,6 +1921,36 @@
             "",
             "You have fewer parts.",
             "The tops are different."
+          ]
+        },
+        {
+          "q": "Which fraction is closest to 1/2?",
+          "choices": [
+            "1/9",
+            "8/9",
+            "5/9"
+          ],
+          "answer": 2,
+          "explain": "Half of 9 is 4.5, so 5/9 is very close to 1/2.",
+          "feedback": [
+            "1/9 is much smaller than 1/2.",
+            "8/9 is close to 1, not 1/2.",
+            ""
+          ]
+        },
+        {
+          "q": "Order from smallest to largest: 1/2, 1/4, 3/4.",
+          "choices": [
+            "1/2, 1/4, 3/4",
+            "3/4, 1/2, 1/4",
+            "1/4, 1/2, 3/4"
+          ],
+          "answer": 2,
+          "explain": "1/2 = 2/4, so the order is 1/4, 2/4, 3/4.",
+          "feedback": [
+            "1/4 is smaller than 1/2. Think of quarters: 1/4, 2/4, 3/4.",
+            "That is from largest to smallest.",
+            ""
           ]
         }
       ],
@@ -1657,6 +2126,20 @@
           "title": "5. Compare and order",
           "url": "/ewExternalFiles/5.%20Compare%20&%20Order.pdf",
           "desc": "Mr. Polsky’s notes and practice."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Fractions",
+          "url": "https://www.mathsisfun.com/fractions_menu.html",
+          "desc": "Mathsisfun’s fractions menu with simple explanations."
+        },
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Fractions",
+          "url": "https://www.mathsisfun.com/fractions.html",
+          "desc": "Clear, friendly explanations of fractions with pictures."
         }
       ],
       "challenge": {
@@ -1684,7 +2167,77 @@
           "title": "Order a list",
           "text": "Order 1/3, 3/4, 5/8 and 1/2 from least to greatest. Use benchmarks."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "KNdUJQ_qd4U",
+        "title": "Comparing fractions",
+        "channel": "Math Antics",
+        "minutes": 6.5,
+        "notice": "Watch the three ways to compare fractions: same bottom, same top, and finding a common denominator.",
+        "watch_for": [
+          "Find which case is easiest to compare.",
+          "Watch how the common denominator is chosen.",
+          "Test the trick: does the bigger bottom number mean a bigger fraction?"
+        ],
+        "after": {
+          "q": "Which is bigger, 1/3 or 1/4?",
+          "choices": [
+            "1/4",
+            "1/3",
+            "They are equal"
+          ],
+          "answer": 1,
+          "explain": "The more pieces a whole is cut into, the smaller each piece is.",
+          "feedback": [
+            "A bigger bottom number means smaller pieces, so 1/4 is smaller.",
+            "",
+            "1/3 is cut into 3 parts, 1/4 into 4 parts. Thirds are bigger pieces."
+          ]
+        }
+      },
+      "true_story": {
+        "title": "The burger that people thought was too small",
+        "dek": "In the 1980s, one burger company lost a big battle with a fraction.",
+        "beats": [
+          {
+            "when": "1980s",
+            "title": "A bigger burger for the same price",
+            "text": "The A&W restaurant chain in the United States introduced a 1/3-pound burger to compete with McDonald’s 1/4-pound Quarter Pounder. It was bigger and cost the same. It also tasted better in tests.",
+            "where": "USA"
+          },
+          {
+            "when": "The problem",
+            "title": "Customers thought 1/4 was bigger",
+            "text": "The burger did not sell. Many customers thought 1/4 was bigger than 1/3 because 4 is bigger than 3. They believed they were getting less meat for the same money."
+          },
+          {
+            "when": "The lesson",
+            "title": "Bigger bottom, smaller piece",
+            "text": "A pizza cut into 3 slices has bigger slices than one cut into 4. 1/3 > 1/4. Comparing fractions the right way can save a business, and your lunch."
+          }
+        ],
+        "sources": [
+          "Alfred Taubman’s memoir Threshold Resistance (2007) and news reports on the A&W “Third Pounder”"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1/3 > 1/4",
+            "Yes, a third of a pizza is more than a quarter of the same pizza."
+          ],
+          [
+            "0.333...",
+            "is 1/3 as a decimal. The 3s never stop."
+          ],
+          [
+            "1/8",
+            "The “eighth note” in music is a fraction of a bar: eight of them fit in a bar of 4/4."
+          ]
+        ]
+      }
     },
     {
       "slug": "add-subtract-fractions",
@@ -1775,6 +2328,36 @@
             "",
             "The denominators are not added.",
             "You multiplied the numerators."
+          ]
+        },
+        {
+          "q": "What is 3/4 − 1/8?",
+          "choices": [
+            "5/8",
+            "2/4",
+            "2/8"
+          ],
+          "answer": 0,
+          "explain": "3/4 = 6/8. 6/8 − 1/8 = 5/8.",
+          "feedback": [
+            "",
+            "You cannot subtract tops and bottoms separately. Change 3/4 to eighths.",
+            "3/4 = 6/8, and 6/8 − 1/8 = 5/8."
+          ]
+        },
+        {
+          "q": "Estimate: is 2/5 + 3/8 more or less than 1?",
+          "choices": [
+            "More than 1",
+            "Less than 1",
+            "Exactly 1"
+          ],
+          "answer": 1,
+          "explain": "Both fractions are less than 1/2, so the sum is less than 1.",
+          "feedback": [
+            "2/5 and 3/8 are both less than 1/2, so they add to less than 1.",
+            "",
+            "2/5 + 3/8 = 31/40, which is less than 40/40."
           ]
         }
       ],
@@ -1942,7 +2525,15 @@
         "real_world": "Recipes and measuring tapes use fraction addition: 3/4 cup of flour plus 1/2 cup is 1 1/4 cups. Builders add fractions of an inch all the time.",
         "think": "You walk 3/4 km to school and 1/2 km to the park. How far in all? Write it as a mixed number."
       },
-      "activities": [],
+      "activities": [
+        {
+          "type": "explanation",
+          "provider": "Math Is Fun",
+          "title": "Adding Fractions",
+          "url": "https://www.mathsisfun.com/fractions_addition.html",
+          "desc": "Adding fractions with the same and different denominators."
+        }
+      ],
       "challenge": {
         "title": "Recipe doubler",
         "text": "Find a recipe with fractions of a cup. Add two amounts together, then find how much is left of a 2-cup bag after using them."
@@ -1968,11 +2559,98 @@
           "title": "Estimate first",
           "text": "Is 3/4 + 2/3 more or less than 1? Decide before you calculate."
         }
-      ]
+      ],
+      "video": {
+        "provider": "youtube",
+        "id": "CoCmsyFQ_Xc",
+        "title": "Adding fractions with unlike denominators",
+        "channel": "Math with Mr. J",
+        "minutes": 7.7,
+        "notice": "Watch how both fractions are changed to the same-size pieces before they can be added.",
+        "watch_for": [
+          "Find the common denominator the teacher picks.",
+          "Notice that only the top numbers are added.",
+          "Watch the final step: is the answer simplified?"
+        ],
+        "after": {
+          "q": "What is 1/2 + 1/4?",
+          "choices": [
+            "2/6",
+            "1/4",
+            "3/4"
+          ],
+          "answer": 2,
+          "explain": "1/2 = 2/4. 2/4 + 1/4 = 3/4.",
+          "feedback": [
+            "You cannot add the tops and the bottoms. Make the pieces the same size first.",
+            "You should end up with more than 1/2, not less.",
+            ""
+          ]
+        }
+      },
+      "true_story": {
+        "title": "A 3,500-year-old way to add 1/3 and 1/15",
+        "dek": "Egyptian scribes had no calculators, but they could add fractions with different bottoms.",
+        "beats": [
+          {
+            "when": "About 1550 BCE",
+            "title": "Splitting 2 loaves",
+            "text": "The Rhind Papyrus table says that 2/5 = 1/3 + 1/15. That means two fifths of a loaf is the same as a third of a loaf plus a fifteenth.",
+            "where": "Egypt"
+          },
+          {
+            "when": "Check it",
+            "title": "Make the pieces the same size",
+            "text": "1/3 = 5/15. So 5/15 + 1/15 = 6/15. Divide the top and bottom by 3 and you get 2/5. The scribe was right."
+          },
+          {
+            "when": "The skill",
+            "title": "Common denominators",
+            "text": "To add fractions with different bottoms, change them to a common denominator first. People have used this idea for at least 3,500 years."
+          }
+        ],
+        "whatif": {
+          "title": "Your turn",
+          "text": "Show that 1/2 + 1/3 = 5/6 using sixths."
+        },
+        "sources": [
+          "Rhind Mathematical Papyrus, 2/n table (British Museum EA 10058)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1/2 + 1/3 + 1/6",
+            "equals exactly 1. A whole in three unit fractions!"
+          ],
+          [
+            "5/6",
+            "of a pizza is left after you eat 1/6. Subtracting fractions is taking pieces away."
+          ],
+          [
+            "1/2 + 1/4 + 1/8 + 1/16 + ...",
+            "If you keep adding half of what is left, you get closer and closer to 1 but never go over."
+          ]
+        ]
+      }
     }
   ],
   "big_picture": {
     "hook": "Fractions are everywhere: pizza, recipes, measuring, music. They are numbers that live between the whole numbers.",
     "question": "How do fractions work, and how do we compare, convert and combine them?"
+  },
+  "hub_video": {
+    "provider": "youtube",
+    "id": "362JVVvgYPE",
+    "title": "Fractions!",
+    "channel": "Scratch Garden",
+    "minutes": 6.7,
+    "notice": "A fun introduction to what fractions are, and why we need them.",
+    "watch_for": [
+      "Find all the things that can be split into fractions.",
+      "Notice how every fraction needs equal parts.",
+      "Count the ways a fraction is used in real life."
+    ]
   }
 }

@@ -611,6 +611,21 @@
             "1": "4 060 is four thousand, sixty. You need forty thousand.",
             "3": "400 060 is four hundred thousand, sixty."
           }
+        },
+        {
+          "q": "Which number is “four million, twenty thousand, three”?",
+          "choices": [
+            "4 200 003",
+            "4 020 030",
+            "4 020 003"
+          ],
+          "answer": 2,
+          "explain": "4 million, 0 hundred thousand, 2 ten thousands, 0 thousands, 0 hundreds, 0 tens, 3 ones.",
+          "feedback": [
+            "4 200 003 has 2 hundred thousands, not 2 ten thousands. Say it: four million, two hundred thousand, three.",
+            "The last two digits say 30. The words say three, so the ones place is 3.",
+            ""
+          ]
         }
       ],
       "challenge": {
@@ -638,7 +653,50 @@
           "title": "Find a big number",
           "text": "Find a big number in the news. Read it aloud in groups of three."
         }
-      ]
+      ],
+      "true_story": {
+        "title": "The nine-year-old who named the biggest number",
+        "dek": "In the 1920s, an American mathematician asked his nephew to invent a name for a huge number. The name later became a famous company.",
+        "beats": [
+          {
+            "when": "About 1920",
+            "title": "A question for a child",
+            "text": "Mathematician Edward Kasner wanted a name for 1 followed by 100 zeros. He asked his nine-year-old nephew, Milton Sirotta, to make one up. Milton said: “googol”.",
+            "where": "New York, USA"
+          },
+          {
+            "when": "How big?",
+            "title": "A 1 and 100 zeros",
+            "text": "A googol is bigger than the number of atoms in the part of the universe we can see. Say it with place value: it has 101 digits, far past millions, billions and trillions."
+          },
+          {
+            "when": "1997",
+            "title": "A typo becomes a company",
+            "text": "Two students at Stanford University wanted to name their new search engine after this number. Someone misspelled it as “Google”. The name stuck.",
+            "where": "California, USA"
+          }
+        ],
+        "sources": [
+          "Kasner, E. and Newman, J. (1940), Mathematics and the Imagination; Google corporate history"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "1 000 000 000",
+            "is a billion: a 1 with 9 zeros. A million seconds is about 12 days, but a billion seconds is about 32 years."
+          ],
+          [
+            "101 digits",
+            "is how long a googol is: a 1 and 100 zeros."
+          ],
+          [
+            "about 8 billion",
+            "people live on Earth, a number written with 10 digits."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/the-ten-times-pattern.html",
@@ -944,6 +1002,21 @@
             "1": "That is 47 × 100. Times 10 moves digits one place.",
             "2": "That is 47 ÷ 10. Multiplying makes the number bigger."
           }
+        },
+        {
+          "q": "What is 10 times 4 500?",
+          "choices": [
+            "450 000",
+            "45 000",
+            "4 510"
+          ],
+          "answer": 1,
+          "explain": "Each digit moves one place left: 4 500 becomes 45 000.",
+          "feedback": [
+            "That is 100 times. Ten times moves every digit one place left.",
+            "",
+            "Multiplying by 10 does not add 10. Every digit shifts one place left."
+          ]
         }
       ],
       "challenge": {
@@ -971,7 +1044,50 @@
           "title": "Same digit, many values",
           "text": "Pick a digit. Write what it is worth in five different places."
         }
-      ]
+      ],
+      "true_story": {
+        "title": "A dot that became zero",
+        "dek": "Place value only works if you can show an empty place. People worked this out in India more than 1,700 years ago.",
+        "beats": [
+          {
+            "when": "About 3rd–4th century CE",
+            "title": "A dot in a birch-bark book",
+            "text": "The Bakhshali manuscript, found in a village near Peshawar (now in Pakistan), uses a dot as a placeholder for zero. Oxford scientists dated its birch bark in 2017. It is the oldest known written zero.",
+            "where": "South Asia"
+          },
+          {
+            "when": "628 CE",
+            "title": "Zero becomes a number",
+            "text": "The Indian mathematician Brahmagupta wrote rules for using zero in calculations, such as what happens when you add or multiply with it.",
+            "where": "India"
+          },
+          {
+            "when": "Today",
+            "title": "Why zero matters",
+            "text": "Without zero, 305 and 35 would look the same. Zero holds an empty place, so each digit is worth ten times more than the digit on its right."
+          }
+        ],
+        "sources": [
+          "University of Oxford (2017): radiocarbon dating of the Bakhshali manuscript; Encyclopaedia Britannica: Brahmagupta"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "×10",
+            "Every place is worth ten times the place to its right."
+          ],
+          [
+            "XL",
+            "is 40 in Roman numerals. The Romans had no zero, so they needed different symbols instead of an empty place."
+          ],
+          [
+            "1 digit",
+            "is all it takes to change a number a lot: 3 000 and 30 000."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/tenths-hundredths-thousandths.html",
@@ -1267,6 +1383,21 @@
             "1": "Count the decimal places: three places means thousandths.",
             "3": "The denominator of a decimal fraction is always 10, 100 or 1 000."
           }
+        },
+        {
+          "q": "Which is the value of the 7 in 4.073?",
+          "choices": [
+            "7 tenths",
+            "7 thousandths",
+            "7 hundredths"
+          ],
+          "answer": 2,
+          "explain": "The places go tenths, hundredths, thousandths. The 7 is in the hundredths place.",
+          "feedback": [
+            "The 7 is the second digit after the point, so it is hundredths.",
+            "Thousandths is the third digit after the point. The 3 is in that place.",
+            ""
+          ]
         }
       ],
       "challenge": {
@@ -1294,7 +1425,49 @@
           "title": "Split it again",
           "text": "Draw a square. Shade one tenth, then one hundredth of the whole. How small is it?"
         }
-      ]
+      ],
+      "true_story": {
+        "title": "The man who made fractions disappear",
+        "dek": "In 1585, a Flemish mathematician wrote a short booklet that changed how Europe did sums with parts.",
+        "beats": [
+          {
+            "when": "1585",
+            "title": "The Tenth",
+            "text": "Simon Stevin published “De Thiende”, which means “The Tenth”. He showed that you can write fractions of tenths, hundredths and thousandths just like whole numbers.",
+            "where": "Leiden, Netherlands"
+          },
+          {
+            "when": "The method",
+            "title": "Circled digits",
+            "text": "He had no decimal point. He wrote 5.912 as 5 ⓪ 9 ① 1 ② 2 ③, with a circle showing each place. It looked odd, but the idea was brilliant: parts of a whole can use the same place value as big numbers."
+          },
+          {
+            "when": "His promise",
+            "title": "Everyone can do it",
+            "text": "Stevin said decimals would make sums so simple that even ordinary people, such as merchants and surveyors, could do them. He was right."
+          }
+        ],
+        "sources": [
+          "Encyclopaedia Britannica: Simon Stevin; De Thiende (1585)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "0.1",
+            "is one tenth. It takes ten tenths to make 1."
+          ],
+          [
+            "0.001",
+            "is one thousandth. A millimetre is a thousandth of a metre."
+          ],
+          [
+            "1585",
+            "is the year Stevin explained decimals to Europe. Chinese and Arab mathematicians had used them earlier."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/read-and-write-decimals.html",
@@ -1620,6 +1793,21 @@
             "1": "0.03 is 3 hundredths, ten times smaller.",
             "2": "3.0 is three wholes."
           }
+        },
+        {
+          "q": "How do you say 0.06 in words?",
+          "choices": [
+            "six hundredths",
+            "six tenths",
+            "sixty"
+          ],
+          "answer": 0,
+          "explain": "The 6 is in the hundredths place: six hundredths.",
+          "feedback": [
+            "",
+            "0.6 is six tenths. 0.06 has the 6 in the hundredths place.",
+            "The decimal point makes this a part of a whole. It is smaller than 1."
+          ]
         }
       ],
       "challenge": {
@@ -1647,7 +1835,49 @@
           "title": "Which is bigger?",
           "text": "Is 0.7 bigger than 0.07? Explain with a drawing."
         }
-      ]
+      ],
+      "true_story": {
+        "title": "The fastest 9.58 seconds ever",
+        "dek": "In Berlin in 2009, Usain Bolt ran so fast that “nine and fifty-eight hundredths” became famous.",
+        "beats": [
+          {
+            "when": "August 16, 2009",
+            "title": "A final to remember",
+            "text": "At the World Championships in Berlin, Usain Bolt of Jamaica lined up for the 100 m final. The stadium was packed.",
+            "where": "Berlin, Germany"
+          },
+          {
+            "when": "9.58",
+            "title": "Nine and fifty-eight hundredths",
+            "text": "He crossed the line in 9.58 seconds. We say it as “nine and fifty-eight hundredths seconds”. The 9 is whole seconds, the 5 is five tenths and the 8 is eight hundredths."
+          },
+          {
+            "when": "A record that stands",
+            "title": "Still the fastest",
+            "text": "No one has run the 100 m faster in the years since. Timing to hundredths of a second is how races are fairly decided."
+          }
+        ],
+        "sources": [
+          "World Athletics: men’s 100 m world record, 9.58 s, Berlin, August 16, 2009"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "0.01 s",
+            "is smaller than the blink of an eye. Sprint timers measure to the hundredth."
+          ],
+          [
+            "9.58",
+            "is read “nine and fifty-eight hundredths”: say “and” only for the decimal point."
+          ],
+          [
+            "37.58 km/h",
+            "is Bolt’s average speed over the whole 100 m. His top speed was even faster."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/decimals-on-a-number-line.html",
@@ -1942,6 +2172,21 @@
             "1": "3.85 is past 3.8.",
             "3": "3.8 is an end point, not between."
           }
+        },
+        {
+          "q": "Which decimal is halfway between 0.4 and 0.5?",
+          "choices": [
+            "0.9",
+            "0.04",
+            "0.45"
+          ],
+          "answer": 2,
+          "explain": "Zoom in: 0.4 = 0.40 and 0.5 = 0.50, so the middle is 0.45.",
+          "feedback": [
+            "0.4 + 0.5 = 0.9, but halfway is half of that.",
+            "0.04 is smaller than 0.4.",
+            ""
+          ]
         }
       ],
       "challenge": {
@@ -1969,7 +2214,51 @@
           "title": "Zoom in",
           "text": "Draw a line from 0 to 1. Zoom in on the part between 0.3 and 0.4 and mark 0.35."
         }
-      ]
+      ],
+      "true_story": {
+        "title": "A mountain gets taller by eight metres",
+        "dek": "For decades, the tallest mountain in Canada was measured with a ruler, a map and a lot of guessing. Then came satellites.",
+        "beats": [
+          {
+            "when": "1925",
+            "title": "First to the top",
+            "text": "Mount Logan, in Yukon’s Saint Elias Mountains, was first climbed in 1925. It is Canada’s highest mountain.",
+            "where": "Yukon"
+          },
+          {
+            "when": "Before 1992",
+            "title": "About 5,951 m",
+            "text": "For many years the official height was around 5,951 metres, measured from far away with instruments.",
+            "where": ""
+          },
+          {
+            "when": "1992",
+            "title": "GPS on top",
+            "text": "A scientific team carried GPS equipment to the summit. They measured about 5,959 m. The mountain had not grown. The measurement had become more exact, like zooming in on a number line.",
+            "where": "Mount Logan, Yukon"
+          }
+        ],
+        "sources": [
+          "Natural Resources Canada / Geological Survey of Canada: Mount Logan (5,959 m, 1992 GPS survey); Encyclopaedia Britannica: Mount Logan"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "5 959 m",
+            "is Mount Logan’s height. That is almost 6 km."
+          ],
+          [
+            "0.5",
+            "is halfway between 0 and 1 on a number line."
+          ],
+          [
+            "zoom",
+            "Any two decimals have another decimal between them. Number lines can be zoomed in forever."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/compare-and-order-numbers.html",
@@ -2265,6 +2554,21 @@
             "0": "Look at the first place where the digits are different: the ten thousands.",
             "2": "The numbers are different. Find the first place where they differ."
           }
+        },
+        {
+          "q": "Which is greater: 0.8 or 0.75?",
+          "choices": [
+            "0.75",
+            "They are equal",
+            "0.8"
+          ],
+          "answer": 2,
+          "explain": "0.8 = 0.80, which is more than 0.75.",
+          "feedback": [
+            "0.75 has more digits, but 0.8 is 8 tenths, which is more than 7 tenths.",
+            "0.80 and 0.75 are different. Compare tenths first.",
+            ""
+          ]
         }
       ],
       "challenge": {
@@ -2292,7 +2596,49 @@
           "title": "Order a list",
           "text": "Write five decimals with different numbers of digits. Order them, then check on a number line."
         }
-      ]
+      ],
+      "true_story": {
+        "title": "A tie for gold, and a 16-year-old from Toronto",
+        "dek": "At the 2016 Olympics, two swimmers touched the wall at exactly the same time.",
+        "beats": [
+          {
+            "when": "August 11, 2016",
+            "title": "The 100 m freestyle final",
+            "text": "In Rio de Janeiro, 16-year-old Penny Oleksiak of Canada raced for gold against the best swimmers in the world.",
+            "where": "Rio de Janeiro, Brazil"
+          },
+          {
+            "when": "52.70",
+            "title": "Same time, same place",
+            "text": "Penny and American Simone Manuel finished in exactly 52.70 seconds. They tied, each winning gold. It set a new Olympic record."
+          },
+          {
+            "when": "Comparing",
+            "title": "Equal decimals",
+            "text": "When two decimals are exactly equal, the comparison sign is =. If a swimmer had done 52.71, the comparison would be 52.70 < 52.71. Penny won four medals that week, the first Canadian to do that at one Summer Games."
+          }
+        ],
+        "sources": [
+          "Olympics.com: Rio 2016 women’s 100 m freestyle; Swimming Canada / COC on Penny Oleksiak"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "52.70 = 52.7",
+            "Trailing zeros after a decimal point do not change the value."
+          ],
+          [
+            "0.5 > 0.45",
+            "Even though 45 is more than 5, 0.5 is bigger than 0.45. Compare place by place."
+          ],
+          [
+            "4 medals",
+            "is how many Penny Oleksiak won in Rio: 1 gold, 1 silver and 2 bronze."
+          ]
+        ]
+      }
     },
     {
       "path": "math/place-value/round-numbers.html",
@@ -2622,6 +2968,21 @@
             "1": "That is rounding to the nearest ten thousand.",
             "3": "That is rounding to the nearest million."
           }
+        },
+        {
+          "q": "Round 3 476 to the nearest hundred.",
+          "choices": [
+            "3 400",
+            "3 480",
+            "3 500"
+          ],
+          "answer": 2,
+          "explain": "The tens digit is 7 (5 or more), so round the hundreds up: 3 500.",
+          "feedback": [
+            "The tens digit is 7, so round up to 3 500.",
+            "That rounds to the nearest ten, not the nearest hundred.",
+            ""
+          ]
         }
       ],
       "challenge": {
@@ -2649,7 +3010,50 @@
           "title": "Round up on purpose",
           "text": "When would you always round up? When would you always round down?"
         }
-      ]
+      ],
+      "true_story": {
+        "title": "How tall is Everest? It depends how you round",
+        "dek": "The world’s highest mountain has been given many heights, partly because of rounding.",
+        "beats": [
+          {
+            "when": "1955",
+            "title": "8,848 metres",
+            "text": "A survey in India measured Everest at 8,848 m, which became the official height for decades.",
+            "where": "India and Nepal"
+          },
+          {
+            "when": "1999",
+            "title": "About 8,850 metres",
+            "text": "An American team used GPS and said 8,850 m. The two numbers are close, and each is a different round-off of the true height."
+          },
+          {
+            "when": "December 8, 2020",
+            "title": "8,848.86 metres",
+            "text": "China and Nepal announced a joint measurement: 8,848.86 m. Round to the nearest metre and you get 8,849 m. Round to the nearest hundred and it is 8,800 m. Which you use depends on how exact you need to be.",
+            "where": "Nepal and China"
+          }
+        ],
+        "sources": [
+          "Survey of India (1955); National Geographic Society / Boston Museum of Science (1999); Nepal and China joint announcement (December 8, 2020)"
+        ]
+      },
+      "wow_facts": {
+        "title": "Wait, really?",
+        "items": [
+          [
+            "8 848.86 m",
+            "is Everest’s official height since 2020."
+          ],
+          [
+            "5 or more",
+            "rounds up. 4 or less rounds down. 8 848.86 rounds up to 8 849."
+          ],
+          [
+            "~",
+            "The wavy equals sign (≈) means “about equal”. 8 849 ≈ 8 848.86."
+          ]
+        ]
+      }
     }
   ],
   "big_picture": {
