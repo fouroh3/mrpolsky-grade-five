@@ -34,6 +34,32 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .sent select{font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:var(--paper);color:var(--ink);padding:2px 4px;max-width:100%}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+
+/*g5-polish v1: roomier type, header band, card panels (Daniel: each interactive must look amazing)*/
+body{font-size:16px;background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg)}
+.app{max-width:1100px;margin:0 auto;padding:14px 18px;gap:12px}
+.top{padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7)}
+.top h1{color:#fff;font-size:clamp(20px,2.8vw,26px)}
+.top .hint{color:#eef3ff;font-size:15px}
+html.dark .top{background:linear-gradient(100deg,#1c3f7d,#3a2f80)}
+.panel,.stage{border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5)}
+.panel{padding:16px 18px}
+.btn{min-height:48px;font-size:16px;border-radius:14px;padding:8px 18px}
+.btn.pri{box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}
+.tabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .tabs .btn[aria-pressed=true]{color:#0d192b}
+.note{font-size:14.5px}
+.sent{font-size:clamp(19px,2.8vw,28px)!important;line-height:1.95!important;padding:18px 20px!important}
+.sent select{font-size:inherit!important;padding:4px 8px!important}
+.ch button,.ch2 button{font-size:16px!important;min-height:54px!important}
+.sc{font-size:clamp(17px,2.2vw,21px)!important;padding:18px!important}
+.steps span{font-size:13.5px!important;padding:10px 4px!important;border-radius:12px!important}
+table{font-size:15px!important}th,td{padding:6px 8px!important}.scroll{max-height:200px!important}
+.ctl label{font-size:14px!important}.ctl select{min-height:46px!important;font-size:16px!important}
+.blk{min-height:48px;font-size:17px;padding:6px 14px}
+.lab,.val{font-size:13px!important}svg.ch{max-height:330px!important}
+.fb{font-size:16px;padding:12px 14px}
+.hint{font-size:15px}
+@media(max-width:560px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.btn{min-height:44px;padding:6px 12px}.top .hint{display:block;font-size:13px}.sent{font-size:19px!important;padding:12px!important}}
 </style></head><body><div class="app">
 <div class="top"><h1>Build a hypothesis</h1><p class="hint">A hypothesis is a testable guess with a reason.</p></div>
 <div class="pane panel"><div class="tabs" id="tabs"></div><div class="sent" id="sent"></div><div class="row"><button class="btn pri" id="chk">Check my hypothesis</button></div><div id="fb" role="status"></div></div></div>
