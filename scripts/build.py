@@ -560,6 +560,7 @@ def build_home():
     h = SITE['home']
     stories, facts, photos = home_data()
     nlessons = sum(len(d.get('lessons', [])) for d in UNITS.values())
+    nvideos = sum(1 for d in UNITS.values() for l in d.get('lessons', []) if l.get('video'))
     def tile(s):
         ready = [u for u in s['units'] if u['id'] in UNITS]
         n = sum(len(UNITS[u['id']].get('lessons', [])) for u in ready)
@@ -605,9 +606,9 @@ def build_home():
                        'facts': [{**f, 'href': L(f['href'])} for f in facts]}, ensure_ascii=False).replace('</', '<\\/')
     hero_story = story_card(first, True) if first else ''
     body = (f'<div class="home-landing"><header class="home-hero2"><div class="hh-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1>'
-            f'<p>True stories, real photos, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
+            f'<p>True stories, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
             f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button>'
-            f'<ul class="hh-stats"><li><b>{nlessons}</b> lessons</li><li><b>{len(stories)}</b> true stories</li><li><b>{len(facts)}</b> “wait, really?” facts</li><li><b>{len(photos)}</b> real photos</li></ul>'
+            f'<ul class="hh-stats"><li><b>{nlessons}</b> lessons</li><li><b>{len(stories)}</b> true stories</li><li><b>{len(facts)}</b> “wait, really?” facts</li><li><b>{nvideos}</b> videos</li></ul>'
             f'<p class="home-quick"><span>Jump in:</span><a href="{L(UNITS["regions-of-canada"]["path"])}">Canada’s regions</a><a href="{L(UNITS["ancient-civilizations"]["path"])}">Ancient cities</a><a href="{L(UNITS["weather-climate"]["path"])}">Weather</a><a href="{L(UNITS["hatchet"]["path"])}">Hatchet</a></p></div>'
             f'<div class="hh-story" aria-live="polite"><div class="hh-story-head"><span>Story of the day</span><button type="button" class="hh-shuffle" aria-label="Show another true story">Another story ↻</button></div><div id="hh-story-slot">{hero_story}</div></div></header>'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
