@@ -172,7 +172,7 @@ def build_lesson(b, subj, unit, i, l):
               else f'<a class="pager-next" href="{L(unit["path"])}#review"><small>Finished? →</small><strong>Unit review</strong></a>')
     pager += '</nav>'
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") else unit)}'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit)}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
