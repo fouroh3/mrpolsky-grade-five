@@ -222,8 +222,9 @@ by = {l['slug']: l for l in d['lessons']}
 missing = [k for k in S if k not in by]
 if missing: sys.exit('unknown slugs: %s' % missing)
 for slug, (story, wow) in S.items():
-    by[slug]['story'] = story
-    by[slug]['wow'] = wow
+    by[slug]['true_story'] = story
+    by[slug]['wow_facts'] = wow
+    by[slug].pop('story', None); by[slug].pop('wow', None)
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=True, indent=1)
 open(P, 'a').write('\n')
 print('ok', len(S))

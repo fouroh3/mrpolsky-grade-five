@@ -39,7 +39,7 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - Not source-verified (general knowledge): Canadian service and casualty totals, Halifax Explosion toll, internment numbers, Calgary regiment details, McKinney, Parlby and Edwards biography details. Videos are linked, not embedded.
 
 ## Round 4 (story-first lessons, Dec 8 2026)
-- New shared opt-in components: lesson `story` ("The true story": dated beats read aloud with Learn It, a "What if / think about it" close and named sources) and `wow` ("Wait, really?" four-fact strip). CSS at the end of grade5.css; builders in extras.py and unit_pages.py.
+- New shared opt-in components: lesson `true_story` ("The true story": dated beats read aloud with Learn It, a "What if / think about it" close and named sources) and `wow_facts` ("Wait, really?" four-fact strip). CSS at the end of grade5.css; builders in extras.py and unit_pages.py.
 - All 12 lessons now open with a true, checked story: the circus at Charlottetown, Newfoundland's 6,989-vote result, the pig war, the bent last spike, the police who could not find Fort Whoop-Up, the one-tonne Klondike rule, Winnie the bear, Private Price's last two minutes, the Barr colony and Lloydminster, Judge Murphy's first day, the Senate seat that was not theirs, and the 1914 Women's Parliament.
 - Sources checked this round: Canadian Encyclopedia, Heritage Newfoundland, US National Park Service, Veterans Affairs Canada, Galt Museum NWMP site, CBC. Content is in tools/stories/add_true_stories.py (re-runnable).
 - Dropped as unconfirmed: locust swarms on the March West, a Chilkoot Maxim gun, the "living tree" quote.
