@@ -59,3 +59,9 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 
 ## Round 7 (photos, Dec 8 2026)
 - Four public-domain Wikimedia Commons photos, linked directly with credit and licence (shared `photo` field; self-host at the GoDaddy publish): Charlottetown delegates 1864 (Roberts, LAC), the last spike 1885 (Ross, LAC), packers on the Chilkoot Pass about 1898 (Hegg, MOHAI), Harry Colebourn and Winnie 1914 (Manitoba Provincial Archives). Each URL was loaded in the browser (all returned images). Not rendered in the build container, which cannot reach Commons.
+
+## Round 8 (figures re-checked against cited pages, Dec 8 2026)
+- Pig War: CE says peak was more than 400 American soldiers and five British warships with more than 1,000 men (text fixed; was 460 and 2,000). The "100 each" joint-occupation figure is unsourced, so it now says "a small force".
+- Internment: CE gives 8,579 men interned (5,954 of Austro-Hungarian origin, mostly Ukrainian) and about 80,000 registered as enemy aliens (text fixed).
+- Halifax Explosion about 2,000 deaths confirmed (CE: 1,946 by 2004). Troop movement in 1885: CE gives mobilization Mar 25 and arrival at Qu'Appelle by Apr 10, so "about two weeks" replaces "about 11 days".
+- Still not re-checked: Calgary regiment details and the 22,000 Japanese Canadian figure (standard figures).
