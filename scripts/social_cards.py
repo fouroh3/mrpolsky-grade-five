@@ -87,6 +87,7 @@ def main():
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
         title = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else ent.get('title', 'Grade 5')
         chips = None
+        is_home = rel == 'index.html'
         if rel == 'index.html':
             chips = [('Math', '#6aa6ff'), ('Science', '#3fd9c4'), ('Social Studies', '#ff9a4d'), ('Language Arts', '#ffcf5a')]
             title = 'Grade 5'
@@ -108,7 +109,7 @@ def main():
         desc = ent.get('description', '')
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice.'
-        cards.append({'slug': slug(rel), 'title': title, 'kicker': kicker, 'unit': unit, 'chips': chips,
+        cards.append({'slug': slug(rel), 'title': title, 'kicker': '' if is_home else kicker, 'unit': unit, 'chips': chips,
                       'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 125 if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else 110), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,

@@ -33,14 +33,14 @@ function html(c, v) {
   .btn{text-shadow:none}
   .k{font-size:${v ? 24 : 19}px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${c.accent2}}
   .u{font-size:${v ? 24 : 18}px;font-weight:700;color:#ffffffbb;margin-top:6px}
-  h1{margin-top:${v ? 22 : 18}px;font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  h1{margin-top:${c.kicker ? (v ? 22 : 18) : 0}px;font-size:${fs0}px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
   p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:${v ? 3 : 2};margin-top:${v ? 22 : 18}px;font-size:${v ? 28 : 22}px;line-height:1.4;color:#ffffffe6;font-weight:500}
   .chips{display:flex;flex-wrap:wrap;gap:${v ? 10 : 7}px;margin-top:${v ? 26 : 20}px}.chips span{color:#0b1f3a;font-weight:800;font-size:${v ? 21 : 15}px;padding:${v ? 9 : 7}px ${v ? 18 : 12}px;white-space:nowrap;border-radius:999px;text-shadow:none}
   .btn{position:absolute;left:${pad}px;bottom:${v ? 66 : 62}px;background:${c.accent2};color:${c.dark};font-weight:800;letter-spacing:.07em;font-size:${v ? 21 : 17}px;padding:${v ? 15 : 12}px ${v ? 30 : 26}px;border-radius:999px;text-transform:uppercase}
   .url{position:absolute;${v ? `left:${pad}px;bottom:24px;font-size:20px` : `left:${pad}px;bottom:30px;font-size:16px`};letter-spacing:.04em;font-weight:700;color:#ffffffd9}
   </style>${art}<div class=edge></div><div class=rim></div>
   <div class=brand><img src="${logo}">MR. POLSKY</div>
-  <div class=text><div class=k>${esc(c.kicker)}</div>${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${c.chips ? `<div class=chips>${c.chips.map(([n, col]) => `<span style="background:${col}">${esc(n)}</span>`).join('')}</div>` : ''}${(v ? c.desc : c.desc_wide) ? `<p>${esc(v ? c.desc : c.desc_wide)}</p>` : ''}</div>
+  <div class=text>${c.kicker ? `<div class=k>${esc(c.kicker)}</div>` : ''}${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${c.chips ? `<div class=chips>${c.chips.map(([n, col]) => `<span style="background:${col}">${esc(n)}</span>`).join('')}</div>` : ''}${(v ? c.desc : c.desc_wide) ? `<p>${esc(v ? c.desc : c.desc_wide)}</p>` : ''}</div>
   <div class=btn>Explore the ideas \u2192</div><div class=url>gradefive.mrpolsky.com</div>`;
 }
 
