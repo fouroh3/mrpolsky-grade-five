@@ -267,7 +267,7 @@ def video_section(v, sid='video', kicker='Watch and think'):
             f'<div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
             f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span><span class="video-play-title">{e(v["title"])}</span></button></div>'
-            f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · '
+            f'<p class="video-credit">Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minute{"" if v["minutes"] == 1 else "s"} · '
             f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>{extras.video_after(v)}</section>')
 
 def quiz_section(questions, sid, kicker, heading, intro):
