@@ -645,8 +645,9 @@ $$('[data-mission-filter]').forEach(row => {
       try {
         const d = fr.contentDocument; if (!d || !d.body) return;
         const cur = fr.getBoundingClientRect().height, hidden = over(d);
-        const need = bottom(d) + hidden + 32, cap = Math.max(maxH, Math.round(innerHeight * 0.95));
-        if (hidden > 0 || d.documentElement.scrollHeight > cur + 6) { if (need > cur + 4) set(Math.min(cap, need)); }
+        const sh = d.documentElement.scrollHeight;
+        const need = Math.max(bottom(d) + hidden + 32, sh > cur + 6 ? sh : 0), cap = Math.max(maxH, Math.round(innerHeight * 0.95), Math.min(need, 1200));
+        if (hidden > 0 || sh > cur + 6) { if (need > cur + 4) set(Math.min(cap, need)); }
         else if (!shrunk && !touched && need < cur - 90) { shrunk = true; set(Math.max(minH, need)); }
       } catch (e) { /* cross-origin: leave as is */ }
     };
