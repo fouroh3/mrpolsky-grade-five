@@ -1375,3 +1375,34 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
   .story-strip-grid>*{grid-column:span 2}
   .story-strip-grid>:nth-last-child(2):nth-child(3n+1),.story-strip-grid>:last-child:nth-child(3n+2){grid-column:span 3}
 }
+
+/* ===== Layout pass 8: one vertical rhythm for every lesson and hub (Daniel: uneven gaps, uneven bottom padding, narrow content in wide boxes) ===== */
+.reference-unit .reference-content{display:flex;flex-direction:column;gap:var(--blk-gap,36px)}
+.reference-unit .reference-content>*{margin-top:0!important;margin-bottom:0!important}
+.reference-unit .reference-content>.topic-section:not(.go-further):not(.challenge-section):not(.video-section):not(.guided-section),.reference-unit .reference-content>section:not(.video-section):not(.guided-section):not(.go-further):not(.challenge-section){padding-top:0!important;padding-bottom:0!important}
+.reference-unit .reference-content>.topic-section:first-child{padding-top:0!important}
+/* boxed blocks: identical padding on all four sides */
+.reference-unit .reference-content>.video-section,.reference-unit .reference-content>.guided-section,.reference-unit .reference-content>.challenge-section,.reference-unit .reference-content>.go-further,.reference-unit .reference-content>.misconception{padding:var(--blk-pad,28px)!important;box-sizing:border-box}
+.reference-unit .reference-content>.grownups,.reference-unit .reference-content>.lesson-steps{padding:var(--blk-pad,28px)!important}
+.reference-unit .reference-content>.guided-section>:last-child,.reference-unit .reference-content>.misconception>:last-child,.reference-unit .reference-content>.video-section>:last-child{margin-bottom:0}
+@media(max-width:760px){.reference-unit{--blk-gap:28px;--blk-pad:20px}}
+/* misconception: the "why" box spans the container */
+.misconception>details{width:100%;max-width:none;box-sizing:border-box}
+/* guided practice: question on the left, answer controls on the right, feedback underneath, so wide boxes are not mostly empty */
+@media(min-width:900px){
+  .guided-step{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-5,1.5rem);align-items:center;padding:18px 22px}
+  .guided-step>label{margin:0}
+  .guided-step>div{flex-wrap:nowrap;justify-content:flex-end}
+  .guided-step>.guided-feedback{grid-column:1/-1}
+  .guided-step>.guided-feedback:empty{display:none}
+}
+.guided-section .guided-step+.guided-step{margin-top:12px}
+
+.reference-unit .reference-content>.advertising-break{padding-bottom:18px!important}
+/* Learn It: every block (story, ideas, facts, photos, words, did-you-know, curious) sits the same distance apart */
+.reference-unit .reference-content>#learn{display:flex;flex-direction:column;gap:32px}
+.reference-unit .reference-content>#learn>*{margin-top:0!important;margin-bottom:0!important}
+.reference-unit .reference-content>#learn>.section-kicker{margin-bottom:-26px!important}
+.reference-unit .reference-content>#learn>h2:has(+.read-row){margin-bottom:-22px!important}
+.reference-unit .reference-content>#learn>.read-row{margin-top:0}
+@media(max-width:760px){.reference-unit .reference-content>#learn{gap:26px}}
