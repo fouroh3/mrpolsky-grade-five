@@ -1,0 +1,67 @@
+/* Topic themes for the Math labs: each lab dresses like the thing it teaches. Scoped by html[data-theme]. Loaded after math-lab-skin.css. */
+/* ---------- chalkboard: column, division, decimal, shift, times ---------- */
+html[data-theme=chalk] body{background:linear-gradient(#caa56a,#b88f52);}
+html[data-theme=chalk] .top{background:repeating-linear-gradient(90deg,#8a5a2d 0 38px,#7a4d24 38px 40px),#8a5a2d;border:4px solid #5b3a18;box-shadow:inset 0 0 0 2px #c9944f,0 8px 22px rgba(60,35,10,.35)}
+html[data-theme=chalk] .top h1{font-family:"Patrick Hand","Comic Sans MS","Segoe Print",cursive;font-size:clamp(22px,3.4vw,30px);letter-spacing:.5px}
+html[data-theme=chalk] .pane,html[data-theme=chalk] .panel,html[data-theme=chalk] .work,html[data-theme=chalk] .stage{--paper:#24493a;--ink:#f5f2e3;--muted:#cddccb;--line:#5b8470;--soft:#33604d;--blue:#ffe08a;--teal:#9ee8c9;--red:#ffb4a8;--gold:#ffe08a;background:#24493a;border:8px solid #8a5a2d;border-radius:10px;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 8px 18px rgba(60,35,10,.3);color:#f5f2e3;font-family:"Patrick Hand","Segoe Print","Comic Sans MS",system-ui,sans-serif;font-size:clamp(17px,1.7vw,21px)}
+html[data-theme=chalk] .pane .btn,html[data-theme=chalk] .panel .btn{background:transparent;border:2px dashed #f5f2e3;color:#f5f2e3;font-family:inherit;border-radius:8px}
+html[data-theme=chalk] .pane .btn.pri,html[data-theme=chalk] .panel .btn.pri{background:#ffe08a;color:#2a2a10;border:2px solid #ffe08a}
+html[data-theme=chalk] input{background:rgba(255,255,255,.1)!important;color:#fff!important;border:2px dashed #f5f2e3!important;font-family:inherit!important}
+/* ---------- bakery: fraction labs ---------- */
+html[data-theme=bakery] body{background:repeating-conic-gradient(#fff3e0 0 25%,#ffe3c2 0 50%) 0 0/36px 36px}
+html[data-theme=bakery] .top{background:repeating-linear-gradient(45deg,#c2410c 0 14px,#ea580c 14px 28px);border:4px solid #fff;outline:3px solid #c2410c;box-shadow:0 8px 20px rgba(124,45,18,.3)}
+html[data-theme=bakery] .top h1{font-family:"Fredoka","Baloo 2","Trebuchet MS",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html[data-theme=bakery] .pane,html[data-theme=bakery] .panel,html[data-theme=bakery] .work,html[data-theme=bakery] .stage{--paper:#fffaf0;--soft:#ffecd1;--line:#efcd9a;--blue:#c2410c;--teal:#0f766e;background:#fffaf0;border:3px dashed #e0a458}
+html[data-theme=bakery].dark .pane,html[data-theme=bakery].dark .panel,html[data-theme=bakery].dark .work,html[data-theme=bakery].dark .stage{--paper:#3a2a1c;--soft:#4d3924;--line:#7a5a38;--blue:#fdba74;--ink:#fff4e0;background:#3a2a1c}
+/* ---------- receipt: decimal shop ---------- */
+html[data-theme=receipt] body{background:linear-gradient(#e8f5e9,#c8e6c9)}
+html[data-theme=receipt] .top{background:#166534;border-radius:6px 6px 24px 24px;padding-top:26px}html[data-theme=receipt] .top:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#fff 0 28px,#15803d 28px 56px)}
+html[data-theme=receipt] .top h1{font-family:"Fredoka",system-ui,sans-serif}
+html[data-theme=receipt] .pane,html[data-theme=receipt] .panel,html[data-theme=receipt] .work,html[data-theme=receipt] .stage{--paper:#fffef7;--line:#b9b49a;--blue:#166534;background:#fffef7;font-family:"Courier Prime","Courier New",monospace;border:0;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.18);background-image:linear-gradient(transparent 31px,rgba(0,0,0,.05) 32px);background-size:100% 32px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),97% 100%,94% calc(100% - 12px),91% 100%,88% calc(100% - 12px),85% 100%,82% calc(100% - 12px),79% 100%,76% calc(100% - 12px),73% 100%,70% calc(100% - 12px),67% 100%,64% calc(100% - 12px),61% 100%,58% calc(100% - 12px),55% 100%,52% calc(100% - 12px),49% 100%,46% calc(100% - 12px),43% 100%,40% calc(100% - 12px),37% 100%,34% calc(100% - 12px),31% 100%,28% calc(100% - 12px),25% 100%,22% calc(100% - 12px),19% 100%,16% calc(100% - 12px),13% 100%,10% calc(100% - 12px),7% 100%,4% calc(100% - 12px),0 100%)}
+html[data-theme=receipt].dark .pane,html[data-theme=receipt].dark .panel,html[data-theme=receipt].dark .work,html[data-theme=receipt].dark .stage{--paper:#2d2d24;--ink:#f7f2d8;--line:#6a6650;--blue:#86efac;background-color:#2d2d24}
+/* ---------- blueprint: geometry labs ---------- */
+html[data-theme=blueprint] body{background:#0a2f66}
+html[data-theme=blueprint] .top{background:linear-gradient(#0b3a7e,#082a5c);border:2px solid #7dd3fc;box-shadow:0 0 0 4px #0a2f66,0 0 0 6px #7dd3fc55;border-radius:6px}
+html[data-theme=blueprint] .top h1{font-family:"Share Tech Mono","Courier New",monospace;letter-spacing:1px;text-transform:uppercase;font-size:clamp(17px,2.6vw,23px)}
+html[data-theme=blueprint] .pane,html[data-theme=blueprint] .panel,html[data-theme=blueprint] .work,html[data-theme=blueprint] .stage{--paper:#0f4590;--ink:#e7f2ff;--muted:#a9cdf5;--line:#3d7ac4;--soft:#1a58ad;--blue:#7dd3fc;--teal:#5eead4;--red:#fda4af;--gold:#fde68a;background-color:#0f4590;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;border:2px solid #7dd3fc;border-radius:6px;color:#e7f2ff;font-family:"Share Tech Mono","DM Sans",system-ui,monospace}
+html[data-theme=blueprint] .pane .btn,html[data-theme=blueprint] .panel .btn{background:rgba(255,255,255,.08);border:1.5px solid #7dd3fc;color:#e7f2ff;border-radius:4px}
+html[data-theme=blueprint] .pane .btn.pri,html[data-theme=blueprint] .panel .btn.pri{background:#7dd3fc;color:#082a5c;border-color:#7dd3fc}
+html[data-theme=blueprint] input{background:rgba(255,255,255,.1)!important;color:#fff!important;border:2px solid #7dd3fc!important;border-radius:4px!important}
+html[data-theme=blueprint] svg text{fill:#e7f2ff}
+/* ---------- workshop: nets, prisms, capacity ---------- */
+html[data-theme=workshop] body{background:#e6d2ab}
+html[data-theme=workshop] .top{background:repeating-linear-gradient(0deg,#c99a5b 0 6px,#b98a4b 6px 8px);border:3px solid #8a5f2a;border-radius:8px;box-shadow:inset 0 -10px 0 rgba(255,255,255,.12),0 8px 18px rgba(80,50,10,.3)}
+html[data-theme=workshop] .top:before{content:"";position:absolute;left:50%;top:-4px;width:120px;height:20px;transform:translateX(-50%);background:rgba(255,240,200,.7);border-radius:2px;z-index:0}
+html[data-theme=workshop] .top h1{font-family:"Fredoka","Trebuchet MS",sans-serif;text-shadow:0 2px 0 rgba(60,35,10,.4)}
+html[data-theme=workshop] .pane,html[data-theme=workshop] .panel,html[data-theme=workshop] .work,html[data-theme=workshop] .stage{--paper:#f6e8c8;--ink:#3a2a14;--muted:#6b5532;--line:#caa96a;--soft:#efd9a6;--blue:#b45309;background:#f6e8c8;border:2px dashed #b58a4a;background-image:radial-gradient(rgba(120,80,20,.08) 1px,transparent 1.5px);background-size:14px 14px}
+html[data-theme=workshop] .pane .btn.pri,html[data-theme=workshop] .panel .btn.pri{background:linear-gradient(120deg,#b45309,#d97706)}
+html[data-theme=workshop].dark body{background:#3a2c18}html[data-theme=workshop].dark .pane,html[data-theme=workshop].dark .panel,html[data-theme=workshop].dark .work,html[data-theme=workshop].dark .stage{--paper:#46341c;--ink:#fdf0d5;--muted:#e2cfa5;--line:#7a5b2e;--soft:#5a4424;--blue:#fbbf24;background-color:#46341c}
+/* ---------- gameshow: likelihood, chance, fact frenzy ---------- */
+html[data-theme=gameshow] body{background:radial-gradient(circle at 50% 0,#4c1d95,#1e0a45 70%)}
+html[data-theme=gameshow] .top{background:linear-gradient(120deg,#7c3aed,#db2777);border:3px solid #fbbf24;box-shadow:0 0 18px #fbbf2488,inset 0 0 0 3px #7c1d6f;border-image:none}
+html[data-theme=gameshow] .top:before{content:"";position:absolute;inset:4px;border-radius:14px;border:3px dotted #fde68a;pointer-events:none}
+html[data-theme=gameshow] .top h1{font-family:"Fredoka","Baloo 2",system-ui,sans-serif;text-shadow:0 0 12px #fde68a99;font-size:clamp(22px,3.4vw,30px)}
+html[data-theme=gameshow] .pane,html[data-theme=gameshow] .panel,html[data-theme=gameshow] .work,html[data-theme=gameshow] .stage{--paper:#2a1160;--ink:#fff7e0;--muted:#d9c8ff;--line:#6d4bc2;--soft:#3c1d85;--blue:#fbbf24;--teal:#5eead4;--red:#fda4af;--gold:#fde68a;background:linear-gradient(#2a1160,#1d0b46);border:3px solid #fbbf24;box-shadow:0 0 22px #fbbf2455;color:#fff7e0}
+html[data-theme=gameshow] .pane .btn,html[data-theme=gameshow] .panel .btn{background:rgba(255,255,255,.08);border:2px solid #a78bfa;color:#fff7e0}
+html[data-theme=gameshow] .pane .btn.pri,html[data-theme=gameshow] .panel .btn.pri{background:linear-gradient(#fde047,#f59e0b);color:#3b1d00;border:0;box-shadow:0 4px 0 #b45309}
+html[data-theme=gameshow] input{background:rgba(255,255,255,.12)!important;color:#fff!important;border:2px solid #fbbf24!important}
+/* ---------- arena: bracket lab ---------- */
+html[data-theme=arena] body{background:linear-gradient(#dbeafe,#f8fafc)}
+html[data-theme=arena] .top{background:linear-gradient(#0b1f4b,#13306e);border-top:6px solid #dc2626;border-bottom:6px solid #1d4ed8;border-radius:10px}
+html[data-theme=arena] .top h1{font-family:"Oswald","Impact","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:2px}
+html[data-theme=arena] .pane,html[data-theme=arena] .panel,html[data-theme=arena] .work,html[data-theme=arena] .stage{--paper:#ffffff;--blue:#1d4ed8;background:#fff;border:3px solid #0b1f4b;border-radius:10px;background-image:linear-gradient(90deg,transparent 49.5%,rgba(220,38,38,.35) 49.5% 50.5%,transparent 50.5%)}
+html[data-theme=arena].dark .pane,html[data-theme=arena].dark .panel,html[data-theme=arena].dark .work,html[data-theme=arena].dark .stage{--paper:#10244d;background:#10244d}
+/* ---------- garden: factor lab ---------- */
+html[data-theme=garden] body{background:linear-gradient(#e6f6e8,#d0eed6)}
+html[data-theme=garden] .top{background:linear-gradient(120deg,#15803d,#0f766e);border-radius:22px 22px 22px 6px}
+html[data-theme=garden] .pane,html[data-theme=garden] .panel,html[data-theme=garden] .work,html[data-theme=garden] .stage{--paper:#fbfff9;--soft:#e2f5e6;--line:#bfe3c7;--blue:#15803d;background:#fbfff9;border:2px solid #86efac;border-radius:22px 22px 6px 22px}
+html[data-theme=garden].dark body{background:#0e2a1a}html[data-theme=garden].dark .pane,html[data-theme=garden].dark .panel,html[data-theme=garden].dark .work,html[data-theme=garden].dark .stage{--paper:#143323;--soft:#1d4a33;--line:#2f6b4a;--blue:#86efac;background:#143323}
+/* tagline under the title */
+.ml-tag{position:relative;z-index:1;flex-basis:100%;margin:-2px 0 0;font:600 14px/1.3 "DM Sans",system-ui,sans-serif;opacity:.92}
+html[data-theme=chalk] .ml-tag,html[data-theme=blueprint] .ml-tag{font-family:inherit}
+html[data-theme=blueprint] b[style*="c2410c"]{color:#ffb27a!important}html[data-theme=blueprint] b[style*="0f766e"],html[data-theme=blueprint] b[style*="15803d"]{color:#7ef0c6!important}
+html[data-theme=gameshow] .scene{background:rgba(255,255,255,.1)!important;color:#fff}
+html[data-theme=arena] .pane,html[data-theme=arena] .panel,html[data-theme=arena] .work,html[data-theme=arena] .stage{background-image:none}
+html[data-theme] .top{padding:8px 14px}html[data-theme] .ml-tag{font-size:13px}
+html[data-theme=chalk] .pane,html[data-theme=chalk] .panel,html[data-theme=chalk] .work,html[data-theme=chalk] .stage{border-width:5px}
+html[data-theme] .app{gap:8px;padding-top:8px;padding-bottom:2px}
