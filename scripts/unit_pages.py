@@ -87,12 +87,16 @@ def worked(examples, e, clue=False):
                   f'<button class="secondary" type="button" data-next-step>Show next {"clue" if clue else "step"}</button><button class="text-button" type="button" data-all-steps>Show all</button></div></article>')
     return f'<div class="worked-grid">{cards}</div>'
 
+def _gw(g):
+    """Answer-box width in ch from the longest accepted answer, so a one-word answer never gets a full-width box."""
+    return max(10, min(34, max(len(a) for st in g['steps'] for a in st['answers']) + 7))
+
 def guided(g, e):
     steps = ''
     for n, s in enumerate(g['steps']):
         data = e(json.dumps({'answers': s['answers'], 'hint': s['hint'], 'explain': s['explain']}, ensure_ascii=False))
         steps += (f'<form class="guided-step" data-guided="{data}"><label for="g-{n}"><span>Step {n + 1}</span>{e(s["q"])}</label>'
-                  f'<div><input id="g-{n}" type="text" autocomplete="off" required>'
+                  f'<div><input id="g-{n}" class="g-sized" style="--w:{_gw(g)}ch" type="text" autocomplete="off" required>'
                   '<button class="primary">Check this step</button><button type="button" class="text-button" data-guided-hint>Hint</button></div>'
                   '<p class="guided-feedback" role="status" aria-live="polite"></p></form>')
     return steps

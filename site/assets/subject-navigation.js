@@ -8,8 +8,8 @@
  groups.forEach(group=>{
   const button=group.querySelector('button'),panel=group.querySelector('.subject-nav-panel');
   button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')==='true';if(expanded&&group.dataset.openedBy!=='hover')close(group);else open(group,'click');});
-  group.addEventListener('mouseenter',()=>{if(fine.matches)open(group,'hover');});
-  group.addEventListener('mouseleave',()=>{if(group.dataset.openedBy==='hover')group.closeTimer=setTimeout(()=>{if(!group.contains(document.activeElement))close(group);},180);});
+  group.addEventListener('mouseenter',()=>{if(fine.matches){clearTimeout(group.openTimer);group.openTimer=setTimeout(()=>open(group,'hover'),110);}});
+  group.addEventListener('mouseleave',()=>{clearTimeout(group.openTimer);if(group.dataset.openedBy==='hover')group.closeTimer=setTimeout(()=>{if(!group.contains(document.activeElement))close(group);},180);});
   group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget))close(group);});
   button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(group,'keyboard');const links=[...panel.querySelectorAll('a')];(e.key==='ArrowDown'?links[0]:links.at(-1)).focus();}});
   group.addEventListener('keydown',e=>{

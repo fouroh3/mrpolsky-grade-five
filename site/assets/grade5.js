@@ -81,13 +81,27 @@ $$('.video-frame').forEach(f => {
   f.replaceChildren(i);
 });
 
-/* Worked examples: reveal one step at a time */
+/* Worked examples / Look closer: reveal one step (clue) at a time, with a progress strip and a "locked" slot so the card never looks empty */
 $$('.worked-card').forEach(card => {
-  const steps = $$('li', card); steps.forEach((li, n) => { if (n) li.hidden = true; });
-  const next = $('[data-next-step]', card), all = $('[data-all-steps]', card);
-  const done = () => { next.disabled = true; next.textContent = /clue/.test(next.textContent) ? 'All clues shown' : 'All steps shown'; };
-  next?.addEventListener('click', () => { const h = steps.find(li => li.hidden); if (h) h.hidden = false; if (!steps.some(li => li.hidden)) done(); });
-  all?.addEventListener('click', () => { steps.forEach(li => li.hidden = false); done(); });
+  const steps = $$('li', card), total = steps.length; steps.forEach((li, n) => { if (n) li.hidden = true; });
+  const next = $('[data-next-step]', card), all = $('[data-all-steps]', card), clue = /clue/.test(next?.textContent || '');
+  const word = clue ? 'Clue' : 'Step';
+  if (total < 2) { $('.worked-actions', card)?.remove(); return; }
+  const bar = document.createElement('div'); bar.className = 'worked-progress';
+  bar.innerHTML = '<span class="wp-label"></span><span class="wp-dots" aria-hidden="true">' + steps.map(() => '<i></i>').join('') + '</span>';
+  const lock = document.createElement('button'); lock.type = 'button'; lock.className = 'worked-locked';
+  $('.worked-steps', card).before(bar); $('.worked-steps', card).after(lock);
+  const render = () => {
+    const shown = steps.filter(li => !li.hidden).length, left = total - shown;
+    $('.wp-label', bar).textContent = `${word} ${shown} of ${total}`;
+    $$('i', bar).forEach((d, n) => d.classList.toggle('on', n < shown));
+    lock.hidden = !left; lock.textContent = left ? `🔒 ${left} more ${word.toLowerCase()}${left > 1 ? 's' : ''} to uncover. Tap to reveal ${word.toLowerCase()} ${shown + 1}.` : '';
+    if (!left) { next.disabled = true; next.textContent = clue ? 'All clues shown' : 'All steps shown'; }
+  };
+  const step = () => { const h = steps.find(li => li.hidden); if (h) h.hidden = false; render(); };
+  next?.addEventListener('click', step); lock.addEventListener('click', step);
+  all?.addEventListener('click', () => { steps.forEach(li => li.hidden = false); render(); });
+  render();
 });
 
 /* Guided practice */
