@@ -39,7 +39,22 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .reveal{border-left:5px solid var(--gold);padding:4px 10px;margin-top:6px;background:var(--soft);border-radius:0 10px 10px 0}
 .bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:6px 0;font:800 12px/26px Manrope,sans-serif;color:#fff}
 .bar span{text-align:center;overflow:hidden;white-space:nowrap}
-</style></head><body><div class="app">
+/*theme:start*/
+:root{--paper:#fbf6e8;--bg:#e9dfc4;--ink:#2a2118;--muted:#6b5a41;--line:#cdb98c;--soft:#f1e7c8;--blue:#7a1f1f;--gold:#8a5a12;--edge:#8a6d3b}
+html.dark{--paper:#2a2418;--bg:#1b1710;--ink:#f1e6c8;--muted:#cdbb96;--line:#5a4b2e;--soft:#3a301c;--blue:#f0a8a0;--edge:#a58a58}
+body{background:var(--bg) repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 5px)}
+.panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line)}
+.tabs button,.steps button,.btn{border-radius:4px}
+
+:root{--blue:#1b1b1b}html.dark{--blue:#f1e6c8}
+.top{display:block;text-align:center;border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:6px 4px 8px;margin:0 0 2px}
+.top::before{content:"★ EXTRA ★  A TRUE STORY  ★ EXTRA ★";display:block;font:700 11px "Special Elite",monospace;letter-spacing:.3em;color:var(--muted)}
+h1{font:900 clamp(24px,5vw,38px)/1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+.hint{display:block;font:italic 13px Georgia,serif;margin-top:3px}
+.tabs button{font-family:"Special Elite",monospace;font-weight:400}.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.big{font:900 clamp(20px,3.4vw,28px)/1.1 "Playfair Display",Georgia,serif}
+.pane p{font-family:Georgia,serif;font-size:16px}.tag{background:var(--ink);color:var(--paper);border-radius:2px;font-family:"Special Elite",monospace;letter-spacing:.08em}
+.ch button{font-family:Georgia,serif;border-radius:4px}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
 <div class="top"><h1>Almost not Canada</h1><p class="hint">Pick a close call. Guess, then see what happened.</p></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="pane panel" id="pane"></div></div>
