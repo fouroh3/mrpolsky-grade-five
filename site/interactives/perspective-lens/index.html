@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The perspective lens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .btn{min-height:40px;padding:4px 12px}
+.event{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}.event b{display:block;font:800 16px/1.2 Manrope,sans-serif}
+.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.lens{display:grid;gap:2px;justify-items:center;text-align:center;padding:10px 6px;min-height:84px}
+.lens .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.lens small{color:var(--muted);font-weight:500}
+.card3 dl{margin:6px 0 0;display:grid;gap:8px}.card3 dt{font-weight:800;color:var(--blue);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.card3 dd{margin:0}
+.found{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.q{margin-top:10px}.q .btn{display:block;width:100%;margin-top:6px}
+@media(max-width:560px){.lenses{grid-template-columns:1fr}.lens{grid-template-columns:auto 1fr;justify-items:start;text-align:left;min-height:56px;align-items:center;column-gap:10px}.lens .dot{grid-row:span 2}.hint{display:none}}
+
+</style></head><body><div class="app">
+<div class="top"><h1>The perspective lens</h1><p class="hint">Same event. Different stories. Look through each lens.</p></div>
+<div class="main" id="main"></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var D=[
+{t:'Battle of Kadesh',ev:'About 1274 BCE, near the Orontes River (today on the border of Lebanon and Syria), the army of Egypt’s pharaoh Ramesses II fought the Hittite army. Who won?',
+ lenses:[
+ {n:'Pharaoh’s temple walls',s:'Carved in Egypt',c:'#b45309',who:'Ramesses II’s own artists and scribes. They carved the story on temple walls, including Abu Simbel.',says:'Ramesses was ambushed, but he charged in with his bodyguard and beat the Hittites almost on his own.',why:'To show Egyptians and the gods that their king was strong and chosen.',miss:'That the Hittites kept control of the area, and that Ramesses did not capture Kadesh.'},
+ {n:'Hittite records',s:'Found at Hattusa',c:'#0f766e',who:'Hittite scribes. Their records were found on clay tablets in the Hittite capital, Hattusa (in today’s Türkiye).',says:'The Hittites kept control of the area, and Ramesses had to pull back from Kadesh.',why:'To record that their king held the land. They never wrote a long battle story like Egypt’s.',miss:'Details of the fighting. We have only short mentions.'},
+ {n:'Historians today',s:'Study both sides',c:'#1464ed',who:'Archaeologists and historians who compare every source and look at what happened next.',says:'Most call it a draw. About 15 years later, around 1258 BCE, the two kings signed a peace treaty. It is the oldest peace treaty we know of.',why:'To work out what most likely happened, using more than one source.',miss:'Certainty. New discoveries could change the story.'}],
+ q:'Ramesses had his “victory” carved in stone in several temples. Does that prove he won?',
+ a:['Yes. Stone lasts, so it must be true.','No. It shows what he wanted people to believe. We need other sources too.','No. Carvings are never useful to historians.'],
+ r:1,f:['Stone lasts, but a carving only shows who paid for it and what they wanted to say.','Right! It is a very valuable source, but it is one side’s story. Compare it with other sources.','Carvings are very useful. They just need to be compared with other evidence.']},
+{t:'The soccer rule',ev:'Your school makes a new rule: the big field can be used for soccer only on Fridays. Is it a good rule?',
+ lenses:[
+ {n:'A Grade 5 student',s:'Plays at lunch',c:'#be123c',who:'A student who plays soccer every lunch hour.',says:'It is unfair! We lost our best place to play, four days a week.',why:'To protect something they love and to be treated fairly.',miss:'That smaller kids were getting bumped, and that a neighbour was upset.'},
+ {n:'The principal',s:'Runs the school',c:'#1464ed',who:'The person in charge of safety for 400 students.',says:'Younger students were getting hurt in crowded games, so soccer needs its own day.',why:'To keep everyone safe and give every group a turn.',miss:'How much the soccer players enjoy the field every day.'},
+ {n:'The neighbour',s:'Lives by the field',c:'#0f766e',who:'A person who lives next to the school.',says:'Balls fly into my garden and it is very loud at lunch. A rule helps me too.',why:'To have a calm home and a safe garden.',miss:'What the field means to students.'}],
+ q:'How could the school find a fair solution?',
+ a:['Listen to all three, share the facts, and look for a plan that helps everyone.','Let the loudest group decide.','Ask only the principal, because the principal is in charge.'],
+ r:0,f:['Yes! Understanding every perspective, then using facts, is how informed citizens solve problems.','The loudest voice is not always the one with the best reasons.','The principal’s view matters, but other people are affected and have facts too.']}];
+var ci=0,seen={};
+function draw(){var d=D[ci],s=seen[ci]=seen[ci]||{},h='<div class="tabs" role="tablist">'+D.map(function(x,i){return '<button class="btn" role="tab" aria-selected="'+(i===ci)+'" aria-pressed="'+(i===ci)+'" data-ci="'+i+'">'+esc(x.t)+'</button>'}).join('')+'</div>';
+ h+='<div class="event"><b>What happened</b>'+esc(d.ev)+'</div><div class="lenses">'+d.lenses.map(function(l,i){return '<button class="btn lens" data-l="'+i+'" aria-pressed="'+(s.cur===i)+'"><span class="dot" style="background:'+l.c+'" aria-hidden="true">'+(s[i]?'✓':i+1)+'</span><span>'+esc(l.n)+'</span><small>'+esc(l.s)+'</small></button>'}).join('')+'</div>';
+ if(s.cur!=null){var l=d.lenses[s.cur];h+='<div class="panel card3" style="border-top:5px solid '+l.c+'"><h2>'+esc(l.n)+'</h2><dl><div><dt>Who made it?</dt><dd>'+esc(l.who)+'</dd></div><div><dt>What it says</dt><dd>'+esc(l.says)+'</dd></div><div><dt>Why it was made</dt><dd>'+esc(l.why)+'</dd></div><div><dt>What it might leave out</dt><dd>'+esc(l.miss)+'</dd></div></dl></div>'}
+ else h+='<div class="panel"><p style="margin:0">Tap a lens to see the story from that point of view.</p></div>';
+ var n=d.lenses.filter(function(l,i){return s[i]}).length;
+ if(n===d.lenses.length){h+='<div class="panel q"><b>Detective question</b><p style="margin:4px 0 0">'+esc(d.q)+'</p>'+d.a.map(function(t,i){return '<button class="btn" data-a="'+i+'"'+(s.done?' disabled':'')+'>'+esc(t)+'</button>'}).join('')+'<div id="fb" role="status">'+(s.done?'<div class="fb">'+esc(d.f[d.r])+'</div>':'')+'</div></div>'}
+ else h+='<p class="hint" style="margin-top:8px">Look through '+(d.lenses.length-n)+' more lens'+(d.lenses.length-n>1?'es':'')+' to unlock the detective question.</p>';
+ $('main').innerHTML=h;
+ document.querySelectorAll('[data-ci]').forEach(function(b){b.onclick=function(){ci=+b.dataset.ci;draw()}});
+ document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var i=+b.dataset.l;s.cur=i;s[i]=1;draw();var p=document.querySelector('.card3');if(p&&p.scrollIntoView)p.scrollIntoView({block:'nearest'})}});
+ document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var i=+b.dataset.a;var ok=i===d.r;if(ok)s.done=1;$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes! ':'Not quite. ')+'</b>'+esc(d.f[i])+'</div>';if(ok)document.querySelectorAll('[data-a]').forEach(function(x){x.disabled=true})}})}
+draw();
+})();</script></body></html>
