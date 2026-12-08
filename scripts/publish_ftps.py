@@ -6,11 +6,12 @@
 What it does, in order (real run):
   1. re-runs tools/prepublish_check.py and stops if anything fails
   2. backs up every live file it is about to replace into backup/ (kept as a workflow artifact)
-  3. uploads every file in dist/publish-manifest.json, .htaccess LAST so redirects only switch on once the pages exist
+  3. uploads ONLY the files that changed since the last publish (compared by SHA-256 against .g5-publish-state.json, which this script keeps
+     in the site folder); the first publish, or a missing state file, uploads everything. .htaccess goes LAST so redirects only switch on once the pages exist
   4. deletes ONLY the private files listed under `gone` in content/redirects.json
 What it never does: delete anything else, upload review-only pages, or touch any ewExternalFiles/ folder (Mr. Polsky's old PDFs and images live there and lessons link them).
 """
-import ftplib, json, os, subprocess, sys
+import ftplib, hashlib, io, json, os, subprocess, sys
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -18,6 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 BACKUP = ROOT / 'backup'
 PROTECTED = 'ewExternalFiles'
+STATE = '.g5-publish-state.json'
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def read_state(ftp):
+    buf = io.BytesIO()
+    try:
+        ftp.cwd(ROOT_DIR)
+        ftp.retrbinary('RETR ' + STATE, buf.write)
+        return json.loads(buf.getvalue())
+    except Exception:
+        return None   # no state yet: treat everything as changed
+
 
 def plan():
     files = json.loads((DIST / 'publish-manifest.json').read_text())
@@ -38,12 +53,40 @@ def ensure_dir(ftp, remote_dir):
             ftp.mkd(p)
             ftp.cwd(p)
 
+def connect():
+    global ROOT_DIR
+    host, user, pw = (os.environ.get(k) for k in ('G5_FTP_HOST', 'G5_FTP_USER', 'G5_FTP_PASS'))
+    if not (host and user and pw):
+        return None
+    plain = bool(os.environ.get('G5_FTP_PLAIN'))   # test servers only
+    ftp = ftplib.FTP() if plain else ftplib.FTP_TLS()
+    ftp.connect(host, int(os.environ.get('G5_FTP_PORT', '21')), timeout=60)
+    ftp.login(user, pw)
+    if not plain:
+        ftp.prot_p()
+    ROOT_DIR = os.environ.get('G5_FTP_DIR', '/')
+    ftp.cwd(ROOT_DIR)
+    return ftp
+
 def main():
     go = '--go' in sys.argv
     files, gone = plan()
     total = sum((DIST / f).stat().st_size for f in files)
     print(f'{"LIVE" if go else "DRY RUN"}: {len(files)} files ({total / 1e6:.1f} MB) to upload, {len(gone)} private files to delete if present')
     if not go:
+        ftp = connect()   # read-only: only reads the state file
+        if ftp:
+            state = read_state(ftp)
+            ftp.quit()
+            if state is None:
+                print('No publish state on the server yet: the first publish uploads everything.')
+            else:
+                ch = [f for f in files if state.get(f) != sha(DIST / f)]
+                print(f'Incremental: {len(ch)} of {len(files)} files changed since the last publish.')
+                for f in ch[:30]:
+                    print('  changed', f)
+                print('Nothing was changed.')
+                return
         for f in files[:15]:
             print('  upload', f)
         print('  ...')
@@ -54,18 +97,16 @@ def main():
     r = subprocess.run([sys.executable, str(ROOT / 'tools/prepublish_check.py')])
     if r.returncode:
         sys.exit('pre-publish checks failed; nothing uploaded')
-    global ROOT_DIR
-    host, user, pw = (os.environ.get(k) for k in ('G5_FTP_HOST', 'G5_FTP_USER', 'G5_FTP_PASS'))
-    if not (host and user and pw):
+    ftp = connect()
+    if not ftp:
         sys.exit('missing G5_FTP_HOST / G5_FTP_USER / G5_FTP_PASS')
-    ftp = ftplib.FTP_TLS()
-    ftp.connect(host, int(os.environ.get('G5_FTP_PORT', '21')), timeout=60)
-    ftp.login(user, pw)
-    ftp.prot_p()
-    ROOT_DIR = os.environ.get('G5_FTP_DIR', '/')
-    ftp.cwd(ROOT_DIR)
+    state = read_state(ftp)
+    local = {f: sha(DIST / f) for f in files}
+    todo = [f for f in files if state is None or state.get(f) != local[f]]
+    print(f'{"first publish: uploading everything" if state is None else "incremental"}: {len(todo)} of {len(files)} files to upload')
+    new_state = dict(state or {})
     backed = 0
-    for f in files:
+    for f in todo:
         dest = BACKUP / f
         try:
             ftp.cwd(ROOT_DIR)
@@ -76,14 +117,21 @@ def main():
         except ftplib.error_perm:
             dest.unlink(missing_ok=True)   # not on the server yet
     print(f'backed up {backed} existing files to backup/')
-    for i, f in enumerate(files, 1):
-        d = os.path.dirname(f)
-        ensure_dir(ftp, d)
-        with open(DIST / f, 'rb') as fh:
-            ftp.storbinary('STOR ' + os.path.basename(f), fh)
-        if i % 100 == 0:
-            print(f'  uploaded {i}/{len(files)}')
-    print(f'uploaded {len(files)} files')
+    try:
+        for i, f in enumerate(todo, 1):
+            ensure_dir(ftp, os.path.dirname(f))
+            with open(DIST / f, 'rb') as fh:
+                ftp.storbinary('STOR ' + os.path.basename(f), fh)
+            new_state[f] = local[f]
+            if i % 100 == 0:
+                print(f'  uploaded {i}/{len(todo)}')
+    finally:   # keep progress even if the connection drops, so the next run resumes
+        try:
+            ftp.cwd(ROOT_DIR)
+            ftp.storbinary('STOR ' + STATE, io.BytesIO(json.dumps(new_state, sort_keys=True).encode()))
+        except Exception as ex:
+            print('could not save publish state:', ex)
+    print(f'uploaded {len(todo)} files')
     deleted = []
     for g in gone:
         try:
@@ -94,6 +142,6 @@ def main():
             pass   # already gone
     print(f'deleted {len(deleted)} private files: {deleted}')
     ftp.quit()
-    (ROOT / 'publish-log.json').write_text(json.dumps({'uploaded': len(files), 'backed_up': backed, 'deleted_private': deleted}, indent=1))
+    (ROOT / 'publish-log.json').write_text(json.dumps({'uploaded': len(todo), 'backed_up': backed, 'deleted_private': deleted}, indent=1))
 
 main()
