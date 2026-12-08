@@ -65,3 +65,11 @@ html[data-theme=arena] .pane,html[data-theme=arena] .panel,html[data-theme=arena
 html[data-theme] .top{padding:8px 14px}html[data-theme] .ml-tag{font-size:13px}
 html[data-theme=chalk] .pane,html[data-theme=chalk] .panel,html[data-theme=chalk] .work,html[data-theme=chalk] .stage{border-width:5px}
 html[data-theme] .app{gap:8px;padding-top:8px;padding-bottom:2px}
+
+/* ---------- calc: order lab ---------- */
+html[data-theme=calc] body{background:linear-gradient(#cfd6df,#aeb8c6)}
+html[data-theme=calc] .top{background:linear-gradient(#3a414c,#272c34);border:3px solid #111827;border-radius:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 18px rgba(0,0,0,.3)}
+html[data-theme=calc] .top h1{font-family:"Share Tech Mono","Courier New",monospace;text-transform:uppercase;letter-spacing:2px}
+html[data-theme=calc] .pane,html[data-theme=calc] .panel,html[data-theme=calc] .work,html[data-theme=calc] .stage{--paper:#2f3640;--ink:#eef2f7;--muted:#b8c2d0;--line:#586373;--soft:#3d4655;--blue:#ffd54f;background:#2f3640;border:3px solid #111827;border-radius:14px;color:#eef2f7;box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+html[data-theme=calc] .pane .btn,html[data-theme=calc] .panel .btn{background:#4a5465;border:0;color:#fff;box-shadow:0 3px 0 #1f2630;border-radius:10px}
+html[data-theme=calc] .pane .btn.pri,html[data-theme=calc] .panel .btn.pri{background:linear-gradient(#ffd54f,#f59e0b);color:#3b2a00;box-shadow:0 3px 0 #92400e}
