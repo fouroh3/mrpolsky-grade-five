@@ -243,7 +243,7 @@ def true_story(l):
     ph = s.get('photo')
     if ph:
         cr = f'<small>Photo: {e(ph["credit"])}' + (f' · <a href="{e(ph["href"])}" rel="noopener">{e(ph["license"])}</a>' if ph.get('href') else f' · {e(ph["license"])}') + '</small>'
-        out += (f'<figure class="story-photo"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
+        out += (f'<figure class="story-photo{" story-photo-portrait" if ph.get("portrait") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
                 f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
     if wi:
         out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'

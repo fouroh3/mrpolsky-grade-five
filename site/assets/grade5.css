@@ -1207,6 +1207,8 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
 /* Science story photo: one real photo, sparingly, with credit */
 .story-photo{margin:1.25rem 0 0;display:grid;gap:.5rem;max-width:44rem}
 .story-photo img{width:100%;max-height:26rem;object-fit:cover;object-position:50% 25%;border-radius:14px;background:#e8eef6}
+.story-photo-portrait{max-width:22rem}
+.story-photo-portrait img{max-height:none;object-fit:contain;background:transparent}
 .story-photo figcaption{font-size:.95rem;line-height:1.45;color:var(--muted,#51607a)}
 .story-photo figcaption small{display:block;margin-top:.15rem;font-size:.78rem;opacity:.85}
 .story-photo figcaption small a{color:inherit;text-decoration:underline}
