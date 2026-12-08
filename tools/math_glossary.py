@@ -2,6 +2,7 @@
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PV, WN, DO, FR, GM, DP = 'place-value', 'whole-number-operations', 'decimal-operations', 'fractions', 'geometry-measurement', 'data-probability'
+PA = 'patterns-and-algebra'
 T = [
 # Place value
 ('digit', 'One of the ten symbols 0 to 9 that we use to write every number.', 'The number 4,052 has four digits: 4, 0, 5 and 2.', PV, 'read-and-write-big-numbers'),
@@ -112,6 +113,29 @@ T = [
 ('line graph', 'A graph that joins points with a line to show how something changes over time.', 'Temperature through the day.', DP, 'graphs-and-data'),
 ('scale', 'The numbers along the side of a graph that show how much each step is worth.', 'Counting by 2s up the side.', DP, 'graphs-and-data'),
 ('axis', 'One of the two lines a graph is drawn on. More than one are axes.', 'The x-axis runs across, the y-axis runs up.', DP, 'graphs-and-data'),
+# Added with the Alberta-gap lessons
+('divisible', 'A number is divisible by another when it divides with nothing left over.', '36 is divisible by 4 because 36 / 4 = 9.', WN, 'divisibility-and-factors'),
+('prime number', 'A number greater than 1 with exactly two factors: 1 and itself.', '7 is prime. Its only factors are 1 and 7.', WN, 'divisibility-and-factors'),
+('composite number', 'A number with more than two factors.', '12 is composite: its factors are 1, 2, 3, 4, 6 and 12.', WN, 'divisibility-and-factors'),
+('order of operations', 'The rules for which part of a calculation to do first: brackets, then multiply and divide, then add and subtract.', '2 + 3 x 4 = 2 + 12 = 14', WN, 'order-of-operations'),
+('brackets', 'Symbols ( ) that tell you to work out what is inside first.', '(2 + 3) x 4 = 20', WN, 'order-of-operations'),
+('variable', 'A letter or symbol that stands for a number that can change or is not known yet.', 'In n + 5 the variable is n.', PA, 'variables-expressions-equations'),
+('expression', 'A math phrase made of numbers, variables and operations. It has no equals sign.', '3n + 2', PA, 'variables-expressions-equations'),
+('equation', 'A math sentence with an equals sign that says two things have the same value.', 'n + 5 = 12, so n = 7.', PA, 'variables-expressions-equations'),
+('evaluate', 'To find the value of an expression by putting a number in for the variable.', 'If n = 4, then 3n + 2 = 14.', PA, 'variables-expressions-equations'),
+('pattern', 'A set of numbers or shapes that follows a rule.', '2, 4, 6, 8 ...', PA, 'patterns-and-sequences'),
+('sequence', 'A list of numbers in order that follows a pattern rule.', '5, 10, 15, 20 ...', PA, 'patterns-and-sequences'),
+('pattern rule', 'A sentence that tells how to get each term from the one before, or from its position.', 'Start at 3 and add 4 each time.', PA, 'patterns-and-sequences'),
+('ratio', 'A comparison of two amounts that shows how many of one for each of the other.', '2 red for every 3 blue is the ratio 2 to 3.', FR, 'ratios-and-percents'),
+('percent', 'A fraction out of 100. The sign is %.', '25% means 25 out of 100, or 1/4.', FR, 'ratios-and-percents'),
+('ordered pair', 'Two numbers in brackets that name a point on a grid: across first, then up.', '(3, 2) is 3 across and 2 up.', GM, 'ordered-pairs'),
+('origin', 'The point (0, 0) where the two axes cross.', 'Every graph starts counting from the origin.', GM, 'ordered-pairs'),
+('symmetry', 'When a shape can be folded or turned so that one part matches the other exactly.', 'A butterfly is symmetrical.', GM, 'symmetry'),
+('frequency', 'How many times a value shows up in the data.', 'If 5 students chose soccer, its frequency is 5.', DP, 'frequency-mode-and-plots'),
+('mode', 'The value that shows up most often in a set of data.', 'In 2, 3, 3, 5, 3, 7 the mode is 3.', DP, 'frequency-mode-and-plots'),
+('tally chart', 'A table that counts data with marks, grouped in fives.', 'Four lines with a fifth across them make 5.', DP, 'frequency-mode-and-plots'),
+('dot plot', 'A graph that puts one dot above a number line for each piece of data.', 'Each dot is one student.', DP, 'frequency-mode-and-plots'),
+('stem and leaf plot', 'A display that splits each number into a stem (the tens) and a leaf (the ones).', '34 and 37 go on stem 3 with leaves 4 and 7.', DP, 'frequency-mode-and-plots'),
 ]
 def fx(x): return x.replace(' / ',' ÷ ').replace(' x ',' × ').replace(' - ',' − ').replace('cm3','cm³')
 terms = []
