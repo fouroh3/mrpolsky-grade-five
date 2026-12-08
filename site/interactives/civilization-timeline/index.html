@@ -498,7 +498,7 @@ function layout(){
   const barH=Math.max(5,Math.min(26,rowH-(rowH<14?3:rowH<20?4:6)));
   const fs=barH>=22?13:barH>=17?12:barH>=14?11:10;
   geo={axisH,pinH,top,rowH,barH,fs,bottom,rowsEnd:top+rowH*ROWS.length,nolbl:barH<10};
-  SEGS.forEach(s=>{s.tw=tw(s.short,fs,700);s.lbl.setAttribute('font-size',fs);});
+  SEGS.forEach(s=>{s.tw=tw(s.short,fs,700);s.tiny=s.short.replace(/^(Ancient|Kingdom of) /,'').replace(/ (Empire|Republic|dynasty|caliphates)$/,'');s.twT=tw(s.tiny,fs,700);s.lbl.setAttribute('font-size',fs);});
   PINS.forEach(p=>p.tw=tw(p.short,11,600));
 }
 function render(){
@@ -554,11 +554,13 @@ function render(){
       const hw=Math.max(18,fullR-x1);const hx=(x1+fullR)/2-hw/2;
       s.hit.setAttribute('x',hx);s.hit.setAttribute('width',hw);s.hit.setAttribute('y',yc-rowH/2);s.hit.setAttribute('height',rowH);
       // label placement
-      const L=s.lbl;const t=s.tw;
+      const L=s.lbl;let t=s.tw;
+      L.textContent=s.short;
       const v1=Math.max(sx1,0),v2=Math.min(sx2,W);
       const prevEnd=si>0?xs[si-1][1]:-1e9,nextStart=si<r.segs.length-1?xs[si+1][0]:1e9;
       const ty=yc+fs*0.36;
       L.setAttribute('y',ty);L.classList.remove('out','in');L.removeAttribute('text-anchor');
+      if(v2-v1<t+12&&v2-v1>=s.twT+12&&s.tiny!==s.short){L.textContent=s.tiny;t=s.twT;}
       if(v2-v1>=t+12){L.setAttribute('x',v1+6);L.classList.add('in');L.style.display='';}
       else if(fullR+5+t<Math.min(nextStart-6,W-4)&&fullR+5>=0){L.setAttribute('x',fullR+5);L.classList.add('out');L.style.display='';}
       else if(x1-5-t>Math.max(prevEnd+6,4)&&x1-5<=W){L.setAttribute('x',x1-5);L.setAttribute('text-anchor','end');L.classList.add('out');L.style.display='';}

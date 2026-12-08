@@ -207,6 +207,18 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--gold);curso
   .panel.two .colA,.panel.two .colB{display:flex;flex-direction:column;gap:8px;min-width:0}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.tlog{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.tl-h{font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal,#0f766e)}
+.tl-row{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:var(--soft,#edf4ff);font-size:13px;animation:tlin .35s ease}
+.tl-row svg{width:22px;height:22px;flex:none}.tl-n{width:18px;height:18px;border-radius:50%;background:var(--teal,#0f766e);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.tl-ar{opacity:.6}.tl-t{margin-left:auto;color:var(--muted,#536481);font-size:12px}
+.tl-empty{font-size:13px;color:var(--muted,#536481);padding:8px 10px;border:1px dashed var(--line,#e3eaf4);border-radius:10px}
+@keyframes tlin{from{opacity:0;transform:translateY(-6px)}}
+.scene{position:relative}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf 1.9s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--dx),420px) rotate(520deg);opacity:.9}}
+@media (max-height:760px) and (max-width:620px){.tlog{display:none}}
 </style>
 </head>
 <body>
@@ -275,6 +287,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--gold);curso
     <div class="stallinfo" id="stallInfo"></div>
     <div class="basket" id="basket" aria-label="Your basket"></div>
     <p class="fb" id="barterFb" aria-live="polite"></p>
+    <div class="tlog" id="tradeLog" aria-label="Your trades so far"></div>
   </div>
 </section>
 
@@ -648,12 +661,15 @@ function renderBarter(){
   });
   ["bread","fish","cloth"].forEach(function(k){$('[data-need="'+k+'"]').classList.toggle("got",(bar.inv[k]||0)>0)});
   $("#tradeCt").textContent="Trades: "+bar.trades;
+  var lg=bar.log||[];
+  $("#tradeLog").innerHTML=lg.length?'<div class="tl-h">Your trades</div>'+lg.slice(-6).map(function(t,i){return '<div class="tl-row"><span class="tl-n">'+(i+1+Math.max(0,lg.length-6))+'</span><svg aria-hidden="true"><use href="#i-'+t[0]+'"/></svg><span class="tl-ar">&rarr;</span><svg aria-hidden="true"><use href="#i-'+t[1]+'"/></svg><span class="tl-t">'+t[2]+'</span></div>'}).join(''):'<div class="tl-empty">Your trades will show up here, one swap at a time.</div>';
   var yp="";var pots=bar.inv.pot||0;
   for(var i=0;i<pots;i++) yp+='<use href="#i-pot" x="'+(14+i*14)+'" y="-24" width="22" height="22"/>';
   var others=["fish","bread","cloth"],ox=-36;
   others.forEach(function(k){for(var i=0;i<(bar.inv[k]||0);i++){yp+='<use href="#i-'+k+'" x="'+ox+'" y="-20" width="20" height="20"/>';ox-=16;}});
   $("#youPots").innerHTML=yp;
 }
+function confetti(){var host=$("#step-barter .scene");if(!host||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cols=["#e8523f","#f2b134","#2f8f83","#5b6fd6","#e07aa6"];var w=document.createElement("div");w.className="confetti";for(var i=0;i<36;i++){var p=document.createElement("i");p.style.left=(5+Math.random()*90)+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+"s";p.style.setProperty("--dx",(Math.random()*80-40)+"px");w.appendChild(p)}host.appendChild(w);setTimeout(function(){host.removeChild(w)},2600)}
 function setFb(id,html,cls){var f=$(id);f.innerHTML=html;f.className="fb"+(cls?" "+cls:"");}
 function anim(node,cls){if(!node)return;node.classList.remove(cls);void node.getBoundingClientRect();node.classList.add(cls);}
 function offer(k){
@@ -666,12 +682,12 @@ function offer(k){
     setFb("#barterFb","The "+st.name.toLowerCase()+" doesn't need "+NAMES[k][1]+" today. The "+st.name.toLowerCase()+" only wants <b>"+NAMES[st.wants][0]+"</b>.","bad");
     anim(stallG,"shake");return;
   }
-  bar.inv[k]--;bar.inv[st.has]=(bar.inv[st.has]||0)+1;bar.trades++;
+  bar.inv[k]--;bar.inv[st.has]=(bar.inv[st.has]||0)+1;bar.trades++;(bar.log=bar.log||[]).push([k,st.has,st.name]);
   anim($("#you"),"bounce");
   var won=(bar.inv.bread>0&&bar.inv.fish>0&&bar.inv.cloth>0);
   renderBarter();
   if(won){
-    bar.won=true;if(tradesWhenWon===null||bar.trades<tradesWhenWon)tradesWhenWon=bar.trades;
+    bar.won=true;confetti();if(tradesWhenWon===null||bar.trades<tradesWhenWon)tradesWhenWon=bar.trades;
     setFb("#barterFb","<b>You did it in "+bar.trades+" trades!</b> Barter only works when each person has what the other wants, at the same time. Economists call this the <b>double coincidence of wants</b>. Money fixes this problem: see step 3.","good");
     return;
   }
@@ -688,7 +704,7 @@ $$("#barterArt .stall").forEach(function(g){
     if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var all=$$("#barterArt .stall"),i=+g.dataset.i,j=(i+(e.key==="ArrowRight"?1:3))%4;all[j].focus();}
   });
 });
-$("#barterReset").addEventListener("click",function(){bar={inv:{pot:3},sel:0,trades:0,won:false};renderBarter();setFb("#barterFb","Fresh start: you have 3 pots again.");});
+$("#barterReset").addEventListener("click",function(){bar={inv:{pot:3},sel:0,trades:0,won:false,log:[]};renderBarter();setFb("#barterFb","Fresh start: you have 3 pots again.");});
 $("#barterHint").addEventListener("click",function(){setFb("#barterFb","<b>Hint:</b> The fisher wants pots. The baker wants fish. The weaver wants bread. So: pots &rarr; fish &rarr; bread &rarr; cloth. You need some of each at the end!","warm");});
 
 /* =========================================================

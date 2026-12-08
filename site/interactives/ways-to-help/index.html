@@ -24,15 +24,29 @@ h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .btn{min-height:40px;padding:4px 12px}
-.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.bins .btn{text-align:center;min-height:56px;line-height:1.15;padding:4px}.bins small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
-.card{font:800 clamp(16px,3.6vw,20px)/1.3 Manrope,sans-serif;padding:14px;border-radius:14px;background:var(--soft);min-height:70px;display:grid;align-items:center}
-.tally{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.opts{display:grid;gap:6px;margin-top:8px}
-@media(max-width:560px){.bins{grid-template-columns:1fr 1fr}.hint{display:none}}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1;text-align:center;min-height:42px}
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:8px;border-radius:99px;background:var(--line)}.dots i.ok{background:var(--teal)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--blue)}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:4px 12px;border-radius:99px;background:var(--soft);font-weight:700;font-size:13px}
+.act{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 12%,transparent);animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.act .ic{font-size:44px;line-height:1}.act p{margin:0;font:800 clamp(18px,3vw,26px)/1.25 Manrope,sans-serif}.act b{display:block;font:700 12px "DM Sans";letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bin{display:grid;gap:3px;justify-items:center;text-align:center;padding:12px 6px 10px;border-radius:18px;border:2px solid var(--line);background:var(--paper);border-top:8px solid var(--c);min-height:0}
+.bin .ic{font-size:34px;line-height:1}.bin strong{font:800 16px/1.1 Manrope,sans-serif}.bin small{color:var(--muted);font-size:12.5px;font-weight:500}
+.bin:hover:not(:disabled){transform:translateY(-2px);border-color:var(--c)}.bin.good{box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 30%,transparent);border-color:var(--teal)}.bin.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.filed{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:12px}.filed i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.scene{border-radius:18px;padding:16px 18px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,#17304f,#2f5d8f)}
+.scene .ic{font-size:50px;line-height:1}.scene b{font:700 12px "DM Sans";letter-spacing:.06em;text-transform:uppercase;opacity:.85}.scene p{margin:0;font:800 clamp(18px,3vw,25px)/1.25 Manrope,sans-serif}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px}.opt .tg{padding:3px 10px;border-radius:99px;background:var(--soft);font-weight:700;font-size:12px;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.end h2{font:800 clamp(22px,4vw,30px)/1.1 Manrope,sans-serif;margin:0 0 6px}
+@media(max-width:640px){.bins{grid-template-columns:1fr 1fr}.hint{display:none}.act .ic,.scene .ic{font-size:34px}.opt{grid-template-columns:1fr}}
 
 </style></head><body><div class="app">
-<div class="top"><h1>Four ways to make a difference</h1><p class="hint">Share, donate, volunteer, speak up. Which fits?</p></div><div class="main" id="main"></div>
+<div class="top"><h1>Four ways to make a difference</h1><p class="hint">Share, donate, volunteer, speak up. Which fits?</p></div>
+<div class="tabs"><button class="btn" id="t0" aria-pressed="true">1. Sort the actions</button><button class="btn" id="t1" aria-pressed="false">2. Match action to problem</button></div><div class="wrap" id="wrap"></div>
 </div>
 <script>(function(){
 function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
@@ -40,29 +54,37 @@ syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(paren
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-var B=[['Share information','tell people'],['Donate','give things or money'],['Volunteer','give your time'],['Speak up','ask leaders to act']];
-var K=[['Make a poster to tell classmates about the food bank drive.',0,'You are sharing information so more people can help.'],
-['Bring canned food for the food bank drive.',1,'You are donating items.'],
-['Help sort food at the food bank on Saturday with a grown-up.',2,'You are volunteering your time and energy.'],
-['Write a polite letter to city council asking for a crosswalk near school.',3,'You are speaking up to the people who decide.'],
-['Hold a bake sale and give the money to the animal shelter.',1,'You raise money and donate it.'],
-['Read to younger students every Thursday.',2,'You volunteer your time and skills.'],
-['Tell your class what you learned about staying safe near water.',0,'You share information that can help people.'],
-['Collect signatures on a petition asking for a new bus stop.',3,'A petition is a way of speaking up together.'],
-['Give outgrown winter coats to a coat drive.',1,'You donate things that others need.'],
-['Pick up litter along the creek with your scout group.',2,'You volunteer to care for your community.']];
-var Pr=[['The school field is covered in litter.',[['Organize a clean-up day with classmates.','Volunteer',1,'Great fit: you fix it yourself, together.'],['Make posters about not littering.','Share',1,'Good fit: you change habits and bring more helpers.'],['Write to city council to buy a gold statue.','Speak up',0,'The problem is litter, and a statue does not fix it. Match the action to the problem.']]],
-['A family in your community lost their home in a fire.',[['Donate to a trusted local group that helps families.','Donate',1,'Good fit: help goes where it is needed. Ask a grown-up to pick a trusted group.'],['Post a rumour about what caused the fire.','Share',0,'Not helpful! Spreading unchecked information can hurt people. Share only facts you have checked.'],['Organize a coat and blanket drive with your school.','Donate + volunteer',1,'Good fit: it gives real things and gives your time.']]],
-['Cars race past your school and there is no crosswalk.',[['Write a clear letter to city council with facts: how many kids cross, and when.','Speak up',1,'Best fit: streets are a city job, and facts make a stronger case.'],['Hold a bake sale for the school.','Donate',0,'Nice idea, but it will not get a crosswalk. Roads are decided by the city.'],['Ask your family to drive you closer.','Avoid it',0,'That does not fix the problem for other kids.']]]];
-var mode=0,i=0,sc=0,t=[0,0,0,0],pi=0;
-function draw(){var h='<div class="tabs"><button class="btn" data-m="0" aria-pressed="'+(mode===0)+'">1. Sort the actions</button><button class="btn" data-m="1" aria-pressed="'+(mode===1)+'">2. Match action to problem</button></div>';
- if(mode===0){if(i>=K.length){h+='<div class="panel" style="margin-top:8px"><div class="card">You sorted '+sc+' of '+K.length+' correctly.</div><div class="tally">'+B.map(function(b,k){return '<span class="tag">'+b[0]+': '+t[k]+'</span>'}).join('')+'</div><p>Every one of these is a way to be a good citizen. Many problems need <b>more than one</b>. You do not have to do everything: pick the action that fits the problem and fits you.</p><button class="btn pri" id="re">Play again</button> <button class="btn" data-m="1">Go to part 2</button></div>'}
- else{var q=K[i];h+='<div style="margin-top:8px" class="meter"><i style="width:'+(i/K.length*100)+'%"></i></div><div class="card" style="margin-top:8px">'+esc(q[0])+'</div><div class="bins">'+B.map(function(b,k){return '<button class="btn" data-b="'+k+'">'+b[0]+'<small>'+b[1]+'</small></button>'}).join('')+'</div><div id="fb" role="status"></div>'}}
- else{var p=Pr[pi];h+='<div class="panel" style="margin-top:8px"><div class="card" style="margin-bottom:6px">Problem '+(pi+1)+' of 3: '+esc(p[0])+'</div><div class="opts">'+p[1].map(function(o,k){return '<button class="btn" data-o="'+k+'">'+esc(o[0])+'<br><small style="color:var(--muted);font-weight:500">Type: '+esc(o[1])+'</small></button>'}).join('')+'</div><div id="fb" role="status"></div></div>'}
- $('main').innerHTML=h;
- document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=+b.dataset.m;draw()}});
- if($('re'))$('re').onclick=function(){i=0;sc=0;t=[0,0,0,0];draw()};
- document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){var k=+b.dataset.b,q=K[i],ok=k===q[1];if(ok){sc++;t[k]++}document.querySelectorAll('[data-b]').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'It is “'+B[q[1]][0]+'”.')+'</b> '+esc(q[2])+'</div><button class="btn pri" id="nx" style="margin-top:8px">Next</button>';$('nx').onclick=function(){i++;draw()};$('nx').focus()}});
- document.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){var o=Pr[pi][1][+b.dataset.o];document.querySelectorAll('[data-o]').forEach(function(x){x.disabled=true});$('fb').innerHTML='<div class="fb'+(o[2]?'':' no')+'"><b>'+(o[2]?'Good fit.':'Not the best fit.')+'</b> '+esc(o[3])+'</div><div class="row" style="margin-top:8px"><button class="btn" id="tr">Try another choice</button>'+(pi<2?'<button class="btn pri" id="np">Next problem →</button>':'')+'</div>';$('tr').onclick=draw;if($('np'))$('np').onclick=function(){pi++;draw()}}})}
-draw();
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var B=[['Share information','tell people','📣','#1464ed'],['Donate','give things or money','🎁','#b45309'],['Volunteer','give your time','🙌','#0f766e'],['Speak up','ask leaders to act','🗣️','#7c3aed']];
+var K=[['🖼️','Make a poster to tell classmates about the food bank drive.',0,'You are sharing information so more people can help.'],
+['🥫','Bring canned food for the food bank drive.',1,'You are donating items.'],
+['🍲','Help sort food at the food bank on Saturday with a grown-up.',2,'You are volunteering your time and energy.'],
+['✉️','Write a polite letter to city council asking for a crosswalk near school.',3,'You are speaking up to the people who decide.'],
+['🧁','Hold a bake sale and give the money to the animal shelter.',1,'You raise money and donate it.'],
+['📖','Read to younger students every Thursday.',2,'You volunteer your time and skills.'],
+['🌊','Tell your class what you learned about staying safe near water.',0,'You share information that can help people.'],
+['📝','Collect signatures on a petition asking for a new bus stop.',3,'A petition is a way of speaking up together.'],
+['🧥','Give outgrown winter coats to a coat drive.',1,'You donate things that others need.'],
+['🧹','Pick up litter along the creek with your scout group.',2,'You volunteer to care for your community.']];
+var Pr=[['🗑️','The school field is covered in litter.',[['Organize a clean-up day with classmates.','Volunteer',1,'Great fit: you fix the problem yourselves, together.'],['Make posters about not littering.','Share',1,'Good fit: you change habits and bring in more helpers.'],['Write to city council to build a gold statue.','Speak up',0,'A statue does not fix litter. Match the action to the problem.']]],
+['🔥','A family in your community lost their home in a fire.',[['Donate to a trusted local group that helps families.','Donate',1,'Good fit: help goes where it is needed. Ask a grown-up to pick a trusted group.'],['Post a rumour about what caused the fire.','Share',0,'Not helpful. Spreading unchecked information can hurt people. Share only facts you have checked.'],['Organize a coat and blanket drive with your school.','Donate + volunteer',1,'Good fit: you give real things and give your time.']]],
+['🚦','Cars race past your school and there is no crosswalk.',[['Write a clear letter to city council with facts: how many kids cross, and when.','Speak up',1,'Best fit: streets are a city job, and facts make a stronger case.'],['Hold a bake sale for the school.','Donate',0,'Nice idea, but it will not get a crosswalk. Roads are decided by the city.'],['Ask your family to drive you closer.','Avoid it',0,'That does not fix the problem for other kids.']]]];
+var mode=0,R,pi=0;
+function dots(){var h='<div class="dots" aria-hidden="true">';for(var k=0;k<R.deck.length;k++)h+='<i class="'+(R.res[k]===1?'ok':R.res[k]===0?'no':k===R.i?'cur':'')+'"></i>';return h+'</div>'}
+function setMode(m){mode=m;$('t0').setAttribute('aria-pressed',m===0);$('t1').setAttribute('aria-pressed',m===1);m===0?start():(pi=0,draw2())}
+$('t0').onclick=function(){setMode(0)};$('t1').onclick=function(){setMode(1)};
+function start(){R={deck:shuffle(K),i:0,sc:0,st:0,res:[],t:[0,0,0,0],lock:0};draw()}
+function bins(q){return '<div class="bins">'+B.map(function(b,k){return '<button class="bin" style="--c:'+b[3]+'" data-b="'+k+'" '+(R.lock?'disabled':'')+'><span class="ic" aria-hidden="true">'+b[2]+'</span><strong>'+b[0]+'</strong><small>'+b[1]+'</small><span class="filed" aria-hidden="true">'+Array(R.t[k]+1).join('<i></i>')+'</span></button>'}).join('')+'</div>'}
+function draw(){
+ if(R.i>=R.deck.length){var mx=R.t.indexOf(Math.max.apply(null,R.t));$('wrap').innerHTML='<div class="panel end"><div class="pill">Final score</div><h2>'+R.sc+' of '+R.deck.length+' sorted correctly</h2><p>Every one of these is a way to be a good citizen. Many problems need <b>more than one</b>. You do not have to do everything: pick the action that fits the problem, and fits you.</p><div class="row2"><button class="btn pri" id="re">Play again</button><button class="btn" id="go">Go to part 2 →</button></div></div>'+bins();document.querySelectorAll('.bin').forEach(function(b){b.disabled=true});$('re').onclick=start;$('go').onclick=function(){setMode(1)};return}
+ var q=R.deck[R.i];
+ $('wrap').innerHTML=dots()+'<div class="row2"><span class="pill">Action '+(R.i+1)+' of '+R.deck.length+'</span><span class="pill">🔥 Streak '+R.st+'</span><span class="pill">Score '+R.sc+'</span></div><div class="act"><span class="ic" aria-hidden="true">'+q[0]+'</span><div><b>Which way to help is this?</b><p>'+q[1]+'</p></div></div>'+bins(q)+'<div id="fb" role="status" aria-live="polite"></div>';
+ document.querySelectorAll('.bin').forEach(function(b){b.onclick=function(){if(R.lock)return;R.lock=1;var k=+b.dataset.b,ok=k===q[2];R.res[R.i]=ok?1:0;if(ok){R.sc++;R.st++}else R.st=0;R.t[q[2]]++;
+  document.querySelectorAll('.bin').forEach(function(x){x.disabled=true});b.classList.add(ok?'good':'bad');if(!ok)document.querySelector('.bin[data-b="'+q[2]+'"]').classList.add('good');
+  $('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'It is “'+B[q[2]][0]+'”.')+'</b> '+q[3]+'</div><button class="btn pri" id="nx" style="margin-top:8px">'+(R.i+1>=R.deck.length?'See my result':'Next')+' →</button>';
+  $('nx').onclick=function(){R.i++;R.lock=0;draw()};$('nx').focus()}})}
+function draw2(){var p=Pr[pi];
+ $('wrap').innerHTML='<div class="row2"><span class="pill">Problem '+(pi+1)+' of 3</span></div><div class="scene"><span class="ic" aria-hidden="true">'+p[0]+'</span><div><b>The problem</b><p>'+p[1]+'</p></div></div><div class="opts">'+p[2].map(function(o,k){return '<button class="btn opt" data-o="'+k+'"><span class="tg">'+o[1]+'</span><span>'+o[0]+'</span></button>'}).join('')+'</div><div id="fb" role="status" aria-live="polite"></div>';
+ document.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){var o=p[2][+b.dataset.o];document.querySelectorAll('[data-o]').forEach(function(x){x.disabled=true});b.style.borderColor=o[2]?'var(--teal)':'var(--red)';$('fb').innerHTML='<div class="fb'+(o[2]?'':' no')+'"><b>'+(o[2]?'Good fit.':'Not the best fit.')+'</b> '+o[3]+'</div><div class="row2" style="margin-top:8px"><button class="btn" id="tr">Try another choice</button>'+(pi<2?'<button class="btn pri" id="np">Next problem →</button>':'<button class="btn pri" id="np">Start over</button>')+'</div>';$('tr').onclick=draw2;$('np').onclick=function(){pi=pi<2?pi+1:0;draw2()}}})}
+start();
 })();</script></body></html>
