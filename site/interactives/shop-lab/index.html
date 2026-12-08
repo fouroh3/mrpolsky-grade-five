@@ -35,7 +35,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 
 .it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
-</style></head><body><div class="app">
+</style><style>.it .em{font-style:normal;font-size:1.5em;margin-right:6px;vertical-align:middle}.it{align-items:center;border-radius:14px!important;padding:8px 14px!important}.it span:last-child{font:800 1.15em Manrope,sans-serif;background:#fef3c7;color:#7c2d12;border-radius:8px;padding:2px 10px}html.dark .it span:last-child{background:#4a3a14;color:#fde68a}</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
 <div class="top"><h1>The decimal shop</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Total</button><button class="btn" id="m2" aria-pressed="false">Change</button><button class="btn" id="m3" aria-pressed="false">Share</button></div></div>
 <div class="pane panel" id="pane"></div></div>
 <script>(function(){
@@ -62,7 +62,8 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function price(){return rnd(60,899)/100}
 function $m(v){return '$'+v.toFixed(2)}
 function items(n){var s=IT.slice().sort(function(){return Math.random()-.5}).slice(0,n);return s.map(function(x){return {n:x,p:price()}})}
-function show(l){return l.map(function(i){return '<div class="it"><span>'+i.n+'</span><span>'+$m(i.p)+'</span></div>'}).join('')}
+var EM={'Notebook':'📓','Pencil case':'✏️','Juice':'🧃','Granola bar':'🍫','Apple':'🍎','Sandwich':'🥪','Eraser':'🧽','Ruler':'📏','Stickers':'⭐','Water bottle':'🥤','Hockey cards':'🏒','Bus ticket':'🚌'};
+function show(l){return l.map(function(i){return '<div class="it"><span><i class="em" aria-hidden="true">'+(EM[i.n]||'🛍️')+'</i> '+i.n+'</span><span>'+$m(i.p)+'</span></div>'}).join('')}
 function mk(){var h='';
  if(mode===1){var l=items(rnd(2,3)),t=l.reduce(function(a,i){return a+i.p},0);P={ans:t,est:l.reduce(function(a,i){return a+Math.round(i.p)},0),txt:'What is the total cost?'};h='<div class="q">Add the prices.</div>'+show(l)}
  else if(mode===2){var l=items(2),t=l.reduce(function(a,i){return a+i.p},0),pay=Math.ceil(t/5)*5+(Math.random()<.5?0:5);if(pay-t<0.01)pay+=5;P={ans:pay-t,est:Math.round(pay-t),txt:'How much change from '+$m(pay)+'?'};h='<div class="q">You pay with '+$m(pay)+'.</div>'+show(l)}
