@@ -1170,3 +1170,13 @@ body:has(.home-landing) .shell,body:has(.subject-landing) .shell,body:has(.home-
  .beat-when{text-align:left;display:flex;gap:.5rem;align-items:baseline;margin-bottom:.2rem}
 }
 
+
+/* Regions hub: compare table with precipitation bars */
+.cmp-wrap{overflow-x:auto;margin:var(--sp-4) 0}
+.cmp-table{width:100%;border-collapse:collapse;min-width:640px}
+.cmp-table th,.cmp-table td{padding:.8rem .6rem;text-align:left;border-bottom:1px solid var(--g5-line);vertical-align:middle}
+.cmp-table thead th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--g5-muted)}
+.cmp-table tbody th a{font-weight:800;font-size:1.05rem}
+.cmp-table tbody th small{display:block;color:var(--g5-muted);font-weight:500}
+.cmp-bar{display:inline-block;width:110px;height:10px;border-radius:6px;background:var(--g5-soft);vertical-align:middle;margin-right:.5rem;overflow:hidden}
+.cmp-bar i{display:block;height:100%;width:var(--w);background:var(--unit-accent,#2563c5);border-radius:6px}
