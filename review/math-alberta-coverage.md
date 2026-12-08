@@ -1,41 +1,33 @@
-# Math: Alberta Grade 5 coverage table (Dec 8 2026)
+# Math: Alberta Grade 5 coverage table (verified Dec 8 2026)
 
-Sources read today: Pearson Canada Mathology Alberta Grade 5 correlation (lists every outcome, numbered 1.1 to 12.1), Alberta Education "bridging" document (Grade 4 to 5, learnalberta.ca), and the Alberta "K-6 mathematics" snapshot on open.alberta.ca. The two Alberta pages are the primary sources but give only summaries. The publisher correlation has the outcome wording. Before launch, check the final wording against alberta.ca/curriculum-mathematics.
+Source: Alberta's official curriculum, "Mathematics (K-6), Grade 5", curriculum.learnalberta.ca/curriculum/en/gfc/MAT/MAT5 (published 2022-04-13, implemented Sept 2023, minor revisions 2026). Outcomes and skills below are quoted or closely paraphrased from that page, read in the browser on Dec 8 2026. This replaces the earlier draft that relied on a publisher correlation.
 
-| Outcome (new Grade 5) | Where it lives on the site now | Status |
+| Official outcome (skills in brackets) | Where it lives now | Status |
 |---|---|---|
-| 1.1 Place-value patterns, decimals to thousandths | Place Value and Decimals (7 lessons, Ten-Times Zoom) | Covered |
-| 1.2 Add and subtract within 1 000 000 and decimals to thousandths, standard algorithms | Whole-Number Operations (Add and Subtract), Decimal Operations (Add and Subtract Decimals) | Covered |
-| 1.3 Divisibility of natural numbers | none | **Gap** (factors, multiples, divisibility rules, primes) |
-| 1.4 Multiply and divide within 100 000, standard algorithms | Multiply, Long Division, Long Division 2-digit, Division Danger Zones, Fact Fluency | Covered (check multiplying 3-digit by 2-digit appears) |
-| Order of operations (bridging document) | none | **Gap** |
-| Facts to 12 x 12 (bridging document) | Fact Fluency lesson, Fact Frenzy lab | Covered |
-| 2.1 Interpret improper fractions, mixed numbers, equivalent fractions | Improper Fractions, Mixed Numbers, Equivalent Fractions | Covered |
-| 2.2 Add and subtract fractions with common denominators | Add and Subtract Fractions | Covered (lesson also goes beyond, to unlike denominators) |
-| Fractions, decimals, ratios and percentages as the same part-to-whole (bridging document) | Proper Fractions touches decimals only | **Gap** (see percent note below) |
-| 4.1 Ratios to represent relationships | none | **Gap** |
-| 5.1 Numerical and algebraic expressions; equations with one unknown (bridging document) | none | **Gap** |
-| 6.1 Relate terms to position in an arithmetic sequence | none | **Gap** (patterns) |
-| 7.1 Symmetry as a geometric property; reflection and rotation | Transformations (reflections and rotations), Polygons and Lines | Partly: no dedicated symmetry lesson |
-| Angles: properties and measurement (bridging document) | Angles lesson, Protractor Lab | Covered |
-| 8.1 Location on a coordinate grid | Coordinate grid appears in Transformations only | **Gap** (ordered pairs lesson) |
-| 9.1 Estimate and calculate area in standard units | Area, Perimeter, Volume, Capacity | Covered |
-| 10.1 Frequency in categorical data; collecting data | Graphs and Data | Covered (add a frequency table and survey-question focus) |
-| 11.1 Planning to support financial goals | Decimals and Money (change and totals) | **Gap** (saving, budgeting, goals) |
-| 12.1 Design process (computer science) | Coding and Design unit (Science) | Out of Math |
-| Probability (not in the publisher correlation for Grade 5) | Data and Probability (4 probability lessons) | Enrichment, keep (it was in the old Grade 5 program) |
+| Number: analyze patterns in place value (decimals to thousandths, zeros, infinitely many decimals between two decimals) | Place Value and Decimals (7 lessons) | Covered |
+| Add and subtract within 1 000 000 and decimals to thousandths, standard algorithms | Add and Subtract; Add and Subtract Decimals | Covered |
+| **Determine divisibility of natural numbers** (tests for 2, 3, 5; investigate 0 to 10; factors using the tests; no division by zero) | none | **Gap** |
+| Multiply and divide within 100 000, standard algorithms (up to 3-digit by 2-digit) | Multiply; Long Division; Long Division 2-digit; Division Danger Zones; Fact Fluency | Covered (confirm Multiply reaches 3-digit by 2-digit) |
+| Interpret improper fractions (and mixed numbers, equivalent fractions) | Improper Fractions; Mixed Numbers; Equivalent Fractions | Covered |
+| Add and subtract fractions with common denominators | Add and Subtract Fractions | Covered |
+| **Ratios**: part-part and part-whole, written as fraction or colon; **percentage** as a part-whole ratio out of 100; same relationship as ratio, fraction, decimal and percent | none | **Gap** (percent IS in the new Grade 5, so it is not optional) |
+| **Algebra**: evaluate numerical expressions with parentheses (order of operations) | none | **Gap** |
+| **Algebra**: algebraic expressions (variable, coefficient, term, constant; evaluate by substituting) | none | **Gap** |
+| **Algebra**: equations with one or two operations, inverse operations, verify the solution | none | **Gap** |
+| **Geometry: symmetry** (reflection lines for 2-D, planes for 3-D, rotation symmetry and its order, central symmetry, regular polygons, symmetry in First Nations, Metis and Inuit designs) | Transformations touches reflection and rotation only | **Gap** |
+| **Coordinate geometry**: ordered pairs, locate and describe points, model polygons by their vertices | Transformations uses a grid, no ordered pairs | **Gap** |
+| Measurement: estimate and calculate area in standard units (cm2, m2, km2) | Area; Perimeter | Covered |
+| **Patterns**: arithmetic sequences, position and term, table of values, graph is a straight line, rule and expression, missing term | none | **Gap** |
+| **Statistics**: frequency in categorical data, mode (none, one, many), closed-list and open-ended questions, bar graphs, dot plots, stem-and-leaf plots | Graphs and Data | Partly: add frequency tables, mode, dot plots, stem-and-leaf, question types |
 
-## Notes
-- **Percent:** the open.alberta.ca snapshot says percentages moved from Grade 5 to Grade 4, but the bridging document says Grade 5 students connect fractions, decimals, ratios and percentages, within 100 percent. Treat percent as a light link lesson ("one hundredth is one percent"), not a full unit.
-- **Ordered pairs:** not named in the bridging document, but "location on a coordinate grid" implies them.
-- The 3-digit by 2-digit multiplication outcome comes from the open.alberta.ca snapshot, so confirm that the Multiply lesson reaches it.
+Also in our Math but not Grade 5 outcomes: probability (4 lessons, enrichment, from the old Grade 5 program; keep), angles and protractor, triangles, nets, volume, capacity, decimals and money. Financial literacy is not a Grade 5 Math outcome (it lives in Career Education and Financial Literacy), so a "Money Plans" lesson would be optional enrichment only.
 
-## Proposed new lessons (not built yet)
-1. Factors, Multiples, Primes and Divisibility (Whole-Number Operations)
+## Order of new lessons to build
+1. Divisibility and Factors (Whole-Number Operations)
 2. Order of Operations (Whole-Number Operations)
-3. Patterns and Sequences: arithmetic sequences, term and position (new unit "Patterns and Algebra")
-4. Expressions and Equations with One Unknown (same unit)
-5. Ordered Pairs on a Coordinate Grid (Geometry and Measurement)
-6. Symmetry (Geometry and Measurement)
-7. Fractions, Decimals and Percents (Fractions, light version) and a simple Ratios lesson
-8. Money Plans: saving and budgeting for a goal (Decimal Operations)
+3. Variables, Expressions and Equations (new unit "Patterns and Algebra")
+4. Patterns and Arithmetic Sequences (same unit)
+5. Ratios and Percents (Fractions, or the new unit)
+6. Ordered Pairs on a Coordinate Grid (Geometry and Measurement)
+7. Symmetry (Geometry and Measurement)
+8. Update Graphs and Data: frequency, mode, dot plots, stem-and-leaf
