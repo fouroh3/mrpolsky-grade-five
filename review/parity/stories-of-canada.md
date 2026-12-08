@@ -43,4 +43,10 @@ Experiences chosen: Canada grows (scrub the map, quiz), railway ride (route with
 - All 12 lessons now open with a true, checked story: the circus at Charlottetown, Newfoundland's 6,989-vote result, the pig war, the bent last spike, the police who could not find Fort Whoop-Up, the one-tonne Klondike rule, Winnie the bear, Private Price's last two minutes, the Barr colony and Lloydminster, Judge Murphy's first day, the Senate seat that was not theirs, and the 1914 Women's Parliament.
 - Sources checked this round: Canadian Encyclopedia, Heritage Newfoundland, US National Park Service, Veterans Affairs Canada, Galt Museum NWMP site, CBC. Content is in tools/stories/add_true_stories.py (re-runnable).
 - Dropped as unconfirmed: locust swarms on the March West, a Chilkoot Maxim gun, the "living tree" quote.
-- Still open: photos (Wikimedia is blocked from this build environment), new video embeds.
+
+
+## Round 5 (videos, Dec 8 2026)
+- 10 of 12 lessons now embed a video verified in the browser (oembed OK, playableInEmbed true, description read): Heritage Minutes for Macdonald, Nitro (Chinese CPR workers), Sam Steele, Vimy Ridge, John McCrae, Soddie, Emily Murphy and Nellie McClung; Cascade PBS on the Pig War; Famous 5 Foundation on the tea story. Each has "watch for" jobs and an after-video question. Winnie (Heritage Minute) is an extra link in the war lesson.
+- The two Famous Five Heritage Minutes carry an honest-history note about the Alberta sterilization law.
+- None yet for Almost Not Canada or the March West. Tools: tools/stories/add_videos.py.
+- Photos still open (Wikimedia is blocked from the build container).
