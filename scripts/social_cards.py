@@ -54,18 +54,22 @@ def draw(entry, vertical):
     img = Image.new('RGB', size, a)
     d = ImageDraw.Draw(img, 'RGBA')
     W, H = size
+    bh = 120 if vertical else 96
     pad = 70 if vertical else 64
     # soft decorative circles
     d.ellipse((W - 380, -140, W + 140, 380), fill=(255, 255, 255, 24))
     d.ellipse((-160, H - 300, 280, H + 140), fill=(255, 255, 255, 18))
     kicker = ' · '.join(x for x in (entry.get('subject'), entry.get('unit')) if x) or 'Grade 5'
-    d.text((pad, pad), kicker.upper()[:46], font=font(BOLD, 34 if vertical else 28), fill=(255, 255, 255, 215))
+    kf, ktext = font(BOLD, 34 if vertical else 28), kicker.upper()
+    while d.textlength(ktext, font=kf) > W - 2 * pad and len(ktext) > 8:   # never run off the edge: trim with an ellipsis
+        ktext = ktext[:-2].rstrip(' ,·-') + '…' if not ktext.endswith('…') else ktext[:-2].rstrip(' ,·-') + '…'
+    d.text((pad, pad), ktext, font=kf, fill=(255, 255, 255, 215))
     title = re.sub(r'\s*\|\s*Mr\. Polsky$', '', entry['title'])
     fs = 96 if vertical else 78
     while True:
         f = font(BOLD, fs)
         lines = wrap(d, title, f, W - 2 * pad)
-        if len(lines) <= (7 if vertical else 4) or fs <= 44:
+        if len(lines) <= (6 if vertical else 4) or fs <= 44:
             break
         fs -= 4
     y = pad + 110 if vertical else pad + 80
@@ -78,9 +82,10 @@ def draw(entry, vertical):
         df = font(REG, 38)
         y += 30
         for ln in wrap(d, desc, df, W - 2 * pad)[:5]:
+            if y + 54 > H - bh - 30:
+                break
             d.text((pad, y), ln, font=df, fill=(255, 255, 255, 225)); y += 54
     # footer band
-    bh = 120 if vertical else 96
     d.rectangle((0, H - bh, W, H), fill=tuple(int(b[i:i + 2], 16) for i in (1, 3, 5)))
     d.text((pad, H - bh + (28 if vertical else 18)), 'Free Grade 5 lessons', font=font(BOLD, 40 if vertical else 32), fill='white')
     d.text((pad, H - bh + (74 if vertical else 56)), 'gradefive.mrpolsky.com', font=font(REG, 30 if vertical else 26), fill=(255, 255, 255, 220))
