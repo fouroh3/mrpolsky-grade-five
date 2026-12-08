@@ -65,11 +65,11 @@ DATA['graphs-and-data'] = {
    mc('Which graph is best for showing how temperature changes over a week?', 'Line graph', [('Pictograph', 'A pictograph compares amounts with symbols, but is not good at showing change over time.'), ('Circle graph', 'A circle graph shows parts of a whole, not change over time.')], 0, 'A line graph shows change over time.')),
  'true_story': story('The nurse who used a diagram to save lives', 'Florence Nightingale changed hospitals, in part because of a picture.', [
    ('1854', 'A war hospital', 'Florence Nightingale was a British nurse who worked in army hospitals during the Crimean War. She noticed that many more soldiers were dying from disease than from battle wounds.', 'Scutari (now Istanbul, Turkey)'),
-   ('1858', 'A new kind of chart', 'Back in England, she wanted leaders to act. Tables of numbers did not convince them. So she drew a circular chart, a “rose” diagram, whose coloured wedges showed the causes of death each month. Disease was the biggest by far.'),
-   ('The result', 'Data changed the rules', 'Her graphs helped persuade the British government to improve hospital cleanliness. In 1858 she became the first woman elected to the Royal Statistical Society.')],
+   ('Back in England', 'A new kind of chart', 'Back in England, she wanted leaders to act. Tables of numbers did not convince them. So she drew a circular chart, a “rose” diagram, whose coloured wedges showed the causes of death each month. Disease was the biggest by far.'),
+   ('The result', 'Data changed the rules', 'Her graphs helped persuade the British government to improve hospital cleanliness. In 1859 she became the first woman elected to the Royal Statistical Society.')],
    whatif=('Your turn', 'Collect data: how did everyone in your class get to school today? Choose a graph, bar or circle, to show it best.'),
-   sources=['Encyclopaedia Britannica: Florence Nightingale; Royal Statistical Society; the rose diagram appeared in her 1858 report']),
- 'wow_facts': wow(('1786', 'is when William Playfair, a Scottish engineer, invented the bar graph in a book about trade.'), ('1854', 'is when John Snow used a dot map of cholera deaths in London to find a contaminated water pump.'), ('Pie charts', 'were also invented by Playfair, in 1801.')),
+   sources=['Wikipedia: Florence Nightingale (Crimean War 1854; elected to the Royal Statistical Society 1859)']),
+ 'wow_facts': wow(('1786', 'is when William Playfair, a Scottish engineer, invented the bar graph in a book about trade.'), ('1854', 'is when John Snow used a dot map of cholera deaths in London to find a contaminated water pump.'), ('1801', 'is when Playfair published what were probably the very first pie charts.')),
  'quick_check': [
    mc('A bar graph shows Monday 12, Tuesday 15, Wednesday 9. Which day was highest?', 'Tuesday', [('Monday', '12 is less than 15.'), ('Wednesday', 'Wednesday has the shortest bar, 9.')], 0, '15 is the largest value.'),
    mc('What does the scale on a graph do?', 'Shows what each mark or unit is worth', [('Gives the graph a title', 'The title says what the graph is about. The scale shows the values.'), ('Tells you who made the graph', 'That is the source, not the scale.')], 0, 'A scale tells you how big each step on the axis is.')],
@@ -82,16 +82,22 @@ DATA['math-marchmadness'] = {
    ['Find how many games are in the whole bracket.', 'Listen for the number of possible brackets.', 'Decide: is every game really a 50-50 guess?'],
    mc('A bracket has 63 games. If each is a 50-50 guess, what do you multiply?', '2 × 2 × 2 ... 63 times', [('63 × 2', 'That gives 126. Each game doubles the number of possibilities.'), ('63 ÷ 2', 'That is not how outcomes combine. Multiply 2 by itself 63 times.')], 0, 'Each game has 2 outcomes, so there are 2 multiplied by itself 63 times possible brackets.')),
  'true_story': story('A billion dollars for a perfect bracket', 'In 2014, billionaire Warren Buffett offered one billion dollars to anyone who could pick every game right.', [
-   ('2014', 'The Billion Dollar Bracket', 'Quicken Loans promised $1 billion to anyone who could fill out a perfect NCAA basketball bracket: all 63 games. Warren Buffett’s company insured the prize in case anyone won.', 'USA'),
-   ('The odds', '1 in 9.2 quintillion', 'If every game were a coin flip, the chances would be 1 in 2 × 2 × 2 ... 63 times. That is 1 in 9,223,372,036,854,775,808. Even with knowledge of the teams, one DePaul University professor estimates about 1 in 128 billion.'),
-   ('The result', 'Nobody won', 'Within just a few days the last perfect bracket was gone. The prize was never paid. A perfect bracket has never been verified in the history of the tournament.')],
+   ('2014', 'The Billion Dollar Bracket', 'Quicken Loans and Yahoo Sports promised $1 billion to anyone who could fill out a perfect NCAA basketball bracket: all 63 games. Warren Buffett’s company, Berkshire Hathaway, insured the prize in case anyone won.', 'USA'),
+   ('The odds', '1 in 9.2 quintillion', 'If every game were a coin flip, the chances would be 1 in 2 × 2 × 2 ... 63 times. That is 1 in 9,223,372,036,854,775,808. Knowing basketball helps, so other experts guess much better odds. They are still in the billions.'),
+   ('The result', 'Nobody won', 'Before the first round was even over, every entry had at least one mistake. The prize was never paid.')],
    whatif=('Try it', 'Make a mini-bracket with 8 teams (7 games). If every game is a coin flip, there are 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 brackets. What are your chances of a perfect mini-bracket?'),
-   sources=['NCAA: odds of a perfect bracket; DePaul University mathematician Jay Bergen’s estimate (about 1 in 128 billion)']),
+   sources=['CNN Money (March 22, 2014): No winners for $1 billion NCAA challenge']),
  'wow_facts': wow(('63', 'games make a full 64-team bracket: 32 + 16 + 8 + 4 + 2 + 1.'), ('64', 'teams start the tournament. Half are knocked out each round.'), ('6', 'rounds from 64 teams to 1 champion: 64 → 32 → 16 → 8 → 4 → 2 → 1.')),
  'quick_check': [
    mc('How many games are played in an 8-team single-elimination bracket?', '7', [('8', 'Each game removes one team. To get from 8 teams to 1, you need 7 games.'), ('4', '4 is only the first round.')], 0, '4 + 2 + 1 = 7 games.'),
    mc('In a 50-50 coin-flip bracket with 3 games, how many different brackets are there?', '8', [('6', '2 + 2 + 2 = 6 adds. Outcomes multiply: 2 × 2 × 2.'), ('3', 'Each game has 2 outcomes, not 1.')], 0, '2 × 2 × 2 = 8 brackets.')],
  'activities': [MIF('Probability', 'https://www.mathsisfun.com/data/probability.html', 'Probability explained with coins, dice and cards.')],
 }
+DATA['_hub'] = {
+ 'hub_video': video('zF_dBk8EPDk', 'Data!', 'Scratch Garden', 8.2,
+   'See how people collect data and show it in graphs, so the numbers tell a story.',
+   ['Find the different kinds of graph in the video.', 'Notice what question each graph helps answer.', 'Think of a question you could collect data about.']),
+}
+
 if __name__ == '__main__':
     apply('data-probability', DATA)

@@ -276,9 +276,16 @@ def story(l, link_to):
                    f'<h3>{e(st["wonder"]["title"])}</h3><p>{e(st["wonder"]["text"])}</p></div></article>')
         n += 1
     src = f'<p class="story-source"><b>Where this comes from:</b> {e(st["source"])}</p>' if st.get('source') else ''
+    v = st.get('video')
+    vid = ''
+    if v:
+        vid = (f'<div class="story-video"><div class="video-frame" data-youtube="{e(v["id"])}" data-title="{e(v["title"])}"><button class="video-play" type="button" aria-label="Play video: {e(v["title"])}">'
+               f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play-icon" aria-hidden="true">▶</span></button></div>'
+               f'<div class="story-video-text"><span class="story-video-kicker">Want to see more?</span><strong>{e(v["title"])}</strong><span>{e(v["why"])}</span>'
+               f'<small>Video: {e(v["channel"])} on YouTube · about {v["minutes"]} minutes · <a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>')
     return (f'<section id="story" class="topic-section story-section" aria-label="The story"><div class="section-kicker">{e(st.get("kicker", "A true story"))}</div>'
             f'<h2>{e(st["title"])}</h2>' + (f'<p class="story-label">{e(st["label"])}</p>' if st.get('label') else '')
-            + f'<div class="storybook" data-story data-count="{n}"><div class="story-track" tabindex="0" role="group" aria-label="Story. Swipe or use the arrow keys.">{panels}</div></div>{src}</section>')
+            + f'<div class="storybook" data-story data-count="{n}"><div class="story-track" tabindex="0" role="group" aria-label="Story. Swipe or use the arrow keys.">{panels}</div></div>{vid}{src}</section>')
 
 def wow(l):
     """'Did you know?' cards: l['wow'] = [{q, a}], each tap-to-reveal. Optional extension inside Learn It."""
@@ -321,3 +328,22 @@ def civ_files(unit, link_to):
                   f'<div class="civ-links">{meets}{links}</div></div></details>')
     return ('<section id="files" class="topic-section civ-files"><div class="section-kicker">Reference</div><h2>Civilization files</h2>'
             f'<p>Who were they, when and where did they live, and what did they leave behind? Open a file for the quick facts, then jump to the lessons that use it.</p><div class="civ-grid">{cards}</div></section>')
+
+def photos(l):
+    """'See the real thing': one or two real photographs (open licences, credited), placed right after the Learn It ideas.
+    l['photos'] = [{src, w, h, alt, caption, notice?, credit, license, page, pos?}]."""
+    items = l.get('photos')
+    if not items:
+        return ''
+    figs = ''
+    for p in items:
+        credit = p['credit'] if p['credit'] != p['license'] else ''
+        by = (e(credit) + ' · ') if credit else ''
+        ratio = p['w'] / p['h']
+        box = f' style="aspect-ratio:{ratio:.3f}"' if ratio > 1.6 else ''
+        figs += (f'<figure class="real-photo"><a class="real-photo-img"{box} href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
+                 f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}" style="object-position:{e(p.get("pos", "50% 50%"))}"></a>'
+                 f'<figcaption><span class="real-photo-cap">{e(p["caption"])}</span>'
+                 + (f'<span class="real-photo-notice"><b>Notice:</b> {e(p["notice"])}</span>' if p.get('notice') else '')
+                 + f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+    return f'<div class="real-photos"><h3>See the real thing</h3><div class="photo-row" data-n="{len(items)}">{figs}</div></div>'
