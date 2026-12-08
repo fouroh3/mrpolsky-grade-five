@@ -1,0 +1,81 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The newspaper that fooled New York</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;height:100%}
+.paper{background:var(--news);color:var(--newsink);border-radius:12px;padding:14px 18px;overflow-y:auto;font-family:Georgia,"Times New Roman",serif;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--newsink) 25%,transparent)}
+.mast{text-align:center;border-bottom:3px double var(--newsink);padding-bottom:6px;margin-bottom:8px}
+.mast b{display:block;font:700 clamp(22px,4vw,34px)/1 Georgia,serif;letter-spacing:.04em}.mast small{font-size:12px;letter-spacing:.08em}
+.paper h2{font:700 clamp(17px,2.6vw,22px)/1.15 Georgia,serif;text-align:center;margin:4px 0 8px;text-transform:uppercase}
+.paper p{font-size:clamp(15px,1.9vw,17px);line-height:1.55;margin:0 0 8px}
+.hot{font:inherit;color:inherit;background:color-mix(in srgb,#f59e0b 38%,transparent);border:0;border-bottom:3px solid #b45309;border-radius:3px;padding:0 2px;cursor:pointer;text-align:left}
+.hot:hover,.hot:focus-visible{background:color-mix(in srgb,#f59e0b 65%,transparent)}
+.hot.found{background:color-mix(in srgb,#14b8a6 28%,transparent);border-color:#0f766e}
+.retold{font:italic 12.5px/1.3 "DM Sans",sans-serif;color:var(--muted);margin-top:6px}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto}
+.clue h2{color:var(--gold)}.clue p{margin:0 0 6px}.ask{font-weight:700;color:var(--blue)}
+.slots{display:flex;gap:6px;flex-wrap:wrap}.slot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px dashed var(--line);color:var(--muted)}.slot.on{background:var(--teal);border:2px solid var(--teal);color:#fff;cursor:pointer}html.dark .slot.on{color:#0d192b}
+.opts{display:grid;gap:6px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}.hint{display:none}}
+
+</style></head><body><div class="app">
+<div class="top"><h1>The newspaper that fooled New York</h1><p class="hint">Tap the glowing words. Each one is a clue.</p></div>
+<div class="main"><div class="grid"><div class="paper" id="paper"><div class="mast"><b>THE NEW YORK SUN</b><small>TUESDAY, AUGUST 25, 1835</small></div>
+<h2>Great Astronomical Discoveries!</h2>
+<p>Wonderful news for our readers! <button class="hot" data-c="0">The famous astronomer Sir John Herschel has discovered life on the Moon.</button> <button class="hot" data-c="1">His helper, Dr. Andrew Grant, wrote the report.</button></p>
+<p>Using <button class="hot" data-c="2">a telescope with a lens twenty-four feet wide</button>, Sir John saw <button class="hot" data-c="3">winged people who build temples</button>, blue goats and tiny zebras. <button class="hot" data-c="4">This story appears in six parts, only in this newspaper.</button></p>
+<p>Sadly, <button class="hot" data-c="5">the great telescope was burned up in a fire</button>, so no one else can ever look through it.</p>
+<p class="retold">Retold in our own words from a real 1835 newspaper series.</p></div>
+<div class="side"><div class="panel clue" id="clue"><h2>You are the detective</h2><p>This story is real history. Thousands of people read it. Was it true? Tap a glowing phrase and decide what a careful reader would ask.</p></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><b>Case file</b><span id="count" class="tag">0 of 6 clues</span></div><div class="slots" id="slots" style="margin-top:6px"></div><div class="meter" style="margin-top:8px"><i id="bar" style="width:0"></i></div>
+<div id="verdict" style="margin-top:8px"><button class="btn pri" id="close" disabled>Close the case</button></div></div></div></div></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var C=[
+['A famous name is not proof','Sir John Herschel was a real, respected astronomer. At that time he was working in South Africa. But the newspaper never asked him. A famous name can be borrowed by anyone.','Did the person really say it? Can I find it from them?'],
+['A helper who cannot be found','“Dr. Andrew Grant” was invented. The story tells you where it came from, but no one can check that person exists.','Who wrote this? Can I find them somewhere else?'],
+['Too good to be true','No lens anywhere near that size could be made in 1835. It was far bigger than any lens of the day. Details that sound impressive can still be impossible.','Does this even make sense? What do experts say?'],
+['A very big claim','People with wings building temples on the Moon! Big, strange claims need big, strong evidence. A newspaper saying it is not enough.','How strong is the evidence for such a big claim?'],
+['Only one source','Real discoveries are announced by many scientists and checked by others. Here, one newspaper tells the whole tale and nobody else reports it.','Does anyone else report this? Do they agree?'],
+['The proof disappeared','Convenient! The one telescope that could prove it burned up. When the evidence cannot be checked, be extra careful.','Can anyone check this for themselves?']];
+var found={};
+function slots(){$('slots').innerHTML=C.map(function(c,i){return found[i]?'<button class="slot on" data-i="'+i+'" aria-label="Clue '+(i+1)+': '+esc(c[0])+'">'+(i+1)+'</button>':'<span class="slot" aria-hidden="true">'+(i+1)+'</span>'}).join('');
+ var n=Object.keys(found).length;$('count').textContent=n+' of 6 clues';$('bar').style.width=(n/6*100)+'%';$('close').disabled=n<4;$('close').textContent=n<4?'Find '+(4-n)+' more clue'+(4-n>1?'s':'')+' to close the case':'Close the case';
+ document.querySelectorAll('.slot.on').forEach(function(b){b.onclick=function(){show(+b.dataset.i)}})}
+function show(i){var c=C[i];$('clue').innerHTML='<h2>Clue '+(i+1)+': '+esc(c[0])+'</h2><p>'+esc(c[1])+'</p><p class="ask">Ask: '+esc(c[2])+'</p>'}
+document.querySelectorAll('.hot').forEach(function(b){b.onclick=function(){var i=+b.dataset.c;found[i]=1;b.classList.add('found');show(i);slots()}});
+$('close').onclick=function(){$('verdict').innerHTML='<b>Your verdict: what should a careful reader do?</b><div class="opts" style="margin-top:6px">'+
+['Share it with friends right away','Do not share it yet. Look for other sources','Believe it, because it is in a newspaper'].map(function(t,k){return '<button class="btn" data-k="'+k+'">'+t+'</button>'}).join('')+'</div><div id="vf" role="status"></div>';
+ document.querySelectorAll('#verdict .opts .btn').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;document.querySelectorAll('#verdict .opts .btn').forEach(function(x){x.disabled=true});
+ var msg=['Not yet. Sharing first spreads a story before anyone has checked it.','Yes. That is what informed citizens do.','A newspaper can be wrong, or can even be playing a trick.'];
+ var end=k===1?'<p style="margin:6px 0 0"><b>The real ending:</b> The Sun printed six parts from August 25 to 31, 1835. On September 16 it admitted the story was made up. Historians think a reporter named Richard Adams Locke wrote it. Herschel was amused at first, then annoyed that people believed it.</p>':'';
+ $('vf').innerHTML='<div class="fb'+(k===1?'':' no')+'"><b>'+(k===1?'Case closed!':'Think again.')+'</b> '+msg[k]+end+'</div>'+(k===1?'':'<button class="btn pri" id="again" style="margin-top:6px">Try again</button>');if($('again'))$('again').onclick=function(){$('close').onclick()}}})};
+slots();
+})();</script></body></html>
