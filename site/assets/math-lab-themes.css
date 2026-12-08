@@ -106,3 +106,13 @@ html[data-theme=paint] .pane,html[data-theme=paint] .panel{--paper:#fffaf3;--sof
 html[data-theme=paint] .pane .btn.pri,html[data-theme=paint] .panel .btn.pri{background:#e11d48;border-color:#be123c;color:#fff;box-shadow:0 3px 0 #9f1239}
 html.dark[data-theme=paint] body{background:#1a1226}
 html.dark[data-theme=paint] .pane,html.dark[data-theme=paint] .panel{--paper:#2a1f3d;--soft:#3a2d52;--line:#5b4a7a;background-color:#2a1f3d}
+
+/* ---------- treasure: grid lab ---------- */
+html[data-theme=treasure] body{background:linear-gradient(#0c4a6e,#075985)}
+html[data-theme=treasure] .top{background:linear-gradient(#5a3410,#3b2208);border:3px solid #1f1105;border-radius:10px;box-shadow:inset 0 0 0 2px #b8860b,0 8px 18px rgba(0,0,0,.35);color:#fde9b8}
+html[data-theme=treasure] .top h1{color:#fde9b8;font-family:"Pirata One",Fredoka,serif;letter-spacing:1px;font-size:26px}
+html[data-theme=treasure] .top .btn{background:rgba(255,255,255,.12);color:#fde9b8;border:2px solid #b8860b}
+html[data-theme=treasure] .top .btn[aria-pressed=true]{background:#f4c542;color:#3b2208}
+html[data-theme=treasure] .pane,html[data-theme=treasure] .panel{--paper:#f6e7bf;--soft:#ead3a0;--line:#c9a56b;--blue:#b45309;--ink:#3b2208;--muted:#6b4a1d;background:radial-gradient(ellipse at 20% 10%,#fbefcf,#eed9a6 70%,#d9bd82);border:3px solid #7c4a1d;border-radius:6px;color:#3b2208;box-shadow:inset 0 0 40px rgba(124,74,29,.35)}
+html[data-theme=treasure] .pane .btn.pri,html[data-theme=treasure] .panel .btn.pri{background:#b45309;border-color:#7c2d12;color:#fff;box-shadow:0 3px 0 #7c2d12}
+html.dark[data-theme=treasure] .pane,html.dark[data-theme=treasure] .panel{--ink:#3b2208;--muted:#6b4a1d;--paper:#f6e7bf;color:#3b2208}
