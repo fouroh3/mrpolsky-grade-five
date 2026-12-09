@@ -1930,3 +1930,7 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-stage .meet-card.mp .meet-side{width:100%;max-width:520px}
 }
 .meet-grid.is-picker .meet-qlist,.meet-grid.is-picker .meet-tip{display:none}
+/* the phone fits the screen height, so the questions are always in view (sticky header ~76px) */
+.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(460px,calc(100svh - 124px),700px)}
+@media(max-width:900px){.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(440px,calc(100svh - 150px),640px)}}
+@media(max-width:640px){.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(440px,calc(100svh - 190px),600px)}}
