@@ -1942,3 +1942,9 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-grid.is-many .meet-pcell,.meet-stage .meet-pcell{position:relative;top:auto}
 .meet-grid.is-many .meet-pcell{position:relative}
 @media(max-width:900px){.meet-card.mp .meet-pcell{position:relative;top:auto}.meet-card.mp .meet-screen{height:600px}}
+
+/* why this person matters here */
+.meet-why{padding:.9rem 1.1rem;border-left:4px solid var(--meet-accent);border-radius:12px;background:color-mix(in srgb,var(--meet-accent) 10%,var(--g5-soft));margin:0 0 .7rem}
+.meet-why strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--meet-accent) 65%,var(--g5-ink))}
+.meet-why p{margin:.3rem 0 0;line-height:1.55;font-size:1.02rem}
+.meet-grid.is-many .meet-why p{font-size:.92rem;line-height:1.5}
