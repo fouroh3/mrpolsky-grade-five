@@ -257,6 +257,8 @@ const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 /* ---------------- Read-aloud ---------------- */
 const synth = window.speechSynthesis;
 const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
+// iPhone and iPad Safari only speak if speak() runs inside the tap itself, and drop speech queued right after cancel().
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let LEX = {};
 try { LEX = JSON.parse($('#g5-lexicon')?.textContent || '{}'); } catch { /* none */ }
 $$('.word-pill[data-say]').forEach(c => { const t = c.dataset.term; if (t && !LEX[t]) LEX[t] = c.dataset.say; });
@@ -281,7 +283,7 @@ let voice = null;
 function pickVoice() {
   const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
   const score = v => (/en[-_]CA/i.test(v.lang) ? 4 : 0) + (/natural|neural|enhanced|premium/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 3 : 0)
-    + (/samantha|ava|allison|jenny|aria|serena|karen|moira|tessa/i.test(v.name) ? 2 : 0) + (/en[-_](US|GB)/i.test(v.lang) ? 1 : 0) - (/novelty|whisper|zarvox|bells|bad news|jester|cellos|organ|bubbles|boing|trinoids|albert|fred|junior|ralph/i.test(v.name) ? 20 : 0);
+    + (/samantha|ava|allison|jenny|aria|serena|karen|moira|tessa/i.test(v.name) ? 2 : 0) + (/en[-_](US|GB)/i.test(v.lang) ? 1 : 0) + (v.localService ? 5 : 0) - (v.localService === false && IOS ? 15 : 0) - (/novelty|whisper|zarvox|bells|bad news|jester|cellos|organ|bubbles|boing|trinoids|albert|fred|junior|ralph/i.test(v.name) ? 20 : 0);
   voice = vs.sort((a, b) => score(b) - score(a))[0] || null;
 }
 window.G5Learn = {forVoice, sentences};   // for automated checks
@@ -339,11 +341,14 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !bar.hid
 
 function clearMarks() { mark('g5-sentence'); mark('g5-word'); $$('.is-reading').forEach(n => n.classList.remove('is-reading')); $$('.read-btn.is-on').forEach(b => { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); }); }
 function stop() { gen++; queue = []; current = null; paused = false; pauseBtn.textContent = 'Pause'; bar.classList.remove('is-paused');
-  if (canSpeak) synth.cancel(); if (audio) { audio.pause(); audio = null; } clearMarks(); bar.hidden = true; }
+  if (canSpeak && (!IOS || synth.speaking || synth.pending || synth.paused)) synth.cancel(); if (audio) { audio.pause(); audio = null; } clearMarks(); bar.hidden = true; }
 function play(blocks, btn) {
+  const busy = canSpeak && (synth.speaking || synth.pending || synth.paused);
   stop(); const g = gen; queue = blocks.slice(); bar.hidden = false;
   if (btn) { btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); }
-  setTimeout(() => next(g, btn), 60);   // Chrome drops speech queued right after cancel()
+  if (canSpeak && !voice) pickVoice();   // iPhone fills its voice list late
+  // On iOS, start straight away inside the tap (a timer would lose the tap and the voice stays silent).
+  if (IOS && !busy) next(g, btn); else setTimeout(() => next(g, btn), IOS ? 250 : 60);   // Chrome drops speech queued right after cancel()
 }
 function next(g, btn) {
   if (g !== gen) return;
@@ -363,6 +368,10 @@ function next(g, btn) {
     return;
   }
   speakEl(el, g, done);
+}
+function hint(msg) {
+  const st = $('.g5-reader-status', bar), old = st.textContent; st.textContent = msg; bar.hidden = false; bar.classList.add('is-hint');
+  setTimeout(() => { if (!queue.length && !current) { bar.hidden = true; } st.textContent = old; bar.classList.remove('is-hint'); }, 4500);
 }
 function speakEl(el, g, done) {
   if (!canSpeak) { done(); return; }
@@ -388,7 +397,11 @@ function speakChunks(chunks, g, done) {
     mark('g5-word', rangeAt(c.map, a, b));
   };
   u.onend = () => { mark('g5-word'); speakChunks(chunks, g, done); };
-  u.onerror = ev => { if (ev.error !== 'interrupted' && ev.error !== 'canceled') speakChunks(chunks, g, done); };
+  u.onerror = ev => {
+    if (ev.error === 'not-allowed') { if (g === gen) { stop(); hint('Your device blocked the voice. Tap Listen again.'); } return; }
+    if (ev.error !== 'interrupted' && ev.error !== 'canceled') speakChunks(chunks, g, done);
+  };
+  if (synth.paused) synth.resume();   // iOS can be left paused by an earlier page
   synth.speak(u);
 }
 function readBtn(label, blocksFn, cls = '') {
