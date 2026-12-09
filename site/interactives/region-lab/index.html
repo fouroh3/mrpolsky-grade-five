@@ -106,6 +106,12 @@ body[data-theme=arctic] .stat,body[data-theme=arctic] .btns button,body[data-the
 body[data-theme=arctic] .note{color:var(--muted)}
 body[data-theme=arctic] .card::before{content:"Station log · Arctic weather watch";color:#8fe3f2}
 body[data-theme=arctic] .badge{background:#07131de6;color:#bff4ff;border:2px solid #8fe3f2}
+@keyframes roll{from{transform:translate(120px,0)}to{transform:translate(330px,0)}}
+@keyframes fall{from{transform:translate(0,-6px);opacity:.1}50%{opacity:.85}to{transform:translate(-4px,14px);opacity:0}}
+#rain line{animation:fall 1s linear infinite}
+#wind path{stroke-dasharray:14 14;animation:wd 1.4s linear infinite}
+@keyframes wd{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){#rain line,#wind path,#veh>g{animation:none!important}}
 /*END THEME*/
 </style>
 </head>
@@ -130,17 +136,78 @@ var LABS={};/*ART*/
 /* 1. CORDILLERA: rain shadow */
 LABS.cordillera={accent:'#c2410c',label:'Mountain height',min:0,max:4000,step:100,val:2400,fmt:function(v){return N(v)+' m'},
  presets:[['Flat land',0],['Hills',800],['Coast Mountains',2400],['Rockies',3500]],
- aria:'Wet air blows from the Pacific on the left, rises over a mountain and drops rain on the windward side. The far side is dry.',
+ aria:'Wet air blows from the Pacific on the left, rises over a mountain and drops rain on the windward side. The far side is dry. Two rain gauges show how much more rain falls on the wet side.',
  note:'A teaching model. Real rain depends on many things. Real numbers: Vancouver gets about 1,200 mm of rain a year, Kamloops about 280 mm.',
- svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5d92"/><stop offset="1" stop-color="#9ccbe8"/></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c6d3"/><stop offset=".55" stop-color="#788ea0"/><stop offset="1" stop-color="#4a5e71"/></linearGradient><linearGradient id="grd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6b3a"/><stop offset=".38" stop-color="#4d8040"/><stop offset=".62" stop-color="#c8b078"/><stop offset="1" stop-color="#d9c188"/></linearGradient><radialGradient id="glow" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><rect x="-100" y="-150" width="800" height="450" fill="url(#glow)"/><path d="M-100,250 L-30,200 L30,232 L100,182 L175,236 L250,196 L330,234 L420,178 L510,232 L585,196 L700,238 V260 H-100Z" fill="#8aa3b8" opacity=".5"/><path d="M-100,250 L-50,222 L10,244 L90,214 L170,246 L260,220 L360,248 L470,226 L560,250 L700,228 V260 H-100Z" fill="#6f8aa0" opacity=".55"/><rect x="-100" y="250" width="230" height="150" fill="#1f6fa8"/><text x="48" y="278" fill="#e8f4fb" font-size="13" font-weight="700">Pacific</text><path d="M130,250 H700 V400 H130Z" fill="url(#grd)"/><path d="M130,300 H700 V400 H130Z" fill="#000" opacity=".16"/><path d="M130,250 q80,6 170,-2 t200,2 t200,-2 V258 H130Z" fill="#fff" opacity=".12"/><path id="mt" fill="url(#rock)"/><path id="mtsh" fill="#18283a" opacity=".3"/><path id="rd" fill="none" stroke="#2c3e50" stroke-opacity=".35" stroke-width="2"/><path id="cap" fill="#fff"/><path id="capsh" fill="#c3d6e6" opacity=".85"/><g><path d="M140 226 l-6 10 h2 l-4 8 h2 l-3 8 h18 l-3 -8 h2 l-4 -8 h2z" fill="#1f4d34"/><path d="M140 226 l6 10 h-2 l4 8 h-2 l3 8 h-9z" fill="#143826" opacity=".6"/><path d="M162 222 l-8 13 h3 l-5 10 h3 l-4 11 h22 l-4 -11 h3 l-5 -10 h3z" fill="#1f4d34"/><path d="M162 222 l8 13 h-3 l5 10 h-3 l4 11 h-11z" fill="#143826" opacity=".6"/><path d="M184 212 l-9 15 h4 l-6 12 h3 l-5 13 h27 l-5 -13 h3 l-6 -12 h4z" fill="#1f4d34"/><path d="M184 212 l9 15 h-4 l6 12 h-3 l5 13 h-14z" fill="#143826" opacity=".6"/><path d="M191 228 l-6 10 h2 l-4 8 h2 l-3 9 h18 l-3 -9 h2 l-4 -8 h2z" fill="#1f4d34"/><path d="M191 228 l6 10 h-2 l4 8 h-2 l3 9 h-9z" fill="#143826" opacity=".6"/><path d="M213 218 l-8 13 h3 l-5 10 h3 l-4 11 h23 l-4 -11 h3 l-5 -10 h3z" fill="#1f4d34"/><path d="M213 218 l8 13 h-3 l5 10 h-3 l4 11 h-12z" fill="#143826" opacity=".6"/><path d="M235 214 l-9 16 h4 l-7 12 h3 l-5 13 h28 l-5 -13 h3 l-7 -12 h4z" fill="#1f4d34"/><path d="M235 214 l9 16 h-4 l7 12 h-3 l5 13 h-14z" fill="#143826" opacity=".6"/><path d="M242 224 l-6 11 h3 l-4 8 h2 l-4 9 h19 l-4 -9 h2 l-4 -8 h3z" fill="#1f4d34"/><path d="M242 224 l6 11 h-3 l4 8 h-2 l4 9 h-10z" fill="#143826" opacity=".6"/><path d="M264 220 l-8 13 h3 l-6 10 h3 l-4 11 h24 l-4 -11 h3 l-6 -10 h3z" fill="#1f4d34"/><path d="M264 220 l8 13 h-3 l6 10 h-3 l4 11 h-12z" fill="#143826" opacity=".6"/><path d="M500 238 l-3 5 h1 l-2 4 h1 l-2 4 h10 l-2 -4 h1 l-2 -4 h1z" fill="#6b7d3f"/><path d="M500 238 l3 5 h-1 l2 4 h-1 l2 4 h-5z" fill="#53642f" opacity=".6"/><path d="M538 233 l-4 7 h2 l-3 6 h2 l-2 6 h13 l-2 -6 h2 l-3 -6 h2z" fill="#6b7d3f"/><path d="M538 233 l4 7 h-2 l3 6 h-2 l2 6 h-6z" fill="#53642f" opacity=".6"/><path d="M576 236 l-4 6 h1 l-3 5 h1 l-2 5 h11 l-2 -5 h1 l-3 -5 h1z" fill="#6b7d3f"/><path d="M576 236 l4 6 h-1 l3 5 h-1 l2 5 h-5z" fill="#53642f" opacity=".6"/><path d="M614 231 l-5 8 h2 l-3 6 h2 l-3 7 h14 l-3 -7 h2 l-3 -6 h2z" fill="#6b7d3f"/><path d="M614 231 l5 8 h-2 l3 6 h-2 l3 7 h-7z" fill="#53642f" opacity=".6"/><path d="M652 234 l-4 7 h2 l-3 5 h2 l-2 6 h12 l-2 -6 h2 l-3 -5 h2z" fill="#6b7d3f"/><path d="M652 234 l4 7 h-2 l3 5 h-2 l2 6 h-6z" fill="#53642f" opacity=".6"/></g><g id="cl"></g><g id="rain" stroke="#bfe3ff" stroke-width="2.5"></g><g id="dry" fill="#d4a24a" opacity="0"><circle cx="500" cy="262" r="5"/><circle cx="530" cy="268" r="4"/><circle cx="470" cy="270" r="4"/></g><g id="arr" fill="#0b2a4a" font-size="12" font-weight="700"><text x="150" y="42">wet ocean air →</text></g><text id="wl" x="130" y="282" fill="#fff" font-size="12" font-weight="700">Windward: wet</text><text id="ll" x="400" y="282" fill="#fff" font-size="12" font-weight="700">Leeward: dry</text></g>',
- upd:function(v){var h=v/4000*190,px=300,py=250-h;
-  $('mt').setAttribute('d','M130,250 L'+(px-40)+','+(py+h*.35)+' L'+(px-14)+','+(py+h*.28)+' L'+px+','+py+' L'+(px+30)+','+(py+h*.4)+' L'+(px+58)+','+(py+h*.33)+' L470,250Z');$('mtsh').setAttribute('d','M'+px+','+py+' L'+(px+30)+','+(py+h*.4)+' L'+(px+58)+','+(py+h*.33)+' L470,250 L'+(px+8)+',250Z');$('rd').setAttribute('d',h>20?'M'+(px-30)+','+(py+h*.4)+' L'+(px-60)+','+(250-h*.18)+' M'+(px+10)+','+(py+h*.3)+' L'+(px-4)+',250 M'+(px+40)+','+(py+h*.5)+' L'+(px+76)+','+(250-h*.2):'');$('capsh').setAttribute('d',v>2000?'M'+(px+2)+','+(py+2)+' L'+(px+22)+','+(py+34)+' L'+(px+10)+','+(py+28)+' L'+(px+2)+','+(py+40)+'Z':'');
-  $('cap').setAttribute('d',v>2000?'M'+(px-26)+','+(py+34)+' L'+(px-14)+','+(py+28)+' L'+px+','+py+' L'+(px+2)+','+(py+40)+' L'+(px-8)+','+(py+26)+' L'+(px-16)+','+(py+38)+'Z':'');
-  var c='';for(var i=0;i<4;i++){c+='<ellipse cx="'+(150+i*28)+'" cy="'+(95+(i%2)*14-Math.min(60,h*0.25))+'" rx="34" ry="14" fill="#fff" opacity=".9"/>'}
+ svg:(function(){
+  var s='<g transform="translate(0,120)"><defs>'
+  +'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d62a0"/><stop offset=".6" stop-color="#8fc3e6"/><stop offset="1" stop-color="#d8eef8"/></linearGradient>'
+  +'<linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4ced8"/><stop offset=".5" stop-color="#8195a7"/><stop offset="1" stop-color="#586c7f"/></linearGradient>'
+  +'<linearGradient id="grd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d6b3a"/><stop offset=".4" stop-color="#4d8040"/><stop offset=".62" stop-color="#c0a86e"/><stop offset="1" stop-color="#d6bd82"/></linearGradient>'
+  +'<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f84c4"/><stop offset="1" stop-color="#173f6e"/></linearGradient>'
+  +'<linearGradient id="forest" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f5a36" stop-opacity=".95"/><stop offset=".6" stop-color="#2d6b3a" stop-opacity=".6"/><stop offset="1" stop-color="#2d6b3a" stop-opacity="0"/></linearGradient>'
+  +'<linearGradient id="dryf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b8a064" stop-opacity=".9"/><stop offset=".55" stop-color="#a89562" stop-opacity=".45"/><stop offset="1" stop-color="#a89562" stop-opacity="0"/></linearGradient><radialGradient id="glow" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>'
+  +'<clipPath id="mclip"><path id="mcp"/></clipPath><clipPath id="sclip"><path id="scp"/></clipPath></defs>'
+  +'<rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><rect x="-100" y="-150" width="800" height="450" fill="url(#glow)"/><circle cx="520" cy="-60" r="24" fill="#fff6d0"/>'
+  /* far hazy ranges for depth */
+  +'<path d="M120,250 L170,200 L205,214 L250,170 L290,206 L330,184 L380,222 L430,176 L480,210 L530,184 L600,228 V250Z" fill="#9fb9d0" opacity=".5"/>'
+  +'<path d="M300,250 L350,214 L388,226 L430,196 L470,222 L520,196 L570,224 L620,208 V250Z" fill="#86a3bd" opacity=".55"/>'
+  /* ocean and boat */
+  +'<rect x="-100" y="250" width="230" height="150" fill="url(#sea)"/><path d="M-100,250 q12,-6 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0" stroke="#d2efff" stroke-width="2.5" fill="none"/><path d="M-100,274 q14,-5 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" stroke="#8cc4ee" stroke-width="2" fill="none" opacity=".6"/>'
+  +'<g transform="translate(30,232)"><path d="M0,6 L10,20 H54 L64,6z" fill="#d84a3a"/><rect x="-1" y="1" width="66" height="6" fill="#f5f2ea"/><rect x="34" y="-16" width="18" height="16" fill="#f5f2ea"/><rect x="37" y="-13" width="6" height="6" fill="#6aaee0"/><path d="M14,1 v-26 M14,-25 l14,4" stroke="#444" stroke-width="2.4"/></g>'
+  +'<text x="46" y="300" fill="#e8f4fb" font-size="13" font-weight="800" stroke="#16406b" stroke-width="3" paint-order="stroke">Pacific</text>'
+  /* land */
+  +'<path d="M130,250 H700 V400 H130Z" fill="url(#grd)"/><path d="M130,300 H700 V400 H130Z" fill="#000" opacity=".16"/>'
+  +'<path d="M130,330 H700 M130,360 H700" stroke="#000" stroke-opacity=".12" stroke-width="2"/>'
+  /* dry side shows up as the mountain rises */
+  +'<g id="dryside" opacity="0"><rect x="300" y="250" width="400" height="150" fill="#d4b878"/><path d="M300,250 q60,-8 130,-2 t140,2 V262 H300Z" fill="#e2cc92" opacity=".7"/></g>'
+  +'<path id="mt" fill="url(#rock)"/><path id="mtsh" fill="#13222f" opacity=".3"/><path id="rd" fill="none" stroke="#2c3e50" stroke-opacity=".35" stroke-width="2"/>'
+  +'<g clip-path="url(#mclip)"><rect id="fb" x="100" y="100" width="200" height="150" fill="url(#forest)"/><rect id="fd" x="300" y="100" width="200" height="150" fill="url(#dryf)"/></g>'
+  +'<path id="snw" fill="#fff" clip-path="url(#sclip)"/><path id="snsh" fill="#bcd3e6" opacity=".7" clip-path="url(#sclip)"/>'
+  +'<g id="treesW"></g><g id="treesD"></g>'
+  /* waterfall on the wet slope */
+  +'<g id="fall" opacity="0"><path d="M214,214 Q210,232 214,248" stroke="#eaf6ff" stroke-width="4" fill="none" stroke-linecap="round"/></g>'
+  /* orchard trees and a lake on the dry side */
+  +'<g id="orch" opacity="0"><ellipse cx="470" cy="256" rx="42" ry="6" fill="#4aa6c8"/><ellipse cx="470" cy="256" rx="42" ry="6" fill="none" stroke="#dff6ff" stroke-width="1.5" opacity=".7"/>'
+  +[0,1,2,3,4,5].map(function(i){return '<circle cx="'+(392+i*9)+'" cy="'+(246+(i%2)*3)+'" r="4.6" fill="#4f9a45"/><circle cx="'+(391+i*9)+'" cy="'+(245+(i%2)*3)+'" r="1.3" fill="#d9342b"/>'}).join('')+'</g>'
+  /* rain gauges */
+  +[[166,'g1','Wet side'],[438,'g2','Dry side']].map(function(g){return '<g><rect x="'+g[0]+'" y="170" width="20" height="80" rx="3" fill="#ffffff" fill-opacity=".35" stroke="#0b2a4a" stroke-width="2"/><rect id="'+g[1]+'" x="'+(g[0]+2)+'" y="248" width="16" height="0" fill="#3b8ed0"/><path d="M'+g[0]+',190 h6 M'+g[0]+',210 h6 M'+g[0]+',230 h6" stroke="#0b2a4a" stroke-width="1.5"/><text x="'+(g[0]+10)+'" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" stroke="#0b2a4a" stroke-width="3" paint-order="stroke">'+g[2]+'</text></g>'}).join('')
+  +'<g id="cl"></g><g id="rain" stroke="#bfe3ff" stroke-width="2.5"></g><g id="wind" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-30,60 H90"/><path d="M-10,90 H70"/><path d="M-30,120 H100"/></g>'
+  +'<g id="dry" fill="#a07a2e" opacity="0"><path d="M520,246 q4,-10 8,0 M548,248 q4,-9 8,0 M590,247 q4,-9 8,0" stroke="#8a6a1e" stroke-width="2" fill="none"/></g>'
+  +'<text x="62" y="30" font-size="13" font-weight="800" fill="#0b2a4a" opacity=".85">wet ocean air →</text>'
+  +'<text id="wl" x="140" y="282" fill="#fff" font-size="13" font-weight="800" stroke="#143826" stroke-width="3" paint-order="stroke">Windward: wet</text><text id="ll" x="400" y="282" fill="#fff" font-size="13" font-weight="800" stroke="#6a4a14" stroke-width="3" paint-order="stroke">Leeward: dry</text></g>';
+  return s})(),
+ upd:function(v){
+  var h=v/4000*215,px=300,py=250-h,rn=v/4000,i;
+  var P=[[110,250],[px-130,250-h*.08],[px-92,250-h*.3],[px-62,250-h*.5],[px-34,250-h*.72],[px-12,250-h*.86],[px,py],[px+16,250-h*.88],[px+40,250-h*.7],[px+64,250-h*.62],[px+92,250-h*.4],[px+130,250-h*.22],[px+170,250-h*.08],[490,250]];
+  function ry(x){for(var k=0;k<P.length-1;k++){if(x>=P[k][0]&&x<=P[k+1][0]){var t=(x-P[k][0])/(P[k+1][0]-P[k][0]||1);return P[k][1]+(P[k+1][1]-P[k][1])*t}}return 250}
+  var d='M'+P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L')+'Z';
+  $('mt').setAttribute('d',d);$('mcp').setAttribute('d',d);
+  var sh='M'+px+','+py+' L'+P.slice(7).map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L')+' L'+(px+8)+',250Z';$('mtsh').setAttribute('d',sh);
+  $('rd').setAttribute('d',h>20?'M'+(px-30)+','+(py+h*.4)+' L'+(px-62)+','+(250-h*.16)+' M'+(px+10)+','+(py+h*.3)+' L'+(px-4)+',250 M'+(px+44)+','+(py+h*.5)+' L'+(px+84)+','+(250-h*.18)+' M'+(px-8)+','+(py+h*.5)+' L'+(px-24)+','+(250-h*.1):'');
+  /* forest band follows height */
+  $('fb').setAttribute('y',250-h*.62);$('fb').setAttribute('height',h*.62+2);$('fd').setAttribute('y',250-h*.5);$('fd').setAttribute('height',h*.5+2);
+  /* snow above the snow line, with a ragged edge */
+  var snowOn=v>1500,ys=250-h*.6,pts='M-100,-300 H700 V'+ys.toFixed(1);for(i=0;i<18;i++){pts+=' L'+(700-i*46-23)+','+(ys+(i%2?-12:10)).toFixed(1)+' L'+(700-i*46-46)+','+ys.toFixed(1)}pts+=' V-300Z';
+  $('scp').setAttribute('d',snowOn?pts:'M0,-300 H1,-300Z');$('snw').setAttribute('d',d);$('snsh').setAttribute('d',sh);
+  /* trees on the slopes: lush cedars on the wet side, sparse shrubs on the dry side */
+  function tr(x,y,k,c){return '<path d="M'+x+','+(y-26*k)+' L'+(x-8*k)+','+(y-10*k)+' H'+(x-4*k)+' L'+(x-11*k)+','+y+' H'+(x+11*k)+' L'+(x+4*k)+','+(y-10*k)+' H'+(x+8*k)+'Z" fill="'+c+'"/>'}
+  var tw='',td='';
+  for(i=0;i<16;i++){var x=134+i*10.5,y=ry(x);if(h<20||250-y<h*.62+4){tw+=tr(x,Math.min(254,y+8),1+(i%3)*.16,i%2?'#1c4f33':'#27663f')}}
+  for(i=0;i<10;i++){tw+=tr(142+i*13,251,1.15+(i%4)*.2,i%2?'#1d5236':'#2a6a43')}
+  for(i=0;i<8;i++){var x3=px+60+i*18;if(x3>470)continue;var y3=ry(x3)+3;td+='<ellipse cx="'+x3+'" cy="'+(y3-3)+'" rx="5" ry="3" fill="#8d9a62"/>'}
+  $('treesW').innerHTML=tw;$('treesD').innerHTML=td;
+  $('fall').setAttribute('opacity',v>1200?1:0);
+  /* clouds climb with the mountain; thinner clouds remain on the dry side */
+  var c='';for(i=0;i<4;i++){var cx=150+i*28,cy=95+(i%2)*14-Math.min(60,h*.25);c+='<g transform="translate('+cx+','+cy+')"><ellipse cx="0" cy="8" rx="38" ry="9" fill="#7d8da1" opacity=".35"/><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff"/><ellipse cx="-16" cy="-8" rx="18" ry="13" fill="#fff"/><ellipse cx="14" cy="-11" rx="22" ry="15" fill="#fff"/></g>'}
+  if(v>800)c+='<g opacity="'+(.9-rn*.5).toFixed(2)+'"><ellipse cx="470" cy="60" rx="34" ry="7" fill="#fff"/><ellipse cx="520" cy="84" rx="26" ry="5" fill="#fff"/></g>';
   $('cl').innerHTML=c;
-  var rn=v/4000,drops='',n=Math.round(rn*16);for(var j=0;j<n;j++){var x=150+j*(150/Math.max(n,1))+ (j%3)*4,y0=py+30+(j%4)*8;drops+='<line x1="'+x+'" y1="'+(y0)+'" x2="'+(x-4)+'" y2="'+(y0+18)+'"/>'}
+  var n=Math.round(rn*18),drops='';for(var j=0;j<n;j++){var x4=148+j*(150/Math.max(n,1))+(j%3)*4,y0=py+30+(j%4)*8;drops+='<line x1="'+x4+'" y1="'+y0+'" x2="'+(x4-4)+'" y2="'+(y0+18)+'"/>'}
   $('rain').innerHTML=drops;$('dry').setAttribute('opacity',v>800?1:0);
-  var wet=Math.round(250+rn*1100),dry=Math.round(250-rn*60+20);return {t:v<600?'Flat land: rain falls evenly':'The mountain squeezes out the rain',
+  $('dryside').setAttribute('opacity',(rn*.9).toFixed(2));$('orch').setAttribute('opacity',v>800?1:0);
+  var wet=Math.round(250+rn*1100),dry=Math.round(250-rn*60+20);
+  $('g1').setAttribute('height',(wet/1400*78).toFixed(1));$('g1').setAttribute('y',(248-wet/1400*78).toFixed(1));
+  $('g2').setAttribute('height',(dry/1400*78).toFixed(1));$('g2').setAttribute('y',(248-dry/1400*78).toFixed(1));
+  return {t:v<600?'Flat land: rain falls evenly':'The mountain squeezes out the rain',
   b:v<600?'With no mountain, the wet air keeps moving. Raise the mountains.':'Wet air is pushed up, cools, and drops its rain on the coast side. Over the top, the air is dry, so the valley behind is a desert-like “rain shadow”.',
   s:[['Windward side',wet+' mm/yr*'],['Leeward side',dry+' mm/yr*']],x:'*model numbers'};}};
 
@@ -149,17 +216,75 @@ var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var HI=[-9,-7,0,11,18,22,26,25,20,11,0,-7],LO=[-20,-18,-11,-3,3,9,12,10,5,-2,-10,-17];
 var FARM=['Machines rest. Snow protects the soil.','Farmers fix equipment and plan.','Snow melts. Fields thaw and get muddy.','Seeding starts when the soil warms.','Wheat and canola seeds sprout.','Crops grow fast in long days.','Canola blooms yellow. Wheat turns gold.','Harvest begins: combines roll.','Harvest finishes before frost.','Fields are tilled or left stubbly. Geese pass over.','First snow. The ground freezes.','Cold nights below −20 °C are common.'];
 LABS.plains={accent:'#a16207',label:'Month',min:0,max:11,step:1,val:6,fmt:function(v){return M[v]},
- presets:[['Winter',0],['Seeding',3],['Summer',6],['Harvest',8]],aria:'A wheat field that changes with the months of the year.',
+ presets:[['Winter',0],['Seeding',3],['Summer',6],['Harvest',8]],aria:'A Prairie farm that changes with the months of the year. A thermometer shows the average high and low. Farm machines work in spring and fall.',
  note:'Temperatures are rounded averages for a Prairie city like Regina. Daylight is for 50° north.',
- svg:'<g transform="translate(0,120)"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient></defs><rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/><circle id="sun" r="22" fill="#ffe27a"/><path d="M-100,196 Q60,176 200,192 T420,186 T700,194 V215 H-100Z" fill="#6f8a60" opacity=".55"/><path d="M-100,204 Q100,190 260,202 T520,198 T700,204 V225 H-100Z" fill="#587a4a" opacity=".7"/><g fill="#2e5a32"><circle cx="470" cy="190" r="9"/><circle cx="484" cy="187" r="11"/><circle cx="500" cy="191" r="8"/><circle cx="580" cy="194" r="7"/><circle cx="592" cy="191" r="9"/></g><rect id="gr" x="-100" y="190" width="800" height="210"/><path d="M-100,215 H700 M-100,250 H700 M-100,295 H700 M-100,355 H700" stroke="#000" stroke-opacity=".12" stroke-width="3"/><path d="M300,400 L318,205 L324,205 L360,400Z" fill="#a98a5a" opacity=".55"/><g id="snow" fill="#fff"></g><g id="crop"></g><g id="elev"><rect x="498" y="108" width="34" height="84" fill="#f3efe4"/><rect x="498" y="108" width="12" height="84" fill="#000" opacity=".08"/><path d="M493,108 l22,-26 l22,26z" fill="#b91c1c"/><rect x="505" y="150" width="9" height="42" fill="#7a5a2c"/><rect x="532" y="150" width="46" height="42" fill="#e5dcc6"/><path d="M528,150 l27,-18 l27,18z" fill="#9b2c1c"/><rect x="548" y="164" width="14" height="28" fill="#6b4f2a"/><text x="515" y="100" font-size="9" font-weight="800" fill="#7a1a10" text-anchor="middle" font-family="Georgia,serif" opacity="0">.</text></g></g>',
- upd:function(m){var t=(HI[m]+LO[m])/2,sum=m>=4&&m<=8,snow=t<0;
-  var sk=snow?['#7a8fa8','#dfe8f2']:['#4a9be0','#fde9b8'];$('s1').setAttribute('stop-color',sk[0]);$('s2').setAttribute('stop-color',sk[1]);
-  var dl=12+Math.sin((m-2.2)*Math.PI/6)*3.6;$('sun').setAttribute('cx',60+(dl-8)*40);$('sun').setAttribute('cy',110-(dl-8)*8);
-  $('gr').setAttribute('fill',snow?'#f4f7fb':(m<4?'#8a6a3c':(m>=7?'#c9a227':'#5a9a2e')));
-  var h=m<4?0:m==4?10:m==5?30:m==6?50:m==7?58:m==8?40:m==9?6:0,c='';if(h>0)for(var i=0;i<60;i++){var x=5+i*10,col=m>=7?'#e2b93a':(m==6?'#d9c24a':'#6ab04c');c+='<line x1="'+x+'" y1="'+(230+(i%3)*14)+'" x2="'+(x+(i%2?3:-3))+'" y2="'+(230+(i%3)*14-h)+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/>'}
-  if(m==6){for(var k=0;k<20;k++)c+='<circle cx="'+(20+k*30)+'" cy="'+(205+(k%2)*10)+'" r="4" fill="#fde047"/>'}
-  $('crop').innerHTML=c;$('snow').innerHTML=snow?'<ellipse cx="150" cy="200" rx="160" ry="8"/><ellipse cx="420" cy="215" rx="200" ry="10"/>':'';
-  
+ svg:(function(){
+  var s='<g transform="translate(0,120)"><defs>'
+  +'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient>'
+  +'<linearGradient id="thm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#fde047"/><stop offset="1" stop-color="#ef4444"/></linearGradient>'
+  +'<radialGradient id="sunglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs>'
+  +'<rect x="-100" y="-150" width="800" height="450" fill="url(#sk)"/>'
+  +'<circle id="sung" r="60" fill="url(#sunglow)"/><circle id="sun" r="20" fill="#ffe27a"/>'
+  +'<g id="cl"></g><g id="storm" opacity="0" transform="translate(-170,6)"><ellipse cx="400" cy="-20" rx="96" ry="14" fill="#3f495a"/><ellipse cx="386" cy="-34" rx="62" ry="22" fill="#c9d0da"/><ellipse cx="424" cy="-36" rx="44" ry="18" fill="#e4e8ee"/><g stroke="#6d7c92" stroke-width="2.4" opacity=".6">'
+  +[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){return '<line x1="'+(344+i*9)+'" y1="-6" x2="'+(338+i*9)+'" y2="'+(36+(i%3)*8)+'"/>'}).join('')+'</g><path d="M410,-6 l-8,20 h8 l-10,26" stroke="#fff3a3" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g>'
+  +'<g id="geese" opacity="0" fill="none" stroke="#2a2f3a" stroke-width="2" stroke-linecap="round">'+[[0,0],[16,10],[32,20],[-16,10],[-32,20],[48,30],[-48,30]].map(function(p){return '<path d="M'+(260+p[0])+','+(40+p[1])+' q5,-6 9,0 q4,-6 9,0"/>'}).join('')+'</g>'
+  /* horizon haze, distant fields and the shelterbelt */
+  +'<path d="M-100,196 Q60,178 200,192 T420,186 T700,194 V215 H-100Z" fill="#8aa17a" opacity=".5"/>'
+  +'<g fill="#2e5a32"><circle cx="372" cy="189" r="8"/><circle cx="384" cy="186" r="10"/><circle cx="398" cy="190" r="7"/><circle cx="410" cy="188" r="9"/><circle cx="422" cy="190" r="7"/></g>'
+  +'<rect id="gr" x="-100" y="190" width="800" height="210"/>'
+  /* furrow lines meeting at the horizon */
+  +'<g stroke="#000" stroke-opacity=".14" stroke-width="2">'+[-260,-130,0,120,240,330,420,540,700,880].map(function(x){return '<path d="M'+(300+(x-300)*.12)+',192 L'+x+',400"/>'}).join('')+'</g>'
+  +'<path d="M-100,215 H700 M-100,250 H700 M-100,295 H700 M-100,355 H700" stroke="#000" stroke-opacity=".08" stroke-width="3"/>'
+  /* a canola patch that blooms in July */
+  +'<path id="canola" d="M-100,192 H210 L120,400 H-100Z" fill="#f6d21e" opacity="0"/>'
+  +'<g id="snow" fill="#fff"></g><g id="crop"></g>'
+  /* grain elevator and a power line */
+  +'<g transform="translate(-95,0)"><g id="elev"><rect x="498" y="108" width="34" height="84" fill="#f3efe4"/><rect x="498" y="108" width="12" height="84" fill="#000" opacity=".08"/><path d="M493,108 l22,-26 l22,26z" fill="#b91c1c"/><rect x="505" y="150" width="9" height="42" fill="#7a5a2c"/><rect x="532" y="150" width="46" height="42" fill="#e5dcc6"/><path d="M528,150 l27,-18 l27,18z" fill="#9b2c1c"/><rect x="548" y="164" width="14" height="28" fill="#6b4f2a"/></g>'
+  +'<g id="winroof" opacity="0"><path d="M493,108 l22,-26 l22,26z" fill="#fff" opacity=".9"/><path d="M528,150 l27,-18 l27,18z" fill="#fff" opacity=".9"/></g></g>'
+  +'<g stroke="#3a3a3a" stroke-width="2"><path d="M20,192 V120 M150,192 V126 M290,192 V132" /><path d="M10,124 H30 M140,130 H160 M280,136 H300" /></g><path d="M20,124 Q85,140 150,130 T290,136" stroke="#3a3a3a" stroke-width="1.4" fill="none"/>'
+  /* farmstead: barn, silo, house */
+  +'<g transform="translate(60,0)"><rect x="0" y="152" width="46" height="40" fill="#b9382d"/><path d="M-4,152 L23,132 L50,152z" fill="#8a2a20"/><rect x="18" y="170" width="11" height="22" fill="#f3ead6"/><path d="M0,152 L46,192 M46,152 L0,192" stroke="#f3ead6" stroke-width="1.5" opacity=".7"/><rect x="52" y="140" width="14" height="52" fill="#c8cfd4"/><path d="M52,140 Q59,131 66,140z" fill="#9aa5ad"/><rect x="74" y="170" width="28" height="22" fill="#f0e4c8"/><path d="M70,170 L88,158 L106,170z" fill="#6b4c36"/><rect x="84" y="176" width="7" height="7" fill="#9ccfe8"/></g>'
+  +'<g id="veh"></g>'
+  +'<g id="therm"></g>'
+  +'<text id="lb" x="48" y="318" font-size="12" font-weight="800" fill="#fff" stroke="#3a2a10" stroke-width="3" paint-order="stroke" opacity="0"></text></g>';
+  return s})(),
+ upd:function(m){var t=(HI[m]+LO[m])/2,snow=t<0,i;
+  var sk=snow?['#7a8fa8','#dfe8f2']:(m===3||m===9?['#5a97d0','#f6e2bd']:['#3f8fd8','#fde9b8']);$('s1').setAttribute('stop-color',sk[0]);$('s2').setAttribute('stop-color',sk[1]);
+  var dl=12+Math.sin((m-2.2)*Math.PI/6)*3.6,sx=70+(dl-8)*34,sy=100-(dl-8)*9;
+  $('sun').setAttribute('cx',sx);$('sun').setAttribute('cy',sy);$('sung').setAttribute('cx',sx);$('sung').setAttribute('cy',sy);
+  $('gr').setAttribute('fill',snow?'#f1f5fa':(m<4?'#85673a':(m>=7?(m===7?'#d2b13a':'#b69436'):'#5a9a2e')));
+  /* clouds: few in winter, big puffy ones in summer */
+  var cn=snow?2:(m>=5&&m<=7?4:3),cc='';for(i=0;i<cn;i++){var cx=60+i*120+(m%3)*14,cy=-50+(i%2)*26;cc+='<g transform="translate('+cx+','+cy+')" opacity="'+(snow?.65:.95)+'"><ellipse cx="0" cy="6" rx="36" ry="8" fill="#9fb0c2" opacity=".35"/><ellipse cx="0" cy="0" rx="32" ry="12" fill="#fff"/><ellipse cx="-14" cy="-7" rx="16" ry="12" fill="#fff"/><ellipse cx="12" cy="-10" rx="20" ry="14" fill="#fff"/></g>'}
+  $('cl').innerHTML=cc;
+  $('storm').setAttribute('opacity',(m===5||m===6)?1:0);$('geese').setAttribute('opacity',(m===3||m===9)?1:0);$('winroof').setAttribute('opacity',snow?1:0);
+  /* crops in rows that get bigger toward us */
+  var HT=[0,0,0,0,10,30,50,58,40,6,0,0],h=HT[m],c='';
+  if(h>0){var rows=[[214,.55,5],[238,.7,6.5],[266,.85,8],[300,1,10],[340,1.2,12]];
+   rows.forEach(function(r,ri){for(var x=-20;x<600;x+=r[2]){var col=m>=7?(m===8?'#e0b33a':'#e2c050'):(m===6?'#d6c04c':'#68ad49'),hh=h*r[1]*(.85+(((x*7)|0)%5)/17),bx=x+((ri*5)%7),by=r[0]+(x%3);
+     if(x<190-ri*18&&(m===5||m===6)){continue}
+     c+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+(x%2?2:-2))+'" y2="'+(by-hh)+'" stroke="'+col+'" stroke-width="'+(3*r[1]+1)+'" stroke-linecap="round"/>';
+     if(m>=6)c+='<ellipse cx="'+(bx+(x%2?2:-2))+'" cy="'+(by-hh-3*r[1])+'" rx="'+(2.2*r[1])+'" ry="'+(5*r[1])+'" fill="'+(m===8?'#f0c845':'#e8d46a')+'"/>'}})}
+  $('canola').setAttribute('opacity',m===6?.95:m===5?.35:m===7?.2:0);
+  if(m>=5&&m<=7){var rowsC=[[214,.55,6],[238,.7,7.5],[266,.85,9],[300,1,11],[340,1.2,13],[385,1.35,15]];
+   rowsC.forEach(function(r,ri){for(var x=-100;x<260;x+=r[2]){var xe=210-(r[0]-192)*(90/208);if(x>xe-4)break;
+    var yy=r[0]+((x*3)%5);
+    if(m===6)c+='<circle cx="'+x+'" cy="'+yy+'" r="'+(3.6*r[1]).toFixed(1)+'" fill="'+(((x/ r[2])|0)%2?'#ffe94a':'#f1c40f')+'"/><circle cx="'+(x+r[2]/2)+'" cy="'+(yy-4*r[1])+'" r="'+(2.6*r[1]).toFixed(1)+'" fill="#fff27a" opacity=".9"/>';
+    else if(m===5)c+='<circle cx="'+x+'" cy="'+yy+'" r="'+(3.4*r[1]).toFixed(1)+'" fill="#7fbf4a"/><circle cx="'+(x+2)+'" cy="'+(yy-3)+'" r="1.4" fill="#ffe94a"/>';
+    else c+='<path d="M'+x+','+yy+' v'+(-16*r[1]).toFixed(1)+'" stroke="#9aa94a" stroke-width="'+(2.6*r[1]).toFixed(1)+'"/>'}})}
+  $('crop').innerHTML=c;
+  $('snow').innerHTML=snow?'<path d="M-100,330 Q100,312 300,326 T700,320 V400 H-100Z" opacity=".8"/><ellipse cx="260" cy="200" rx="150" ry="9"/><ellipse cx="520" cy="212" rx="190" ry="11"/><path d="M120,192 q22,-12 46,0z M470,192 q18,-10 40,0z" opacity=".95"/>':'';
+  /* machines: seeder in spring, combine at harvest, tilling in October */
+  var v='';
+  if(m===3||m===4||m===9){v='<g transform="translate(40,286)"><g style="animation:roll 7s ease-in-out infinite alternate"><rect x="40" y="-18" width="44" height="24" rx="3" fill="#2a8a3a"/><rect x="62" y="-34" width="22" height="18" rx="2" fill="#2a8a3a"/><rect x="66" y="-31" width="14" height="10" fill="#bfe3f2"/><circle cx="48" cy="10" r="14" fill="#222"/><circle cx="48" cy="10" r="6" fill="#aaa"/><circle cx="80" cy="14" r="9" fill="#222"/><circle cx="80" cy="14" r="4" fill="#aaa"/><rect x="-10" y="-2" width="52" height="8" fill="#6b6b6b"/>'+[0,1,2,3,4].map(function(k){return '<path d="M'+(-6+k*10)+',6 v10" stroke="#4a4a4a" stroke-width="3"/>'}).join('')+'</g></g>'}
+  if(m===7||m===8){v='<g transform="translate(30,276)"><g style="animation:roll 8s ease-in-out infinite alternate"><rect x="-30" y="-6" width="12" height="26" fill="#d9b43a"/><path d="M-34,20 h20 v6 h-20z" fill="#d9b43a"/><rect x="-18" y="-30" width="96" height="46" rx="4" fill="#c9302c"/><rect x="40" y="-46" width="32" height="26" rx="2" fill="#a8241f"/><rect x="46" y="-42" width="20" height="16" fill="#bfe3f2"/><rect x="2" y="-40" width="40" height="12" fill="#a8241f"/><circle cx="14" cy="20" r="16" fill="#222"/><circle cx="14" cy="20" r="7" fill="#aaa"/><circle cx="62" cy="24" r="10" fill="#222"/><circle cx="62" cy="24" r="4" fill="#aaa"/><ellipse cx="-44" cy="8" rx="26" ry="8" fill="#d8c59a" opacity=".5"/></g></g>'}
+  $('veh').innerHTML=v;
+  /* thermometer showing the average high and low */
+  var T0=-30,T1=30,ty=function(T){return 64-(T-T0)/(T1-T0)*130},th='<rect x="130" y="-70" width="16" height="136" rx="8" fill="#fff" fill-opacity=".85" stroke="#3a2a10" stroke-width="2"/><circle cx="138" cy="74" r="12" fill="#ef4444" stroke="#3a2a10" stroke-width="2"/>';
+  th+='<rect x="135" y="'+ty(HI[m]).toFixed(1)+'" width="6" height="'+(70-ty(HI[m])).toFixed(1)+'" fill="url(#thm)" opacity=".95"/>';
+  th+='<path d="M148,'+ty(HI[m]).toFixed(1)+' h12 l-4,-5 m4,5 l-4,5" stroke="#b91c1c" stroke-width="2" fill="none"/><text x="164" y="'+(ty(HI[m])+4).toFixed(1)+'" font-size="12" font-weight="800" fill="#b91c1c" stroke="#fff" stroke-width="3" paint-order="stroke">'+HI[m]+'° high</text>';
+  th+='<path d="M148,'+ty(LO[m]).toFixed(1)+' h12 l-4,-5 m4,5 l-4,5" stroke="#1d4ed8" stroke-width="2" fill="none"/><text x="164" y="'+(ty(LO[m])+4).toFixed(1)+'" font-size="12" font-weight="800" fill="#1d4ed8" stroke="#fff" stroke-width="3" paint-order="stroke">'+LO[m]+'° low</text>';
+  th+='<path d="M130,'+ty(0).toFixed(1)+' h-7" stroke="#3a2a10" stroke-width="2"/><text x="121" y="'+(ty(0)+4).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="800" fill="#3a2a10" stroke="#fff" stroke-width="3" paint-order="stroke">0°</text>';
+  $('therm').innerHTML=th;
   return {t:M[m]+': '+FARM[m].split('.')[0],b:FARM[m],s:[['Average high',HI[m]+' °C'],['Average low',LO[m]+' °C'],['Daylight','about '+N(dl,1)+' h']]};}};
 
 /* 3. SHIELD: ice sheet carves the land */
@@ -257,7 +382,7 @@ function crop(){return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" st
 function aurora(){var bands=[['#3dffb4',8,14,58,0],['#58b4ff',14,10,46,-4],['#b07bff',4,9,38,-8]],s='';bands.forEach(function(b){s+='<div style="position:absolute;left:'+b[1]+'%;top:'+b[2]+'%;width:'+b[3]+'%;height:38%;background:linear-gradient(180deg,#0000,'+b[0]+'88 45%,#0000);filter:blur(16px);mix-blend-mode:screen;animation:shimmer '+(9+b[4]*-.8)+'s ease-in-out '+b[4]+'s infinite"></div>'});for(var i=0;i<26;i++){s+='<i style="position:absolute;left:'+((i*37)%100)+'%;top:'+((i*53)%48)+'%;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle '+(2+(i%5))+'s ease-in-out '+(i%4)+'s infinite"></i>'}s+='<div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 40%,#0000 55%,#cdf6ff44 100%)"></div>';return s}
 var isPlace=!!document.getElementById('chips');
 var layers={cordillera:cloud(0,10,200,60,80,-10,.5)+cloud(0,26,150,44,110,-60,.4)+(isPlace?'':pines()),
-plains:cloud(0,8,190,52,90,-20,.7)+cloud(0,22,130,38,120,-70,.6)+(isPlace?'':wheat()),
+plains:cloud(0,8,190,52,90,-20,.7)+cloud(0,22,130,38,120,-70,.6),
 shield:crop(),
 greatlakes:rose()+gulls(3)+cloud(0,14,170,46,100,-30,.5),
 atlantic:fog(.42)+gulls(2),
