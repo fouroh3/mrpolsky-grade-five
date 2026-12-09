@@ -119,7 +119,7 @@ def build_lesson(b, subj, unit, i, l):
         blocks.append(('video', 'video', b.video_section(l['video'])))
     blocks.append(('check', 'check', extras.quick_check(l)))
     blocks.append(('stories', 'stories', extras.stories(l)))
-    blocks.append(('meet', 'meet', extras.meet(l)))
+    blocks.append(('meet', 'meet', extras.meet(l, L)))
     blocks.append(('ad_early', '', b.ad(frm, 'early')))
     if l.get('geo'):
         x = l['geo']

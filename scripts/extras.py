@@ -119,7 +119,7 @@ def say_attr(x):
     out = f' data-say="{e(x["say"])}"' if x.get('say') else ''
     return out + (f' data-audio="{e(x["audio"])}"' if x.get('audio') else '')
 
-def meet(l):
+def meet(l, L=None):
     """Meet real people (EXCELLENCE.md 'Meet the people'). l['meet'] = list of
     {name, role, where, when, accent?, portrait? (inline SVG or path), intro, mindset, world[str], qa[{q, a}], source}.
     Always shown as an imagined conversation built from evidence, never as real quotes."""
@@ -130,7 +130,9 @@ def meet(l):
     for i, p in enumerate(people):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
-        ph = p.get('photo')  # {src, alt, credit, href?}: a real photograph; shown large, credited in the card footer
+        ph = p.get('photo')  # {src, alt, credit, href?}
+        if ph and L and not ph['src'].startswith(('http://', 'https://')):
+            ph = dict(ph, src=L(ph['src']))  # site-local image: make it relative to this page: a real photograph; shown large, credited in the card footer
         port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} {f' style="position:absolute;max-width:none;object-fit:cover;left:{ph["box"][0]}%;top:{ph["box"][1]}%;width:{ph["box"][2]}%;height:{ph["box"][3]}%"' if ph.get("box") else (f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else '')} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
                 else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
         scene = f'<p class="meet-scene">{e(p["scene"])}</p>' if p.get('scene') else ''
