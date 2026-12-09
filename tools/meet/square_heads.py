@@ -10,7 +10,7 @@ HEAD = {  # key in photos.json: (source stem, cx, top, chin)
  'Jacques Cartier': ('cartier', .42, .04, .50), 'Donnacona': ('donnacona', .55, .11, .49), 'Crowfoot': ('crowfoot', .50, .33, .54),
  'An Egyptian farmer': ('farmer', .52, .015, .52), 'An Egyptian scribe': ('scribe', .50, .105, .29), 'A Sumerian schoolchild': ('schoolchild', .48, .02, .41),
  'A Roman soldier': ('soldier', .49, .17, .50), 'Brian Robeson': ('brian', .53, .01, .55), 'Auggie Pullman': ('auggie', .50, .05, .62),
- 'Dani': ('dani', .50, .09, .47), 'Winnie Foster': ('winnie', .50, .03, .62), 'Jesse Tuck': ('jesse', .50, .02, .52)}
+ 'Sam': ('sam', .53, .03, .45), 'Dani': ('dani', .50, .09, .47), 'Winnie Foster': ('winnie', .50, .03, .62), 'Jesse Tuck': ('jesse', .50, .02, .52)}
 FILL = .60  # head fills this share of the circle
 def square(path, cx, top, chin, out=512):
     im = Image.open(path).convert('RGB'); W, H = im.size
