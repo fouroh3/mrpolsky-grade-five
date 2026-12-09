@@ -145,14 +145,14 @@ def meet(l, L=None):
         picks += (f'<button type="button" class="meet-pick" data-pick="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span class="meet-pick-av">{port}</span>'
                   f'<span class="meet-pick-t"><b>{first}</b><small>{e(p["role"].split(" (")[0])}</small></span></button>')
         cards += (f'<article class="meet-card mp{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
-                  '<div class="meet-phone"><span class="meet-notch" aria-hidden="true"></span><div class="meet-screen">'
+                  '<div class="meet-pcell"><div class="meet-phone"><span class="meet-notch" aria-hidden="true"></span><div class="meet-screen">'
                   '<div class="meet-status" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>'
                   f'<header><div class="meet-portrait"{zoom}>{port}</div><h3>{e(p["name"])}</h3>'
                   f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></header>'
                   f'<div class="meet-chat" role="log" aria-live="polite">{scene}<div class="meet-row is-them"><span class="meet-avatar">{port}</span><div class="meet-bubble is-them"><b>{first}</b><p>{e(p["intro"])}</p></div></div></div>'
                   '<div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
                   f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
-                  '<span class="meet-home" aria-hidden="true"></span></div></div>'
+                  '<span class="meet-home" aria-hidden="true"></span></div></div></div>'
                   '<div class="meet-side">'
                   f'<p class="meet-side-kicker">Meet {first}</p>'
                   + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')

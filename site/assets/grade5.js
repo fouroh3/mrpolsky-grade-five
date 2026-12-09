@@ -714,3 +714,23 @@ $$('[data-mission-filter]').forEach(row => {
     grid.classList.add('js-on'); show(0);
   });
 })();
+
+/* Meet the people: scale each phone as a whole (keeping its real shape) to fit the screen height and its column. */
+(() => {
+  const cards = [...document.querySelectorAll('.meet-card.mp')];
+  if (!cards.length) return;
+  const fit = () => {
+    const sH = Math.max(.78, Math.min(1, (innerHeight - 96) / 630));
+    cards.forEach(card => {
+      const ph = card.querySelector('.meet-phone'), cell = card.querySelector('.meet-pcell');
+      if (!ph || !cell || !card.offsetParent) return;
+      ph.style.zoom = '1';
+      const side = getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).length > 1;
+      const wFit = side ? 1 : Math.min(1, (card.clientWidth || 340) / 340);
+      ph.style.zoom = String(Math.max(.5, Math.min(sH, wFit)));
+    });
+  };
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 80); });
+  document.addEventListener('click', e => { if (e.target.closest('.meet-pick')) setTimeout(fit, 0); });
+  fit(); addEventListener('load', fit);
+})();
