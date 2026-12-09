@@ -586,14 +586,56 @@ window.g5ImgFail = img => { const s = document.createElement('span'); s.classNam
    Replies show the person's picture and a typing pause, a progress bar tracks the questions, and the student can jot a question of their own. */
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Voices for Meet the people: picks a female or male browser voice and shifts pitch and speed by age. */
+const meetVoice = (() => {
+  const synth = window.speechSynthesis, can = !!(synth && window.SpeechSynthesisUtterance);
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const FEM = /samantha|karen|moira|tessa|serena|allison|ava\b|susan|zira|jenny|aria|libby|sonia|female|victoria|fiona|kate|catherine|hazel|heather|linda|emma|amy|joanna|salli|kendra|kimberly|ivy|nicole|natasha|clara|veena|ellen|nora|sara/i;
+  const MAL = /daniel|alex\b|fred|oliver|arthur|david|mark\b|guy\b|ryan|\bmale\b|george|thomas|james|richard|rishi|gordon|lee\b|liam|brian|matthew|joey|justin|ralph|eddy|reed|aaron|henry|ethan|william/i;
+  const BAD = /novelty|whisper|zarvox|bells|bad news|good news|bubbles|cellos|organ|trinoids|boing|albert|jester|superstar|wobble|deranged|hysterical|princess|junior/i;
+  let all = [];
+  const load = () => { try { all = synth.getVoices().filter(v => /^en/i.test(v.lang) && !BAD.test(v.name)); } catch { all = []; } };
+  if (can) { load(); synth.addEventListener?.('voiceschanged', load); }
+  const q = v => (/en[-_]CA/i.test(v.lang) ? 3 : 0) + (/natural|neural|enhanced|premium/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 4 : 0) - (v.localService === false && IOS ? 15 : 0);
+  const pick = sex => { const want = sex === 'f' ? FEM : MAL, other = sex === 'f' ? MAL : FEM;
+    const m = all.filter(v => want.test(v.name)).sort((a, b) => q(b) - q(a)); if (m.length) return m[0];
+    const n = all.filter(v => !other.test(v.name)).sort((a, b) => q(b) - q(a)); return n[0] || [...all].sort((a, b) => q(b) - q(a))[0] || null; };
+  const AGE = {child: [1.35, 1.02], adult: [1, .95], elder: [.9, .86]};
+  let playing = null, autoOn = false;
+  const reset = b => { b.classList.remove('is-playing'); b.querySelector('span').textContent = b.dataset.label; };
+  const stop = () => { try { synth.cancel(); } catch {} if (playing) { reset(playing); playing = null; } };
+  addEventListener('pagehide', stop);
+  try { autoOn = localStorage.getItem('g5-meet-auto') === '1'; } catch {}
+  return prof => ({
+    ok: can, noAuto: IOS, auto: () => autoOn && !IOS,
+    say(text, btn, quiet) {
+      if (playing === btn && !quiet) { stop(); return; }
+      stop(); load();
+      const u = new SpeechSynthesisUtterance(text), v = pick(prof.sex === 'm' ? 'm' : 'f'), a = AGE[prof.age] || AGE.adult;
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-CA';
+      u.pitch = Math.max(.4, Math.min(1.9, prof.pitch || (prof.sex === 'm' ? .92 : 1.04) * a[0])); u.rate = prof.rate || a[1];
+      btn.dataset.label = btn.dataset.label || btn.querySelector('span').textContent;
+      btn.classList.add('is-playing'); btn.querySelector('span').textContent = 'Stop'; playing = btn;
+      const done = () => { if (playing === btn) { reset(btn); playing = null; } };
+      u.onend = done; u.onerror = done; synth.speak(u);
+    },
+    toggleAuto(on) { autoOn = on; try { localStorage.setItem('g5-meet-auto', on ? '1' : '0'); } catch {} if (!on) stop(); },
+  });
+})();
 document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   let qa = []; try { qa = JSON.parse(card.dataset.meet); } catch { return; }
   const chat = card.querySelector('.meet-chat'), asks = card.querySelector('.meet-asks');
   const name = card.querySelector('h3').textContent, asked = new Set(), key = 'g5-meet-' + (card.dataset.meetId || name);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const intro = [...chat.children].map(n => n.cloneNode(true));
+  /* Each person has their own voice: {sex:'f'|'m', age:'child'|'adult'|'elder'}. Browser voices only; nothing is sent anywhere. */
+  let prof = {}; try { prof = JSON.parse(card.dataset.voice || '{}'); } catch {}
+  const hear = meetVoice(prof), firstName = /^(an?|the) /i.test(name) ? 'them' : name.split(' ')[0];
   const prog = mk('div', 'meet-progress'), bar = mk('span', 'meet-bar'), count = mk('span', 'meet-count');
   prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
+  if (hear.ok && !hear.noAuto) { const lab = mk('label', 'meet-auto'), cb = mk('input'); cb.type = 'checkbox'; cb.checked = hear.auto();
+    cb.addEventListener('change', () => hear.toggleAuto(cb.checked)); lab.append(cb, document.createTextNode(' Read answers aloud')); prog.after(lab); }
   const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${name.split(' ')[0]}`; };
   const avatar = () => { const a = mk('span', 'meet-avatar'); const src = card.querySelector('.meet-portrait'); if (src) a.innerHTML = src.innerHTML; return a; };
   const bubble = (cls, who, text) => { const row = mk('div', 'meet-row ' + cls), b = mk('div', 'meet-bubble ' + cls);
@@ -608,7 +650,11 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
     b.addEventListener('click', () => { asked.add(i); upd(); card.dispatchEvent(new CustomEvent('meet:asked', { detail: i })); bubble('is-you', 'You', x.q);
       const reply = bubble('is-them', name, ''); reply.classList.add('is-typing'); reply.querySelector('p').innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(y => y.disabled = true);
-      setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a; chat.scrollTop = chat.scrollHeight; render();
+      setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a;
+        if (hear.ok) { const hb = mk('button', 'meet-hear'); hb.type = 'button'; hb.setAttribute('aria-label', 'Hear ' + name + ' say this');
+          hb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span>';
+          hb.querySelector('span').textContent = 'Hear ' + firstName; hb.addEventListener('click', () => hear.say(x.a, hb)); reply.append(hb); if (hear.auto()) hear.say(x.a, hb, true); }
+        chat.scrollTop = chat.scrollHeight; render();
         if (asked.size === qa.length) { asks.replaceChildren(mk('p', 'meet-done', `You asked ${name.split(' ')[0]} everything.`), own()); } }, reduce ? 0 : 900); });
     asks.append(b); }); };
   // Question list beside the phone: tap a question to send it, ticks show what has been asked.

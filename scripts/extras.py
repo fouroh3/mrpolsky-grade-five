@@ -148,7 +148,7 @@ def meet(l, L=None):
         zoom = (f' role="button" tabindex="0" aria-label="Enlarge the picture of {e(p["name"])}" data-big="{e(ph["src"])}" data-cap="{e(ph.get("alt", p["name"]))}. Image: {e(ph.get("credit", ""))}"' if ph else ' aria-hidden="true"')
         picks += (f'<button type="button" class="meet-pick" data-pick="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span class="meet-pick-av">{port}</span>'
                   f'<span class="meet-pick-t"><b>{first}</b><small>{e(p["role"].split(" (")[0])}</small></span></button>')
-        cards += (f'<article class="meet-card mp{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
+        cards += (f'<article class="meet-card mp{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}"{(" data-voice=" + chr(34) + e(json.dumps(p["voice"])) + chr(34)) if p.get("voice") else ""}>'
                   '<div class="meet-pcell"><div class="meet-phone"><span class="meet-notch" aria-hidden="true"></span><div class="meet-screen">'
                   '<div class="meet-status" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>'
                   f'<header><div class="meet-portrait"{zoom}>{port}</div><h3>{e(p["name"])}</h3>'
