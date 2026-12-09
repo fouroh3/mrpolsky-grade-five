@@ -4,8 +4,8 @@ import json, glob, sys
 import numpy as np
 from PIL import Image, ImageFilter
 HEAD = {  # key in photos.json: (source stem, cx, top, chin)
- 'Marie Tharp': ('tharp', .62, .02, .38), 'Mae Jemison': ('mae', .58, .03, .29), 'Roberta Bondar': ('bondar', .32, .17, .38),
- 'Rosalind Franklin': ('franklin', .39, .10, .50), 'Ada Lovelace': ('lovelace', .57, .08, .32), 'Mary Jackson': ('jackson', .64, .10, .60),
+ 'Marie Tharp': ('tharp', .62, .02, .38), 'Mae Jemison': ('mae', .58, .03, .29), 'Roberta Bondar': ('bondar', .345, .15, .41),
+ 'Rosalind Franklin': ('franklin', .39, .10, .50), 'Ada Lovelace': ('lovelace', .57, .08, .32), 'Mary Jackson': ('jackson', .58, .06, .54),
  'Nellie Bly': ('bly', .50, .05, .60), 'Terry Fox': ('fox', .68, .03, .20), 'Viola Desmond': ('viola', .46, .03, .57),
  'Jacques Cartier': ('cartier', .42, .04, .50), 'Donnacona': ('donnacona', .55, .11, .49), 'Crowfoot': ('crowfoot', .50, .33, .54),
  'An Egyptian farmer': ('farmer', .52, .015, .52), 'An Egyptian scribe': ('scribe', .50, .105, .29), 'A Sumerian schoolchild': ('schoolchild', .48, .02, .41),
