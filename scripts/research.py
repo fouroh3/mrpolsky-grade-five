@@ -12,25 +12,54 @@ TOOLS = [
     ('source-check.html', '🔍', 'Can I trust it?', 'A quick checklist for any website or book.'),
 ]
 
-def load(unit_id):
+KINDS = ('reference', 'website', 'explanation')
+
+def _auto_sources(unit, slug):
+    """Sources for a lesson or unit, taken from the links already on the lesson (reference, website and explanation cards)."""
+    lessons = [l for l in unit['lessons'] if (slug is None or l.get('slug') == slug)]
+    out, seen = [], set()
+    for l in lessons:
+        for a in l.get('activities', []):
+            u = a.get('url', '')
+            if a.get('type') in KINDS and u.startswith('http') and u not in seen and 'Black Gold' not in a.get('provider', ''):
+                seen.add(u)
+                out.append({'title': a['title'], 'by': a.get('provider', ''), 'url': u, 'note': a.get('desc', '')})
+    return out[:4 if slug else 3]
+
+def load(unit_id, unit=None):
     p = ROOT / 'content' / 'research' / f'{unit_id}.json'
-    return json.loads(p.read_text()) if p.exists() else None
+    if not p.exists():
+        return None
+    data = json.loads(p.read_text())
+    if unit is not None:
+        if 'sources' not in data['unit']:
+            data['unit']['sources'] = _auto_sources(unit, None) + [s for s in GENERAL if s['url'] not in {x['url'] for x in _auto_sources(unit, None)}][:2]
+        for slug, d in data['lessons'].items():
+            if 'sources' not in d:
+                d['sources'] = _auto_sources(unit, slug) or data['unit']['sources'][:2]
+    return data
+
+GENERAL = [
+    {'title': 'The Canadian Encyclopedia', 'by': 'Historica Canada', 'url': 'https://thecanadianencyclopedia.ca/en', 'note': 'Search any person, place or idea. Many articles have plain-language versions.'},
+    {'title': 'Canadian Climate Normals', 'by': 'Environment and Climate Change Canada', 'url': 'https://climate.weather.gc.ca/climate_normals/index_e.html', 'note': 'Real temperature and rain numbers for towns across Canada.'},
+]
 
 def bar(b, frm, unit_id, slug=None):
     """The callout. On a lesson it shows that lesson's questions and sources; on a hub it shows the unit-wide ones."""
-    data = load(unit_id)
-    if not data:
+    data = load(unit_id, b.UNITS[unit_id])
+    if not data or (slug and slug not in data['lessons']):
         return ''
     link = b.link
     d = data['lessons'][slug] if slug else data['unit']
     qs = ''.join(f'<li>{e(q)}</li>' for q in d['questions'])
     srcs = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["title"])}</b><small>{e(s["by"])} ↗</small></a><span>{e(s["note"])}</span></li>' for s in d['sources'])
     if slug:
-        srcs += ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["title"])}</b><small>{e(s["by"])} ↗</small></a><span>{e(s["note"])}</span></li>' for s in data['unit']['sources'][:1])
+        have = {x['url'] for x in d['sources']}
+        srcs += ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["title"])}</b><small>{e(s["by"])} ↗</small></a><span>{e(s["note"])}</span></li>' for s in data['unit']['sources'][:1] if s['url'] not in have)
     tools = ''.join(f'<a href="{link(frm, "research/" + p)}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(sub)}</small></a>' for p, ic, t, sub in TOOLS)
     more = '' if not slug else f'<a class="rs-more" href="{link(frm, b.UNITS[unit_id]["path"])}#research">More questions for the whole unit →</a>'
     teach = f'<a class="rs-more" href="{link(frm, "research/index.html")}">All research tools for teachers →</a>'
-    kicker = 'Research this region' if slug else 'Research it'
+    kicker = ('Research this region' if unit_id == 'regions-of-canada' else 'Research this lesson') if slug else 'Research it'
     return (f'<details class="research-bar" id="research"><summary><span class="rs-icon" aria-hidden="true">🔎</span>'
             f'<span class="rs-title"><b>{kicker}</b><small>Questions, trusted sources and printables for projects</small></span>'
             '<span class="rs-chev" aria-hidden="true"></span></summary>'
@@ -95,10 +124,10 @@ def build(b):
     for subj in b.SITE['subjects']:
         cards = ''
         for u in subj['units']:
-            data = load(u['id'])
-            if not data or u['id'] not in b.UNITS:
+            unit = b.UNITS.get(u['id'])
+            data = load(u['id'], unit) if unit else None
+            if not data:
                 continue
-            unit = b.UNITS[u['id']]
             inner = f'<h3>Whole unit</h3>{panel(data["unit"])}'
             for l in unit['lessons']:
                 k = l.get('slug')

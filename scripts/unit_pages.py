@@ -5,6 +5,7 @@ import json
 import extras
 import backbone
 import viz
+import research
 
 def build(b):
     e, link = b.e, b.link
@@ -156,6 +157,7 @@ def build_lesson(b, subj, unit, i, l):
                      f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>'))
     blocks.append(('challenge', 'challenge', extras.challenge(l)))
     blocks.append(('missions', 'missions', extras.missions(l)))
+    blocks.append(('research', '', research.bar(b, frm, unit['id'], l.get('slug'))))
     if l.get('activities'):
         blocks.append(('activities', 'activities', b.activities_section(frm, l['activities'])))
     blocks.append(('grownups', '', extras.grownups(l) + extras.lexicon(unit)))
@@ -243,7 +245,7 @@ def build_hub(b, subj, unit):
                  f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>')
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit, b.hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{research.bar(b, frm, unit["id"])}{b.section_nav(secs)}{"".join(parts)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
     b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
