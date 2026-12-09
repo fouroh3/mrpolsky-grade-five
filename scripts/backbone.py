@@ -26,7 +26,7 @@ ORDER = [
     ('guided', 'guided'), ('ad_break', 'guided'),
     ('practice', 'practice'), ('write', 'practice'),
     ('connections', 'connections'), ('challenge', 'connections'), ('missions', 'connections'),
-    ('activities', 'activities'), ('grownups', 'activities'),
+    ('research', 'activities'), ('activities', 'activities'), ('grownups', 'activities'),
 ]
 RANK = {k: i for i, (k, _) in enumerate(ORDER)}
 STEP_OF = dict(ORDER)

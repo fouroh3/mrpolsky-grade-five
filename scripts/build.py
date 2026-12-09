@@ -147,7 +147,7 @@ def footer(frm, active):
     quick = (f'<div class="search-quick"><p class="muted">Or jump straight in:</p><div class="search-quick-grid">{sitemap_cols(frm)}</div>'
              f'<p class="search-quick-links"><a href="{L("start-here.html")}">Start here (students)</a><a href="{L("grown-ups.html")}">Parents and teachers</a></p></div>')
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li>'
+            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li>'
             f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
             f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
@@ -522,6 +522,7 @@ def build_region_lesson(unit, i, l):
                                        f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'),
         ('write', 'write', region_write(unit, l)),
         ('challenge', 'challenge', extras.challenge(l)), ('ad_break', '', ad(frm, 'reading-break')),
+        ('research', '', research.bar(sys.modules[__name__], frm, unit['id'], l['slug'])),
         ('activities', 'activities', activities_section(frm, l['activities'])),
         ('grownups', '', extras.grownups(l)),
     ]
@@ -530,7 +531,7 @@ def build_region_lesson(unit, i, l):
     page_html, secs = backbone.assemble(blocks, True)
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{research.bar(sys.modules[__name__], frm, unit["id"], l["slug"])}{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
@@ -801,6 +802,7 @@ def build_grownups():
             '<li><strong>Short and often.</strong> One lesson, ten to twenty minutes, is plenty.</li></ul></section>'
             '<section class="topic-section tips-card" id="teachers"><div class="section-kicker">Teachers</div><h2>Using it in class</h2><ul>'
             '<li><strong>Project a lesson.</strong> Learn It, a video and an Explore interactive make a ready-to-go mini-lesson.</li>'
+            f'<li><strong>Build a research project.</strong> Big questions, trusted sources, a notes organizer and a rubric are ready on the <a href="{L("research/index.html")}">research tools page</a>.</li>'
             '<li><strong>Use the Mixed review.</strong> Every unit ends with questions that mix all its lessons: a handy exit ticket.</li>'
             '<li><strong>Assign Practice.</strong> Students get instant feedback, and progress stays on their own device.</li>'
             '<li><strong>Word walls.</strong> Each unit has a word wall with audio for vocabulary routines.</li>'

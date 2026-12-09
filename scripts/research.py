@@ -29,7 +29,7 @@ def bar(b, frm, unit_id, slug=None):
         srcs += ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["title"])}</b><small>{e(s["by"])} ↗</small></a><span>{e(s["note"])}</span></li>' for s in data['unit']['sources'][:1])
     tools = ''.join(f'<a href="{link(frm, "research/" + p)}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(sub)}</small></a>' for p, ic, t, sub in TOOLS)
     more = '' if not slug else f'<a class="rs-more" href="{link(frm, b.UNITS[unit_id]["path"])}#research">More questions for the whole unit →</a>'
-    teach = f'<a class="rs-more" href="{link(frm, "research/index.html")}">Teachers: how to assign a research task →</a>'
+    teach = f'<a class="rs-more" href="{link(frm, "research/index.html")}">All research tools for teachers →</a>'
     kicker = 'Research this region' if slug else 'Research it'
     return (f'<details class="research-bar" id="research"><summary><span class="rs-icon" aria-hidden="true">🔎</span>'
             f'<span class="rs-title"><b>{kicker}</b><small>Questions, trusted sources and printables for projects</small></span>'
@@ -43,7 +43,7 @@ def bar(b, frm, unit_id, slug=None):
 def _print_page(b, path, title, desc, inner, crumb):
     frm = f'research/{path}'
     L = lambda p: b.link(frm, p)
-    body = (f'<article class="rs-print"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("research/index.html")}">Research it</a><span>›</span><span aria-current="page">{e(crumb)}</span></nav>'
+    body = (f'<article class="rs-print"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("research/index.html")}">Research tools</a><span>›</span><span aria-current="page">{e(crumb)}</span></nav>'
             f'<header class="rs-print-head"><div><span class="section-kicker">Research it · Mr. Polsky, Grade 5</span><h1>{e(title)}</h1></div>'
             '<button type="button" class="primary rs-noprint" onclick="window.print()">Print this page</button></header>'
             f'{inner}</article>')
@@ -87,17 +87,40 @@ def build(b):
                 header + f'<ul class="rs-check">{li}</ul><div class="rs-field"><label>Source I am checking (title and web address)</label><div class="rs-lines"></div></div>'
                 '<p class="rs-tip"><b>Rule of three:</b> check each important fact in three places before you use it.</p>', 'Source check')
     L = lambda p: b.link('research/index.html', p)
-    units = ''.join(f'<li><a href="{L(b.UNITS[u]["path"])}#research">{e(b.UNITS[u]["title"])}</a></li>' for u in sorted(b.UNITS) if load(u))
+    def panel(d):
+        qs = ''.join(f'<li>{e(q)}</li>' for q in d['questions'])
+        ss = ''.join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["title"])}</b> <small>{e(x["by"])} ↗</small></a> <span>{e(x["note"])}</span></li>' for x in d['sources'])
+        return f'<div class="rs-panel"><div class="rs-q"><h4>Big questions</h4><ol>{qs}</ol></div><div class="rs-s"><h4>Trusted sources</h4><ul>{ss}</ul></div></div>'
+    groups = ''
+    for subj in b.SITE['subjects']:
+        cards = ''
+        for u in subj['units']:
+            data = load(u['id'])
+            if not data or u['id'] not in b.UNITS:
+                continue
+            unit = b.UNITS[u['id']]
+            inner = f'<h3>Whole unit</h3>{panel(data["unit"])}'
+            for l in unit['lessons']:
+                k = l.get('slug')
+                if k in data['lessons']:
+                    inner += f'<h3><a href="{L(l["path"])}">{e(l.get("nav_title") or l["title"])}</a></h3>{panel(data["lessons"][k])}'
+            nq = len(data['unit']['questions']) + sum(len(v['questions']) for v in data['lessons'].values())
+            cards += (f'<details class="rs-unit"><summary><b>{e(unit["title"])}</b><small>{nq} questions · plus trusted sources</small></summary>'
+                      f'<div class="rs-unit-body">{inner}<p><a class="rs-more" href="{L(unit["path"])}#research">Open the unit page →</a></p></div></details>')
+        if cards:
+            groups += f'<h2>{e(subj["title"])}</h2><div class="rs-unit-list">{cards}</div>'
+    if not groups:
+        groups = '<p>More units are on the way.</p>'
     tools = ''.join(f'<a class="rs-tool" href="{L("research/" + p)}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(sub)}</small></a>' for p, ic, t, sub in TOOLS)
-    steps = ['<b>Pick a unit.</b> Open its “Research it” bar. It has big questions and trusted sources ready to go.',
+    steps = ['<b>Pick a unit.</b> Open it below to see big questions and trusted sources, ready to go.',
              '<b>Choose a question.</b> Assign one to the class, or let students choose. Each one needs facts, not just opinions.',
              '<b>Take notes.</b> Print the notes organizer. Students write facts in their own words and list each source.',
              '<b>Check the sources.</b> Use the “Can I trust it?” checklist before students rely on a website.',
              '<b>Share and mark.</b> Students show what they learned. Use the rubric for feedback.']
     sl = ''.join(f'<li>{s}</li>' for s in steps)
-    body = (f'<article class="rs-print rs-index"><header class="rs-print-head"><div><span class="section-kicker">For teachers and families</span><h1>Research it: build a project from any lesson</h1>'
-            '<p>Every unit with a “Research it” bar has big questions, trusted sources and printables. Everything is free to print and assign as is.</p></div></header>'
-            f'<ol class="rs-steps">{sl}</ol><h2>Printables</h2><div class="rs-tools rs-tools-wide">{tools}</div>'
-            f'<h2>Units with research starters</h2><ul class="rs-units">{units}</ul></article>')
-    b.page('research/index.html', 'Research it: build a research project', 'Teacher guide to Grade 5 research projects: big questions, trusted sources, notes organizer, rubric and source check.', body, 'social',
-           crumbs=[('Research it', 'research/index.html')])
+    body = (f'<article class="rs-print rs-index"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Research tools for teachers</span></nav>'
+            '<header class="rs-print-head"><div><span class="section-kicker">For teachers and families</span><h1>Research tools: build a project from any lesson</h1>'
+            '<p>Big questions, trusted sources and printables for every unit listed here. Everything is free to print and assign as is. Share a link in Google Classroom and students can start.</p></div></header>'
+            f'<h2>How to assign a research task</h2><ol class="rs-steps">{sl}</ol><h2>Printables</h2><div class="rs-tools rs-tools-wide">{tools}</div>{groups}</article>')
+    b.page('research/index.html', 'Research tools for teachers: Grade 5 projects', 'Teacher guide to Grade 5 research projects: big questions and trusted sources by unit, plus a notes organizer, rubric and source check.', body, 'social',
+           crumbs=[('Research tools', 'research/index.html')])
