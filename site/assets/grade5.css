@@ -2057,3 +2057,26 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .rv-timeline li:last-child::after{display:none}
 .rv-timeline li::before{box-sizing:border-box;width:1.1rem;height:1.1rem;left:-.55rem;top:calc(.7rem + .55em - .55rem)}
 .rv-timeline li::after{top:calc(.7rem + .55em)}
+
+/* Chart labels never sit under a line: a soft halo in the card colour keeps the number readable */
+.rv-t.hi,.rv-t.lo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.dark .rv-t.hi,.dark .rv-t.lo{stroke:#0f1d33}
+
+/* Activities & extra help redesign: grouped by kind, icon tiles, featured first card */
+.activities-section .act-group{margin-top:1.6rem}
+.act-head h3{margin:0;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}
+.act-head p{margin:.2rem 0 0;color:var(--g5-muted);font-size:.92rem}
+.act-count{font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:#e0ecff;color:#1d4ed8}
+.dark .act-count{background:#1e3a6e;color:#cfe0ff}
+.activities-section .activity-card{flex-direction:row;align-items:flex-start;gap:.85rem;border-left:5px solid var(--act,#2563c5);padding:1rem 1.1rem}
+.act-body{display:flex;flex-direction:column;gap:.35rem;min-width:0;flex:1}
+.act-icon{flex:none;width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--act,#2563c5) 14%,transparent);color:var(--act,#2563c5)}
+.act-interactive,.act-game,.act-practice,.act-activity{--act:#d97706}
+.act-video,.act-explanation,.act-website{--act:#7c3aed}
+.act-reference,.act-image{--act:#0f766e}
+.act-printable{--act:#2563c5}
+.activities-section .activity-card.is-featured{background:linear-gradient(135deg,color-mix(in srgb,var(--act) 10%,var(--g5-card)),var(--g5-card))}
+.activities-section .activity-card.is-featured strong{font-size:1.1rem}
+.act-more{margin-top:.8rem}
+.act-more summary{cursor:pointer;font-weight:700;color:#1d4ed8;padding:.4rem 0}
+.dark .act-more summary{color:#9db9f5}
