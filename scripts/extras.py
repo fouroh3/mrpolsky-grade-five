@@ -81,6 +81,10 @@ def challenge(l):
     if not c:
         return ''
     steps = ''.join(f'<li>{e(s)}</li>' for s in c.get('steps', []))
+    if c.get('map') == 'ship-route':
+        import region_visuals
+        return (f'<section id="challenge" class="topic-section go-further has-map"><div class="section-kicker">Go further</div><h2>{e(c["title"])}</h2><p>{e(c["text"])}</p>'
+                f'<div class="go-map"><ol class="challenge-steps">{steps}</ol>{region_visuals.ship_route()}</div></section>')
     return (f'<section id="challenge" class="topic-section go-further"><div class="section-kicker">Go further</div><h2>{e(c["title"])}</h2><p>{e(c["text"])}</p>'
             + (f'<ol class="challenge-steps">{steps}</ol>' if steps else '') + '</section>')
 
@@ -151,7 +155,7 @@ def meet(l, L=None):
                   f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></header>'
                   f'<div class="meet-chat" role="log" aria-live="polite">{scene}<div class="meet-row is-them"><span class="meet-avatar">{port}</span><div class="meet-bubble is-them"><b>{first}</b><p>{e(p["intro"])}</p></div></div></div>'
                   '<div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
-                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
+                  f'<details class="meet-note"><summary>ⓘ An imagined conversation. Tap for details</summary><p>An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p></details>'
                   '<span class="meet-home" aria-hidden="true"></span></div></div></div>'
                   '<div class="meet-side">'
                   f'<p class="meet-side-kicker">Meet {first}</p>'
@@ -175,9 +179,13 @@ def big_picture(l, secs=(), aside=''):
     b = l.get('big_picture')
     if not b:
         return ''
-    out = '<section id="big-picture" class="big-picture' + (' has-aside' if aside else '') + '" aria-label="The big picture"><div class="bp-main"><div class="section-kicker">The big picture</div>'
-    if b.get('hook'):
-        out += f'<p class="bp-hook">{e(b["hook"])}</p>'
+    out = '<section id="big-picture" class="big-picture' + (' has-aside' if aside else '') + '" aria-label="The big picture">'
+    if aside and 'snapshot-map' in aside:
+        out += '<div class="bp-top"><div class="section-kicker">The big picture</div>' + (f'<p class="bp-hook">{e(b["hook"])}</p>' if b.get('hook') else '') + '</div><div class="bp-main">'
+    else:
+        out += '<div class="bp-main"><div class="section-kicker">The big picture</div>'
+        if b.get('hook'):
+            out += f'<p class="bp-hook">{e(b["hook"])}</p>'
     if b.get('question'):
         out += f'<p class="bp-question"><span>Today\'s question</span><strong>{e(b["question"])}</strong></p>'
     rows = ''
