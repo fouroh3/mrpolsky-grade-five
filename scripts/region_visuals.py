@@ -152,8 +152,8 @@ def for_idea(slug, n, card_src, scene_alt):
 # ---- "Follow a ship to the sea": a simplified route map (approximate lake shapes, hand-placed from lon/lat) ----------
 def ship_route():
     import math
-    W, H = 560, 330
-    lon0, lon1, lat0, lat1 = -93.5, -60.0, 41.0, 50.2
+    W, H = 560, 360
+    lon0, lon1, lat0, lat1 = -91.5, -57.0, 41.0, 50.4
     k = math.cos(math.radians(45.5))
     sx = W / ((lon1 - lon0) * k)
     sy = H / (lat1 - lat0)
@@ -186,11 +186,11 @@ def ship_route():
         out.append('<circle class="sm-dot" cx="%s" cy="%s" r="11"/><text class="sm-n" x="%s" y="%s" text-anchor="middle">%d</text>' % (x, y, x, y + 4.5, n))
         out.append('<text class="sm-t" x="%s" y="%s" text-anchor="%s">%s</text>' % (x + dx, y - 14 if n in (2,3) else y + 5, 'middle' if n in (2,3) else anchor, name))
     ax, ay = P(-62.0, 47.6)
-    out.append('<text class="sm-sea" x="%s" y="%s" text-anchor="middle">Atlantic</text><text class="sm-sea" x="%s" y="%s" text-anchor="middle">Ocean</text>' % (ax + 20, ay + 70, ax + 20, ay + 86))
+    out.append('<text class="sm-sea" x="%s" y="%s" text-anchor="middle">Atlantic</text><text class="sm-sea" x="%s" y="%s" text-anchor="middle">Ocean</text>' % (ax + 10, ay + 80, ax + 10, ay + 96))
     lx, ly = P(-88.2, 47.5)
     out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Superior</text>' % (lx - 6, ly + 36))
-    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Huron</text>' % (P(-82.3,44.6)[0] + 4, P(-82.3,44.6)[1] + 40))
-    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Erie</text>' % (P(-81.2,42.0)[0], P(-81.2,42.0)[1] + 22))
-    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Ontario</text>' % (P(-77.8,43.3)[0], P(-77.8,43.3)[1] + 22))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="start">Lake Huron</text>' % (P(-80.4,45.6)[0], P(-80.4,45.6)[1]))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Erie</text>' % (P(-81.6,41.6)[0], P(-81.6,41.6)[1] + 14))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Ontario</text>' % (P(-77.0,43.4)[0], P(-77.0,43.4)[1] + 28))
     out.append('</svg>')
     return '<figure class="ship-route">' + ''.join(out) + '<figcaption>Simplified map. Shapes are approximate. Lake Michigan is not part of the route.</figcaption></figure>'
