@@ -1817,3 +1817,230 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 @media(min-width:900px) and (max-width:1300px){.home-quick a{font-size:.8rem;padding:.5rem .15rem}}
 .g5-reader.is-hint button,.g5-reader.is-hint .g5-reader-wave{display:none}
 .g5-reader.is-hint .g5-reader-status{display:block!important}
+
+/* Meet the people: face-centred photos (inline box), click to enlarge */
+.meet-portrait,.meet-avatar{position:relative}
+.meet-portrait[data-big]{cursor:zoom-in}
+.meet-portrait[data-big]:focus-visible{outline:3px solid var(--meet-accent);outline-offset:3px}
+.g5-photo-zoom{position:fixed;inset:0;z-index:9999;background:rgba(10,14,25,.95);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.g5-photo-zoom figure{margin:0;max-width:min(92vw,720px);max-height:92vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+.g5-photo-zoom img{max-width:100%;max-height:78vh;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#fff}
+.g5-photo-zoom figcaption{color:#fff;font-size:.9rem;line-height:1.4;text-align:center}
+.g5-photo-zoom button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213d;font-size:1.6rem;line-height:1;cursor:pointer}
+
+/* ===== Meet the people: the chat is a phone (same design as the approved preview) ===== */
+.meet-grid{display:grid;grid-template-columns:1fr;gap:2.2rem 1.5rem}
+.meet-grid>.meet-card.mp,.meet-grid>.meet-card.mp:last-child:nth-child(odd):not(:first-child){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"side phone";gap:1.5rem 2rem;align-items:start;border:0;border-radius:0;background:none;box-shadow:none;padding:0;overflow:visible;grid-column:auto}
+.meet-card.mp>*{margin:0!important}
+.meet-card.mp .meet-phone{grid-area:phone;justify-self:center;width:340px;max-width:100%;background:#0b0f1a;border-radius:46px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 0 0 2px #2a3144;position:sticky;top:76px}
+.meet-card.mp .meet-side{grid-area:side;display:flex;flex-direction:column;gap:.9rem;padding-top:.4rem;min-width:0}
+.meet-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#0b0f1a;border-radius:0 0 16px 16px;z-index:3}
+.meet-screen{background:#fff;color:#14213d;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;height:640px}
+.meet-card.mp>*:not(.meet-pcell):not(.meet-side){display:none}
+.meet-status{display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 .72rem system-ui,sans-serif;height:34px;flex:none}
+.meet-card.mp header{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 20px 14px;background:#f6f7fa;border-bottom:1px solid #e3e6ee;text-align:center;margin:0!important;border-top:0;flex:none}
+.meet-card.mp .meet-portrait,.meet-card.has-photo.mp .meet-portrait{width:64px;height:64px;border-radius:50%;border:0;box-shadow:0 2px 6px rgba(0,0,0,.25);background:var(--meet-accent)}
+.meet-card.mp .meet-portrait img{object-fit:cover;object-position:center}
+.meet-card.mp header h3{margin:6px 0 0;font-size:1rem;line-height:1.2;color:#14213d}
+.meet-card.mp header .meet-role{margin:0;font-size:.75rem;font-weight:500;color:#5b6478}
+.meet-card.mp header .meet-where{margin:2px 0 0;font-size:.7rem;color:#5b6478}
+.meet-card.mp .meet-chat{flex:1;min-height:0;max-height:none;overflow-y:auto;background:#fff;border-radius:0;padding:14px 14px 10px;gap:10px;margin:0!important;display:flex;flex-direction:column}
+.meet-card.mp .meet-chat:empty{display:flex}
+.meet-card.mp .meet-sys{align-self:center;text-align:center;font:italic .72rem/1.4 system-ui,sans-serif;color:#5b6478;padding:2px 4px 4px}
+.meet-card.mp .meet-row{display:flex;gap:.45rem;align-items:flex-end}.meet-card.mp .meet-row.is-you{justify-content:flex-end}
+.meet-card.mp .meet-avatar{width:30px;height:30px;border:0;flex:none;border-radius:50%;overflow:hidden;position:relative}
+.meet-card.mp .meet-avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
+.meet-card.mp .meet-bubble{max-width:calc(100% - 38px);padding:9px 13px;border-radius:18px;font:400 .86rem/1.45 system-ui,-apple-system,sans-serif;color:#14213d;box-shadow:none;border:0}
+.meet-card.mp .meet-bubble b{display:block;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-bottom:1px}
+.meet-card.mp .meet-bubble p{margin:0}
+.meet-card.mp .meet-row.is-you .meet-bubble{max-width:86%}
+.meet-card.mp .meet-bubble.is-you{background:#1d7cf2;color:#fff;border-bottom-right-radius:5px}
+.meet-card.mp .meet-bubble.is-them{background:#e9ebf0;border-bottom-left-radius:5px;border:0}
+.meet-card.mp .meet-progress{margin:0!important;padding:6px 14px 0;background:#f6f7fa;border-top:1px solid #e3e6ee;font:600 .68rem system-ui,sans-serif;color:#5b6478;flex:none}
+.meet-card.mp .meet-asks{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:8px 14px 10px;background:#f6f7fa;margin:0!important;flex:none;scroll-padding:0 14px}
+.meet-card.mp .meet-asks:has(.meet-own){display:block;max-height:230px;overflow-y:auto}
+.meet-card.mp .meet-ask{flex:none;max-width:210px;min-height:0;text-align:left;border:1.5px solid var(--meet-accent);background:#fff;color:#14213d;border-radius:14px;padding:7px 11px;font:500 .78rem/1.3 system-ui,sans-serif;cursor:pointer;display:block}
+.meet-card.mp .meet-ask::before{display:none}
+.meet-card.mp .meet-ask:hover:not(:disabled){background:#f1f5fb}
+.meet-card.mp .meet-done{margin:0 0 6px;font:600 .8rem system-ui,sans-serif;color:#14213d}
+.meet-card.mp .meet-own{color:#14213d;font:.8rem system-ui,sans-serif}.meet-card.mp .meet-own textarea{background:#fff;color:#14213d}
+.meet-card.mp .meet-again{background:#fff;color:#14213d;border:1.5px solid #cfd6e6}
+.meet-card.mp .meet-note{font-size:.62rem;line-height:1.35;color:#5b6478;text-align:center;padding:8px 20px 6px;background:#f6f7fa;flex:none;max-height:104px;overflow-y:auto;margin:0!important}
+.meet-card.mp .meet-note a{color:inherit}
+.meet-home{height:5px;width:110px;background:#14213d;border-radius:9px;margin:4px auto 6px;opacity:.7;flex:none;display:block}
+.meet-side-kicker{margin:0;font:800 .78rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--meet-accent) 70%,var(--g5-ink))}
+.meet-card.mp .meet-mindset{margin:0}
+.meet-tip{margin:0;padding:.75rem .9rem;border:1.5px dashed var(--meet-accent);border-radius:12px;font-size:.92rem;line-height:1.45}
+.meet-tip strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--meet-accent) 70%,var(--g5-ink));margin-bottom:.15rem}
+.dark .meet-card.mp .meet-phone{box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 0 2px #3a4560}
+/* several people in one lesson: phones sit in a row, the text goes under each phone */
+.meet-grid.is-many{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.meet-grid.is-many>.meet-card.mp,.meet-grid.is-many>.meet-card.mp:last-child:nth-child(odd):not(:first-child){grid-template-columns:minmax(0,1fr);grid-template-areas:"phone" "side";justify-items:center}
+.meet-grid.is-many .meet-phone{position:relative;top:auto}.meet-grid.is-many .meet-side{width:100%;max-width:340px}
+/* tablet: still side by side, a little smaller */
+@media(max-width:900px){.meet-grid>.meet-card.mp,.meet-grid>.meet-card.mp:last-child:nth-child(odd):not(:first-child){grid-template-columns:minmax(0,1fr) auto;gap:1.2rem 1.4rem}.meet-card.mp .meet-phone{width:316px;border-radius:42px}.meet-screen{height:620px}}
+/* phone: the phone comes first, text underneath */
+@media(max-width:640px){.meet-grid>.meet-card.mp,.meet-grid>.meet-card.mp:last-child:nth-child(odd):not(:first-child){grid-template-columns:minmax(0,1fr);grid-template-areas:"phone" "side";justify-items:center}.meet-card.mp .meet-phone{width:min(340px,100%);position:relative;top:auto}.meet-card.mp .meet-side{width:100%;max-width:340px}.meet-screen{height:600px}}
+.meet-card.mp .meet-world{display:flex;flex-direction:row;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:0}
+.meet-card.mp .meet-world li{display:inline-block;width:auto;margin:0;padding:.3rem .75rem;border-radius:99px;background:color-mix(in srgb,var(--meet-accent) 12%,var(--g5-card));border:1px solid color-mix(in srgb,var(--meet-accent) 35%,var(--g5-line));font-size:.82rem;font-weight:650;line-height:1.3}
+.meet-card.mp .meet-mindset{padding:.8rem 1rem;border-left:4px solid var(--meet-accent);border-radius:12px;background:var(--g5-soft)}
+/* beside the phone: facts as cards, question list that sends questions to the phone */
+.meet-grid:not(.is-many) .meet-card.mp .meet-world{display:grid;grid-template-columns:1fr;gap:.55rem}
+.meet-grid:not(.is-many) .meet-card.mp .meet-world li{display:block;border-radius:12px;background:var(--g5-card);border:1px solid var(--g5-line);border-left:5px solid var(--meet-accent);padding:.7rem 1rem;font-size:1rem;font-weight:600;line-height:1.4}
+.meet-grid:not(.is-many) .meet-card.mp .meet-mindset p{font-size:1.15rem;line-height:1.45;font-weight:600}
+.meet-qlist{padding:1rem 1.1rem;border-radius:14px;background:var(--g5-soft);border:1px solid var(--g5-line)}
+.meet-qlist-title{margin:0 0 .5rem;font:800 .78rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--meet-accent) 70%,var(--g5-ink))}
+.meet-qlist ol{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.meet-qlist li button{width:100%;display:flex;align-items:center;gap:.65rem;text-align:left;min-height:44px;padding:.5rem .8rem;border-radius:12px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:inherit;font:600 .95rem/1.35 inherit;cursor:pointer}
+.meet-qlist li button::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--meet-accent);color:#fff;display:grid;place-items:center;font:800 .8rem Manrope,sans-serif}
+.meet-qlist li.is-done button{opacity:.6;border-style:dashed;cursor:default}
+.meet-qlist li.is-done button::before{content:"✓";background:#16a34a}
+.meet-grid.is-many .meet-qlist{display:none}
+/* two or more people: phones side by side, each with a short note underneath, and no repeated tips */
+.meet-grid.is-many{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.6rem 1.2rem}
+.meet-grid.is-many .meet-phone{width:min(340px,100%)}
+.meet-grid.is-many .meet-tip{display:none}
+.meet-grid.is-many .meet-side{max-width:min(340px,100%)}
+.meet-grid.is-many .meet-mindset p{font-size:.95rem;line-height:1.45}
+.meet-grid.is-many .meet-screen{height:600px}
+.meet-grid .meet-card.mp{align-content:start}
+.meet-grid.is-many{align-items:start}
+/* three or more people: one phone at a time, a picker to choose who */
+.meet-picker{display:none}
+.meet-grid.is-picker{display:block}
+.meet-grid.is-picker.js-on{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1.4rem 2rem;align-items:start}
+.meet-grid.is-picker.js-on .meet-picker{display:flex;flex-direction:column;gap:.55rem;position:sticky;top:76px}
+.meet-picker-title{margin:0 0 .15rem;font:800 .78rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g5-muted)}
+.meet-pick{display:flex;align-items:center;gap:.7rem;text-align:left;width:100%;min-height:56px;padding:.45rem .7rem .45rem .5rem;border-radius:16px;border:2px solid var(--g5-line);background:var(--g5-card);color:inherit;font:inherit;cursor:pointer}
+.meet-pick:hover{border-color:var(--g5-accent,#2563c5)}
+.meet-pick-av{flex:none;position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--g5-soft);display:block}
+.meet-pick-av img,.meet-pick-av svg{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.meet-pick-t{display:flex;flex-direction:column;min-width:0}.meet-pick-t b{font-size:1rem;line-height:1.2}.meet-pick-t small{font-size:.76rem;color:var(--g5-muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meet-pick[aria-pressed=true]{border-color:var(--g5-accent,#2563c5);background:var(--g5-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--g5-accent,#2563c5) 25%,transparent)}
+.meet-stage .meet-card.mp{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"phone side";gap:1.5rem 1.8rem;align-items:start;align-content:start;border:0;border-radius:0;background:none;box-shadow:none;padding:0;overflow:visible}
+.meet-stage .meet-card.mp .meet-phone{position:relative;top:auto;justify-self:start}
+.meet-grid.is-picker.js-on .meet-stage .meet-card.mp:not(.is-on){display:none}
+@media(max-width:900px){
+.meet-grid.is-picker.js-on{grid-template-columns:minmax(0,1fr)}
+.meet-grid.is-picker.js-on .meet-picker{position:static;flex-direction:row;overflow-x:auto;padding-bottom:.3rem;gap:.5rem}
+.meet-picker-title{display:none}
+.meet-pick{flex:none;width:auto;padding:.35rem .8rem .35rem .4rem}.meet-pick-t small{display:none}
+.meet-stage .meet-card.mp{grid-template-columns:minmax(0,1fr);grid-template-areas:"phone" "side";justify-items:center}
+.meet-stage .meet-card.mp .meet-phone{justify-self:center;width:min(340px,100%)}
+.meet-stage .meet-card.mp .meet-side{width:100%;max-width:520px}
+}
+.meet-grid.is-picker .meet-qlist,.meet-grid.is-picker .meet-tip{display:none}
+/* the phone fits the screen height, so the questions are always in view (sticky header ~76px) */
+.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(460px,calc(100svh - 124px),700px)}
+@media(max-width:900px){.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(440px,calc(100svh - 150px),640px)}}
+@media(max-width:640px){.meet-screen,.meet-grid.is-many .meet-screen{height:clamp(440px,calc(100svh - 190px),600px)}}
+
+/* the phone keeps its real shape (340 x 624) and is scaled as a whole to fit the screen: see the fit script in grade5.js */
+.meet-card.mp .meet-pcell{grid-area:phone;display:flex;justify-content:center;align-self:start;position:sticky;top:76px;min-width:0}
+.meet-card.mp .meet-phone{grid-area:auto;position:relative;top:auto;width:340px;max-width:none;flex:none;justify-self:auto;zoom:var(--meet-s,1)}
+.meet-card.mp .meet-screen,.meet-grid.is-many .meet-screen{height:600px}
+.meet-grid.is-many .meet-pcell,.meet-stage .meet-pcell{position:relative;top:auto}
+.meet-grid.is-many .meet-pcell{position:relative}
+@media(max-width:900px){.meet-card.mp .meet-pcell{position:relative;top:auto}.meet-card.mp .meet-screen{height:600px}}
+
+/* why this person matters here */
+.meet-why{padding:.9rem 1.1rem;border-left:4px solid var(--meet-accent);border-radius:12px;background:color-mix(in srgb,var(--meet-accent) 10%,var(--g5-soft));margin:0 0 .7rem}
+.meet-why strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--meet-accent) 65%,var(--g5-ink))}
+.meet-why p{margin:.3rem 0 0;line-height:1.55;font-size:1.02rem}
+.meet-grid.is-many .meet-why p{font-size:.92rem;line-height:1.5}
+
+/* side panel = tabs, and it is exactly as tall as the phone (no extra scroll) */
+.meet-tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.meet-tab{border:1.5px solid color-mix(in srgb,var(--meet-accent) 45%,var(--g5-line));background:var(--g5-card);color:inherit;border-radius:99px;padding:.35rem .8rem;font:700 .82rem Manrope,sans-serif;cursor:pointer;min-height:36px}
+.meet-tab[aria-selected=true]{background:var(--meet-accent);border-color:var(--meet-accent);color:#fff}
+.meet-panes{min-height:0;overflow:auto}
+.meet-pane[hidden]{display:none!important}
+.meet-side.has-tabs .meet-tip{display:none}
+.meet-side.has-tabs .meet-why,.meet-side.has-tabs .meet-mindset{margin:0!important}
+.meet-side.has-tabs .meet-why p,.meet-side.has-tabs .meet-mindset p{font-size:1rem!important;line-height:1.5!important;font-weight:500!important}
+.meet-side.has-tabs .meet-qlist{padding:.7rem .85rem}
+.meet-side.has-tabs .meet-qlist li button{min-height:36px;padding:.3rem .65rem;font-size:.86rem}
+.meet-side.has-tabs .meet-qlist ol{gap:.3rem}
+.meet-side.has-tabs .meet-world{grid-template-columns:1fr 1fr!important}
+.meet-side.has-tabs .meet-world li{font-size:.9rem!important;padding:.5rem .7rem!important}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-side.has-tabs{display:flex;flex-direction:column;gap:.6rem;align-self:stretch;height:0;min-height:100%;overflow:hidden}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-panes{flex:1 1 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:none}
+}
+.meet-tab{font-size:.78rem;padding:.3rem .65rem}
+.meet-tabs{flex-wrap:nowrap}
+.meet-grid.is-many .meet-side-kicker{display:none}
+.meet-grid.is-many .meet-side.has-tabs{gap:.5rem;display:flex;flex-direction:column}
+.meet-grid.is-many .meet-tabs{justify-content:center}
+@media(max-width:900px){.meet-side.has-tabs{display:flex;flex-direction:column;gap:.5rem}.meet-side.has-tabs .meet-side-kicker{display:none}.meet-side.has-tabs .meet-tabs{justify-content:center}}
+.meet-tabs{flex-wrap:wrap}.meet-tab{white-space:nowrap}
+.meet-grid.is-picker.js-on{grid-template-columns:215px minmax(0,1fr);gap:1.4rem 1.6rem}
+/* wide side column: questions in columns so the panel needs no inner scroll */
+.meet-side.has-tabs .meet-qlist ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.meet-side.has-tabs .meet-qlist-title{margin-bottom:.4rem}
+.meet-side.has-tabs .meet-qlist li button{min-height:34px;padding:.25rem .6rem;font-size:.84rem;line-height:1.25}
+.meet-side.has-tabs .meet-qlist li button::before{width:20px;height:20px;font-size:.7rem}
+.meet-side.has-tabs .meet-why{padding:.7rem .95rem}
+.meet-side.has-tabs .meet-why p,.meet-side.has-tabs .meet-mindset p{font-size:.98rem!important;line-height:1.45!important}
+/* beside the phone: the active card stretches to fill the panel, so the space is fully used */
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-panes{display:flex;flex-direction:column}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-pane:not([hidden]){flex:1 1 auto;min-height:0}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset{display:flex;flex-direction:column;justify-content:center}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:clamp(1rem,1.5vw,1.3rem)!important;line-height:1.5!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:clamp(1.15rem,1.9vw,1.6rem)!important;line-height:1.4!important;font-weight:650!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world{display:grid!important;grid-auto-rows:1fr;align-content:stretch;gap:.6rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world li{display:flex!important;align-items:center;font-size:1.05rem!important}
+}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:clamp(.98rem,1.25vw,1.15rem)!important;line-height:1.45!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:clamp(1.1rem,1.5vw,1.4rem)!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world li{font-size:1rem!important;padding:.4rem .8rem!important}
+}
+.meet-grid .meet-side.has-tabs .meet-pane[hidden]{display:none!important}
+@media(min-width:901px){.meet-grid:not(.is-many) .meet-side.has-tabs .meet-world{grid-template-columns:1fr!important}}
+/* body-size text in the info panels; 3+ people use a chip row above ONE phone, same strong layout as a single person */
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:1rem!important;line-height:1.55!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:1.05rem!important;line-height:1.5!important;font-weight:600!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world li{font-size:.95rem!important}
+ .meet-grid:not(.is-many) .meet-card.mp{grid-template-columns:auto minmax(0,560px);justify-content:center}
+ .meet-grid.is-picker.js-on{display:block}
+ .meet-grid.is-picker.js-on .meet-picker{flex-direction:row;flex-wrap:wrap;justify-content:center;position:static;gap:.55rem;margin:0 0 1.1rem}
+ .meet-grid.is-picker.js-on .meet-picker-title{display:none}
+ .meet-grid.is-picker .meet-pick{width:auto;min-height:48px;max-width:250px;padding:.3rem .9rem .3rem .35rem}
+ .meet-grid.is-picker .meet-pick-av{width:38px;height:38px}
+ .meet-grid.is-picker .meet-pick-t b{font-size:.95rem}
+ .meet-grid.is-picker .meet-pick-t small{display:block;font-size:.72rem}
+}
+@media(min-width:901px){
+ .meet-grid.is-picker .meet-qlist{display:flex!important;flex-direction:column}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-pane:not([hidden]){flex:0 0 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset{justify-content:flex-start}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world{grid-auto-rows:auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:1 1 auto;min-height:0}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{flex:1;grid-auto-rows:1fr;align-content:stretch}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:100%}
+}
+.meet-side.has-tabs .meet-qlist ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+@media(min-width:901px){.meet-grid:not(.is-many) .meet-side.has-tabs .meet-panes{flex:0 0 auto!important}}
+@media(max-width:900px){.meet-grid.is-picker.js-on{display:block}.meet-grid.is-picker.js-on .meet-picker{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin-bottom:.9rem}.meet-grid.is-picker .meet-pick{max-width:none}}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:0 0 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{flex:none;grid-auto-rows:auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:auto;min-height:42px;font-size:.9rem}
+}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs{gap:.45rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why{padding:.6rem .9rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:.95rem!important;line-height:1.45!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:1rem!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{padding:.55rem .7rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{min-height:34px;font-size:.84rem;padding:.2rem .55rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{gap:.25rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist-title{margin-bottom:.3rem}
+ .meet-grid:not(.is-many) .meet-side-kicker{display:none}
+}
+@media(max-width:900px){.meet-grid.is-picker.js-on .meet-picker{flex-wrap:wrap;overflow-x:visible;justify-content:center}.meet-grid.is-picker .meet-pick{flex:0 1 auto}}
+@media(max-width:640px){.meet-grid.is-picker.js-on .meet-picker{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.meet-grid.is-picker .meet-pick{min-height:44px;padding:.25rem .5rem .25rem .3rem;gap:.45rem;max-width:none;min-width:0}.meet-grid.is-picker .meet-pick-av{width:32px;height:32px}.meet-grid.is-picker .meet-pick-t b{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

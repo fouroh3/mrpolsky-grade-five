@@ -591,6 +591,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const chat = card.querySelector('.meet-chat'), asks = card.querySelector('.meet-asks');
   const name = card.querySelector('h3').textContent, asked = new Set(), key = 'g5-meet-' + (card.dataset.meetId || name);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const intro = [...chat.children].map(n => n.cloneNode(true));
   const prog = mk('div', 'meet-progress'), bar = mk('span', 'meet-bar'), count = mk('span', 'meet-count');
   prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
   const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${name.split(' ')[0]}`; };
@@ -600,16 +601,27 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const own = () => { const box = mk('div', 'meet-own'); const lab = mk('label', '', `Your own question for ${name.split(' ')[0]}`); const ta = mk('textarea'); ta.rows = 2; ta.placeholder = 'What else would you want to know?';
     try { ta.value = localStorage.getItem(key) || ''; } catch {} ta.addEventListener('input', () => { try { localStorage.setItem(key, ta.value); } catch {} });
     lab.append(ta); const again = mk('button', 'meet-again', 'Start the conversation again'); again.type = 'button';
-    again.addEventListener('click', () => { asked.clear(); chat.replaceChildren(); render(); upd(); });
+    again.addEventListener('click', () => { card.dispatchEvent(new CustomEvent('meet:reset')); asked.clear(); chat.replaceChildren(...intro.map(n => n.cloneNode(true))); render(); upd(); });
     box.append(lab, mk('p', 'meet-own-note', 'Saved on this device only. Try finding the answer in the sources below.'), again); return box; };
   const render = () => { asks.replaceChildren(); qa.forEach((x, i) => { if (asked.has(i)) return;
     const b = mk('button', 'meet-ask', x.q); b.type = 'button';
-    b.addEventListener('click', () => { asked.add(i); upd(); bubble('is-you', 'You', x.q);
+    b.addEventListener('click', () => { asked.add(i); upd(); card.dispatchEvent(new CustomEvent('meet:asked', { detail: i })); bubble('is-you', 'You', x.q);
       const reply = bubble('is-them', name, ''); reply.classList.add('is-typing'); reply.querySelector('p').innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(y => y.disabled = true);
       setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a; chat.scrollTop = chat.scrollHeight; render();
         if (asked.size === qa.length) { asks.replaceChildren(mk('p', 'meet-done', `You asked ${name.split(' ')[0]} everything.`), own()); } }, reduce ? 0 : 900); });
     asks.append(b); }); };
+  // Question list beside the phone: tap a question to send it, ticks show what has been asked.
+  const side = card.querySelector('.meet-side');
+  if (side && qa.length) {
+    const box = mk('div', 'meet-qlist'); box.append(mk('p', 'meet-qlist-title', `Questions to ask ${name.split(' ')[0]}`));
+    const ol = mk('ol'); const lis = qa.map((x, i) => { const li = mk('li'), btn = mk('button', '', x.q); btn.type = 'button';
+      btn.addEventListener('click', () => { if (asked.has(i)) return; const chip = [...asks.querySelectorAll('.meet-ask')].find(c => c.textContent === x.q && !c.disabled); if (chip) chip.click(); });
+      li.append(btn); ol.append(li); return li; });
+    box.append(ol); side.querySelector('.meet-tip') ? side.querySelector('.meet-tip').before(box) : side.append(box);
+    card.addEventListener('meet:asked', e => lis[e.detail].classList.add('is-done'));
+    card.addEventListener('meet:reset', () => lis.forEach(li => li.classList.remove('is-done')));
+  }
   render(); upd();
 });
 // Mission board filter (hub). Without JS every mission stays visible.
@@ -674,5 +686,78 @@ $$('[data-mission-filter]').forEach(row => {
     };
     fr.addEventListener('load', arm);
     if (fr.contentDocument && fr.contentDocument.readyState === 'complete' && fr.src) arm();
+  });
+})();
+
+/* Meet the people: tap a picture to see it larger */
+(() => {
+  const open = el => {
+    const ov = document.createElement('div'); ov.className = 'g5-photo-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Larger picture');
+    const fig = document.createElement('figure'), img = document.createElement('img'), cap = document.createElement('figcaption'), x = document.createElement('button');
+    img.src = el.dataset.big; img.alt = ''; img.referrerPolicy = 'no-referrer'; cap.textContent = el.dataset.cap || ''; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
+    fig.append(img, cap); ov.append(fig, x); document.body.append(ov); x.focus();
+    const close = () => { ov.remove(); document.removeEventListener('keydown', key); el.focus(); };
+    const key = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', close); document.addEventListener('keydown', key);
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('.meet-portrait[data-big]'); if (t) open(t); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.meet-portrait[data-big]')) { e.preventDefault(); open(e.target); } });
+})();
+
+/* Meet the people: with three or more people, show one phone at a time and let the student pick who to talk to. */
+(() => {
+  document.querySelectorAll('.meet-grid.is-picker').forEach(grid => {
+    const cards = [...grid.querySelectorAll('.meet-card')], picks = [...grid.querySelectorAll('.meet-pick')];
+    if (!cards.length || picks.length !== cards.length) return;
+    const show = i => { cards.forEach((c, k) => c.classList.toggle('is-on', k === i)); picks.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false')); };
+    picks.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    grid.classList.add('js-on'); show(0);
+  });
+})();
+
+/* Meet the people: scale each phone as a whole (keeping its real shape) to fit the screen height and its column. */
+(() => {
+  const cards = [...document.querySelectorAll('.meet-card.mp')];
+  if (!cards.length) return;
+  const fit = () => {
+    const sH = Math.max(.78, Math.min(1, (innerHeight - 96) / 630));
+    cards.forEach(card => {
+      const ph = card.querySelector('.meet-phone'), cell = card.querySelector('.meet-pcell');
+      if (!ph || !cell || !card.offsetParent) return;
+      ph.style.zoom = '1';
+      const side = getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).length > 1;
+      const wFit = side ? 1 : Math.min(1, (card.clientWidth || 340) / 340);
+      ph.style.zoom = String(Math.max(.5, Math.min(sH, wFit)));
+    });
+  };
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 80); });
+  document.addEventListener('click', e => { if (e.target.closest('.meet-pick')) setTimeout(fit, 0); });
+  fit(); addEventListener('load', fit);
+})();
+
+/* Meet the people: the facts beside each phone live in tabs, so the side never grows taller than the phone. Without JS everything is listed.
+   When the notes sit under the phone (two people, tablet, phone) they start folded, so the page does not get longer until a student asks. */
+(() => {
+  const mq = matchMedia('(max-width:900px)');
+  document.querySelectorAll('.meet-card.mp .meet-side').forEach(side => {
+    const parts = [['why', side.querySelector('.meet-why'), 'Why here'], ['mind', side.querySelector('.meet-mindset'), 'Mindset'], ['world', side.querySelector('.meet-world'), 'Their day']].filter(x => x[1]);
+    if (parts.length < 2) return;
+    const tabs = document.createElement('div'); tabs.className = 'meet-tabs'; tabs.setAttribute('role', 'tablist');
+    const wrap = document.createElement('div'); wrap.className = 'meet-panes';
+    const folds = () => !!side.closest('.meet-grid.is-many') || mq.matches;
+    let open = folds() ? -1 : 0;
+    const show = () => { btns.forEach((x, j) => { x.setAttribute('aria-selected', j === open ? 'true' : 'false'); parts[j][1].hidden = j !== open; }); };
+    const btns = parts.map(([k, el, label], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'meet-tab'; b.textContent = label; b.setAttribute('role', 'tab');
+      el.classList.add('meet-pane'); wrap.append(el);
+      b.addEventListener('click', () => { open = (folds() && open === i) ? -1 : i; show(); });
+      tabs.append(b); return b;
+    });
+    mq.addEventListener('change', () => { open = folds() ? -1 : 0; show(); });
+    show();
+    side.classList.add('has-tabs');
+    const kick = side.querySelector('.meet-side-kicker');
+    if (kick) kick.after(tabs); else side.prepend(tabs);
+    tabs.after(wrap);
   });
 })();

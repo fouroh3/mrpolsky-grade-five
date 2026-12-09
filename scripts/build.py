@@ -472,7 +472,7 @@ def build_region_lesson(unit, i, l):
         ('check', 'check', extras.quick_check(l)),
         ('video', 'video', video_section(l['video'])),
         ('video2', 'video2', video_section(l['video2'], 'video2', 'More to watch') if l.get('video2') else ''),
-        ('stories', 'stories', extras.stories(l)), ('meet', 'meet', extras.meet(l)),
+        ('stories', 'stories', extras.stories(l)), ('meet', 'meet', extras.meet(l, lambda p: link(frm, p))),
         ('ad_early', '', ad(frm, 'early')),
         ('visit', 'explore', region_visit(frm, l)), ('lab', 'lab', region_lab(frm, l)),
         ('map', 'map', f'<section id="map" class="topic-section"><div class="section-kicker">Explore the map</div><h2>Where is the {e(l["nav_title"])}?</h2>'

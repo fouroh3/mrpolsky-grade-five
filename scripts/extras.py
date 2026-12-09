@@ -119,7 +119,7 @@ def say_attr(x):
     out = f' data-say="{e(x["say"])}"' if x.get('say') else ''
     return out + (f' data-audio="{e(x["audio"])}"' if x.get('audio') else '')
 
-def meet(l):
+def meet(l, L=None):
     """Meet real people (EXCELLENCE.md 'Meet the people'). l['meet'] = list of
     {name, role, where, when, accent?, portrait? (inline SVG or path), intro, mindset, world[str], qa[{q, a}], source}.
     Always shown as an imagined conversation built from evidence, never as real quotes."""
@@ -127,29 +127,44 @@ def meet(l):
     if not people:
         return ''
     cards = ''
+    picks = ''
     for i, p in enumerate(people):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
-        ph = p.get('photo')  # {src, alt, credit, href?}: a real photograph; shown large, credited in the card footer
-        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
+        ph = p.get('photo')  # {src, alt, credit, href?}
+        if ph and L and not ph['src'].startswith(('http://', 'https://')):
+            ph = dict(ph, src=L(ph['src']))  # site-local image: make it relative to this page: a real photograph; shown large, credited in the card footer
+        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} {f' style="position:absolute;max-width:none;object-fit:cover;left:{ph["box"][0]}%;top:{ph["box"][1]}%;width:{ph["box"][2]}%;height:{ph["box"][3]}%"' if ph.get("box") else (f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else '')} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
                 else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
-        scene = f'<p class="meet-scene">{e(p["scene"])}</p>' if p.get('scene') else ''
-        credit = (f' Photo: <a href="{e(ph["href"])}" target="_blank" rel="noopener">{e(ph["credit"])}</a>.' if ph.get('href') else f' Photo: {e(ph["credit"])}.') if ph else ''
+        first = e(p["name"].split(" (")[0])
+        scene = f'<div class="meet-sys">{e(p["scene"])}</div>' if p.get('scene') else ''
+        credit = (f' Image: <a href="{e(ph["href"])}" target="_blank" rel="noopener">{e(ph["credit"])}</a>.' if ph.get('href') else f' Image: {e(ph["credit"])}.') if ph else ''
         world = ''.join(f'<li>{e(w)}</li>' for w in p.get('world', []))
         fallback = ''.join(f'<p><b>{e(x["q"])}</b> {e(x["a"])}</p>' for x in qa)
-        cards += (f'<article class="meet-card{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
-                  f'<header><div class="meet-portrait" aria-hidden="true">{port}</div><div><h3>{e(p["name"])}</h3>'
-                  f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></div></header>'
-                  + scene + f'<p class="meet-intro">{e(p["intro"])}</p>'
+        zoom = (f' role="button" tabindex="0" aria-label="Enlarge the picture of {e(p["name"])}" data-big="{e(ph["src"])}" data-cap="{e(ph.get("alt", p["name"]))}. Image: {e(ph.get("credit", ""))}"' if ph else ' aria-hidden="true"')
+        picks += (f'<button type="button" class="meet-pick" data-pick="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span class="meet-pick-av">{port}</span>'
+                  f'<span class="meet-pick-t"><b>{first}</b><small>{e(p["role"].split(" (")[0])}</small></span></button>')
+        cards += (f'<article class="meet-card mp{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
+                  '<div class="meet-pcell"><div class="meet-phone"><span class="meet-notch" aria-hidden="true"></span><div class="meet-screen">'
+                  '<div class="meet-status" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>'
+                  f'<header><div class="meet-portrait"{zoom}>{port}</div><h3>{e(p["name"])}</h3>'
+                  f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></header>'
+                  f'<div class="meet-chat" role="log" aria-live="polite">{scene}<div class="meet-row is-them"><span class="meet-avatar">{port}</span><div class="meet-bubble is-them"><b>{first}</b><p>{e(p["intro"])}</p></div></div></div>'
+                  '<div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
+                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
+                  '<span class="meet-home" aria-hidden="true"></span></div></div></div>'
+                  '<div class="meet-side">'
+                  f'<p class="meet-side-kicker">Meet {first}</p>'
+                  + (f'<div class="meet-why"><strong>{e(p["why"].get("title") or "Why " + first + " matters here")}</strong><p>{e(p["why"]["text"])}</p></div>' if p.get('why') else '')
                   + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')
                   + (f'<ul class="meet-world">{world}</ul>' if world else '')
-                  + '<div class="meet-chat" role="log" aria-live="polite"></div><div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
-                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
-                  f'<noscript>{fallback}</noscript></article>')
+                  + f'<p class="meet-tip"><strong>Try it</strong> Tap a question on the phone and read the answer. Ask every question, then write one of your own.</p>'
+                  f'<noscript>{fallback}</noscript></div></article>')
     return ('<section id="meet" class="topic-section meet-section"><div class="section-kicker">Meet the people</div>'
             '<h2>Talk to someone who was there</h2>'
             '<p>Tap a question and listen to the answer. Notice how they think, what they care about, and what their day is like.</p>'
-            f'<div class="meet-grid">{cards}</div></section>')
+            + (f'<div class="meet-grid is-picker"><div class="meet-picker" role="group" aria-label="Who do you want to talk to?"><p class="meet-picker-title">Who do you want to talk to?</p>{picks}</div><div class="meet-stage">{cards}</div></div></section>' if len(people) > 1
+               else f'<div class="meet-grid{" is-many" if len(people) > 1 else ""}">{cards}</div></section>'))
 
 
 # ---- Lesson design: big picture, path, extension (EXCELLENCE.md 1a) -------------------------------------------------
