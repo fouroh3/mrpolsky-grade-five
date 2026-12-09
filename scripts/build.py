@@ -207,8 +207,8 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<title>{e(full_title)}</title><meta name="description" content="{e(description)}">{robots}'
            f'<link rel="canonical" href="{e(canonical)}"><meta name="theme-color" content="#102640">'
            '<meta name="application-name" content="Mr. Polsky"><meta name="apple-mobile-web-app-title" content="Mr. Polsky"><meta name="mobile-web-app-capable" content="yes">'
-           f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}favicon.ico" sizes="any">'
-           f'<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">'
+           f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}favicon.ico?v=2" sizes="any">'
+           f'<link rel="icon" href="{root}assets/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png?v=2">'
            f'<meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(description)}">'
            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Mr. Polsky"><meta property="og:locale" content="en_CA">'
            f'<meta property="og:url" content="{e(canonical)}">{social}'
@@ -858,8 +858,8 @@ def write_support_files():
         'shortcuts': [{'name': s['title'], 'url': s['path']} for s in SITE['subjects'] if s['units']],
         'name': 'Mr. Polsky Grade 5', 'short_name': 'Grade 5', 'start_url': './', 'display': 'standalone',
         'background_color': '#f4f7fb', 'theme_color': '#102640',
-        'icons': [{'src': f'assets/icons/icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)]
-                 + [{'src': 'assets/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=1))
+        'icons': [{'src': f'assets/icons/icon-{s}.png?v=2', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)]
+                 + [{'src': 'assets/icons/icon-maskable-512.png?v=2', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=1))
     (DIST / 'ads.txt').write_text('google.com, pub-1733322131653865, DIRECT, f08c47fec0942fa0\n')
     # Everything that may go to GoDaddy: every built file except review-only pages and this manifest.
     # (The search index and all interactives must ship too; they are not pages in PAGES.)

@@ -81,7 +81,7 @@ def main():
             err(f'sitemap lists a page that is not built: {loc}')
     wm = json.loads((DIST / 'manifest.webmanifest').read_text())
     for ic in wm['icons']:
-        if not (DIST / ic['src']).exists():
+        if not (DIST / ic['src'].split('?')[0]).exists():
             err(f'web app icon missing: {ic["src"]}')
     for need in ('ads.txt', '.htaccess', 'sitemap.xml'):
         if need not in man:
