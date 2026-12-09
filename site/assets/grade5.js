@@ -591,6 +591,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const chat = card.querySelector('.meet-chat'), asks = card.querySelector('.meet-asks');
   const name = card.querySelector('h3').textContent, asked = new Set(), key = 'g5-meet-' + (card.dataset.meetId || name);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const intro = [...chat.children].map(n => n.cloneNode(true));
   const prog = mk('div', 'meet-progress'), bar = mk('span', 'meet-bar'), count = mk('span', 'meet-count');
   prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
   const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${name.split(' ')[0]}`; };
@@ -600,7 +601,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const own = () => { const box = mk('div', 'meet-own'); const lab = mk('label', '', `Your own question for ${name.split(' ')[0]}`); const ta = mk('textarea'); ta.rows = 2; ta.placeholder = 'What else would you want to know?';
     try { ta.value = localStorage.getItem(key) || ''; } catch {} ta.addEventListener('input', () => { try { localStorage.setItem(key, ta.value); } catch {} });
     lab.append(ta); const again = mk('button', 'meet-again', 'Start the conversation again'); again.type = 'button';
-    again.addEventListener('click', () => { asked.clear(); chat.replaceChildren(); render(); upd(); });
+    again.addEventListener('click', () => { asked.clear(); chat.replaceChildren(...intro.map(n => n.cloneNode(true))); render(); upd(); });
     box.append(lab, mk('p', 'meet-own-note', 'Saved on this device only. Try finding the answer in the sources below.'), again); return box; };
   const render = () => { asks.replaceChildren(); qa.forEach((x, i) => { if (asked.has(i)) return;
     const b = mk('button', 'meet-ask', x.q); b.type = 'button';
