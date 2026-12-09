@@ -159,7 +159,7 @@ def meet(l, L=None):
     return ('<section id="meet" class="topic-section meet-section"><div class="section-kicker">Meet the people</div>'
             '<h2>Talk to someone who was there</h2>'
             '<p>Tap a question and listen to the answer. Notice how they think, what they care about, and what their day is like.</p>'
-            f'<div class="meet-grid{" is-many" if len(people) > 2 else ""}">{cards}</div></section>')
+            f'<div class="meet-grid{" is-many" if len(people) > 1 else ""}">{cards}</div></section>')
 
 
 # ---- Lesson design: big picture, path, extension (EXCELLENCE.md 1a) -------------------------------------------------

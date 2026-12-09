@@ -1896,3 +1896,10 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-qlist li.is-done button{opacity:.6;border-style:dashed;cursor:default}
 .meet-qlist li.is-done button::before{content:"✓";background:#16a34a}
 .meet-grid.is-many .meet-qlist{display:none}
+/* two or more people: phones side by side, each with a short note underneath, and no repeated tips */
+.meet-grid.is-many{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.6rem 1.2rem}
+.meet-grid.is-many .meet-phone{width:min(340px,100%)}
+.meet-grid.is-many .meet-tip{display:none}
+.meet-grid.is-many .meet-side{max-width:min(340px,100%)}
+.meet-grid.is-many .meet-mindset p{font-size:.95rem;line-height:1.45}
+.meet-grid.is-many .meet-screen{height:600px}
