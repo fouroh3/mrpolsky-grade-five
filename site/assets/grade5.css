@@ -2122,6 +2122,11 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .dark .sm-land{fill:#1f2d22}.dark .sm-water{fill:#1c4a74;stroke:#2f6aa3}.dark .sm-river{fill:none;stroke:#1c4a74}
 .dark .sm-t{fill:#eef4ff;stroke:#0f1d33}.dark .sm-lake,.dark .sm-sea{fill:#9cc8ee}
 
+/* Regions: real photo in an idea's picture slot (replaces the flat drawn scene) */
+.rv-photo .rv-photo-img{display:block;border-radius:14px;overflow:hidden;background:var(--g5-line,#dbe3ee)}
+.rv-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;max-width:none}
+.rv-photo figcaption .rv-credit{display:block;margin-top:.3rem;font-size:.72rem;opacity:.75}
+.rv-photo figcaption .rv-credit a{color:inherit}
 /* Meet the people: hear them */
 .meet-hear{display:inline-flex;align-items:center;gap:.35rem;margin-top:.45rem;padding:.3rem .7rem;border-radius:999px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:var(--meet-accent);font:600 .82rem/1.2 inherit;cursor:pointer;min-height:32px}
 .meet-hear:hover{background:var(--meet-accent);color:#fff}.meet-hear.is-playing{background:var(--meet-accent);color:#fff}
