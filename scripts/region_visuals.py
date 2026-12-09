@@ -147,3 +147,50 @@ def for_idea(slug, n, card_src, scene_alt):
     if kind == 'chips':   return chips(slug)
     if kind == 'chain':   return chain(slug)
     return ''
+
+
+# ---- "Follow a ship to the sea": a simplified route map (approximate lake shapes, hand-placed from lon/lat) ----------
+def ship_route():
+    import math
+    W, H = 560, 330
+    lon0, lon1, lat0, lat1 = -93.5, -60.0, 41.0, 50.2
+    k = math.cos(math.radians(45.5))
+    sx = W / ((lon1 - lon0) * k)
+    sy = H / (lat1 - lat0)
+    sc = min(sx, sy)
+    ox = (W - (lon1 - lon0) * k * sc) / 2
+    oy = (H - (lat1 - lat0) * sc) / 2
+    def P(lon, lat):
+        return (round(ox + (lon - lon0) * k * sc, 1), round(oy + (lat1 - lat) * sc, 1))
+    def poly(pts, cls):
+        return '<path class="%s" d="M%sZ"/>' % (cls, 'L'.join('%s %s' % P(*q) for q in pts))
+    superior = [(-92.1,46.75),(-90.4,46.6),(-88.4,47.4),(-87.0,46.5),(-85.0,46.8),(-84.6,46.5),(-84.9,47.9),(-86.5,48.7),(-88.3,48.9),(-89.2,48.0),(-90.8,47.6)]
+    michigan = [(-87.8,42.2),(-87.0,41.7),(-86.3,42.2),(-86.2,44.0),(-85.4,45.2),(-84.8,45.8),(-86.0,45.9),(-87.5,45.1),(-87.9,44.0)]
+    huron = [(-84.6,46.0),(-83.2,46.2),(-81.8,45.9),(-80.3,45.2),(-80.0,44.6),(-81.7,44.6),(-82.5,43.6),(-82.4,43.0),(-83.5,43.8),(-83.4,45.1),(-84.2,45.6)]
+    erie = [(-83.4,41.7),(-82.6,41.5),(-81.0,41.9),(-79.0,42.8),(-79.5,42.9),(-81.3,42.6),(-82.5,42.0),(-83.2,42.1)]
+    ontario = [(-79.8,43.3),(-79.0,43.3),(-76.7,43.4),(-76.2,44.0),(-77.2,44.0),(-78.9,43.9)]
+    gulf = [(-71.0,47.0),(-69.0,48.3),(-66.5,49.2),(-64.5,50.0),(-61.0,50.2),(-60.0,49.0),(-60.0,46.0),(-62.0,45.2),(-64.5,46.0),(-66.0,47.5),(-69.0,47.4)]
+    river = [(-76.5,44.2),(-75.2,44.8),(-73.55,45.5),(-72.0,46.4),(-71.2,46.8),(-70.0,47.6),(-68.5,48.6),(-66.5,49.2),(-64.0,49.6),(-61.5,49.7)]
+    stops = [(1,'Thunder Bay',-89.25,48.4,'start'),(2,'Sault Ste. Marie',-84.35,46.5,'end'),(3,'Welland Canal',-79.2,43.1,'end'),(4,'Montréal',-73.55,45.5,'start'),(5,'Québec City',-71.2,46.8,'start')]
+    route = [(-89.25,48.4),(-87.5,47.6),(-85.5,47.0),(-84.35,46.5),(-83.0,45.8),(-82.0,44.9),(-81.9,43.6),(-82.5,43.0),(-82.4,42.2),(-81.0,42.2),(-79.8,42.8),(-79.2,43.1),(-78.0,43.6),(-76.8,43.7),(-76.5,44.2)] + river[1:]
+    d = 'M' + 'L'.join('%s %s' % P(*q) for q in route)
+    out = ['<svg viewBox="0 0 %d %d" role="img" aria-labelledby="shipmap-t" class="ship-map"><title id="shipmap-t">Simplified map of a ship route from Thunder Bay on Lake Superior through the Great Lakes and the Welland Canal, then down the St. Lawrence River past Montréal and Québec City to the Atlantic Ocean.</title>' % (W, H)]
+    out.append('<rect class="sm-land" width="%d" height="%d" rx="14"/>' % (W, H))
+    for pts in (superior, michigan, huron, erie, ontario, gulf):
+        out.append(poly(pts, 'sm-water'))
+    out.append('<path class="sm-water sm-river" d="M%s"/>' % 'L'.join('%s %s' % P(*q) for q in river))
+    out.append('<path class="sm-route" d="%s"/>' % d)
+    for n, name, lo, la, anchor in stops:
+        x, y = P(lo, la)
+        dx = 12 if anchor == 'start' else -12
+        out.append('<circle class="sm-dot" cx="%s" cy="%s" r="11"/><text class="sm-n" x="%s" y="%s" text-anchor="middle">%d</text>' % (x, y, x, y + 4.5, n))
+        out.append('<text class="sm-t" x="%s" y="%s" text-anchor="%s">%s</text>' % (x + dx, y - 14 if n in (2,3) else y + 5, 'middle' if n in (2,3) else anchor, name))
+    ax, ay = P(-62.0, 47.6)
+    out.append('<text class="sm-sea" x="%s" y="%s" text-anchor="middle">Atlantic</text><text class="sm-sea" x="%s" y="%s" text-anchor="middle">Ocean</text>' % (ax + 20, ay + 70, ax + 20, ay + 86))
+    lx, ly = P(-88.2, 47.5)
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Superior</text>' % (lx - 6, ly + 36))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Huron</text>' % (P(-82.3,44.6)[0] + 4, P(-82.3,44.6)[1] + 40))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Erie</text>' % (P(-81.2,42.0)[0], P(-81.2,42.0)[1] + 22))
+    out.append('<text class="sm-lake" x="%s" y="%s" text-anchor="middle">Lake Ontario</text>' % (P(-77.8,43.3)[0], P(-77.8,43.3)[1] + 22))
+    out.append('</svg>')
+    return '<figure class="ship-route">' + ''.join(out) + '<figcaption>Simplified map. Shapes are approximate. Lake Michigan is not part of the route.</figcaption></figure>'
