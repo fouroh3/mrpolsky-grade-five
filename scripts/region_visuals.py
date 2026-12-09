@@ -36,7 +36,7 @@ def _fig(svg, caption, label):
 def _t(x, y, s, cls='', anchor='middle'):
     return f'<text x="{x}" y="{y}" text-anchor="{anchor}" class="rv-t {cls}">{e(s)}</text>'
 
-def profile(slug):
+def profile_old(slug):
     sky = '<defs><linearGradient id="rvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5"/><stop offset="1" stop-color="#eef7fc"/></linearGradient></defs><rect width="600" height="270" fill="url(#rvsky)"/>'
     if slug == 'cordillera':
         s = (sky + '<rect y="205" width="110" height="65" fill="#3d86c6"/>'
@@ -96,6 +96,10 @@ def profile(slug):
         return _fig(s, 'Only the top layer of ground thaws. Underneath, it stays frozen.', 'Cross-section of the ground in the Arctic: tundra plants, a thin layer that thaws, and permafrost below')
     return ''
 
+def profile(slug):
+    import region_profiles
+    return region_profiles.profile(slug)
+
 def climate(slug):
     if slug not in CLIMATE:
         return ''
@@ -138,8 +142,32 @@ PLAN = {
  'arctic':          ['scene', 'profile', 'climate', 'chips', 'chain'],
 }
 
+
+# Real, open-licensed Wikimedia Commons photos for each region's opening picture (replace the flat drawn scene).
+# (thumb path, file name, alt, caption, credit, licence, crop position)
+SCENE_PHOTOS = {
+ 'cordillera': ('9/91', 'Peyto_Lake-Banff_NP-Canada.jpg', 'Turquoise Peyto Lake below steep rocky mountains and forest in Banff National Park', 'Peyto Lake in Banff National Park, Alberta. Tall, steep mountains like these are what the Cordillera is famous for.', 'Tobias Alt', 'CC BY-SA 4.0', '50% 40%'),
+ 'interior-plains': ('b/bb', 'Wide_open_prairie,_highway_-1_in_Saskatchewan_(577167088).jpg', 'A highway running straight across flat grassland under a huge sky in Saskatchewan', 'Wide open prairie in Saskatchewan. The land is so flat you can see the road for kilometres.', 'Jeff Sandquist', 'CC BY 2.0', '50% 0%'),
+ 'canadian-shield': ('f/fe', 'Killarney_George_Lake.jpg', 'Bare, ancient rock in the foreground above a lake and forested shore in Killarney Provincial Park', 'Bare rock, thin soil, forest and lakes in Killarney Provincial Park, Ontario, on the edge of the Canadian Shield.', 'Sergey Pesterev', 'CC BY-SA 4.0', '50% 50%'),
+ 'great-lakes': ('6/6b', 'Ship_passing_Welland_Canal_2.jpg', 'A red ship moving along the Welland Canal in Ontario between two raised bridges', 'A ship passes through the Welland Canal in Ontario while the bridges are raised. Canals like this let ships travel between the lakes.', 'Hannah Clover', 'CC BY 4.0', '50% 60%'),
+ 'atlantic': ('a/a1', 'Flowerpot_sea_stacks_and_the_Bay_of_Fundy_at_low_tide,_Hopewell_Rocks,_Hopewell_Cape,_New_Brunswick.jpg', 'Flowerpot-shaped sea stacks and a rocky, forested shore at low tide on the Bay of Fundy', 'Flowerpot-shaped sea stacks at low tide at Hopewell Rocks on the Bay of Fundy, New Brunswick. The ocean shapes this region.', 'Z3lvs', 'CC0', '50% 60%'),
+ 'arctic': ('9/9e', 'Iqaluit,_Nunavut.jpg', 'Colourful buildings in Iqaluit, Nunavut, on rocky tundra with no trees', 'Iqaluit, the capital of Nunavut. Notice there are no trees: the Arctic is tundra.', 'Quintin Soloviev', 'CC BY 4.0', '50% 60%'),
+}
+
+def scene_photo(slug):
+    from urllib.parse import quote
+    path, name, alt, cap, by, lic, pos = SCENE_PHOTOS[slug]
+    src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/%s/%s/960px-%s' % (path, quote(name, safe="(),-_."), quote(name, safe="(),-_."))
+    page = 'https://commons.wikimedia.org/wiki/File:' + quote(name, safe="(),-_.")
+    credit = '' if by == lic else e(by) + ' · '
+    return (f'<figure class="rv rv-photo"><a class="rv-photo-img" href="{e(page)}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
+            f'<img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async" width="960" height="480" style="object-position:{pos}"></a>'
+            f'<figcaption>{e(cap)}<small class="rv-credit">Photo: {credit}{e(lic)} · <a href="{e(page)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+
 def for_idea(slug, n, card_src, scene_alt):
     kind = (PLAN.get(slug) or [])[n] if n < len(PLAN.get(slug, [])) else None
+    if kind == 'scene' and slug in SCENE_PHOTOS:
+        return scene_photo(slug)
     if kind == 'scene':
         return f'<figure class="rv rv-scene"><img src="{e(card_src)}" alt="" loading="lazy" width="760" height="340"><figcaption>{e(scene_alt)}</figcaption></figure>'
     if kind == 'profile': return profile(slug)

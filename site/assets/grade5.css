@@ -2120,3 +2120,9 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .sm-lake,.sm-sea{font:italic 600 12px Manrope,system-ui,sans-serif;fill:#1c4f7c}
 .dark .sm-land{fill:#1f2d22}.dark .sm-water{fill:#1c4a74;stroke:#2f6aa3}.dark .sm-river{fill:none;stroke:#1c4a74}
 .dark .sm-t{fill:#eef4ff;stroke:#0f1d33}.dark .sm-lake,.dark .sm-sea{fill:#9cc8ee}
+
+/* Regions: real photo in an idea's picture slot (replaces the flat drawn scene) */
+.rv-photo .rv-photo-img{display:block;border-radius:14px;overflow:hidden;background:var(--g5-line,#dbe3ee)}
+.rv-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;max-width:none}
+.rv-photo figcaption .rv-credit{display:block;margin-top:.3rem;font-size:.72rem;opacity:.75}
+.rv-photo figcaption .rv-credit a{color:inherit}
