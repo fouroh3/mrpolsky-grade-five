@@ -110,7 +110,7 @@ def climate(slug):
     jul = max(range(12), key=lambda i: hi[i]); jan = min(range(12), key=lambda i: lo[i])
     s = (f'<rect width="600" height="270" fill="none"/>{grid}<path d="{band}" class="rv-band"/><path d="{line(hi)}" class="rv-hi" fill="none"/><path d="{line(lo)}" class="rv-lo" fill="none"/>{months}'
          + f'<circle cx="{X(jul):.1f}" cy="{Y(hi[jul]):.1f}" r="5" class="rv-dot-hi"/>' + _t(X(jul), Y(hi[jul]) - 10, f'{hi[jul]}°', 'hi')
-         + f'<circle cx="{X(jan):.1f}" cy="{Y(lo[jan]):.1f}" r="5" class="rv-dot-lo"/>' + _t(X(jan) + 26, Y(lo[jan]) + 4, f'{lo[jan]}°', 'lo'))
+         + f'<circle cx="{X(jan):.1f}" cy="{Y(lo[jan]):.1f}" r="5" class="rv-dot-lo"/>' + _t(X(jan) + 14, Y(lo[jan]) + 22 if Y(lo[jan]) + 22 <= 232 else Y(lo[jan]) - 12, f'{lo[jan]}°', 'lo', 'start'))
     return _fig(s, f'Average daily high (red) and low (blue) by month for {city}. Rounded. Every region\'s chart uses the same scale, so you can compare.',
                 f'Line chart of average monthly high and low temperatures for {city}: warmest in summer at about {hi[jul]} degrees, coldest in winter at about {lo[jan]} degrees')
 

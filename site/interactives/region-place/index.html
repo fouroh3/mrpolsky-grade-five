@@ -251,24 +251,46 @@ greatlakes:{color:'#15803d',gnd:'#6f6a62',aria:'A Great Lakes scene with a facto
   {x:700,y:282,t:'Orchards and vineyards',b:'Warm summers and rich soil near the lakes grow peaches, apples and grapes.'},
   {x:730,y:110,t:'Big cities',b:'About half of all Canadians live in this small region, in cities like Toronto, Ottawa and Montréal.'}]},
 
-atlantic:{color:'#6d28d9',gnd:'#6b6962',aria:'An Atlantic coast scene with rounded old mountains, red potato fields, a lighthouse, a lobster boat, a tide post and fog over the sea.',
- toggle:{label:'The tide',opts:['Low tide','High tide']},
- draw(){seed=13;let s=skyBG+sunEl(120,70)+cloud(420,60,.9,.9);
-  s+=`<path d="M0 310V230Q60 150 150 200Q210 160 290 230Q330 260 340 310z" fill="#5c8a55"/><path d="M0 310V260Q80 200 170 250Q230 215 300 270V310z" fill="#4a7745"/>`;
-  s+=`<path d="M330 296H470V310H330z" fill="#b45a38"/>`+[...Array(22)].map((_,i)=>`<path d="M${334+i*6} 308v-7" stroke="#6fa14a" stroke-width="3"/>`).join('');
-  s+=`<path d="M440 310Q450 270 480 262Q520 262 540 310z" fill="#7d7468"/><g transform="translate(486 214)"><path d="M0 48L6-0H22L28 48z" fill="#f5f2ea"/><path d="M3 12H25L24 22H4zM2 32H26L25 42H3z" fill="#d8392f"/><rect x="4" y="-8" width="20" height="10" fill="#333"/><path d="M14-14l-6 6h12z" fill="#d8392f"/><g class="beam"><path d="M24-3L130-26V20z" fill="#fff6c8" opacity=".55"/></g></g>`;
+atlantic:{color:'#6d28d9',gnd:'#6b6962',aria:'A drawn Atlantic coast cross-section: rounded old mountains with spruce forest, red cliffs with potato fields, a lighthouse, a fishing wharf with lobster traps, a boat, cod swimming over the Grand Banks, fog where cold and warm currents meet, and a tide post.',
+ toggle:{label:'The tide at the wharf',opts:['Low tide','High tide']},
+ draw(){seed=13;let s=skyBG+sunEl(110,60)+cloud(380,40,.9,.9)+cloud(600,10,.7,.7);
+  /* old rounded Appalachian hills, three layers */
+  s+=`<path d="M0 310V196Q50 120 120 168Q170 118 232 176Q280 150 316 214V310z" fill="#7aa378"/>`;
+  s+=`<path d="M0 310V236Q70 168 150 220Q215 178 290 240V310z" fill="#4f7f4b"/>`;
+  /* spruce forest on the hills */
+  for(let i=0;i<13;i++){s+=tree(20+i*20+(i%3)*4,262+(i%4)*6,.75+(i%3)*.12,i%2?'#245c35':'#2f6b3a')}
+  /* PEI: red cliff, red soil, potato rows */
+  s+=`<path d="M296 310V262Q330 248 372 256L420 250Q432 262 438 310z" fill="#b8563a"/><path d="M296 262Q340 240 420 246V262Q360 252 296 272z" fill="#7b9c4a"/>`;
+  s+=`<path d="M300 258Q356 244 418 250" stroke="#9b4228" stroke-width="2" fill="none"/>`;
+  s+=[...Array(10)].map((_,i)=>`<path d="M${302+i*12} 262q4-8 8-3" stroke="#5f8a34" stroke-width="3" fill="none"/>`).join('');
+  s+=`<path d="M300 276h130M304 290h128" stroke="#8a3d24" stroke-width="2" opacity=".5"/>`;
+  /* lighthouse on the headland */
+  s+=`<path d="M420 310Q432 258 462 252Q500 250 520 310z" fill="#8a3d2a"/><g transform="translate(448 196)"><path d="M0 56L7 0H23L30 56z" fill="#f5f2ea"/><path d="M4 14H26L25 24H5zM2 36H28L27 46H3z" fill="#d8392f"/><rect x="5" y="-9" width="20" height="9" fill="#333"/><path d="M15-16l-7 7h14z" fill="#d8392f"/><g class="beam"><path d="M25-5L140-30V20z" fill="#fff6c8" opacity=".55"/></g></g>`;
   s+=slab([[22,'#7b4a35'],[44,'#8a8780'],[64,'#6b6962']]);
-  s+=`<g class="sea-level" id="sea" style="transform:translateY(0)"><path d="M520 300H800V470H520z" fill="#2b6ea8" opacity=".96"/><path d="M520 300q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#8cc8f0" stroke-width="3" fill="none"/><g transform="translate(590 288)"><path d="M0 8L12 28H84L98 8z" fill="#d84a3a"/><rect x="-2" y="2" width="102" height="6" fill="#f5f2ea"/><rect x="58" y="-20" width="26" height="24" fill="#f5f2ea"/><rect x="62" y="-16" width="8" height="8" fill="#6aaee0"/><path d="M20-4v-24M20-28l14 4" stroke="#444" stroke-width="3"/><rect x="26" y="-6" width="12" height="9" fill="#a37a3f"/><rect x="40" y="-6" width="12" height="9" fill="#a37a3f"/></g></g>`;
-  s+=`<path d="M520 410Q640 400 800 410V440H520z" fill="#c9b27a"/>`;
-  s+=`<g fill="#fff" opacity=".55" class="fogband"><ellipse cx="640" cy="205" rx="90" ry="16"/><ellipse cx="730" cy="235" rx="80" ry="14"/><ellipse cx="560" cy="248" rx="70" ry="12"/></g>`;
-  s+=`<g id="post"><rect x="758" y="190" width="10" height="250" fill="#8c6a3c"/>${[...Array(9)].map((_,i)=>`<path d="M758 ${206+i*24}h-12" stroke="#f5f2ea" stroke-width="3"/>`).join('')}</g>`;
+  /* sea, back layer (never moves) and sea floor with the Grand Banks plateau */
+  s+=`<path d="M508 300H800V440H508z" fill="#1f5686"/>`;
+  s+=`<path d="M508 410Q560 420 600 408Q680 384 740 390Q780 392 800 388V440H508z" fill="#c9b27a"/><path d="M600 408Q680 384 740 390Q780 392 800 388" stroke="#8c7440" stroke-width="2" fill="none"/>`;
+  /* cod school and a lobster on the bottom */
+  s+=[[640,360],[666,372],[688,352],[704,368],[724,356],[652,346],[740,374]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0q9-8 18 0q-9 8-18 0zM18 0l8-6v12z" fill="#e6b972" stroke="#5b4220" stroke-width="1"/><circle cx="4" cy="-1" r="1.5" fill="#222"/></g>`).join('');
+  s+=`<g transform="translate(548 400)"><ellipse cx="12" cy="0" rx="14" ry="6" fill="#c8331f"/><path d="M-4 -2l-10-8M-4 2l-10 8M26 -3l8 -6M26 3l8 6" stroke="#c8331f" stroke-width="3" fill="none"/><circle cx="-14" cy="-10" r="4" fill="#c8331f"/></g>`;
+  /* moving sea: tide at the wharf */
+  s+=`<g class="sea-level" id="sea" style="transform:translateY(0)"><path d="M508 300H800V470H508z" fill="#2b6ea8" opacity=".9"/><path d="M508 300q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#8cc8f0" stroke-width="3" fill="none"/>`;
+  s+=`<g transform="translate(640 284)"><path d="M0 8L12 28H84L98 8z" fill="#d84a3a"/><rect x="-2" y="2" width="102" height="6" fill="#f5f2ea"/><rect x="58" y="-20" width="26" height="24" fill="#f5f2ea"/><rect x="62" y="-16" width="8" height="8" fill="#6aaee0"/><path d="M20-4v-24M20-28l14 4" stroke="#444" stroke-width="3"/></g></g>`;
+  s+=`<text x="612" y="432" fill="#fff" stroke="#0b2a4a" stroke-width="3" paint-order="stroke" font-family="Manrope,sans-serif" font-weight="800" font-size="12" opacity=".85">Grand Banks: shallow sea floor</text>`;
+  /* fishing wharf with traps (on pilings, drawn over the sea) */
+  s+=`<g><rect x="520" y="296" width="100" height="8" fill="#8c6a3c"/>${[528,552,578,604].map(x=>`<rect x="${x}" y="296" width="7" height="${x>560?100:70}" fill="#6b4c26"/>`).join('')}<g fill="#caa15a" stroke="#6b4c26" stroke-width="2"><rect x="528" y="268" width="30" height="28" rx="3"/><rect x="560" y="276" width="26" height="20" rx="3"/><rect x="540" y="242" width="28" height="26" rx="3"/></g><path d="M532 272h22M532 282h22M544 248h20M544 258h20" stroke="#6b4c26" stroke-width="1.5"/><rect x="592" y="274" width="14" height="22" fill="#d84a3a"/></g>`;
+  /* fog band where cold meets warm */
+  s+=`<g fill="#fff" opacity=".6" class="fogband"><ellipse cx="690" cy="205" rx="95" ry="18"/><ellipse cx="760" cy="238" rx="80" ry="15"/><ellipse cx="640" cy="246" rx="70" ry="13"/></g>`;
+  /* tide post */
+  s+=`<g id="post"><rect x="776" y="190" width="10" height="250" fill="#8c6a3c"/>${[...Array(9)].map((_,i)=>`<path d="M776 ${206+i*24}h-12" stroke="#f5f2ea" stroke-width="3"/>`).join('')}</g>`;
   return s},
- spots:[{x:150,y:205,t:'Rounded Appalachians',b:'These mountains are hundreds of millions of years old. Wind, rain and ice have worn them down into rounded hills.'},
-  {x:398,y:282,t:'Red soil of Prince Edward Island',b:'Iron in the soil turns it red. Prince Edward Island grows lots of potatoes.'},
-  {x:500,y:185,t:'Lighthouse',b:'Lighthouses warn ships about rocks and shallow water. Fog and storms are common on this coast.'},
-  {x:640,y:262,t:'Lobster boat',b:'Fishers set baited traps on the sea floor, then haul them up by boat. Lobster is one of the most valuable seafoods in Canada.'},
-  {x:713,y:215,t:'Fog bank',b:'Where cold ocean water meets warm air, fog forms. The Grand Banks near Newfoundland are some of the foggiest waters on Earth.'},
-  {x:763,y:300,t:'Bay of Fundy tides',b:'The Bay of Fundy has the highest tides in the world, up to about 16 metres. Try the tide buttons to see the water rise and fall.'}],
+ spots:[{x:150,y:170,t:'Rounded Appalachians',b:'These mountains are hundreds of millions of years old. Wind, rain and ice have worn them down into rounded hills covered with spruce and fir forest.'},
+  {x:362,y:232,t:'Red soil of Prince Edward Island',b:'Iron in the soil rusts to red, so the cliffs and fields are red. Prince Edward Island is famous for growing potatoes.'},
+  {x:463,y:178,t:'Lighthouse',b:'Lighthouses warn ships about rocks and shallow water. Fog and storms are common on this coast, so a bright light and a foghorn matter.'},
+  {x:560,y:232,t:'Fishing wharf',b:'Fishers stack wooden and wire lobster traps on the wharf. They put bait inside, sink the traps to the sea floor and haul them up by boat. Lobster is one of the most valuable seafoods Canada sells.'},
+  {x:722,y:394,t:'Cod and the Grand Banks',b:'The Grand Banks are a huge underwater shelf off Newfoundland where the sea is shallow. For hundreds of years it was one of the richest fishing places on Earth. In 1992 Canada stopped the cod fishery because too few fish were left.'},
+  {x:700,y:208,t:'Fog where cold meets warm',b:'Cold water from the Labrador Current meets warm air over the Gulf Stream near the Grand Banks. The air cools, water vapour condenses, and thick fog forms. This is one of the foggiest places in the world.'},
+  {x:781,y:300,t:'Bay of Fundy tides',b:'The Bay of Fundy has the highest tides in the world: the water can rise more than 14 metres. Use the tide buttons to see the wharf water rise and fall, then open the Tide lab below to see it for yourself.'}],
  init(svg,st){const sea=svg.querySelector('#sea');st.apply=i=>{sea.style.transform=i===0?'translateY(34px)':'translateY(-46px)'};st.apply(0)}},
 
 arctic:{color:'#0284c7',gnd:'#a9c9dd',aria:'An Arctic scene with caribou, tundra, an inuksuk, houses on stilts, sea ice and frozen ground underneath.',

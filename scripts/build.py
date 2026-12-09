@@ -313,24 +313,59 @@ def inline_links(frm, items, n):
         f'<span aria-hidden="true">{icon.get(a["type"], chr(0x2197))}</span><b>{e(a["title"])}</b><small>{e(a["provider"])}</small></a>' for a in mine)
     return f'<div class="idea-links"><span>Go deeper</span>{chips}</div>'
 
+ACT_GROUPS = [
+    ('play', 'Play and try', 'Games, interactives and practice you can start right now.', ('interactive', 'game', 'practice', 'activity')),
+    ('read', 'Read, watch and explore', 'Trusted places to dig deeper into the big ideas.', ('video', 'explanation', 'reference', 'website', 'image')),
+    ('print', 'Print and write', 'Printables, projects and questions for paper or a screen.', ('printable',)),
+]
+ACT_ICON = {'video': '▶', 'interactive': '✦', 'game': '★', 'explanation': '✎', 'reference': '📖', 'printable': '🖨', 'practice': '✔', 'website': '🌐', 'activity': '✦', 'image': '🖼'}
+
+def _activity_card(frm, a, featured=False):
+    url = a['url']
+    external = url.startswith('http')
+    href = url if external else link(frm, url)
+    is_pdf = url.lower().endswith('.pdf')
+    opens = 'Opens another website' if external else ('Opens a PDF' if is_pdf else 'Opens on this site')
+    if not PROD and url.startswith('/ewExternalFiles'):
+        opens += ' (on the live site once published; not in this preview)'
+    t = a['type']
+    return (f'<a class="activity-card act-{t}{" is-featured" if featured else ""}" href="{e(href)}" target="_blank" rel="noopener">'
+            f'<span class="act-icon" aria-hidden="true">{ACT_ICON.get(t, "✦")}</span>'
+            f'<span class="act-body"><span class="activity-type type-{t}">{e(TYPE_LABEL.get(t, t))}</span>'
+            f'<strong>{e(a["title"])}</strong><span class="activity-desc">{e(a["desc"])}</span>'
+            f'<small>{e(a["provider"])} · {opens} <span aria-hidden="true">↗</span></small></span></a>')
+
 def activities_section(frm, items, heading='Activities & extra help', sid='activities'):
-    cards = []
-    items = [a for a in items if not a.get('idea')]
+    seen, uniq = set(), []
     for a in items:
-        url = a['url']
-        external = url.startswith('http')
-        href = url if external else link(frm, url)
-        is_pdf = url.lower().endswith('.pdf')
-        opens = 'Opens another website' if external else ('Opens a PDF' if is_pdf else 'Opens on this site')
-        if not PROD and url.startswith('/ewExternalFiles'):
-            opens += ' (on the live site once published; not in this preview)'
-        cards.append(f'<a class="activity-card" href="{e(href)}" target="_blank" rel="noopener">'
-                     f'<span class="activity-type type-{a["type"]}">{e(TYPE_LABEL.get(a["type"], a["type"]))}</span>'
-                     f'<strong>{e(a["title"])}</strong><span class="activity-desc">{e(a["desc"])}</span>'
-                     f'<small>{e(a["provider"])} · {opens} <span aria-hidden="true">↗</span></small></a>')
+        if a.get('idea'):
+            continue
+        k = (a['url'], a['title'])
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(a)
+    placed, blocks = set(), []
+    for gid, gtitle, glead, types in ACT_GROUPS:
+        grp = [a for a in uniq if a['type'] in types]
+        placed.update(id(a) for a in grp)
+        if not grp:
+            continue
+        shown, more = grp[:6], grp[6:]
+        cards = ''.join(_activity_card(frm, a, featured=(i == 0 and len(grp) > 3)) for i, a in enumerate(shown))
+        extra = ''
+        if more:
+            extra = (f'<details class="act-more"><summary>Show {len(more)} more</summary><div class="activity-grid">'
+                     + ''.join(_activity_card(frm, a) for a in more) + '</div></details>')
+        blocks.append(f'<div class="act-group act-group-{gid}"><div class="act-head"><h3>{e(gtitle)} <span class="act-count">{len(grp)}</span></h3><p>{e(glead)}</p></div>'
+                      f'<div class="activity-grid">{cards}</div>{extra}</div>')
+    rest = [a for a in uniq if id(a) not in placed]
+    if rest:
+        blocks.append('<div class="act-group"><div class="act-head"><h3>More to explore</h3></div><div class="activity-grid">'
+                      + ''.join(_activity_card(frm, a) for a in rest) + '</div></div>')
     return (f'<section id="{sid}" class="topic-section activities-section"><div class="section-kicker">Keep going</div><h2>{e(heading)}</h2>'
-            '<p>Games, projects and printables to practise and explore. Each card says what it is and where it opens.</p>'
-            f'<div class="activity-grid">{"".join(cards)}</div></section>')
+            '<p>Pick one that fits how you like to learn. Each card says what it is and where it opens.</p>'
+            f'{"".join(blocks)}</section>')
 
 def video_section(v, sid='video', kicker='Watch and think'):
     note = f'<p class="video-note"><strong>Heads up:</strong> {e(v["note"])}</p>' if v.get('note') else ''
