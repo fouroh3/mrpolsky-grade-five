@@ -2000,3 +2000,45 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 }
 .meet-grid .meet-side.has-tabs .meet-pane[hidden]{display:none!important}
 @media(min-width:901px){.meet-grid:not(.is-many) .meet-side.has-tabs .meet-world{grid-template-columns:1fr!important}}
+/* body-size text in the info panels; 3+ people use a chip row above ONE phone, same strong layout as a single person */
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:1rem!important;line-height:1.55!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:1.05rem!important;line-height:1.5!important;font-weight:600!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world li{font-size:.95rem!important}
+ .meet-grid:not(.is-many) .meet-card.mp{grid-template-columns:auto minmax(0,560px);justify-content:center}
+ .meet-grid.is-picker.js-on{display:block}
+ .meet-grid.is-picker.js-on .meet-picker{flex-direction:row;flex-wrap:wrap;justify-content:center;position:static;gap:.55rem;margin:0 0 1.1rem}
+ .meet-grid.is-picker.js-on .meet-picker-title{display:none}
+ .meet-grid.is-picker .meet-pick{width:auto;min-height:48px;max-width:250px;padding:.3rem .9rem .3rem .35rem}
+ .meet-grid.is-picker .meet-pick-av{width:38px;height:38px}
+ .meet-grid.is-picker .meet-pick-t b{font-size:.95rem}
+ .meet-grid.is-picker .meet-pick-t small{display:block;font-size:.72rem}
+}
+@media(min-width:901px){
+ .meet-grid.is-picker .meet-qlist{display:flex!important;flex-direction:column}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-pane:not([hidden]){flex:0 0 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset{justify-content:flex-start}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-world{grid-auto-rows:auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:1 1 auto;min-height:0}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{flex:1;grid-auto-rows:1fr;align-content:stretch}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:100%}
+}
+.meet-side.has-tabs .meet-qlist ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+@media(min-width:901px){.meet-grid:not(.is-many) .meet-side.has-tabs .meet-panes{flex:0 0 auto!important}}
+@media(max-width:900px){.meet-grid.is-picker.js-on{display:block}.meet-grid.is-picker.js-on .meet-picker{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin-bottom:.9rem}.meet-grid.is-picker .meet-pick{max-width:none}}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:0 0 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{flex:none;grid-auto-rows:auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:auto;min-height:42px;font-size:.9rem}
+}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-side.has-tabs{gap:.45rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why{padding:.6rem .9rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-why p{font-size:.95rem!important;line-height:1.45!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-mindset p{font-size:1rem!important}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{padding:.55rem .7rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{min-height:34px;font-size:.84rem;padding:.2rem .55rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{gap:.25rem}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist-title{margin-bottom:.3rem}
+ .meet-grid:not(.is-many) .meet-side-kicker{display:none}
+}
