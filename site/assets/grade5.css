@@ -2080,3 +2080,10 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .act-more{margin-top:.8rem}
 .act-more summary{cursor:pointer;font-weight:700;color:#1d4ed8;padding:.4rem 0}
 .dark .act-more summary{color:#9db9f5}
+
+/* Round 7: the phone-chat footnote is one slim line that opens on tap */
+details.meet-note{padding:.35rem .8rem .5rem;font-size:.74rem}
+details.meet-note>summary{cursor:pointer;font-weight:700;list-style:none;color:var(--g5-muted);padding:.2rem 0}
+details.meet-note>summary::-webkit-details-marker{display:none}
+details.meet-note[open]>summary{margin-bottom:.2rem}
+details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}

@@ -151,7 +151,7 @@ def meet(l, L=None):
                   f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></header>'
                   f'<div class="meet-chat" role="log" aria-live="polite">{scene}<div class="meet-row is-them"><span class="meet-avatar">{port}</span><div class="meet-bubble is-them"><b>{first}</b><p>{e(p["intro"])}</p></div></div></div>'
                   '<div class="meet-asks" role="group" aria-label="Questions you can ask"></div>'
-                  f'<p class="meet-note">An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p>'
+                  f'<details class="meet-note"><summary>ⓘ An imagined conversation. Tap for details</summary><p>An imagined conversation, built from what historians and sources tell us.{(" Source: " + e(p["source"])) if p.get("source") else ""}{credit}</p></details>'
                   '<span class="meet-home" aria-hidden="true"></span></div></div></div>'
                   '<div class="meet-side">'
                   f'<p class="meet-side-kicker">Meet {first}</p>'
