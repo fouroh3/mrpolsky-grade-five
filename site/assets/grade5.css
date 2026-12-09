@@ -1770,3 +1770,40 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 }
 .photo-mosaic .photo-tile:nth-child(n+7){display:none} /* keep the grid even: 6 photos */
 @media(max-width:560px){.photo-mosaic .photo-tile:nth-child(n+5){display:none}.photo-tile img{aspect-ratio:16/10}}
+
+/* ---- Tablet / iPad: the home hero must not eat the screen (Daniel Dec 8) ---- */
+@media(min-width:761px) and (max-width:1100px){
+ .home-hero2{padding:1.4rem 1.6rem;gap:1.1rem;border-radius:24px}
+ .home-hero2 h1{font-size:clamp(2.1rem,4.6vw,2.6rem);margin:.1rem 0 .5rem}
+ .home-hero2 .eyebrow{font-size:.74rem;margin:0}
+ .home-hero2 .hh-text>p{font-size:1rem;line-height:1.42;max-width:none}
+ .home-search-bar{margin-top:.9rem;min-height:48px}
+ .hh-stats{display:none!important}
+ .home-quick{margin-top:.8rem}
+ .hh-story{background:none;border:0;padding:0;backdrop-filter:none}
+ .hh-story-head{padding:0 .1rem .45rem;font-size:.74rem}
+ .hh-story .story-card{flex-direction:row;height:auto;border-radius:14px}
+ .hh-story .story-card .sc-img{flex:0 0 34%;aspect-ratio:auto;min-height:110px}
+ .hh-story .story-card .sc-body{padding:.7rem .9rem;gap:.15rem;justify-content:center}
+ .hh-story .story-card .sc-body>span{display:none}
+ .hh-story .story-card strong,.hh-story .story-card.big strong{font-size:1.05rem}
+ .hh-story .story-card em{padding-top:.15rem}
+}
+@media(min-width:900px) and (max-width:1100px){
+ .home-hero2{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+ .hh-story .story-card{flex-direction:column}
+ .hh-story .story-card .sc-img{flex:none;aspect-ratio:480/200;min-height:0}
+ .hh-story .story-card .sc-body>span{display:none}
+}
+/* Laptops, Chromebooks and large iPads in landscape: same idea, a shorter hero */
+@media(min-width:1101px) and (max-width:1500px){
+ .home-hero2{padding:1.7rem 2rem;gap:1.6rem}
+ .home-hero2 h1{font-size:clamp(2.4rem,3.6vw,3rem);margin:.15rem 0 .55rem;text-wrap:balance}
+ .home-hero2 .hh-text>p{font-size:1.02rem;line-height:1.42}
+ .home-search-bar{margin-top:.95rem;min-height:50px}
+ .hh-stats{margin-top:.8rem;gap:.3rem 1rem}.hh-stats b{font-size:1.15rem}
+ .home-quick{margin-top:.75rem}
+ .hh-story .story-card .sc-img{aspect-ratio:480/170}
+ .hh-story .story-card .sc-body>span{display:none}
+ .hh-story-head{padding-bottom:.45rem}
+}
