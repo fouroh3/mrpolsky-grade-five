@@ -1976,3 +1976,10 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 @media(max-width:900px){.meet-side.has-tabs{display:flex;flex-direction:column;gap:.5rem}.meet-side.has-tabs .meet-side-kicker{display:none}.meet-side.has-tabs .meet-tabs{justify-content:center}}
 .meet-tabs{flex-wrap:wrap}.meet-tab{white-space:nowrap}
 .meet-grid.is-picker.js-on{grid-template-columns:215px minmax(0,1fr);gap:1.4rem 1.6rem}
+/* wide side column: questions in columns so the panel needs no inner scroll */
+.meet-side.has-tabs .meet-qlist ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.meet-side.has-tabs .meet-qlist-title{margin-bottom:.4rem}
+.meet-side.has-tabs .meet-qlist li button{min-height:34px;padding:.25rem .6rem;font-size:.84rem;line-height:1.25}
+.meet-side.has-tabs .meet-qlist li button::before{width:20px;height:20px;font-size:.7rem}
+.meet-side.has-tabs .meet-why{padding:.7rem .95rem}
+.meet-side.has-tabs .meet-why p,.meet-side.has-tabs .meet-mindset p{font-size:.98rem!important;line-height:1.45!important}
