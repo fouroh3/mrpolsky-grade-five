@@ -235,10 +235,9 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
 def ad(frm, placement, label='Responsive display ad', side=False):
     cls = 'advertising-break advertising-side advertising-left' if side else 'advertising-break'
     if PROD:
-        if side:
-            inner = f'<ins class="adsbygoogle" style="display:block" data-ad-client="{SITE["adsense_client"]}" data-ad-format="vertical" data-full-width-responsive="false"></ins>'
-        else:  # banner shapes only: "auto" can serve a tall 300+ px box that dwarfs the lesson
-            inner = f'<ins class="adsbygoogle" style="display:block;max-height:130px" data-ad-client="{SITE["adsense_client"]}" data-ad-format="horizontal" data-full-width-responsive="false"></ins>'
+        # Only the mid-lesson break is capped to a banner shape: "auto" there could serve a tall 300+ px box.
+        fmt = 'data-ad-format="horizontal" data-full-width-responsive="false" style="display:block;max-height:130px"' if placement == 'reading-break' else 'data-ad-format="auto" data-full-width-responsive="true" style="display:block"'
+        inner = f'<ins class="adsbygoogle" {fmt} data-ad-client="{SITE["adsense_client"]}"></ins>'
     else:
         inner = f'<div class="ad-preview"><span>Ad space preview</span><small>{e(label)}</small></div>'
     return f'<aside class="{cls}" data-ad-placement="{placement}" aria-label="Advertisements"><span class="ad-label">Advertisements</span>{inner}</aside>'
