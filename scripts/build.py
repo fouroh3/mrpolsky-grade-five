@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras
 import backbone
+import research
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -529,7 +530,7 @@ def build_region_lesson(unit, i, l):
     page_html, secs = backbone.assemble(blocks, True)
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{research.bar(sys.modules[__name__], frm, unit["id"], l["slug"])}{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
@@ -570,7 +571,7 @@ def build_regions_hub(unit):
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
+            f'<div class="reference-columns"><div class="reference-content">{research.bar(sys.modules[__name__], frm, unit["id"])}{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
@@ -926,6 +927,7 @@ def main():
         build_region_lesson(reg, i, l)
     import unit_pages
     unit_pages.build(sys.modules[__name__])
+    research.build(sys.modules[__name__])
     build_404()
     import hosting
     text, written, skipped = hosting.htaccess(ROOT, HOST, [p['path'] for p in PAGES if p['publish']])

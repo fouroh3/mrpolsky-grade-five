@@ -807,3 +807,6 @@ $$('[data-mission-filter]').forEach(row => {
     tabs.after(wrap);
   });
 })();
+
+/* Open the "Research it" bar when a link points at #research */
+(function(){function o(){if(location.hash==='#research'){var d=document.getElementById('research');if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}}o();addEventListener('hashchange',o)})();
