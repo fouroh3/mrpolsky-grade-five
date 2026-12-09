@@ -1905,3 +1905,28 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-grid.is-many .meet-screen{height:600px}
 .meet-grid .meet-card.mp{align-content:start}
 .meet-grid.is-many{align-items:start}
+/* three or more people: one phone at a time, a picker to choose who */
+.meet-picker{display:none}
+.meet-grid.is-picker{display:block}
+.meet-grid.is-picker.js-on{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1.4rem 2rem;align-items:start}
+.meet-grid.is-picker.js-on .meet-picker{display:flex;flex-direction:column;gap:.55rem;position:sticky;top:76px}
+.meet-picker-title{margin:0 0 .15rem;font:800 .78rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g5-muted)}
+.meet-pick{display:flex;align-items:center;gap:.7rem;text-align:left;width:100%;min-height:56px;padding:.45rem .7rem .45rem .5rem;border-radius:16px;border:2px solid var(--g5-line);background:var(--g5-card);color:inherit;font:inherit;cursor:pointer}
+.meet-pick:hover{border-color:var(--g5-accent,#2563c5)}
+.meet-pick-av{flex:none;position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--g5-soft);display:block}
+.meet-pick-av img,.meet-pick-av svg{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.meet-pick-t{display:flex;flex-direction:column;min-width:0}.meet-pick-t b{font-size:1rem;line-height:1.2}.meet-pick-t small{font-size:.76rem;color:var(--g5-muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meet-pick[aria-pressed=true]{border-color:var(--g5-accent,#2563c5);background:var(--g5-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--g5-accent,#2563c5) 25%,transparent)}
+.meet-stage .meet-card.mp{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"phone side";gap:1.5rem 1.8rem;align-items:start;align-content:start;border:0;border-radius:0;background:none;box-shadow:none;padding:0;overflow:visible}
+.meet-stage .meet-card.mp .meet-phone{position:relative;top:auto;justify-self:start}
+.meet-grid.is-picker.js-on .meet-stage .meet-card.mp:not(.is-on){display:none}
+@media(max-width:900px){
+.meet-grid.is-picker.js-on{grid-template-columns:minmax(0,1fr)}
+.meet-grid.is-picker.js-on .meet-picker{position:static;flex-direction:row;overflow-x:auto;padding-bottom:.3rem;gap:.5rem}
+.meet-picker-title{display:none}
+.meet-pick{flex:none;width:auto;padding:.35rem .8rem .35rem .4rem}.meet-pick-t small{display:none}
+.meet-stage .meet-card.mp{grid-template-columns:minmax(0,1fr);grid-template-areas:"phone" "side";justify-items:center}
+.meet-stage .meet-card.mp .meet-phone{justify-self:center;width:min(340px,100%)}
+.meet-stage .meet-card.mp .meet-side{width:100%;max-width:520px}
+}
+.meet-grid.is-picker .meet-qlist,.meet-grid.is-picker .meet-tip{display:none}

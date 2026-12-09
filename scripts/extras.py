@@ -127,6 +127,7 @@ def meet(l, L=None):
     if not people:
         return ''
     cards = ''
+    picks = ''
     for i, p in enumerate(people):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
@@ -141,6 +142,8 @@ def meet(l, L=None):
         world = ''.join(f'<li>{e(w)}</li>' for w in p.get('world', []))
         fallback = ''.join(f'<p><b>{e(x["q"])}</b> {e(x["a"])}</p>' for x in qa)
         zoom = (f' role="button" tabindex="0" aria-label="Enlarge the picture of {e(p["name"])}" data-big="{e(ph["src"])}" data-cap="{e(ph.get("alt", p["name"]))}. Image: {e(ph.get("credit", ""))}"' if ph else ' aria-hidden="true"')
+        picks += (f'<button type="button" class="meet-pick" data-pick="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span class="meet-pick-av">{port}</span>'
+                  f'<span class="meet-pick-t"><b>{first}</b><small>{e(p["role"].split(" (")[0])}</small></span></button>')
         cards += (f'<article class="meet-card mp{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
                   '<div class="meet-phone"><span class="meet-notch" aria-hidden="true"></span><div class="meet-screen">'
                   '<div class="meet-status" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>'
@@ -159,7 +162,8 @@ def meet(l, L=None):
     return ('<section id="meet" class="topic-section meet-section"><div class="section-kicker">Meet the people</div>'
             '<h2>Talk to someone who was there</h2>'
             '<p>Tap a question and listen to the answer. Notice how they think, what they care about, and what their day is like.</p>'
-            f'<div class="meet-grid{" is-many" if len(people) > 1 else ""}">{cards}</div></section>')
+            + (f'<div class="meet-grid is-picker"><div class="meet-picker" role="group" aria-label="Who do you want to talk to?"><p class="meet-picker-title">Who do you want to talk to?</p>{picks}</div><div class="meet-stage">{cards}</div></div></section>' if len(people) > 2
+               else f'<div class="meet-grid{" is-many" if len(people) > 1 else ""}">{cards}</div></section>'))
 
 
 # ---- Lesson design: big picture, path, extension (EXCELLENCE.md 1a) -------------------------------------------------

@@ -703,3 +703,14 @@ $$('[data-mission-filter]').forEach(row => {
   document.addEventListener('click', e => { const t = e.target.closest('.meet-portrait[data-big]'); if (t) open(t); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.meet-portrait[data-big]')) { e.preventDefault(); open(e.target); } });
 })();
+
+/* Meet the people: with three or more people, show one phone at a time and let the student pick who to talk to. */
+(() => {
+  document.querySelectorAll('.meet-grid.is-picker').forEach(grid => {
+    const cards = [...grid.querySelectorAll('.meet-card')], picks = [...grid.querySelectorAll('.meet-pick')];
+    if (!cards.length || picks.length !== cards.length) return;
+    const show = i => { cards.forEach((c, k) => c.classList.toggle('is-on', k === i)); picks.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false')); };
+    picks.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    grid.classList.add('js-on'); show(0);
+  });
+})();
