@@ -41,9 +41,11 @@ svg{display:block;width:100%;height:100%}
 .seg button[aria-pressed=true]{background:var(--accent);color:#061428}
 .note{font-size:11.5px;color:var(--muted);margin:0;grid-column:1/-1}
 @media (min-width:760px){.app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr);gap:10px}.side{display:grid;grid-template-rows:auto auto;gap:8px;min-height:0;align-content:start}.card{grid-template-columns:1fr}.toggle{align-self:start}}
+@media (max-width:759px) and (min-height:521px){.app{grid-template-rows:auto auto auto;align-content:start}.stage{aspect-ratio:7/5;min-height:0}}
 @media (max-width:759px){.side{display:contents}.stage{min-height:34vh}.card{grid-template-columns:1fr;padding:8px 12px}.card h2{font-size:15.5px}.card p{font-size:13.5px}.toggle{flex-direction:row;align-items:center;gap:8px}}
 @media (max-width:520px){.chips{gap:5px}.chips button span{display:none}.chips button{padding:3px;min-height:36px}.chips button b{width:28px;height:28px;font-size:13px}.note{display:none}.app{gap:6px;padding:6px}}
 @media (max-height:520px) and (max-width:759px){.chips button span{display:none}.chips button{padding:4px 5px}}
+@media (max-height:520px) and (min-width:560px) and (max-width:759px){.app{grid-template-columns:minmax(0,1fr) 250px!important;grid-template-rows:minmax(0,1fr)!important}.side{display:grid!important;align-content:start;gap:6px;min-height:0;overflow:auto}.stage{min-height:0}.card{grid-template-columns:1fr}.chips button span{display:none}}
 /* scene animation */
 .cloud{animation:drift 14s linear infinite}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(170px)}}
