@@ -734,3 +734,30 @@ $$('[data-mission-filter]').forEach(row => {
   document.addEventListener('click', e => { if (e.target.closest('.meet-pick')) setTimeout(fit, 0); });
   fit(); addEventListener('load', fit);
 })();
+
+/* Meet the people: the facts beside each phone live in tabs, so the side never grows taller than the phone. Without JS everything is listed.
+   When the notes sit under the phone (two people, tablet, phone) they start folded, so the page does not get longer until a student asks. */
+(() => {
+  const mq = matchMedia('(max-width:900px)');
+  document.querySelectorAll('.meet-card.mp .meet-side').forEach(side => {
+    const parts = [['why', side.querySelector('.meet-why'), 'Why here'], ['mind', side.querySelector('.meet-mindset'), 'Mindset'], ['world', side.querySelector('.meet-world'), 'Their day']].filter(x => x[1]);
+    if (parts.length < 2) return;
+    const tabs = document.createElement('div'); tabs.className = 'meet-tabs'; tabs.setAttribute('role', 'tablist');
+    const wrap = document.createElement('div'); wrap.className = 'meet-panes';
+    const folds = () => !!side.closest('.meet-grid.is-many') || mq.matches;
+    let open = folds() ? -1 : 0;
+    const show = () => { btns.forEach((x, j) => { x.setAttribute('aria-selected', j === open ? 'true' : 'false'); parts[j][1].hidden = j !== open; }); };
+    const btns = parts.map(([k, el, label], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'meet-tab'; b.textContent = label; b.setAttribute('role', 'tab');
+      el.classList.add('meet-pane'); wrap.append(el);
+      b.addEventListener('click', () => { open = (folds() && open === i) ? -1 : i; show(); });
+      tabs.append(b); return b;
+    });
+    mq.addEventListener('change', () => { open = folds() ? -1 : 0; show(); });
+    show();
+    side.classList.add('has-tabs');
+    const kick = side.querySelector('.meet-side-kicker');
+    if (kick) kick.after(tabs); else side.prepend(tabs);
+    tabs.after(wrap);
+  });
+})();

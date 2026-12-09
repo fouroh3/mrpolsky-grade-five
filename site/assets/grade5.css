@@ -1948,3 +1948,31 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-why strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--meet-accent) 65%,var(--g5-ink))}
 .meet-why p{margin:.3rem 0 0;line-height:1.55;font-size:1.02rem}
 .meet-grid.is-many .meet-why p{font-size:.92rem;line-height:1.5}
+
+/* side panel = tabs, and it is exactly as tall as the phone (no extra scroll) */
+.meet-tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.meet-tab{border:1.5px solid color-mix(in srgb,var(--meet-accent) 45%,var(--g5-line));background:var(--g5-card);color:inherit;border-radius:99px;padding:.35rem .8rem;font:700 .82rem Manrope,sans-serif;cursor:pointer;min-height:36px}
+.meet-tab[aria-selected=true]{background:var(--meet-accent);border-color:var(--meet-accent);color:#fff}
+.meet-panes{min-height:0;overflow:auto}
+.meet-pane[hidden]{display:none!important}
+.meet-side.has-tabs .meet-tip{display:none}
+.meet-side.has-tabs .meet-why,.meet-side.has-tabs .meet-mindset{margin:0!important}
+.meet-side.has-tabs .meet-why p,.meet-side.has-tabs .meet-mindset p{font-size:1rem!important;line-height:1.5!important;font-weight:500!important}
+.meet-side.has-tabs .meet-qlist{padding:.7rem .85rem}
+.meet-side.has-tabs .meet-qlist li button{min-height:36px;padding:.3rem .65rem;font-size:.86rem}
+.meet-side.has-tabs .meet-qlist ol{gap:.3rem}
+.meet-side.has-tabs .meet-world{grid-template-columns:1fr 1fr!important}
+.meet-side.has-tabs .meet-world li{font-size:.9rem!important;padding:.5rem .7rem!important}
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-side.has-tabs{display:flex;flex-direction:column;gap:.6rem;align-self:stretch;height:0;min-height:100%;overflow:hidden}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-panes{flex:1 1 auto}
+ .meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist{flex:none}
+}
+.meet-tab{font-size:.78rem;padding:.3rem .65rem}
+.meet-tabs{flex-wrap:nowrap}
+.meet-grid.is-many .meet-side-kicker{display:none}
+.meet-grid.is-many .meet-side.has-tabs{gap:.5rem;display:flex;flex-direction:column}
+.meet-grid.is-many .meet-tabs{justify-content:center}
+@media(max-width:900px){.meet-side.has-tabs{display:flex;flex-direction:column;gap:.5rem}.meet-side.has-tabs .meet-side-kicker{display:none}.meet-side.has-tabs .meet-tabs{justify-content:center}}
+.meet-tabs{flex-wrap:wrap}.meet-tab{white-space:nowrap}
+.meet-grid.is-picker.js-on{grid-template-columns:215px minmax(0,1fr);gap:1.4rem 1.6rem}
