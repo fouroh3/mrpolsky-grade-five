@@ -138,7 +138,7 @@ def meet(l, L=None):
         ph = p.get('photo')  # {src, alt, credit, href?}
         if ph and L and not ph['src'].startswith(('http://', 'https://')):
             ph = dict(ph, src=L(ph['src']))  # site-local image: make it relative to this page: a real photograph; shown large, credited in the card footer
-        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} {f' style="position:absolute;max-width:none;object-fit:cover;left:{ph["box"][0]}%;top:{ph["box"][1]}%;width:{ph["box"][2]}%;height:{ph["box"][3]}%"' if ph.get("box") else (f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else '')} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
+        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else (' class="meet-place"' if ph.get("place") else '')} {f' style="position:absolute;max-width:none;object-fit:cover;left:{ph["box"][0]}%;top:{ph["box"][1]}%;width:{ph["box"][2]}%;height:{ph["box"][3]}%"' if ph.get("box") else (f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else '')} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
                 else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
         first = e(p["name"].split(" (")[0])
         scene = f'<div class="meet-sys">{e(p["scene"])}</div>' if p.get('scene') else ''

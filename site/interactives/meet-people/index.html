@@ -63,6 +63,8 @@ svg{display:block}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--acc-soft);border:1px solid var(--acc-line);color:var(--acc-ink);font-size:12px;font-weight:700;line-height:1.2}
 .tag svg{width:14px;height:14px}
 .pt{--s:56px;--k:2.4;--fx:.40;--fy:.40;display:block;position:relative;overflow:hidden;border-radius:50%;width:var(--s);height:var(--s);flex:none;background:var(--soft)}
+.pt.ph img{left:0;top:0;width:100%;height:100%;max-width:100%;object-fit:cover}
+.pcred{display:block;margin-top:4px;font-size:11px;opacity:.8}.pcred a{color:inherit}
 .pt img{position:absolute;max-width:none;height:calc(var(--s)*var(--k));width:calc(var(--s)*var(--k)*1.7778);left:calc(var(--s)/2 - var(--fx)*var(--s)*var(--k)*1.7778);top:calc(var(--s)/2 - var(--fy)*var(--s)*var(--k))}
 .muted{color:var(--muted)}
 .credit{position:absolute;right:8px;bottom:6px;font-size:10.5px;color:var(--muted);opacity:.85;pointer-events:none}
@@ -464,6 +466,7 @@ function cultureIcon(t){
 function portrait(e,s,k,cls,fx,fy){
   var st="--s:"+s+"px;--pc:"+accentOf(e)+";";
   if(k) st+="--k:"+k+";"; if(fx!=null) st+="--fx:"+fx+";"; if(fy!=null) st+="--fy:"+fy+";";
+  if(e.photo&&e.photo.src) return '<span class="pt ph '+(cls||"")+'" style="'+st+'"><img src="'+esc(e.photo.src)+'" alt="" draggable="false" style="object-position:'+esc(e.photo.pos||"50% 40%")+'"></span>';
   return '<span class="pt '+(cls||"")+'" style="'+st+'"><img src="'+esc(sceneUrl(e))+'" alt="" draggable="false"></span>';
 }
 
@@ -778,7 +781,7 @@ function buildPerson(slug,d,tab){
   var e=entry(slug)||{};
   /* merge: person file wins, list entry fills gaps */
   var p={};["slug","name","tagline","role","civ","when","place","lat","lon","accent","imagined","say","scene"].forEach(function(k){ p[k]=(d[k]!=null?d[k]:e[k]); });
-  p.slug=slug; if(d.scene) p.scene=d.scene;
+  p.slug=slug; if(d.scene) p.scene=d.scene; p.photo=d.photo||e.photo||null;
   var st=P(slug);
   var asks=Array.isArray(d.ask)?d.ask:[];
   var world=d.world||{spots:[]},spots=Array.isArray(world.spots)?world.spots:[];
@@ -797,11 +800,11 @@ function buildPerson(slug,d,tab){
   var scene=sceneUrl(p);
   var el=show(
    '<section class="hero" aria-label="'+esc(p.name)+'">'+
-     '<div class="scene"><img src="'+esc(scene)+'" alt="'+esc("Picture of "+p.name+" in "+(p.place||"the ancient world")+". "+(p.imagined?"An imagined person drawn from evidence.":"An artist's drawing, based on evidence."))+'">'+
+     '<div class="scene">'+(p.photo&&p.photo.src?'<img src="'+esc(p.photo.src)+'" alt="'+esc(p.photo.alt||("Photo related to "+p.name))+'" style="object-position:'+esc(p.photo.pos||"50% 40%")+'">':'<img src="'+esc(scene)+'" alt="'+esc("Picture of "+p.name+" in "+(p.place||"the ancient world")+". "+(p.imagined?"An imagined person drawn from evidence.":"An artist's drawing, based on evidence."))+'">')+
      '<div class="scrim"></div>'+sayChip(p)+
      '<div class="ident"><h1>'+esc(p.name)+'</h1><p>'+esc([p.role,p.when,p.place].filter(Boolean).join(" · "))+'</p></div></div>'+
      '<div class="info"><h1>'+esc(p.name)+'</h1><p class="rl">'+esc(p.role||"")+'</p><p class="wh">'+esc([p.when,p.place].filter(Boolean).join(" · "))+'</p>'+sayChip(p)+
-     '<p class="in">'+esc(d.intro||p.tagline||"")+'</p><p class="cap">'+(p.imagined?"An imagined person. The picture is drawn from real finds.":"An artist’s picture. Real portraits of ancient people mostly do not survive.")+'</p></div>'+
+     '<p class="in">'+esc(d.intro||p.tagline||"")+'</p><p class="cap">'+(p.photo&&p.photo.src?esc(p.photo.caption||"")+(p.imagined?" This person is imagined, built from real finds.":"")+' <span class="pcred">Photo: '+(p.photo.href?'<a href="'+esc(p.photo.href)+'" target="_blank" rel="noopener">'+esc(p.photo.credit||"")+'</a>':esc(p.photo.credit||""))+'</span>':(p.imagined?"An imagined person. The picture is drawn from real finds.":"An artist’s picture. Real portraits of ancient people mostly do not survive."))+'</p></div>'+
    '</section>'+
    '<section class="main"><div class="tabs" role="tablist" aria-label="Ways to meet '+esc(p.name)+'">'+
      tabDefs.map(function(t){ return '<button type="button" class="tab" role="tab" id="tab-'+t[0]+'" data-tab="'+t[0]+'" aria-controls="pane-'+t[0]+'" aria-selected="false" tabindex="-1" aria-label="'+esc(shortTitles[t[0]])+'">'+ico(t[1])+'<span class="short" aria-hidden="true">'+esc(shortLabel[t[0]])+'</span><span class="long" aria-hidden="true">'+t[3]+'</span></button>'; }).join("")+
