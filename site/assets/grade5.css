@@ -1884,3 +1884,15 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .meet-card.mp .meet-world{display:flex;flex-direction:row;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:0}
 .meet-card.mp .meet-world li{display:inline-block;width:auto;margin:0;padding:.3rem .75rem;border-radius:99px;background:color-mix(in srgb,var(--meet-accent) 12%,var(--g5-card));border:1px solid color-mix(in srgb,var(--meet-accent) 35%,var(--g5-line));font-size:.82rem;font-weight:650;line-height:1.3}
 .meet-card.mp .meet-mindset{padding:.8rem 1rem;border-left:4px solid var(--meet-accent);border-radius:12px;background:var(--g5-soft)}
+/* beside the phone: facts as cards, question list that sends questions to the phone */
+.meet-grid:not(.is-many) .meet-card.mp .meet-world{display:grid;grid-template-columns:1fr;gap:.55rem}
+.meet-grid:not(.is-many) .meet-card.mp .meet-world li{display:block;border-radius:12px;background:var(--g5-card);border:1px solid var(--g5-line);border-left:5px solid var(--meet-accent);padding:.7rem 1rem;font-size:1rem;font-weight:600;line-height:1.4}
+.meet-grid:not(.is-many) .meet-card.mp .meet-mindset p{font-size:1.15rem;line-height:1.45;font-weight:600}
+.meet-qlist{padding:1rem 1.1rem;border-radius:14px;background:var(--g5-soft);border:1px solid var(--g5-line)}
+.meet-qlist-title{margin:0 0 .5rem;font:800 .78rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--meet-accent) 70%,var(--g5-ink))}
+.meet-qlist ol{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.meet-qlist li button{width:100%;display:flex;align-items:center;gap:.65rem;text-align:left;min-height:44px;padding:.5rem .8rem;border-radius:12px;border:1.5px solid var(--meet-accent);background:var(--g5-card);color:inherit;font:600 .95rem/1.35 inherit;cursor:pointer}
+.meet-qlist li button::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--meet-accent);color:#fff;display:grid;place-items:center;font:800 .8rem Manrope,sans-serif}
+.meet-qlist li.is-done button{opacity:.6;border-style:dashed;cursor:default}
+.meet-qlist li.is-done button::before{content:"✓";background:#16a34a}
+.meet-grid.is-many .meet-qlist{display:none}

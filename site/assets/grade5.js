@@ -601,16 +601,27 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const own = () => { const box = mk('div', 'meet-own'); const lab = mk('label', '', `Your own question for ${name.split(' ')[0]}`); const ta = mk('textarea'); ta.rows = 2; ta.placeholder = 'What else would you want to know?';
     try { ta.value = localStorage.getItem(key) || ''; } catch {} ta.addEventListener('input', () => { try { localStorage.setItem(key, ta.value); } catch {} });
     lab.append(ta); const again = mk('button', 'meet-again', 'Start the conversation again'); again.type = 'button';
-    again.addEventListener('click', () => { asked.clear(); chat.replaceChildren(...intro.map(n => n.cloneNode(true))); render(); upd(); });
+    again.addEventListener('click', () => { card.dispatchEvent(new CustomEvent('meet:reset')); asked.clear(); chat.replaceChildren(...intro.map(n => n.cloneNode(true))); render(); upd(); });
     box.append(lab, mk('p', 'meet-own-note', 'Saved on this device only. Try finding the answer in the sources below.'), again); return box; };
   const render = () => { asks.replaceChildren(); qa.forEach((x, i) => { if (asked.has(i)) return;
     const b = mk('button', 'meet-ask', x.q); b.type = 'button';
-    b.addEventListener('click', () => { asked.add(i); upd(); bubble('is-you', 'You', x.q);
+    b.addEventListener('click', () => { asked.add(i); upd(); card.dispatchEvent(new CustomEvent('meet:asked', { detail: i })); bubble('is-you', 'You', x.q);
       const reply = bubble('is-them', name, ''); reply.classList.add('is-typing'); reply.querySelector('p').innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       chat.scrollTop = chat.scrollHeight; render(); asks.querySelectorAll('button').forEach(y => y.disabled = true);
       setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a; chat.scrollTop = chat.scrollHeight; render();
         if (asked.size === qa.length) { asks.replaceChildren(mk('p', 'meet-done', `You asked ${name.split(' ')[0]} everything.`), own()); } }, reduce ? 0 : 900); });
     asks.append(b); }); };
+  // Question list beside the phone: tap a question to send it, ticks show what has been asked.
+  const side = card.querySelector('.meet-side');
+  if (side && qa.length) {
+    const box = mk('div', 'meet-qlist'); box.append(mk('p', 'meet-qlist-title', `Questions to ask ${name.split(' ')[0]}`));
+    const ol = mk('ol'); const lis = qa.map((x, i) => { const li = mk('li'), btn = mk('button', '', x.q); btn.type = 'button';
+      btn.addEventListener('click', () => { if (asked.has(i)) return; const chip = [...asks.querySelectorAll('.meet-ask')].find(c => c.textContent === x.q && !c.disabled); if (chip) chip.click(); });
+      li.append(btn); ol.append(li); return li; });
+    box.append(ol); side.querySelector('.meet-tip') ? side.querySelector('.meet-tip').before(box) : side.append(box);
+    card.addEventListener('meet:asked', e => lis[e.detail].classList.add('is-done'));
+    card.addEventListener('meet:reset', () => lis.forEach(li => li.classList.remove('is-done')));
+  }
   render(); upd();
 });
 // Mission board filter (hub). Without JS every mission stays visible.
