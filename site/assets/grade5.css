@@ -1807,3 +1807,11 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
  .hh-story .story-card .sc-body>span{display:none}
  .hh-story-head{padding-bottom:.45rem}
 }
+
+/* Jump-in pills: label on its own line, four equal pills in one row, so one pill never sits alone on a second line */
+@media(min-width:761px){
+ .home-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+ .home-quick span{grid-column:1/-1;margin:0 0 .05rem}
+ .home-quick a{text-align:center;white-space:nowrap;padding:.5rem .4rem;font-size:.9rem;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:900px) and (max-width:1300px){.home-quick a{font-size:.8rem;padding:.5rem .15rem}}
