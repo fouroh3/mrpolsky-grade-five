@@ -9,7 +9,7 @@ for f in glob.glob(str(ROOT / 'content/units/*.json')):
     for l in d.get('lessons', []):
         for m in l.get('meet', []) or []:
             key = next((k for k in P if m['name'].startswith(k)), None)
-            if key and m['name'] != 'Emily Murphy' and not m.get('photo'):
+            if key and m["name"] != "Emily Murphy":
                 m['photo'] = P[key]; changed = True; n += 1
     if changed:
         lines = raw.split('\n'); ind = len(lines[1]) - len(lines[1].lstrip())

@@ -131,14 +131,14 @@ def meet(l):
         qa = p.get('qa', [])
         data = e(json.dumps(qa, ensure_ascii=False))
         ph = p.get('photo')  # {src, alt, credit, href?}: a real photograph; shown large, credited in the card footer
-        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} {f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else ''} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
+        port = (f'<img src="{e(ph["src"])}" alt="" loading="lazy" referrerpolicy="no-referrer"{' class="meet-tone"' if ph.get("tone") else ''} {f' style="position:absolute;max-width:none;object-fit:cover;left:{ph["box"][0]}%;top:{ph["box"][1]}%;width:{ph["box"][2]}%;height:{ph["box"][3]}%"' if ph.get("box") else (f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else '')} onerror="g5ImgFail(this)" data-i="{e(p["name"][:1])}">' if ph
                 else p.get('portrait') or f'<span class="meet-initial">{e(p["name"][:1])}</span>')
         scene = f'<p class="meet-scene">{e(p["scene"])}</p>' if p.get('scene') else ''
         credit = (f' Image: <a href="{e(ph["href"])}" target="_blank" rel="noopener">{e(ph["credit"])}</a>.' if ph.get('href') else f' Image: {e(ph["credit"])}.') if ph else ''
         world = ''.join(f'<li>{e(w)}</li>' for w in p.get('world', []))
         fallback = ''.join(f'<p><b>{e(x["q"])}</b> {e(x["a"])}</p>' for x in qa)
         cards += (f'<article class="meet-card{" has-photo" if ph else ""}" data-meet="{data}" data-meet-id="{e(l.get("slug", "x"))}-{i}" style="--meet-accent:{e(p.get("accent", "#2563c5"))}">'
-                  f'<header><div class="meet-portrait" aria-hidden="true">{port}</div><div><h3>{e(p["name"])}</h3>'
+                  f'<header><div class="meet-portrait"{f' role="button" tabindex="0" aria-label="Enlarge the picture of {e(p["name"])}" data-big="{e(ph["src"])}" data-cap="{e(ph.get("alt", p["name"]))}. Image: {e(ph.get("credit", ""))}"' if ph else ' aria-hidden="true"'}>{port}</div><div><h3>{e(p["name"])}</h3>'
                   f'<p class="meet-role">{e(p["role"])}</p><p class="meet-where">{e(p.get("where", ""))}{" · " if p.get("where") and p.get("when") else ""}{e(p.get("when", ""))}</p></div></header>'
                   + scene + f'<p class="meet-intro">{e(p["intro"])}</p>'
                   + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')

@@ -1817,3 +1817,13 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 @media(min-width:900px) and (max-width:1300px){.home-quick a{font-size:.8rem;padding:.5rem .15rem}}
 .g5-reader.is-hint button,.g5-reader.is-hint .g5-reader-wave{display:none}
 .g5-reader.is-hint .g5-reader-status{display:block!important}
+
+/* Meet the people: face-centred photos (inline box), click to enlarge */
+.meet-portrait,.meet-avatar{position:relative}
+.meet-portrait[data-big]{cursor:zoom-in}
+.meet-portrait[data-big]:focus-visible{outline:3px solid var(--meet-accent);outline-offset:3px}
+.g5-photo-zoom{position:fixed;inset:0;z-index:9999;background:rgba(10,14,25,.95);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.g5-photo-zoom figure{margin:0;max-width:min(92vw,720px);max-height:92vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+.g5-photo-zoom img{max-width:100%;max-height:78vh;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#fff}
+.g5-photo-zoom figcaption{color:#fff;font-size:.9rem;line-height:1.4;text-align:center}
+.g5-photo-zoom button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213d;font-size:1.6rem;line-height:1;cursor:pointer}

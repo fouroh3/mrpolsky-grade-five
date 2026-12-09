@@ -676,3 +676,18 @@ $$('[data-mission-filter]').forEach(row => {
     if (fr.contentDocument && fr.contentDocument.readyState === 'complete' && fr.src) arm();
   });
 })();
+
+/* Meet the people: tap a picture to see it larger */
+(() => {
+  const open = el => {
+    const ov = document.createElement('div'); ov.className = 'g5-photo-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Larger picture');
+    const fig = document.createElement('figure'), img = document.createElement('img'), cap = document.createElement('figcaption'), x = document.createElement('button');
+    img.src = el.dataset.big; img.alt = ''; img.referrerPolicy = 'no-referrer'; cap.textContent = el.dataset.cap || ''; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
+    fig.append(img, cap); ov.append(fig, x); document.body.append(ov); x.focus();
+    const close = () => { ov.remove(); document.removeEventListener('keydown', key); el.focus(); };
+    const key = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', close); document.addEventListener('keydown', key);
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('.meet-portrait[data-big]'); if (t) open(t); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.meet-portrait[data-big]')) { e.preventDefault(); open(e.target); } });
+})();
