@@ -157,7 +157,7 @@ def build_lesson(b, subj, unit, i, l):
                      f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>'))
     blocks.append(('challenge', 'challenge', extras.challenge(l)))
     blocks.append(('missions', 'missions', extras.missions(l)))
-    blocks.append(('research', '', research.bar(b, frm, unit['id'], l.get('slug'))))
+    blocks.append(('research', '', research.bar(b, frm, unit['id'], research.lkey(l))))
     if l.get('activities'):
         blocks.append(('activities', 'activities', b.activities_section(frm, l['activities'])))
     blocks.append(('grownups', '', extras.grownups(l) + extras.lexicon(unit)))

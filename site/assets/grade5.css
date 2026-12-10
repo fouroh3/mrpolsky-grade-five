@@ -2204,3 +2204,5 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .reference-unit .unit-companion>.reading-guide nav a,.science-course-view .unit-companion>.reading-guide nav a{flex:0 1 auto;height:clamp(22px,4.8vh,46px);min-height:20px!important;max-height:none}
 
 }
+.rs-body.rs-nosrc{grid-template-columns:1.4fr .9fr}
+@media(max-width:900px){.rs-body.rs-nosrc{grid-template-columns:1fr}}
