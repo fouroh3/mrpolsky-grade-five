@@ -6,6 +6,15 @@ import extras
 import backbone
 import viz
 import research
+import os, hashlib
+_SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+
+def _ver(name):
+    """Short content hash of an interactive's page, so browsers re-fetch it when it changes (no stale cached copy)."""
+    try:
+        return hashlib.md5(open(os.path.join(_SITE_DIR, 'interactives', name, 'index.html'), 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return ''
 
 def build(b):
     e, link = b.e, b.link
@@ -32,7 +41,7 @@ def explore_block(b, frm, x):
                 '<noscript><p>This model needs JavaScript. Use the place value chart in the Learn It section instead.</p></noscript></div>')
     if x['type'] == 'interactive':
         # A self-contained interactive at site/interactives/<name>/index.html, shown in a lazy frame.
-        src = link(frm, f"interactives/{x['name']}/index.html") + (f"?{x['query']}" if x.get('query') else '')
+        src = link(frm, f"interactives/{x['name']}/index.html") + ('?' + '&'.join(filter(None, [x.get('query'), 'v=' + _ver(x['name'])])))
         return (f'<article class="cells-live-model flagship-model"><div class="flagship-frame" style="--frame-h:{int(x.get("height", 560))}px">'
                 f'<iframe src="{e(src)}" title="{e(x["title"])}" loading="lazy"></iframe></div>'
                 f'<p class="flagship-description">{e(x["description"])}</p>'
