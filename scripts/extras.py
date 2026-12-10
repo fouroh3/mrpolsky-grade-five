@@ -267,13 +267,15 @@ def true_story(l):
                   f'<div class="beat-body"><h3>{e(b["title"])}</h3><p>{e(b["text"])}</p></div></li>')
     wi = s.get('whatif')
     out = ('<div class="story" id="true-story"><div class="story-head"><div class="section-kicker">The true story</div>'
-           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>'
-           f'<ol class="story-beats">{beats}</ol>')
+           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>')
     ph = s.get('photo')
+    fig = ''
     if ph:
         cr = f'<small>Photo: {e(ph["credit"])}' + (f' · <a href="{e(ph["href"])}" rel="noopener">{e(ph["license"])}</a>' if ph.get('href') else f' · {e(ph["license"])}') + '</small>'
-        out += (f'<figure class="story-photo{" story-photo-portrait" if ph.get("portrait") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
-                f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
+        fig = (f'<figure class="story-photo{" story-photo-portrait" if ph.get("portrait") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
+               f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
+    # With a photo, the timeline and the picture sit side by side (photo beside the beats, stacking on narrow screens)
+    out += (f'<div class="story-main{" has-photo" if fig else ""}"><ol class="story-beats">{beats}</ol>{fig}</div>')
     if wi:
         out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'
     if s.get('sources'):
