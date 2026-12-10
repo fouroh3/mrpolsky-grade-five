@@ -22,8 +22,15 @@ PH = {
  'L. M. Montgomery': ph('montgomery', 'LMM signed photo.jpg', 'L. M. Montgomery in a hat and glasses, in a signed photo', 'Unknown photographer, public domain'),
  'Noah Webster': ph('webster', 'James Herring - Noah Webster - NPG.67.31 - National Portrait Gallery.jpg', 'Noah Webster seated at his desk, in a painting from about 1833', 'James Herring, National Portrait Gallery, public domain'),
  'Frederick Douglass': ph('douglass', 'Frederick Douglass (circa 1879) (cropped).jpg', 'Frederick Douglass, in a photograph from about 1879', 'George Kendall Warren, public domain'),
+ 'Elsie MacGill': ph('macgill', 'Elsie macgill.jpg', 'Elsie MacGill with round glasses, in a portrait from the 1940s', 'Elsie Gregory MacGill, Library and Archives Canada, public domain'),
+ 'Farley Mowat': ph('mowat', 'Farley Mowat 1993.jpg', 'Farley Mowat smiling, with a white beard, in 1993', 'Belleville Intelligencer, CC0'),
+ 'Ernest Thompson Seton': ph('seton', 'Ernest Thompson Seton, head-and-shoulders portrait, facing slightly left LCCN91784656 (cropped).jpg', 'Ernest Thompson Seton, a young man with dark curly hair and a moustache', 'Library of Congress, public domain'),
+ 'Alexander Graham Bell': ph('bell', 'Alexander Graham Bell 1895 NPG 77 363.jpg', 'Alexander Graham Bell with a full beard, in a portrait from 1895', 'National Portrait Gallery, Smithsonian, CC0'),
+ 'Reginald Fessenden': ph('fessenden', 'Fessenden.JPG', 'Reginald Fessenden in round glasses, with a beard', 'Unknown photographer, public domain'),
+ 'Thomas': ph('willson', 'Thomas Leopold Willson.jpg', 'Thomas Willson in a dark suit, in a portrait from about 1900', 'Unknown photographer, public domain'),
 }
-LOOK = {'Grace Hopper': ('f','elder'), 'Rachel Carson': ('f','adult'), 'Benjamin Franklin': ('m','elder'), 'Luke Howard': ('m','adult'), 'Ahmes': ('m','adult'),
+LOOK = { 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
+ 'Grace Hopper': ('f','elder'), 'Rachel Carson': ('f','adult'), 'Benjamin Franklin': ('m','elder'), 'Luke Howard': ('m','adult'), 'Ahmes': ('m','adult'),
  'Simon Stevin': ('m','adult'), 'Fibonacci': ('m','adult'), 'Katherine Johnson': ('f','adult'), 'Florence Nightingale': ('f','adult'), 'Blaise Pascal': ('m','adult'),
  'Pauline Johnson': ('f','adult'), 'L. M. Montgomery': ('f','adult'), 'Noah Webster': ('m','elder'), 'Frederick Douglass': ('m','adult')}
 WHY = {
@@ -41,6 +48,12 @@ WHY = {
  'L. M. Montgomery': "Lucy Maud Montgomery grew up in Prince Edward Island. Her first novel, Anne of Green Gables, came out in 1908 after several publishers turned it down. It is one of the most famous Canadian books ever. She is a great example of how to build a character readers love.",
  'Noah Webster': "Noah Webster was a teacher who published a dictionary of the American language in 1828. It had about 70,000 words. He also changed some spellings, like color and center. Canadians use a mix of British and American spelling, and that is why a dictionary is handy.",
  'Frederick Douglass': "Frederick Douglass was born enslaved in Maryland and escaped to freedom in 1838. He became one of the most powerful speakers and writers of his time. He used true stories, facts and strong arguments to persuade people to end slavery.",
+ 'Elsie MacGill': 'Elsie MacGill was the first woman in Canada to earn an electrical engineering degree (1927). In World War II she was chief aeronautical engineer at a factory in Fort William, Ontario, that built Hawker Hurricane fighter planes, and people called her the Queen of the Hurricanes. Her work is a great example of the design cycle: plan, build, test and improve.',
+ 'Farley Mowat': 'Farley Mowat was a Canadian author who wrote about the North and its wildlife. In 1947 he worked for the Canadian Wildlife Service studying wolves, and he wrote about it in Never Cry Wolf. His books are told as stories, so scientists check some of the details. His work helped many people think of wolves as part of a food web, not just as villains.',
+ 'Ernest Thompson Seton': 'Ernest Thompson Seton was a naturalist, artist and writer who grew up in Ontario and lived for years in Manitoba. His 1898 book Wild Animals I Have Known told true-to-life animal stories and made many readers care about wildlife. He believed in learning by watching animals closely, and he helped start the Boy Scouts of America.',
+ 'Alexander Graham Bell': 'Alexander Graham Bell was born in Scotland and moved to Brantford, Ontario, with his family in 1870. He taught deaf students, and in 1876 he received a patent for the telephone. The telephone uses electric current that changes with the sound of a voice, so it needs a complete circuit. Bell spent many summers at Baddeck, Nova Scotia.',
+ 'Reginald Fessenden': 'Reginald Fessenden was born in Quebec in 1866. On December 23, 1900, he sent a human voice by radio waves over about a mile, a first in history. Radio waves carry energy through the air with no wire. Radio changes electrical energy into waves and back again, so it is a great example of energy changing form.',
+ 'Thomas': 'Thomas Willson was a Canadian inventor. In 1892 he discovered how to make calcium carbide in an electric furnace. Carbide plus water makes acetylene gas, which gave bright light and later fuelled welding torches. His plants used electricity made from waterfalls, a renewable energy source.',
 }
 def key(name, table): return next((k for k in table if name.startswith(k)), None)
 added = 0

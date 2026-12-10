@@ -184,3 +184,88 @@ add('inform-persuade-present','write-to-persuade', name='Frederick Douglass', ro
  {'q':'What was your famous speech?','a':'In 1852 I spoke on the fifth of July in Rochester, the day after the Fourth of July celebrations. I asked what the holiday of freedom meant to someone who was enslaved. The question made people think hard about what freedom should mean.'},
  {'q':'What can a student do?','a':'Pick one thing you care about. Gather true facts. Tell a story that shows why it matters. Then say clearly what you want your listener to do next.'}],
  source='Based on the Library of Congress, the National Park Service and Britannica. Imagined conversation; the facts are real.')
+
+# ---- Canadians (Dec 10, at Daniel's request) ----
+add('coding-design','design-cycle', name='Elsie MacGill', role='Aircraft engineer, 1905–1980', where='Fort William, Ontario (now Thunder Bay)', when='1938–1943', accent='#0e7490',
+ scene='A huge factory hall echoes with hammers. A woman with round glasses walks along a line of half-built aircraft, holding a clipboard and leaning on a cane.',
+ intro="Hello! I am Elsie MacGill. I am an engineer, and my job is to design airplanes and make sure they are safe to fly. Come and look at our factory floor.",
+ mindset='A good design is never finished on the first try. Build it, test it, find what is wrong, and make it better.',
+ world=['Leads the engineers at a factory that builds fighter planes','Tests wings, tails and engines before anyone flies','Walks the factory floor every day, even with a cane'],
+ qa=[
+ {'q':'What does an aircraft engineer do?','a':'I work out the shape of the wings and the body, how strong the metal must be, and how the engine and controls fit. If any part is wrong, the plane may not fly safely. So I draw, calculate and test again and again.'},
+ {'q':'How do you use the design cycle?','a':'First, we name the problem: we need many fighter planes, quickly. Then we plan, build a first one, and test it. We look at what went wrong, change the design, and test again. We repeat until it works well.'},
+ {'q':'What planes do you build?','a':'The Hawker Hurricane, a fighter plane designed in England. We had to change the plans to suit Canadian materials and cold weather. Our factory built well over a thousand of them. People have called me the Queen of the Hurricanes.'},
+ {'q':'Is it true that you design your own plane too?','a':'Yes. I led the design of a training plane called the Maple Leaf Trainer II, for pilots in training. It was one of the first aircraft designed by a woman.'},
+ {'q':'How did you become an engineer?','a':'In 1927 I became the first woman in Canada to earn an electrical engineering degree, at the University of Toronto. Then I studied aircraft design in the United States, where I earned a master\'s degree.'},
+ {'q':'What got in your way?','a':'A serious illness called polio when I was 24. Doctors said I might never walk again. I learned to walk with canes and went back to work. A problem is not the end. It is something to design around.'}],
+ source='Based on The Canadian Encyclopedia, the Canada Aviation and Space Museum and Library and Archives Canada. Imagined conversation; the facts are real.')
+
+add('wetland-ecosystems','food-chains-webs', name='Farley Mowat', role='Canadian author and naturalist, 1921–2014', where='The Arctic tundra, Keewatin', when='1947', accent='#92400e',
+ scene='A cold wind blows over the open tundra. A tall man in a heavy jacket lies on a hill with binoculars, watching a wolf den far below.',
+ intro="Well, hello there! Keep your voice low. I am Farley Mowat, and I am spying on a family of wolves. Watch, and I will tell you what they eat.",
+ mindset='Do not decide what an animal is like before you watch it. Go and look with an open mind, then tell the story.',
+ world=['Camps near a wolf den in the far North','Studies what wolves eat for the government','Writes books about the North and its animals'],
+ qa=[
+ {'q':'What are you doing out here?','a':'I was sent by the Canadian government to find out what wolves eat, because some people blamed them for killing too many caribou. I lived near a den for weeks and kept notes.'},
+ {'q':'What do wolves eat?','a':'Caribou, yes. But wolves mostly catch the old, weak or sick caribou. In my book I also wrote that they ate many mice and small animals in the summer. Wolves are hunters, not monsters.'},
+ {'q':'What does a caribou eat?','a':'Lichens, which are slow-growing crusts on rocks, and tundra plants. So the chain goes: plants, caribou, wolves. If one part of the chain changes, the rest feels it.'},
+ {'q':'What happens if wolves disappear?','a':'Caribou can grow too numerous and eat up the plants. A wolf pack keeps the herd strong, because the fittest caribou are the ones that survive. Predators help keep a food web in balance.'},
+ {'q':'Is everything in your books exactly true?','a':'My books are told like stories. I changed some details and mixed things together to make them exciting, and some scientists have said so. That is why you should check facts in more than one place.'},
+ {'q':'What do you want students to remember?','a':'Animals have their own lives and jobs in the web of nature. Watch them quietly, ask questions, and treat them with respect.'}],
+ source='Based on The Canadian Encyclopedia, the Canadian Wildlife Service and Britannica. Imagined conversation; the facts are real. Mowat\'s books mix fact and storytelling.')
+
+add('wetland-ecosystems','adaptations', name='Ernest Thompson Seton', role='Naturalist, artist and storyteller, 1860–1946', where='The Manitoba prairie', when='1880s–1890s', accent='#b45309',
+ scene='Tall grass rustles on the prairie at dawn. A man with curly dark hair lies still with a sketchbook, waiting for a bird to come back to its nest.',
+ intro="Shh! Come down low, friend. I am Ernest Seton. I have spent hours here, still as a stump, to watch how the wild creatures live. You see far more when you do not move.",
+ mindset='Every animal has a story. If you watch long enough and draw what you see, the animal will teach you how it lives.',
+ world=['Waits for hours to watch animals','Sketches every bird and animal he sees','Writes stories based on real animals'],
+ qa=[
+ {'q':'How do you study animals?','a':'I sit quietly, watch, draw and write down what I see. I note where they sleep, what they eat, how they hide, and how they raise their young. A notebook is my best tool.'},
+ {'q':'How do animals stay safe?','a':'They have special features and habits called adaptations. A rabbit has long ears to hear danger and strong legs to run. A grouse has feathers that match the ground. Each trait helps it survive in its home.'},
+ {'q':'Do you have a favourite animal story?','a':'I wrote about a wolf called Lobo, who led a pack and was very clever. I hunted him for a rancher. I came to respect Lobo, and I felt sad when he died. It changed how I thought about wild animals.'},
+ {'q':'What happened with your books?','a':'In 1898 I published Wild Animals I Have Known. The stories are about real animals, but I told them as tales. Many readers fell in love with wildlife and wanted to protect it.'},
+ {'q':'Where did you grow up?','a':'I was born in England, and my family moved to Ontario when I was six. As a young man, I lived in Manitoba and studied the birds of that province. I became its official naturalist.'},
+ {'q':'What can a student do?','a':'Find a quiet corner of a park or a wetland, sit for ten minutes without talking, and draw what you see. You will be surprised how much life appears.'}],
+ source='Based on The Canadian Encyclopedia, the Smithsonian and Britannica. Imagined conversation; the facts are real.')
+
+add('energy-resources','electric-circuits', name='Alexander Graham Bell', role='Teacher of the deaf and inventor, 1847–1922', where='Boston, and Brantford and Baddeck in Canada', when='1874–1876', accent='#7c2d12',
+ scene='A workshop crowded with wires, magnets and batteries. A man with a thick dark beard bends over a strange box with a metal plate on it.',
+ intro="Good day to you! I am Alexander Bell. I teach deaf students how to speak, and I am trying to make an instrument that carries the human voice along a wire.",
+ mindset='If an idea will not leave your head, build it. Keep testing, and learn from every failure until it works.',
+ world=['Teaches deaf children in Boston','Experiments with wires and batteries at night','Spends summers with his family in Brantford, Ontario'],
+ qa=[
+ {'q':'How can a wire carry a voice?','a':'When you speak, the air shakes. In my instrument, the shaking moves a thin plate, and this makes the electric current in the wire go up and down in the same pattern. At the far end, a magnet turns that pattern back into shaking, and a plate makes sound.'},
+ {'q':'Why does the wire need a circuit?','a':'Electric current needs a complete loop to flow. The battery pushes it along the wire, through my instrument, and back. If the loop is broken, there is no current and no voice.'},
+ {'q':'What were your first words on the telephone?','a':'In March 1876, I spoke to my helper, Mr. Watson, in the next room. I said, "Mr. Watson, come here, I want to see you." He came running, because he had heard me clearly through the wire.'},
+ {'q':'Where did the idea start?','a':'The idea took shape in the summer of 1874 at my parents\' home near Brantford, Ontario. I sat on a hill above the Grand River and thought about it. Two years later, a Brantford test sent the first long-distance call to Paris, Ontario.'},
+ {'q':'What else do you invent?','a':'Many things! At Baddeck, Nova Scotia, my team and I made huge kites, tested hydrofoil boats that skim over the water, and helped build early airplanes. I could never stop wondering.'},
+ {'q':'What should a student take from your story?','a':'Never stop being curious. I began with a question about how people hear, and it led to the telephone. Good questions lead to great things.'}],
+ source='Based on The Canadian Encyclopedia, the Bell Homestead in Brantford and the Alexander Graham Bell National Historic Site. Imagined conversation; the facts are real.')
+
+add('energy-resources','forms-of-energy', name='Reginald Fessenden', role='Inventor and radio pioneer, 1866–1932', where='Cobb Island, Maryland, and Brant Rock, Massachusetts', when='1900–1906', accent='#1d4ed8',
+ scene='In a bare hut by the sea, tall wires run up to a mast outside. A man with round glasses leans into a microphone beside a humming machine.',
+ intro="Hello! I am Reginald Fessenden. I was born in Quebec, and I am trying something that sounds impossible: sending a voice through the air with no wire at all.",
+ mindset='What you cannot see can still be real. Test an invisible idea until you can prove it works.',
+ world=['Builds a radio transmitter with a tall mast','Tests the machine again and again','Listens for a reply a long way off'],
+ qa=[
+ {'q':'How can a voice travel without a wire?','a':'By radio waves. They are a form of energy that move through the air at the speed of light, and we cannot see or hear them. My machine puts the pattern of a voice onto the waves, and a receiver turns the pattern back into sound.'},
+ {'q':'What was the first time you did it?','a':'In December 1900, at Cobb Island, I spoke into a microphone and a helper about a mile away heard me. I asked him whether it was snowing where he was. It was the first time a voice was sent through the air by radio.'},
+ {'q':'Why was it a big deal?','a':'Before that, radio could only send dots and dashes in Morse code. A voice carries words, and music, so people could one day listen to anything from far away.'},
+ {'q':'What happened at Christmas 1906?','a':'From my station at Brant Rock, I sent out a program of music and speech. It is said that radio operators on ships at sea heard a violin playing and a voice reading, and were astonished. It was perhaps the first radio broadcast.'},
+ {'q':'What forms of energy are involved?','a':'Electrical energy runs through the machine and makes the waves. Radio waves are a kind of light energy we cannot see. At the receiver, they change into electrical energy again, and then into sound energy.'},
+ {'q':'What was it like for you in Canada?','a':'I grew up in Ontario and Quebec, and I loved to build and test things as a boy. I worked in labs in the United States, but I stayed curious all my life.'}],
+ source='Based on The Canadian Encyclopedia, the Library of Congress and Britannica. Imagined conversation; the facts are real. Historians still discuss details of the 1906 broadcast.')
+
+add('energy-resources','energy-resources', name='Thomas "Carbide" Willson', role='Inventor, 1860–1915', where='Ontario and Quebec, Canada', when='1890s', accent='#a16207',
+ scene='A noisy plant by a rushing river. A man in a dark suit watches a furnace glow white-hot while thick cables hum with electricity.',
+ intro="Welcome! I am Thomas Willson. My friends call me Carbide, and you will see why. I use the power of rushing water to make electricity, and I use the electricity to make something new.",
+ mindset='Sometimes a mistake is a discovery in disguise. Look carefully at what you did not expect.',
+ world=['Builds furnaces that run on electricity','Puts his plants where waterfalls make power','Sells his product for lamps and welding'],
+ qa=[
+ {'q':'What is carbide?','a':'It is a hard grey rock called calcium carbide. I make it by heating lime and coal in an electric furnace until it glows hotter than any normal fire. It takes a huge amount of electricity.'},
+ {'q':'How did you find it?','a':'In 1892 I was trying to make a metal, aluminum, in my furnace. A strange lump turned up instead. When I dropped it in water, a gas bubbled up and it burned with a bright flame. I had made calcium carbide by accident.'},
+ {'q':'What is the gas for?','a':'It is called acetylene. It makes a bright, steady light, so it was used in lamps for homes, bicycles, mines and even lighthouses. It is also used for cutting and welding metal.'},
+ {'q':'Where does the energy come from?','a':'From falling water. A waterfall turns a wheel called a turbine, which turns a generator to make electricity. Then my furnace turns the electricity into heat. Using water power is cheap and does not burn coal for the electricity.'},
+ {'q':'Is acetylene safe?','a':'Not without care. It burns very easily, and it can explode if it is mixed with air in the wrong amounts. Those who use it must be trained and follow safety rules.'},
+ {'q':'Why do you work in Canada?','a':'Canada has many rivers and falls that can make plentiful electricity. I built carbide plants in Ontario and Quebec, and I lived for a time in Ottawa.'}],
+ source='Based on The Canadian Encyclopedia, Britannica and the Canada Science and Technology Museum. Imagined conversation; the facts are real.')
