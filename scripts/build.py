@@ -145,7 +145,7 @@ def footer(frm, active):
         for s in SITE['subjects'] if s['units']]
     nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div class="footer-people"><h3>For students</h3><ul><li><a href="{L("start-here.html")}">Start here</a></li><li><a href="{L("math/glossary.html")}">Math glossary</a></li><li><a href="{L("science/glossary.html")}">Science glossary</a></li></ul>'
+            f'<div class="footer-people"><h3>For students</h3><ul><li><a href="{L("start-here.html")}">How to use this site</a></li><li><a href="{L("math/glossary.html")}">Math glossary</a></li><li><a href="{L("science/glossary.html")}">Science glossary</a></li></ul>'
             f'<h3>For grown-ups</h3><ul><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li></ul></div></div>'
             f'<div class="footer-base"><span class="footer-copy">© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
             f'<nav class="footer-links" aria-label="About and help"><a href="{L("about.html")}">About me</a><a href="{L("privacy.html")}">Privacy &amp; accessibility</a>'
