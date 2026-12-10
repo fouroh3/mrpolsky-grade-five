@@ -2187,3 +2187,12 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .polsky-display-ad{height:90px}
 @media(max-width:760px){.polsky-display-ad{height:100px}}
 .advertising-side .polsky-display-ad{height:100px}
+/* Research it: closed = small pill, open = full card */
+.research-bar:not([open]){width:fit-content;max-width:100%;margin:10px 0 6px;border-radius:999px;background:transparent;border-color:var(--g5-line,#dbe4f0)}
+.research-bar:not([open])>summary{min-height:38px;padding:.2rem .9rem .2rem .45rem;gap:.55rem}
+.research-bar:not([open]) .rs-icon{width:26px;height:26px;font-size:.8rem}
+.research-bar:not([open]) .rs-title{flex-direction:row;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.research-bar:not([open]) .rs-title b{font-size:.92rem}.research-bar:not([open]) .rs-title small{font-size:.8rem}
+.research-bar:not([open]) .rs-chev{margin-left:.3rem;width:8px;height:8px;margin-right:2px}
+.research-bar:not([open]):hover{border-color:var(--unit-accent,#2563c5);background:color-mix(in srgb,var(--unit-accent,#2563c5) 6%,#fff)}
+@media(max-width:620px){.research-bar:not([open]) .rs-title small{display:none}}
