@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras
 import backbone
+import research
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -146,7 +147,7 @@ def footer(frm, active):
     quick = (f'<div class="search-quick"><p class="muted">Or jump straight in:</p><div class="search-quick-grid">{sitemap_cols(frm)}</div>'
              f'<p class="search-quick-links"><a href="{L("start-here.html")}">Start here (students)</a><a href="{L("grown-ups.html")}">Parents and teachers</a></p></div>')
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li>'
+            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li>'
             f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
             f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
@@ -282,7 +283,7 @@ def hub_actions(frm, unit):
     L = lambda p: link(frm, p)
     first = unit['lessons'][0]
     return (f'<div class="hero-actions"><a class="primary hero-start" href="{L(first["path"])}">Start with lesson 1 <span aria-hidden="true">→</span></a>'
-            f'<a class="hero-ghost" href="#helping">Helping at home or in class?</a></div>')
+            f'<a class="hero-ghost" href="#helping">Helping at home or in class?</a>' + ('<a class="hero-ghost" href="#research">🔎 Research it</a>' if research.load(unit['id']) else '') + '</div>')
 
 def lesson_steps(frm, unit, i, title_key='title'):
     """Where am I? A row of numbered dots, one per lesson, with the current one marked. Sits above the previous/next buttons."""
@@ -523,6 +524,7 @@ def build_region_lesson(unit, i, l):
                                        f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'),
         ('write', 'write', region_write(unit, l)),
         ('challenge', 'challenge', extras.challenge(l)), ('ad_break', '', ad(frm, 'reading-break')),
+        ('research', '', research.bar(sys.modules[__name__], frm, unit['id'], l['slug'])),
         ('activities', 'activities', activities_section(frm, l['activities'])),
         ('grownups', '', extras.grownups(l)),
     ]
@@ -578,7 +580,7 @@ def build_regions_hub(unit):
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
-            f'{ad(frm, "reading-break")}{activities_section(frm, unit["activities"])}'
+            f'{ad(frm, "reading-break")}{research.bar(sys.modules[__name__], frm, unit["id"])}{activities_section(frm, unit["activities"])}'
             f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For parents and teachers</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
             f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>'
             f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
@@ -802,6 +804,7 @@ def build_grownups():
             '<li><strong>Short and often.</strong> One lesson, ten to twenty minutes, is plenty.</li></ul></section>'
             '<section class="topic-section tips-card" id="teachers"><div class="section-kicker">Teachers</div><h2>Using it in class</h2><ul>'
             '<li><strong>Project a lesson.</strong> Learn It, a video and an Explore interactive make a ready-to-go mini-lesson.</li>'
+            f'<li><strong>Build a research project.</strong> Big questions, trusted sources, a notes organizer and a rubric are ready on the <a href="{L("research/index.html")}">research tools page</a>.</li>'
             '<li><strong>Use the Mixed review.</strong> Every unit ends with questions that mix all its lessons: a handy exit ticket.</li>'
             '<li><strong>Assign Practice.</strong> Students get instant feedback, and progress stays on their own device.</li>'
             '<li><strong>Word walls.</strong> Each unit has a word wall with audio for vocabulary routines.</li>'
@@ -928,6 +931,7 @@ def main():
         build_region_lesson(reg, i, l)
     import unit_pages
     unit_pages.build(sys.modules[__name__])
+    research.build(sys.modules[__name__])
     build_404()
     import hosting
     text, written, skipped = hosting.htaccess(ROOT, HOST, [p['path'] for p in PAGES if p['publish']])
