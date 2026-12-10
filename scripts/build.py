@@ -744,7 +744,7 @@ def build_home():
             f'<section class="hp-sec"><h2>Popular units</h2><div class="hp-units">{punits}</div></section>'
             f'<div class="hp-two"><section class="hp-sec"><h2>Try a lab</h2><ul class="hp-list">{plabs}</ul></section>'
             f'<section class="hp-sec"><h2>True stories</h2><ul class="hp-list">{pstories}</ul></section></div>'
-            f'<nav class="hp-who" aria-label="Pages for students, parents and teachers"><span>I am a…</span><a href="{L("start-here.html")}">Student</a><a href="{L("grown-ups.html#parents")}">Parent</a><a href="{L("grown-ups.html#teachers")}">Teacher</a></nav>'
+            f'<nav class="hp-who" aria-label="Pages for students, parents and teachers"><span>I am a…</span><a href="{L("start-here.html")}">Student</a><a href="{L("grown-ups.html#parents")}">Parent</a><a href="{L("research/index.html")}">Teacher</a></nav>'
             f'<script type="application/json" id="home-data">{data}</script></div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',))
 
