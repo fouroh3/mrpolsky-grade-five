@@ -879,18 +879,20 @@ def build_glossary(subject, name, eyebrow, placeholder, extra_note=''):
     pdf_sec = (f'<section class="topic-section"><div class="section-kicker">Want even more words?</div><h2>Mr. Polsky\u2019s Math Dictionary (PDF)</h2>'
                f'<p>The original printable dictionary has pictures and extra words. Open the part you need.</p><ul class="gloss-pdfs">{pdfs}</ul></section>') if pdfs else ''
     other = 'science' if subject == 'math' else 'math'
-    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L(subject + ".html")}">{e(SUBJ_NAME[subject])}</a><span>›</span><span aria-current="page">{e(name)}</span></nav>'
+    art = hero_art(frm, [u['id'] for u in UNITS.values() if u.get('subject') == subject])
+    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L(subject + ".html")}">{e(SUBJ_NAME[subject])}</a><span>›</span><span aria-current="page">{e(name)}</span></nav>'
             f'<p class="eyebrow">{e(eyebrow)}</p><h1>{e(name)}</h1><p>{len(terms)} words explained in plain language. Type a word to find it, pick a unit, or tap a letter. {e(extra_note)}</p>'
-            f'<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="{e(placeholder)}" autocomplete="off"></label>'
-            f'<div class="gloss-chips" role="group" aria-label="Show words from">{chips}</div>'
-            f'<p class="gloss-jump" aria-label="Jump to a letter">{jump}</p></header>'
+            f'<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="{e(placeholder)}" autocomplete="off"></label></div>{art}</header>'
+            f'<div class="gloss-finder"><label class="gloss-select"><span>Show words from</span><select id="gloss-unit"><option value="">All words</option>{"".join(f'<option value="{e(u)}">{e(u)}</option>' for u in units)}</select></label><div class="gloss-chips" role="group" aria-label="Show words from">{chips}</div>'
+            f'<p class="gloss-jump" aria-label="Jump to a letter">{jump}</p></div>'
             f'<p id="gloss-none" class="muted" hidden>No match yet. Try a shorter word or choose “All words”.</p>'
             f'<div id="gloss-list">{groups}</div>{pdf_sec}<p class="gloss-other"><a href="{L(other + "/glossary.html")}">Looking for {e(SUBJ_NAME[other].lower())} words? Open the {e(SUBJ_NAME[other])} Glossary →</a></p></div>'
-            '<script>(function(){var q=document.getElementById("gloss-q"),n=document.getElementById("gloss-none"),u="";if(!q)return;'
+            '<script>(function(){var q=document.getElementById("gloss-q"),n=document.getElementById("gloss-none"),sel=document.getElementById("gloss-unit"),u="";if(!q)return;'
             'function run(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll(".gloss-group").forEach(function(g){var s=0;'
             'g.querySelectorAll(".gloss-card").forEach(function(c){var m=(!v||c.dataset.term.indexOf(v)>-1)&&(!u||c.dataset.unit===u);c.hidden=!m;if(m)s++});g.hidden=!s;if(s)any=true});n.hidden=any}'
             'q.addEventListener("input",run);document.querySelectorAll(".gloss-chip").forEach(function(b){b.addEventListener("click",function(){u=b.dataset.unit;'
-            'document.querySelectorAll(".gloss-chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()})})})();</script>')
+            'document.querySelectorAll(".gloss-chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});sel.value=u;run()})});'
+            'sel.addEventListener("change",function(){u=sel.value;document.querySelectorAll(".gloss-chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.unit===u?"true":"false")});run()})})();</script>')
     page(frm, name, f'Grade 5 {SUBJ_NAME[subject].lower()} words in plain language, grouped by unit. Search any word.', body, active=subject, crumbs=[(SUBJ_NAME[subject], subject + '.html'), (name, frm)], publish=True)
 
 SUBJ_NAME = {'math': 'Math', 'science': 'Science'}

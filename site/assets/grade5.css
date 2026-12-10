@@ -2418,3 +2418,27 @@ nav.hp-who a:nth-child(n){margin:0}
 .gloss-chip{color:#102345!important;background:#fff!important}
 .gloss-chip[aria-pressed=true]{background:#1464ed!important;border-color:#1464ed!important;color:#fff!important}
 .gloss-jump{margin-top:16px!important}
+.glossary-page .subject-hero{margin-bottom:1rem}
+.gloss-finder{display:grid;gap:.8rem;padding:1rem 1.2rem;border:1px solid var(--g5-line);border-radius:18px;background:var(--g5-card);margin:0 0 1rem}
+.gloss-finder .gloss-chips{margin:0;gap:8px}
+.gloss-finder .gloss-chip{background:var(--g5-soft)!important;color:var(--g5-ink)!important;border:1.5px solid var(--g5-line);font-size:.85rem;padding:9px 13px;min-height:38px}
+.gloss-finder .gloss-chip[aria-pressed=true]{background:#1464ed!important;border-color:#1464ed!important;color:#fff!important}
+.gloss-finder .gloss-jump{margin:0!important;padding-top:.8rem;border-top:1px solid var(--g5-line);gap:5px}
+.gloss-finder .gloss-jump a{background:var(--g5-soft);color:var(--g5-ink);border:1px solid var(--g5-line);min-width:34px;height:34px;font-weight:700;text-decoration:none}
+.gloss-finder .gloss-jump a:hover{background:#1464ed;color:#fff;border-color:#1464ed}
+.gloss-group{margin:18px 0}.gloss-group h2{font-size:26px}
+.gloss-card dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
+.gloss-card dd{display:flex;flex-direction:column}.gloss-card dd>.gloss-unit{margin:.2rem 0 .3rem}
+.gloss-card .gloss-more{margin-top:auto;padding-top:.3rem}
+.gloss-select{display:none}
+@media(max-width:760px){
+ .gloss-finder .gloss-chips{display:none}
+ .gloss-select{display:grid;gap:.3rem;font-weight:700;font-size:.85rem}
+ .gloss-select select{font:600 1rem/1.2 inherit;padding:.75rem .9rem;border-radius:12px;border:1.5px solid var(--g5-line);background:var(--g5-soft);color:var(--g5-ink);min-height:46px}
+ .gloss-finder{padding:.8rem .9rem;gap:.6rem}
+ .gloss-finder .gloss-jump{padding-top:.6rem;gap:4px;display:grid;grid-template-columns:repeat(9,1fr)}
+ .gloss-finder .gloss-jump a{min-width:0;width:100%;height:34px;border-radius:8px}
+ .glossary-page .subject-hero{padding:1.2rem 1.1rem}
+ .glossary-page .subject-hero h1{font-size:2rem}
+ .gloss-group dl{grid-template-columns:1fr}
+}
