@@ -269,3 +269,17 @@ add('energy-resources','energy-resources', name='Thomas "Carbide" Willson', role
  {'q':'Is acetylene safe?','a':'Not without care. It burns very easily, and it can explode if it is mixed with air in the wrong amounts. Those who use it must be trained and follow safety rules.'},
  {'q':'Why do you work in Canada?','a':'Canada has many rivers and falls that can make plentiful electricity. I built carbide plants in Ontario and Quebec, and I lived for a time in Ottawa.'}],
  source='Based on The Canadian Encyclopedia, Britannica and the Canada Science and Technology Museum. Imagined conversation; the facts are real.')
+
+add('coding-design','debugging', name='Beatrice Worsley', role='Computer scientist, 1921–1972', where='University of Toronto', when='1952', accent='#7c3aed',
+ scene='A huge room hums with rows of glass tubes and blinking lights. A young woman in round glasses types numbers onto a long strip of paper.',
+ intro="Hello! I am Beatrice Worsley. This giant machine is the first electronic computer in Canada. We call it FERUT, and my job is to teach it what to do.",
+ mindset='A program is a set of exact steps. When something goes wrong, do not blame the machine. Check your steps, one at a time.',
+ world=['Programs Canada\'s first electronic computer','Punches instructions onto paper tape','Checks each step for mistakes'],
+ qa=[
+ {'q':'What is FERUT?','a':'A big computer built in England and brought to the University of Toronto in 1952. The name comes from Ferranti, the company that made it, and Toronto. It fills a whole room, and it is far slower than a phone, yet it did amazing things for its day.'},
+ {'q':'How do you tell it what to do?','a':'With a program: a list of very exact steps in numbers. A computer does only what the steps say. If one number is wrong, the answer will be wrong too, and it does not know any better.'},
+ {'q':'What do you do when a program fails?','a':'I debug it. I go through each step as if I were the computer, and I write down what happens. When the answer first goes wrong, I have found the bug. Then I fix that step and try again.'},
+ {'q':'What did you invent?','a':'A language called Transcode, so that people could write programs in a simpler way and not in long strings of numbers. My team made it for FERUT, which made the computer easier for scientists to use.'},
+ {'q':'How did you get into computers?','a':'In 1942 I had a summer job at an insurance company, working with the machines that sorted and counted cards. I loved it. I studied maths and physics, served in the Navy during the war, and then went on to study at MIT and Cambridge.'},
+ {'q':'What do you want students to remember?','a':'A computer is a tool made by people, and people can learn to use it. Start by thinking clearly about steps. Mistakes are normal, and finding them is part of the fun.'}],
+ source='Based on the Museum of Toronto, The Canadian Encyclopedia and the University of Toronto. Imagined conversation; the facts are real.')

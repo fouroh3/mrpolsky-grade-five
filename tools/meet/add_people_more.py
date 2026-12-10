@@ -22,6 +22,7 @@ PH = {
  'L. M. Montgomery': ph('montgomery', 'LMM signed photo.jpg', 'L. M. Montgomery in a hat and glasses, in a signed photo', 'Unknown photographer, public domain'),
  'Noah Webster': ph('webster', 'James Herring - Noah Webster - NPG.67.31 - National Portrait Gallery.jpg', 'Noah Webster seated at his desk, in a painting from about 1833', 'James Herring, National Portrait Gallery, public domain'),
  'Frederick Douglass': ph('douglass', 'Frederick Douglass (circa 1879) (cropped).jpg', 'Frederick Douglass, in a photograph from about 1879', 'George Kendall Warren, public domain'),
+ 'Beatrice Worsley': {'src': 'assets/units/la/meet/sq/worsley.jpg', 'alt': 'An illustration of Beatrice Worsley in round glasses, in purple and pink', 'credit': 'Illustration by Mia Yaguchi-Chow for the Museum of Toronto, The 52', 'href': 'https://museumoftoronto.com/digital-content/the-52_beatrice-worsley/'},
  'Elsie MacGill': ph('macgill', 'Elsie macgill.jpg', 'Elsie MacGill with round glasses, in a portrait from the 1940s', 'Elsie Gregory MacGill, Library and Archives Canada, public domain'),
  'Farley Mowat': ph('mowat', 'Farley Mowat 1993.jpg', 'Farley Mowat smiling, with a white beard, in 1993', 'Belleville Intelligencer, CC0'),
  'Ernest Thompson Seton': ph('seton', 'Ernest Thompson Seton, head-and-shoulders portrait, facing slightly left LCCN91784656 (cropped).jpg', 'Ernest Thompson Seton, a young man with dark curly hair and a moustache', 'Library of Congress, public domain'),
@@ -29,7 +30,7 @@ PH = {
  'Reginald Fessenden': ph('fessenden', 'Fessenden.JPG', 'Reginald Fessenden in round glasses, with a beard', 'Unknown photographer, public domain'),
  'Thomas': ph('willson', 'Thomas Leopold Willson.jpg', 'Thomas Willson in a dark suit, in a portrait from about 1900', 'Unknown photographer, public domain'),
 }
-LOOK = { 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
+LOOK = { 'Beatrice Worsley': ('f','adult'), 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
  'Grace Hopper': ('f','elder'), 'Rachel Carson': ('f','adult'), 'Benjamin Franklin': ('m','elder'), 'Luke Howard': ('m','adult'), 'Ahmes': ('m','adult'),
  'Simon Stevin': ('m','adult'), 'Fibonacci': ('m','adult'), 'Katherine Johnson': ('f','adult'), 'Florence Nightingale': ('f','adult'), 'Blaise Pascal': ('m','adult'),
  'Pauline Johnson': ('f','adult'), 'L. M. Montgomery': ('f','adult'), 'Noah Webster': ('m','elder'), 'Frederick Douglass': ('m','adult')}
@@ -54,6 +55,7 @@ WHY = {
  'Alexander Graham Bell': 'Alexander Graham Bell was born in Scotland and moved to Brantford, Ontario, with his family in 1870. He taught deaf students, and in 1876 he received a patent for the telephone. The telephone uses electric current that changes with the sound of a voice, so it needs a complete circuit. Bell spent many summers at Baddeck, Nova Scotia.',
  'Reginald Fessenden': 'Reginald Fessenden was born in Quebec in 1866. On December 23, 1900, he sent a human voice by radio waves over about a mile, a first in history. Radio waves carry energy through the air with no wire. Radio changes electrical energy into waves and back again, so it is a great example of energy changing form.',
  'Thomas': 'Thomas Willson was a Canadian inventor. In 1892 he discovered how to make calcium carbide in an electric furnace. Carbide plus water makes acetylene gas, which gave bright light and later fuelled welding torches. His plants used electricity made from waterfalls, a renewable energy source.',
+ 'Beatrice Worsley': "Beatrice Worsley is recognized as Canada's first female computer scientist. In 1952 she operated FERUT, the first electronic computer in Canada, at the University of Toronto. She helped teach people how to use it, and her team wrote a programming language called Transcode. In 2014 she received a Lifetime Achievement Award from the Canadian Association of Computer Science.",
 }
 def key(name, table): return next((k for k in table if name.startswith(k)), None)
 added = 0
