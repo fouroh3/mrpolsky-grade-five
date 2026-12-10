@@ -283,7 +283,7 @@ def hub_actions(frm, unit):
     L = lambda p: link(frm, p)
     first = unit['lessons'][0]
     return (f'<div class="hero-actions"><a class="primary hero-start" href="{L(first["path"])}">Start with lesson 1 <span aria-hidden="true">→</span></a>'
-            f'<a class="hero-ghost" href="#helping">Helping at home or in class?</a></div>')
+            f'<a class="hero-ghost" href="#helping">Helping at home or in class?</a>' + ('<a class="hero-ghost" href="#research">🔎 Research it</a>' if research.load(unit['id']) else '') + '</div>')
 
 def lesson_steps(frm, unit, i, title_key='title'):
     """Where am I? A row of numbered dots, one per lesson, with the current one marked. Sits above the previous/next buttons."""
@@ -574,13 +574,13 @@ def build_regions_hub(unit):
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{research.bar(sys.modules[__name__], frm, unit["id"])}{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
+            f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
-            f'{ad(frm, "reading-break")}{activities_section(frm, unit["activities"])}'
+            f'{ad(frm, "reading-break")}{research.bar(sys.modules[__name__], frm, unit["id"])}{activities_section(frm, unit["activities"])}'
             f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For parents and teachers</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
             f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>'
             f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'

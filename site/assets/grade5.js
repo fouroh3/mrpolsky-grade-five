@@ -810,3 +810,4 @@ $$('[data-mission-filter]').forEach(row => {
 
 /* Open the "Research it" bar when a link points at #research */
 (function(){function o(){if(location.hash==='#research'){var d=document.getElementById('research');if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}}o();addEventListener('hashchange',o)})();
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href="#research"]');if(!a)return;var d=document.getElementById('research');if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start',behavior:'smooth'})},0)}});
