@@ -283,3 +283,17 @@ add('coding-design','debugging', name='Beatrice Worsley', role='Computer scienti
  {'q':'How did you get into computers?','a':'In 1942 I had a summer job at an insurance company, working with the machines that sorted and counted cards. I loved it. I studied maths and physics, served in the Navy during the war, and then went on to study at MIT and Cambridge.'},
  {'q':'What do you want students to remember?','a':'A computer is a tool made by people, and people can learn to use it. Start by thinking clearly about steps. Mistakes are normal, and finding them is part of the fun.'}],
  source='Based on the Museum of Toronto, The Canadian Encyclopedia and the University of Toronto. Imagined conversation; the facts are real.')
+
+add('hatchet','meet-gary-paulsen', name='Gary Paulsen', role='Author of Hatchet, 1939–2021', where='A cabin and a dog yard in the wilderness', when='Later in his life', accent='#166534',
+ scene='Rain drips from the trees. A big man with a white beard and a ball cap stands beside a muddy road, hands in the pockets of his jacket.',
+ intro="Hello. I'm Gary Paulsen. I wrote Hatchet, and a pile of other books. I spent a lot of my life with sled dogs and in the woods, and that's where most of my stories came from.",
+ mindset='Reading saved me. If a book can pull a restless kid out of trouble, it can do anything.',
+ world=['Raises and trains sled dogs','Writes at a desk, by hand and on a computer','Spends as much time outside as he can'],
+ qa=[
+ {'q':'How did you start reading?','a':'I was a kid who had a hard time at home and spent a lot of time on the streets. One winter night I went into a library to get warm. A librarian gave me a library card and a book. I read it, and then I could not stop.'},
+ {'q':'Where did the idea for Hatchet come from?','a':'I love wild places, and I kept thinking about how a person could survive alone with very little. I wrote Hatchet in 1987. It is about a boy named Brian who crashes in the Canadian wilderness with nothing but a hatchet.'},
+ {'q':'Have you really lived in the wilderness?','a':'Yes. I trapped, hunted and camped, and I learned a lot by making mistakes. Writing about survival felt natural, because I wanted to tell what it is really like: hard, scary and sometimes wonderful.'},
+ {'q':'What is the Iditarod?','a':'A famous sled-dog race of about a thousand miles across Alaska. I ran it, and I wrote about the dogs and the trail in my books. The dogs taught me patience and respect.'},
+ {'q':'How many books have you written?','a':'Close to two hundred. Hatchet was a Newbery Honor book, an award for the best writing for young people. I also wrote the sequels about Brian, like Brian\'s Winter.'},
+ {'q':'What advice do you have for a student?','a':'Read all you can, and write about what you know and care about. And go outside. The woods will teach you to pay attention, and that is what writers do.'}],
+ source='Based on the New York Times obituary (Oct 2021), Britannica and Penguin Random House. Imagined conversation; the facts are real. The picture is an imagined likeness.')
