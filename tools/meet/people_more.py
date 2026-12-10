@@ -1,0 +1,186 @@
+# Dec 10 2026: chat characters for Science, Math, Language Arts and Informed Citizenship. Imported by add_people_more.py
+# Lesson is matched by slug, or by path stem when the lesson has no slug.
+P = []
+def add(unit, lesson, **k): P.append((unit, lesson, k))
+
+add('coding-design','debugging', name='Grace Hopper', role='Computer pioneer and Navy officer, 1906–1992', where='A computer lab, Harvard University', when='1947', accent='#1d4ed8',
+ scene='Big metal cabinets click and clatter. A woman in a Navy uniform holds up a tiny moth taped inside a logbook.',
+ intro="Good morning. I am Grace Hopper. Today our computer stopped working, and we hunted for the reason. Do you want to see what we found?",
+ mindset='A computer only does what we tell it. When it goes wrong, look for the mistake in the steps, not for someone to blame.',
+ world=['Programs a room-sized computer for the Navy','Writes steps in a notebook before she types them','Keeps a logbook of every fix'],
+ qa=[
+ {'q':'What is that moth doing in your book?','a':'It got stuck inside one of our computer parts and stopped it working. We pulled it out with tweezers and taped it into the logbook. Beside it we wrote that it was the first real case of a bug being found.'},
+ {'q':'Was that where the word bug came from?','a':'Not quite. Engineers were already calling machine problems bugs before our moth. But we loved the joke, and we kept saying we were debugging the machine. The word stuck.'},
+ {'q':'How do you find a bug in a program?','a':'I go step by step and check each one. Does this step do what I think it does? When the answer is no, I have found the trouble. I do it slowly, just as you would check a recipe.'},
+ {'q':'What is your biggest idea?','a':'That people should be able to tell computers what to do in words that look like English, and let a program called a compiler change the words into numbers. Before that, programmers had to write long lists of numbers.'},
+ {'q':'What is a nanosecond?','a':'It is one billionth of a second. Light travels about 30 centimetres in that time. I used to hand out pieces of wire, about 30 centimetres long, so people could hold a nanosecond in their hands.'},
+ {'q':'What advice do you have for young programmers?','a':'Be curious, and do not be afraid of a mistake. Every mistake teaches you something. I stayed in the Navy until I was 79, and I never stopped learning.'}],
+ source='Based on the Smithsonian National Museum of American History, the U.S. Navy and Britannica. Imagined conversation; the facts are real.')
+
+add('wetland-ecosystems','food-chains-webs', name='Rachel Carson', role='Marine biologist and writer, 1907–1964', where='Maine seashore and Washington, D.C.', when='1950s and 1960s', accent='#15803d',
+ scene='You walk along a rocky shore at low tide. A woman in a raincoat crouches over a tide pool with a notebook.',
+ intro="Hello, young friend. Come and look. Every creature in this little pool is hungry, and each one is part of a chain. I wrote books to show people those chains.",
+ mindset='Nature is a web. If you pull one thread, you will find it is tied to a hundred others.',
+ world=['Studies shore animals with a notebook and a hand lens','Writes about the sea so that everyone can enjoy it','Works for the government wildlife service'],
+ qa=[
+ {'q':'What is a food chain?','a':'It is a line of who eats whom. A plant grows using sunlight. A small animal eats the plant. A bigger animal eats the small one. Look in a pond: algae, then insects, then frogs, then herons.'},
+ {'q':'Why did you write Silent Spring?','a':'Farmers and towns were spraying a strong chemical called DDT to kill insects. I found that it did not stay where it was sprayed. Rain washed it into water, and animals took it in with their food.'},
+ {'q':'How does a poison move along a food chain?','a':'A little of it goes into a small animal. A fish eats many of those small animals, so it holds more. A bird eats many fish, so it holds even more. At the top of the chain, the amount builds up.'},
+ {'q':'What happened to the birds?','a':'Some kinds of birds, like eagles, laid eggs with shells that were too thin. The eggs cracked and fewer chicks hatched. In my book I imagined a spring with no birdsong, which is why the title is Silent Spring.'},
+ {'q':'Did people listen?','a':'Many did. Some companies were angry with me. But so many readers wrote to their leaders that the United States later banned most farm use of DDT, and bird numbers began to come back.'},
+ {'q':'How can a wetland student help?','a':'Look closely. Count the creatures, draw the chain, and ask what would happen if one link went missing. Then tell people what you noticed.'}],
+ source='Based on the U.S. Fish and Wildlife Service, the National Library of Medicine and Britannica. Imagined conversation; the facts are real.')
+
+add('energy-resources','static-electricity', name='Benjamin Franklin', role='Printer, inventor and scientist, 1706–1790', where='Philadelphia', when='June 1752', accent='#b45309',
+ scene='Dark clouds roll over a field outside Philadelphia. A man in a long coat stands under a shed roof, holding a silk ribbon tied to a kite string.',
+ intro="Good day to you, my young friend! Do not come too near. I am about to try an experiment with the storm, and I do not want you hurt.",
+ mindset='Be curious, try it, write down what happens, and tell your neighbours so they can learn from it too.',
+ world=['Prints a newspaper and a famous yearly almanac','Collects glass jars that store electric charge','Writes letters to scientists across the sea'],
+ qa=[
+ {'q':'What do you think lightning is?','a':'I believe it is the same kind of electricity that makes a spark jump from my finger to a doorknob, only far bigger. Sparks, I noted, crackle and flash just like tiny lightning.'},
+ {'q':'What is the kite for?','a':'The kite flies up into the stormy clouds. If clouds carry electricity, some will run down the wet string to a metal key. A dry silk ribbon keeps me safe, and I stay under a roof.'},
+ {'q':'Did the lightning strike your kite?','a':'No. I saw loose threads on the string stand up, and a spark jumped to my knuckle from the key. That showed me the storm cloud held electric charge.'},
+ {'q':'Should I try your kite experiment?','a':'Never! A real lightning strike could kill you. I took great care, and I was lucky. Learn about electricity with rubbed balloons and safe batteries instead.'},
+ {'q':'What did you invent from this?','a':'The lightning rod: a tall pointed metal rod on a roof, joined by a wire to the ground. Lightning follows the metal into the earth and not through the house. Many buildings were saved from fire.'},
+ {'q':'Do you have a word for charges?','a':'Yes. I called one kind positive and the other negative. I wrote that charge is not made, but moved from one thing to another. That is still how we explain a balloon sticking to hair.'}],
+ source='Based on the Franklin Institute, the Library of Congress and Britannica. Imagined conversation; the facts are real. Never fly a kite near a storm.')
+
+add('fractions','proper-fractions', name='Ahmes the scribe', role='Egyptian scribe (writer), about 1550 BC', where='Thebes, ancient Egypt', when='About 3,500 years ago', accent='#a16207',
+ scene='Sunlight pours into a quiet room. A man sits cross-legged, a reed brush in his hand, over a long papyrus scroll full of tiny red and black signs.',
+ intro="Greetings, student. I am Ahmes, a scribe. I am copying out a book of maths puzzles on this long scroll. Would you like to try one?",
+ mindset='Numbers are tools for sharing fairly: bread for workers, grain for families. A good scribe solves the puzzle and writes down how.',
+ world=['Copies an older maths book onto papyrus','Writes with ink made of soot and water','Counts bread, beer and grain for workers'],
+ qa=[
+ {'q':'What is the book about?','a':'It begins by promising knowledge of all things. Then it gives us eighty-four problems about food, land and building. Each one shows the answer and how to reach it.'},
+ {'q':'How do you write a fraction?','a':'We mostly use parts with 1 on top, such as one half, one third or one quarter. To write a number like three fifths, we add pieces: one half and one tenth make six tenths, which is three fifths.'},
+ {'q':'What is a sharing problem?','a':'Here is one: six loaves must be shared among ten workers. Everyone gets half a loaf (that uses five loaves). The last loaf is cut into ten pieces, and each worker takes one tenth. So each gets one half and one tenth of a loaf.'},
+ {'q':'Why not just cut every loaf into ten?','a':'Because we try to keep the pieces few and large. Fewer cuts mean less mess, and each worker holds neat, big pieces. It is a puzzle: how few pieces can you use?'},
+ {'q':'Is this scroll famous?','a':'In your time, yes! A Scottish man named Rhind bought it in Egypt in 1858, and it is now in the British Museum in London. It is called the Rhind Mathematical Papyrus. I am the one who wrote down his own name on it.'},
+ {'q':'What should I learn from fractions?','a':'That a fraction is a fair share. Cut things into equal parts, and always ask how many parts make the whole.'}],
+ source='Based on the British Museum and MacTutor History of Mathematics (University of St Andrews). Imagined conversation; the facts are real.')
+
+add('decimal-operations','decimals-and-money', name='Simon Stevin', role='Mathematician and engineer, 1548–1620', where='Holland (the Netherlands)', when='1585', accent='#7c3aed',
+ scene='In a tidy study, a man in a stiff white ruffled collar sits at a desk piled with coins, rulers and small pamphlets.',
+ intro="Good day! I am Simon Stevin. I work for Prince Maurice as an engineer, and I once wrote a very small book to make sums simpler for everybody.",
+ mindset='If something is hard for many people, find a simpler way, and then write it so plainly that a child can use it.',
+ world=['Designs canals, locks and windmills','Writes maths books in Dutch, not only Latin','Does the accounts for his prince'],
+ qa=[
+ {'q':'What was your small book?','a':'It was called De Thiende, which means The Tenth. It showed how to write parts smaller than one using tenths, tenths of tenths, and so on, and then add, subtract, multiply and divide with them.'},
+ {'q':'What was wrong with fractions?','a':'Nothing, but sums with different bottoms were slow. Adding one seventh and three elevenths made merchants groan. With tenths, you line up the places just as with whole numbers.'},
+ {'q':'How did you write them?','a':'I wrote a little circled number to show the place: a zero for ones, a one for tenths, a two for hundredths. Years later, people changed that to a dot or comma, which is the decimal point you use.'},
+ {'q':'Who needs this?','a':'Anyone who measures or counts money: shopkeepers, builders and land surveyors. I told them they could do their sums as easily as counting. And money could be divided into tenths too.'},
+ {'q':'How do I add money using your idea?','a':'Line up the points and the places, just as I taught. Dollars sit in the ones place, dimes in tenths, pennies in hundredths. Add each column, then carry when you reach ten.'},
+ {'q':'What can I learn from you?','a':'Good tools make hard jobs easy. When a job feels messy, ask whether there is a neater way to write it down.'}],
+ source='Based on MacTutor History of Mathematics, Britannica and the Royal Library of Belgium. Imagined conversation; the facts are real.')
+
+add('place-value','read-and-write-big-numbers', name='Fibonacci (Leonardo of Pisa)', role='Italian maths teacher, about 1170–1250', where='Pisa, Italy', when='1202', accent='#0f766e',
+ scene='A busy harbour. Barrels, silk and spices pile up on the quay. A young man with ink on his fingers weighs coins on a small scale.',
+ intro="Welcome, student. I am Leonardo of Pisa. My father was a trader, and he took me to North Africa as a boy. There I learned a wonderful way to write numbers.",
+ mindset='A good idea may come from far away. Learn from every place, and share what you learn.',
+ world=['Learns number tricks from traders in North Africa','Writes a big book to teach merchants','Lives in a trading city full of coins and cloth'],
+ qa=[
+ {'q':'How did Europeans write numbers then?','a':'With Roman numerals: I, V, X, L, C, D, M. They are fine for carving a date, but terrible for sums. Try multiplying MCCXLIV by XXVII and you will see why.'},
+ {'q':'What was the new way?','a':'Ten signs only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Where a digit sits tells how much it is worth. A 3 in the ones place is three; in the tens place, thirty. It came from India and was used by Arab traders.'},
+ {'q':'Why was zero so important?','a':'Zero holds a place. Without it, you cannot tell 35 from 305 from 350. It looks like nothing, but it keeps every other digit in the right spot.'},
+ {'q':'What was your book?','a':'In 1202 I finished Liber Abaci, the Book of Calculation. It teaches the nine digits and zero, then shows merchants how to add, subtract, multiply, divide and use fractions with them.'},
+ {'q':'Did people use the new numbers right away?','a':'Slowly. Some people did not trust them, because zero seemed odd and the numbers were easy to alter. But over the next few hundred years, they spread across Europe, and now they are everywhere.'},
+ {'q':'What is the rabbit puzzle?','a':'I asked how many rabbit pairs there would be if every grown-up pair has one new pair each month. The counts go 1, 1, 2, 3, 5, 8, 13, and each number is the two before it added. People later named it after me.'}],
+ source='Based on MacTutor History of Mathematics, Britannica and the Museo Galileo. Imagined conversation; the facts are real. Statue of Fibonacci in Pisa shown, since no portrait made in his lifetime survives.')
+
+add('whole-number-operations','fact-fluency', name='Katherine Johnson', role='NASA mathematician, 1918–2020', where='NASA Langley, Virginia', when='1961–1962', accent='#be185d',
+ scene='A quiet office, a desk with sharp pencils, charts and a mechanical calculator. A woman in big glasses looks up from a page of numbers and smiles.',
+ intro="Hello there! I am Katherine. I have loved numbers all my life. When I was little, I counted everything: the steps to church, the dishes I washed, everything.",
+ mindset='Numbers are a language. Learn them well enough and you can be trusted with the big questions.',
+ world=['Checks the paths spacecraft will fly','Uses a pencil, paper and a calculator','Works with a team of women mathematicians'],
+ qa=[
+ {'q':'What did you do at NASA?','a':'I did the maths to work out where a spacecraft should go and when. To guide a rocket, you must know exactly how far, how fast and for how long. Even a tiny mistake could send it far off course.'},
+ {'q':'Why did John Glenn ask for you?','a':'In 1962 he was about to be the first American to orbit the Earth. The new electronic computer had worked out his flight path, but he said, check the numbers with Katherine. I did, by hand, and they matched.'},
+ {'q':'How can you do hard sums so well?','a':'By knowing my basic facts cold, and by doing each step in the right order. If your times tables are quick, the hard parts get easier. Practice is how you get there.'},
+ {'q':'Did you like school?','a':'I loved it. I skipped grades, and I started high school at 10 and college at 15. It was not easy, though. Few schools would teach Black students like me then, so my family moved to give me a chance.'},
+ {'q':'Do you still check your work?','a':'Always. I do it twice. When people depend on your answer, you want to be sure.'},
+ {'q':'What do you want students to remember?','a':'Count what you see, be curious about everything, and do not let anyone tell you that you cannot do maths. Girls and boys can both be great at it.'}],
+ source='Based on NASA, the Presidential Medal of Freedom records and Britannica. Imagined conversation; the facts are real.')
+
+add('data-probability','graphs-and-data', name='Florence Nightingale', role='Nurse and statistician, 1820–1910', where='Scutari army hospital, then London', when='1854–1858', accent='#be123c',
+ scene='A long, dim hospital hall at night. A woman in a plain dress walks between rows of beds carrying a small lamp.',
+ intro="Good evening. I am Miss Nightingale. I came here with nurses to care for soldiers, but I soon found that numbers could save them better than any medicine.",
+ mindset='Collect the facts. Count them honestly. Then show them in a way that makes a busy person stop and take notice.',
+ world=['Nurses soldiers who are sick or hurt','Writes down how many patients get better or die','Cleans the hospital and fixes the drains'],
+ qa=[
+ {'q':'What did you count?','a':'Everything: how many soldiers came in, what they were sick with, and how many died. I counted month after month, and I wrote it all in tidy tables.'},
+ {'q':'What did the numbers show?','a':'That far more soldiers died from sickness caught in dirty, crowded hospitals than from battle wounds. That was terrible news, but now we knew what to fix: clean water, clean air and clean beds.'},
+ {'q':'How did you show it?','a':'Long tables of numbers bore leaders to tears. So I drew a round chart, divided into wedges like a pie, with the longest wedges for the biggest causes of death. One look and you could see the problem.'},
+ {'q':'Did it work?','a':'Yes. After cleaner, better-aired hospitals, the number of deaths fell a great deal. When I returned home, I used my charts to ask the government to improve hospitals everywhere.'},
+ {'q':'Why do graphs matter?','a':'A good graph helps people see what the numbers are saying. Leaders, parents and students can read a picture much faster than a page of figures.'},
+ {'q':'What is your advice for students who make graphs?','a':'Count carefully, label everything, and pick a picture that makes the answer clear. Then ask what should change because of what you found.'}],
+ source='Based on the Florence Nightingale Museum, the Royal Statistical Society and Britannica. Imagined conversation; the facts are real.')
+
+add('data-probability','probability-intro', name='Blaise Pascal', role='Mathematician and inventor, 1623–1662', where='Paris, France', when='1654', accent='#4338ca',
+ scene='A candle-lit room in Paris. A thin, pale man writes a long letter with a quill, and beside him sits a brass calculating box.',
+ intro="Good evening. I am Blaise Pascal. A friend asked me a puzzle about a game left unfinished. I could not rest until I had an answer, and so I wrote to another great mathematician.",
+ mindset='Chance can seem like a mystery, but numbers can describe it. Count carefully all the ways things can go.',
+ world=['Writes letters to a mathematician named Pierre de Fermat','Built a calculating machine at 19','Often unwell, but cannot stop thinking about numbers'],
+ qa=[
+ {'q':'What was the puzzle?','a':'Two players play a game of points and each puts coins in a pot. The winner takes all. But the game has to stop early. How should they divide the pot fairly? Nobody knew.'},
+ {'q':'How did you solve it?','a':'I did not guess. I listed every way the rest of the game could end, and counted how many of those ways each player would win. Then I split the pot in that same proportion.'},
+ {'q':'So that is what chance is?','a':'Yes! If there are 6 equal ways something can happen, and 1 is the one you want, your chance is 1 out of 6. You count the outcomes you want, and the outcomes that are possible.'},
+ {'q':'How did Fermat help?','a':'He wrote back with his own way to reach the answer. We found that we agreed. Two different paths to the same answer gave us confidence we were right.'},
+ {'q':'Can chance tell me what will happen next?','a':'No. It tells you what is likely over many tries, not what happens on one try. A fair coin may land heads five times in a row, and the next flip is still half and half.'},
+ {'q':'What else are you known for?','a':'At 19 I made a gear machine to add and subtract, so my father could do tax sums faster. And I found a number triangle where every number is the two above it added. It is now called Pascal\'s triangle.'}],
+ source='Based on MacTutor History of Mathematics, Britannica and the Musée des Arts et Métiers. Imagined conversation; the facts are real.')
+
+add('poetry','sound-and-rhythm', name='Pauline Johnson (Tekahionwake)', role='Mohawk poet and performer, 1861–1913', where='Brantford, Ontario, and stages across Canada', when='1890s', accent='#9f1239',
+ scene='A stage with a soft spotlight. A woman in a fringed buckskin dress steps forward, hands folded, and waits for the room to be quiet.',
+ intro="Good evening, friends. Some people know me as Pauline, and my Mohawk name is Tekahionwake. I write poems about canoes and rivers, and I perform them for audiences across the country.",
+ mindset='A poem is meant to be heard. Let the sound of the words carry the story, just as a paddle carries a canoe.',
+ world=['Grew up near the Grand River at Six Nations, Ontario','Travels by train to perform in town halls','Has a Mohawk father and an English mother'],
+ qa=[
+ {'q':'Where did you grow up?','a':'At a house called Chiefswood, by the Grand River near Brantford. My father was a Mohawk chief, and my mother came from England. At home, I heard stories from both sides of my family.'},
+ {'q':'What is your best-known poem about?','a':'A canoe! It is called The Song My Paddle Sings. The beats of the words feel like dipping a paddle in the water, again and again. When you say it aloud, you can almost feel the river move.'},
+ {'q':'What does rhythm mean in a poem?','a':'It is the beat, the pattern of strong and soft sounds. Try clapping out a line. If the claps come in a steady pattern, you have found its rhythm.'},
+ {'q':'Why do you perform?','a':'A poem comes alive when it is spoken. I travel across Canada and as far as England, and I recite my poems to audiences big and small. I want people to hear them, not just read them.'},
+ {'q':'Why do you wear that dress?','a':'In the first part of my shows I wore a costume that I put together with Indigenous clothing pieces, and in the second part an evening gown. It showed my two families. I was proud of both.'},
+ {'q':'Do you have advice for young writers?','a':'Read your poems aloud. Listen to where the beats fall, where the sounds repeat, and where you take a breath. If it sounds right to the ear, it will feel right to your reader.'}],
+ source='Based on The Canadian Encyclopedia, Library and Archives Canada and Britannica. Imagined conversation; the facts are real.')
+
+add('story-writing','characters', name='L. M. Montgomery', role='Canadian author, 1874–1942', where='Cavendish, Prince Edward Island', when='1905–1908', accent='#b91c1c',
+ scene='By a window overlooking apple trees, a woman in spectacles sits with a pen and a notebook. A pile of pages is beside her.',
+ intro="Hello, dear! My friends call me Maud. I live with my grandmother on Prince Edward Island, and in my free hours I write stories. One of them is about a red-haired girl named Anne.",
+ mindset='Write about what you love and know best. A story grows from small, real details that you notice.',
+ world=['Teaches school and then looks after her grandmother','Writes in the evenings with a pen','Keeps a journal about her daily life'],
+ qa=[
+ {'q':'How did you think of Anne?','a':'I had a note in my notebook about an older couple who asked for a boy from an orphanage, and by mistake they were sent a girl. I began to wonder who that girl was. Soon I could hear her voice.'},
+ {'q':'How do you make a character feel real?','a':'I give them wishes, flaws and a funny way of talking. Anne dreams big, she talks a lot, and she hates her red hair. Those things make you laugh with her and care for her.'},
+ {'q':'Where did you get the setting?','a':'From my own home. The Island has red roads, apple orchards and sea. I wrote about places I knew well, so readers could see them clearly.'},
+ {'q':'Was the book an easy success?','a':'Not at all! I sent my manuscript to several publishers, and each said no. I put it away in a hat box. A few years later, I tried again, and a publisher in Boston said yes. It came out in 1908.'},
+ {'q':'What if I get a no?','a':'Keep your story, improve it, and try again. A no does not mean a bad story. It only means it has not found the right reader yet.'},
+ {'q':'How do I write a great character?','a':'Ask what they want, what they fear and what they say when no one is listening. Let them make mistakes. Characters become real when they struggle.'}],
+ source='Based on the L. M. Montgomery Institute at UPEI, The Canadian Encyclopedia and Library and Archives Canada. Imagined conversation; the facts are real.')
+
+add('word-study','context-and-dictionaries', name='Noah Webster', role='Teacher and dictionary maker, 1758–1843', where='New Haven, Connecticut', when='1820s', accent='#166534',
+ scene='A study lined with books. A white-haired man in a black coat sits at a slanted desk, a quill in one hand and heaps of paper slips around him.',
+ intro="Good morning! I am Mr. Webster. For many years I have been writing a dictionary. A word, you see, has a life, and I try to catch it on paper.",
+ mindset='Every word has a meaning, a history and a proper spelling. If we take care of them, everyone can understand each other.',
+ world=['Writes a dictionary by hand','Looks at how other languages use a word','Has taught school and written spelling books'],
+ qa=[
+ {'q':'How do you make a dictionary?','a':'I read, and read, and read, and I collect words. For each one I write the spelling, how it is said, what it means, and how it is used in a sentence. Then I put them in alphabet order.'},
+ {'q':'How long will it take?','a':'A very long time! I began work in 1807, and it will be finished in 1828. It will hold about seventy thousand words. My hand aches just to think of it.'},
+ {'q':'How do you find where a word came from?','a':'I look at old books and other languages. Many English words have roots in Latin, Greek and French. Knowing the root helps you work out the meaning of new words.'},
+ {'q':'Why did you change some spellings?','a':'I thought spelling should be simpler. So I wrote color without a u, and center, and defense. In Canada and Britain, people still write colour and centre. Both are correct where you are.'},
+ {'q':'What do I do when I meet a word I do not know?','a':'Read the sentence around it. The surrounding words are clues to the meaning. Then check a dictionary to see if your guess was right, and write the word down.'},
+ {'q':'Is your dictionary done changing?','a':'No dictionary is ever finished! New words appear, and old ones change meaning. Other word-keepers will go on adding them. That is how a language stays alive.'}],
+ source='Based on the Library of Congress, Merriam-Webster and Britannica. Imagined conversation; the facts are real.')
+
+add('inform-persuade-present','write-to-persuade', name='Frederick Douglass', role='Writer, speaker and leader, about 1818–1895', where='Rochester, New York', when='1852', accent='#1e3a8a',
+ scene='A packed hall, lamps glowing. A tall man with a mane of white-grey hair steps up to a podium, and the crowd falls silent.',
+ intro="Good evening, my friends. I was born into slavery, and I now stand free before you. I speak and write so that others may be free too.",
+ mindset='Words can change minds, and changed minds can change laws. Use true facts and speak with courage.',
+ world=['Escaped slavery as a young man','Edits his own newspaper, the North Star','Speaks in halls across the United States and Britain'],
+ qa=[
+ {'q':'How did you learn to read?','a':'I was told it was forbidden for me to learn. But a kind woman in the house where I lived taught me the alphabet, and I kept going on my own. I traded bread for lessons with boys on the street. Learning to read made me determined to be free.'},
+ {'q':'What does it mean to persuade?','a':'It means to help others change their minds or take action. You must show that your cause is true and matters to them. You must also earn their trust.'},
+ {'q':'What tools do you use when you speak?','a':'First, the facts, told truthfully. Second, real stories that make people feel. Third, I appeal to what my listeners already believe, such as freedom and fairness, and I ask why they do not apply to everyone.'},
+ {'q':'Why do you tell your own story?','a':'A person who was there is hard to argue with. I wrote a book about my life in 1845, and it moved many readers. They could not pretend that slavery was far away or unimportant.'},
+ {'q':'What was your famous speech?','a':'In 1852 I spoke on the fifth of July in Rochester, the day after the Fourth of July celebrations. I asked what the holiday of freedom meant to someone who was enslaved. The question made people think hard about what freedom should mean.'},
+ {'q':'What can a student do?','a':'Pick one thing you care about. Gather true facts. Tell a story that shows why it matters. Then say clearly what you want your listener to do next.'}],
+ source='Based on the Library of Congress, the National Park Service and Britannica. Imagined conversation; the facts are real.')
