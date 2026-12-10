@@ -2307,3 +2307,18 @@ nav.hp-who a:nth-child(n){margin:0}
 .dark [style*="color:#"]:not([style*="background"]):not(svg *){filter:brightness(1.75) saturate(.95)}
 .dark [style*="background:var(--r-"][style*="color:#fff"]{color:#0f172a!important}
 .dark :is(.beat-when b,.rv-stat strong,.rv-arrow,.idea-link span,.rv-timeline b,.reference-content .topic-section>.section-kicker,.reference-content .topic-section>div.section-kicker){color:color-mix(in srgb,var(--unit-accent,#60a5fa) 40%,#fff)}
+
+/* Meet the people, several people on one page: the phone column must not grow wider than its card (it caused sideways scrolling on phones) */
+.meet-stage .meet-pcell{min-width:0;max-width:100%}
+.meet-stage .meet-card.mp>.meet-pcell{width:100%;justify-content:center}
+
+/* Meet the people: every question rectangle in the list is the same size (all rows match the tallest one) */
+.meet-qlist ol,.meet-side.has-tabs .meet-qlist ol,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{grid-auto-rows:1fr!important}
+.meet-qlist li{display:flex}
+.meet-qlist li button,.meet-side.has-tabs .meet-qlist li button,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:100%!important;min-height:52px}
+
+/* Meet the people: the side column may grow taller than the phone, so long "Why here" text never pushes the questions out of sight */
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-side.has-tabs{height:auto;min-height:100%;overflow:visible}
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-pcell{align-self:start}
+}
