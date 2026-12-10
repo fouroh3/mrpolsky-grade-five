@@ -2329,3 +2329,13 @@ nav.hp-who a:nth-child(n){margin:0}
 .science-course-view .unit-companion .reading-guide nav a[aria-current="location"]{box-shadow:inset 3px 0 0 #0f766e}
 .dark .reference-unit .unit-companion .reading-guide nav a[aria-current="location"]{box-shadow:inset 3px 0 0 #7fb0ff}
 @media(prefers-reduced-motion:reduce){.reference-unit .unit-companion .reading-guide nav a{transition:none}}
+
+/* Section pills on phones and tablets: one slim sticky strip under the header (the rail covers wide screens). */
+@media(max-width:1150px){
+ .unit-section-nav{position:sticky!important;top:var(--g5-head,66px);z-index:15;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;gap:5px!important;margin:0 0 6px!important;padding:4px 0!important;justify-content:flex-start!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(6px);border-bottom:1px solid #dce5f0!important;display:flex!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .unit-section-nav::-webkit-scrollbar{display:none}
+ .unit-system .unit-section-nav a,.unit-section-nav a{flex:none!important;white-space:nowrap!important;min-height:28px!important;height:28px;padding:0 11px!important;font-size:12.5px!important;line-height:1;display:inline-flex;align-items:center}
+ .unit-section-nav a[aria-current="location"]{background:#eaf1fd!important;color:#1459ba!important;border-color:#2563c5!important}
+ .dark .unit-section-nav{background:rgba(16,24,38,.96)!important;border-color:#2b3a52!important}
+}
+@media(min-width:761px) and (max-width:1150px){.unit-section-nav{top:76px}}
