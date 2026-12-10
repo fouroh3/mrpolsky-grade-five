@@ -2485,3 +2485,13 @@ nav.hp-who a:nth-child(n){margin:0}
 .rv-timeline li{grid-template-columns:7.4rem minmax(0,1fr)}
 .rv-timeline b{overflow-wrap:break-word}
 @media(max-width:480px){.rv-timeline li{grid-template-columns:6.4rem minmax(0,1fr)}}
+
+/* Chapter jump bar (Dec 10): roomy pills so labels like "pp. 3–23" never touch the border */
+.chapter-guide .chapter-jump{gap:.55rem .6rem;margin:0 0 1.1rem}
+.chapter-guide .chapter-jump span{margin-right:.5rem;font-weight:700;letter-spacing:.02em}
+.chapter-guide .chapter-jump a{padding:.45rem 1.05rem;min-width:0;min-height:40px;border-radius:999px;font-size:.92rem;white-space:nowrap;line-height:1.2}
+.chapter-guide .chapter-jump a:hover,.chapter-guide .chapter-jump a:focus-visible{background:var(--g5-soft,#eef3fb);border-color:var(--unit-accent,#c2410c)}
+.chapter-guide .chapter-tip{margin-bottom:1.1rem}
+/* "Wait, really?" strip: long big words (Northernmost, Decomposer) shrink to fit their column instead of running into the next one */
+.wow ul.has-long strong{font-size:clamp(1.35rem,2.6vw,1.85rem);overflow-wrap:anywhere}
+.wow li{min-width:0}

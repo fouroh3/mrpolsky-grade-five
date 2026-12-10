@@ -288,7 +288,8 @@ def wow_facts(l):
     if not w:
         return ''
     items = ''.join(f'<li><strong>{e(b)}</strong><span>{e(t)}</span></li>' for b, t in w['items'])
-    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul>{items}</ul></section>'
+    long = any(max(len(x) for x in str(b).split() or ['']) >= 10 for b, _ in w['items'])  # one long word: every big word in the strip shrinks together so they stay matched
+    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul{" class=\"has-long\"" if long else ""}>{items}</ul></section>'
 def story(l, link_to):
     """Story-first opener (Daniel, Dec 2026): a short, true, illustrated story that hooks the lesson.
     l['story'] = {kicker?, title, label?, panels[{img, alt, title, text, say?}], wonder?{title,text}, source?}.
