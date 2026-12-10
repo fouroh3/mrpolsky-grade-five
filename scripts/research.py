@@ -127,6 +127,7 @@ def build(b):
         ss = ''.join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["title"])}</b> <small>{e(x["by"])} ↗</small></a> <span>{e(x["note"])}</span></li>' for x in d['sources'])
         return f'<div class="rs-panel"><div class="rs-q"><h4>Big questions</h4><ol>{qs}</ol></div><div class="rs-s"><h4>Trusted sources</h4><ul>{ss}</ul></div></div>'
     groups = ''
+    pills = ''
     for subj in b.SITE['subjects']:
         cards = ''
         for u in subj['units']:
@@ -135,27 +136,41 @@ def build(b):
             if not data:
                 continue
             inner = f'<h3>Whole unit</h3>{panel(data["unit"])}'
+            nl = 0
             for l in unit['lessons']:
                 k = lkey(l)
                 if k in data['lessons']:
+                    nl += 1
                     inner += f'<h3><a href="{L(l["path"])}">{e(l.get("nav_title") or l["title"])}</a></h3>{panel(data["lessons"][k])}'
             nq = len(data['unit']['questions']) + sum(len(v['questions']) for v in data['lessons'].values())
-            cards += (f'<details class="rs-unit"><summary><b>{e(unit["title"])}</b><small>{nq} questions · plus trusted sources</small></summary>'
+            cards += (f'<details class="rs-unit" style="--unit-accent:{unit.get("accent", "#2563c5")}" data-name="{e(unit["title"].lower())}"><summary><span class="rs-unit-mark" aria-hidden="true">{e(unit.get("symbol") or "")}</span>'
+                      f'<span class="rs-unit-t"><b>{e(unit["title"])}</b><small>{nq} big questions · {nl + 1} sets of sources</small></span><span class="rs-unit-go" aria-hidden="true">Open</span></summary>'
                       f'<div class="rs-unit-body">{inner}<p><a class="rs-more" href="{L(unit["path"])}#research">Open the unit page →</a></p></div></details>')
         if cards:
-            groups += f'<h2>{e(subj["title"])}</h2><div class="rs-unit-list">{cards}</div>'
+            groups += f'<section class="rs-subj" id="rs-{e(subj["id"])}" data-subj="{e(subj["id"])}"><h2>{e(subj["title"])}</h2><div class="rs-unit-list">{cards}</div></section>'
+            pills += f'<button type="button" class="rs-pill" data-filter="{e(subj["id"])}" aria-pressed="false">{e(subj["title"])}</button>'
     if not groups:
         groups = '<p>More units are on the way.</p>'
     tools = ''.join(f'<a class="rs-tool" href="{L("research/" + p)}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(sub)}</small></a>' for p, ic, t, sub in TOOLS)
-    steps = ['<b>Pick a unit.</b> Open it below to see big questions and trusted sources, ready to go.',
-             '<b>Choose a question.</b> Assign one to the class, or let students choose. Each one needs facts, not just opinions.',
-             '<b>Take notes.</b> Print the notes organizer. Students write facts in their own words and list each source.',
-             '<b>Check the sources.</b> Use the “Can I trust it?” checklist before students rely on a website.',
-             '<b>Share and mark.</b> Students show what they learned. Use the rubric for feedback.']
-    sl = ''.join(f'<li>{s}</li>' for s in steps)
-    body = (f'<article class="rs-print rs-index"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Research tools for teachers</span></nav>'
-            '<header class="rs-print-head"><div><span class="section-kicker">For teachers and families</span><h1>Research tools: build a project from any lesson</h1>'
-            '<p>Big questions, trusted sources and printables for every unit listed here. Everything is free to print and assign as is. Share a link in Google Classroom and students can start.</p></div></header>'
-            f'<h2>How to assign a research task</h2><ol class="rs-steps">{sl}</ol><h2>Printables</h2><div class="rs-tools rs-tools-wide">{tools}</div>{groups}</article>')
-    b.page('research/index.html', 'Research tools for teachers: Grade 5 projects', 'Teacher guide to Grade 5 research projects: big questions and trusted sources by unit, plus a notes organizer, rubric and source check.', body, 'social',
+    steps = [('Pick a unit', 'Find it below. Each has big questions and trusted sources.'),
+             ('Choose a question', 'Assign one, or let students choose. It needs facts, not just opinions.'),
+             ('Take notes', 'Print the notes organizer. Facts in their own words, with sources.'),
+             ('Check sources', 'Use “Can I trust it?” before students rely on a website.'),
+             ('Share and mark', 'Students show what they learned. Use the rubric for feedback.')]
+    sl = ''.join(f'<li><span class="rs-n">{i}</span><b>{t}</b><small>{d}</small></li>' for i, (t, d) in enumerate(steps, 1))
+    body = (f'<article class="rs-hub"><nav class="breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Research tools for teachers</span></nav>'
+            '<header class="rs-hub-head"><div class="rs-hub-intro"><span class="section-kicker">For teachers and families</span><h1>Research tools</h1>'
+            '<p>Big questions, trusted sources and printables for every unit. Free to print and assign as is. Share a link in Google Classroom and students can start.</p></div>'
+            f'<div class="rs-hub-tools"><h2>Printables</h2><div class="rs-tools">{tools}</div></div></header>'
+            f'<section class="rs-how"><h2>How to assign a research task</h2><ol class="rs-steps2">{sl}</ol></section>'
+            '<section class="rs-find" id="units"><h2>Find a unit</h2><div class="rs-filter" role="search">'
+            f'<div class="rs-pills"><button type="button" class="rs-pill" data-filter="all" aria-pressed="true">All subjects</button>{pills}</div>'
+            '<label class="rs-search"><span class="rs-sr">Search units</span><input type="search" id="rs-q" placeholder="Search units" autocomplete="off"></label></div>'
+            '<p class="rs-empty" hidden>No units match. Try another word or choose All subjects.</p>'
+            f'{groups}</section></article>'
+            '<script>(function(){var P=document.querySelectorAll(".rs-pill"),Q=document.getElementById("rs-q"),S=document.querySelectorAll(".rs-subj"),E=document.querySelector(".rs-empty"),f="all";'
+            'function go(){var q=Q.value.trim().toLowerCase(),n=0;S.forEach(function(s){var k=0;s.querySelectorAll(".rs-unit").forEach(function(u){var ok=(f=="all"||s.dataset.subj==f)&&(!q||u.dataset.name.indexOf(q)>-1||u.textContent.toLowerCase().indexOf(q)>-1);u.hidden=!ok;if(ok)k++});s.hidden=!k;n+=k});E.hidden=n>0}'
+            'P.forEach(function(b){b.addEventListener("click",function(){f=b.dataset.filter;P.forEach(function(x){x.setAttribute("aria-pressed",x===b)});go()})});Q.addEventListener("input",go);'
+            'var h=location.hash.slice(4);if(h){var m=document.querySelector(\'[data-filter="\'+h+\'"]\');if(m)m.click()}})()</script>')
+    b.page('research/index.html', 'Research tools for teachers: Grade 5 projects', 'Teacher guide to Grade 5 research projects: big questions and trusted sources by unit, plus a notes organizer, rubric and source check.', body, '',
            crumbs=[('Research tools', 'research/index.html')])
