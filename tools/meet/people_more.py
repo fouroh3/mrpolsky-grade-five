@@ -493,3 +493,31 @@ add('informed-citizenship','metis-nation', name='Harry Daniels', role='Métis le
  {'q':'What happened with your court case?','a':'In 1999 I started a case, Daniels versus Canada, to clear up who the federal government is responsible for. I died in 2004 before it ended. In 2016 the Supreme Court of Canada agreed that Métis and non-status Indians come under federal responsibility. My friends carried it forward.'},
  {'q':'What can a student learn from you?','a':'That citizens can change a country by standing together, using their voices and being patient. Learn the history of the people who live around you, and listen to their own stories, in their own words.'}],
  source='Based on the life of Harry Daniels (1940 to 2004). Imagined conversation in the voice of his time; not a quote from him. Facts checked against the Canadian Encyclopedia. The picture is an imagined likeness made from reference photographs.')
+
+add('informed-citizenship','young-voices', name='Malala Yousafzai', role='Education activist and Nobel Peace Prize winner', where='Pakistan and England', when='2008 to today', accent='#be185d',
+ scene='A school library with sunlight on the books. A woman in a pale scarf sits with a notebook, and smiles as she looks up to meet you.',
+ intro="Hello, and thank you for asking to talk. My name is Malala Yousafzai. When I was a girl, I loved school, and I spoke up so that every girl could go to school too. Ask me anything.",
+ mindset='One child, one teacher, one book and one pen can change the world. Your voice is powerful, so use it for something that matters.',
+ world=['Grew up in the Swat Valley in Pakistan','Loves reading, learning and talking about school','Now works with young people all over the world'],
+ qa=[
+ {'q':'Why did you speak up when you were young?','a':'When I was about eleven, some people in my area said girls were not allowed to go to school. I loved learning, and I knew that was not fair. So I wrote a blog and gave interviews to say that every girl has the right to go to school.'},
+ {'q':'Was it scary?','a':'Yes, sometimes. In 2012, when I was fifteen, I was attacked on my way home from school because of what I said. I was badly hurt, but doctors helped me, and I got better in England. I decided that I would not stay quiet. I would speak louder.'},
+ {'q':'What did you do next?','a':'I kept going to school, and I kept speaking. With my father, I started the Malala Fund, which helps girls get an education in many countries. In 2014 I was given the Nobel Peace Prize, and I was seventeen, the youngest person ever to win it.'},
+ {'q':'What does an informed citizen do?','a':'Learn the facts, ask questions, and care about people who are being treated unfairly. Then do something, even a small thing. Write, speak, vote when you are old enough, or help a friend.'},
+ {'q':'What can a kid in Canada do?','a':'Learn about why some children cannot go to school. Raise money or awareness with your class, write to a leader, or simply make sure that your own friends feel included. Big change starts with small, kind steps.'},
+ {'q':'What is your message to students?','a':'Be brave, be curious, and be kind. When someone says you cannot do something because of who you are, ask why, and then keep learning. Education is your power.'}],
+ source='Based on the life of Malala Yousafzai (born 1997). Imagined conversation; not a quote from her. Facts checked against the Nobel Prize and Malala Fund websites. Written gently for Grade 5.')
+
+add('informed-citizenship','young-voices', name='Autumn Peltier', role='Anishinaabe water protector', where='Wiikwemkoong, Manitoulin Island, Ontario', when='2016 to today', accent='#0e7490',
+ scene='A shoreline on Lake Huron in the early morning. A young woman stands beside the water holding a copper pail, and invites you to sit down beside her.',
+ intro="Aanii, hello. I am Autumn Peltier, from Wiikwemkoong on Manitoulin Island. I am Anishinaabe, and I speak for the water. Water is alive, and it needs us to protect it. What would you like to ask?",
+ mindset='Water is sacred, because everything alive depends on it. Everyone has a job to protect it, and young people are not too young to start.',
+ world=['Learned about water from her family and community','Carries a copper pail, like the water walkers before her','Speaks at gatherings and big meetings about clean water'],
+ qa=[
+ {'q':'Why is water so important to you?','a':'In Anishinaabe teachings, water is sacred, like a living being, and women are its protectors. My great-aunt, Josephine Mandamin, walked around the Great Lakes to carry that message. I learned from her, and I wanted to carry it on.'},
+ {'q':'What happened when you were twelve?','a':'In 2016 I went to a meeting where Prime Minister Trudeau was speaking. I gave him a message about protecting the water and the importance of clean drinking water for First Nations communities. I told him that I was not happy with some of the choices that were being made.'},
+ {'q':'Where else have you spoken?','a':'In 2018, when I was thirteen, I spoke to the United Nations in New York about water. I told world leaders that we cannot eat money or drink oil. We need clean water to live.'},
+ {'q':'What is a water commissioner?','a':'It is someone who speaks for the water and watches over it. In 2019 the Anishinabek Nation named me their Chief Water Commissioner, a job my great-aunt held before me.'},
+ {'q':'Why do some communities not have clean water?','a':'In Canada, many First Nations communities have had boil-water advisories for a very long time, which means they cannot safely drink from the tap. That is not fair. I speak up so that all communities have safe water.'},
+ {'q':'What can students do?','a':'Learn where your water comes from, and say thank you to it. Never waste it, and keep it clean. Ask your leaders what they are doing to protect it. A young person with a clear message can be heard.'}],
+ source='Based on the life of Autumn Peltier (born 2004). Imagined conversation; not a quote from her. Facts checked against Wikipedia and the Anishinabek Nation record. Written for Grade 5.')
