@@ -2188,6 +2188,7 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 @media(max-width:760px){.polsky-display-ad{height:100px}}
 .advertising-side .polsky-display-ad{height:100px}
 @media(min-width:900px){.unit-hub .reference-unit .topic-heading.immersive-heading .hero-actions{max-width:min(100%,64%)}}
+@media(min-width:1151px){
 /* Right rail: fills the full height that is available (sticky, top to bottom of the window) and sizes its rows to fit, so it never needs an inner scrollbar. */
 .reference-unit .unit-companion,.science-course-view .unit-companion{overflow:visible!important;max-height:none!important;display:flex!important;flex-direction:column;top:84px!important;height:calc(100dvh - 96px)}
 .reference-unit .unit-companion>section,.science-course-view .unit-companion>section{padding:clamp(8px,1.6vh,15px)!important;margin-bottom:clamp(6px,1.2vh,12px)!important;flex:0 0 auto;min-height:0}
@@ -2201,3 +2202,5 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .reference-unit .unit-companion>.reading-guide,.science-course-view .unit-companion>.reading-guide{flex:0 1 auto;min-height:0}
 .reference-unit .unit-companion>.reading-guide nav,.science-course-view .unit-companion>.reading-guide nav{flex:0 1 auto}
 .reference-unit .unit-companion>.reading-guide nav a,.science-course-view .unit-companion>.reading-guide nav a{flex:0 1 auto;height:clamp(22px,4.8vh,46px);min-height:20px!important;max-height:none}
+
+}
