@@ -600,6 +600,51 @@ def build_regions_hub(unit):
             '</div></div></div></div>')
     page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
 
+UNIT_HOOKS = {
+ 'place-value': 'Big numbers and tiny decimals', 'whole-number-operations': 'Add, multiply and divide with confidence',
+ 'patterns-and-algebra': 'Find the rule, balance the equation', 'fractions': 'Parts, wholes and everything between',
+ 'decimal-operations': 'Money math and beyond', 'geometry-measurement': 'Shapes, area and volume',
+ 'data-probability': 'Graphs, chance and surprises',
+ 'matter': 'Solids, liquids, gases and particles', 'flight-floating': 'Why planes fly and boats float',
+ 'energy-resources': 'Where our power comes from', 'weather-climate': 'Clouds, storms and climate',
+ 'sun-moon-sky': 'Seasons, moon phases and eclipses', 'body-systems': 'How your body and plants work',
+ 'wetland-ecosystems': 'Life in the marsh', 'coding-design': 'Code it, test it, fix it',
+ 'investigations': 'Ask questions and run fair tests',
+ 'hatchet': 'Survive the wilderness with Brian', 'wonder': 'Meet Auggie and his classmates',
+ 'tuck-everlasting': 'Would you live forever?', 'story-writing': 'Plan and write a great story',
+ 'grammar': 'Sentences, spelling and punctuation', 'poetry': 'Rhythm, rhyme and imagery',
+ 'reading-responses': 'Talk and write about books', 'inform-persuade-present': 'Research it, write it, share it',
+ 'word-study': 'Where words come from', 'grammar-toolbox': 'Quick fixes for tricky grammar',
+ 'ancient-civilizations': 'Pyramids, empires and early cities', 'informed-citizenship': 'Facts, news and having a say',
+ 'regions-of-canada': 'Six regions, one country', 'stories-of-canada': 'Close calls and big moments in our history',
+}
+# Resource tiles under a subject's unit grid: (icon, label, tooltip/one-liner, url). Only links checked in a real browser.
+SUBJECT_RESOURCES = {
+ 'math': ('Helpful for every math unit', [
+   ('target', 'Practice', 'Khan Academy: practice by topic', 'https://www.khanacademy.org/math/cc-fifth-grade-math'),
+   ('gamepad', 'Games', 'Math Playground: free math games', 'https://www.mathplayground.com/'),
+   ('cube', 'Build it', 'Polypad: virtual manipulatives', 'https://polypad.amplify.com/'),
+   ('chart', 'Graph it', 'Desmos: graph anything', 'https://www.desmos.com/calculator'),
+   ('book', 'Glossary', 'Every math word, explained', 'math/glossary.html')]),
+ 'science': ('Helpful for every science unit', [
+   ('flask', 'Simulations', 'PhET: free science simulations', 'https://phet.colorado.edu/en/simulations/browse'),
+   ('sun', 'Space', 'NASA Space Place for kids', 'https://spaceplace.nasa.gov/'),
+   ('play', 'Nature', 'National Geographic Kids videos and facts', 'https://kids.nationalgeographic.com/'),
+   ('book', 'Glossary', 'Every science word, explained', 'science/glossary.html')]),
+}
+
+def resource_row(frm, subj):
+    r = SUBJECT_RESOURCES.get(subj['id'])
+    if not r:
+        return ''
+    tiles = ''
+    for ic, label, tip, url in r[1]:
+        ext = url.startswith('http')
+        href = url if ext else link(frm, url)
+        attrs = ' target="_blank" rel="noopener"' if ext else ''
+        tiles += f'<a class="res-tile" href="{href}"{attrs} title="{e(tip)}">{icon(ic)}<span><b>{e(label)}</b><small>{e(tip)}</small></span></a>'
+    return f'<section class="res-row" aria-label="{e(r[0])}"><h2>{e(r[0])}</h2><div class="res-tiles">{tiles}</div></section>'
+
 def unit_card(frm, u, subj):
     """A picture card for one unit: used on the home page, subject pages and the audience pages."""
     L = lambda p: link(frm, p)
@@ -607,8 +652,8 @@ def unit_card(frm, u, subj):
     n = len(data.get('lessons', []))
     art = f'<span class="unit-card-art"><img src="{L(data["art"])}" alt="" loading="lazy" width="640" height="360"></span>' if data.get('art') else ''
     return (f'<a class="unit-card" href="{L(data["path"])}" style="--accent:{data.get("accent", "#2563c5")}">{art}'
-            f'<span class="unit-card-body"><small>{e(subj["title"])} · {n} lessons</small><strong>{e(u["title"])}</strong>'
-            f'<span class="unit-card-desc">{e(data["description"])}</span><em>Open the unit <span aria-hidden="true">→</span></em></span></a>')
+            f'<span class="unit-card-body"><small><span class="uc-subj">{e(subj["title"])} · </span>{n} lessons</small><strong>{e(u["title"])}</strong>'
+            f'<span class="unit-card-hook">{e(UNIT_HOOKS.get(u["id"], ""))}</span><span class="unit-card-desc">{e(data["description"])}</span><em>Open the unit <span aria-hidden="true">→</span></em></span></a>')
 
 def soon_list(subj):
     soon = [u for u in subj['units'] if u['id'] not in UNITS]
@@ -638,7 +683,7 @@ def build_subject(subj):
             if cards:
                 groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid" data-n="{cards.count('class=\"unit-card\"')}">{cards}</div></section>'
     elif ready:
-        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid" data-n="{len(ready)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div></section>'
+        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid subject-units" data-n="{len(ready)}" data-cols="{4 if len(ready) <= 8 else 5}" data-tcols="{next(c for c in (3, 4, 2, 5) if len(ready) % c != 1)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div>{resource_row(frm, subj)}</section>'
     else:
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
     stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''
@@ -647,7 +692,7 @@ def build_subject(subj):
     art = hero_art(frm, [u['id'] for u in ready])
     body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
             f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
-            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}{gloss_link}</div></div>{art}</header>'
+            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}{gloss_link if not SUBJECT_RESOURCES.get(subj["id"]) else ""}</div></div>{art}</header>'
             f'{ad(frm, "subject-top")}{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
