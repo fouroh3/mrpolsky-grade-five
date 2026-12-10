@@ -2204,3 +2204,9 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .reference-unit .unit-companion>.reading-guide nav a,.science-course-view .unit-companion>.reading-guide nav a{flex:0 1 auto;height:clamp(22px,4.8vh,46px);min-height:20px!important;max-height:none}
 
 }
+
+/* Round 8: phone-chat footnote is one small, light line */
+.meet-card details.meet-note{padding:.1rem .6rem .3rem;text-align:center}
+.meet-card details.meet-note>summary{display:block;font-size:10.5px!important;line-height:1.2;font-weight:500!important;color:var(--g5-muted);opacity:.85;white-space:nowrap;padding:.15rem 0;min-height:0}
+.meet-card details.meet-note[open]>summary{margin-bottom:.15rem}
+.meet-card details.meet-note>p{font-size:10.5px!important;line-height:1.35;text-align:left;margin:0}
