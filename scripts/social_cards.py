@@ -20,23 +20,39 @@ THEME = {  # dark panel, footer band, accent text
     'Science': ('#06403b', '#042f2b', '#7ee8d8'), 'Language Arts': ('#4d2a06', '#391e04', '#ffd27a')}
 DEFAULT = ('#102640', '#0a1a2e', '#9cc1ff')
 
+ABBR = ('Mr.', 'Mrs.', 'Ms.', 'Dr.', 'St.', 'No.', 'vs.', 'e.g.', 'i.e.')
+
+def sentences(d):
+    """Split on sentence ends, but never after an abbreviation such as 'Mr.'."""
+    out, cur = [], ''
+    for w in d.split(' '):
+        cur = (cur + ' ' + w).strip()
+        if re.search(r'[.?!]$', w) and w not in ABBR and not re.search(r'\b\d\.$', w):
+            out.append(cur)
+            cur = ''
+    return out + ([cur] if cur else [])
+
 def blurb(desc, limit):
-    """A short plain blurb: drop the 'Grade 5 lesson:' lead-in, keep whole sentences or clauses, never cut a word in half."""
+    """A short plain blurb: drop the 'Grade 5 lesson:' lead-in, keep whole sentences, never end on 'Mr.' or cut a word in half."""
     d = re.sub(r'^(Grade 5 [a-z ]*?(lesson|guide|unit)?:\s*)', '', desc.strip(), flags=re.I)
+    d = re.sub(r'\s*(for )?Grade 5( [A-Za-z ]+)?\.$', '', d).strip() or d      # trailing "Grade 5 Social Studies." label adds nothing
+    d = d.rstrip(' ,;:')
     d = d[:1].upper() + d[1:]
+    d = d if re.search(r'[.?!)]$', d) else d + '.'
     if len(d) <= limit:
         return d
-    first = re.split(r'(?<=[.?!])\s', d)[0]
-    if 30 <= len(first) <= limit:
-        return first
-    lead = d.split(': ', 1)[0]
-    if 25 <= len(lead) <= limit:
-        return lead + '.'
+    out = ''
+    for sent in sentences(d):
+        if len((out + ' ' + sent).strip()) > limit:
+            break
+        out = (out + ' ' + sent).strip()
+    if len(out) >= 40:
+        return out
     cut = d[:limit].rsplit(' ', 1)[0].rstrip(' ,;:')
     for sep in (', ', ': ', '; '):
         if sep in cut[40:]:
             return cut[:cut.rfind(sep)].rstrip(' ,;:') + '.'
-    return cut + '…'
+    return cut + '\u2026'
 
 FOCUS = {  # art files whose subject sits in one corner: (css size, css position) so the card shows the subject, not empty sky
     'canada-regions.svg': ('auto 80%', '100% 50%'),
@@ -73,7 +89,7 @@ def unit_arts(subject_id):
     return arts
 
 def main():
-    idx = {e['path']: e for e in json.loads((DIST / 'search-index.json').read_text())}
+    idx = {e['p']: e for e in json.loads((DIST / 'search-index.json').read_text()) if '#' not in e['p']}
     site = json.loads((ROOT / 'content/site.json').read_text())
     by_path = {s['path']: s['id'] for s in site['subjects']}
     cards = []
@@ -85,13 +101,13 @@ def main():
         ent = idx.get(rel, {})
         m = re.search(r'--unit-art:url\(([^)]+)\);--unit-accent:(#[0-9a-fA-F]{3,8})', t)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
-        title = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else ent.get('title', 'Grade 5')
+        title = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else ent.get('t', 'Grade 5')
         chips = None
         is_home = rel == 'index.html'
         if rel == 'index.html':
             chips = [('Math', '#6aa6ff'), ('Science', '#3fd9c4'), ('Social Studies', '#ff9a4d'), ('Language Arts', '#ffcf5a')]
             title = 'Grade 5'
-        subject = ent.get('subject') or next((s['title'] for s in site['subjects'] if s['path'] == rel), None)
+        subject = ent.get('s') or next((s['title'] for s in site['subjects'] if s['path'] == rel), None)
         sid = next((s['id'] for s in site['subjects'] if s['title'] == subject), None)
         if m:
             arts = [DIST / 'assets' / m.group(1)]
@@ -105,17 +121,17 @@ def main():
         if not arts:
             continue
         kicker = 'Grade 5 / ' + subject.upper() if subject else 'Grade 5'
-        unit = ent.get('unit') if ent.get('kind') == 'Lesson' else None
-        desc = ent.get('description', '')
+        unit = ent.get('u') if ent.get('k') == 'Lesson' else None
+        desc = ent.get('d', '')
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice.'
         cards.append({'slug': slug(rel), 'title': title, 'kicker': '' if is_home else kicker, 'unit': unit, 'chips': chips,
-                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 125 if ent.get('kind') in ('Lesson', 'Unit', 'Subject') else 110), 'arts': [str(a) for a in arts],
+                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 185), 'kind': ent.get('k'), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,
-                      'vertical': ent.get('kind') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})
+                      'vertical': ent.get('k') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.iterdir():
+    for old in ([] if os.environ.get('ONLY') else OUT.iterdir()):
         old.unlink()
     with tempfile.TemporaryDirectory() as td:
         lst = Path(td) / 'cards.json'
