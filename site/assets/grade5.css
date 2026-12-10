@@ -2197,3 +2197,7 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .reference-unit .unit-companion .unit-tools nav a,.science-course-view .unit-companion .unit-tools nav a{min-height:clamp(22px,3.6vh,35px)!important;padding-top:2px!important;padding-bottom:2px!important}
 .reference-unit .unit-companion h2,.science-course-view .unit-companion h2{margin-bottom:clamp(3px,.9vh,9px)!important}
 @media(max-height:700px){.unit-companion .unit-tools{display:none}}
+/* Rail rows scale with the window height, but the card only grows as tall as its rows need (no big empty box on short lists) */
+.reference-unit .unit-companion>.reading-guide,.science-course-view .unit-companion>.reading-guide{flex:0 1 auto;min-height:0}
+.reference-unit .unit-companion>.reading-guide nav,.science-course-view .unit-companion>.reading-guide nav{flex:0 1 auto}
+.reference-unit .unit-companion>.reading-guide nav a,.science-course-view .unit-companion>.reading-guide nav a{flex:0 1 auto;height:clamp(22px,4.8vh,46px);min-height:20px!important;max-height:none}
