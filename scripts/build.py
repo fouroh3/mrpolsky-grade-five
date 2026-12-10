@@ -734,7 +734,7 @@ def build_home():
     hero_story = story_card(first, True) if first else ''
     body = (f'<div class="home-landing"><header class="home-hero2"><div class="hh-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1>'
             f'<p>True stories, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
-            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games… try “regions” or “decimals”</span></button>'
+            f'<button class="home-search-bar" data-open-search type="button" aria-label="Search lessons and units">{icon("search")}<span>Search lessons, videos and games…<i class="try"> try “regions” or “decimals”</i></span></button>'
             f'<ul class="hh-stats"><li><b>{nlessons}</b> lessons</li><li><b>{len(stories)}</b> true stories</li><li><b>{len(facts)}</b> “wait, really?” facts</li><li><b>{nvideos}</b> videos</li></ul></div>'
             f'<div class="hh-story" aria-live="polite"><div class="hh-story-head"><span>Story of the day</span><button type="button" class="hh-shuffle" aria-label="Show another true story">Another story ↻</button></div><div id="hh-story-slot">{hero_story}</div></div></header>'
             f'{ad(frm, "home")}'

@@ -1763,7 +1763,7 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
 .photo-tile a:hover figcaption b{color:#2563c5;text-decoration:underline}
 .photo-tile>small{padding:0 .15rem;margin-top:.15rem}
 .dark .photo-tile figcaption{color:#e8f0fb}.dark .photo-tile figcaption b{color:#9db4d3}
-@media(min-width:981px){
+@media(min-width:900px){
  .photo-mosaic{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem 1.2rem}
  .photo-tile{grid-column:span 2}
  .photo-tile:nth-child(1),.photo-tile:nth-child(2){grid-column:span 3}
@@ -2251,7 +2251,7 @@ nav.hp-who a:nth-child(n){margin:0}
 .meet-card details.meet-note[open]>summary{margin-bottom:.15rem}
 .meet-card details.meet-note>p{font-size:10.5px!important;line-height:1.35;text-align:left;margin:0}
 /* Hero: balanced, compact two-column on wide screens */
-@media(min-width:981px){
+@media(min-width:900px){
 .home-hero2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;gap:1.6rem;padding:1.6rem 1.8rem}
 .home-hero2 .hh-text{display:flex;flex-direction:column;justify-content:center}
 .home-hero2 h1{font-size:clamp(2.2rem,3.6vw,3.2rem);margin:.2rem 0 .6rem}
@@ -2267,15 +2267,16 @@ nav.hp-who a:nth-child(n){margin:0}
 .hh-story .story-card em{margin-top:.3rem;padding-top:0}
 }
 /* Left text sets the hero height; the story panel fits inside it */
-@media(min-width:981px){
+@media(min-width:900px){
 .hh-story{height:0;min-height:100%;overflow:hidden;align-self:stretch}
 .hh-story .story-card .sc-body{padding:.6rem 1rem;gap:.2rem}
 .hh-story .story-card.big strong{font-size:1.15rem}
 .hh-story .story-card .sc-body>span{-webkit-line-clamp:2;font-size:.88rem;line-height:1.35}
 .hh-story-head{padding-bottom:.4rem}
 }
-@media(min-width:981px) and (max-width:1100px){.hh-story .story-card .sc-body>span{display:none}.hh-story .story-card .sc-img{flex-basis:36%}}
+@media(min-width:900px) and (max-width:1100px){.hh-story .story-card .sc-body>span{display:none}.hh-story .story-card .sc-img{flex-basis:36%}}
 /* story panel ends level with the bottom of the search bar */
-@media(min-width:981px){.hh-story{height:calc(100% - var(--hh-stats,45px));min-height:0;align-self:start}}
-@media(min-width:981px) and (max-width:1100px){.hh-story{height:100%}}
-@media(min-width:981px) and (max-width:1280px){.hh-story .story-card .sc-body>span{display:none}}
+@media(min-width:900px){.hh-story{height:calc(100% - var(--hh-stats,45px));min-height:0;align-self:start}}
+@media(min-width:900px) and (max-width:1100px){.hh-story{height:100%}}
+@media(min-width:900px) and (max-width:1280px){.hh-story .story-card .sc-body>span{display:none}}
+.home-search-bar .try{font-style:normal}@media(max-width:1180px) and (min-width:900px){.home-search-bar .try{display:none}}
