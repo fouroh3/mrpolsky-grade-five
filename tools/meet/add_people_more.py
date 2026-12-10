@@ -25,6 +25,7 @@ PH = {
  'Beatrice Worsley': {'src': 'assets/units/la/meet/sq/worsley.jpg', 'alt': 'An illustration of Beatrice Worsley in round glasses, in purple and pink', 'credit': 'Illustration by Mia Yaguchi-Chow for the Museum of Toronto, The 52', 'href': 'https://museumoftoronto.com/digital-content/the-52_beatrice-worsley/'},
  'Gary Paulsen': {'src': 'assets/units/la/meet/sq/paulsen.jpg', 'alt': 'An imagined picture of Gary Paulsen, a white-bearded man in a cap and rain jacket on a forest road', 'credit': 'Illustration supplied by Mr. Polsky, an imagined likeness'},
  'Harry Colebourn': {'src': 'assets/units/la/meet/sq/colebourn.jpg', 'alt': 'Harry Colebourn in a Canadian army officer cap and uniform, in a colourised portrait', 'credit': 'Colourised portrait of Harry Colebourn supplied by Mr. Polsky (photogra-fix.com)', 'href': 'https://www.photogra-fix.com/post/2017/11/19/the-soldier-who-gave-the-world-winnie-the-pooh'},
+ 'Summer Dawson': {'src': 'assets/units/la/meet/sq/summer.jpg', 'alt': 'An imagined picture of Summer Dawson, a smiling girl with a purple headband and a pink cardigan', 'credit': 'Illustration made with AI for this site by Mr. Polsky'},
  'Elsie MacGill': ph('macgill', 'Elsie macgill.jpg', 'Elsie MacGill with round glasses, in a portrait from the 1940s', 'Elsie Gregory MacGill, Library and Archives Canada, public domain'),
  'Farley Mowat': ph('mowat', 'Farley Mowat 1993.jpg', 'Farley Mowat smiling, with a white beard, in 1993', 'Belleville Intelligencer, CC0'),
  'Ernest Thompson Seton': ph('seton', 'Ernest Thompson Seton, head-and-shoulders portrait, facing slightly left LCCN91784656 (cropped).jpg', 'Ernest Thompson Seton, a young man with dark curly hair and a moustache', 'Library of Congress, public domain'),
@@ -32,7 +33,7 @@ PH = {
  'Reginald Fessenden': ph('fessenden', 'Fessenden.JPG', 'Reginald Fessenden in round glasses, with a beard', 'Unknown photographer, public domain'),
  'Thomas': ph('willson', 'Thomas Leopold Willson.jpg', 'Thomas Willson in a dark suit, in a portrait from about 1900', 'Unknown photographer, public domain'),
 }
-LOOK = { 'Harry Colebourn': ('m','adult'), 'Gary Paulsen': ('m','elder'), 'Beatrice Worsley': ('f','adult'), 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
+LOOK = { 'Summer Dawson': ('f','child'), 'Harry Colebourn': ('m','adult'), 'Gary Paulsen': ('m','elder'), 'Beatrice Worsley': ('f','adult'), 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
  'Grace Hopper': ('f','elder'), 'Rachel Carson': ('f','adult'), 'Benjamin Franklin': ('m','elder'), 'Luke Howard': ('m','adult'), 'Ahmes': ('m','adult'),
  'Simon Stevin': ('m','adult'), 'Fibonacci': ('m','adult'), 'Katherine Johnson': ('f','adult'), 'Florence Nightingale': ('f','adult'), 'Blaise Pascal': ('m','adult'),
  'Pauline Johnson': ('f','adult'), 'L. M. Montgomery': ('f','adult'), 'Noah Webster': ('m','elder'), 'Frederick Douglass': ('m','adult')}
@@ -60,6 +61,7 @@ WHY = {
  'Beatrice Worsley': "Beatrice Worsley is recognized as Canada's first female computer scientist. In 1952 she operated FERUT, the first electronic computer in Canada, at the University of Toronto. She helped teach people how to use it, and her team wrote a programming language called Transcode. In 2014 she received a Lifetime Achievement Award from the Canadian Association of Computer Science.",
  'Gary Paulsen': "Gary Paulsen (1939 to 2021) wrote Hatchet in 1987. It is a story about a boy who survives alone in the wilderness after a plane crash. Paulsen spent much of his life outdoors, ran the Iditarod sled-dog race and wrote close to 200 books. He often said that a librarian who gave him a library card changed his life.",
  'Harry Colebourn': "Harry Colebourn was a Canadian army veterinarian from Winnipeg. On August 24, 1914, he bought a black bear cub at White River, Ontario, and named her Winnipeg. He left her at the London Zoo when he went to the war in France. A boy named Christopher Robin Milne loved her, and his father A. A. Milne wrote the Winnie-the-Pooh stories.",
+ 'Summer Dawson': ("Why this story matters here", "Summer is a character in Wonder, a novel by R. J. Palacio. She sits with August Pullman at lunch when he is alone, and over time she becomes a true friend. Her chapters show that kindness is a choice that anyone can make."),
 }
 def key(name, table): return next((k for k in table if name.startswith(k)), None)
 added = 0
@@ -71,7 +73,7 @@ for unit, lesson, p in P:
     m = l.setdefault('meet', [])
     p = dict(p); k = key(p['name'], PH)
     if k: p['photo'] = PH[k]
-    p['why'] = {'text': WHY[key(p['name'], WHY)]}
+    v = WHY[key(p['name'], WHY)]; p['why'] = {'text': v[1], 'title': v[0]} if isinstance(v, tuple) else {'text': v}
     p['voice'] = dict(zip(('sex', 'age'), LOOK[key(p['name'], LOOK)]))
     i = next((i for i, x in enumerate(m) if x['name'] == p['name']), None)
     if i is None: m.append(p); added += 1

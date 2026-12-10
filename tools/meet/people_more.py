@@ -311,3 +311,17 @@ add('story-writing','real-winnie-the-bear', name='Harry Colebourn', role='Army v
  {'q':'What came of that?','a':'The boy named his own teddy bear Winnie, after her. His father, the author A. A. Milne, wrote the Winnie-the-Pooh stories in the 1920s. So a real bear from Canada became one of the most famous bears in books.'},
  {'q':'Did you ever see her again?','a':'Yes. After the war, I visited her at the zoo. She was so happy and so well loved there that I decided to leave her. I gave her to the zoo for good, and she lived there until 1934.'}],
  source='Based on the Manitoba Historical Society, the Assiniboine Park Zoo and Britannica. Imagined conversation; the facts are real. Photo is a colourised portrait supplied by Mr. Polsky.')
+
+add('wonder','parts-2-3-via-summer', name='Summer Dawson (from Wonder)', role='Fifth grader at Beecher Prep (a character in the novel)', where='The school cafeteria', when='Fall, fifth grade', accent='#db2777',
+ scene='The cafeteria is loud, with trays clattering and kids laughing. A girl with a purple headband slides her tray onto a table and waves at you.',
+ intro="Hi! I'm Summer. Don't worry, I'm not a mystery. I talk a lot, I love hanging out with people, and I'll tell you the truth, even when it is awkward. Ask me anything about Auggie.",
+ mindset='You do not have to be the most popular kid to be the kindest one. Pick a seat because of who you want to sit with, not who is watching.',
+ world=['Eats lunch with whoever looks lonely','Says what she really thinks, with a smile','Learns that friendship is a choice'],
+ qa=[
+ {'q':'Why did you sit with Auggie at lunch?','a':'Because he was sitting by himself, and I know how awful that feels. I thought I would just keep him company. Then I found out something. I liked him. He is funny and smart, and he is easy to talk to.'},
+ {'q':'Did you feel sorry for him?','a':'A little, at first, and I will admit it. But that is not why I stayed. Pity is not a friend. I stayed because we had real things to talk about, like jokes, school and the funny things teachers say.'},
+ {'q':'Did it bother you when other kids stared at him?','a':'Yes, a lot. People stare at Auggie\'s face, and some whisper. It made me mad. I decided it would not matter what they thought, because I like who he is.'},
+ {'q':'Was it hard to be his friend?','a':'Sometimes. Other kids teased me or asked why I hung out with him. But being a good friend means that you do not change your mind because somebody makes a joke.'},
+ {'q':'What do you tell kids who are not sure what to do?','a':'Start small. Say hi. Sit down. Ask a question. You do not have to be perfect. You just have to be kind, and kind is something you can do on any day.'},
+ {'q':'What does Wonder mean to you?','a':'That the world would be better if people looked at the person and not just at the face. And if everyone chose kind, even in small ways, a school would feel very different.'}],
+ source='A character in the novel Wonder by R. J. Palacio. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
