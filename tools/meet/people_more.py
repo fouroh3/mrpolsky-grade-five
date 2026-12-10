@@ -353,3 +353,17 @@ add('wonder','parts-2-3-via-summer', name='Via Pullman (from Wonder)', role='Hig
  {'q':'Why do you protect Auggie so fiercely?','a':'Because I have seen people stare and laugh at him. It makes me furious. But I also know that I cannot always be there. He needs to find his own strength, and in the end he does.'},
  {'q':'What do you want readers to remember?','a':'Everyone in a family has a story, not just the person in the middle. If your sibling needs extra help, you matter too, and it is OK to ask for what you need.'}],
  source='A character in the novel Wonder by R. J. Palacio. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
+
+add('tuck-everlasting','ch-4-8-the-tucks', name='Mae Tuck (from Tuck Everlasting)', role='Mother of the Tuck family (a character in the novel)', where='The woods and a quiet road', when='Summer, 1880', accent='#a16207',
+ scene='A dusty road through the woods in the heat of summer. A big, kind woman in a patched dress and a worn straw hat holds a horse\'s reins and looks at you with a gentle smile.',
+ intro="Well, hello there, honey. Don't you be afraid of me. I'm Mae Tuck. I know it looks mighty strange, us taking a little girl off with us, but I promise you, we mean no harm.",
+ mindset='Being alive is a gift, but living forever is not the same as living well. What matters is what you do with the time you have.',
+ world=['Rides a horse along a woodland road','Keeps her family together, whatever happens','Cares for her boys and her husband, Tuck'],
+ qa=[
+ {'q':'Why did you take Winnie away with you?','a':'We had to, honey. She saw something she was not meant to see at the spring in the woods. It was a secret that could be dangerous for us, and for her, if the wrong person found out. We wanted to explain it to her slowly and keep her safe.'},
+ {'q':'What is the secret about your family?','a':'Eighty-seven years ago my family drank water from a spring in the woods. Since then, we have not grown any older. I look about forty-seven. I have looked that way for a very long time.'},
+ {'q':'Is it wonderful to never get old?','a':'It sounds wonderful, I know. But things around us keep changing, and we cannot change with them. People move away, and we cannot stay in one place for long, or folks start to wonder why we have not aged. It is a lonely life.'},
+ {'q':'Why did you tell Winnie not to drink?','a':'Because she should have a choice that she makes when she is grown, with her eyes wide open. I would hate for anyone to give up the chance to grow up. Growing up is a good thing.'},
+ {'q':'What was it like to meet Winnie?','a':'I took to her straight away. She is brave and smart, and she asks good questions. I cannot help it, I think of her as one of my own.'},
+ {'q':'What do you want readers to think about?','a':'About what it means to be alive. If you could stay one age for ever, would you? Think about what you would gain, and what you would lose.'}],
+ source='A character in the novel Tuck Everlasting by Natalie Babbitt. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
