@@ -14,15 +14,19 @@ TOOLS = [
 
 KINDS = ('reference', 'website', 'explanation')
 
+def lkey(l):
+    """A lesson's research key: its slug, or the file name of its page."""
+    return l.get('slug') or l['path'].rsplit('/', 1)[-1].rsplit('.', 1)[0]
+
 def _auto_sources(unit, slug):
     """Sources for a lesson or unit, taken from the links already on the lesson (reference, website and explanation cards)."""
-    lessons = [l for l in unit['lessons'] if (slug is None or l.get('slug') == slug)]
+    lessons = [l for l in unit['lessons'] if (slug is None or lkey(l) == slug)]
     out, seen = [], set()
     for l in lessons:
         for a in l.get('activities', []):
             u = a.get('url', '')
-            if a.get('type') in KINDS and u.startswith('http') and u not in seen and 'Black Gold' not in a.get('provider', ''):
-                seen.add(u)
+            if a.get('type') in KINDS and u.startswith('http') and u not in seen and (a['title'], a.get('provider')) not in seen and 'Black Gold' not in a.get('provider', ''):
+                seen.add(u); seen.add((a['title'], a.get('provider')))
                 out.append({'title': a['title'], 'by': a.get('provider', ''), 'url': u, 'note': a.get('desc', '')})
     return out[:4 if slug else 3]
 
@@ -33,7 +37,9 @@ def load(unit_id, unit=None):
     data = json.loads(p.read_text())
     if unit is not None:
         if 'sources' not in data['unit']:
-            data['unit']['sources'] = _auto_sources(unit, None) + [s for s in GENERAL if s['url'] not in {x['url'] for x in _auto_sources(unit, None)}][:2]
+            base = _auto_sources(unit, None)
+            fill = GENERAL if unit.get('subject') in ('social', 'science') else []
+            data['unit']['sources'] = base + [s for s in fill if s['url'] not in {x['url'] for x in base}][:2]
         for slug, d in data['lessons'].items():
             if 'sources' not in d:
                 d['sources'] = _auto_sources(unit, slug) or data['unit']['sources'][:2]
@@ -63,9 +69,9 @@ def bar(b, frm, unit_id, slug=None):
     return (f'<details class="research-bar" id="research"><summary><span class="rs-icon" aria-hidden="true">🔎</span>'
             f'<span class="rs-title"><b>{kicker}</b><small>Questions, trusted sources and printables for projects</small></span>'
             '<span class="rs-chev" aria-hidden="true"></span></summary>'
-            '<div class="rs-body"><section class="rs-col rs-q"><h3>Big questions</h3><p>Pick one, or let students choose.</p>'
+            f'<div class="rs-body{"" if srcs else " rs-nosrc"}"><section class="rs-col rs-q"><h3>Big questions</h3><p>Pick one, or let students choose.</p>'
             f'<ol>{qs}</ol></section>'
-            f'<section class="rs-col rs-s"><h3>Trusted sources</h3><p>Chosen for Grade 5 readers. Opens in a new tab.</p><ul>{srcs}</ul></section>'
+            + (f'<section class="rs-col rs-s"><h3>Trusted sources</h3><p>Chosen for Grade 5 readers. Opens in a new tab.</p><ul>{srcs}</ul></section>' if srcs else '') +
             f'<section class="rs-col rs-t"><h3>Print and use</h3><div class="rs-tools">{tools}</div></section>'
             f'<p class="rs-foot">{more}{teach}</p></div></details>')
 
@@ -130,7 +136,7 @@ def build(b):
                 continue
             inner = f'<h3>Whole unit</h3>{panel(data["unit"])}'
             for l in unit['lessons']:
-                k = l.get('slug')
+                k = lkey(l)
                 if k in data['lessons']:
                     inner += f'<h3><a href="{L(l["path"])}">{e(l.get("nav_title") or l["title"])}</a></h3>{panel(data["lessons"][k])}'
             nq = len(data['unit']['questions']) + sum(len(v['questions']) for v in data['lessons'].values())
