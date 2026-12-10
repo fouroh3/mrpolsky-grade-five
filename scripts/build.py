@@ -1050,9 +1050,9 @@ def main():
     text, written, skipped = hosting.htaccess(ROOT, HOST, [p['path'] for p in PAGES if p['publish']])
     (DIST / '.htaccess').write_text(text)
     print(f'.htaccess: {written} old-URL redirects written, {skipped} waiting for their new page to go live')
-    write_support_files()
     import pinterest
-    pinterest.build(sys.modules[__name__])
+    pinterest.build(sys.modules[__name__])   # before write_support_files: that writes publish-manifest.json, which must list the feeds
+    write_support_files()
     print(f'Built {len(PAGES)} pages ({sum(p["publish"] for p in PAGES)} for publishing); mode={"production" if PROD else "private review"}')
 
 if __name__ == '__main__':
