@@ -2223,3 +2223,8 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .reference-unit .unit-companion>.reading-guide nav a,.science-course-view .unit-companion>.reading-guide nav a{flex:0 1 auto;height:clamp(22px,4.8vh,46px);min-height:20px!important;max-height:none}
 
 }
+.hp-list li>a:not(:has(img)){align-items:center}.hp-list li>a:not(:has(img)) small{grid-row:1/span 2;align-self:center}
+.hp-list li>a:not(:has(img)) strong,.hp-list li>a:not(:has(img)) span{grid-column:1}
+.hp-who{display:grid;grid-template-columns:auto repeat(3,minmax(0,max-content));gap:.5rem;align-items:center}
+.hp-who a{text-align:center;padding:.4rem 1.1rem}
+@media(max-width:560px){.hp-who{grid-template-columns:auto repeat(3,1fr)}.hp-who a{padding:.4rem .3rem}}
