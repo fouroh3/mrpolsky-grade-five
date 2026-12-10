@@ -2281,3 +2281,5 @@ nav.hp-who a:nth-child(n){margin:0}
 @media(min-width:900px) and (max-width:1280px){.hh-story .story-card .sc-body>span{display:none}}
 .home-search-bar .try{font-style:normal}@media(max-width:1180px) and (min-width:900px){.home-search-bar .try{display:none}}
 @media(min-width:900px){.hh-story{height:100%}}
+/* hero story: no visible container around the card */
+@media(min-width:900px){.hh-story{background:none;border:0;padding:0;backdrop-filter:none;border-radius:0}.hh-story-head{padding:.1rem .1rem .5rem}}
