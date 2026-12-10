@@ -48,6 +48,20 @@ ORNS = {
  'dict': orn('<text x="20" y="48" font-family="Georgia,serif" font-weight="700" font-size="34" fill="rgba(255,255,255,.24)" stroke="none">Aa</text><path d="M110 22 h100 M110 34 h80 M110 46 h90"/>'),
 }
 NOISE = 'radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px) 0 0/6px 6px'
+
+# Notebook family: the whole frame is one sheet of ruled paper. Lines and the red margin line live on .app,
+# the margin line sits BEHIND the content in a left gutter, and nothing is drawn over the controls.
+NB_EXTRA = (
+ 'html{background-image:none!important;background-color:var(--page)!important}'
+ '.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;'
+ 'background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}'
+ '.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}'
+ '.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}'
+ '.dark .app::before{background:rgba(248,113,113,.4)}'
+ '.top{border-radius:10px!important}'
+ '.card,.box,.panel,.q,.stage{background:var(--card)!important}'
+ '@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}')
+
 FAMILIES = {
  'field': dict(font='"Iowan Old Style","Palatino Linotype",Georgia,serif', heading='ui-monospace,Menlo,Consolas,monospace', page='#f1e6cc', card='#fffaf0', ink='#2a2418', muted='#6b5d43', line='#d9c79c', soft='#f6ecd2', accent='#b4531f', band='linear-gradient(100deg,#1f4d2e,#2f6b3a)', band2='#d97706', scene=pines(), size='420px 240px', rep='repeat-x', pos='bottom',
    dark=dict(page='#101a14', card='#1b2a21', ink='#f3ead6', muted='#c2b79a', line='#3d5645', soft='#16241c', accent='#f59e42'), ornament='', extra='.card,.opt,.panel,.slot{border-radius:6px!important;box-shadow:4px 4px 0 rgba(42,36,24,.13)!important}'),
@@ -56,7 +70,7 @@ FAMILIES = {
  'wood': dict(font='Georgia,"Iowan Old Style",serif', heading='Georgia,"Iowan Old Style",serif', page='#f4ead2', card='#fffaf0', ink='#2b2a1f', muted='#665f45', line='#d8c9a2', soft='#f7efd9', accent='#0f766e', band='linear-gradient(100deg,#14532d,#0f766e)', band2='#d4a937', scene=wood(), size='420px 260px', rep='repeat-x', pos='bottom',
    dark=dict(page='#0f1b18', card='#17302a', ink='#f1ead2', muted='#bfc6ab', line='#2f5a4d', soft='#12241f', accent='#5eead4'), ornament='', extra='.card,.opt,.panel{border:3px double var(--line)!important;border-radius:4px!important}'),
  'notebook': dict(font='"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif', heading='"Trebuchet MS",Manrope,sans-serif', page='#fffef6', card='#ffffff', ink='#14233f', muted='#51607a', line='#cfd9ee', soft='#f3f6fc', accent='#2563eb', band='linear-gradient(100deg,#24433a,#2f5d50)', band2='#f5d547', scene='', size='auto', rep='no-repeat', pos='top',
-   extra='html{background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.12) 27px 28px)!important}body::before{content:"";position:fixed;left:38px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.28);pointer-events:none}',
+   extra=NB_EXTRA,
    dark=dict(page='#102019', card='#173028', ink='#eef6ee', muted='#b9cdbf', line='#2f5a4b', soft='#12261f', accent='#fde047'), ornament=''),
  'film': dict(font='Manrope,system-ui,sans-serif', heading='Manrope,system-ui,sans-serif', page='#f4f0f9', card='#ffffff', ink='#1d1535', muted='#5b5575', line='#ddd3ee', soft='#f1ecfa', accent='#7c3aed', band='linear-gradient(100deg,#0f0a1e,#2b1b4f)', band2='#f59e0b', scene=film(), size='420px 240px', rep='repeat-x', pos='bottom',
    dark=dict(page='#0d0a18', card='#17122b', ink='#f3effc', muted='#bdb5d6', line='#352b5c', soft='#120e22', accent='#c4b5fd'), ornament='', extra='.top{border-top:6px dashed rgba(255,255,255,.28)!important}'),
@@ -90,7 +104,8 @@ def MAP():
     return m
 def css(f):
     L = lambda k: f[k]; D = f['dark']
-    ORNURL = ORNS[[k for k, v in FAMILIES.items() if v is f][0]]
+    _k = [k for k, v in FAMILIES.items() if v is f][0]
+    ORNURL = 'linear-gradient(#0000,#0000)' if _k == 'notebook' else ORNS[_k]
     scene = f"background-image:{U(f['scene'])};background-repeat:{f['rep']};background-position:{f['pos']};background-size:{f['size']};" if f['scene'] else ''
     return f"""/*LA-THEME*/
 :root{{--page:{L('page')};--card:{L('card')};--ink:{L('ink')};--muted:{L('muted')};--line:{L('line')};--soft:{L('soft')};--accent:{L('accent')};--paper:{L('card')};--band:{L('band')};--band2:{L('band2')};--thfont:{L('font')};--thhead:{L('heading')}}}
@@ -118,5 +133,8 @@ def apply(name, fam):
     open(p, 'w', encoding='utf-8').write(s)
 if __name__ == '__main__':
     m = MAP()
+    import sys
+    only = sys.argv[1:]
+    m = {n: f for n, f in m.items() if not only or f in only}
     for n, fam in m.items(): apply(n, fam)
     print('themed', len(m), 'interactives')

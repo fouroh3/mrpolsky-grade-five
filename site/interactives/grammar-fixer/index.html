@@ -39,16 +39,17 @@ textarea{resize:vertical;line-height:1.45}
 
 
 
-.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .tabs button[aria-pressed="true"]{color:#06142e}.app{grid-template-rows:auto auto minmax(0,1fr) auto}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}@media (max-width:420px){.opts.three{grid-template-columns:1fr}}
 
 
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .tabs button[aria-pressed="true"]{color:#06142e}.app{grid-template-rows:auto auto minmax(0,1fr) auto}.main{align-content:stretch!important;grid-template-rows:minmax(0,1fr)}.box{height:100%}.box .q{flex:1;display:flex;align-items:center;font-size:clamp(19px,3.4vw,26px);padding:18px 20px}.hint{margin:2px 0 -2px;font-weight:700;font-size:14px;color:var(--muted)}.opts{flex:none}.opts .btn{min-height:60px;font-size:17px}.fb:empty{display:none}.row{margin-top:2px}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}@media (max-width:420px){.opts.three{grid-template-columns:1fr}}
 /*LA-THEME*/
 :root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
 html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
 html{background-color:var(--page)!important;background-attachment:fixed}
 body{background:transparent!important;font-family:var(--thfont)!important}
 h1,h2,h3,.kick{font-family:var(--thhead)}
-.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 52 l60 -30 l8 8 l-60 30 l-12 4z M86 28 l6 6%22/%3E%3Ctext x=%22120%22 y=%2248%22 font-family=%22Georgia,serif%22 font-size=%2230%22 fill=%22rgba(255,255,255,.24)%22 stroke=%22none%22%3EA B C%3C/text%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
 .top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
 .top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
@@ -56,14 +57,14 @@ h1,h2,h3,.kick{font-family:var(--thhead)}
 .top h1 span{color:var(--band2)!important}
 .btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
 .tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
-html{background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.12) 27px 28px)!important}body::before{content:"";position:fixed;left:38px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.28);pointer-events:none}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
 /*END-LA-THEME*/
 </style>
 </head>
 <body>
-<div class="app"><div class="top"><h1>Grammar Fixer</h1><span class="pill" id="score">0 / 0</span></div>
+<div class="app"><div class="top"><h1>Grammar Fixer</h1><span class="pill" id="score">Score: 0</span></div>
 <div class="tabs" role="group" aria-label="Choose a drill"><button class="btn" data-t="pronouns" aria-pressed="false" type="button">Pronouns</button><button class="btn" data-t="joiners" aria-pressed="false" type="button">Joiners</button><button class="btn" data-t="adverbs" aria-pressed="false" type="button">Adverbs</button><button class="btn" data-t="punctuation" aria-pressed="false" type="button">( ) and abbreviations</button></div>
-<div class="main" style="grid-template-columns:1fr"><div class="box"><div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div><h2 id="cnt"></h2><div class="q" id="q" aria-live="polite"></div><div class="opts" id="opts" role="group" aria-label="Choose the best answer"></div><div class="row"><button class="btn primary" id="next" type="button" hidden>Next</button><button class="btn" id="again" type="button">Start over</button></div></div></div>
+<div class="main" style="grid-template-columns:1fr"><div class="box"><div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div><h2 id="cnt"></h2><div class="q" id="q" aria-live="polite"></div><p class="hint" id="hint">Choose the best answer.</p><div class="opts" id="opts" role="group" aria-label="Choose the best answer"></div><div class="row"><button class="btn primary" id="next" type="button" hidden>Next</button><button class="btn" id="again" type="button">Start over</button></div></div></div>
 <div class="fb" id="fb" role="status" aria-live="polite"></div></div>
 <script>
 (function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
@@ -111,12 +112,12 @@ punctuation:[
 let t=new URLSearchParams(location.search).get('mode');if(!D[t])t='pronouns';let i=0,ok=0,done=false;
 const q=$('#q'),fb=$('#fb'),nx=$('#next');
 function show(){const L=D[t];document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
- if(i>=L.length){q.textContent='You got '+ok+' out of '+L.length+'.';$('#opts').innerHTML='';$('#cnt').textContent='Finished';$('#bar').style.width='100%';nx.hidden=true;fb.className='fb '+(ok>=L.length-1?'ok':'');fb.textContent=ok>=L.length-1?'Excellent!':'Good try. Read each explanation, then start over.';return}
- done=false;const it=L[i];q.textContent=it[0];$('#cnt').textContent='Question '+(i+1)+' of '+L.length;$('#bar').style.width=(i/L.length*100)+'%';
- const o=$('#opts');o.className='opts'+(it[1].length===2?' two':it[1].length===3?' three':' two');o.innerHTML=it[1].map((x,k)=>'<button class="btn" data-k="'+k+'" type="button">'+esc(x)+'</button>').join('');nx.hidden=true;fb.className='fb';fb.textContent='Choose the best answer.';
- o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;done=true;const g=+b.dataset.k===it[2];if(g)ok++;b.classList.add(g?'right':'wrong');o.querySelectorAll('button')[it[2]].classList.add('right');o.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb '+(g?'ok':'bad');fb.textContent=(g?'Yes! ':'Not quite. ')+it[3];$('#score').textContent=ok+' / '+(i+1);nx.hidden=false;nx.textContent=i<L.length-1?'Next':'See my score'})}
+ if(i>=L.length){q.textContent='You got '+ok+' out of '+L.length+'.';$('#opts').innerHTML='';$('#cnt').textContent='Finished';$('#bar').style.width='100%';$('#hint').hidden=true;nx.hidden=true;fb.className='fb '+(ok>=L.length-1?'ok':'');fb.textContent=ok>=L.length-1?'Excellent!':'Good try. Read each explanation, then start over.';return}
+ done=false;$('#hint').hidden=false;const it=L[i];q.textContent=it[0];$('#cnt').textContent='Question '+(i+1)+' of '+L.length;$('#bar').style.width=(i/L.length*100)+'%';
+ const o=$('#opts');o.className='opts'+(it[1].length===2?' two':it[1].length===3?' three':' two');o.innerHTML=it[1].map((x,k)=>'<button class="btn" data-k="'+k+'" type="button">'+esc(x)+'</button>').join('');nx.hidden=true;fb.className='fb';fb.textContent='';
+ o.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;done=true;const g=+b.dataset.k===it[2];if(g)ok++;b.classList.add(g?'right':'wrong');o.querySelectorAll('button')[it[2]].classList.add('right');o.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb '+(g?'ok':'bad');fb.textContent=(g?'Yes! ':'Not quite. ')+it[3];$('#score').textContent='Score: '+ok+' of '+(i+1);nx.hidden=false;nx.textContent=i<L.length-1?'Next':'See my score'})}
 nx.onclick=()=>{i++;show()};
-function reset(){i=0;ok=0;$('#score').textContent='0 / 0';show()}
+function reset(){i=0;ok=0;$('#score').textContent='Score: 0';show()}
 $('#again').onclick=reset;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t=b.dataset.t;reset()});show();
 </script>
 </body>
