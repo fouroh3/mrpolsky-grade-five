@@ -297,3 +297,17 @@ add('hatchet','meet-gary-paulsen', name='Gary Paulsen', role='Author of Hatchet,
  {'q':'How many books have you written?','a':'Close to two hundred. Hatchet was a Newbery Honor book, an award for the best writing for young people. I also wrote the sequels about Brian, like Brian\'s Winter.'},
  {'q':'What advice do you have for a student?','a':'Read all you can, and write about what you know and care about. And go outside. The woods will teach you to pay attention, and that is what writers do.'}],
  source='Based on the New York Times obituary (Oct 2021), Britannica and Penguin Random House. Imagined conversation; the facts are real. The picture is an imagined likeness.')
+
+add('story-writing','real-winnie-the-bear', name='Harry Colebourn', role='Army veterinarian (later a captain), 1887–1947', where='A railway platform at White River, Ontario', when='August 1914', accent='#3f6212',
+ scene='A steam train hisses at a small station in northern Ontario. A young army officer kneels beside a trapper, with a tiny black bear cub in his arms.',
+ intro="Good day! I'm Lieutenant Harry Colebourn, a veterinarian in the Canadian army. I'm on my way to war, and I've just done something that makes my friends laugh. I bought a bear.",
+ mindset='Animals trust you if you are patient and kind. When a creature needs help, you do not walk past.',
+ world=['Travels by train to a training camp in Quebec','Looks after the army\'s horses as a vet','Carries a bear cub in his arms'],
+ qa=[
+ {'q':'Why did you buy a bear?','a':'The cub\'s mother had been killed, and the trapper was selling the cub at the station. She was small and alone, and I could not leave her. I paid the man twenty dollars.'},
+ {'q':'What did you name her?','a':'Winnipeg, after my home city in Manitoba, and Winnie for short. The soldiers in my regiment loved her. She was gentle, and she became the unit\'s mascot.'},
+ {'q':'What happens when the army goes overseas?','a':'Winnie travelled with us across the ocean to England. But I was ordered to France, which is no place for a bear. So I left her at the London Zoo, where she would be safe and looked after.'},
+ {'q':'Did people like her at the zoo?','a':'Very much! She was so gentle that children could pet her and ride on her back. One boy who loved her was named Christopher Robin Milne.'},
+ {'q':'What came of that?','a':'The boy named his own teddy bear Winnie, after her. His father, the author A. A. Milne, wrote the Winnie-the-Pooh stories in the 1920s. So a real bear from Canada became one of the most famous bears in books.'},
+ {'q':'Did you ever see her again?','a':'Yes. After the war, I visited her at the zoo. She was so happy and so well loved there that I decided to leave her. I gave her to the zoo for good, and she lived there until 1934.'}],
+ source='Based on the Manitoba Historical Society, the Assiniboine Park Zoo and Britannica. Imagined conversation; the facts are real. Photo is a colourised portrait supplied by Mr. Polsky.')
