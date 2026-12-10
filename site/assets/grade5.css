@@ -2442,3 +2442,4 @@ nav.hp-who a:nth-child(n){margin:0}
  .glossary-page .subject-hero h1{font-size:2rem}
  .gloss-group dl{grid-template-columns:1fr}
 }
+@media(min-width:761px){.gloss-finder .gloss-chips{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}.gloss-finder .gloss-chip{width:100%;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:14px}}
