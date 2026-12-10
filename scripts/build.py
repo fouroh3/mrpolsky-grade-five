@@ -145,9 +145,17 @@ def footer(frm, active):
         for s in SITE['subjects'] if s['units']]
     nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li>'
-            f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
-            f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
+            f'<div><h3>Start here</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li></ul></div></div>'
+            f'<div class="footer-base"><span class="footer-copy">© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
+            f'<nav class="footer-links" aria-label="About and help"><a href="{L("about.html")}">About me</a><a href="{L("privacy.html")}">Privacy &amp; accessibility</a>'
+            f'<button type="button" class="install-btn" data-install hidden>Add to Home Screen</button><a href="{L("contact.html")}">Contact</a></nav>'
+            f'<span class="footer-end">{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></span></div></footer>'
+            '<dialog id="install-dialog" class="dialog install-dialog" aria-labelledby="install-title"><form method="dialog"><h2 id="install-title">Add Grade 5 to your Home Screen</h2>'
+            '<p>Open the lessons like an app, with one tap. Pick your device:</p>'
+            '<details open data-os="ios"><summary>iPhone or iPad (Safari)</summary><ol><li>Tap the <strong>Share</strong> button (the square with an arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol></details>'
+            '<details data-os="android"><summary>Android (Chrome)</summary><ol><li>Tap the <strong>⋮ menu</strong> at the top right.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong>.</li></ol></details>'
+            '<details data-os="desktop"><summary>Computer (Chrome, Edge or Safari)</summary><ol><li>Chrome or Edge: click the <strong>install icon</strong> at the right end of the address bar.</li><li>Safari on Mac: choose <strong>File → Add to Dock</strong>.</li></ol></details>'
+            '<button class="primary install-go" type="button" data-install-prompt hidden>Install now</button><button class="secondary" value="close">Close</button></form></dialog>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
             '<dialog id="search-dialog" class="dialog" aria-label="Search the site"><form class="sx-head" id="sx-form" role="search" method="dialog">'
             f'{icon("search")}<input id="sx-q" type="search" aria-label="Search lessons, words and people" placeholder="Search lessons, words, people…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'
@@ -222,7 +230,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<link rel="stylesheet" href="{root}assets/site.css?v={v("site.css")}"><link rel="stylesheet" href="{root}assets/design-system.css?v={v("design-system.css")}">'
            f'<link rel="stylesheet" href="{root}assets/subject-navigation.css?v={v("subject-navigation.css")}"><link rel="stylesheet" href="{root}assets/grade5.css?v={v("grade5.css")}"><link rel="stylesheet" href="{root}assets/search.css?v={v("search.css")}">'
            f'<script src="{root}assets/subject-navigation.js?v={v("subject-navigation.js")}" defer></script>'
-           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script><script src="{root}assets/search.js?v={v("search.js")}" defer></script>'
+           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script><script src="{root}assets/search.js?v={v("search.js")}" defer></script><script src="{root}assets/install.js?v={v("install.js")}" defer></script>'
            f'<script src="{root}assets/design-system.js?v={v("design-system.js")}" defer></script>{extra}{analytics}'
            f'</head><body>{header(frm, active)}<main id="main" class="shell">{body}</main>{footer(frm, active)}</body></html>')
     out = out.replace('{ROOT}', root)
@@ -918,6 +926,8 @@ def main():
     build_math_glossary()
     import about_page
     about_page.build(sys.modules[__name__])
+    import legal_pages
+    legal_pages.build(sys.modules[__name__])
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']
