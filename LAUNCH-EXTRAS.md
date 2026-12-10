@@ -6,7 +6,7 @@ Everything below that can be automated is already in the build. This page is the
 - **sitemap.xml and robots.txt**: the production build allows crawling and lists every page with a last-changed date. The private review build is noindex and `Disallow: /`.
 - **Canonical URL** on every page (https://gradefive.mrpolsky.com/...).
 - **Share cards**: every page has its own 1200x630 card showing that page's own hero picture and title in one shared layout (`og:image`, `twitter:card=summary_large_image`) in `site/assets/social/`.
-- **Pinterest**: every subject, unit and lesson page also has a tall 1000x1500 pin image (`pin:media`, Pinterest rich pins on) and a "Save to Pinterest" link in the footer.
+- **Pinterest**: every subject, unit and lesson page also has a tall 2:3 (800x1200) pin image (`pin:media`, Pinterest rich pins on) and a "Save to Pinterest" link in the footer.
 - **Home-screen pinning**: web app manifest (name, icons incl. maskable, subject shortcuts), `apple-touch-icon`, `favicon.ico` and SVG favicon, theme colour.
 - **Structured data**: WebSite, LearningResource (lessons), CollectionPage (hubs), BreadcrumbList, free-to-use and student audience.
 - **Google Analytics** G-479K2VMMQ0, **AdSense** ca-pub-1733322131653865 and `ads.txt`, same as Grade 8; production only.

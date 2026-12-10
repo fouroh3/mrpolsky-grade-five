@@ -207,6 +207,9 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     ld['@graph'][1].update({'isAccessibleForFree': True, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'}})
     if kind == 'LearningResource':
         ld['@graph'][1].update({'learningResourceType': 'lesson', 'interactivityType': 'mixed', 'typicalAgeRange': '10-11'})
+    # Pinterest Rich Pins need og:type=article plus an author; lessons get both, so any saved pin shows the lesson's title and description.
+    article_meta = (f'<meta property="article:author" content="Mr. Polsky"><meta property="article:section" content="{e(crumbs[0][0]) if crumbs else "Grade 5"}">'
+                    if kind == 'LearningResource' else '')
     v = asset_version
     analytics = ''
     if PROD:
@@ -220,7 +223,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}favicon.ico?v=2" sizes="any">'
            f'<link rel="icon" href="{root}assets/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png?v=2">'
            f'<meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(description)}">'
-           f'<meta property="og:type" content="website"><meta property="og:site_name" content="Mr. Polsky"><meta property="og:locale" content="en_CA">'
+           f'<meta property="og:type" content="{"article" if kind == "LearningResource" else "website"}">{article_meta}<meta property="og:site_name" content="Mr. Polsky"><meta property="og:locale" content="en_CA">'
            f'<meta property="og:url" content="{e(canonical)}">{social}'
            f'<meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(description)}">'
            f'<meta name="site-root" content="{root}">'
@@ -238,7 +241,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     dest = DIST / path
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out)
-    PAGES.append({'path': path, 'title': title, 'description': description, 'publish': publish})
+    PAGES.append({'path': path, 'title': title, 'description': description, 'publish': publish, 'kind': kind, 'crumbs': [c[0] for c in crumbs]})
 
 # ---------------------------------------------------------------- shared pieces
 
@@ -1048,6 +1051,8 @@ def main():
     (DIST / '.htaccess').write_text(text)
     print(f'.htaccess: {written} old-URL redirects written, {skipped} waiting for their new page to go live')
     write_support_files()
+    import pinterest
+    pinterest.build(sys.modules[__name__])
     print(f'Built {len(PAGES)} pages ({sum(p["publish"] for p in PAGES)} for publishing); mode={"production" if PROD else "private review"}')
 
 if __name__ == '__main__':
