@@ -21,7 +21,7 @@ function html(c, v) {
   const pad = v ? 60 : 64;
   return `<!doctype html><meta charset=utf-8><style>
   *{box-sizing:border-box;margin:0}
-  body{width:${W}px;height:${H}px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative}
+  body{width:${W}px;height:${H}px;font-family:"Inter","DejaVu Sans","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative}
   .art{position:absolute;background-size:cover;background-position:${v ? 'right center' : 'right center'}}
   .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;background:${c.dark}}.art.fan div{background-size:cover;background-position:right center}
   .edge{position:absolute;${v ? `left:0;top:540px;width:${W}px;height:6px;background:${c.accent}` : `inset:0;background:linear-gradient(90deg,${c.dark}f2 0%,${c.dark}e0 34%,${c.dark}c2 50%,${c.dark}59 68%,${c.dark}00 88%)`}}
@@ -44,16 +44,65 @@ function html(c, v) {
   <div class=btn>Explore the ideas \u2192</div><div class=url>gradefive.mrpolsky.com</div>`;
 }
 
+
+// The tall 2:3 Pinterest pin: a picture on top that fades into a dark panel, a subject pill, a big title, a short summary and a
+// row of what is inside. Rendered at 1.25x so the file is 1000x1500 (Pinterest's recommended pin size).
+function pinHtml(c) {
+  const W = 800, H = 1200, pad = 60;
+  const arts = c.arts.map(uri);
+  const photoUri = c.photo ? `data:image/${/\.png$/i.test(c.photo.file) ? 'png' : 'jpeg'};base64,` + fs.readFileSync(c.photo.file).toString('base64') : null;
+  const artStyle = photoUri ? `background-image:url(${photoUri});background-position:${c.photo.pos}`
+    : arts.length === 1
+    ? `background-image:url(${arts[0]});${c.fit ? `background-size:${c.fit[0]};background-position:${c.fit[1]};background-repeat:no-repeat;background-color:#0d1a2f` : ''}`
+    : '';
+  const art = photoUri || arts.length === 1
+    ? `<div class="art" style="${artStyle}"></div>`
+    : `<div class="art fan">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
+  const n = c.title.length;
+  const size = c.chips ? 130 : n > 64 ? 56 : n > 44 ? 66 : n > 26 ? 76 : 88;
+  const kindWord = { Lesson: 'Free lesson', Unit: 'Free unit', Subject: 'Free lessons' }[c.kind] || 'Free';
+  const inside = c.kind === 'Lesson' ? ['Video', 'Practice', 'Activities'] : ['Lessons', 'Videos', 'Practice'];
+  return `<!doctype html><meta charset=utf-8><style>
+  *{box-sizing:border-box;margin:0}
+  body{width:${W}px;height:${H}px;font-family:"Inter","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+  .art{position:absolute;left:0;top:0;width:${W}px;height:560px;background-size:cover;background-position:right center}
+  .art.fan{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;background:${c.dark}}.art.fan div{background-size:cover;background-position:right center}
+  .fade{position:absolute;left:0;top:390px;width:${W}px;height:172px;background:linear-gradient(180deg,${c.dark}00 0%,${c.dark}8c 55%,${c.dark} 100%)}
+  .top{position:absolute;left:0;top:0;width:${W}px;height:150px;background:linear-gradient(180deg,#050b17b3,#050b1700)}
+  .rim{position:absolute;left:0;top:0;width:${W}px;height:8px;background:${c.accent}}
+  .brand{position:absolute;left:${pad - 14}px;top:38px;display:flex;align-items:center;gap:14px;padding:9px 26px 9px 10px;border-radius:999px;background:#07101fcc;border:1.5px solid #ffffff26;font-weight:800;letter-spacing:.12em;font-size:21px}
+  .brand img{width:46px;height:46px;border-radius:12px}
+  .badge{position:absolute;right:${pad - 14}px;top:44px;background:${c.accent2};color:${c.dark};font-weight:800;letter-spacing:.1em;font-size:19px;padding:13px 24px;border-radius:999px;text-transform:uppercase;box-shadow:0 4px 18px #0006}
+  .text{position:absolute;left:${pad}px;top:556px;width:${W - 2 * pad}px}
+  .k{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${c.accent2}}
+  .k:before{content:"";width:34px;height:4px;border-radius:2px;background:${c.accent2}}
+  .u{font-size:27px;font-weight:700;color:#fffffff0;margin-top:12px}
+  h1{margin-top:${c.kicker ? 20 : 0}px;font-family:"Inter Display","Inter",sans-serif;font-size:${size}px;line-height:1.06;font-weight:800;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.chips span{color:#0b1f3a;font-weight:800;font-size:25px;padding:11px 22px;border-radius:999px;white-space:nowrap}
+  p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:4;margin-top:22px;font-size:28px;line-height:1.42;color:#ffffffdb;font-weight:500}
+  .foot{position:absolute;left:${pad}px;right:${pad}px;bottom:30px;border-top:2px solid #ffffff22;padding-top:22px;display:flex;justify-content:space-between;align-items:center}
+  .inside{display:flex;gap:10px;font-size:20px;font-weight:700;color:#fffffff0}.inside span{padding:8px 18px;border-radius:999px;background:#ffffff1c;border:1.5px solid #ffffff2e;white-space:nowrap}
+  .credit{position:absolute;right:26px;top:520px;font-size:15px;font-weight:600;color:#ffffffe0;text-shadow:0 1px 6px #000c,0 0 2px #000a;letter-spacing:.01em}
+  .url{font-size:21px;font-weight:800;letter-spacing:.03em;color:${c.accent2}}
+  </style>${art}<div class=fade></div><div class=top></div><div class=rim></div>
+  <div class=brand><img src="${logo}">MR. POLSKY</div>${c.photo ? `<div class=credit>${esc(c.photo.credit)}</div>` : ''}<div class=badge>${esc(kindWord)}</div>
+  <div class=text>${c.kicker ? `<div class=k>${esc(c.kicker)}</div>` : ''}${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${c.chips ? `<div class=chips>${c.chips.map(([m, col]) => `<span style="background:${col}">${esc(m)}</span>`).join('')}</div>` : ''}${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>
+  <div class=foot><div class=inside>${inside.map(t => `<span>${t}</span>`).join('')}</div><div class=url>gradefive.mrpolsky.com</div></div>`;
+}
+
 (async () => {
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ deviceScaleFactor: 1 });
-  const page = await ctx.newPage();
+  const wide = await (await browser.newContext({ deviceScaleFactor: 1 })).newPage();
+  const tall = await (await browser.newContext({ deviceScaleFactor: 1.25 })).newPage();
+  const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
   let n = 0;
   for (const c of cards) {
+    if (only && !only.includes(c.slug)) continue;
     for (const v of c.vertical ? [false, true] : [false]) {
+      const page = v ? tall : wide;
       await page.setViewportSize(v ? { width: 800, height: 1200 } : { width: 1200, height: 630 });
-      await page.setContent(html(c, v));
-      await page.screenshot({ path: `${outDir}/${c.slug}${v ? '-pin' : ''}.jpg`, type: 'jpeg', quality: 70 });
+      await page.setContent(v ? pinHtml(c) : html(c, false));
+      await page.screenshot({ path: `${outDir}/${c.slug}${v ? '-pin' : ''}.jpg`, type: 'jpeg', quality: v ? 84 : 70 });
       n++;
     }
   }
