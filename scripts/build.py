@@ -145,9 +145,18 @@ def footer(frm, active):
         for s in SITE['subjects'] if s['units']]
     nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li>'
-            f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
-            f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
+            f'<div class="footer-people"><h3>For students</h3><ul><li><a href="{L("start-here.html")}">How to use this site</a></li><li><a href="{L("math/glossary.html")}">Math glossary</a></li><li><a href="{L("science/glossary.html")}">Science glossary</a></li></ul>'
+            f'<h3>For grown-ups</h3><ul><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li></ul></div></div>'
+            f'<div class="footer-base"><span class="footer-copy">© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
+            f'<nav class="footer-links" aria-label="About and help"><a href="{L("about.html")}">About me</a><a href="{L("privacy.html")}">Privacy &amp; accessibility</a>'
+            f'<button type="button" class="install-btn" data-install hidden>Add to Home Screen</button><a href="{L("contact.html")}">Contact</a></nav>'
+            f'<span class="footer-end">{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></span></div></footer>'
+            '<dialog id="install-dialog" class="dialog install-dialog" aria-labelledby="install-title"><form method="dialog"><h2 id="install-title">Add Grade 5 to your Home Screen</h2>'
+            '<p>Open the lessons like an app, with one tap. Pick your device:</p>'
+            '<details open data-os="ios"><summary>iPhone or iPad (Safari)</summary><ol><li>Tap the <strong>Share</strong> button (the square with an arrow).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol></details>'
+            '<details data-os="android"><summary>Android (Chrome)</summary><ol><li>Tap the <strong>⋮ menu</strong> at the top right.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong>.</li></ol></details>'
+            '<details data-os="desktop"><summary>Computer (Chrome, Edge or Safari)</summary><ol><li>Chrome or Edge: click the <strong>install icon</strong> at the right end of the address bar.</li><li>Safari on Mac: choose <strong>File → Add to Dock</strong>.</li></ol></details>'
+            '<button class="primary install-go" type="button" data-install-prompt hidden>Install now</button><button class="secondary" value="close">Close</button></form></dialog>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
             '<dialog id="search-dialog" class="dialog" aria-label="Search the site"><form class="sx-head" id="sx-form" role="search" method="dialog">'
             f'{icon("search")}<input id="sx-q" type="search" aria-label="Search lessons, words and people" placeholder="Search lessons, words, people…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'
@@ -222,7 +231,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            f'<link rel="stylesheet" href="{root}assets/site.css?v={v("site.css")}"><link rel="stylesheet" href="{root}assets/design-system.css?v={v("design-system.css")}">'
            f'<link rel="stylesheet" href="{root}assets/subject-navigation.css?v={v("subject-navigation.css")}"><link rel="stylesheet" href="{root}assets/grade5.css?v={v("grade5.css")}"><link rel="stylesheet" href="{root}assets/search.css?v={v("search.css")}">'
            f'<script src="{root}assets/subject-navigation.js?v={v("subject-navigation.js")}" defer></script>'
-           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script><script src="{root}assets/search.js?v={v("search.js")}" defer></script>'
+           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script><script src="{root}assets/search.js?v={v("search.js")}" defer></script><script src="{root}assets/install.js?v={v("install.js")}" defer></script>'
            f'<script src="{root}assets/design-system.js?v={v("design-system.js")}" defer></script>{extra}{analytics}'
            f'</head><body>{header(frm, active)}<main id="main" class="shell">{body}</main>{footer(frm, active)}</body></html>')
     out = out.replace('{ROOT}', root)
@@ -262,12 +271,16 @@ def unit_rail(frm, subj, current):
 def section_nav(sections):
     return '<nav class="unit-section-nav" aria-label="Page sections">' + ''.join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + '</nav>'
 
+def glossary_tool(frm):
+    top = frm.split('/')[0]
+    return [(f'{top.title()} glossary', f'{top}/glossary.html')] if top in ('math', 'science') and not frm.endswith('glossary.html') else []
+
 def companion(frm, sections, tools):
     L = lambda p: link(frm, p)
     return ('<aside class="unit-companion"><section class="reading-guide" aria-label="Reading navigation"><h2>On This Page</h2><nav aria-label="Reading sections">'
             + ''.join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + '</nav></section>'
             '<section class="unit-tools"><h2>Unit Tools</h2><nav aria-label="Unit tools">'
-            + ''.join(f'<a href="{L(p)}">{e(t)}</a>' for t, p in tools) + '</nav></section></aside>')
+            + ''.join(f'<a href="{L(p)}">{e(t)}</a>' for t, p in tools + glossary_tool(frm)) + '</nav></section></aside>')
 
 def hero(frm, title, intro, crumbs, unit, actions=''):
     L = lambda p: link(frm, p)
@@ -630,10 +643,11 @@ def build_subject(subj):
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
     stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''
     help_link = f'<a class="hero-ghost" href="{L("grown-ups.html")}#{subj["id"]}">Helping at home or in class? <span aria-hidden="true">→</span></a>'
+    gloss_link = f'<a class="hero-ghost" href="{L(subj["id"] + "/glossary.html")}">📖 {e(subj["title"])} glossary</a>' if subj['id'] in ('math', 'science') else ''
     art = hero_art(frm, [u['id'] for u in ready])
     body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
             f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
-            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}</div></div>{art}</header>'
+            f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}{gloss_link}</div></div>{art}</header>'
             f'{ad(frm, "subject-top")}{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
     page(frm, subj['title'], subj['description'], body, active=subj['id'], crumbs=[(subj['title'], subj['path'])], publish=publish, kind='CollectionPage')
 
@@ -814,39 +828,78 @@ def build_grownups():
             f'<p>Questions or ideas? <a href="mailto:{e(SITE["contact"])}">Email Mr. Polsky</a>.</p></section></div>')
     page(frm, 'For parents and teachers', 'How parents and teachers can use the free Grade 5 lessons, plus what every unit covers and how to help at home or in class.', body, active='home', crumbs=[('Parents and teachers', frm)], publish=True)
 
-def build_math_glossary():
-    """Math Glossary: searchable kid-friendly definitions (content/math-glossary.json) plus the old dictionary PDFs."""
-    gp = ROOT / 'content/math-glossary.json'
-    if not gp.exists():
+def glossary_terms(subject):
+    """Math: hand-written kid-friendly terms. Science: every lesson's vocab list, merged by word. Each term carries its unit."""
+    out = []
+    if subject == 'math':
+        G = json.loads((ROOT / 'content/math-glossary.json').read_text())
+        for t in G['terms']:
+            parts = (t.get('lesson') or '').split('/')
+            uid = parts[1] if len(parts) > 2 else ''
+            out.append(dict(t, unit=UNITS[uid]['title'] if uid in UNITS else 'More math words'))
+        return out, G.get('pdfs', [])
+    seen = {}
+    for u in UNITS.values():
+        if u.get('subject') != subject:
+            continue
+        for l in u['lessons']:
+            for v in l.get('vocab') or []:
+                k = v[0].strip().lower()
+                if k in seen:
+                    continue
+                seen[k] = {'term': v[0].strip(), 'meaning': v[1], 'say': v[2] if len(v) > 2 else '', 'lesson': l['path'], 'unit': u['title'], 'example': ''}
+    return sorted(seen.values(), key=lambda t: t['term'].lower()), []
+
+def build_glossary(subject, name, eyebrow, placeholder, extra_note=''):
+    terms, pdfs_data = glossary_terms(subject)
+    if not terms:
         return
-    G = json.loads(gp.read_text())
-    frm = 'math/glossary.html'
+    terms.sort(key=lambda t: t['term'].lower())
+    frm = f'{subject}/glossary.html'
     L = lambda p: link(frm, p)
-    letters = sorted({t['term'][0].upper() for t in G['terms']})
+    unit_order = [u['title'] for u in UNITS.values() if u.get('subject') == subject]
+    units = [u for u in unit_order if any(t['unit'] == u for t in terms)] + sorted({t['unit'] for t in terms} - set(unit_order))
+    chips = '<button type="button" class="gloss-chip" data-unit="" aria-pressed="true">All words</button>' + ''.join(
+        f'<button type="button" class="gloss-chip" data-unit="{e(u)}" aria-pressed="false">{e(u)}</button>' for u in units)
+    letters = sorted({t['term'][0].upper() for t in terms})
     jump = ''.join(f'<a href="#g-{c}">{c}</a>' for c in letters)
     groups = ''
     for c in letters:
         cards = ''
-        for t in G['terms']:
+        for t in terms:
             if t['term'][0].upper() != c:
                 continue
+            say = f' <span class="gloss-say">say: {e(t["say"])}</span>' if t.get('say') else ''
+            ex = f'<p class="gloss-ex"><b>Example:</b> {e(t["example"])}</p>' if t.get('example') else ''
             more = f'<a class="gloss-more" href="{e(L(t["lesson"]))}">See the lesson <span aria-hidden="true">→</span></a>' if t.get('lesson') else ''
-            cards += (f'<div class="gloss-card" data-term="{e(t["term"].lower())} {e(t["meaning"].lower())}"><dt>{e(t["term"])}</dt>'
-                      f'<dd><p>{e(t["meaning"])}</p><p class="gloss-ex"><b>Example:</b> {e(t["example"])}</p>{more}</dd></div>')
+            cards += (f'<div class="gloss-card" data-unit="{e(t["unit"])}" data-term="{e(t["term"].lower())} {e(t["meaning"].lower())}"><dt>{e(t["term"])}{say}</dt>'
+                      f'<dd><p>{e(t["meaning"])}</p>{ex}<span class="gloss-unit">{e(t["unit"])}</span>{more}</dd></div>')
         groups += f'<section class="gloss-group" id="g-{c}" data-letter="{c}"><h2>{c}</h2><dl>{cards}</dl></section>'
-    pdfs = ''.join(f'<li><a href="{e(p["url"])}" target="_blank" rel="noopener"><strong>{e(p["title"])}</strong><span>{e(p["range"])}</span></a></li>' for p in G['pdfs'])
-    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("math.html")}">Math</a><span>›</span><span aria-current="page">Math Glossary</span></nav>'
-            f'<p class="eyebrow">Grade 5 Math</p><h1>Math Glossary</h1><p>{len(G["terms"])} math words explained in plain language, each with an example. Type a word to find it, or tap a letter.</p>'
-            '<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="Search: fraction, angle, remainder ..." autocomplete="off"></label>'
-            f'<p class="gloss-jump" aria-label="Jump to a letter">{jump}</p></header>'
-            f'<p id="gloss-none" class="muted" hidden>No match yet. Try a shorter word, or check the dictionary PDFs at the bottom of this page.</p>'
-            f'<div id="gloss-list">{groups}</div>'
-            f'<section class="topic-section"><div class="section-kicker">Want even more words?</div><h2>Mr. Polsky\u2019s Math Dictionary (PDF)</h2>'
-            f'<p>The original printable dictionary has pictures and extra words. Open the part you need.</p><ul class="gloss-pdfs">{pdfs}</ul></section></div>'
-            '<script>(function(){var q=document.getElementById("gloss-q"),n=document.getElementById("gloss-none");if(!q)return;'
-            'q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll(".gloss-group").forEach(function(g){var s=0;'
-            'g.querySelectorAll(".gloss-card").forEach(function(c){var m=!v||c.dataset.term.indexOf(v)>-1;c.hidden=!m;if(m)s++});g.hidden=!s;if(s)any=true});n.hidden=any})})();</script>')
-    page(frm, 'Math Glossary', 'Grade 5 math words in plain language with examples: place value, fractions, decimals, geometry, measurement and probability. Search any word.', body, active='math', crumbs=[('Math', 'math.html'), ('Math Glossary', frm)], publish=True)
+    pdfs = ''.join(f'<li><a href="{e(p["url"])}" target="_blank" rel="noopener"><strong>{e(p["title"])}</strong><span>{e(p["range"])}</span></a></li>' for p in pdfs_data)
+    pdf_sec = (f'<section class="topic-section"><div class="section-kicker">Want even more words?</div><h2>Mr. Polsky\u2019s Math Dictionary (PDF)</h2>'
+               f'<p>The original printable dictionary has pictures and extra words. Open the part you need.</p><ul class="gloss-pdfs">{pdfs}</ul></section>') if pdfs else ''
+    other = 'science' if subject == 'math' else 'math'
+    art = hero_art(frm, [u['id'] for u in UNITS.values() if u.get('subject') == subject])
+    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L(subject + ".html")}">{e(SUBJ_NAME[subject])}</a><span>›</span><span aria-current="page">{e(name)}</span></nav>'
+            f'<p class="eyebrow">{e(eyebrow)}</p><h1>{e(name)}</h1><p>{len(terms)} words explained in plain language. Type a word to find it, pick a unit, or tap a letter. {e(extra_note)}</p>'
+            f'<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="{e(placeholder)}" autocomplete="off"></label></div>{art}</header>'
+            f'<div class="gloss-finder"><label class="gloss-select"><span>Show words from</span><select id="gloss-unit"><option value="">All words</option>{"".join(f'<option value="{e(u)}">{e(u)}</option>' for u in units)}</select></label><div class="gloss-chips" style="--cols:{next((c for c in (5, 4, 6, 3) if (len(units) + 1) % c == 0), 5)}" role="group" aria-label="Show words from">{chips}</div>'
+            f'<p class="gloss-jump" aria-label="Jump to a letter">{jump}</p></div>'
+            f'<p id="gloss-none" class="muted" hidden>No match yet. Try a shorter word or choose “All words”.</p>'
+            f'<div id="gloss-list">{groups}</div>{pdf_sec}<p class="gloss-other"><a href="{L(other + "/glossary.html")}">Looking for {e(SUBJ_NAME[other].lower())} words? Open the {e(SUBJ_NAME[other])} Glossary →</a></p></div>'
+            '<script>(function(){var q=document.getElementById("gloss-q"),n=document.getElementById("gloss-none"),sel=document.getElementById("gloss-unit"),u="";if(!q)return;'
+            'function run(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll(".gloss-group").forEach(function(g){var s=0;'
+            'g.querySelectorAll(".gloss-card").forEach(function(c){var m=(!v||c.dataset.term.indexOf(v)>-1)&&(!u||c.dataset.unit===u);c.hidden=!m;if(m)s++});g.hidden=!s;if(s)any=true});n.hidden=any}'
+            'q.addEventListener("input",run);document.querySelectorAll(".gloss-chip").forEach(function(b){b.addEventListener("click",function(){u=b.dataset.unit;'
+            'document.querySelectorAll(".gloss-chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});sel.value=u;run()})});'
+            'sel.addEventListener("change",function(){u=sel.value;document.querySelectorAll(".gloss-chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.unit===u?"true":"false")});run()})})();</script>')
+    page(frm, name, f'Grade 5 {SUBJ_NAME[subject].lower()} words in plain language, grouped by unit. Search any word.', body, active=subject, crumbs=[(SUBJ_NAME[subject], subject + '.html'), (name, frm)], publish=True)
+
+SUBJ_NAME = {'math': 'Math', 'science': 'Science'}
+
+def build_math_glossary():
+    build_glossary('math', 'Math Glossary', 'Grade 5 Math', 'Search: fraction, angle, remainder ...')
+    build_glossary('science', 'Science Glossary', 'Grade 5 Science', 'Search: particle, habitat, force ...')
 
 # ---------------------------------------------------------------- run
 
@@ -918,6 +971,8 @@ def main():
     build_math_glossary()
     import about_page
     about_page.build(sys.modules[__name__])
+    import legal_pages
+    legal_pages.build(sys.modules[__name__])
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']
