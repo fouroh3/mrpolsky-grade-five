@@ -144,17 +144,17 @@ def footer(frm, active):
         (s['path'], s['icon'], s['title'] if s['id'] != 'social' else 'Social', s['id'])
         for s in SITE['subjects'] if s['units']]
     nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
-    quick = (f'<div class="search-quick"><p class="muted">Or jump straight in:</p><div class="search-quick-grid">{sitemap_cols(frm)}</div>'
-             f'<p class="search-quick-links"><a href="{L("start-here.html")}">Start here (students)</a><a href="{L("grown-ups.html")}">Parents and teachers</a></p></div>')
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
             f'<div><h3>Everyone</h3><ul><li><a href="{L("start-here.html")}">Start here (students)</a></li><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li>'
             f'<li><a href="{L("about.html")}">About Mr. Polsky</a></li><li><a href="mailto:{e(SITE["contact"])}">Contact</a></li></ul></div></div>'
             f'<div class="footer-base"><span>© MR. POLSKY · Grade 5 · Made for curious minds.</span>{pin_link(frm)}<a href="#main" class="footer-top">Back to top ↑</a></div></footer>'
             f'<nav class="bottom-nav" aria-label="Mobile navigation">{nav}</nav>'
-            '<dialog id="search-dialog" class="dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">What are you curious about?</h2>'
-            '<button class="icon-button" data-close-dialog aria-label="Close search">✕</button></div><div class="dialog-body">'
-            f'<form class="search-form" id="dialog-search" role="search">{icon("search")}<input id="dialog-query" type="search" aria-label="Search all topics" placeholder="Try regions, Arctic, place value…" autocomplete="off"><button class="primary">Search</button></form>'
-            f'<div class="results" id="search-results" aria-live="polite"><p class="muted">Search lessons and units.</p></div>{quick}</div></dialog>')
+            '<dialog id="search-dialog" class="dialog" aria-label="Search the site"><form class="sx-head" id="sx-form" role="search" method="dialog">'
+            f'{icon("search")}<input id="sx-q" type="search" aria-label="Search lessons, words and people" placeholder="Search lessons, words, people…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'
+            '<button type="button" class="sx-x sx-clear" aria-label="Clear search" hidden>✕</button><button type="button" class="sx-close" aria-label="Close search">Close</button></form>'
+            '<div class="sx-chips" id="sx-chips" role="group" aria-label="Search in"></div>'
+            '<div class="sx-body"><p class="sx-note" id="sx-note" role="status" aria-live="polite"></p><div id="sx-results"></div></div>'
+            '<div class="sx-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span><span>Press <kbd>/</kbd> to search from anywhere</span></div></dialog>')
 
 def slug_of(path):
     return re.sub(r'[^a-z0-9]+', '-', path.lower().replace('.html', '')).strip('-') or 'home'
@@ -220,9 +220,9 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@500;600;650;700;750;800&amp;display=swap">'
            f'<link rel="stylesheet" href="{root}assets/site.css?v={v("site.css")}"><link rel="stylesheet" href="{root}assets/design-system.css?v={v("design-system.css")}">'
-           f'<link rel="stylesheet" href="{root}assets/subject-navigation.css?v={v("subject-navigation.css")}"><link rel="stylesheet" href="{root}assets/grade5.css?v={v("grade5.css")}">'
+           f'<link rel="stylesheet" href="{root}assets/subject-navigation.css?v={v("subject-navigation.css")}"><link rel="stylesheet" href="{root}assets/grade5.css?v={v("grade5.css")}"><link rel="stylesheet" href="{root}assets/search.css?v={v("search.css")}">'
            f'<script src="{root}assets/subject-navigation.js?v={v("subject-navigation.js")}" defer></script>'
-           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script>'
+           f'<script src="{root}assets/grade5.js?v={v("grade5.js")}" defer></script><script src="{root}assets/search.js?v={v("search.js")}" defer></script>'
            f'<script src="{root}assets/design-system.js?v={v("design-system.js")}" defer></script>{extra}{analytics}'
            f'</head><body>{header(frm, active)}<main id="main" class="shell">{body}</main>{footer(frm, active)}</body></html>')
     out = out.replace('{ROOT}', root)
@@ -886,13 +886,9 @@ def write_support_files():
                                'terms': ' '.join(terms(l) for l in d['lessons'])[:600]}
             for l in d['lessons']:
                 meta[l['path']] = {'subject': sj['title'], 'unit': u['title'], 'kind': 'Lesson', 'terms': terms(l)}
-    idx = []
-    for p in PAGES:
-        if p['path'] == '404.html':
-            continue
-        m = meta.get(p['path'], {'kind': 'Page'})
-        idx.append({'path': p['path'], 'title': p['title'], 'description': p['description'], **m})
-    (DIST / 'search-index.json').write_text(json.dumps(idx, ensure_ascii=False))
+    import search_index
+    n = search_index.write(DIST, PAGES, meta)
+    print(f'Search index: {n} entries')
     (DIST / 'manifest.webmanifest').write_text(json.dumps({
         'id': './', 'lang': 'en-CA', 'scope': './', 'categories': ['education', 'kids'],
         'description': 'Free Grade 5 lessons, videos, games and practice for Math, Social Studies, Science and Language Arts.',

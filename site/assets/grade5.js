@@ -17,51 +17,6 @@ function theme(dark) {
 theme(store.get('polsky-theme', false));
 $('#theme-toggle')?.addEventListener('click', () => { const d = !document.documentElement.classList.contains('dark'); theme(d); store.set('polsky-theme', d); });
 
-/* Search */
-const dialog = $('#search-dialog'); let index;
-async function search(q) {
-  const box = $('#search-results'); box.replaceChildren();
-  const quick = $('.search-quick'); if (quick) quick.hidden = !!q.trim();
-  const msg = t => { const p = document.createElement('p'); p.className = 'muted'; p.textContent = t; box.append(p); };
-  if (!q.trim()) return msg('Search lessons and units.');
-  try {
-    index ??= await fetch(ROOT + 'search-index.json').then(r => { if (!r.ok) throw Error(); return r.json(); });
-    const terms = q.toLowerCase().trim().split(/\s+/);
-    const score = x => {
-      const t = x.title.toLowerCase(), u = (x.unit || '').toLowerCase(), w = (x.terms || '').toLowerCase(), d = x.description.toLowerCase(), hay = `${t} ${u} ${w} ${d} ${(x.subject || '').toLowerCase()}`;
-      if (!terms.every(k => hay.includes(k))) return 0;
-      let n = 1;
-      for (const k of terms) { if (t.includes(k)) n += 6; if (t.startsWith(k)) n += 2; if (w.includes(k)) n += 4; if (u.includes(k)) n += 2; if (d.includes(k)) n += 1; }
-      return n + (x.kind === 'Unit' ? 3 : 0);
-    };
-    const hits = index.map(x => [score(x), x]).filter(h => h[0]).sort((a, b) => b[0] - a[0]).slice(0, 15).map(h => h[1]);
-    msg(hits.length ? `${hits.length} matching ${hits.length === 1 ? 'result' : 'results'}` : 'Nothing yet. Try “regions”, “Arctic” or “place value”.');
-    for (const x of hits) {
-      const a = document.createElement('a'); a.className = 'result'; a.href = ROOT + x.path;
-      const k = document.createElement('span'); k.className = 'result-kind'; k.textContent = [x.subject, x.kind === 'Lesson' || x.kind === 'Unit' ? x.kind : ''].filter(Boolean).join(' · ') || 'Page';
-      const s = document.createElement('strong'), m = document.createElement('small'); s.textContent = x.title; m.textContent = (x.unit && x.kind === 'Lesson' ? x.unit + ' — ' : '') + x.description;
-      a.append(k, s, m); box.append(a);
-    }
-  } catch { box.textContent = 'Search could not load. Use the menu to browse instead.'; }
-}
-$$('[data-open-search]').forEach(b => b.addEventListener('click', () => { dialog.showModal(); $('#dialog-query').value = ''; search(''); $('#dialog-query').focus(); }));
-$('[data-close-dialog]')?.addEventListener('click', () => dialog.close());
-dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-$('#dialog-search')?.addEventListener('submit', e => { e.preventDefault(); search($('#dialog-query').value); });
-$('#dialog-query')?.addEventListener('input', e => search(e.target.value));
-// Arrow keys move through results; "/" opens search from anywhere (when not typing).
-dialog?.addEventListener('keydown', e => {
-  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-  const items = [$('#dialog-query'), ...$$('#search-results a.result')], i = items.indexOf(document.activeElement);
-  if (items.length < 2) return; e.preventDefault();
-  items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
-});
-document.addEventListener('keydown', e => {
-  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || dialog?.open) return;
-  const t = document.activeElement; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
-  e.preventDefault(); $('[data-open-search]')?.click();
-});
-
 /* Mobile lesson picker */
 $$('[data-lesson-picker]').forEach(s => s.addEventListener('change', () => { location.href = s.value; }));
 
