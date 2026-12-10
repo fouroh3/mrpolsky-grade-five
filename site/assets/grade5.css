@@ -2495,3 +2495,5 @@ nav.hp-who a:nth-child(n){margin:0}
 /* "Wait, really?" strip: long big words (Northernmost, Decomposer) shrink to fit their column instead of running into the next one */
 .wow ul.has-long strong{font-size:clamp(1.35rem,2.6vw,1.85rem);overflow-wrap:anywhere}
 .wow li{min-width:0}
+/* Glossary pronunciations may wrap at their hyphens instead of running out of the card */
+.gloss-card .gloss-say{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
