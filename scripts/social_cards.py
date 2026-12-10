@@ -10,7 +10,7 @@ Each card shows the page's own hero picture and its own title, in one shared lay
 
 Cards are committed, so the GitHub build needs no extra tools. Re-run after titles or hero art change.
 """
-import html, json, os, re, subprocess, sys, tempfile
+import html, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,7 +88,40 @@ def unit_arts(subject_id):
                     break
     return arts
 
+PHOTO_CACHE = Path(tempfile.gettempdir()) / 'g5-pin-photos'
+
+def lesson_photos():
+    """page path -> the first open-licensed photo of that lesson (downloaded once to a temp cache), for photo-led pins."""
+    import urllib.request
+    PHOTO_CACHE.mkdir(exist_ok=True)
+    out = {}
+    skip = set(json.loads((ROOT / 'content/pinterest-photo-skip.json').read_text())['skip'])
+    for f in sorted((ROOT / 'content/units').glob('*.json')):
+        for l in json.loads(f.read_text()).get('lessons', []):
+            ph = next((p for p in (l.get('photos') or []) if p.get('w', 0) >= 600 and p.get('license')), None)
+            if not ph or not l.get('path') or l['path'] in skip:
+                continue
+            dest = PHOTO_CACHE / re.sub(r'[^A-Za-z0-9._-]+', '_', ph['src'].rsplit('/', 1)[-1])[-120:]
+            if not dest.exists() or dest.stat().st_size < 2000:
+                ex = None
+                for attempt in range(5):   # Wikimedia rate-limits bursts: go gently and back off on 429
+                    try:
+                        req = urllib.request.Request(ph['src'], headers={'User-Agent': 'Grade5SiteCardBot/1.0 (educational site pin images; one download per photo, cached)'})
+                        dest.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+                        time.sleep(1.5)
+                        break
+                    except Exception as e_:
+                        ex = e_
+                        time.sleep(8 * (attempt + 1))
+                else:
+                    print('  photo skipped', l['path'], ex)
+                    continue
+            credit = ph['credit'] if ph.get('credit') != ph['license'] else ''
+            out[l['path']] = {'file': str(dest), 'pos': ph.get('pos', '50% 50%'), 'credit': 'Photo: ' + (credit + ' \u00b7 ' if credit else '') + ph['license']}
+    return out
+
 def main():
+    photos = lesson_photos()
     idx = {e['p']: e for e in json.loads((DIST / 'search-index.json').read_text()) if '#' not in e['p']}
     site = json.loads((ROOT / 'content/site.json').read_text())
     by_path = {s['path']: s['id'] for s in site['subjects']}
@@ -126,7 +159,7 @@ def main():
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice.'
         cards.append({'slug': slug(rel), 'title': title, 'kicker': '' if is_home else kicker, 'unit': unit, 'chips': chips,
-                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 185), 'kind': ent.get('k'), 'arts': [str(a) for a in arts],
+                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 185), 'kind': ent.get('k'), 'photo': photos.get(rel), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,
                       'vertical': ent.get('k') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})

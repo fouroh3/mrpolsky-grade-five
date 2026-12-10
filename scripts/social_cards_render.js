@@ -50,10 +50,12 @@ function html(c, v) {
 function pinHtml(c) {
   const W = 800, H = 1200, pad = 60;
   const arts = c.arts.map(uri);
-  const artStyle = arts.length === 1
+  const photoUri = c.photo ? `data:image/${/\.png$/i.test(c.photo.file) ? 'png' : 'jpeg'};base64,` + fs.readFileSync(c.photo.file).toString('base64') : null;
+  const artStyle = photoUri ? `background-image:url(${photoUri});background-position:${c.photo.pos}`
+    : arts.length === 1
     ? `background-image:url(${arts[0]});${c.fit ? `background-size:${c.fit[0]};background-position:${c.fit[1]};background-repeat:no-repeat;background-color:#0d1a2f` : ''}`
     : '';
-  const art = arts.length === 1
+  const art = photoUri || arts.length === 1
     ? `<div class="art" style="${artStyle}"></div>`
     : `<div class="art fan">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
   const n = c.title.length;
@@ -80,9 +82,10 @@ function pinHtml(c) {
   p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:4;margin-top:22px;font-size:28px;line-height:1.42;color:#ffffffdb;font-weight:500}
   .foot{position:absolute;left:${pad}px;right:${pad}px;bottom:30px;border-top:2px solid #ffffff22;padding-top:22px;display:flex;justify-content:space-between;align-items:center}
   .inside{display:flex;gap:10px;font-size:20px;font-weight:700;color:#fffffff0}.inside span{padding:8px 18px;border-radius:999px;background:#ffffff1c;border:1.5px solid #ffffff2e;white-space:nowrap}
+  .credit{position:absolute;right:26px;top:520px;font-size:15px;font-weight:600;color:#ffffffe0;text-shadow:0 1px 6px #000c,0 0 2px #000a;letter-spacing:.01em}
   .url{font-size:21px;font-weight:800;letter-spacing:.03em;color:${c.accent2}}
   </style>${art}<div class=fade></div><div class=top></div><div class=rim></div>
-  <div class=brand><img src="${logo}">MR. POLSKY</div><div class=badge>${esc(kindWord)}</div>
+  <div class=brand><img src="${logo}">MR. POLSKY</div>${c.photo ? `<div class=credit>${esc(c.photo.credit)}</div>` : ''}<div class=badge>${esc(kindWord)}</div>
   <div class=text>${c.kicker ? `<div class=k>${esc(c.kicker)}</div>` : ''}${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${c.chips ? `<div class=chips>${c.chips.map(([m, col]) => `<span style="background:${col}">${esc(m)}</span>`).join('')}</div>` : ''}${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>
   <div class=foot><div class=inside>${inside.map(t => `<span>${t}</span>`).join('')}</div><div class=url>gradefive.mrpolsky.com</div></div>`;
 }
