@@ -159,7 +159,7 @@ def meet(l, L=None):
                   '<span class="meet-home" aria-hidden="true"></span></div></div></div>'
                   '<div class="meet-side">'
                   f'<p class="meet-side-kicker">Meet {first}</p>'
-                  + (f'<div class="meet-why"><strong>{e(p["why"].get("title") or "Why " + first + " matters here")}</strong><p>{e(p["why"]["text"])}</p></div>' if p.get('why') else '')
+                  + (f'<div class="meet-why"><strong>{e(p["why"].get("title") or "Why " + p["name"].split(" (")[0] + " matters here")}</strong><p>{e(p["why"]["text"])}</p></div>' if p.get('why') else '')
                   + (f'<div class="meet-mindset"><strong>How they saw the world</strong><p>{e(p["mindset"])}</p></div>' if p.get('mindset') else '')
                   + (f'<ul class="meet-world">{world}</ul>' if world else '')
                   + f'<p class="meet-tip"><strong>Try it</strong> Tap a question on the phone and read the answer. Ask every question, then write one of your own.</p>'
