@@ -2316,3 +2316,9 @@ nav.hp-who a:nth-child(n){margin:0}
 .meet-qlist ol,.meet-side.has-tabs .meet-qlist ol,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{grid-auto-rows:1fr!important}
 .meet-qlist li{display:flex}
 .meet-qlist li button,.meet-side.has-tabs .meet-qlist li button,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:100%!important;min-height:52px}
+
+/* Meet the people: the side column may grow taller than the phone, so long "Why here" text never pushes the questions out of sight */
+@media(min-width:901px){
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-side.has-tabs{height:auto;min-height:100%;overflow:visible}
+ .meet-grid:not(.is-many) .meet-card.mp>.meet-pcell{align-self:start}
+}
