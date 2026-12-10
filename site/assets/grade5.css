@@ -2183,3 +2183,7 @@ details.meet-note p{margin:0;font-size:.74rem;line-height:1.4}
 .rs-panel ol,.rs-panel ul{margin:0;padding-left:1.2rem;display:grid;gap:.4rem}.rs-panel span{color:var(--g5-muted,#5b6b80);font-size:.9rem}
 @media(max-width:700px){.rs-panel{grid-template-columns:1fr}}
 @media print{.rs-unit:not([open])>.rs-unit-body{display:block}}
+/* Round 8: ads use the same fixed sizes as the Grade 8 site (short banner in the page, small box in the side rail) */
+.polsky-display-ad{height:90px}
+@media(max-width:760px){.polsky-display-ad{height:100px}}
+.advertising-side .polsky-display-ad{height:100px}

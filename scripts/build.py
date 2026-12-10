@@ -236,9 +236,11 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
 def ad(frm, placement, label='Responsive display ad', side=False):
     cls = 'advertising-break advertising-side advertising-left' if side else 'advertising-break'
     if PROD:
-        # Only the mid-lesson break is capped to a banner shape: "auto" there could serve a tall 300+ px box.
-        fmt = 'data-ad-format="horizontal" data-full-width-responsive="false" style="display:block;max-height:130px"' if placement == 'reading-break' else 'data-ad-format="auto" data-full-width-responsive="true" style="display:block"'
-        inner = f'<ins class="adsbygoogle" {fmt} data-ad-client="{SITE["adsense_client"]}"></ins>'
+        # Same slot and fixed sizes as the Grade 8 site: a short banner in the page, a small box in the side rail.
+        size = 'min-width:160px;max-width:300px;height:100px' if side else 'min-width:240px;max-width:728px'
+        slot = SITE.get('adSlots', {}).get(placement) or SITE.get('adSlots', {}).get('default', '1651340209')
+        inner = (f'<ins class="adsbygoogle polsky-display-ad" style="display:block;{size};width:100%;margin:auto" '
+                 f'data-ad-client="{SITE["adsense_client"]}" data-ad-slot="{slot}" data-full-width-responsive="false"></ins>')
     else:
         inner = f'<div class="ad-preview"><span>Ad space preview</span><small>{e(label)}</small></div>'
     return f'<aside class="{cls}" data-ad-placement="{placement}" aria-label="Advertisements"><span class="ad-label">Advertisements</span>{inner}</aside>'
