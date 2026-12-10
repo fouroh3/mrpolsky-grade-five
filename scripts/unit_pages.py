@@ -195,7 +195,7 @@ def build_lesson(b, subj, unit, i, l):
     theme = l.get('theme')  # optional per-lesson theme, e.g. "nwmp": adds a class so CSS can be scoped to those pages only
     unit_h = dict(unit, art=l['hero_art'] if l.get('hero_art') else unit.get('art'), accent=l.get('accent', unit.get('accent', '#2563c5'))) if (l.get('hero_art') or l.get('accent')) else unit
     body = (f'<div class="unit-system unit-lesson{" theme-" + theme if theme else ""}" style="--unit-accent:{unit_h.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit_h)}'
+            f'{b.lesson_picker(frm, unit, l["path"])}{b.hero(frm, l["title"], l["intro"], crumbs, dict(unit, art=l["story"]["panels"][l["story"].get("hero", 0)]["img"]) if (l.get("story") or {}).get("panels") and not l["story"].get("no_hero") else unit_h)}{b.ad(frm, "under-hero")}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{page_html}{b.lesson_steps(frm, unit, i)}{pager}</div>'
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
@@ -264,7 +264,7 @@ def build_hub(b, subj, unit):
     parts.append(f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For parents and teachers</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
                  f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>')
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit, b.hub_actions(frm, unit))}'
+            f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit, b.hub_actions(frm, unit))}{b.ad(frm, "under-hero")}'
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{backbone.sync_kickers("".join(parts), secs)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
