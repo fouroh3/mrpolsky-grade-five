@@ -395,3 +395,45 @@ add('reading-responses','book-clubs', name='Anne Shirley (from Anne of Green Gab
  {'q':'How does a reader know what a character is feeling?','a':'Pay attention to what they say, what they do and how they act when things go wrong. When I am in the depths of despair, I say so, and that tells you something. A good reader looks for clues and then asks, "Why would she feel that way?"'},
  {'q':'What is your best advice for a book club?','a':'Share what you felt, and then say why. If you loved a part, tell your friends exactly which words made you love it. And listen to the others as if they were kindred spirits, because every reader sees a story a little differently.'}],
  source='A character in the novel Anne of Green Gables by L. M. Montgomery. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
+
+add('informed-citizenship','speaking-up', name='Nellie McClung', role='Writer, speaker and fighter for women\'s right to vote', where='Manitoba and Alberta', when='1914 to 1929', accent='#7c3aed',
+ scene='A crowded hall in 1914. A woman in a dark dress steps up to the front, takes a breath, and smiles as the room goes quiet.',
+ intro="Good evening! I am Nellie McClung. I wrote books and made speeches, and I used both to ask a plain question: why should half the people of this country have no say in how it is run? Ask me anything you like.",
+ mindset='If something is unfair, speak up, and keep speaking up. Laughing at a bad rule can be a very strong way to change it.',
+ world=['Wrote popular books and gave speeches all across the country','Lived in Manitoba, then moved to Alberta','Used humour to make her point'],
+ qa=[
+ {'q':'Why could women not vote?','a':'Many people believed that women belonged at home and that politics was for men. I thought that was nonsense. Women paid taxes, raised children and ran farms, and they had good ideas about the laws that touched their lives.'},
+ {'q':'What was the Mock Parliament?','a':'In 1914, in Winnipeg, we put on a play. Women pretended to be the members of the government, and men came to ask them for the vote. The men were told that they were not clever enough and should stay home. The audience laughed, and then they began to think. Funny can be very powerful.'},
+ {'q':'Did it work?','a':'It did! In January 1916, Manitoba became the first province to let women vote in provincial elections. Saskatchewan and Alberta followed soon after, and Alberta women could vote that same spring.'},
+ {'q':'What was the Persons Case?','a':'In 1929, five Alberta women, including me, asked the highest court in the British Empire to say that women count as "persons" under the law. The answer was yes. That meant a woman could be named to the Senate. It took a lot of patience.'},
+ {'q':'How can a kid make a difference?','a':'Learn what is happening around you, and ask whether it is fair. Then say so, clearly and politely, to the people who can change it. A good speech, a clear letter or a smart question can move a long way.'},
+ {'q':'What was the hardest part?','a':'Hearing no, again and again. Some people were angry with me. But I knew that other people were watching and learning, so I kept going. Change takes time, and it takes lots of ordinary people who keep at it.'}],
+ source='Based on the life of Nellie McClung (1873 to 1951). Imagined conversation in the voice of her time; not a quote from her writing. Facts checked against the Canadian Encyclopedia and the Famous Five record.')
+
+add('informed-citizenship','who-is-in-charge', name='Emily Murphy', role='Judge, writer and one of the Famous Five', where='Edmonton, Alberta', when='1916 to 1929', accent='#0f766e',
+ scene='A courthouse hallway in Edmonton in the 1910s. A woman in a lace dress stands calmly by the courtroom door, looking at you as if she has been expecting your questions.',
+ intro="How do you do. I am Emily Murphy, of Edmonton. In 1916 I became a police magistrate, which is a kind of judge, and I was the first woman in the British Empire to hold that job. I like a straight question, so ask away.",
+ mindset='Laws are written by people, so people can change them. If a rule is unfair, a patient and well-prepared citizen can ask for it to be fixed.',
+ world=['Worked as a judge in a city court in Edmonton','Wrote books and newspaper articles under a pen name','Worked with four other Alberta women on a famous court case'],
+ qa=[
+ {'q':'What does a magistrate do?','a':'A magistrate is a judge in a local court. I listened to the facts of a case, and I decided what the law said and what was fair. It is a serious job, because the decision changes someone\'s life.'},
+ {'q':'Why was your appointment a big deal?','a':'In 1916 women had only just begun to win the vote in the West. Some people said that a woman could not be a judge. On my first day, a lawyer argued that I was not even a "person" under the law, and so my decisions did not count.'},
+ {'q':'What happened next?','a':'That argument stayed with me. I wanted to settle it for all women. Women could not be named to the Senate, and the reason given was that the law only meant "persons", and women did not count as persons. That seemed silly to me, and to four friends.'},
+ {'q':'Who were the Famous Five?','a':'Henrietta Muir Edwards, Nellie McClung, Louise McKinney, Irene Parlby and me. We all lived in Alberta. We asked the Supreme Court of Canada whether the word "persons" included women.'},
+ {'q':'What did the courts decide?','a':'In 1928 the Supreme Court of Canada said no. We did not give up. In 1929 we took the question to the Privy Council in England, which was the highest court for Canada then. It said yes: women are persons, and women could sit in the Senate.'},
+ {'q':'How does this matter to a citizen today?','a':'It shows that you can use the rules to change the rules. Learn how your government and courts work, ask a good question, and be ready to stay with it for a long time.'}],
+ source='Based on the life of Emily Murphy (1868 to 1933). Imagined conversation in the voice of her time; not a quote from her writing. Facts checked against the Canadian Encyclopedia and the Famous Five record. Uses "police magistrate" as she did.')
+
+add('informed-citizenship','ways-to-help', name='Tommy Douglas', role='Saskatchewan premier who helped start public health care', where='Regina, Saskatchewan', when='1944 to 1961', accent='#b91c1c',
+ scene='A prairie town hall in the late 1940s. A thin man with round glasses leans on the lectern, smiles warmly, and waits for your question.',
+ intro="Good evening, friend. I am Tommy Douglas. I started as a minister, and then I became the premier of Saskatchewan. I believe neighbours should look after one another. Go ahead and ask me anything.",
+ mindset='A good community makes sure that nobody is left behind because they cannot pay. When many people share the cost, everybody is safer.',
+ world=['Was a minister before he went into politics','Led the government of Saskatchewan for 17 years','Never stopped working for health care that is fair to everyone'],
+ qa=[
+ {'q':'What happened to you as a boy?','a':'I hurt my knee and it became badly infected. The doctors said that I might lose my leg. A kind surgeon offered to operate for free, and I kept my leg. I never forgot that I was lucky, because other families could not have paid.'},
+ {'q':'What did you want to change?','a':'I wanted every person to see a doctor or go to the hospital without worrying about the bill. In my time, a family could lose its farm because of a hospital stay.'},
+ {'q':'What did Saskatchewan do?','a':'In 1947 we started a plan to pay for hospital care. People paid in a small amount, and the plan covered the hospital bills. Later, in 1962, Saskatchewan began to cover doctors\' visits too.'},
+ {'q':'Was everyone happy about it?','a':'No. In 1962 many doctors went on strike for about three weeks. They were worried about their jobs and their pay. It was a hard time, but both sides talked and found an agreement. In a democracy, you listen and then you work it out.'},
+ {'q':'Did the plan spread?','a':'Yes. Other provinces watched, and then the national government agreed to help pay. By the late 1960s, medicare was available all across Canada. Many people call it a Canadian idea that began on the prairies.'},
+ {'q':'How can a young citizen help?','a':'Notice what your community needs, and ask who is left out. Then speak up, vote when you are old enough, and work with others. Big changes begin with ordinary people who care.'}],
+ source='Based on the life of Tommy Douglas (1904 to 1986). Imagined conversation in the voice of his time; not a quote from him. Facts checked against the Canadian Encyclopedia and the Government of Saskatchewan record.')
