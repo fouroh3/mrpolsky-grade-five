@@ -636,7 +636,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
   if (hear.ok && !hear.noAuto) { const lab = mk('label', 'meet-auto'), cb = mk('input'); cb.type = 'checkbox'; cb.checked = hear.auto();
     cb.addEventListener('change', () => hear.toggleAuto(cb.checked)); lab.append(cb, document.createTextNode(' Read answers aloud')); prog.after(lab); }
-  const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${name.split(' ')[0]}`; };
+  const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${firstName}`; };
   const avatar = () => { const a = mk('span', 'meet-avatar'); const src = card.querySelector('.meet-portrait'); if (src) a.innerHTML = src.innerHTML; return a; };
   const bubble = (cls, who, text) => { const row = mk('div', 'meet-row ' + cls), b = mk('div', 'meet-bubble ' + cls);
     b.append(mk('b', '', who), mk('p', '', text)); if (cls === 'is-them') row.append(avatar()); row.append(b); chat.append(row); return b; };

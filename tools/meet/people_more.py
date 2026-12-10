@@ -367,3 +367,17 @@ add('tuck-everlasting','ch-4-8-the-tucks', name='Mae Tuck (from Tuck Everlasting
  {'q':'What was it like to meet Winnie?','a':'I took to her straight away. She is brave and smart, and she asks good questions. I cannot help it, I think of her as one of my own.'},
  {'q':'What do you want readers to think about?','a':'About what it means to be alive. If you could stay one age for ever, would you? Think about what you would gain, and what you would lose.'}],
  source='A character in the novel Tuck Everlasting by Natalie Babbitt. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
+
+add('tuck-everlasting','ch-12-16-the-wheel-and-the-bargain', name='The Man in the Yellow Suit (from Tuck Everlasting)', role='A stranger who wants the Tucks\' secret (a character in the novel)', where='The Foster house and the wood', when='Summer, 1880', accent='#b45309',
+ scene='A bright yellow suit stands out against the dark trees. A tall, thin man tips his hat, and gives you a smile that is a little too smooth.',
+ intro="Good afternoon, my dear. Do not be alarmed. I am simply a gentleman who happens to know something very valuable, and I am prepared to share it with the right people. Perhaps you are the right person. Ask me anything.",
+ mindset='A clever person spots a chance before anyone else does. Whether it is fair to others is a different question, and a good reader should ask it.',
+ world=['Has been looking for the Tucks for a long time','Wears a bright suit that nobody can miss','Offers deals that sound too good to be true'],
+ qa=[
+ {'q':'What do you know about the Tucks?','a':'I know that they have a secret, and that it is hidden in the woods near the Fosters\' land. I heard about it from my grandfather\'s old stories, and I have searched for them for years.'},
+ {'q':'What is the secret worth?','a':'A fortune, my dear. A spring that stops people from growing old. People would pay a great deal for water like that. I would sell it in little bottles.'},
+ {'q':'Why do you want to make a bargain with the Fosters?','a':'Because the spring sits on the Fosters\' land, and I would like it to be mine. I told them that I would help them find their missing daughter, if they would give me the wood. A very fair trade, I thought.'},
+ {'q':'Is that a fair trade?','a':'I thought so, but you are clever. Think about it. He who uses a family\'s worry to get what he wants is not playing fair. I admit it, and you are quite right to look at me with suspicion.'},
+ {'q':'What if people could not die?','a':'I did not think of that. I only thought of the money. The more I think, the more I wonder whether I would want a world where nobody could grow old. Perhaps I should have thought harder.'},
+ {'q':'What should a reader notice about you?','a':'That someone can be polite and charming, and still not be good. Watch what a person does, not just what they say. And ask who is helped and who is hurt by a deal.'}],
+ source='A character in the novel Tuck Everlasting by Natalie Babbitt. Imagined conversation about the book, with no spoilers for the ending; this is not a quote from the novel. The picture is an imagined likeness.')
