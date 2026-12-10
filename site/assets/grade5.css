@@ -2372,3 +2372,6 @@ nav.hp-who a:nth-child(n){margin:0}
 @media print{.rs-filter,.rs-hub-head{display:none}}
 .site-header .subject-nav-trigger{white-space:nowrap}
 @media(min-width:641px) and (max-width:1000px){.rs-steps2{grid-template-columns:repeat(6,minmax(0,1fr))}.rs-steps2 li{grid-column:span 2}.rs-steps2 li:nth-child(n+4){grid-column:span 3}}
+/* Slim pill strip tucks away while reading downward and returns on scroll up, so interactives get the whole screen. */
+@media(max-width:1150px){.unit-section-nav{transition:transform .2s ease}.unit-section-nav.is-away{transform:translateY(-120%);pointer-events:none}iframe,.interactive-frame{scroll-margin-top:84px}}
+@media(prefers-reduced-motion:reduce){.unit-section-nav{transition:none}}
