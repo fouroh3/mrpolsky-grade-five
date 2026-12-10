@@ -730,7 +730,7 @@ def build_home():
     punits = ''.join(f'<a class="hp-unit" href="{L(UNITS[u["id"]]["path"])}" style="--accent:{UNITS[u["id"]].get("accent", "#2563c5")}"><img src="{L(UNITS[u["id"]]["art"])}" alt="" loading="lazy" width="72" height="72"><span><strong>{e(u["title"])}</strong><small>{e(sj["title"])} · {len(UNITS[u["id"]].get("lessons", []))} lessons</small></span></a>'
                      for sj in SITE['subjects'] for u in sj['units'] if u['id'] in UNITS and u['id'] in FEATURED and UNITS[u['id']].get('art'))
     plabs = ''.join(f'<li><a href="{L("interactives/" + n + "/index.html")}"><img src="{L(UNITS[un]["art"])}" alt="" loading="lazy" width="56" height="42"><span><strong>{e(t)}</strong><small>{sj} · {e(tx)}</small></span></a></li>' for n, t, sj, tx, un in LABS)
-    pstories = ''.join(f'<li><a class="subj-{st["sid"]}" href="{L(st["href"])}"><img src="{L(st["img"])}" alt="" loading="lazy" width="64" height="48"><span><strong>{e(st["t"])}</strong><small>{e(st["s"])}</small></span></a></li>' for st in shelf[:4])
+    pstories = ''.join(f'<li><a class="subj-{st["sid"]}" href="{L(st["href"])}"><img src="{L(st["img"])}" alt="" loading="lazy" width="64" height="48"><span><strong>{e(st["t"])}</strong><small>{e(st["s"])} · {e(st["d"])}</small></span></a></li>' for st in shelf[:4])
     hero_story = story_card(first, True) if first else ''
     body = (f'<div class="home-landing"><header class="home-hero2"><div class="hh-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1>'
             f'<p>True stories, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
@@ -743,7 +743,7 @@ def build_home():
             f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
             f'<section class="hp-sec"><h2>Popular units</h2><div class="hp-units">{punits}</div></section>'
             f'<div class="hp-two"><section class="hp-sec"><h2>Try a lab</h2><ul class="hp-list">{plabs}</ul></section>'
-            f'<section class="hp-sec"><h2>True stories</h2><ul class="hp-list" id="hp-stories">{pstories}</ul></section></div>'
+            f'<section class="hp-sec"><h2>Near-misses, mysteries and big ideas</h2><ul class="hp-list" id="hp-stories">{pstories}</ul></section></div>'
             f'<section class="hp-sec"><h2>Who is this for?</h2><nav class="hp-who" aria-label="Pages for students, parents and teachers">'
             f'<a href="{L("start-here.html")}"><strong>Students</strong><small>How a lesson works and where to begin</small></a>'
             f'<a href="{L("grown-ups.html#parents")}"><strong>Parents</strong><small>What each unit covers, and a dinner-table question</small></a>'

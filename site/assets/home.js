@@ -25,7 +25,7 @@
     shuffled(D.stories, day + 3).forEach(function (s) { (bySub[s.sid] = bySub[s.sid] || []).push(s); });
     Object.keys(bySub).sort().forEach(function (k) { picks.push(bySub[k][0]); });
     hl.innerHTML = picks.slice(0, 4).map(function (s) {
-      return '<li><a class="subj-' + esc(s.sid) + '" href="' + esc(s.href) + '"><img src="' + esc(s.img) + '" alt="" loading="lazy" width="64" height="48"><span><strong>' + esc(s.t) + '</strong><small>' + esc(s.s) + '</small></span></a></li>';
+      return '<li><a class="subj-' + esc(s.sid) + '" href="' + esc(s.href) + '"><img src="' + esc(s.img) + '" alt="" loading="lazy" width="64" height="48"><span><strong>' + esc(s.t) + '</strong><small>' + esc(s.s) + ' · ' + esc(s.d) + '</small></span></a></li>';
     }).join('');
   }
 
