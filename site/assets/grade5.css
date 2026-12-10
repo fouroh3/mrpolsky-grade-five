@@ -2322,3 +2322,10 @@ nav.hp-who a:nth-child(n){margin:0}
  .meet-grid:not(.is-many) .meet-card.mp>.meet-side.has-tabs{height:auto;min-height:100%;overflow:visible}
  .meet-grid:not(.is-many) .meet-card.mp>.meet-pcell{align-self:start}
 }
+
+/* On This Page rail: gently mark the section the student is reading (scroll-spy in design-system.js). No size change, so nothing jumps. */
+.reference-unit .unit-companion .reading-guide nav a{position:relative;transition:background-color .2s,color .2s}
+.reference-unit .unit-companion .reading-guide nav a[aria-current="location"]{background:#eaf1fd;color:#1459ba;font-weight:inherit;box-shadow:inset 3px 0 0 #2563c5}
+.science-course-view .unit-companion .reading-guide nav a[aria-current="location"]{box-shadow:inset 3px 0 0 #0f766e}
+.dark .reference-unit .unit-companion .reading-guide nav a[aria-current="location"]{box-shadow:inset 3px 0 0 #7fb0ff}
+@media(prefers-reduced-motion:reduce){.reference-unit .unit-companion .reading-guide nav a{transition:none}}

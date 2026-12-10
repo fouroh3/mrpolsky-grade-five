@@ -615,7 +615,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   // Question list beside the phone: tap a question to send it, ticks show what has been asked.
   const side = card.querySelector('.meet-side');
   if (side && qa.length) {
-    const box = mk('div', 'meet-qlist'); box.append(mk('p', 'meet-qlist-title', `Questions to ask ${name.split(' ')[0]}`));
+    const box = mk('div', 'meet-qlist'); box.append(mk('p', 'meet-qlist-title', `Questions to ask ${firstName}`));
     const ol = mk('ol'); const lis = qa.map((x, i) => { const li = mk('li'), btn = mk('button', '', x.q); btn.type = 'button';
       btn.addEventListener('click', () => { if (asked.has(i)) return; const chip = [...asks.querySelectorAll('.meet-ask')].find(c => c.textContent === x.q && !c.disabled); if (chip) chip.click(); });
       li.append(btn); ol.append(li); return li; });
