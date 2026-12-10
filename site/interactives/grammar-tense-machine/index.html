@@ -81,13 +81,14 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em
 
 
 
+
 /*LA-THEME*/
 :root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
 html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
 html{background-color:var(--page)!important;background-attachment:fixed}
 body{background:transparent!important;font-family:var(--thfont)!important}
 h1,h2,h3,.kick{font-family:var(--thhead)}
-.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 52 l60 -30 l8 8 l-60 30 l-12 4z M86 28 l6 6%22/%3E%3Ctext x=%22120%22 y=%2248%22 font-family=%22Georgia,serif%22 font-size=%2230%22 fill=%22rgba(255,255,255,.24)%22 stroke=%22none%22%3EA B C%3C/text%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
 .top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
 .top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
@@ -95,7 +96,7 @@ h1,h2,h3,.kick{font-family:var(--thhead)}
 .top h1 span{color:var(--band2)!important}
 .btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
 .tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
-html{background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.12) 27px 28px)!important}body::before{content:"";position:fixed;left:38px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.28);pointer-events:none}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
 /*END-LA-THEME*/
 </style>
 </head>
