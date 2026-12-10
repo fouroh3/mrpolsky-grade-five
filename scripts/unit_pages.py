@@ -255,7 +255,7 @@ def build_hub(b, subj, unit):
                  f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>')
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{b.unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
             f'{b.lesson_picker(frm, unit, unit["path"])}{b.hero(frm, unit["title"], unit["intro"], crumbs, unit, b.hub_actions(frm, unit))}'
-            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{"".join(parts)}</div>'
+            f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{backbone.sync_kickers("".join(parts), secs)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
     b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
