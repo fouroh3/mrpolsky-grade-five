@@ -621,16 +621,23 @@ UNIT_HOOKS = {
 # Resource tiles under a subject's unit grid: (icon, label, tooltip/one-liner, url). Only links checked in a real browser.
 SUBJECT_RESOURCES = {
  'math': ('Helpful for every math unit', [
-   ('target', 'Practice', 'Khan Academy: practice by topic', 'https://www.khanacademy.org/math/cc-fifth-grade-math'),
-   ('gamepad', 'Games', 'Math Playground: free math games', 'https://www.mathplayground.com/'),
-   ('cube', 'Build it', 'Polypad: virtual manipulatives', 'https://polypad.amplify.com/'),
-   ('chart', 'Graph it', 'Desmos: graph anything', 'https://www.desmos.com/calculator'),
-   ('book', 'Glossary', 'Every math word, explained', 'math/glossary.html')]),
+   ('assets/logos/khan.svg', 'Khan Academy', 'Practice by topic', 'https://www.khanacademy.org/math/cc-fifth-grade-math'),
+   (None, 'Math Playground', 'Free math games', 'https://www.mathplayground.com/'),
+   (None, 'Polypad', 'Virtual manipulatives', 'https://polypad.amplify.com/'),
+   ('assets/logos/desmos.svg', 'Desmos', 'Graph anything', 'https://www.desmos.com/calculator'),
+   ('book', 'Math glossary', 'Every math word, explained', 'math/glossary.html')]),
  'science': ('Helpful for every science unit', [
-   ('flask', 'Simulations', 'PhET: free science simulations', 'https://phet.colorado.edu/en/simulations/browse'),
-   ('sun', 'Space', 'NASA Space Place for kids', 'https://spaceplace.nasa.gov/'),
-   ('play', 'Nature', 'National Geographic Kids videos and facts', 'https://kids.nationalgeographic.com/'),
-   ('book', 'Glossary', 'Every science word, explained', 'science/glossary.html')]),
+   ('https://phet.colorado.edu/assets/img/phetNavigationMenubar/phet-logo-trademarked.png', 'PhET', 'Free science simulations', 'https://phet.colorado.edu/en/simulations/browse'),
+   (None, 'NASA Space Place', 'Space and Earth science for kids', 'https://spaceplace.nasa.gov/'),
+   (None, 'National Geographic Kids', 'Animal and nature videos and facts', 'https://kids.nationalgeographic.com/'),
+   ('book', 'Science glossary', 'Every science word, explained', 'science/glossary.html')]),
+ 'social': ('Helpful for every social studies unit', [
+   ('https://www.canadashistory.ca/getmedia/403579d5-882a-4f8e-8469-6e0b06c7ac59/en-logo-2.png?width=187&height=63&ext=.png', "Canada's History", 'Stories, videos and lessons', 'https://www.canadashistory.ca/education'),
+   (None, 'Historica Canada', 'Learning tools and Heritage-style stories', 'https://education.historicacanada.ca/'),
+   (None, 'Ducksters History', 'Ancient history for kids', 'https://www.ducksters.com/history/')]),
+ 'la': ('Helpful for every language arts unit', [
+   (None, 'Storyline Online', 'Famous people read picture books aloud', 'https://storylineonline.net/'),
+   (None, 'ReadWriteThink', 'Reading and writing tools and lessons', 'https://www.readwritethink.org/')]),
 }
 
 def resource_row(frm, subj):
@@ -638,11 +645,18 @@ def resource_row(frm, subj):
     if not r:
         return ''
     tiles = ''
-    for ic, label, tip, url in r[1]:
+    for art, name, tip, url in r[1]:
         ext = url.startswith('http')
         href = url if ext else link(frm, url)
         attrs = ' target="_blank" rel="noopener"' if ext else ''
-        tiles += f'<a class="res-tile" href="{href}"{attrs} title="{e(tip)}">{icon(ic)}<span><b>{e(label)}</b><small>{e(tip)}</small></span></a>'
+        if art and art.startswith(('assets/', 'http')):
+            src = art if art.startswith('http') else link(frm, art)
+            face = f'<img src="{src}" alt="{e(name)}" loading="lazy">'
+        elif art:
+            face = f'<span class="res-icon">{icon(art)}<b>{e(name)}</b></span>'
+        else:
+            face = f'<span class="res-name">{e(name)}</span>'
+        tiles += f'<a class="res-tile" href="{href}"{attrs} title="{e(name)}: {e(tip)}" aria-label="{e(name)}: {e(tip)}">{face}</a>'
     return f'<section class="res-row" aria-label="{e(r[0])}"><h2>{e(r[0])}</h2><div class="res-tiles">{tiles}</div></section>'
 
 def unit_card(frm, u, subj):
@@ -682,6 +696,7 @@ def build_subject(subj):
             cards = ''.join(unit_card(frm, u, subj) for u in ready if u.get('collection') == ci)
             if cards:
                 groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid" data-n="{cards.count('class=\"unit-card\"')}">{cards}</div></section>'
+        groups += f'<section class="topic-section">{resource_row(frm, subj)}</section>'
     elif ready:
         groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid subject-units" data-n="{len(ready)}" data-cols="{4 if len(ready) <= 8 else 5}" data-tcols="{next(c for c in (3, 4, 2, 5) if len(ready) % c != 1)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div>{resource_row(frm, subj)}</section>'
     else:
