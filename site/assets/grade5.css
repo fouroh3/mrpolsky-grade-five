@@ -2311,3 +2311,8 @@ nav.hp-who a:nth-child(n){margin:0}
 /* Meet the people, several people on one page: the phone column must not grow wider than its card (it caused sideways scrolling on phones) */
 .meet-stage .meet-pcell{min-width:0;max-width:100%}
 .meet-stage .meet-card.mp>.meet-pcell{width:100%;justify-content:center}
+
+/* Meet the people: every question rectangle in the list is the same size (all rows match the tallest one) */
+.meet-qlist ol,.meet-side.has-tabs .meet-qlist ol,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist ol{grid-auto-rows:1fr!important}
+.meet-qlist li{display:flex}
+.meet-qlist li button,.meet-side.has-tabs .meet-qlist li button,.meet-grid:not(.is-many) .meet-side.has-tabs .meet-qlist li button{height:100%!important;min-height:52px}
