@@ -58,10 +58,17 @@ function pinHtml(c) {
   const art = photoUri || arts.length === 1
     ? `<div class="art" style="${artStyle}"></div>`
     : `<div class="art fan">${arts.map(a => `<div style="background-image:url(${a})"></div>`).join('')}</div>`;
+  const PAL = ['#9cc1ff', '#7ee8d8', '#ffc08a', '#ffd27a', '#c8b6ff'];
+  const tiles = c.terms ? c.terms.map((t, i) => {
+    const fsz = t.length <= 8 ? 62 : t.length <= 12 ? 54 : t.length <= 16 ? 46 : 40;
+    return `<span style="background:${PAL[(i + c.title.length) % PAL.length]};font-size:${fsz}px;transform:rotate(${[-3, 2.5, -2, 3][i]}deg)">${esc(t)}</span>`;
+  }).join('') : '';
+  const termArt = c.terms ? `<div class="backdrop" style="${artStyle}"></div><div class="veil"></div><div class="terms"><div class="tk">Key words in this lesson</div><div class="tt">${tiles}</div></div>` : '';
   const n = c.title.length;
   const size = c.chips ? 130 : n > 64 ? 56 : n > 44 ? 66 : n > 26 ? 76 : 88;
   const kindWord = { Lesson: 'Free lesson', Unit: 'Free unit', Subject: 'Free lessons' }[c.kind] || 'Free';
   const inside = c.kind === 'Lesson' ? ['Video', 'Practice', 'Activities'] : ['Lessons', 'Videos', 'Practice'];
+  const artHtml = c.terms ? termArt : art;
   return `<!doctype html><meta charset=utf-8><style>
   *{box-sizing:border-box;margin:0}
   body{width:${W}px;height:${H}px;font-family:"Inter","Liberation Sans",Arial,sans-serif;background:${c.dark};color:#fff;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
@@ -84,7 +91,13 @@ function pinHtml(c) {
   .inside{display:flex;gap:10px;font-size:20px;font-weight:700;color:#fffffff0}.inside span{padding:8px 18px;border-radius:999px;background:#ffffff1c;border:1.5px solid #ffffff2e;white-space:nowrap}
   .credit{position:absolute;right:26px;top:520px;font-size:15px;font-weight:600;color:#ffffffe0;text-shadow:0 1px 6px #000c,0 0 2px #000a;letter-spacing:.01em}
   .url{font-size:21px;font-weight:800;letter-spacing:.03em;color:${c.accent2}}
-  </style>${art}<div class=fade></div><div class=top></div><div class=rim></div>
+    .backdrop{position:absolute;left:0;top:0;width:${W}px;height:560px;background-size:cover;background-position:right center;opacity:.55;filter:saturate(.9)}
+  .veil{position:absolute;left:0;top:0;width:${W}px;height:560px;background:radial-gradient(ellipse at 50% 55%,${c.dark}b8 0%,${c.dark}d9 60%,${c.dark}f2 100%)}
+  .terms{position:absolute;left:0;top:0;width:${W}px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 50px 90px;overflow:hidden}
+  .tk{font-size:19px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${c.accent2};margin-bottom:26px}
+  .tt{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 14px}
+  .tt span{color:#0b1f3a;font-family:"Inter Display",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;padding:10px 26px 12px;border-radius:22px;box-shadow:0 10px 28px #0007;white-space:nowrap}
+  </style>${artHtml}<div class=fade></div><div class=top></div><div class=rim></div>
   <div class=brand><img src="${logo}">MR. POLSKY</div>${c.photo ? `<div class=credit>${esc(c.photo.credit)}</div>` : ''}<div class=badge>${esc(kindWord)}</div>
   <div class=text>${c.kicker ? `<div class=k>${esc(c.kicker)}</div>` : ''}${c.unit ? `<div class=u>${esc(c.unit)}</div>` : ''}<h1>${esc(c.title)}</h1>${c.chips ? `<div class=chips>${c.chips.map(([m, col]) => `<span style="background:${col}">${esc(m)}</span>`).join('')}</div>` : ''}${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>
   <div class=foot><div class=inside>${inside.map(t => `<span>${t}</span>`).join('')}</div><div class=url>gradefive.mrpolsky.com</div></div>`;
