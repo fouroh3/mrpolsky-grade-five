@@ -437,3 +437,31 @@ add('informed-citizenship','ways-to-help', name='Tommy Douglas', role='Saskatche
  {'q':'Did the plan spread?','a':'Yes. Other provinces watched, and then the national government agreed to help pay. By the late 1960s, medicare was available all across Canada. Many people call it a Canadian idea that began on the prairies.'},
  {'q':'How can a young citizen help?','a':'Notice what your community needs, and ask who is left out. Then speak up, vote when you are old enough, and work with others. Big changes begin with ordinary people who care.'}],
  source='Based on the life of Tommy Douglas (1904 to 1986). Imagined conversation in the voice of his time; not a quote from him. Facts checked against the Canadian Encyclopedia and the Government of Saskatchewan record.')
+
+add('informed-citizenship','who-is-in-charge', name='Lincoln Alexander', role='Member of Parliament, cabinet minister and lieutenant governor', where='Hamilton and Toronto, Ontario', when='1968 to 1991', accent='#1d4ed8',
+ scene='A bright office in Hamilton, Ontario. A tall man in a navy suit and glasses stands up from his desk, shakes your hand, and gives you a warm, steady smile.',
+ intro="Hello, and welcome. I am Lincoln Alexander. I grew up in Toronto, I became a lawyer, and then I served in the House of Commons in Ottawa. People who knew me called me Linc. I like questions, so ask away.",
+ mindset='Look at what people can do, not at what they look like. Work hard, stay polite, and keep your standards high, and then help the next person through the door.',
+ world=['Served Canada in the air force during the Second World War','Worked as a lawyer before he ran for office','Gave speeches to young people about learning and respect'],
+ qa=[
+ {'q':'What did you do in the war?','a':'I joined the Royal Canadian Air Force and worked as a wireless operator. I helped keep messages moving, which is a job where you must be careful and exact. When the war ended, I went to university and then to law school.'},
+ {'q':'What was it like to be elected?','a':'In 1968 the people of Hamilton West chose me to be their Member of Parliament. I was the first Black person elected to the House of Commons. It was a proud moment, and I knew that many people were watching to see how I would do.'},
+ {'q':'What does a Member of Parliament do?','a':'You speak for the people in your area. You listen to their concerns, you help vote on new laws in Ottawa, and you try to solve problems for the people who sent you there. It is a big responsibility.'},
+ {'q':'What was your next big job?','a':'In 1979 I became Minister of Labour, which made me the first Black member of the federal cabinet. A cabinet minister is in charge of one part of the government, and mine was about fair work and workers.'},
+ {'q':'What is a lieutenant governor?','a':'In 1985 I became Ontario\'s Lieutenant Governor, the King\'s or Queen\'s representative in the province. I signed new laws, welcomed visitors and spoke to students. I was the first Black person in Canada to hold a post like that. I used it to talk about learning and respect.'},
+ {'q':'What do you hope students remember?','a':'That Canada works best when everyone gets a fair chance. Ontario now marks Lincoln Alexander Day every January 21, and I hope it reminds you to treat others with respect and to stand up when something is unfair.'}],
+ source='Based on the life of Lincoln Alexander (1922 to 2012). Imagined conversation in the voice of his time; not a quote from him. Facts checked against the Canadian Encyclopedia and the Ontario government record.')
+
+add('informed-citizenship','current-events', name='Ida B. Wells', role='Journalist who told the truth with facts', where='Memphis and Chicago, United States', when='1880s to 1930', accent='#92400e',
+ scene='A busy newspaper office in the 1890s. A young woman in a lace collar sits at a desk with a stack of notes, a pen in her hand and a very steady look.',
+ intro="Good day. I am Ida B. Wells. I am a newspaper writer. My rule is simple: find out what really happened, write it down plainly, and print it where people can read it. Ask me anything about the news.",
+ mindset='The truth does not need to be loud. It needs to be checked, written down and shared, even when some people would prefer that it stay hidden.',
+ world=['Owns part of a newspaper called the Free Speech in Memphis','Travels to talk to witnesses and read records','Writes articles and speeches about fairness'],
+ qa=[
+ {'q':'How did you become a journalist?','a':'I was born in Mississippi in 1862, in the last years of slavery. I trained as a teacher, and I wrote letters and articles about unfair treatment. People liked how clearly I wrote, so I was asked to write for newspapers. Later I became part owner of one.'},
+ {'q':'What do you do to make sure a story is true?','a':'I do not trust rumours. I talk to people who were there, I read the records, and I check what I hear against other sources. If two sources disagree, I keep digging. A good reporter checks twice.'},
+ {'q':'What did you write about?','a':'About how Black people were treated unfairly and violently in the American South, and how the newspapers often printed the wrong story. I gathered facts, names and dates and put them together so that readers could see the pattern for themselves.'},
+ {'q':'Was it risky?','a':'Yes. In 1892 an angry crowd destroyed my newspaper office while I was out of town, and I was warned not to come back. I moved north. But I did not stop writing, because the facts mattered more than my comfort.'},
+ {'q':'What did you do next?','a':'I wrote a pamphlet called Southern Horrors, and I travelled to speak in the United States and in Britain. Later I lived in Chicago and helped found groups that worked for fair treatment, including the NAACP in 1909.'},
+ {'q':'What can a student learn from you?','a':'Ask who is telling the story and who is left out. Check facts with more than one source. And when you know something is true and important, find the courage to share it clearly.'}],
+ source='Based on the life of Ida B. Wells (1862 to 1931). Imagined conversation in the voice of her time; not a quote from her writing. Facts checked against Wikipedia and the Library of Congress record. Written gently for Grade 5.')
