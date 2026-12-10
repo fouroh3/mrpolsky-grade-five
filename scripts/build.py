@@ -625,14 +625,14 @@ SUBJECT_RESOURCES = {
    ('assets/logos/math-playground.png', 'Math Playground', 'Free math games', 'https://www.mathplayground.com/'),
    ('assets/logos/polypad.png', 'Polypad', 'Virtual manipulatives', 'https://polypad.amplify.com/'),
    ('assets/logos/desmos.svg', 'Desmos', 'Graph anything', 'https://www.desmos.com/calculator'),
-   ('book', 'Math glossary', 'Every math word, explained', 'math/glossary.html')]),
+   ('assets/logos/math-glossary.png', 'Math glossary', 'Every math word, explained', 'math/glossary.html')]),
  'science': ('Helpful for every science unit', [
-   ('https://phet.colorado.edu/assets/img/phetNavigationMenubar/phet-logo-trademarked.png', 'PhET', 'Free science simulations', 'https://phet.colorado.edu/en/simulations/browse'),
+   ('assets/logos/phet.png', 'PhET', 'Free science simulations', 'https://phet.colorado.edu/en/simulations/browse'),
    ('assets/logos/nasa-space-place.png', 'NASA Space Place', 'Space and Earth science for kids', 'https://spaceplace.nasa.gov/'),
    ('assets/logos/natgeo-kids.png', 'National Geographic Kids', 'Animal and nature videos and facts', 'https://kids.nationalgeographic.com/'),
-   ('book', 'Science glossary', 'Every science word, explained', 'science/glossary.html')]),
+   ('assets/logos/science-glossary.png', 'Science glossary', 'Every science word, explained', 'science/glossary.html')]),
  'social': ('Helpful for every social studies unit', [
-   ('https://www.canadashistory.ca/getmedia/403579d5-882a-4f8e-8469-6e0b06c7ac59/en-logo-2.png?width=187&height=63&ext=.png', "Canada's History", 'Stories, videos and lessons', 'https://www.canadashistory.ca/education'),
+   ('assets/logos/canadas-history.png', "Canada's History", 'Stories, videos and lessons', 'https://www.canadashistory.ca/education'),
    ('assets/logos/historica.png', 'Historica Canada', 'Learning tools and Heritage-style stories', 'https://education.historicacanada.ca/'),
    ('assets/logos/ducksters.png', 'Ducksters History', 'Ancient history for kids', 'https://www.ducksters.com/history/')]),
  'la': ('Helpful for every language arts unit', [
