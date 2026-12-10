@@ -339,3 +339,17 @@ add('wonder','parts-4-5-jack-justin', name='Julian Albans (from Wonder)', role='
  {'q':'What could you have done instead?','a':'Said hello. Asked a normal question, like what he likes to read. Listened. Treated him like I would want to be treated. It would have taken ten seconds, and it would have changed a lot.'},
  {'q':'What should readers think about you?','a':'That a bully is a person who made a bad choice, not a monster. That means a person can make better choices, but they have to want to. It is the reason Mr. Browne\'s precept matters: when given the choice between being right and being kind, choose kind.'}],
  source='A character in the novel Wonder by R. J. Palacio. Imagined conversation to help readers think about the book. Julian never gets to speak for himself in Wonder, so these answers are our imagining, not quotes from the novel. The picture is an imagined likeness.')
+
+add('wonder','parts-2-3-via-summer', name='Via Pullman (from Wonder)', role='High school student, August\'s older sister (a character in the novel)', where='The Pullman family kitchen', when='Fall of her first year in high school', accent='#15803d',
+ scene='After school, a girl with long dark hair in a green hoodie sits at the kitchen table, a backpack at her feet, a half-finished snack in front of her.',
+ intro="Hi. I'm Via, short for Olivia. I'm August's big sister. People ask me about him all the time, and I like talking about him. Sometimes, though, I wish somebody would ask about me too.",
+ mindset='You can love someone with all your heart and still need to be seen yourself. Both can be true.',
+ world=['Starts high school and has to make new friends','Looks after her little brother, and loves him a lot','Tries out for the school play'],
+ qa=[
+ {'q':'What is it like to be Auggie\'s sister?','a':'Mostly it is wonderful. He is funny and brave, and I would do anything for him. I am also the one who has to be the grown-up when my parents are busy. That is a lot to carry when you are fifteen.'},
+ {'q':'What is the thing about the sun and planets?','a':'In our family, Auggie is the sun, and the rest of us are planets that orbit him. That is not his fault. He needs extra care. But sometimes a planet wants to be noticed too.'},
+ {'q':'Do you ever feel left out?','a':'Yes, and then I feel guilty for feeling that way. I know my parents love me. I understand why Auggie gets so much attention. Still, I wish they asked how my day went before they asked about his.'},
+ {'q':'What happened with your best friend?','a':'Miranda and I had been friends for years. When high school began, she drifted away, and I did not understand why. It hurt. I had to learn how to make new friends and be on my own for a while.'},
+ {'q':'Why do you protect Auggie so fiercely?','a':'Because I have seen people stare and laugh at him. It makes me furious. But I also know that I cannot always be there. He needs to find his own strength, and in the end he does.'},
+ {'q':'What do you want readers to remember?','a':'Everyone in a family has a story, not just the person in the middle. If your sibling needs extra help, you matter too, and it is OK to ask for what you need.'}],
+ source='A character in the novel Wonder by R. J. Palacio. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')

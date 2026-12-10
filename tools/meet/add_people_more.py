@@ -27,6 +27,7 @@ PH = {
  'Harry Colebourn': {'src': 'assets/units/la/meet/sq/colebourn.jpg', 'alt': 'Harry Colebourn in a Canadian army officer cap and uniform, in a colourised portrait', 'credit': 'Colourised portrait of Harry Colebourn supplied by Mr. Polsky (photogra-fix.com)', 'href': 'https://www.photogra-fix.com/post/2017/11/19/the-soldier-who-gave-the-world-winnie-the-pooh'},
  'Summer Dawson': {'src': 'assets/units/la/meet/sq/summer.jpg', 'alt': 'An imagined picture of Summer Dawson, a smiling girl with a purple headband and a pink cardigan', 'credit': 'Illustration made with AI for this site by Mr. Polsky'},
  'Julian Albans': {'src': 'assets/units/la/meet/sq/julian.jpg', 'alt': 'An imagined picture of Julian Albans, a boy with swept hair and a navy sweater over a white collar', 'credit': 'Illustration made with AI for this site by Mr. Polsky'},
+ 'Via Pullman': {'src': 'assets/units/la/meet/sq/via.jpg', 'alt': 'An imagined picture of Via Pullman, a girl with long dark hair and a green hoodie', 'credit': 'Illustration made with AI for this site by Mr. Polsky'},
  'Elsie MacGill': ph('macgill', 'Elsie macgill.jpg', 'Elsie MacGill with round glasses, in a portrait from the 1940s', 'Elsie Gregory MacGill, Library and Archives Canada, public domain'),
  'Farley Mowat': ph('mowat', 'Farley Mowat 1993.jpg', 'Farley Mowat smiling, with a white beard, in 1993', 'Belleville Intelligencer, CC0'),
  'Ernest Thompson Seton': ph('seton', 'Ernest Thompson Seton, head-and-shoulders portrait, facing slightly left LCCN91784656 (cropped).jpg', 'Ernest Thompson Seton, a young man with dark curly hair and a moustache', 'Library of Congress, public domain'),
@@ -34,7 +35,7 @@ PH = {
  'Reginald Fessenden': ph('fessenden', 'Fessenden.JPG', 'Reginald Fessenden in round glasses, with a beard', 'Unknown photographer, public domain'),
  'Thomas': ph('willson', 'Thomas Leopold Willson.jpg', 'Thomas Willson in a dark suit, in a portrait from about 1900', 'Unknown photographer, public domain'),
 }
-LOOK = { 'Julian Albans': ('m','child'), 'Summer Dawson': ('f','child'), 'Harry Colebourn': ('m','adult'), 'Gary Paulsen': ('m','elder'), 'Beatrice Worsley': ('f','adult'), 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
+LOOK = { 'Via Pullman': ('f','adult'), 'Julian Albans': ('m','child'), 'Summer Dawson': ('f','child'), 'Harry Colebourn': ('m','adult'), 'Gary Paulsen': ('m','elder'), 'Beatrice Worsley': ('f','adult'), 'Elsie MacGill': ('f','adult'), 'Farley Mowat': ('m','adult'), 'Ernest Thompson Seton': ('m','adult'), 'Alexander Graham Bell': ('m','elder'), 'Reginald Fessenden': ('m','adult'), 'Thomas': ('m','adult'),
  'Grace Hopper': ('f','elder'), 'Rachel Carson': ('f','adult'), 'Benjamin Franklin': ('m','elder'), 'Luke Howard': ('m','adult'), 'Ahmes': ('m','adult'),
  'Simon Stevin': ('m','adult'), 'Fibonacci': ('m','adult'), 'Katherine Johnson': ('f','adult'), 'Florence Nightingale': ('f','adult'), 'Blaise Pascal': ('m','adult'),
  'Pauline Johnson': ('f','adult'), 'L. M. Montgomery': ('f','adult'), 'Noah Webster': ('m','elder'), 'Frederick Douglass': ('m','adult')}
@@ -64,6 +65,7 @@ WHY = {
  'Harry Colebourn': "Harry Colebourn was a Canadian army veterinarian from Winnipeg. On August 24, 1914, he bought a black bear cub at White River, Ontario, and named her Winnipeg. He left her at the London Zoo when he went to the war in France. A boy named Christopher Robin Milne loved her, and his father A. A. Milne wrote the Winnie-the-Pooh stories.",
  'Summer Dawson': ("Why this story matters here", "Summer is a character in Wonder, a novel by R. J. Palacio. She sits with August Pullman at lunch when he is alone, and over time she becomes a true friend. Her chapters show that kindness is a choice that anyone can make."),
  'Julian Albans': ("Why this story matters here", "Julian is a character in Wonder, a novel by R. J. Palacio. He is one of the classmates chosen to welcome August, and he treats August unkindly. The novel is told by several narrators, and readers can think about why people hurt others and what it takes to choose kindness instead."),
+ 'Via Pullman': ("Why this story matters here", "Via is a character in Wonder, a novel by R. J. Palacio. She is August's older sister, and she has her own chapters. Through her, readers see what it is like to love someone very much while also wanting to be noticed yourself."),
 }
 def key(name, table): return next((k for k in table if name.startswith(k)), None)
 added = 0
