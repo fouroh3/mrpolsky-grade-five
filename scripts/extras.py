@@ -267,13 +267,15 @@ def true_story(l):
                   f'<div class="beat-body"><h3>{e(b["title"])}</h3><p>{e(b["text"])}</p></div></li>')
     wi = s.get('whatif')
     out = ('<div class="story" id="true-story"><div class="story-head"><div class="section-kicker">The true story</div>'
-           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>'
-           f'<ol class="story-beats">{beats}</ol>')
+           f'<h3 class="story-title">{e(s["title"])}</h3>' + (f'<p class="story-dek">{e(s["dek"])}</p>' if s.get('dek') else '') + '</div>')
     ph = s.get('photo')
+    fig = ''
     if ph:
         cr = f'<small>Photo: {e(ph["credit"])}' + (f' · <a href="{e(ph["href"])}" rel="noopener">{e(ph["license"])}</a>' if ph.get('href') else f' · {e(ph["license"])}') + '</small>'
-        out += (f'<figure class="story-photo{" story-photo-portrait" if ph.get("portrait") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
-                f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
+        fig = (f'<figure class="story-photo{" story-photo-portrait" if ph.get("portrait") else ""}"><img src="{e(ph["src"])}" alt="{e(ph["alt"])}" loading="lazy" decoding="async">'
+               f'<figcaption>{e(ph["caption"])} {cr}</figcaption></figure>')
+    # With a photo, the timeline and the picture sit side by side (photo beside the beats, stacking on narrow screens)
+    out += (f'<div class="story-main{" has-photo" if fig else ""}"><ol class="story-beats">{beats}</ol>{fig}</div>')
     if wi:
         out += f'<aside class="story-whatif"><strong>{e(wi.get("title", "What if it had gone the other way?"))}</strong><p>{e(wi["text"])}</p></aside>'
     if s.get('sources'):
@@ -286,7 +288,8 @@ def wow_facts(l):
     if not w:
         return ''
     items = ''.join(f'<li><strong>{e(b)}</strong><span>{e(t)}</span></li>' for b, t in w['items'])
-    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul>{items}</ul></section>'
+    long = any(max(len(x) for x in str(b).split() or ['']) >= 10 for b, _ in w['items'])  # one long word: every big word in the strip shrinks together so they stay matched
+    return f'<section class="wow" aria-label="{e(w.get("title", "Wait, really?"))}"><h3>{e(w.get("title", "Wait, really?"))}</h3><ul{" class=\"has-long\"" if long else ""}>{items}</ul></section>'
 def story(l, link_to):
     """Story-first opener (Daniel, Dec 2026): a short, true, illustrated story that hooks the lesson.
     l['story'] = {kicker?, title, label?, panels[{img, alt, title, text, say?}], wonder?{title,text}, source?}.

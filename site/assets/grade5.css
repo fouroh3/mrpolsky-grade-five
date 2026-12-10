@@ -2443,3 +2443,57 @@ nav.hp-who a:nth-child(n){margin:0}
  .gloss-group dl{grid-template-columns:1fr}
 }
 @media(min-width:761px){.gloss-finder .gloss-chips{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}.gloss-finder .gloss-chip{width:100%;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:14px}}
+
+/* Photo placement (Dec 10): a true-story photo sits BESIDE its timeline, never alone in a half-empty row.
+   Wide screens: timeline left, photo right (sticky while you read). Below 900px the photo stacks under the timeline at a sensible size. */
+.story .story-main{display:block}
+.story .story-main.has-photo{display:grid;grid-template-columns:minmax(0,1fr) clamp(15rem,28%,21rem);column-gap:clamp(1.5rem,3vw,2.75rem);align-items:start}
+.story .story-main.has-photo .story-photo{margin:var(--sp-5,2rem) 0 0;max-width:none;position:sticky;top:6.5rem}
+.story .story-main.has-photo .story-photo img{aspect-ratio:4/5;max-height:28rem;height:auto;object-fit:cover;object-position:50% 20%}
+.story .story-main.has-photo .story-photo-portrait img{aspect-ratio:auto;object-fit:contain;max-height:30rem}
+@media(max-width:1000px) and (min-width:721px){
+ .story .story-main.has-photo{grid-template-columns:minmax(0,1fr) clamp(11rem,27%,14rem);column-gap:1.5rem}
+ .story .story-main.has-photo .story-photo{top:5.5rem}
+}
+@media(max-width:720px){
+ .story .story-main.has-photo{grid-template-columns:minmax(0,1fr)}
+ .story .story-main.has-photo .story-photo{position:static;margin-top:var(--sp-4,1.5rem);max-width:26rem}
+ .story .story-main.has-photo .story-photo img{aspect-ratio:4/3;max-height:20rem}
+ .story .story-main.has-photo .story-photo-portrait{max-width:17rem}
+ .story .story-main.has-photo .story-photo-portrait img{aspect-ratio:auto;max-height:24rem}
+}
+
+/* Timeline labels (Dec 10): the date/label column is wider and wraps, so long labels ("Casting Auggie") never run under the dots or headings */
+.story{--wc:7.4rem}
+.story .beat{grid-template-columns:var(--wc) minmax(0,1fr)}
+.story .beat::before{left:calc(var(--wc) + .2rem)}
+.story-beats::before{left:calc(var(--wc) + .5rem)}
+.story .beat-when{min-width:0;padding-right:.2rem}
+.story .beat-when b{font-size:1.05rem;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
+.story .beat-when small{overflow-wrap:break-word}
+@media(max-width:1000px) and (min-width:601px){.story{--wc:6.2rem}.story .beat-when b{font-size:1rem}}
+@media(max-width:600px){
+ .story .beat{grid-template-columns:minmax(0,1fr)}
+ .story .beat::before{left:0}
+ .story-beats::before{left:.45rem}
+ .story .beat-when b{white-space:normal}
+}
+.story .story-main.has-photo .story-photo-portrait{max-width:20rem}
+@media(max-width:720px){.story .story-main.has-photo .story-photo-portrait{max-width:20rem}}
+.story .beat-when b{white-space:normal}
+/* Region/IC mini timelines: wider date column so "September 16, 1835" wraps cleanly instead of clipping */
+.rv-timeline li{grid-template-columns:7.4rem minmax(0,1fr)}
+.rv-timeline b{overflow-wrap:break-word}
+@media(max-width:480px){.rv-timeline li{grid-template-columns:6.4rem minmax(0,1fr)}}
+
+/* Chapter jump bar (Dec 10): roomy pills so labels like "pp. 3–23" never touch the border */
+.chapter-guide .chapter-jump{gap:.55rem .6rem;margin:0 0 1.1rem}
+.chapter-guide .chapter-jump span{margin-right:.5rem;font-weight:700;letter-spacing:.02em}
+.chapter-guide .chapter-jump a{padding:.45rem 1.05rem;min-width:0;min-height:40px;border-radius:999px;font-size:.92rem;white-space:nowrap;line-height:1.2}
+.chapter-guide .chapter-jump a:hover,.chapter-guide .chapter-jump a:focus-visible{background:var(--g5-soft,#eef3fb);border-color:var(--unit-accent,#c2410c)}
+.chapter-guide .chapter-tip{margin-bottom:1.1rem}
+/* "Wait, really?" strip: long big words (Northernmost, Decomposer) shrink to fit their column instead of running into the next one */
+.wow ul.has-long strong{font-size:clamp(1.35rem,2.6vw,1.85rem);overflow-wrap:anywhere}
+.wow li{min-width:0}
+/* Glossary pronunciations may wrap at their hyphens instead of running out of the card */
+.gloss-card .gloss-say{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.25}

@@ -74,9 +74,19 @@ def chapter_guide(b, frm, chapters, key='novel'):
                   '<h4>Chapter questions</h4><p class="chapter-tip">Answer in full sentences. Restate the question, answer it, and back it up with details from the chapter in your own words. '
                   + ('Your answers save on this device only, and nothing is sent anywhere. Try first, then compare with a strong answer.' if c.get('answers') else '')
                   + f'</p><ol class="chapter-questions">{qs}</ol></div></details>')
-    jump = ''.join(f'<a href="#chapter-{c["n"]}">{(i + 1) if c.get("label") else c["n"]}</a>' for i, c in enumerate(chapters))
-    jump_label = 'Jump to section' if any(c.get('label') for c in chapters) else 'Jump to chapter'
-    return (f'<div class="chapter-guide"><div class="chapter-jump" aria-label="{jump_label}"><span>{jump_label}</span>{jump}</div>{cards}</div>')
+    def _jl(i, c):
+        lab = c.get('label') or ''
+        if '·' in lab:                      # "Part One · pp. 3–23" -> "pp. 3–23"
+            return lab.split('·', 1)[1].strip()
+        if lab.startswith('Chapter '):
+            return 'Ch. ' + lab[8:]
+        return lab or f'Ch. {c["n"]}'
+    jump_label = 'Jump to'
+    jump = ''
+    if len(chapters) > 1:                   # one section needs no jump bar
+        links = ''.join(f'<a href="#chapter-{c["n"]}" title="{e(c.get("label") or "Chapter " + str(c["n"]))}: {e(c["title"])}">{e(_jl(i, c))}</a>' for i, c in enumerate(chapters))
+        jump = f'<div class="chapter-jump" aria-label="Jump to a chapter or section"><span>{jump_label}</span>{links}</div>'
+    return (f'<div class="chapter-guide">{jump}{cards}</div>')
 
 def centrepiece(b, frm, c):
     """Optional big, dark hub feature: the unit's flagship interactive, shown before the lesson list."""
