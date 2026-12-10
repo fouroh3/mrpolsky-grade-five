@@ -2497,3 +2497,10 @@ nav.hp-who a:nth-child(n){margin:0}
 .wow li{min-width:0}
 /* Glossary pronunciations may wrap at their hyphens instead of running out of the card */
 .gloss-card .gloss-say{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+
+/* Ad directly under the hero banner: a short banner that stays in the flow, and collapses cleanly if Google has no ad to show. */
+.reference-unit-main>.advertising-break[data-ad-placement="under-hero"]{margin:14px 0 6px;padding:10px 0 12px;border:1px solid var(--line,#e4eaf1);border-radius:12px}
+.reference-unit-main>.advertising-break[data-ad-placement="under-hero"] .ad-label{margin-bottom:6px}
+.advertising-break:has(.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
+.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+@media print{.advertising-break{display:none!important}}

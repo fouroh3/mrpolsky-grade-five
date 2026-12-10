@@ -545,7 +545,7 @@ def build_region_lesson(unit, i, l):
     blocks.append(('big_picture', 'big-picture', extras.big_picture(l, secs, aside=glance)))
     page_html, secs = backbone.assemble(blocks, True)
     body = (f'<div class="unit-system unit-lesson" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}'
+            f'{lesson_picker(frm, unit, l["path"])}{hero(frm, l["title"], l["intro"], crumbs, unit)}{ad(frm, "under-hero")}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{page_html}{lesson_steps(frm, unit, i, 'nav_title')}{pager}{extras.lexicon(unit)}</div>'
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
@@ -586,7 +586,7 @@ def build_regions_hub(unit):
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
-            f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
+            f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}{ad(frm, "under-hero")}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"], kicker="Video")}{ad(frm, "early")}'
