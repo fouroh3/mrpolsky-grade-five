@@ -519,8 +519,7 @@ a.subject-unit-card:hover,a.home-subject:hover{border-color:#2563c5}
 .rx-cards .lesson-card-body strong{color:#102345}.rx-cards .lesson-card-body small{color:#475569}.dark .rx-cards .lesson-card{background:#16233f}.dark .rx-cards .lesson-card-body strong{color:#f1f5f9}.dark .rx-cards .lesson-card-body small{color:#cbd5e1}
 .idea-visual figure svg{max-width:240px!important}
 
-/* =======================================================
-   Navigation pass: home, subject and audience pages, footer map, search,
+/* ================================================   Navigation pass: home, subject and audience pages, footer map, search,
    lesson step dots, hub buttons, focus. Built on the shared tokens above.
    ===================================================================== */
 :where(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:6px}
@@ -678,8 +677,7 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .dark .pv-digits .pt{color:#edf4ff}
 
 
-/* =======================================================
-   Template changes from Daniel's review: small learning-goals dropdown,
+/* ================================================   Template changes from Daniel's review: small learning-goals dropdown,
    word pills, and hero banners whose text never sits on the art.
    ===================================================================== */
 /* Learning goals: one slim line that opens */
@@ -763,8 +761,7 @@ a.home-subject:hover{transform:translateY(-2px);border-color:var(--tile,#2563c5)
 .dig-card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 .dig-card p{margin:.2rem 0 .8rem;line-height:1.6}
 
-/* =======================================================
-   LAYOUT SYSTEM v2 (deliberate pass, Dec 2026)
+/* ================================================   LAYOUT SYSTEM v2 (deliberate pass, Dec 2026)
    Grid:   page = left rail 185 / reading column / right rail 220 (unchanged)
            reading column max ~ 744px, text measure <= 68ch
    Rhythm: one spacing scale (--sp-1..6) for gaps; sections are separated by
@@ -2339,3 +2336,39 @@ nav.hp-who a:nth-child(n){margin:0}
  .dark .unit-section-nav{background:rgba(16,24,38,.96)!important;border-color:#2b3a52!important}
 }
 @media(min-width:761px) and (max-width:1150px){.unit-section-nav{top:76px}}
+/* ---- Site-wide: header always runs the full width, like unit pages (research, teachers, about, contact pages had a narrow centred header) ---- */
+@media(min-width:1151px){.site-header .nav-inner{max-width:2200px!important;padding-left:clamp(16px,1.8vw,32px);padding-right:clamp(16px,1.8vw,32px)}}
+
+/* ---- Research tools hub ---- */
+.rs-hub{max-width:1180px;margin:0 auto;padding:1rem 0 3rem}
+.rs-hub h2{font-size:1.2rem;margin:0 0 .6rem;line-height:1.2}
+.rs-hub-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem 2rem;align-items:center;padding:1.2rem 1.4rem;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,#2563c5 14%,var(--g5-card,#fff)),var(--g5-card,#fff) 70%);border:1.5px solid var(--g5-line,#dbe4f0);margin-bottom:1.2rem}
+.rs-hub-head h1{font-size:clamp(1.7rem,3vw,2.3rem);margin:.1rem 0 .3rem;line-height:1.1}.rs-hub-intro p{margin:0;max-width:52ch;color:var(--g5-muted,#536481)}
+.rs-hub-tools h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--g5-muted,#536481)}
+.rs-hub .rs-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rs-hub .rs-tool{grid-template-columns:1fr;row-gap:.1rem;padding:.7rem .75rem;align-content:start}.rs-hub .rs-tool span{font-size:1.4rem;grid-row:auto}
+.rs-steps2{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;counter-reset:s}
+.rs-steps2 li{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .8rem;border:1.5px solid var(--g5-line,#dbe4f0);border-radius:12px;background:var(--g5-card,#fff)}
+.rs-steps2 b{font-size:.98rem}.rs-steps2 small{font-size:.85rem;line-height:1.35;color:var(--g5-muted,#536481)}
+.rs-n{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#2563c5;color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.2rem}
+.rs-filter{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;margin:0 0 .9rem;position:sticky;top:0;z-index:5;padding:.5rem 0;background:var(--bg,#f4f7fc)}
+.dark .rs-filter{background:var(--g5-soft,#0f1d31)}
+.rs-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.rs-pill{min-height:44px;padding:.35rem .95rem;border-radius:999px;border:1.5px solid var(--g5-line,#dbe4f0);background:var(--g5-card,#fff);color:var(--g5-ink,#102640);font:inherit;font-weight:650;cursor:pointer}
+.rs-pill[aria-pressed="true"]{background:#2563c5;border-color:#2563c5;color:#fff}
+.rs-search input{min-height:44px;width:min(100%,300px);padding:.4rem .9rem;border-radius:999px;border:1.5px solid var(--g5-line,#dbe4f0);background:var(--g5-card,#fff);color:var(--g5-ink,#102640);font:inherit}
+.rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rs-subj{margin:0 0 1.4rem}.rs-subj[hidden],.rs-unit[hidden]{display:none}
+.rs-hub .rs-unit-list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.rs-hub .rs-unit{border-left:5px solid var(--unit-accent,#2563c5);background:var(--g5-card,#fff)}.rs-hub .rs-unit[open]{grid-column:1/-1}
+.rs-hub .rs-unit>summary{flex-direction:row;align-items:center;gap:.7rem;list-style:none}.rs-hub .rs-unit>summary::-webkit-details-marker{display:none}
+.rs-unit-mark{font-size:1.5rem;width:2rem;text-align:center;flex:none}.rs-unit-t{display:flex;flex-direction:column;min-width:0;flex:1}.rs-unit-t b{font-size:1rem;line-height:1.2}.rs-unit-t small{font-size:.82rem}
+.rs-unit-go{font-size:.85rem;font-weight:700;color:var(--unit-accent,#2563c5)}.rs-unit-go::after{content:" ▾"}.rs-unit[open] .rs-unit-go::after{content:" ▴"}
+.dark .rs-unit-go,.dark .rs-hub .rs-more{color:color-mix(in srgb,var(--unit-accent,#60a5fa) 40%,#fff)}
+.rs-empty{padding:1rem;border:1.5px dashed var(--g5-line,#dbe4f0);border-radius:12px}
+.dark .rs-hub-head{background:linear-gradient(120deg,color-mix(in srgb,#2563c5 22%,var(--g5-card)),var(--g5-card) 70%)}
+@media(max-width:1000px){.rs-hub-head{grid-template-columns:1fr}.rs-steps2{grid-template-columns:repeat(3,minmax(0,1fr))}.rs-hub .rs-unit-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rs-hub .rs-tools{grid-template-columns:1fr}.rs-hub .rs-tool{grid-template-columns:auto 1fr;column-gap:.6rem}.rs-hub .rs-tool span{grid-row:span 2}.rs-steps2{grid-template-columns:1fr}.rs-steps2 li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem}.rs-steps2 .rs-n{grid-row:span 2;margin:0}.rs-hub .rs-unit-list{grid-template-columns:1fr}.rs-search input{width:100%}.rs-search{flex:1 1 100%}.rs-hub-head{padding:1rem}}
+@media print{.rs-filter,.rs-hub-head{display:none}}
+.site-header .subject-nav-trigger{white-space:nowrap}
+@media(min-width:641px) and (max-width:1000px){.rs-steps2{grid-template-columns:repeat(6,minmax(0,1fr))}.rs-steps2 li{grid-column:span 2}.rs-steps2 li:nth-child(n+4){grid-column:span 3}}
