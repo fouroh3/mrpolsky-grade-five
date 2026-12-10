@@ -325,3 +325,17 @@ add('wonder','parts-2-3-via-summer', name='Summer Dawson (from Wonder)', role='F
  {'q':'What do you tell kids who are not sure what to do?','a':'Start small. Say hi. Sit down. Ask a question. You do not have to be perfect. You just have to be kind, and kind is something you can do on any day.'},
  {'q':'What does Wonder mean to you?','a':'That the world would be better if people looked at the person and not just at the face. And if everyone chose kind, even in small ways, a school would feel very different.'}],
  source='A character in the novel Wonder by R. J. Palacio. Imagined conversation about the book; this is not a quote from the novel. The picture is an imagined likeness.')
+
+add('wonder','parts-4-5-jack-justin', name='Julian Albans (from Wonder)', role='Fifth grader at Beecher Prep (a character in the novel)', where='The school hallway', when='Fall, fifth grade', accent='#1e3a8a',
+ scene='The bell has just rung. A neat boy in a navy sweater leans against a locker, arms folded, with a small, careful smile.',
+ intro="Hey. I'm Julian. I know what you've heard. Go ahead and ask your questions. I'll give you straight answers, and you can decide for yourself what you think.",
+ mindset='What you say and do to someone is a choice. Think about it before you make it, because other people will feel it for a long time.',
+ world=['Tries to look confident in front of his friends','Is picked as a welcome buddy for Auggie','Learns that words can hurt more than he thought'],
+ qa=[
+ {'q':'How did you treat Auggie?','a':'Not well. I stared, I said unkind things and I made fun of how he looks. I gave him a mean nickname and I left him notes that were meant to hurt. It is hard to say, but it is true.'},
+ {'q':'Why did you act that way?','a':'It is not an excuse, but I think I was afraid. Auggie was different from anyone I had met, and I did not know how to handle it. Some kids hide behind being cool, and I was one of them.'},
+ {'q':'Did your friends make it worse?','a':'They sure did. When other kids laugh, it feels like permission to keep going. I wish I had been the one to stop instead of the one to start.'},
+ {'q':'What do you think about Jack standing up to you?','a':'It made me angry then. But it showed that someone was willing to say this is wrong. It takes courage to stand up to a popular kid, and Jack did.'},
+ {'q':'What could you have done instead?','a':'Said hello. Asked a normal question, like what he likes to read. Listened. Treated him like I would want to be treated. It would have taken ten seconds, and it would have changed a lot.'},
+ {'q':'What should readers think about you?','a':'That a bully is a person who made a bad choice, not a monster. That means a person can make better choices, but they have to want to. It is the reason Mr. Browne\'s precept matters: when given the choice between being right and being kind, choose kind.'}],
+ source='A character in the novel Wonder by R. J. Palacio. Imagined conversation to help readers think about the book. Julian never gets to speak for himself in Wonder, so these answers are our imagining, not quotes from the novel. The picture is an imagined likeness.')
