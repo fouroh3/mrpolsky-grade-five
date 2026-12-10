@@ -576,12 +576,12 @@ def build_regions_hub(unit):
             f'{lesson_picker(frm, unit, unit["path"])}{hero(frm, unit["title"], unit["intro"], crumbs, unit, hub_actions(frm, unit))}'
             f'<div class="reference-columns"><div class="reference-content">{section_nav(secs)}{extras.unit_big_picture(unit, L, journey=False)}{region_explorer(frm, unit)}{region_compare(unit, L)}'
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
-            f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"])}{ad(frm, "early")}'
+            f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"], kicker="Video")}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
             f'{ad(frm, "reading-break")}{research.bar(sys.modules[__name__], frm, unit["id"])}{activities_section(frm, unit["activities"])}'
-            f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For parents and teachers</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
+            f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For grown-ups</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
             f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>'
             f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
