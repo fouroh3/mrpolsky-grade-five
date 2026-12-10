@@ -725,6 +725,10 @@ def build_home():
                     f'<figcaption><b>{e(ph["lesson"])}</b><span>{e(ph["caption"])}</span></figcaption></a><small>Photo: {e(ph["credit"])} · {e(ph["license"])}</small></figure>')
     data = json.dumps({'stories': [{**st, 'img': L(st['img']), 'href': L(st['href'])} for st in stories],
                        'facts': [{**f, 'href': L(f['href'])} for f in facts]}, ensure_ascii=False).replace('</', '<\\/')
+    punits = ''.join(f'<a class="hp-unit" href="{L(UNITS[u["id"]]["path"])}" style="--accent:{UNITS[u["id"]].get("accent", "#2563c5")}"><img src="{L(UNITS[u["id"]]["art"])}" alt="" loading="lazy" width="72" height="72"><span><strong>{e(u["title"])}</strong><small>{e(sj["title"])} · {len(UNITS[u["id"]].get("lessons", []))} lessons</small></span></a>'
+                     for sj in SITE['subjects'] for u in sj['units'] if u['id'] in UNITS and u['id'] in FEATURED and UNITS[u['id']].get('art'))
+    plabs = ''.join(f'<li><a href="{L("interactives/" + n + "/index.html")}"><strong>{e(t)}</strong><span>{e(tx)}</span><small>{sj}</small></a></li>' for n, t, sj, tx, un in LABS)
+    pstories = ''.join(f'<li><a class="subj-{st["sid"]}" href="{L(st["href"])}"><img src="{L(st["img"])}" alt="" loading="lazy" width="64" height="48"><span><strong>{e(st["t"])}</strong><small>{e(st["s"])}</small></span></a></li>' for st in shelf[:4])
     hero_story = story_card(first, True) if first else ''
     body = (f'<div class="home-landing"><header class="home-hero2"><div class="hh-text"><p class="eyebrow">Grade 5 · Mr. Polsky</p><h1>{e(h["headline"])}</h1>'
             f'<p>True stories, videos and hands-on labs for Math, Social Studies, Science and Language Arts. Free, with no sign-in.</p>'
@@ -735,17 +739,10 @@ def build_home():
             f'{ad(frm, "home")}'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
             f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
-            f'<section class="topic-section home-facts"><div class="section-kicker">Wait, really?</div><h2>Facts that sound made up (but aren’t)</h2><div class="fact-grid" id="fact-grid">{fact_cards}</div></section>'
-            f'<section class="topic-section"><div class="section-kicker">True stories</div><h2>Near-misses, mysteries and big ideas</h2><div class="story-shelf">{shelf_html}</div></section>'
-            f'<section class="topic-section home-play"><div class="section-kicker">Try it right now</div><h2>Play with a lab</h2><div class="lab-tabs" role="group" aria-label="Choose a lab">{lab_tabs}</div>'
-            f'<div class="lab-stage"><div class="flagship-frame" style="--frame-h:600px"><iframe id="lab-frame" src="" data-src="{L("interactives/" + lab0[0] + "/index.html")}" title="{e(lab0[1])}" loading="lazy"></iframe></div>'
-            f'<p class="lab-caption"><span id="lab-text">{e(lab0[3])}</span> <a id="lab-unit" href="{L(UNITS[lab0[4]]["path"])}">Open the whole unit →</a></p></div></section>'
-            f'<section class="topic-section home-photos"><div class="section-kicker">Real places, real people</div><h2>See the real thing</h2><div class="photo-mosaic">{ph_html}</div></section>'
-            f'<section class="topic-section"><div class="section-kicker">Great places to start</div><h2>Jump into a unit</h2><div class="unit-card-grid">{feats}</div></section>'
-            f'<section class="topic-section home-regions"><div class="hr-text"><div class="section-kicker">Social Studies favourite</div><h2>Explore the regions of Canada</h2>'
-            f'<p>Mountains, prairies, ancient rock, giant lakes, ocean coasts and Arctic ice. Tap a region on the map to start.</p>'
-            f'<a class="primary hr-link" href="{L(UNITS["regions-of-canada"]["path"])}">Open Regions of Canada <span aria-hidden="true">→</span></a></div><div class="hr-map">{region_map(frm)}</div></section>'
-            f'<section class="topic-section home-audience" aria-label="Choose your path"><div class="section-kicker">New here?</div><h2>Who is this site for?</h2><div class="audience-row">{audience}</div></section>'
+            f'<section class="hp-sec"><h2>Popular units</h2><div class="hp-units">{punits}</div></section>'
+            f'<div class="hp-two"><section class="hp-sec"><h2>Try a lab</h2><ul class="hp-list">{plabs}</ul></section>'
+            f'<section class="hp-sec"><h2>True stories</h2><ul class="hp-list">{pstories}</ul></section></div>'
+            f'<nav class="hp-who" aria-label="Choose your path"><span>New here?</span><a href="{L("start-here.html")}">Students: start here</a><a href="{L("grown-ups.html#parents")}">Parents</a><a href="{L("grown-ups.html#teachers")}">Teachers</a></nav>'
             f'<script type="application/json" id="home-data">{data}</script></div>')
     page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',))
 
