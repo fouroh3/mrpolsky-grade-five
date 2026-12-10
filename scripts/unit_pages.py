@@ -5,6 +5,7 @@ import json
 import extras
 import backbone
 import viz
+import research
 
 def build(b):
     e, link = b.e, b.link
@@ -156,6 +157,7 @@ def build_lesson(b, subj, unit, i, l):
                      f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>'))
     blocks.append(('challenge', 'challenge', extras.challenge(l)))
     blocks.append(('missions', 'missions', extras.missions(l)))
+    blocks.append(('research', '', research.bar(b, frm, unit['id'], l.get('slug'))))
     if l.get('activities'):
         blocks.append(('activities', 'activities', b.activities_section(frm, l['activities'])))
     blocks.append(('grownups', '', extras.grownups(l) + extras.lexicon(unit)))
@@ -237,6 +239,7 @@ def build_hub(b, subj, unit):
                      f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>')
     parts.append(extras.mission_board(unit, L))
     parts.append(b.ad(frm, 'reading-break'))
+    parts.append(research.bar(b, frm, unit['id']))
     if unit.get('activities'):
         parts.append(b.activities_section(frm, unit['activities']))
     parts.append(f'<section id="helping" class="topic-section helping-section helping-slim"><div class="helping-head"><span class="section-kicker">For parents and teachers</span><h2>Helping with this unit?</h2></div><div class="helping-cols">'
