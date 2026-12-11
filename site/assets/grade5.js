@@ -642,7 +642,7 @@ $$('[data-mission-filter]').forEach(row => {
 /* Interactive frames: trim dead space under short labs, and grow again if a lab needs more room. Same-origin only; fails quietly. */
 (() => {
   if (matchMedia('(max-width:700px)').matches) return;
-  document.querySelectorAll('.flagship-frame iframe').forEach(fr => {
+  document.querySelectorAll('.flagship-frame iframe:not([data-fixed])').forEach(fr => {
     const maxH = parseInt(getComputedStyle(fr.parentElement).getPropertyValue('--frame-h'), 10) || 560, minH = 360;
     let shrunk = false, touched = false, grown = 0;
     const bottom = d => {

@@ -4656,13 +4656,14 @@
         }
       ],
       "explore": {
-        "heading": "Meet them, then guess who",
-        "text": "Tap each woman to meet her. Then try Who am I?",
+        "heading": "Meet the five, then join them",
+        "text": "Tap each woman to meet her. Follow all five on one timeline, play Who am I?, and read the honest history: what they did well, what they got wrong and who was left out.",
         "type": "interactive",
         "name": "five-women",
         "title": "The Famous Five",
-        "height": 600,
-        "description": "Real facts about the five women. The quiz uses clues from their lives."
+        "height": 640,
+        "description": "Portraits are real archive photographs in the public domain. Facts come from the Canadian Encyclopedia.",
+        "fixed": true
       },
       "meet": [
         {
@@ -5373,13 +5374,14 @@
         }
       ],
       "explore": {
-        "heading": "Walk through the Persons Case",
-        "text": "Step from 1916 to 1930. Be the judge in 1928. Then switch to see when different groups of Canadians won the vote.",
+        "heading": "Open the case file",
+        "text": "Sign the petition with the five women. Sort the arguments the judges heard. Then watch the law grow like a living tree.",
         "type": "interactive",
         "name": "persons-case",
         "title": "The Persons Case",
-        "height": 600,
-        "description": "Real dates from Canadian history. Rules differed by province, so the voting lines are simplified."
+        "height": 640,
+        "description": "Real dates and names from the case. The tree is a drawing that explains Lord Sankey’s idea.",
+        "fixed": true
       },
       "meet": [
         {
@@ -5939,8 +5941,8 @@
         },
         {
           "title": "Other Canadians waited much longer",
-          "body": "Chinese and Indian Canadians won the federal vote in 1947, Japanese Canadians in 1948, and Inuit in 1950. Status First Nations people could not vote federally until 1960.",
-          "visual": "<ol aria-label=\"Voting rights dates\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1918</b>Most women</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1947</b>Chinese and Indian Canadians</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1948</b>Japanese Canadians</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1960</b>First Nations peoples</li></ol>"
+          "body": "Asian Canadians (Chinese, Japanese and South Asian) won the federal vote in 1948, and Inuit in 1950. Status First Nations people could not vote federally until 1960.",
+          "visual": "<ol aria-label=\"Voting rights dates\" style=\"display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;font-size:.92rem;line-height:1.35\"><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1918</b>Most women</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1948</b>Asian Canadians</li><li style=\"flex:1 1 130px;list-style:none;padding:.7rem .8rem;border-radius:12px;border:1.5px solid #0e7490;background:var(--paper,#fff)\"><b style=\"display:block;font-size:.74rem;letter-spacing:.06em;color:#0e7490\">1960</b>First Nations peoples</li></ol>"
         },
         {
           "title": "Voting is a right, and a responsibility",
@@ -6012,14 +6014,14 @@
         }
       ],
       "explore": {
-        "heading": "Slide through time",
-        "text": "Move the year. See which groups can vote. Then try the Persons Case tab.",
+        "heading": "Open the ballot box",
+        "text": "See which provinces let women vote, and when. Then switch to the doors: which groups got into the federal vote, and when?",
         "type": "interactive",
-        "name": "persons-case",
-        "title": "Who could vote?",
-        "height": 600,
-        "query": "mode=vote",
-        "description": "Real dates. Voting rules differed by province, so this is simplified."
+        "name": "ballot-box",
+        "title": "The Ballot Box",
+        "height": 640,
+        "description": "Real dates from the Canadian Encyclopedia and Elections Canada. Rules had many exceptions, so this is simplified.",
+        "fixed": true
       },
       "examples": [
         {
@@ -6206,9 +6208,9 @@
             "text": "Quebec women finally get the provincial vote in 1940, after provinces had been giving it since 1916."
           },
           {
-            "when": "1947–48",
+            "when": "1948",
             "title": "Asian Canadians",
-            "text": "People of Asian background had been banned from federal voting since 1885. Chinese and South Asian Canadians won the vote in 1947, and Japanese Canadians in 1948."
+            "text": "People of Asian background had been banned from federal voting since 1885. In 1948 the federal vote was opened to Canadians whatever their province’s rules said. Some provinces, such as British Columbia, changed their own rules a little earlier."
           },
           {
             "when": "1960",
@@ -6236,7 +6238,7 @@
             "Quebec women could finally vote in provincial elections."
           ],
           [
-            "1947–48",
+            "1948",
             "Asian Canadians finally gained the federal vote."
           ],
           [

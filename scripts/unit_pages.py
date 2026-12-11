@@ -43,7 +43,7 @@ def explore_block(b, frm, x):
         # A self-contained interactive at site/interactives/<name>/index.html, shown in a lazy frame.
         src = link(frm, f"interactives/{x['name']}/index.html") + ('?' + '&'.join(filter(None, [x.get('query'), 'v=' + _ver(x['name'])])))
         return (f'<article class="cells-live-model flagship-model"><div class="flagship-frame" style="--frame-h:{int(x.get("height", 560))}px">'
-                f'<iframe src="{e(src)}" title="{e(x["title"])}" loading="lazy"></iframe></div>'
+                f'<iframe src="{e(src)}" title="{e(x["title"])}" loading="lazy"{" data-fixed" if x.get("fixed") else ""}></iframe></div>'
                 f'<p class="flagship-description">{e(x["description"])}</p>'
                 f'<a class="secondary flagship-open" href="{e(src)}" target="_blank" rel="noopener">Open full-screen workspace ↗</a></article>')
     return ''

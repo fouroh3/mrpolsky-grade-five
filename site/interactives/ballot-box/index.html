@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Ballot Box: Who Could Vote, and When</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#14213d;--muted:#566079;--bg1:#1b2d57;--bg2:#0e1833;--paper:#fbf6ea;--paper2:#f0e8d2;--line:#d7c9a4;--blue:#1d3a8a;--red:#b3122f;--pur:#5b21b6;--gold:#d9a21b;--gold2:#f5c542;--off:#dcd4bd;--ok:#15803d;color-scheme:light}
+html.dark{--ink:#eef1fb;--muted:#b9c2dc;--bg1:#0f1a38;--bg2:#070d20;--paper:#1d2644;--paper2:#252f55;--line:#3a4772;--blue:#9db8ff;--red:#ff7c93;--pur:#c4a6ff;--off:#2c3557;--gold:#f5c542;--ok:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0,var(--bg1),var(--bg2));overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.app{height:100%;max-width:1120px;margin:0 auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ttl{margin:0;flex:1 1 auto;font:900 clamp(16px,3vw,23px)/1.05 "Playfair Display",Georgia,serif;color:#fff}
+.ttl small{display:block;font:400 11px/1.3 "Special Elite",monospace;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;margin-bottom:2px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+.tabs button{min-height:40px;padding:3px 14px;border:0;border-radius:999px;background:transparent;color:#e7ecff;font-weight:700;font-size:13.5px}
+.tabs button[aria-selected=true]{background:linear-gradient(#f9d35c,#d9a21b);color:#1c1405}
+.ballot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;background:var(--paper);border-radius:6px;padding:10px 12px;position:relative;box-shadow:0 10px 28px rgba(0,0,0,.5);overflow:hidden}
+.ballot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,transparent 14px 20px)}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.big{font:900 clamp(28px,6vw,44px)/1 "Playfair Display",serif;color:var(--blue);min-width:3.2ch}
+.cnt{font-size:14px;flex:1 1 150px}.cnt b{font-size:17px}
+.ctl{display:flex;gap:6px;align-items:center}
+.btn{min-height:44px;padding:5px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font-weight:700;font-size:14px}
+.btn.pri{background:linear-gradient(#f9e29a,#d1a233);border-color:var(--gold);color:#241a05}
+input[type=range]{width:100%;min-height:40px;accent-color:#5b21b6;margin:0}
+.mapwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(4px,1vw,10px);align-content:center;max-height:360px;margin:auto;width:100%;max-width:860px}
+.pv{aspect-ratio:.86;position:relative;border:2px solid var(--line);border-radius:8px;background:var(--paper2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;min-width:0;text-align:center;transition:background .35s,border-color .35s}
+.pv .nm{font:700 clamp(10px,1.9vw,15px)/1.05 "DM Sans";letter-spacing:.02em}
+.pv .box{width:clamp(18px,3.2vw,26px);aspect-ratio:1;border:2.5px solid var(--ink);border-radius:4px;margin:2px 0;display:flex;align-items:center;justify-content:center;font:900 clamp(12px,3vw,24px)/1 "Special Elite";color:transparent}
+.pv .yr{font:400 clamp(9.5px,1.6vw,13px)/1 "Special Elite";color:var(--muted)}
+.pv.on{background:color-mix(in srgb,var(--pur) 18%,var(--paper));border-color:var(--pur)}
+.pv.on .box{border-color:var(--pur);color:var(--pur)}
+.pv.on .yr{color:var(--pur);font-weight:700}
+.pv.nf{border-style:dashed}
+.pv.sel{box-shadow:0 0 0 3px var(--gold2)}
+.pv.blank{visibility:hidden;border:0}
+.nt{font-size:13.5px;border-left:4px solid var(--gold);padding:3px 8px;min-height:50px;flex:0 0 auto;margin-top:6px}
+.fed{display:flex;align-items:center;gap:8px;font-size:13px;flex:0 0 auto;margin-top:4px;background:var(--paper2);border-radius:8px;padding:4px 10px}
+.fed .dot{width:16px;height:16px;border-radius:50%;background:var(--off);border:2px solid var(--ink);flex:0 0 auto}
+.fed.on .dot{background:var(--pur);border-color:var(--pur)}
+/* doors */
+.doors{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(6,1fr);gap:4px}
+.dr{position:relative;display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:2px 8px;background:var(--paper2);text-align:left;min-height:44px;transition:background .3s,border-color .3s}
+.dr .door{width:30px;height:38px;position:relative;perspective:120px}
+.dr .door i{position:absolute;inset:0;background:linear-gradient(90deg,#7b4a22,#a0682f);border:2px solid #4a2a10;border-radius:3px 3px 0 0;transform-origin:left center;transition:transform .5s}
+.dr .door::before{content:"";position:absolute;inset:3px 0 0;background:#fdeeb5;border-radius:2px 2px 0 0}
+.dr .door i::after{content:"";position:absolute;right:4px;top:18px;width:5px;height:5px;border-radius:50%;background:var(--gold2)}
+.dr.on .door i{transform:rotateY(-105deg)}
+.dr .lab{font-weight:700;font-size:clamp(12px,2.2vw,15px);line-height:1.15}
+.dr .lab small{display:block;font-weight:400;font-size:clamp(10.5px,1.8vw,12.5px);color:var(--muted)}
+.dr .y{font:400 clamp(14px,2.6vw,20px)/1 "Special Elite";color:var(--muted)}
+.dr.on{background:color-mix(in srgb,var(--pur) 14%,var(--paper));border-color:var(--pur)}
+.dr.on .y{color:var(--pur);font-weight:700}
+.dr.sel{box-shadow:0 0 0 3px var(--gold2)}
+.foot{font-size:11.5px;color:var(--muted);margin:0}
+.scope{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+@media (min-width:900px){.nt{font-size:16px}.fed{font-size:15px;padding:6px 12px}.dr .lab{font-size:17px}.pv .nm{font-size:19px}.pv .yr{font-size:15px}.cnt{font-size:16px}.cnt b{font-size:20px}}
+@media (max-width:640px){
+ .app{padding:6px;gap:5px}.ttl small{display:none}.ttl{font-size:16px}
+ .tabs button{padding:3px 9px;font-size:12.5px}
+ .ballot{padding:8px 9px;gap:4px}
+ .hd{gap:6px}.cnt{font-size:12.5px}.cnt b{font-size:15px}
+ .btn{padding:4px 9px;font-size:13px}
+ .nt{font-size:12.5px;min-height:44px}
+ .dr{grid-template-columns:36px 1fr auto;padding:2px 6px;gap:6px}.dr .door{width:24px;height:30px}
+ .fed{font-size:12px}
+ .pv .nm{font-size:15px}.pv .yr{font-size:13px}.pv .box{width:26px;font-size:20px}
+}
+@media (max-height:560px){.scope,.foot{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="app">
+ <div class="top"><h1 class="ttl"><small>Canada · 1867 to today</small>The Ballot Box</h1>
+ <div class="tabs" role="tablist" aria-label="Choose a view"><button role="tab" id="tb-pv" aria-selected="true" tabindex="0">Women, province by province</button><button role="tab" id="tb-gr" aria-selected="false" tabindex="-1">Federal vote: who got in?</button></div></div>
+ <div class="ballot" id="ballot"></div>
+</div>
+<script>
+(function(){function s(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){try{d=localStorage.getItem('polsky-theme')==='dark'}catch(_){}}document.documentElement.classList.toggle('dark',d)}
+s();try{if(parent!==window)new MutationObserver(s).observe(parent.document.documentElement,{attributes:true})}catch(e){}})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var tab='pv',yr=1900,pick=null,timer=null;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Women's PROVINCIAL vote: Canadian Encyclopedia, "Women's Suffrage in Canada" */
+var PV=[ // name, abbreviation, year, text, col,row
+['British Columbia','BC',1917,'April 5, 1917, after a 1916 vote by male voters and a new government.',1,1],
+['Alberta','AB',1916,'April 19, 1916. Home of the Famous Five.',2,1],
+['Saskatchewan','SK',1916,'March 14, 1916.',3,1],
+['Manitoba','MB',1916,'January 28, 1916. Manitoba was first in Canada.',4,1],
+['Ontario','ON',1917,'April 12, 1917.',5,1],
+['Quebec','QC',1940,'April 25, 1940. Quebec women waited the longest.',6,1],
+['New Brunswick','NB',1919,'April 17, 1919. Women could not run for provincial office there until 1934.',6,2],
+['Nova Scotia','NS',1918,'April 26, 1918.',7,2],
+['Prince Edward Island','PE',1922,'May 3, 1922.',7,1],
+['Newfoundland','NL',1925,'April 3, 1925. Newfoundland was its own country then. It joined Canada in 1949.',8,1]];
+var PVS={};PV.forEach(function(p){PVS[p[1]]=p});
+var GR=[
+['Property-owning men','1867',1867,'In 1867, only men aged 21 or older who owned property could vote federally.'],
+['Most women','1918',1918,'On May 24, 1918, most women 21 and older got the federal vote if they met the same rules as men. Some women were still left out.'],
+['Asian Canadians','1948',1948,'Chinese, Japanese and South Asian Canadians were shut out by laws. Anyone kept from voting in their province could not vote federally. That changed in 1948.'],
+['Inuit','1950',1950,'Inuit were named in a 1934 law that kept them from voting. They won the federal vote in 1950, but ballot boxes did not reach Arctic communities until 1962.'],
+['First Nations people','1960',1960,'Before 1960, First Nations people could vote only by giving up their Indian status. In 1960 they could vote without giving it up.'],
+['Every citizen 18+','1970',1970,'In 1970 the voting age dropped from 21 to 18. Today almost every adult citizen can vote.']];
+var EVENTS=[1867,1916,1917,1918,1919,1922,1925,1929,1940,1948,1950,1960,1970];
+function show(t){tab=t;pick=null;stop();$('tb-pv').setAttribute('aria-selected',t==='pv');$('tb-gr').setAttribute('aria-selected',t==='gr');$('tb-pv').tabIndex=t==='pv'?0:-1;$('tb-gr').tabIndex=t==='gr'?0:-1;
+ if(t==='pv'&&yr<1900)yr=1900;draw()}
+function head(min,max){var cnt;
+ if(tab==='pv'){var n=PV.filter(function(p){return yr>=p[2]}).length;cnt='<b>'+n+' of 10</b> provinces let women vote'}
+ else{var n2=GR.filter(function(g){return yr>=g[2]}).length;cnt='<b>'+n2+' of 6</b> doors are open'}
+ return '<div class="hd"><div class="big" id="yrbig" aria-live="polite">'+yr+'</div><div class="cnt">'+cnt+'</div><div class="ctl"><button class="btn" id="pvb" aria-label="Back to the previous change">◀</button><button class="btn pri" id="nxb" aria-label="Jump to the next change">Next change ▶</button>'+(RM?'':'<button class="btn" id="play" aria-label="Play the years">'+(timer?'❚❚':'▶ Play')+'</button>')+'</div></div><input type="range" id="sl" min="'+min+'" max="'+max+'" step="1" value="'+yr+'" aria-label="Year" aria-valuetext="'+yr+'">'}
+function draw(){var b=$('ballot'),h,min=tab==='pv'?1900:1867,max=tab==='pv'?1945:1975;if(yr<min)yr=min;if(yr>max)yr=max;
+ h=head(min,max);
+ if(tab==='pv'){
+  var nar=innerWidth<560,ORD=['BC','AB','SK','MB','ON','QC','NB','NS','PE','NL'],cells='';
+  PV.forEach(function(p){var i=ORD.indexOf(p[1]);var c=nar?(i%4)+1:p[4],r=nar?Math.floor(i/4)+1:p[5];var on=yr>=p[2];
+   cells+='<button class="pv'+(on?' on':'')+(p[1]==='NL'?' nf':'')+(pick===p[1]?' sel':'')+'" data-p="'+p[1]+'" aria-label="'+p[0]+', women could vote in '+p[2]+(on?' (already open)':' (not yet)')+'" style="grid-column:'+c+';grid-row:'+r+'"><span class="nm">'+p[1]+'</span><span class="box" aria-hidden="true">X</span><span class="yr">'+(on?p[2]:'?')+'</span></button>'});
+  var sp=pick?PVS[pick]:null;
+  h+='<div class="mapwrap"><div class="grid" role="group" aria-label="Provinces as tiles" style="'+(nar?'grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));max-width:340px':'')+'">'+cells+'</div></div>';
+  h+='<div class="fed'+(yr>=1918?' on':'')+'"><span class="dot" aria-hidden="true"></span><span><b>Federal vote:</b> '+(yr>=1918?'open to most women since 1918.':'not yet. Most women could not vote for Canada’s Parliament until 1918.')+(yr>=1929?' <b>1929: the Persons Case</b> said women are persons, but it did not give anyone the vote.':'')+'</span></div>';
+  h+='<div class="nt" role="status" aria-live="polite">'+(sp?'<b>'+sp[0]+':</b> '+sp[3]:'Drag the year, or tap a province. Each box gets an <b style="color:var(--pur)">X</b> when its women win the vote. The three territories are left off because their rules were different.')+'</div>';
+ }else{
+  var rows=GR.map(function(g,i){var on=yr>=g[2];return '<button class="dr'+(on?' on':'')+(pick===i?' sel':'')+'" data-g="'+i+'" aria-label="'+g[0]+': open from '+g[2]+(on?' (open now)':' (closed now)')+'"><span class="door" aria-hidden="true"><i></i></span><span class="lab">'+g[0]+'<small>'+(on?'Door open':'Door closed')+'</small></span><span class="y">'+g[1]+'</span></button>'}).join('');
+  h+='<div class="doors" role="group" aria-label="Doors to the polling station">'+rows+'</div>';
+  h+='<div class="nt" role="status" aria-live="polite">'+(pick!==null?'<b>'+GR[pick][0]+':</b> '+GR[pick][3]:'Each door opens in the year that group won the federal vote. Tap a door to read why it stayed shut. <b>Women are persons (1929)</b> did not open any of these doors by itself.')+'</div>';
+ }
+ h+='<p class="scope">Simplified on purpose. Real rules had many exceptions, and provinces had their own voter lists.</p>';
+ b.innerHTML=h;wire(min,max)}
+function wire(min,max){
+ var sl=$('sl');sl.oninput=function(){yr=+sl.value;draw();$('sl').focus()};
+ $('nxb').onclick=function(){stop();var n=EVENTS.filter(function(e){return e>yr&&e<=max})[0];yr=n||min;draw();$('nxb').focus()};
+ $('pvb').onclick=function(){stop();var l=EVENTS.filter(function(e){return e<yr&&e>=min});yr=l.length?l[l.length-1]:min;draw();$('pvb').focus()};
+ var pl=$('play');if(pl)pl.onclick=function(){if(timer){stop();draw();$('play').focus();return}
+  if(yr>=max)yr=min;timer=setInterval(function(){yr++;if(yr>=max){stop()}draw();var q=$('play');if(q)q.focus&&0},tab==='pv'?160:90);draw();$('play').focus()};
+ document.querySelectorAll('.pv[data-p]').forEach(function(x){x.onclick=function(){stop();pick=x.dataset.p;draw();document.querySelector('.pv[data-p="'+pick+'"]').focus()}});
+ document.querySelectorAll('.dr').forEach(function(x){x.onclick=function(){stop();pick=+x.dataset.g;draw();document.querySelector('.dr[data-g="'+pick+'"]').focus()}})}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+$('tb-pv').onclick=function(){show('pv')};$('tb-gr').onclick=function(){show('gr')};
+['tb-pv','tb-gr'].forEach(function(id,i){$(id).onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var t=i?'pv':'gr';show(t);$('tb-'+t).focus()}}});
+var m=location.search.match(/mode=(\w+)/),y=location.search.match(/year=(\d+)/);if(y)yr=+y[1];
+show(m&&m[1]==='gr'?'gr':'pv');
+})();
+</script></body></html>
