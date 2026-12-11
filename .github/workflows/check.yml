@@ -1,0 +1,34 @@
+# Runs the same build and pre-publish gate as the live publish, on every pull request,
+# so a broken link, missing tag, noindex page or private file is caught BEFORE merge.
+# Uploads nothing and needs no secrets. (Merging to main still publishes, as before.)
+name: Grade 5 - check pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Production build (launch pages included)
+        run: python3 scripts/build.py --production --launch
+      - name: Self-host the Wikimedia photos
+        timeout-minutes: 30
+        run: python3 tools/selfhost_photos.py
+      - name: Pre-publish checks
+        run: python3 tools/prepublish_check.py
+      - name: Publish plan (dry run, no secrets, uploads nothing)
+        run: python3 scripts/publish_ftps.py

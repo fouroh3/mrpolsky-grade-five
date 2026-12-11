@@ -108,7 +108,7 @@ def build(dist, pages, meta):
     out, texts, seen_words = [], {}, set()
     order = sorted(pages, key=lambda p: meta.get(p['path'], {}).get('kind') == 'Unit')   # lessons first, so a word links to its lesson
     for p in order:
-        if p['path'] == '404.html':
+        if p['path'] in ('404.html', 'offline.html'):
             continue
         m = meta.get(p['path'], {'kind': 'Page'})
         rec = {'p': p['path'], 't': p['title'], 'd': p['description'], 'k': m['kind']}

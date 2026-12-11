@@ -143,7 +143,7 @@ def main():
     cards = []
     for f in sorted(DIST.rglob('*.html')):
         rel = str(f.relative_to(DIST))
-        if rel.startswith('interactives/') or rel == '404.html':
+        if rel.startswith('interactives/') or rel in ('404.html', 'offline.html'):
             continue
         t = f.read_text(errors='ignore')
         ent = idx.get(rel, {})
