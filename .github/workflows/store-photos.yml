@@ -1,9 +1,12 @@
-# One-off helper: downloads every Wikimedia photo the site uses into content/photos/ and commits them to the branch it is run on,
+# One-off helper (delete this file after it has run): downloads every Wikimedia photo the site uses into content/photos/ and commits them to the branch it is run on,
 # so later publishes never have to download them. Run it from the Actions tab on a branch; it commits only new photos.
 name: Grade 5 - store photos in the repo
 
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/faster-publish]
+    paths: ['.github/workflows/store-photos.yml']
 
 permissions:
   contents: write
