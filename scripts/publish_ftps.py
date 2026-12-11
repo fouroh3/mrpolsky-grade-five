@@ -11,7 +11,7 @@ What it does, in order (real run):
   4. deletes ONLY the private files listed under `gone` in content/redirects.json
 What it never does: delete anything else, upload review-only pages, or touch any ewExternalFiles/ folder (Mr. Polsky's old PDFs and images live there and lessons link them).
 """
-import ftplib, hashlib, io, json, os, subprocess, sys
+import ftplib, hashlib, io, json, os, subprocess, sys, threading
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -46,9 +46,10 @@ def plan():
 _cur = {'dir': None}
 _made = set()
 
-def ensure_dir(ftp, remote_dir):
+def ensure_dir(ftp, remote_dir, cur=None):
     """Move into remote_dir, creating folders as needed. Only talks to the server when the folder changes."""
-    if _cur['dir'] == remote_dir:
+    cur = _cur if cur is None else cur
+    if cur['dir'] == remote_dir:
         return
     parts = [p for p in remote_dir.split('/') if p]
     ftp.cwd(ROOT_DIR)
@@ -58,9 +59,12 @@ def ensure_dir(ftp, remote_dir):
         try:
             ftp.cwd(p)
         except ftplib.error_perm:
-            ftp.mkd(p)
+            try:
+                ftp.mkd(p)
+            except ftplib.error_perm:   # another worker made it a moment ago
+                pass
             ftp.cwd(p)
-    _cur['dir'] = remote_dir
+    cur['dir'] = remote_dir
 
 def save_state(ftp, state):
     try:
@@ -123,27 +127,49 @@ def main():
     print(f'{"first publish: uploading everything" if state is None else "incremental"}: {len(todo)} of {len(files)} files to upload')
     new_state = dict(state or {})
     backed = 0
-    for f in todo:
-        dest = BACKUP / f
-        try:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            with open(dest, 'wb') as fh:
-                ftp.retrbinary('RETR ' + f, fh.write)
-            backed += 1
-        except ftplib.error_perm:
-            dest.unlink(missing_ok=True)   # not on the server yet
-    print(f'backed up {backed} existing files to backup/')
-    try:
-        for i, f in enumerate(todo, 1):
-            ensure_dir(ftp, os.path.dirname(f))
+    lock = threading.Lock()
+    workers = max(1, int(os.environ.get('G5_FTP_WORKERS', '6')))
+    last = [f for f in todo if f == '.htaccess']   # redirects switch on only after every page exists
+    body = [f for f in todo if f != '.htaccess']
+    chunks = [body[i::workers] for i in range(workers)]   # round-robin keeps each worker's folder changes few enough
+
+    def work(chunk):
+        nonlocal backed
+        conn = connect()
+        cur = {'dir': None}
+        for f in chunk:
+            dest = BACKUP / f
+            try:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                ensure_dir(conn, os.path.dirname(f), cur)
+                with open(dest, 'wb') as fh:
+                    conn.retrbinary('RETR ' + os.path.basename(f), fh.write)
+                with lock:
+                    backed += 1
+            except ftplib.error_perm:
+                dest.unlink(missing_ok=True)   # not on the server yet
+            ensure_dir(conn, os.path.dirname(f), cur)
             with open(DIST / f, 'rb') as fh:
-                ftp.storbinary('STOR ' + os.path.basename(f), fh)
-            new_state[f] = local[f]
-            if i % 100 == 0:
-                print(f'  uploaded {i}/{len(todo)}', flush=True)
-                save_state(ftp, new_state)   # progress survives a timeout or cancel
-    finally:   # keep progress even if the connection drops, so the next run resumes
+                conn.storbinary('STOR ' + os.path.basename(f), fh)
+            with lock:
+                new_state[f] = local[f]
+        conn.quit()
+
+    try:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for fut in [pool.submit(work, c) for c in chunks if c]:
+                fut.result()
+        if last:
+            work(last)
+    finally:   # keep progress even if a connection drops, so the next run resumes
+        try:
+            ftp.voidcmd('NOOP')
+        except Exception:   # this control connection sat idle while the workers ran
+            _cur['dir'] = None
+            ftp = connect()
         save_state(ftp, new_state)
+    print(f'backed up {backed} existing files to backup/')
     print(f'uploaded {len(todo)} files')
     deleted = []
     for g in gone:

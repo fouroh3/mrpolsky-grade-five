@@ -42,7 +42,7 @@ jobs:
           python-version: '3.12'
       - name: Production build (launch pages included)
         run: python3 scripts/build.py --production --launch
-      - name: Self-host the Wikimedia photos
+      - name: Self-host the Wikimedia photos (stored in content/photos; only new ones are downloaded)
         timeout-minutes: 30
         run: python3 tools/selfhost_photos.py
       - name: Pre-publish checks

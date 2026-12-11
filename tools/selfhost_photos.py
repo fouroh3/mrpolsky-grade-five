@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlparse
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 OUT = DIST / 'assets/photos'
+CACHE = DIST.parent / 'content/photos'   # committed to the repo: a photo's file name is a hash of its URL, so a stored file is always the right one
 PAT = re.compile(r'https://upload\.wikimedia\.org/[^"\'\s<>]+')
 
 def fetch(url):
@@ -35,9 +36,16 @@ def fetch(url):
 def get_one(u):
     ext = Path(unquote(urlparse(u).path)).suffix.lower() or '.jpg'
     name = hashlib.sha1(u.encode()).hexdigest()[:12] + ext
+    cached = CACHE / name
+    if cached.exists() and cached.stat().st_size > 0:
+        (OUT / name).write_bytes(cached.read_bytes())
+        return name
     data = fetch(html.unescape(u))   # pages hold &#x27; etc.: ask Wikimedia for the real URL
     if len(data) < 1:
         raise ValueError('empty')
+    if not os.environ.get('G5_FETCH_STUB'):
+        CACHE.mkdir(exist_ok=True)
+        cached.write_bytes(data)
     (OUT / name).write_bytes(data)
     return name
 
