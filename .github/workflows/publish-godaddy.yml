@@ -42,6 +42,12 @@ jobs:
           python-version: '3.12'
       - name: Production build (launch pages included)
         run: python3 scripts/build.py --production --launch
+      - name: Restore the photo cache (skips re-downloading about 190 photos)
+        uses: actions/cache@v4
+        with:
+          path: .photo-cache
+          key: photos-${{ github.run_id }}
+          restore-keys: photos-
       - name: Self-host the Wikimedia photos
         timeout-minutes: 30
         run: python3 tools/selfhost_photos.py
