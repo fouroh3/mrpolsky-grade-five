@@ -1,5 +1,9 @@
 /* Add to Home Screen: uses the browser's install prompt when it offers one, otherwise shows steps for each device. */
 (()=>{
+ /* Offline fallback: a tiny service worker on the live host only (never on the review preview). */
+ const me=document.currentScript&&document.currentScript.src;
+ if(me&&'serviceWorker'in navigator&&['gradefive.mrpolsky.com','localhost','127.0.0.1'].includes(location.hostname))
+  navigator.serviceWorker.register(new URL('../sw.js',me).href).catch(()=>{});
  const btn=document.querySelector('[data-install]'),dlg=document.getElementById('install-dialog');
  if(!btn||!dlg)return;
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;

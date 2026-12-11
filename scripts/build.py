@@ -130,7 +130,7 @@ def sitemap_cols(frm):
 def pin_link(frm):
     """'Save to Pinterest' for pages with a tall pin image (teachers and parents pin lessons to boards)."""
     from urllib.parse import quote
-    if not social_img(frm, True) or frm == '404.html':
+    if not social_img(frm, True) or frm in ('404.html', 'offline.html'):
         return ''
     page_url = BASE + ('' if frm == 'index.html' else frm)
     href = ('https://www.pinterest.com/pin/create/button/?url=' + quote(page_url, safe='') + '&media=' + quote(BASE + 'assets/social/' + social_img(frm, True), safe='')
@@ -986,6 +986,32 @@ def build_404():
     f.write_text(t)
     PAGES[-1]['index'] = False
 
+def build_offline_and_sw():
+    """Offline fallback page and a small service worker (network first; only this page and its styles are cached)."""
+    body = ('<div class="landing"><section class="topic-section" style="max-width:640px;margin:3rem auto;text-align:center">'
+            '<div class="section-kicker">No connection</div><h1>You\u2019re offline</h1>'
+            '<p>Grade 5 lessons need an internet connection. Reconnect, then try again.</p>'
+            '<p><a href="index.html">Try the Grade 5 home page</a></p></section></div>')
+    page('offline.html', 'You\u2019re offline', 'Reconnect to open Grade 5 lessons.', body, publish=True, kind='WebPage')
+    f = DIST / 'offline.html'
+    t = f.read_text()
+    if '<meta name="robots"' not in t:
+        t = t.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
+    f.write_text(t)
+    PAGES[-1]['index'] = False
+    import hashlib
+    sheets = re.findall(r'<link rel="stylesheet" href="(assets/[^"?]+\.css)', t)
+    pre = ['offline.html', 'assets/icons/icon-192.png'] + sheets
+    ver = hashlib.sha256(''.join(f'{x}{(DIST / x).stat().st_size}' for x in pre if (DIST / x).exists()).encode()).hexdigest()[:8]
+    (DIST / 'sw.js').write_text(
+        '/* Network first for pages. Only the offline page, its styles and one icon are cached; no lessons, ads or analytics. */\n'
+        f'const CACHE="g5-shell-{ver}",PRE={json.dumps(pre)};\n'
+        "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))));self.skipWaiting();});\n"
+        "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('g5-shell-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});\n"
+        "self.addEventListener('fetch',e=>{const r=e.request;if(new URL(r.url).origin!==self.location.origin)return;\n"
+        " if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.match('offline.html',{ignoreSearch:true})));return;}\n"
+        " if(r.destination==='style'||r.destination==='font'||r.destination==='image'){e.respondWith(fetch(r).catch(()=>caches.match(r,{ignoreSearch:true})));}});\n")
+
 def write_support_files():
     pub = [p for p in PAGES if p['publish']]
     urls = ''.join(f'<url><loc>{BASE}{"" if p["path"] == "index.html" else p["path"]}</loc><lastmod>{TODAY}</lastmod></url>' for p in pub if p.get('index', True))
@@ -1048,6 +1074,7 @@ def main():
     unit_pages.build(sys.modules[__name__])
     research.build(sys.modules[__name__])
     build_404()
+    build_offline_and_sw()
     import hosting
     text, written, skipped = hosting.htaccess(ROOT, HOST, [p['path'] for p in PAGES if p['publish']])
     (DIST / '.htaccess').write_text(text)

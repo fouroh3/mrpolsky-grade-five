@@ -34,19 +34,19 @@ def main():
         t = (DIST / f).read_text(errors='ignore')
         interactive = f.startswith('interactives/')
         if not interactive:
-            if re.search(r'name="robots"[^>]*noindex', t) and f != '404.html':
+            if re.search(r'name="robots"[^>]*noindex', t) and f not in ('404.html', 'offline.html'):
                 err(f'noindex on a published page: {f}')
             if site['analytics_id'] not in t:
                 err(f'no analytics tag: {f}')
             if 'pagead2.googlesyndication' not in t and 'advertising.js' not in t:
                 err(f'no AdSense loader: {f}')
-            if f != '404.html' and f'<link rel="canonical" href="https://{site["host"]}/' not in t:
+            if f not in ('404.html', 'offline.html') and f'<link rel="canonical" href="https://{site["host"]}/' not in t:
                 err(f'canonical missing or wrong host: {f}')
         if not interactive:
             for m in re.finditer(r'(?:og:image|twitter:image|pin:media)" content="https://' + re.escape(site['host']) + r'/([^"]+)"', t):
                 if not (DIST / m.group(1)).exists():
                     err(f'share image missing ({m.group(1)}): {f}')
-            if f != '404.html' and 'og:image:width' not in t:
+            if f not in ('404.html', 'offline.html') and 'og:image:width' not in t:
                 warns.append(f'no page share card (run scripts/social_cards.py), using the logo instead: {f}')
         if 'g5-mode" content="review' in t or 'Ad space preview' in t:
             err(f'review-mode marker or ad placeholder: {f}')
