@@ -287,12 +287,14 @@ def companion(frm, sections, tools):
 
 def hero(frm, title, intro, crumbs, unit, actions=''):
     L = lambda p: link(frm, p)
-    trail = ''.join(f'<a href="{L(p)}">{e(n)}</a><span>›</span>' for n, p in crumbs[:-1]) + f'<span aria-current="page">{e(crumbs[-1][0])}</span>'
+    # The current page is the H1 right below, so the visible trail stops at its parent (the full trail stays in the JSON-LD).
+    trail = '<span>›</span>'.join(f'<a href="{L(p)}">{e(n)}</a>' for n, p in crumbs[:-1])
+    nav = '<nav class="breadcrumb" aria-label="Breadcrumb">' + trail + '</nav>' if trail else ''
     # The url() sits in a custom property that the stylesheet in assets/ uses, so the browser resolves it
     # against assets/, not the page. Write it relative to assets/ so it works at every page depth.
     art = f'--unit-art:url({relpath(unit["art"].lstrip("/"), "assets")});' if unit.get('art') else ''
     return (f'<header class="topic-heading immersive-heading" style="{art}--unit-accent:{unit.get("accent", "#2563c5")}">'
-            f'<nav class="breadcrumb" aria-label="Breadcrumb">{trail}</nav><h1>{e(title)}</h1><p>{e(intro)}</p>{actions}</header>')
+            f'{nav}<h1>{e(title)}</h1><p>{e(intro)}</p>{actions}</header>')
 
 def hub_actions(frm, unit):
     """Hub hero buttons: one clear first step for students, one door for grown-ups."""
@@ -708,7 +710,7 @@ def build_subject(subj):
     help_link = f'<a class="hero-ghost" href="{L("grown-ups.html")}#{subj["id"]}">Helping at home or in class? <span aria-hidden="true">→</span></a>'
     gloss_link = f'<a class="hero-ghost" href="{L(subj["id"] + "/glossary.html")}">📖 {e(subj["title"])} glossary</a>' if subj['id'] in ('math', 'science') else ''
     art = hero_art(frm, [u['id'] for u in ready])
-    body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">{e(subj["title"])}</span></nav>'
+    body = (f'<div class="subject-landing"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a></nav>'
             f'<p class="eyebrow">{e(subj["eyebrow"])}</p><h1>{e(subj["title"])}</h1><p>{e(subj["intro"])}</p>{stats}'
             f'<div class="hero-actions"><button class="primary hero-search" data-open-search>{icon("search")} Search {e(subj["title"])}</button>{help_link}{gloss_link if not SUBJECT_RESOURCES.get(subj["id"]) else ""}</div></div>{art}</header>'
             f'{ad(frm, "subject-top")}{groups}{soon_list(subj)}{ad(frm, "subject")}</div>')
@@ -843,7 +845,7 @@ def build_student_start():
              ('🌙', 'Dark mode', 'The sun and moon button switches to an easier-on-the-eyes dark theme.'), ('✅', 'Your progress', 'Finish a practice set and the lesson gets a check mark. It is saved on this device only.'),
              ('📚', 'Word wall', 'Every unit has a word wall. Tap a word to hear it and see what it means.'), ('↩', 'Stuck?', 'Use the Previous lesson button, or the lessons list in the unit, to go back and try again.')]
     tl = ''.join(f'<li><span aria-hidden="true">{i}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in tools)
-    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Start here</span></nav>'
+    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a></nav>'
             '<p class="eyebrow">For students</p><h1>Start here</h1><p>Every lesson works the same way, so once you learn one you know them all. Pick a subject, pick a unit, and follow the steps.</p></header>'
             f'<section class="topic-section"><div class="section-kicker">Every lesson</div><h2>Eight steps in every lesson</h2><ol class="flow-steps">{steps}</ol>'
             '<p class="muted">Every lesson opens with <b>Start here</b>: the big picture and, in many lessons, a story. The quick check (“Did it click?”) sits right after the video. True stories, people, labs and maps live inside <b>Explore</b>. Social Studies and Language Arts call Examples “Look closer”. You can skip around. Use “On this page” (or the buttons at the top on a phone) to jump to any step.</p></section>'
@@ -869,7 +871,7 @@ def build_grownups():
                       f'<h4 class="aud-h-parent">At home</h4><p>{e(hp.get("parents", ""))}</p><h4 class="aud-h-teacher">In class</h4><p>{e(hp.get("teachers", ""))}</p>'
                       f'<a class="rx-open" href="{L(d["path"])}">Open the unit <span aria-hidden="true">→</span></a></div></details>')
         groups += f'<section class="topic-section" id="{s["id"]}"><div class="section-kicker">{e(s["eyebrow"])}</div><h2>{e(s["title"])}</h2><div class="helping-list">{items}</div></section>'
-    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Parents and teachers</span></nav>'
+    body = (f'<div class="subject-landing audience-page"><header class="subject-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a></nav>'
             '<p class="eyebrow">For parents and teachers</p><h1>Helping a Grade 5 learner</h1><p>Everything here is free, with no accounts and no sign-ups. Find a unit below to see what it covers and how to help.</p>'
             '<p class="hero-jumps"><a href="#parents">Parents</a><a href="#teachers">Teachers</a><a href="#units">Unit by unit</a></p></header>'
             '<div class="two-col-tips"><section class="topic-section tips-card" id="parents"><div class="section-kicker">Parents</div><h2>Helping at home</h2><ul>'
@@ -943,7 +945,7 @@ def build_glossary(subject, name, eyebrow, placeholder, extra_note=''):
                f'<p>The original printable dictionary has pictures and extra words. Open the part you need.</p><ul class="gloss-pdfs">{pdfs}</ul></section>') if pdfs else ''
     other = 'science' if subject == 'math' else 'math'
     art = hero_art(frm, [u['id'] for u in UNITS.values() if u.get('subject') == subject])
-    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L(subject + ".html")}">{e(SUBJ_NAME[subject])}</a><span>›</span><span aria-current="page">{e(name)}</span></nav>'
+    body = (f'<div class="subject-landing glossary-page"><header class="subject-hero{" has-art" if art else ""}"><div class="hero-text"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L(subject + ".html")}">{e(SUBJ_NAME[subject])}</a></nav>'
             f'<p class="eyebrow">{e(eyebrow)}</p><h1>{e(name)}</h1><p>{len(terms)} words explained in plain language. Type a word to find it, pick a unit, or tap a letter. {e(extra_note)}</p>'
             f'<label class="gloss-search"><span class="sr-only">Search the glossary</span><input type="search" id="gloss-q" placeholder="{e(placeholder)}" autocomplete="off"></label></div>{art}</header>'
             f'<div class="gloss-finder"><label class="gloss-select"><span>Show words from</span><select id="gloss-unit"><option value="">All words</option>{"".join(f'<option value="{e(u)}">{e(u)}</option>' for u in units)}</select></label><div class="gloss-chips" style="--cols:{next((c for c in (5, 4, 6, 3) if (len(units) + 1) % c == 0), 5)}" role="group" aria-label="Show words from">{chips}</div>'

@@ -78,7 +78,7 @@ def bar(b, frm, unit_id, slug=None):
 def _print_page(b, path, title, desc, inner, crumb):
     frm = f'research/{path}'
     L = lambda p: b.link(frm, p)
-    body = (f'<article class="rs-print"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("research/index.html")}">Research tools</a><span>›</span><span aria-current="page">{e(crumb)}</span></nav>'
+    body = (f'<article class="rs-print"><nav class="breadcrumb rs-noprint"><a href="{L("index.html")}">Home</a><span>›</span><a href="{L("research/index.html")}">Research tools</a></nav>'
             f'<header class="rs-print-head"><div><span class="section-kicker">Research it · Mr. Polsky, Grade 5</span><h1>{e(title)}</h1></div>'
             '<button type="button" class="primary rs-noprint" onclick="window.print()">Print this page</button></header>'
             f'{inner}</article>')
@@ -158,7 +158,7 @@ def build(b):
              ('Check sources', 'Use “Can I trust it?” before students rely on a website.'),
              ('Share and mark', 'Students show what they learned. Use the rubric for feedback.')]
     sl = ''.join(f'<li><span class="rs-n">{i}</span><b>{t}</b><small>{d}</small></li>' for i, (t, d) in enumerate(steps, 1))
-    body = (f'<article class="rs-hub"><nav class="breadcrumb"><a href="{L("index.html")}">Home</a><span>›</span><span aria-current="page">Research tools for teachers</span></nav>'
+    body = (f'<article class="rs-hub"><nav class="breadcrumb"><a href="{L("index.html")}">Home</a></nav>'
             '<header class="rs-hub-head"><div class="rs-hub-intro"><span class="section-kicker">For teachers and families</span><h1>Research tools</h1>'
             '<p>Big questions, trusted sources and printables for every unit. Free to print and assign as is. Share a link in Google Classroom and students can start.</p></div>'
             f'<div class="rs-hub-tools"><h2>Printables</h2><div class="rs-tools">{tools}</div></div></header>'
