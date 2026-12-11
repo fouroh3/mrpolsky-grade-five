@@ -6,7 +6,7 @@
 html.dark{--ink:#f3ecff;--muted:#c9bbdc;--desk1:#1c0f33;--desk2:#120a22;--paper:#2a1d42;--paper2:#33254f;--line:#4b3a6e;--pur:#b794f6;--gold:#f5c542;--gold2:#ffd966;--chip:#34254f;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0,var(--desk1),var(--desk2));overflow:hidden}
+body{font:400 clamp(12px,2.3vh,16px)/1.35 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0,var(--desk1),var(--desk2));overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .app{height:100%;display:flex;flex-direction:column;gap:6px;padding:8px;max-width:1120px;margin:0 auto}
@@ -20,32 +20,31 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .view.on{display:flex}
 /* ---------- Meet ---------- */
 .strip{display:flex;gap:6px;justify-content:center}
-.cam{position:relative;width:clamp(52px,17vw,84px);aspect-ratio:1;border-radius:50%;border:3px solid var(--c);padding:0;background:#000;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s;flex:0 0 auto}
+.cam{position:relative;width:clamp(44px,min(12.5vh,17vw),90px);aspect-ratio:1;border-radius:50%;border:3px solid var(--c);padding:0;background:#000;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s;flex:0 0 auto}
 .cam img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.2) sepia(.15)}
 .cam[aria-selected=true]{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 3px var(--gold2),0 6px 14px rgba(0,0,0,.5)}
 .cam:not([aria-selected=true]){opacity:.78}
-.cam .lb{position:absolute;left:0;right:0;bottom:0;font:700 8.5px/1 "DM Sans",sans-serif;background:rgba(20,8,40,.72);color:#fff;padding:3px 0 2px;text-align:center}
-.card{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:12px;background:var(--paper);border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px var(--line) inset;position:relative;overflow:hidden}
+.cw{display:flex;flex-direction:column;align-items:center;gap:3px}.cn{font:700 clamp(10px,min(2.1vh,2.9vw),14px)/1 "DM Sans",sans-serif;color:#fff;letter-spacing:.01em;white-space:nowrap}.cw.sel .cn{color:var(--gold2)}
+.card{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--paper);border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px var(--line) inset;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,90,40,.07) 27px 28px);pointer-events:none}
-.mount{position:relative;align-self:start;background:#fffdf5;padding:7px 7px 24px;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(-1.6deg);max-width:210px;justify-self:center;width:100%}
+.mount{position:relative;align-self:start;background:#fffdf5;padding:7px 7px 24px;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(-1.6deg);width:clamp(88px,30vh,230px);justify-self:center}
 .mount img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.15) sepia(.18)}
 .mount .nm{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:600 15px/1 Caveat,cursive;color:#4b3a2a}
 .mount::before,.mount::after{content:"";position:absolute;top:-6px;width:34px;height:14px;background:rgba(245,197,66,.65);transform:rotate(-8deg);left:-8px}
 .mount::after{left:auto;right:-8px;transform:rotate(8deg)}
-.info{position:relative;min-width:0;display:flex;flex-direction:column;gap:5px;overflow:auto}
-.info h2{margin:0;font:900 clamp(20px,3.6vw,30px)/1.05 "Playfair Display",Georgia,serif;color:var(--c)}
+.info{position:relative;min-width:0;display:flex;flex-direction:column;gap:.35em;overflow:hidden}
+.info h2{margin:0;font:900 clamp(18px,min(4.6vh,6vw),36px)/1.05 "Playfair Display",Georgia,serif;color:var(--c)}
 html.dark .info h2{color:var(--gold2)}
-.meta{font:400 13px/1.3 "Special Elite",monospace;color:var(--muted)}
-.role{font-weight:700;font-size:15px}
+.meta{font:400 .9em/1.3 "Special Elite",monospace;color:var(--muted)}
+.role{font-weight:700;font-size:1.1em}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
-.badge{background:var(--chip);border:1.5px solid var(--gold);border-radius:8px;padding:4px 9px;font-size:13px;line-height:1.25;max-width:100%}
-.badge b{display:block;font:700 11px/1 "DM Sans";letter-spacing:.08em;color:var(--c)}
+.badge{background:var(--chip);border:1.5px solid var(--gold);border-radius:8px;padding:.3em .65em;font-size:.95em;line-height:1.25;max-width:100%}
+.badge b{display:block;font:700 .8em/1 "DM Sans";letter-spacing:.08em;color:var(--c)}
 html.dark .badge b{color:var(--gold2)}
-.line{font-size:14px;margin:0}
+.line{font-size:1em;margin:0}
 .line b{color:var(--c)}html.dark .line b{color:var(--gold2)}
 .hn{background:color-mix(in srgb,var(--red) 10%,var(--paper));border-left:4px solid var(--red);padding:4px 8px;border-radius:0 6px 6px 0}
-@media (min-width:900px){.info{gap:7px}.role{font-size:18px}.line{font-size:16px}.badge{font-size:15px;padding:7px 12px}.badge b{font-size:12px}.meta{font-size:15px}.info h2{font-size:36px}.cam{width:92px}.cam .lb{font-size:11px}.clue p{font-size:24px}.hpanel{font-size:19px}.hpanel h3{font-size:28px}.choices button{font-size:17px}.note{font-size:16px}.nav2 button{font-size:16px}}
-.credit{font-size:10.5px;color:var(--muted);margin-top:auto}
+.credit{font-size:.72em;color:var(--muted);margin-top:auto}
 .credit a{color:inherit}
 .nav2{display:flex;gap:8px}
 .nav2 button,.pill{min-height:42px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
@@ -69,8 +68,8 @@ html.dark .badge b{color:var(--gold2)}
 .hon{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);flex:0 0 auto}
 .hon button{min-height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;padding:6px 8px}
 .hon button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--gold2)}
-.hpanel{flex:1 1 auto;min-height:0;background:var(--paper);border-radius:10px;padding:12px 14px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14.5px}
-.hpanel h3{margin:0 0 4px;font:900 19px/1.15 "Playfair Display",serif}
+.hpanel{flex:1 1 auto;min-height:0;background:var(--paper);border-radius:10px;padding:.8em 1em;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:1.02em}
+.hpanel h3{margin:0 0 4px;font:900 1.35em/1.15 "Playfair Display",serif}
 .hpanel p{margin:0 0 6px}
 .choices{display:grid;gap:6px;margin-top:6px}
 .choices button{text-align:left;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);font-size:14px}
@@ -81,22 +80,21 @@ html.dark .tag{color:#1c0f33}
 /* compact */
 @media (max-width:640px){
  .fact{display:none}
+ .mount{display:none}
+ .card{grid-template-columns:1fr}
+ .hpanel{font-size:.84em;padding:.6em .8em}.hpanel h3{font-size:1.2em}.hpanel p{margin:0 0 .35em}.choices{gap:4px}.choices button{min-height:40px;padding:3px 10px}
+ .info{gap:.25em}.badge{font-size:.88em}.credit{font-size:.65em}.card{padding:8px}
  .app{padding:6px;gap:5px}
  .ribbon button{padding:4px 9px;font-size:12.5px;min-height:40px}
  .ttl small{display:none}
- .card{grid-template-columns:96px 1fr;gap:8px;padding:9px}
- .mount{padding:4px 4px 16px}
- .mount .nm{font-size:12px}
- .badge{font-size:12px;padding:3px 7px}
- .line{font-size:13px}
- .info h2{font-size:19px}
- .meta{font-size:11.5px}
- .role{font-size:13.5px}
+ .card{gap:8px;padding:9px}.mount{width:clamp(80px,26vw,120px);padding:4px 4px 16px}.mount .nm{font-size:12px}
  .hon button{font-size:12.5px}
- .hpanel{font-size:13.5px;padding:9px 10px}
 }
-@media (max-height:520px){.strip .cam{width:46px}.hint{display:none}}
+@media (max-height:520px){.hint{display:none}}
+@media (max-height:600px){.tl{display:none}}
+@media (max-height:500px){.hpanel{font-size:.9em!important}.choices button{min-height:36px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:641px){.hpanel.roomy{font-size:1.4em}body{font-size:clamp(13px,2.35vh,17px)}.hpanel{font-size:1.1em}.note{font-size:1.05em}.clue p{font-size:1.4em}}
 </style></head><body>
 <div class="app" id="app">
  <div class="bar"><h1 class="ttl"><small>Edmonton, Alberta · 1916–1929</small>The Famous Five</h1>
@@ -145,8 +143,8 @@ function buildTabs(){var t=$('tabs');t.innerHTML=TABS.map(function(x,i){return '
 function show(t){tab=t;buildTabs();document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$('v-'+t).classList.add('on');({meet:meet,tog:tog,who:who,hon:hon})[t]()}
 /* ---------------- Meet ---------------- */
 function meet(){var p=P[sel],v=$('v-meet');
- var h='<div class="strip" role="tablist" aria-label="The five women" id="strip">'+P.map(function(q,i){return '<button class="cam" role="tab" style="--c:'+q.c+'" aria-selected="'+(i===sel)+'" tabindex="'+(i===sel?0:-1)+'" data-i="'+i+'" aria-label="'+q.n+'"><img src="'+BASE+q.id+'.jpg" alt="" loading="lazy"><span class="lb">'+q.short+'</span></button>'}).join('')+'</div>';
- h+='<div class="card" role="tabpanel" aria-live="polite" style="--c:'+p.c+'"><div class="mount"><img src="'+BASE+p.id+'.jpg" alt="Old black and white portrait photograph of '+p.n+'"><span class="nm">'+p.n+'</span></div><div class="info"><h2>'+p.n+'</h2><div class="meta">'+p.yrs+' · Alberta</div><div class="role">'+p.role+'</div><div class="badges">'+p.badges.map(function(b){return '<div class="badge"><b>'+b[0]+'</b>'+b[1]+'</div>'}).join('')+'</div><p class="line"><b>Her tool:</b> '+p.tool+'</p><p class="line"><b>Her causes:</b> '+p.cause+'</p><p class="line fact"><b>Did you know?</b> '+p.fact+'</p><p class="line hn"><b>Honest note:</b> '+p.honest+'</p><div class="credit">Photo: <a href="'+p.href+'" target="_blank" rel="noopener">'+p.credit+'</a></div></div></div>';
+ var h='<div class="strip" role="tablist" aria-label="The five women" id="strip">'+P.map(function(q,i){return '<div class="cw'+(i===sel?' sel':'')+'"><span class="cn">'+q.short+'</span><button class="cam" role="tab" style="--c:'+q.c+'" aria-selected="'+(i===sel)+'" tabindex="'+(i===sel?0:-1)+'" data-i="'+i+'" aria-label="'+q.n+'"><img src="'+BASE+q.id+'.jpg" alt="" loading="lazy"></button></div>'}).join('')+'</div>';
+ h+='<div class="card" role="tabpanel" aria-live="polite" style="--c:'+p.c+'"><div class="mount"><img src="'+BASE+p.id+'.jpg" alt="Old black and white portrait photograph of '+p.n+'"><span class="nm">'+p.n+'</span></div><div class="info"><h2>'+p.n+'</h2><div class="meta">'+p.yrs+' · Alberta</div><div class="role">'+p.role+'</div><div class="badges">'+p.badges.map(function(b){return '<div class="badge"><b>'+b[0]+'</b>'+b[1]+'</div>'}).join('')+'</div><p class="line tl"><b>Her tool:</b> '+p.tool+'</p><p class="line"><b>Her causes:</b> '+p.cause+'</p><p class="line fact"><b>Did you know?</b> '+p.fact+'</p><p class="line hn"><b>Honest note:</b> '+p.honest+'</p><div class="credit">Photo: <a href="'+p.href+'" target="_blank" rel="noopener">'+p.credit+'</a></div></div></div>';
  h+='<div class="nav2"><button id="pv"'+(sel?'':' disabled')+'>← '+(sel?P[sel-1].short:'')+'</button><button id="nx"'+(sel<4?'':' disabled')+'>'+(sel<4?P[sel+1].short:'')+' →</button></div>';
  v.innerHTML=h;
  v.querySelectorAll('.cam').forEach(function(b,i){b.onclick=function(){sel=i;meet();v.querySelector('.cam[aria-selected=true]').focus()};b.onkeydown=function(e){var n=-1;if(e.key==='ArrowRight')n=(i+1)%5;if(e.key==='ArrowLeft')n=(i+4)%5;if(n>=0){e.preventDefault();sel=n;meet();v.querySelector('.cam[aria-selected=true]').focus()}}});
@@ -188,7 +186,7 @@ function tog(){var v=$('v-tog');var vert=innerWidth<600;
  var SHORT=['AB vote','Fed. vote','Petition','Court: NO','London: YES'];
  ALL.forEach(function(a,k){var q=px(0,a[0]),key=100+k,col=k>=4?'#15803d':k>=3?'#be123c':'#a87912';
   if(vert){s+='<g class="ev" tabindex="0" role="button" data-k="'+key+'" aria-label="'+a[1]+'"><circle class="dot" cx="40" cy="'+q[1]+'" r="'+(tsel===key?9:6.5)+'" fill="'+col+'" stroke="#fff" stroke-width="2"/><text x="50" y="'+(q[1]-5)+'" font-family="DM Sans" font-weight="700" font-size="10.5" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+SHORT[k]+'</text></g>'}
-  else{var yy=H-8;s+='<g class="ev" tabindex="0" role="button" data-k="'+key+'" aria-label="'+a[1]+'"><circle class="dot" cx="'+q[0]+'" cy="'+yy+'" r="'+(tsel===key?10:7)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/><text x="'+(k===4?q[0]+10:q[0])+'" y="'+(yy-14)+'" text-anchor="'+(k===4?'end':'middle')+'" font-family="DM Sans" font-weight="700" font-size="11" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+a[1]+'</text></g>'}});
+  else{var yy=H-8,ty=[0,0,278,292,306][k]||300,an=['middle','middle','end','end','end'][k];s+='<g class="ev" tabindex="0" role="button" data-k="'+key+'" aria-label="'+a[1]+'"><circle class="dot" cx="'+q[0]+'" cy="'+yy+'" r="'+(tsel===key?10:7)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/><text x="'+(k>=2?q[0]+8:q[0])+'" y="'+(k<2?yy-14:ty)+'" text-anchor="'+an+'" font-family="DM Sans" font-weight="700" font-size="12" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+SHORT[k]+'</text></g>'}});
  s+='</svg>';
  var txt=tsel===null?'<b>Five lives, one thread.</b> Tap a dot to see what each woman did. All five lines meet at the gold bar, the petition they signed together in 1927.':(tsel>=100?'<b>'+ALL[tsel-100][1]+'.</b> '+ALL[tsel-100][2]:'<b>'+P[EV[tsel][0]].n+'.</b> '+EV[tsel][3]);
  v.innerHTML='<div class="lanes">'+s+'</div><div class="note" role="status" aria-live="polite">'+txt+'</div>';
@@ -201,7 +199,7 @@ var Q=[['I was named a police magistrate in Edmonton in 1916. I was the first wo
  ['I was the first president of the United Farm Women of Alberta. In 1921 I became Alberta’s first woman cabinet minister.',4,'Irene Parlby.']];
 var qi=0,score=0,answered=false,order=[0,1,2,3,4];
 function who(){var v=$('v-who');var q=Q[order[qi]];
- var h='<div class="clue"><div class="k">Clue '+(qi+1)+' of 5 <span class="score" style="color:var(--muted)">Score: '+score+'</span></div><p>“'+q[0]+'”</p><div class="fb" role="status" aria-live="polite"></div></div><div class="strip" id="ws" role="group" aria-label="Who is it? Choose a portrait">'+P.map(function(p,i){return '<button class="cam" style="--c:'+p.c+'" data-i="'+i+'" aria-label="'+p.n+'"><img src="'+BASE+p.id+'.jpg" alt="" loading="lazy"><span class="lb">'+p.short+'</span></button>'}).join('')+'</div><p class="hint">Tap the portrait of the woman you think it is.</p><div class="nav2"><button id="wn" style="visibility:hidden">'+(qi<4?'Next clue →':'See my score')+'</button></div>';
+ var h='<div class="clue"><div class="k">Clue '+(qi+1)+' of 5 <span class="score" style="color:var(--muted)">Score: '+score+'</span></div><p>“'+q[0]+'”</p><div class="fb" role="status" aria-live="polite"></div></div><div class="strip" id="ws" role="group" aria-label="Who is it? Choose a portrait">'+P.map(function(p,i){return '<div class="cw"><span class="cn">'+p.short+'</span><button class="cam" style="--c:'+p.c+'" data-i="'+i+'" aria-label="'+p.n+'"><img src="'+BASE+p.id+'.jpg" alt="" loading="lazy"></button></div>'}).join('')+'</div><p class="hint">Tap the portrait of the woman you think it is.</p><div class="nav2"><button id="wn" style="visibility:hidden">'+(qi<4?'Next clue →':'See my score')+'</button></div>';
  v.innerHTML=h;answered=false;
  v.querySelectorAll('.cam').forEach(function(b){b.onclick=function(){if(answered)return;var i=+b.dataset.i;answered=true;var ok=i===q[1];if(ok)score++;
    b.style.boxShadow=ok?'0 0 0 4px #15803d':'0 0 0 4px #be123c';b.setAttribute('aria-selected','true');
@@ -218,7 +216,7 @@ var HP={
  left:{t:'Who was left out',h:'<span class="tag">The gap</span><h3>Their fight did not help everyone.</h3><p>The Persons Case was about the Senate, and it did not give anyone the vote. Many women still could not vote federally after 1918: First Nations women on reserves until 1960, and Asian Canadians (Chinese, Japanese and South Asian) until 1948.</p><p>The five spoke up for women like themselves. Later Canadians finished the job.</p>'}
 };
 function hon(){var v=$('v-hon');
- var h='<div class="hon" role="tablist" aria-label="Three sides of the story">'+['good','wrong','left'].map(function(k,i){return '<button role="tab" data-k="'+k+'" aria-selected="'+(k===HS)+'" tabindex="'+(k===HS?0:-1)+'">'+HP[k].t+'</button>'}).join('')+'</div><div class="hpanel" role="tabpanel">'+HP[HS].h;
+ var h='<div class="hon" role="tablist" aria-label="Three sides of the story">'+['good','wrong','left'].map(function(k,i){return '<button role="tab" data-k="'+k+'" aria-selected="'+(k===HS)+'" tabindex="'+(k===HS?0:-1)+'">'+HP[k].t+'</button>'}).join('')+'</div><div class="hpanel'+(HS==='wrong'?'':' roomy')+'" role="tabpanel">'+HP[HS].h;
  if(HS==='wrong'){h+='<p><b>Your call:</b> how should we remember them?</p><div class="choices">'+['Remember only the good. They were heroes.','Remember only the bad. They were wrong.','Remember both. Honour what was brave and say what was wrong.'].map(function(c,i){return '<button data-r="'+i+'" aria-pressed="'+(ref===i)+'">'+c+'</button>'}).join('')+'</div><div class="reply" role="status" aria-live="polite">'+(ref<0?'':['Leaving out the hard parts means we do not learn from them.','Leaving out the brave parts hides how change really happens.','Historians try to do this. People can do brave things and also hold ideas that were wrong. It is not “either-or”.'][ref])+'</div>'}
  v.innerHTML=h+'</div>';
  v.querySelectorAll('.hon button').forEach(function(b,i){b.onclick=function(){HS=b.dataset.k;hon();v.querySelector('.hon button[aria-selected=true]').focus()};b.onkeydown=function(e){var ks=['good','wrong','left'],n=-1;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(n>=0){e.preventDefault();HS=ks[n];hon();v.querySelector('.hon button[aria-selected=true]').focus()}}});
