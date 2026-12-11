@@ -116,7 +116,18 @@ function row(r, qs, raw) {
   const li = document.createElement('li'); li.className = 'sx-item sx-k-' + x.k;
   li.innerHTML = `<a href="${esc(href)}"><span class="sx-ico" aria-hidden="true">${ICON[x.k] || '📄'}</span><span class="sx-title">${mark(x.t, qs)}</span>`
     + `<span class="sx-where"><b>${LABEL[x.k] || ''}</b>${esc(where)}</span><span class="sx-snip">${mark(snip || '', qs)}</span></a>`;
-  li.firstChild.addEventListener('click', () => remember(raw));
+  li.firstChild.addEventListener('click', e => {
+    remember(raw);
+    // A result on the page you are already reading would otherwise do nothing behind the open sheet: close it and scroll there.
+    const u = new URL(e.currentTarget.href, location.href);
+    if (u.pathname === location.pathname && u.search === location.search) {
+      e.preventDefault(); dialog.close();
+      const t = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (u.hash) history.replaceState(null, '', u.hash);
+      if (t) { let d = t; while (d) { if (d.tagName === 'DETAILS') d.open = true; d = d.parentElement; } setTimeout(() => t.scrollIntoView({block: 'start'}), 30); }
+      else window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  });
   return li;
 }
 function remember(q) { q = q.trim(); if (q.length < 2) return; store.set('g5-recent-search', [q, ...store.get('g5-recent-search', []).filter(r => r !== q)].slice(0, 5)); }
