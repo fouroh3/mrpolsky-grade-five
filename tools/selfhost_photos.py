@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlparse
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 OUT = DIST / 'assets/photos'
-CACHE = DIST.parent / '.photo-cache'   # survives between workflow runs (actions/cache); a photo's file name is a hash of its URL
+CACHE = DIST.parent / 'content/photos'   # committed to the repo: a photo's file name is a hash of its URL, so a stored file is always the right one
 PAT = re.compile(r'https://upload\.wikimedia\.org/[^"\'\s<>]+')
 
 def fetch(url):
