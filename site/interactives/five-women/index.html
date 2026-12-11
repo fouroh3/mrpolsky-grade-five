@@ -1,94 +1,229 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Famous Five</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
-<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
---sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
-html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
---sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
-h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
-.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
-#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
-.prov.off{fill:var(--off);stroke-dasharray:4 3}
-.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
-.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
-.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
-.panel p{margin:0 0 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
-.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.note{font-size:12.5px;color:var(--muted)}
-.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
-@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
-
-.app{grid-template-rows:auto auto auto minmax(0,1fr)}
-.tabs{display:flex;gap:5px}.tabs .btn{flex:1;padding:4px 2px;font-size:13px;min-height:44px}
-.pane{min-height:0;overflow-y:auto}
-.big{font:800 18px/1.2 Manrope,sans-serif;margin:0 0 4px}
-.card{padding:7px 10px;border-radius:12px;background:var(--soft);margin:6px 0;border-left:5px solid var(--blue)}.card b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
-.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
-.dot{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;margin-right:6px;vertical-align:middle}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-/*theme:start*/
-:root{--blue:#5b21b6;--gold:#f5b301}
-.top{background:linear-gradient(110deg,#4c1d95,#6d28d9);border-radius:8px;padding:8px 14px;border-bottom:5px solid #f5b301;position:relative;overflow:hidden}
-.top::after{content:"VOTES FOR WOMEN";position:absolute;right:-18px;top:6px;transform:rotate(8deg);background:#f5b301;color:#2e1065;font:900 10px Manrope,sans-serif;letter-spacing:.15em;padding:3px 24px}
-h1{font:900 clamp(21px,3.4vw,30px)/1.05 "Playfair Display",Georgia,serif;color:#fff}.hint{color:#e9d5ff}
-.tabs button[aria-selected=true]{background:#5b21b6;color:#fff;border-color:#5b21b6}.btn.pri{background:#5b21b6;border-color:#5b21b6;color:#fff}
-.panel{border-left:6px solid #f5b301}.big{font:900 22px/1.15 "Playfair Display",Georgia,serif}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
-<div class="top"><h1>The Famous Five</h1></div>
-<div class="tabs" id="tabs" role="tablist"></div>
-<div class="tabs"><button class="btn" id="m-learn" aria-pressed="true">Meet them</button><button class="btn" id="m-quiz" aria-pressed="false">Who am I?</button></div>
-<div class="pane panel" id="pane"></div></div>
-<script>(function(){
-function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
-syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
-var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
-function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
-window.G5={
- px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
- $:function(i){return document.getElementById(i)},
- NS:'http://www.w3.org/2000/svg',
- drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
-  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
-  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
- el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
-};
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Famous Five: Meet the Five Women</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#2b1d3a;--muted:#6a5a78;--desk1:#3b1a63;--desk2:#25103f;--paper:#f8f1df;--paper2:#efe4c8;--line:#d8c9a3;--pur:#5b21b6;--gold:#d9a21b;--gold2:#f5c542;--red:#9f1239;--teal:#0f766e;--ok:#15803d;--bad:#be123c;--chip:#fff8e6;color-scheme:light}
+html.dark{--ink:#f3ecff;--muted:#c9bbdc;--desk1:#1c0f33;--desk2:#120a22;--paper:#2a1d42;--paper2:#33254f;--line:#4b3a6e;--pur:#b794f6;--gold:#f5c542;--gold2:#ffd966;--chip:#34254f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0,var(--desk1),var(--desk2));overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:6px;padding:8px;max-width:1120px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ttl{font:900 clamp(17px,3.2vw,24px)/1 "Playfair Display",Georgia,serif;color:#fff;margin:0;letter-spacing:.01em;flex:1 1 auto;white-space:nowrap}
+.ttl small{display:block;font:600 11px/1.2 "DM Sans",sans-serif;color:#e4d4ff;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.ribbon{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.ribbon button{min-height:40px;padding:4px 13px;border:0;border-radius:999px;background:transparent;color:#efe5ff;font-weight:700;font-size:13.5px}
+.ribbon button[aria-selected=true]{background:linear-gradient(#f9d35c,#d9a21b);color:#2b1450;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 6px rgba(0,0,0,.3)}
+.view{flex:1 1 auto;min-height:0;display:none;flex-direction:column;gap:6px}
+.view.on{display:flex}
+/* ---------- Meet ---------- */
+.strip{display:flex;gap:6px;justify-content:center}
+.cam{position:relative;width:clamp(52px,17vw,84px);aspect-ratio:1;border-radius:50%;border:3px solid var(--c);padding:0;background:#000;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s;flex:0 0 auto}
+.cam img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.2) sepia(.15)}
+.cam[aria-selected=true]{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 3px var(--gold2),0 6px 14px rgba(0,0,0,.5)}
+.cam:not([aria-selected=true]){opacity:.78}
+.cam .lb{position:absolute;left:0;right:0;bottom:0;font:700 8.5px/1 "DM Sans",sans-serif;background:rgba(20,8,40,.72);color:#fff;padding:3px 0 2px;text-align:center}
+.card{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:12px;background:var(--paper);border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px var(--line) inset;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,90,40,.07) 27px 28px);pointer-events:none}
+.mount{position:relative;align-self:start;background:#fffdf5;padding:7px 7px 24px;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(-1.6deg);max-width:210px;justify-self:center;width:100%}
+.mount img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.15) sepia(.18)}
+.mount .nm{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:600 15px/1 Caveat,cursive;color:#4b3a2a}
+.mount::before,.mount::after{content:"";position:absolute;top:-6px;width:34px;height:14px;background:rgba(245,197,66,.65);transform:rotate(-8deg);left:-8px}
+.mount::after{left:auto;right:-8px;transform:rotate(8deg)}
+.info{position:relative;min-width:0;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.info h2{margin:0;font:900 clamp(20px,3.6vw,30px)/1.05 "Playfair Display",Georgia,serif;color:var(--c)}
+html.dark .info h2{color:var(--gold2)}
+.meta{font:400 13px/1.3 "Special Elite",monospace;color:var(--muted)}
+.role{font-weight:700;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.badge{background:var(--chip);border:1.5px solid var(--gold);border-radius:8px;padding:4px 9px;font-size:13px;line-height:1.25;max-width:100%}
+.badge b{display:block;font:700 11px/1 "DM Sans";letter-spacing:.08em;color:var(--c)}
+html.dark .badge b{color:var(--gold2)}
+.line{font-size:14px;margin:0}
+.line b{color:var(--c)}html.dark .line b{color:var(--gold2)}
+.hn{background:color-mix(in srgb,var(--red) 10%,var(--paper));border-left:4px solid var(--red);padding:4px 8px;border-radius:0 6px 6px 0}
+@media (min-width:900px){.info{gap:7px}.role{font-size:18px}.line{font-size:16px}.badge{font-size:15px;padding:7px 12px}.badge b{font-size:12px}.meta{font-size:15px}.info h2{font-size:36px}.cam{width:92px}.cam .lb{font-size:11px}.clue p{font-size:24px}.hpanel{font-size:19px}.hpanel h3{font-size:28px}.choices button{font-size:17px}.note{font-size:16px}.nav2 button{font-size:16px}}
+.credit{font-size:10.5px;color:var(--muted);margin-top:auto}
+.credit a{color:inherit}
+.nav2{display:flex;gap:8px}
+.nav2 button,.pill{min-height:42px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.nav2 button{flex:1;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.nav2 button:disabled{opacity:.4}
+/* ---------- Together ---------- */
+.lanes{background:var(--paper);border-radius:10px;padding:8px;position:relative;flex:1 1 auto;min-height:0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.lanes svg{width:100%;height:100%;display:block}
+.lanes .ev{cursor:pointer}
+.lanes .ev:focus-visible circle.dot{stroke:var(--gold2);stroke-width:4}
+.note{background:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;max-height:30%;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.35);min-height:62px;flex:0 0 auto}
+.note b{font-family:"Playfair Display",serif}
+/* ---------- Who am I ---------- */
+.clue{background:var(--paper);border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);flex:0 0 auto}
+.clue .k{font:400 12px "Special Elite",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.clue p{margin:4px 0;font:700 clamp(16px,2.8vw,20px)/1.3 "Playfair Display",serif}
+.clue .fb{min-height:36px;font-size:14px}
+.score{margin-left:auto;font:700 13px "DM Sans";color:#efe5ff}
+.hint{font-size:13px;color:#e4d4ff;text-align:center;margin:0}
+/* ---------- Honest ---------- */
+.hon{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);flex:0 0 auto}
+.hon button{min-height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;padding:6px 8px}
+.hon button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--gold2)}
+.hpanel{flex:1 1 auto;min-height:0;background:var(--paper);border-radius:10px;padding:12px 14px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14.5px}
+.hpanel h3{margin:0 0 4px;font:900 19px/1.15 "Playfair Display",serif}
+.hpanel p{margin:0 0 6px}
+.choices{display:grid;gap:6px;margin-top:6px}
+.choices button{text-align:left;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);font-size:14px}
+.choices button[aria-pressed=true]{border-color:var(--pur);box-shadow:0 0 0 2px var(--pur) inset}
+.reply{font-size:13.5px;min-height:20px;margin-top:6px;border-left:4px solid var(--gold);padding-left:8px}
+.tag{display:inline-block;font:700 11px/1 "DM Sans";letter-spacing:.1em;text-transform:uppercase;background:var(--pur);color:#fff;border-radius:99px;padding:4px 9px;margin-bottom:4px}
+html.dark .tag{color:#1c0f33}
+/* compact */
+@media (max-width:640px){
+ .fact{display:none}
+ .app{padding:6px;gap:5px}
+ .ribbon button{padding:4px 9px;font-size:12.5px;min-height:40px}
+ .ttl small{display:none}
+ .card{grid-template-columns:96px 1fr;gap:8px;padding:9px}
+ .mount{padding:4px 4px 16px}
+ .mount .nm{font-size:12px}
+ .badge{font-size:12px;padding:3px 7px}
+ .line{font-size:13px}
+ .info h2{font-size:19px}
+ .meta{font-size:11.5px}
+ .role{font-size:13.5px}
+ .hon button{font-size:12.5px}
+ .hpanel{font-size:13.5px;padding:9px 10px}
+}
+@media (max-height:520px){.strip .cam{width:46px}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="app" id="app">
+ <div class="bar"><h1 class="ttl"><small>Edmonton, Alberta · 1916–1929</small>The Famous Five</h1>
+  <div class="ribbon" role="tablist" aria-label="Choose a view" id="tabs"></div></div>
+ <section class="view on" id="v-meet" aria-label="Meet the five women"></section>
+ <section class="view" id="v-tog" aria-label="Five women, one timeline"></section>
+ <section class="view" id="v-who" aria-label="Who am I game"></section>
+ <section class="view" id="v-hon" aria-label="Honest history"></section>
+</div>
+<script>
+(function(){
+function sync(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark')}catch(e){try{d=localStorage.getItem('polsky-theme')==='dark'}catch(_){}}document.documentElement.classList.toggle('dark',d)}
+sync();try{if(parent!==window)new MutationObserver(sync).observe(parent.document.documentElement,{attributes:true})}catch(e){}
 })();
 </script>
 <script>
-(function(){var $=G5.$;
-
-var W=[
-{n:'Emily Murphy',c:'#be123c',y:'1868–1933',k:'First woman judge in the British Empire (Edmonton, 1916).',f:'Wrote books under the name “Janey Canuck”. She led the Persons Case.',cause:'Laws that protected women and children.',clue:'I became a judge in Edmonton in 1916, and lawyers said my court was not legal because I was a woman.'},
-{n:'Nellie McClung',c:'#1464ed',y:'1873–1951',k:'Writer and speaker. Elected to Alberta’s legislature in 1921.',f:'In 1914 she led a play where women pretended to be a parliament and refused to give men the vote.',cause:'Votes for women, fair work and fair pay.',clue:'I used humour and a play in Winnipeg in 1914 to show people the vote was unfair.'},
-{n:'Louise McKinney',c:'#0f766e',y:'1868–1931',k:'One of the first women elected to a legislature in the British Empire (Alberta, 1917).',f:'She believed in a strong church and the temperance movement, which wanted less alcohol.',cause:'Temperance, women’s rights and fairer laws for families.',clue:'I was elected to the Alberta legislature in 1917 and I worked for the temperance movement.'},
-{n:'Henrietta Muir Edwards',c:'#b45309',y:'1849–1931',k:'Helped start the National Council of Women of Canada.',f:'She wrote a book that listed how Alberta’s laws treated women.',cause:'Fair laws for women and working girls.',clue:'I wrote about the legal rights of women in Alberta and helped start a national women’s council.'},
-{n:'Irene Parlby',c:'#7c3aed',y:'1868–1965',k:'Alberta’s first woman cabinet minister (1921).',f:'She was born in England and ran a ranch near Alix, Alberta.',cause:'Better health care and schools for farm families.',clue:'I was born in England, lived on a ranch, and became a cabinet minister in 1921.'}];
-var m='learn',cur=0,qi=0,score=0;
-$('tabs').innerHTML=W.map(function(p,i){return '<button class="btn" data-i="'+i+'" style="border-color:'+p.c+'">'+p.n.split(' ').pop()+'</button>'}).join('');
-function learn(){var p=W[cur];$('pane').innerHTML='<div class="big"><span class="dot" style="background:'+p.c+'">'+p.n[0]+'</span>'+p.n+'</div><p class="note">'+p.y+'</p><div class="card" style="border-color:'+p.c+'"><b>Known for</b>'+p.k+'</div><div class="card" style="border-color:'+p.c+'"><b>Her cause</b>'+p.cause+'</div><div class="card" style="border-color:'+p.c+'"><b>Fun fact</b>'+p.f+'</div><p class="note">Together, in 1929 they won the Persons Case: women are persons under the law.</p>';
- document.querySelectorAll('#tabs .btn').forEach(function(b,i){b.setAttribute('aria-pressed',m==='learn'&&i===cur)})}
-var order=[2,0,4,1,3];
-function quiz(){document.querySelectorAll('#tabs .btn').forEach(function(b){b.setAttribute('aria-pressed',false)});
- if(qi>=order.length){$('pane').innerHTML='<div class="big">You scored '+score+' of 5</div><p>Five women, five different causes, one big victory.</p><p><button class="btn pri" id="ag">Play again</button></p>';$('ag').onclick=function(){qi=0;score=0;quiz()};return}
- var p=W[order[qi]];$('pane').innerHTML='<span class="note">Question '+(qi+1)+' of 5</span><div class="big">Who am I?</div><p>'+p.clue+'</p><div class="ch">'+W.map(function(x,i){return '<button data-i="'+i+'">'+x.n+'</button>'}).join('')+'</div><div id="o" role="status"></div>';
- $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===order[qi];if(ok)score++;b.classList.add(ok?'good':'bad');if(!ok)$('pane').querySelectorAll('.ch button')[order[qi]].classList.add('good');$('pane').querySelectorAll('.ch button').forEach(function(x){x.disabled=true});
-  $('o').innerHTML='<p><b>'+(ok?'Yes!':'It was '+p.n+'.')+'</b> '+p.k+'</p><p><button class="btn pri" id="nx">Next</button></p>';$('nx').onclick=function(){qi++;quiz()}}})}
-$('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;m='learn';$('m-learn').setAttribute('aria-pressed',true);$('m-quiz').setAttribute('aria-pressed',false);learn()};
-$('m-learn').onclick=function(){m='learn';$('m-learn').setAttribute('aria-pressed',true);$('m-quiz').setAttribute('aria-pressed',false);learn()};
-$('m-quiz').onclick=function(){m='quiz';qi=0;score=0;$('m-learn').setAttribute('aria-pressed',false);$('m-quiz').setAttribute('aria-pressed',true);quiz()};
-var q=location.search.match(/step=(\d+)/);if(q)cur=Math.min(4,+q[1]);if(/mode=quiz/.test(location.search)){$('m-quiz').click()}else learn();
-
+(function(){
+var $=function(i){return document.getElementById(i)};
+var BASE='../../assets/units/stories-of-canada/famous-five/';
+var P=[
+{id:'murphy',n:'Emily Murphy',short:'Murphy',c:'#9f1239',yrs:'1868–1933',role:'The first woman magistrate (a kind of judge) in the British Empire',
+ tool:'The law. She used the courtroom to ask hard questions.',cause:'Mothers on their own, children’s welfare and fairness for women in court.',
+ badges:[['1916','Named a police magistrate in Edmonton'],['1927','Gathered the other four to ask the court the big question']],
+ fact:'She wrote under the pen name “Janey Canuck”.',honest:'She spoke up for eugenics, a wrong idea about who should have children, and her 1922 book The Black Candle blamed drug use on people of certain races.',credit:'Unknown photographer, public domain, via Wikimedia Commons',href:'https://commons.wikimedia.org/wiki/File:Emily_Murphy_c1917.jpeg'},
+{id:'mcclung',n:'Nellie McClung',short:'McClung',c:'#1d4ed8',yrs:'1873–1951',role:'Writer, speaker and Alberta MLA',
+ tool:'Words and humour. She made people laugh, then made them think.',cause:'The vote for women, school health care and fair treatment for mothers.',
+ badges:[['1914','Led a famous “Mock Parliament” in Winnipeg, where women pretended to be the lawmakers'],['1921','Elected to Alberta’s legislature']],
+ fact:'She was the first woman on the board of the CBC.',honest:'She promoted sterilization of some people, which helped Alberta pass its 1928 law.',credit:'Glenbow Museum Archives, public domain, via Wikimedia Commons',href:'https://commons.wikimedia.org/wiki/File:Nellie_McClung,_circa_1930.jpg'},
+{id:'mckinney',n:'Louise McKinney',short:'McKinney',c:'#0f766e',yrs:'1868–1931',role:'One of the first two women elected to a legislature in the British Empire',
+ tool:'Organizing. She built groups of people who worked toward a goal.',cause:'Fewer harms from alcohol, help for widows and help for newcomers.',
+ badges:[['1917','Elected to the Alberta legislature'],['1929','Signed the appeal to the highest court in London']],
+ fact:'She helped start the Woman’s Christian Temperance Union in the West.',honest:'The rights the Five won did not reach every woman. Many Indigenous and Asian Canadian women still could not vote.',credit:'Bridgman, Edmonton, public domain, via Wikimedia Commons',href:'https://commons.wikimedia.org/wiki/File:Louise_McKinney_1917.jpeg'},
+{id:'edwards',n:'Henrietta Muir Edwards',short:'Edwards',c:'#b45309',yrs:'1849–1931',role:'Law reformer who knew the law books inside out',
+ tool:'Research. She studied laws that treated women and children unfairly.',cause:'Women’s property rights and protection for women and children.',
+ badges:[['35+ yrs','Led the law committee of the National Council of Women'],['WWI','Helped lead Red Cross work']],
+ fact:'She was the oldest of the five. She was born in 1849.',honest:'The rights the Five won did not reach every woman. Many Indigenous and Asian Canadian women still could not vote.',credit:'Library and Archives Canada, public domain, via Wikimedia Commons',href:'https://commons.wikimedia.org/wiki/File:Henrietta_Edwards.jpg'},
+{id:'parlby',n:'Irene Parlby',short:'Parlby',c:'#6d28d9',yrs:'1868–1965',role:'Alberta’s first woman cabinet minister',
+ tool:'Speaking for farm families. She knew prairie life first-hand.',cause:'Better health care, schools and rights for farm women and their children.',
+ badges:[['1916','First president of the United Farm Women of Alberta'],['1921','Elected to the legislature and named a cabinet minister']],
+ fact:'She lived the longest of the five, until 1965.',honest:'She warned the public about people with disabilities having children, and said sterilization was the answer.',credit:'Vaughan, Glenbow Museum Archives, public domain, via Wikimedia Commons',href:'https://commons.wikimedia.org/wiki/File:Portrait_of_Mrs._Irene_Parlby,_c.1928._Na-2204-12os.jpg'}
+];
+var sel=0,tab='meet';
+var TABS=[['meet','Meet them'],['tog','Together'],['who','Who am I?'],['hon','Honest history']];
+function buildTabs(){var t=$('tabs');t.innerHTML=TABS.map(function(x,i){return '<button role="tab" id="tb-'+x[0]+'" aria-selected="'+(x[0]===tab)+'" tabindex="'+(x[0]===tab?0:-1)+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('');
+ t.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){show(b.dataset.t)};b.onkeydown=function(e){var k=e.key,n=-1;if(k==='ArrowRight')n=(i+1)%4;else if(k==='ArrowLeft')n=(i+3)%4;else if(k==='Home')n=0;else if(k==='End')n=3;if(n>=0){e.preventDefault();show(TABS[n][0]);$('tb-'+TABS[n][0]).focus()}}})}
+function show(t){tab=t;buildTabs();document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$('v-'+t).classList.add('on');({meet:meet,tog:tog,who:who,hon:hon})[t]()}
+/* ---------------- Meet ---------------- */
+function meet(){var p=P[sel],v=$('v-meet');
+ var h='<div class="strip" role="tablist" aria-label="The five women" id="strip">'+P.map(function(q,i){return '<button class="cam" role="tab" style="--c:'+q.c+'" aria-selected="'+(i===sel)+'" tabindex="'+(i===sel?0:-1)+'" data-i="'+i+'" aria-label="'+q.n+'"><img src="'+BASE+q.id+'.jpg" alt="" loading="lazy"><span class="lb">'+q.short+'</span></button>'}).join('')+'</div>';
+ h+='<div class="card" role="tabpanel" aria-live="polite" style="--c:'+p.c+'"><div class="mount"><img src="'+BASE+p.id+'.jpg" alt="Old black and white portrait photograph of '+p.n+'"><span class="nm">'+p.n+'</span></div><div class="info"><h2>'+p.n+'</h2><div class="meta">'+p.yrs+' · Alberta</div><div class="role">'+p.role+'</div><div class="badges">'+p.badges.map(function(b){return '<div class="badge"><b>'+b[0]+'</b>'+b[1]+'</div>'}).join('')+'</div><p class="line"><b>Her tool:</b> '+p.tool+'</p><p class="line"><b>Her causes:</b> '+p.cause+'</p><p class="line fact"><b>Did you know?</b> '+p.fact+'</p><p class="line hn"><b>Honest note:</b> '+p.honest+'</p><div class="credit">Photo: <a href="'+p.href+'" target="_blank" rel="noopener">'+p.credit+'</a></div></div></div>';
+ h+='<div class="nav2"><button id="pv"'+(sel?'':' disabled')+'>← '+(sel?P[sel-1].short:'')+'</button><button id="nx"'+(sel<4?'':' disabled')+'>'+(sel<4?P[sel+1].short:'')+' →</button></div>';
+ v.innerHTML=h;
+ v.querySelectorAll('.cam').forEach(function(b,i){b.onclick=function(){sel=i;meet();v.querySelector('.cam[aria-selected=true]').focus()};b.onkeydown=function(e){var n=-1;if(e.key==='ArrowRight')n=(i+1)%5;if(e.key==='ArrowLeft')n=(i+4)%5;if(n>=0){e.preventDefault();sel=n;meet();v.querySelector('.cam[aria-selected=true]').focus()}}});
+ $('pv').onclick=function(){if(sel>0){sel--;meet()}};$('nx').onclick=function(){if(sel<4){sel++;meet()}}}
+/* ---------------- Together ---------------- */
+var EV=[ // lane index, year (fractional ok), label, text
+ [0,1916,'Magistrate','1916: Emily Murphy is named a police magistrate in Edmonton, the first woman magistrate in the British Empire.'],
+ [1,1914,'Mock Parliament','1914: Nellie McClung helps lead a Mock Parliament in Winnipeg. Women act as the lawmakers and show how silly it is to keep them from voting.'],
+ [1,1921,'MLA','1921: Nellie McClung is elected to Alberta’s legislature.'],
+ [2,1917,'MLA','1917: Louise McKinney is elected to Alberta’s legislature. She is one of the first two women elected to a legislature in the British Empire.'],
+ [3,null,'35+ years of law work','Henrietta Muir Edwards led the National Council of Women’s law committee for more than 35 years. She read the laws that treated women and children unfairly.'],
+ [4,1916,'Farm women','1916: Irene Parlby becomes the first president of the United Farm Women of Alberta.'],
+ [4,1921,'Cabinet','1921: Irene Parlby is elected and becomes a cabinet minister. She is Alberta’s first woman cabinet minister.']
+];
+var ALL=[[1916.3,'Alberta women win the vote','April 19, 1916: women in Alberta win the right to vote in provincial elections.'],
+ [1918.4,'Federal vote','May 24, 1918: most women 21 and older can vote in federal elections. Some women were still left out because of race or Indigenous status.'],
+ [1927.65,'The petition','August 27, 1927: all five sign a petition asking the government to send one question to the Supreme Court: does “person” in the law include women?'],
+ [1928.3,'Supreme Court: NO','April 24, 1928: the Supreme Court of Canada says women are not “persons” for the Senate. It says the word meant what people thought in 1867.'],
+ [1929.8,'London: YES','October 18, 1929: the Privy Council in London says yes. Women are persons and can be named to the Senate.']];
+var tsel=null;
+function tog(){var v=$('v-tog');var vert=innerWidth<600;
+ var W=vert?360:720,H=vert?470:330,Y0=1913,Y1=1930.4;
+ var L=96,R=700,T=62,Bt=H-70;
+ function px(i,y){return vert?[94+i*56,48+(Bt-30)*(y-Y0)/(Y1-Y0)]:[L+(R-L)*(y-Y0)/(Y1-Y0),62+i*50]}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Timeline with a lane for each woman">';
+ s+='<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset="1" stop-color="#d9a21b"/></linearGradient></defs>';
+ [1915,1920,1925,1930].forEach(function(y){var q=px(0,y);if(vert)s+='<line x1="30" x2="'+(W-4)+'" y1="'+q[1]+'" y2="'+q[1]+'" stroke="var(--line)" stroke-width="1"/><text x="2" y="'+(q[1]-3)+'" font-family="Special Elite,monospace" font-size="12" fill="var(--muted)">'+y+'</text>';else s+='<line x1="'+q[0]+'" x2="'+q[0]+'" y1="28" y2="'+(H-6)+'" stroke="var(--line)" stroke-width="1"/><text x="'+q[0]+'" y="20" text-anchor="middle" font-family="Special Elite,monospace" font-size="13" fill="var(--muted)">'+y+'</text>'});
+ P.forEach(function(p,i){var a=px(i,Y0),b=px(i,Y1);
+  if(vert)s+='<text x="'+a[0]+'" y="16" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="11" fill="'+p.c+'">'+p.short+'</text><line x1="'+a[0]+'" x2="'+a[0]+'" y1="26" y2="'+(Bt+8)+'" stroke="'+p.c+'" stroke-width="5" stroke-linecap="round" opacity=".28"/>';
+  else s+='<text x="8" y="'+(a[1]+4)+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="'+p.c+'">'+p.short+'</text><line x1="'+L+'" x2="'+R+'" y1="'+a[1]+'" y2="'+a[1]+'" stroke="'+p.c+'" stroke-width="4" stroke-linecap="round" opacity=".28"/>'});
+ ALL.forEach(function(a,k){var q=px(0,a[0]);if(k===2||k===4){var c=k===2?'url(#gg)':'#15803d';
+   if(vert)s+='<rect x="30" y="'+(q[1]-2)+'" width="'+(W-34)+'" height="4" rx="2" fill="'+c+'"/>';else s+='<rect x="'+(q[0]-2)+'" y="34" width="4" height="'+(62+4*50-30)+'" rx="2" fill="'+c+'"/>'}});
+ EV.forEach(function(e,k){var c=P[e[0]].c;
+  if(e[1]===null){var a=px(e[0],1915.2),b=px(e[0],1927.2);
+   if(vert)s+='<g class="ev" tabindex="0" role="button" data-k="'+k+'" aria-label="'+e[2]+'"><rect x="'+(a[0]-9)+'" y="'+a[1]+'" width="18" height="'+(b[1]-a[1])+'" rx="9" fill="'+c+'" opacity=".88"/><text transform="translate('+(a[0]+4)+' '+((a[1]+b[1])/2)+') rotate(-90)" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="11" fill="#fff">35+ years of law work</text></g>';
+   else s+='<g class="ev" tabindex="0" role="button" data-k="'+k+'" aria-label="'+e[2]+'"><rect x="'+a[0]+'" y="'+(a[1]-9)+'" width="'+(b[0]-a[0])+'" height="18" rx="9" fill="'+c+'" opacity=".88"/><text x="'+((a[0]+b[0])/2)+'" y="'+(a[1]+4.5)+'" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="12" fill="#fff">'+e[2]+'</text></g>';return}
+  var q=px(e[0],e[1]);
+  s+='<g class="ev" tabindex="0" role="button" data-k="'+k+'" aria-label="'+e[1]+': '+e[2]+'"><circle class="dot" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(tsel===k?13:10)+'" fill="'+c+'" stroke="#fff" stroke-width="3"/>'+(vert?'<text x="'+(q[0]+15)+'" y="'+(q[1]+4)+'" font-family="DM Sans" font-weight="700" font-size="11.5" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+e[1]+'</text>':'<text x="'+q[0]+'" y="'+(q[1]-15)+'" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="11.5" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+e[2]+'</text>')+'</g>'});
+ var SHORT=['AB vote','Fed. vote','Petition','Court: NO','London: YES'];
+ ALL.forEach(function(a,k){var q=px(0,a[0]),key=100+k,col=k>=4?'#15803d':k>=3?'#be123c':'#a87912';
+  if(vert){s+='<g class="ev" tabindex="0" role="button" data-k="'+key+'" aria-label="'+a[1]+'"><circle class="dot" cx="40" cy="'+q[1]+'" r="'+(tsel===key?9:6.5)+'" fill="'+col+'" stroke="#fff" stroke-width="2"/><text x="50" y="'+(q[1]-5)+'" font-family="DM Sans" font-weight="700" font-size="10.5" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+SHORT[k]+'</text></g>'}
+  else{var yy=H-8;s+='<g class="ev" tabindex="0" role="button" data-k="'+key+'" aria-label="'+a[1]+'"><circle class="dot" cx="'+q[0]+'" cy="'+yy+'" r="'+(tsel===key?10:7)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/><text x="'+(k===4?q[0]+10:q[0])+'" y="'+(yy-14)+'" text-anchor="'+(k===4?'end':'middle')+'" font-family="DM Sans" font-weight="700" font-size="11" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">'+a[1]+'</text></g>'}});
+ s+='</svg>';
+ var txt=tsel===null?'<b>Five lives, one thread.</b> Tap a dot to see what each woman did. All five lines meet at the gold bar, the petition they signed together in 1927.':(tsel>=100?'<b>'+ALL[tsel-100][1]+'.</b> '+ALL[tsel-100][2]:'<b>'+P[EV[tsel][0]].n+'.</b> '+EV[tsel][3]);
+ v.innerHTML='<div class="lanes">'+s+'</div><div class="note" role="status" aria-live="polite">'+txt+'</div>';
+ v.querySelectorAll('.ev').forEach(function(g){var go=function(){tsel=+g.dataset.k;tog();var n=document.querySelector('.ev[data-k="'+tsel+'"]');if(n)n.focus()};g.onclick=go;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+/* ---------------- Who am I ---------------- */
+var Q=[['I was named a police magistrate in Edmonton in 1916. I was the first woman magistrate in the British Empire.',0,'Emily Murphy. She also wrote books as “Janey Canuck”.'],
+ ['I helped lead a Mock Parliament in Winnipeg where women pretended to be the lawmakers. I made people laugh to make them think.',1,'Nellie McClung. Her humour was her tool.'],
+ ['I was elected to the Alberta legislature in 1917. I helped start the Woman’s Christian Temperance Union in the West.',2,'Louise McKinney.'],
+ ['I led the National Council of Women’s law committee for more than 35 years. I was born in 1849, the oldest of the five.',3,'Henrietta Muir Edwards. She knew the law books.'],
+ ['I was the first president of the United Farm Women of Alberta. In 1921 I became Alberta’s first woman cabinet minister.',4,'Irene Parlby.']];
+var qi=0,score=0,answered=false,order=[0,1,2,3,4];
+function who(){var v=$('v-who');var q=Q[order[qi]];
+ var h='<div class="clue"><div class="k">Clue '+(qi+1)+' of 5 <span class="score" style="color:var(--muted)">Score: '+score+'</span></div><p>“'+q[0]+'”</p><div class="fb" role="status" aria-live="polite"></div></div><div class="strip" id="ws" role="group" aria-label="Who is it? Choose a portrait">'+P.map(function(p,i){return '<button class="cam" style="--c:'+p.c+'" data-i="'+i+'" aria-label="'+p.n+'"><img src="'+BASE+p.id+'.jpg" alt="" loading="lazy"><span class="lb">'+p.short+'</span></button>'}).join('')+'</div><p class="hint">Tap the portrait of the woman you think it is.</p><div class="nav2"><button id="wn" style="visibility:hidden">'+(qi<4?'Next clue →':'See my score')+'</button></div>';
+ v.innerHTML=h;answered=false;
+ v.querySelectorAll('.cam').forEach(function(b){b.onclick=function(){if(answered)return;var i=+b.dataset.i;answered=true;var ok=i===q[1];if(ok)score++;
+   b.style.boxShadow=ok?'0 0 0 4px #15803d':'0 0 0 4px #be123c';b.setAttribute('aria-selected','true');
+   v.querySelector('.fb').innerHTML=(ok?'<b style="color:var(--ok)">Yes!</b> ':'<b style="color:var(--bad)">Not quite.</b> ')+q[2];
+   v.querySelector('.score').textContent='Score: '+score;
+   if(!ok){v.querySelectorAll('.cam')[q[1]].style.boxShadow='0 0 0 4px #15803d'}
+   $('wn').style.visibility='visible';$('wn').focus()}});
+ $('wn').onclick=function(){if(qi<4){qi++;who()}else{v.innerHTML='<div class="clue"><div class="k">All done</div><p>You got '+score+' of 5.</p><div class="fb">'+(score===5?'Perfect. You know the five well.':'Try again. The Meet tab has every answer.')+'</div></div><div class="nav2"><button id="ag">Play again</button></div>';$('ag').onclick=function(){qi=0;score=0;order=[0,1,2,3,4].sort(function(){return Math.random()-.5});who()}}}}
+/* ---------------- Honest history ---------------- */
+var HS='good',ref=-1;
+var HP={
+ good:{t:'What they did well',h:'<span class="tag">The good</span><h3>They changed laws and opened doors.</h3><p>They fought for the vote, for widows to keep the family farm, for better schools and health care, and for women to be called “persons”. After 1929 women could be named to the Senate.</p><p>They also worked as a team. Each used a different tool: law, humour, organizing, research and farm-family stories.</p>'},
+ wrong:{t:'What they got wrong',h:'<span class="tag">The hard truth</span><h3>Some of their ideas were unfair and harmful.</h3><p><b>Eugenics.</b> This was a wrong idea that some people should not have children. Emily Murphy, Nellie McClung and Irene Parlby all spoke up for it. In 1928 Alberta passed a law, the Sexual Sterilization Act, that let a board stop people from ever having children. From 1929 to 1972, 2,822 people in Alberta were sterilized. Many were people with disabilities, and Indigenous people were sterilized far more often than others.</p><p><b>Race.</b> Emily Murphy’s book <i>The Black Candle</i> (1922) blamed drug use on people of certain races. That was unfair. Some of the five also did not want newcomers from some countries.</p>'},
+ left:{t:'Who was left out',h:'<span class="tag">The gap</span><h3>Their fight did not help everyone.</h3><p>The Persons Case was about the Senate, and it did not give anyone the vote. Many women still could not vote federally after 1918: First Nations women on reserves until 1960, and Asian Canadians (Chinese, Japanese and South Asian) until 1948.</p><p>The five spoke up for women like themselves. Later Canadians finished the job.</p>'}
+};
+function hon(){var v=$('v-hon');
+ var h='<div class="hon" role="tablist" aria-label="Three sides of the story">'+['good','wrong','left'].map(function(k,i){return '<button role="tab" data-k="'+k+'" aria-selected="'+(k===HS)+'" tabindex="'+(k===HS?0:-1)+'">'+HP[k].t+'</button>'}).join('')+'</div><div class="hpanel" role="tabpanel">'+HP[HS].h;
+ if(HS==='wrong'){h+='<p><b>Your call:</b> how should we remember them?</p><div class="choices">'+['Remember only the good. They were heroes.','Remember only the bad. They were wrong.','Remember both. Honour what was brave and say what was wrong.'].map(function(c,i){return '<button data-r="'+i+'" aria-pressed="'+(ref===i)+'">'+c+'</button>'}).join('')+'</div><div class="reply" role="status" aria-live="polite">'+(ref<0?'':['Leaving out the hard parts means we do not learn from them.','Leaving out the brave parts hides how change really happens.','Historians try to do this. People can do brave things and also hold ideas that were wrong. It is not “either-or”.'][ref])+'</div>'}
+ v.innerHTML=h+'</div>';
+ v.querySelectorAll('.hon button').forEach(function(b,i){b.onclick=function(){HS=b.dataset.k;hon();v.querySelector('.hon button[aria-selected=true]').focus()};b.onkeydown=function(e){var ks=['good','wrong','left'],n=-1;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(n>=0){e.preventDefault();HS=ks[n];hon();v.querySelector('.hon button[aria-selected=true]').focus()}}});
+ v.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){ref=+b.dataset.r;hon()}})}
+var m=location.search.match(/tab=(meet|tog|who|hon)/),s0=location.search.match(/p=(\d)/);if(s0)sel=+s0[1];
+show(m?m[1]:'meet');
 })();
 </script></body></html>

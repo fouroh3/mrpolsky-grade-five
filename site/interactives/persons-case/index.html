@@ -1,127 +1,216 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who Counted as a Person?</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
-<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
---sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
-html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
---sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-
-html.dark{--sk1:#14233f;--sk2:#2a3f66;--hill:#39507a;--bld:#c9d6ea;--bld2:#8da3c6}
-:root{--sk1:#bfdcf5;--sk2:#fdf1d6;--hill:#d8c79a;--bld:#f7f1e4;--bld2:#b8a67a}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{display:grid;gap:8px;padding:8px;max-width:1100px;margin:0 auto}
-h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
-.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
-.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
-.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
-.stage{position:relative;height:clamp(170px,38vh,270px);border-radius:14px;overflow:hidden;background:var(--sk1)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-.stage .yr{position:absolute;left:12px;top:8px;font:800 clamp(26px,5vw,38px)/1 Manrope,sans-serif;color:var(--ink);text-shadow:0 1px 0 var(--paper)}
-.stage .tip{position:absolute;right:10px;bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
-.steps{display:flex;gap:4px}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
-.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.panel p{margin:0 0 6px}.big{font:800 20px/1.2 Manrope,sans-serif;margin:0 0 4px}
-.nav{display:flex;gap:8px;margin-top:6px}.nav .btn{flex:1}
-.verdict{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;color:#fff}
-.ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
-.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
-.note{font-size:12.5px;color:var(--muted)}
-.yrbig{font:800 30px/1 Manrope,sans-serif;color:var(--blue)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.tok{transition:transform .9s cubic-bezier(.5,0,.2,1)}
-.stamp{transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){.tok,.stamp{transition:none;animation:none}}
-.rowbtn{cursor:pointer}.rowbtn:focus-visible rect.hit{stroke:var(--blue);stroke-width:3}
-/*theme:start*/
-:root{--blue:#5b21b6;--gold:#f5b301}
-.top{background:linear-gradient(110deg,#4c1d95,#6d28d9);border-radius:8px;padding:8px 14px;border-bottom:5px solid #f5b301;position:relative;overflow:hidden}
-.top::after{content:"VOTES FOR WOMEN";position:absolute;right:-18px;top:6px;transform:rotate(8deg);background:#f5b301;color:#2e1065;font:900 10px Manrope,sans-serif;letter-spacing:.15em;padding:3px 24px}
-h1{font:900 clamp(21px,3.4vw,30px)/1.05 "Playfair Display",Georgia,serif;color:#fff}.hint{color:#e9d5ff}
-.tabs button[aria-selected=true]{background:#5b21b6;color:#fff;border-color:#5b21b6}.btn.pri{background:#5b21b6;border-color:#5b21b6;color:#fff}
-.panel{border-left:6px solid #f5b301}.big{font:900 22px/1.15 "Playfair Display",Georgia,serif}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
-<div class="top"><h1>Who counted as a person?</h1><p class="hint">Follow the case, then see who could vote.</p></div>
-<div class="tabs" role="group" aria-label="Choose a view"><button class="btn" id="t-case" aria-pressed="true">The Persons Case</button><button class="btn" id="t-vote" aria-pressed="false">Who could vote?</button></div>
-<div class="stage" id="stage"></div>
-<div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
-<div class="panel" id="pane"></div></div>
-<script>(function(){
-function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
-syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
-})();
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Persons Case: Edwards v. Canada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#2a2016;--muted:#6b5b45;--leather1:#1c4a3b;--leather2:#0f2c23;--paper:#f6edd6;--paper2:#ecdfbf;--line:#cdb98a;--brass:#c79a2b;--brass2:#f0cd6b;--red:#9b1c31;--grn:#15803d;--pur:#5b21b6;--chip:#fff9e8;color-scheme:light}
+html.dark{--ink:#f2ead7;--muted:#cbbfa6;--leather1:#10281f;--leather2:#09160f;--paper:#2b2619;--paper2:#352f20;--line:#54492f;--brass:#e1b64a;--brass2:#f6d77e;--chip:#38301f;--red:#ef6b82;--grn:#4ade80;--pur:#c4a6ff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(130% 90% at 50% 0,var(--leather1),var(--leather2));overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+.app{height:100%;max-width:1120px;margin:0 auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ttl{margin:0;flex:1 1 auto;font:900 clamp(16px,3vw,23px)/1.05 "Playfair Display",Georgia,serif;color:#fff7e0}
+.ttl small{display:block;font:400 11px/1.3 "Special Elite",monospace;letter-spacing:.12em;color:var(--brass2);text-transform:uppercase;margin-bottom:2px}
+.steps{display:flex;gap:4px;background:rgba(0,0,0,.28);padding:3px;border-radius:12px;border:1px solid rgba(240,205,107,.35)}
+.steps button{min-height:42px;padding:3px 11px;border:0;border-radius:9px;background:transparent;color:#f4e8c6;font-weight:700;font-size:13px;line-height:1.1;text-align:center}
+.steps button i{display:block;font:400 10px "Special Elite",monospace;font-style:normal;opacity:.8}
+.steps button[aria-selected=true]{background:linear-gradient(#f4d97c,#c79a2b);color:#2a1d05;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.steps button.done:not([aria-selected=true])::after{content:" ✓";color:var(--brass2)}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.sheet{position:relative;background:var(--paper);border-radius:8px;padding:11px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px var(--line) inset;overflow:hidden}
+.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--red),#6e0f20)}
+.sheet h2{margin:0 0 3px;font:900 clamp(17px,2.8vw,22px)/1.15 "Playfair Display",serif}
+.sheet p{margin:0 0 5px}
+.type{font-family:"Special Elite","Courier New",monospace}
+.sm{font-size:13px;color:var(--muted)}
+.law{font:400 clamp(14px,2.4vw,17px)/1.7 "Special Elite","Courier New",monospace;background:var(--paper2);border-radius:6px;padding:8px 12px;margin:4px 0}
+.w{background:none;border:0;border-bottom:3px dotted var(--brass);padding:0 1px;font:inherit;color:var(--red);font-weight:700;cursor:pointer;min-height:32px}
+html.dark .w{color:var(--brass2)}
+.w[aria-pressed=true]{background:rgba(199,154,43,.3)}
+.say{font-size:14px;min-height:42px;border-left:4px solid var(--brass);padding:2px 8px;margin-top:4px}
+.btn{min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--brass);background:linear-gradient(#f9e29a,#d1a233);color:#2a1d05;font-weight:700;box-shadow:0 2px 0 #8a6a16}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:none;border-color:var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+/* signatures */
+.sigs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.sig{min-height:58px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:2px 2px;text-align:center;position:relative}
+.sig span{display:block;font:700 clamp(15px,2.8vw,22px)/1.05 Caveat,cursive;color:#1d3a8a;opacity:0;transform:translateY(6px) rotate(-3deg);transition:.4s}
+html.dark .sig span{color:#9db8ff}
+.sig.on span{opacity:1;transform:none}
+.sig small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.sig:not(.on)::before{content:"sign";position:absolute;left:0;right:0;top:12px;font:13px "Special Elite";color:var(--muted);opacity:.7}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6455b,#8f1226);color:#ffe3e8;font:900 11px/1.05 "Special Elite";text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.4);transform:rotate(-8deg);flex:0 0 auto;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+/* sort */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bin{border:2.5px dashed var(--line);border-radius:10px;padding:6px 8px;min-height:92px;background:var(--paper);position:relative}
+.bin.no{border-color:#b13a4d}.bin.yes{border-color:#2f8f57}
+.bin h3{margin:0 0 3px;font:700 12.5px/1.2 "DM Sans";letter-spacing:.04em;text-transform:uppercase}
+.bin.no h3{color:var(--red)}.bin.yes h3{color:var(--grn)}
+.bin.over{background:var(--paper2);box-shadow:0 0 0 3px var(--brass2)}
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:7px 8px;background:rgba(0,0,0,.25);border-radius:10px}
+.chip{flex:1 1 200px;touch-action:none;user-select:none;min-height:44px;padding:5px 11px;border-radius:9px;border:1.5px solid var(--brass);background:var(--chip);font-size:13.5px;line-height:1.25;text-align:left;box-shadow:0 2px 4px rgba(0,0,0,.3);max-width:100%}
+.chip.sel{box-shadow:0 0 0 3px var(--brass2),0 2px 6px rgba(0,0,0,.4);transform:translateY(-1px)}
+.chip.ok{border-color:var(--grn)}.chip.bad{border-color:var(--red)}
+.bin .chip{display:block;width:100%;flex:none;margin-top:4px;box-shadow:none}
+.chip .why{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.chip.drag{position:fixed;z-index:9;pointer-events:none;width:auto;max-width:260px;transform:rotate(-2deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.hintline{margin:0;color:#f4e8c6;font-size:13px;text-align:center}
+.verd{display:flex;gap:8px;align-items:center}
+.stamp{font:900 clamp(26px,6vw,40px)/1 "Special Elite",monospace;border:5px solid;border-radius:8px;padding:2px 14px;transform:rotate(-7deg);animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;flex:0 0 auto;letter-spacing:.05em}
+.stamp.no{color:var(--red);border-color:var(--red)}.stamp.yes{color:var(--grn);border-color:var(--grn)}
+.bench{display:flex;gap:6px;justify-content:center;margin:4px 0}
+@media (max-width:640px){.bench.b3{display:none}.stamp{font-size:24px;padding:1px 8px;border-width:4px}}
+.plate{flex:1 1 0;min-width:0;max-width:150px;background:linear-gradient(#e8c35a,#b8892a);color:#2a1d05;border-radius:5px 5px 2px 2px;padding:3px 2px;text-align:center;font:700 10.5px/1.15 "DM Sans";box-shadow:0 2px 4px rgba(0,0,0,.4);border-top:5px solid #5a3c12}
+.plate b{display:block;font-size:11.5px}
+.plate.blank{background:linear-gradient(#d5d0c2,#a9a392);opacity:.75}
+/* tree */
+.treeWrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;flex:1 1 auto;min-height:0}
+.tree{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(#cfe4f3,#f9edc8);min-height:0;flex:1 1 auto;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html.dark .tree{background:linear-gradient(#14233f,#2b2a3a)}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.mode{display:flex;gap:6px}.mode button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid rgba(240,205,107,.5);background:rgba(0,0,0,.25);color:#f4e8c6;font-weight:700;font-size:13.5px}
+.mode button[aria-pressed=true]{background:linear-gradient(#f4d97c,#c79a2b);color:#2a1d05}
+input[type=range]{width:100%;min-height:40px;accent-color:#c79a2b}
+.tr-note{display:inline}
+@media (max-width:640px){.tr-note{display:none}}
+.quote{font:italic 600 clamp(13.5px,2.3vw,16px)/1.35 "Playfair Display",serif}
+/* after */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;flex:1 1 auto;min-height:0;align-content:start}
+.tile{position:relative;min-height:70px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:7px 10px;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,.35);overflow:hidden}
+.tile b{display:block;font:700 11.5px/1 "Special Elite";letter-spacing:.06em;color:var(--red);margin-bottom:3px}
+html.dark .tile b{color:var(--brass2)}
+.tile .t{font-weight:700;font-size:14px;line-height:1.2}
+.tile .d{font-size:12.5px;line-height:1.3;margin-top:3px;color:var(--muted);display:none}
+.tile[aria-expanded=true] .d{display:block}
+.tile[aria-expanded=true]{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass) inset,0 4px 10px rgba(0,0,0,.35)}
+.tile::after{content:"+";position:absolute;right:8px;top:4px;font:700 16px sans-serif;color:var(--brass)}
+.tile[aria-expanded=true]::after{content:"–"}
+@media (max-width:640px){
+ .app{padding:6px;gap:5px}.top{gap:6px}.ttl small{display:none}.ttl{font-size:16px}
+ .steps button{padding:3px 7px;font-size:12px;min-height:42px}.steps button i{display:none}
+ .sheet{padding:9px 10px 9px 13px}.sheet h2{font-size:16.5px}
+ .law{font-size:13px;line-height:1.55;padding:6px 9px}
+ .chip{font-size:12px;padding:4px 8px;min-height:44px;flex-basis:140px}
+ .pool{gap:4px;padding:5px}
+ .bench.hideph{display:none}
+ .plate{font-size:9.5px}.plate b{font-size:10px}
+ .bin{padding:5px 6px}.bin h3{font-size:11px}
+ .say{font-size:13px}.sm{font-size:12px}
+ .tile .t{font-size:13px}
+}
+@media (min-width:900px){.sheet p{font-size:16px}.sheet h2{font-size:26px}.law{font-size:21px;padding:14px 18px}.say{font-size:16px}.sig{min-height:96px}.sig span{font-size:30px}.sig small{font-size:13px}.chip{font-size:16px;padding:8px 14px}.bin h3{font-size:14px}.bin{min-height:150px}.tile .t{font-size:17px}.tile .d{font-size:15px}.tile{min-height:120px}.stage{gap:10px}.plate{font-size:12px}.plate b{font-size:13px}.btn{font-size:16px}.hintline{font-size:15px}}
+@media (max-width:420px){.sheet p,.say{font-size:13px}.steps{width:100%}.steps button{flex:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="app">
+ <div class="top"><h1 class="ttl"><small>Edwards v. Canada (Attorney General)</small>The Persons Case, 1927–1929</h1>
+ <div class="steps" id="steps" role="tablist" aria-label="Case steps"></div></div>
+ <div class="stage" id="stage"></div>
+</div>
+<script>
+(function(){function s(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){try{d=localStorage.getItem('polsky-theme')==='dark'}catch(_){}}document.documentElement.classList.toggle('dark',d)}
+s();try{if(parent!==window)new MutationObserver(s).observe(parent.document.documentElement,{attributes:true})}catch(e){}})();
 </script>
 <script>
-(function(){var $=function(i){return document.getElementById(i)};
-var STEPS=[
-{y:'1916',h:'A judge is told she is not “a person”',b:'Emily Murphy became a judge (a magistrate) in Edmonton, the first woman in the British Empire. A lawyer said her court was not legal, because under old law women were not “persons”.',at:0,tip:'Edmonton, Alberta'},
-{y:'1927',h:'Five Alberta women ask the question',b:'Emily Murphy, Nellie McClung, Louise McKinney, Henrietta Muir Edwards and Irene Parlby asked the Supreme Court of Canada: does “persons” in the law include women? Could a woman be named to the Senate?',at:0,tip:'The petition'},
-{y:'1928',h:'The Supreme Court says no',b:'Five judges looked at the old words from 1867 and decided “persons” meant men only, because that is what people thought in 1867.',at:1,verdict:'NO',tip:'Ottawa'},
-{y:'1929',h:'The final court says yes',b:'The women appealed to the highest court of the British Empire, in London. On October 18, 1929 it ruled women are persons. Lord Sankey said the Constitution is like “a living tree” that can grow.',at:2,verdict:'YES',tip:'London, England'},
-{y:'1930',h:'Canada’s first woman senator',b:'Cairine Wilson was named to the Senate. Alberta celebrates Persons Day every October 18.',at:1,tip:'Ottawa again'}];
-var GROUPS=[
-['Men who owned property',1867,'#1464ed','M','Could vote from 1867, if they owned enough property.'],
-['Most women',1918,'#be123c','W','Won the federal vote in 1918 after a long fight. Some provinces gave it earlier: Alberta in 1916.'],
-['Chinese and South Asian Canadians',1947,'#b45309','C','Kept out by laws until 1947.'],
-['Japanese Canadians',1948,'#0f766e','J','Not allowed to vote until 1948, after the war.'],
-['Inuit',1950,'#7c3aed','I','Could vote from 1950 in federal elections.'],
-['First Nations people on reserves',1960,'#0e7490','F','Could not vote federally until 1960, unless they gave up their status.']];
-var FIVE=[['E','#be123c'],['N','#1464ed'],['L','#0f766e'],['H','#b45309'],['I','#7c3aed']];
-var tab='case',step=0,yr=1900,pick=-1;
-var X=[110,320,530]; // Edmonton, Ottawa, London
-function bld(x,kind,on){var c=on?'':' opacity=".7"';var g='<g transform="translate('+x+' 150)"'+c+'>';
- if(kind==='court'){g+='<rect x="-48" y="-42" width="96" height="42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-56,-42 0,-70 56,-42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/>';for(var i=-36;i<=36;i+=24)g+='<rect x="'+(i-4)+'" y="-38" width="8" height="38" fill="var(--bld2)"/>';g+='<rect x="-7" y="-20" width="14" height="20" fill="var(--bld2)"/>'}
- if(kind==='hill'){g+='<rect x="-60" y="-34" width="120" height="34" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><rect x="-14" y="-76" width="28" height="42" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-18,-76 0,-104 18,-76" fill="#3f8f86" stroke="var(--bld2)" stroke-width="2"/><circle cx="0" cy="-60" r="6" fill="var(--bld2)"/>';for(var k=-48;k<=48;k+=24)g+='<rect x="'+(k-5)+'" y="-24" width="10" height="16" fill="var(--bld2)"/>'}
- if(kind==='tower'){g+='<rect x="-42" y="-30" width="84" height="30" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><rect x="-16" y="-96" width="32" height="66" fill="var(--bld)" stroke="var(--bld2)" stroke-width="2"/><polygon points="-20,-96 0,-124 20,-96" fill="#8b5e34" stroke="var(--bld2)" stroke-width="2"/><circle cx="0" cy="-76" r="10" fill="var(--paper)" stroke="var(--bld2)" stroke-width="2"/><path d="M0 -76 v-6 M0 -76 l5 3" stroke="var(--ink)" stroke-width="2"/>'}
- return g+'</g>'}
-function stage(){var s=STEPS[step],px=X[s.at];
- var h='<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A journey from Edmonton to Ottawa to London"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sk1)"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient></defs>';
- h+='<rect x="-1200" width="3040" height="260" fill="url(#sk)"/><rect x="-1200" y="200" width="3040" height="200" fill="var(--hill)"/><circle cx="560" cy="48" r="22" fill="#f6c667" opacity=".8"/>';
- h+='<path d="M0 190 Q120 160 240 182 T480 176 T640 186 V260 H0Z" fill="var(--hill)"/>';
- h+='<path d="M'+X[0]+' 196 Q215 222 '+X[1]+' 196 T'+X[2]+' 196" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/>';
- h+=bld(X[0],'court',step<2)+bld(X[1],'hill',step===2||step===4)+bld(X[2],'tower',step===3);
- var lab=[['Edmonton',X[0]],['Ottawa',X[1]],['London',X[2]]];lab.forEach(function(l){h+='<text x="'+l[1]+'" y="236" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="16" fill="var(--ink)" stroke="var(--sk2)" stroke-width="3" paint-order="stroke">'+l[0]+'</text>'});
- h+='<g class="tok" style="transform:translate('+px+'px,0)"><g transform="translate(-40 176)">'+FIVE.map(function(f,i){return '<circle cx="'+(i*20)+'" cy="'+(i%2?-4:0)+'" r="10" fill="'+f[1]+'" stroke="#fff" stroke-width="2"/><text x="'+(i*20)+'" y="'+((i%2?-4:0)+4)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">'+f[0]+'</text>'}).join('')+'</g></g>';
- if(s.verdict){var ok=s.verdict==='YES';h+='<g class="stamp" transform="translate('+(px+(ok?0:0))+' 92)"><rect x="-44" y="-22" width="88" height="44" rx="8" fill="none" stroke="'+(ok?'#0f766e':'#be123c')+'" stroke-width="5"/><text x="0" y="12" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="32" fill="'+(ok?'#0f766e':'#be123c')+'">'+s.verdict+'</text></g>'}
- $('stage').innerHTML=h+'</svg><div class="yr">'+s.y+'</div><div class="tip">'+s.tip+'</div>'}
-function drawCase(){var s=STEPS[step];
- $('steps').innerHTML=STEPS.map(function(x,i){return '<button role="tab" aria-selected="'+(i===step)+'" data-i="'+i+'">'+x.y+'</button>'}).join('');
- var h='<div class="big">'+s.h+'</div><p>'+s.b+'</p>';
- if(step===2){h+='<p><b>You be the judge:</b> should a law be read with its 1867 meaning, or the meaning for today?</p><div class="ch"><button data-a="0">1867 meaning only</button><button data-a="1">Meaning for today</button></div><p class="fb note" role="status"></p>'}
- h+='<div class="nav"><button class="btn" id="bk"'+(step?'':' disabled')+'>← Back</button><button class="btn pri" id="nx"'+(step<4?'':' disabled')+'>'+(step<4?'Next: '+STEPS[step+1].y+' →':'The end')+'</button></div>';
- $('pane').innerHTML=h;stage();
- document.querySelectorAll('#steps button').forEach(function(b){b.onclick=function(){step=+b.dataset.i;drawCase()}});
- $('bk').onclick=function(){if(step>0){step--;drawCase()}};$('nx').onclick=function(){if(step<4){step++;drawCase()}};
- document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.a==='1'?'good':'bad');$('pane').querySelector('.fb').textContent=b.dataset.a==='1'?'That is what the final court decided in 1929: the law can grow with the times.':'That is what the Supreme Court of Canada decided in 1928. The final court later disagreed.'}})}
-var Y0=1867,Y1=1965,W=640,L=190,R=620;function xs(y){return L+(R-L)*(y-Y0)/(Y1-Y0)}
-function voteStage(){var h='<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Timeline of when each group could vote in federal elections"><rect x="-1200" y="-200" width="3040" height="700" fill="var(--paper)"/>';
- [1867,1900,1925,1950,1965].forEach(function(y){h+='<line x1="'+xs(y)+'" x2="'+xs(y)+'" y1="34" y2="240" stroke="var(--line)" stroke-width="1.5"/><text x="'+xs(y)+'" y="26" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="700" fill="var(--muted)">'+y+'</text>'});
- GROUPS.forEach(function(g,i){var y0=44+i*33,on=yr>=g[1],sel=pick===i;
-  h+='<g class="rowbtn" data-i="'+i+'" tabindex="0" role="button" aria-label="'+g[0]+': can vote from '+g[1]+'"><rect class="hit" x="4" y="'+(y0-6)+'" width="632" height="32" rx="8" fill="'+(sel?'var(--soft)':'transparent')+'"/>';
-  h+='<circle cx="22" cy="'+(y0+10)+'" r="11" fill="'+g[2]+'"/><text x="22" y="'+(y0+14.5)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#fff">'+g[3]+'</text>';
-  h+='<text x="40" y="'+(y0+14)+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="11.5" fill="var(--ink)">'+g[0].replace('First Nations people on reserves','First Nations (reserves)').replace('Chinese and South Asian Canadians','Chinese, South Asian').replace('Men who owned property','Property-owning men')+'</text>';
-  h+='<rect x="'+L+'" y="'+(y0+3)+'" width="'+(R-L)+'" height="14" rx="7" fill="var(--off)"/>';
-  var xv=Math.min(xs(yr),R);if(on){h+='<rect x="'+xs(g[1])+'" y="'+(y0+3)+'" width="'+Math.max(2,xv-xs(g[1]))+'" height="14" rx="7" fill="'+g[2]+'"/>'}
-  h+='<circle cx="'+xs(g[1])+'" cy="'+(y0+10)+'" r="5" fill="#fff" stroke="'+g[2]+'" stroke-width="3"/></g>'});
- h+='<line x1="'+xs(yr)+'" x2="'+xs(yr)+'" y1="32" y2="248" stroke="var(--ink)" stroke-width="3"/><circle cx="'+xs(yr)+'" cy="248" r="6" fill="var(--ink)"/></svg>';
- $('stage').innerHTML=h;document.querySelectorAll('.rowbtn').forEach(function(r){var go=function(){pick=+r.dataset.i;drawVote(true)};r.onclick=go;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
-function drawVote(keep){var n=GROUPS.filter(function(g){return yr>=g[1]}).length;$('steps').innerHTML='';
- var g=pick>=0?GROUPS[pick]:null;
- var h='<div class="row"><div class="yrbig">'+yr+'</div><div><b>'+n+' of 6</b> groups can vote in federal elections</div></div><input type="range" id="sl" min="1867" max="1965" step="1" value="'+yr+'" aria-label="Year">';
- h+=g?'<p><b>'+g[0]+':</b> '+g[4]+'</p>':'<p class="note">Drag the year. Tap a group to learn more. Everyone on this list was a person, and everyone was part of Canada. Rules differed by province and changed over time.</p>';
- $('pane').innerHTML=h;voteStage();$('sl').oninput=function(){yr=+this.value;var ph=$('sl');drawVote();$('sl').focus()}}
-function show(t){tab=t;$('t-case').setAttribute('aria-pressed',t==='case');$('t-vote').setAttribute('aria-pressed',t==='vote');t==='case'?drawCase():drawVote()}
-$('t-case').onclick=function(){show('case')};$('t-vote').onclick=function(){show('vote')};
-var m=location.search.match(/mode=(\w+)/);var st=location.search.match(/step=(\d+)/);if(st)step=Math.min(4,+st[1]);var yy=location.search.match(/year=(\d+)/);if(yy)yr=+yy[1];show(m&&m[1]==='vote'?'vote':'case');
+(function(){
+var $=function(i){return document.getElementById(i)};
+var STEP=0,done={};
+var S=[['1927','The question'],['1928','Ottawa'],['1929','London'],['Later','After']];
+function steps(){$('steps').innerHTML=S.map(function(x,i){return '<button role="tab" id="st'+i+'" aria-selected="'+(i===STEP)+'" tabindex="'+(i===STEP?0:-1)+'" class="'+(done[i]?'done':'')+'" data-i="'+i+'">'+x[0]+'<i>'+x[1]+'</i></button>'}).join('');
+ document.querySelectorAll('#steps button').forEach(function(b,i){b.onclick=function(){go(i)};b.onkeydown=function(e){var n=-1;if(e.key==='ArrowRight')n=(i+1)%4;if(e.key==='ArrowLeft')n=(i+3)%4;if(n>=0){e.preventDefault();go(n);$('st'+n).focus()}}})}
+function go(i){STEP=i;steps();[q1,q2,q3,q4][i]()}
+/* ---------- 1927: the question ---------- */
+var sigd=[0,0,0,0,0],NAMES=['Emily Murphy','Nellie McClung','Louise McKinney','Henrietta Muir Edwards','Irene Parlby'],SH=['Murphy','McClung','McKinney','Edwards','Parlby'];
+var word=null;
+function q1(){var all=sigd.every(Boolean);
+ var say={q:'<b>“Qualified.”</b> To be a senator you had to meet rules such as being at least 30 years old and owning property. The five women could meet those rules.',p:'<b>“Persons.”</b> This is the whole case. In 1867 the word was never explained. Did it mean everyone, or only men? Nobody had asked a court.'};
+ $('stage').innerHTML='<div class="sheet"><h2>The law with a hidden question</h2><p class="sm">Canada’s first constitution, the British North America Act of 1867, Section 24. Tap the two underlined words.</p><div class="law">The Governor General shall … summon <button class="w" data-w="q" aria-pressed="'+(word==='q')+'">qualified</button> <button class="w" data-w="p" aria-pressed="'+(word==='p')+'">Persons</button> to the Senate of Canada.</div><div class="say" role="status" aria-live="polite">'+(word?say[word]:'<span class="sm">The Senate is the part of Parliament whose members are chosen by the government, not voted in. Women had asked for seats, and they were told no.</span>')+'</div></div>'+
+ '<div class="sheet"><h2>1927: Five signatures</h2><p class="sm">Emily Murphy invited four other Alberta women. A rule let a small group of people ask the government to send one question to the Supreme Court. Tap each line to sign.</p><div class="sigs" role="group" aria-label="Signature lines">'+NAMES.map(function(n,i){return '<button class="sig'+(sigd[i]?' on':'')+'" data-i="'+i+'" aria-pressed="'+(!!sigd[i])+'" aria-label="Sign for '+n+'"><span>'+n.replace(' Muir','')+'</span><small>'+SH[i]+'</small></button>'}).join('')+'</div>'+
+ (all?'<div class="row"><div class="seal" aria-hidden="true">AUG 27<br>1927</div><div class="say" style="flex:1" role="status"><b>Signed on August 27, 1927.</b> The question sent to the Supreme Court: <span class="type">“Does the word ‘Person’ in section 24 … include female persons?”</span></div></div>':'<p class="sm" style="margin:0">'+sigd.filter(Boolean).length+' of 5 signed.</p>')+'</div>'+
+ '<div class="row sp" style="margin-top:auto"><span class="hintline" style="text-align:left">'+(all?'The case is filed.':'')+'</span><button class="btn" id="n1"'+(all?'':' disabled')+'>To Ottawa, 1928 →</button></div>';
+ document.querySelectorAll('.w').forEach(function(b){b.onclick=function(){word=b.dataset.w;q1();document.querySelector('.w[data-w="'+word+'"]').focus()}});
+ document.querySelectorAll('.sig').forEach(function(b){b.onclick=function(){sigd[+b.dataset.i]=1;var wasAll=sigd.every(Boolean);if(wasAll)done[0]=1;steps();q1();var n=document.querySelector('.sig[data-i="'+b.dataset.i+'"]');if(n)n.focus()}});
+ $('n1').onclick=function(){go(1)}}
+/* ---------- 1928: sort ---------- */
+var CARDS=[
+{id:0,t:'Nobody in 1867 pictured a woman senator.',side:'no',why:'This is the “1867 meaning” idea: read the word the way people did when it was written.'},
+{id:1,t:'An old rule: women are “persons” for punishments, not for rights.',side:'no',why:'Courts had used this old idea to keep women out of public jobs.'},
+{id:2,t:'Earlier governments had said no to women senators.',side:'no',why:'This is the “we have always done it this way” idea.'},
+{id:3,t:'The law says “persons”, not “men”.',side:'yes',why:'If lawmakers meant only men, they could have written “men”.'},
+{id:4,t:'By 1929 women already voted and sat in legislatures.',side:'yes',why:'Canada had changed. Women already held public office in several places.'},
+{id:5,t:'Shutting women out was a habit from harsher times.',side:'yes',why:'Lord Sankey called it “a relic of days more barbarous than ours”.'}];
+var place={},selc=null,checked=false;
+function q2(){var pool=CARDS.filter(function(c){return !(c.id in place)});var allp=Object.keys(place).length===6;
+ var chipH=function(c,inbin){var cls='chip'+(selc===c.id?' sel':'')+(checked?(place[c.id]===c.side?' ok':' bad'):'');return '<button class="'+cls+'" data-c="'+c.id+'" aria-pressed="'+(selc===c.id)+'">'+(checked&&inbin?(place[c.id]===c.side?'✓ ':'✗ '):'')+c.t+(checked&&inbin?'<span class="why">'+(place[c.id]===c.side?'':'Hmm, this one belongs on the other side. ')+c.why+'</span>':'')+'</button>'};
+ var bin=function(k,h){return '<div class="bin '+k+'" data-bin="'+k+'" role="group" aria-label="'+h+'"><h3>'+h+'</h3>'+CARDS.filter(function(c){return place[c.id]===k}).map(function(c){return chipH(c,true)}).join('')+'</div>'};
+ var verdict=checked?'<div class="sheet" style="padding:8px 12px 8px 14px"><div class="verd"><div class="stamp no" aria-hidden="true">NO</div><div class="say" style="flex:1"><b>April 24, 1928.</b> All five Supreme Court judges agreed with side one: “persons” meant what people understood in 1867. The five women were disappointed, but their lawyers could still appeal to the highest court of the British Empire, in London.</div></div></div>':'';
+ $('stage').innerHTML='<div class="sheet" style="padding:8px 12px 8px 14px"><h2 style="margin:0">Sort the arguments</h2><p class="sm" style="margin:0">Which side would use each argument? Drag a card to a side, or tap a card then tap a side.</p><div class="bench" aria-label="The five Supreme Court judges">'+['Chief Justice Anglin','Justice Duff','Justice Mignault','Justice Lamont','Justice Smith'].map(function(n){var p=n.split(' ');return '<div class="plate"><b>'+p[p.length-1]+'</b>'+p.slice(0,-1).join(' ')+'</div>'}).join('')+'</div></div>'+
+ '<div class="pool" id="pool" aria-label="Arguments to sort">'+(pool.length?pool.map(function(c){return chipH(c,false)}).join(''):'<span style="color:#f4e8c6;font-size:13px">'+(checked?'Checked.':'All sorted. Press “Check my sort”.')+'</span>')+'</div>'+
+ '<div class="bins">'+bin('no','1. Read it as in 1867')+bin('yes','2. Let the law grow')+'</div>'+verdict+
+ '<div class="row sp"><button class="btn ghost" id="rs"'+(Object.keys(place).length?'':' disabled')+'>Start over</button>'+(checked?'<button class="btn" id="n2">Appeal to London →</button>':'<button class="btn" id="ck"'+(allp?'':' disabled')+'>Check my sort</button>')+'</div>';
+ wireSort();
+ var rs=$('rs'),ck=$('ck'),n2=$('n2');
+ if(rs)rs.onclick=function(){place={};selc=null;checked=false;q2()};
+ if(ck)ck.onclick=function(){checked=true;done[1]=1;steps();q2();window.scrollTo(0,0)};
+ if(n2)n2.onclick=function(){go(2)}}
+function put(id,k){if(checked)return;place[id]=k;selc=null;q2()}
+function wireSort(){
+ document.querySelectorAll('.chip').forEach(function(b){var id=+b.dataset.c;
+  b.onclick=function(){if(b.dataset.moved){delete b.dataset.moved;return}if(checked)return;var bn0=b.closest('.bin');if(selc!==null&&selc!==id&&bn0){put(selc,bn0.dataset.bin);return}selc=(selc===id?null:id);q2();var n=document.querySelector('.chip[data-c="'+id+'"]');if(n)n.focus()};
+  b.onkeydown=function(e){if(checked)return;if(e.key==='ArrowLeft'){e.preventDefault();put(id,'no')}if(e.key==='ArrowRight'){e.preventDefault();put(id,'yes')}if(e.key==='ArrowDown'&&place[id]){e.preventDefault();delete place[id];q2()}};
+  b.addEventListener('pointerdown',function(e){if(checked||e.button>0)return;var sx=e.clientX,sy=e.clientY,ghost=null,over=null;var r=b.getBoundingClientRect();
+   function mv(ev){if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;if(!ghost){ghost=b.cloneNode(true);ghost.classList.add('drag');document.body.appendChild(ghost);b.style.opacity=.35}
+    ghost.style.left=(ev.clientX-40)+'px';ghost.style.top=(ev.clientY-22)+'px';var el=document.elementFromPoint(ev.clientX,ev.clientY),bn=el&&el.closest('.bin');document.querySelectorAll('.bin').forEach(function(x){x.classList.toggle('over',x===bn)});over=bn?bn.dataset.bin:null}
+   function up(ev){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    if(ghost){ghost.remove();b.dataset.moved=1;document.querySelectorAll('.bin').forEach(function(x){x.classList.remove('over')});if(over)put(id,over);else{b.style.opacity=1}}}
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})});
+ document.querySelectorAll('.bin').forEach(function(bn){bn.addEventListener('click',function(e){if(selc!==null&&!e.target.closest('.chip')){put(selc,bn.dataset.bin)}});
+  });
+ var pl=$('pool');if(pl)pl.addEventListener('click',function(e){if(selc!==null&&place[selc]!==undefined&&!e.target.closest('.chip')){delete place[selc];selc=null;q2()}})}
+/* ---------- 1929: London & tree ---------- */
+var mode='live',yr=1867;
+var LEAVES=[[1867,'1867','Law planted'],[1916,'1916','Women vote'],[1929,'1929','Women are persons'],[1960,'1960','First Nations vote'],[1982,'1982','Charter of Rights']];
+function q3(){var shown=mode==='live'?LEAVES.filter(function(l){return l[0]<=yr}):[LEAVES[0]];
+ var W=640,H=300;var g=yr<1867?1867:yr;var grow=(g-1867)/(2020-1867);var th=mode==='live'?70+grow*80:50;
+ var svg='<svg viewBox="'+(innerWidth<640?'140 0 360 ':'120 0 400 ')+H+'" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A drawn tree. In the living tree reading it grows new branches over time. In the frozen reading it stays a small sapling."><defs><linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#6b4423"/><stop offset=".5" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5a3a1c"/></linearGradient><radialGradient id="lf" cx=".35" cy=".3"><stop offset="0" stop-color="#7bd36b"/><stop offset="1" stop-color="#2f8f3f"/></radialGradient></defs>';
+ svg+='<ellipse cx="320" cy="272" rx="300" ry="16" fill="#5d7a3a" opacity=".55"/>';
+ svg+='<path d="M300 270 C306 230 310 200 312 '+(270-th)+' L330 '+(270-th)+' C330 200 336 230 342 270Z" fill="url(#tr)"/>';
+ var nar=innerWidth<640;var pos=[[0,0],[198,172],[442,172],[212,82],[428,82]];var RX=54,FS=[17,11.5];
+ var topY=270-th;
+ shown.forEach(function(l,i){var p=pos[i];var cy=i===0?topY-24:p[1];var cx=i===0?320:p[0];if(i>0)svg+='<path d="M322 '+(topY+10)+' C'+(322+(cx-322)*.1)+' '+(topY-40)+' '+(322+(cx-322)*.8)+' '+(cy+60)+' '+cx+' '+(cy+24)+'" stroke="#6b4423" stroke-width="'+(10-i*1.5)+'" fill="none" stroke-linecap="round"/>'});
+  shown.forEach(function(l,i){var p=pos[i];var cy=i===0?topY-24:p[1];var cx=i===0?320:p[0];
+  svg+='<g class="lf" tabindex="0" role="button" data-i="'+i+'" aria-label="'+l[1]+': '+l[2]+'"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(i===0?50:RX)+'" ry="'+(i===0?30:34)+'" fill="url(#lf)" stroke="#256f30" stroke-width="2.5"/><text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" font-family="Special Elite,monospace" font-size="'+FS[0]+'" fill="#07220d">'+l[1]+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="'+FS[1]+'" fill="#07220d">'+l[2]+'</text></g>'});
+ if(mode==='frozen'&&yr>1867)svg+='<text x="500" y="90" font-family="Caveat" font-weight="700" font-size="30" fill="#9b1c31" transform="rotate(-6 500 90)">Stuck in 1867!</text>';
+ svg+='</svg>';
+ $('stage').innerHTML='<div class="sheet" style="padding:8px 12px 8px 14px"><div class="verd"><div class="stamp yes" aria-hidden="true">YES</div><div><b>October 18, 1929, London.</b> The Privy Council, led by Lord Chancellor Sankey, said women <i>are</i> persons who can be named to the Senate. <span class="sm tr-note">(The tree below is a drawing that explains his idea.)</span></div></div>'+
+ '<div class="bench b3" aria-label="The Privy Council judges"><div class="plate"><b>Sankey</b>Lord Chancellor</div><div class="plate blank"><b>Lord</b>·</div><div class="plate blank"><b>Lord</b>·</div><div class="plate blank"><b>Lord</b>·</div><div class="plate blank"><b>Lord</b>·</div></div>'+
+ '<p class="quote" style="margin:2px 0 0">“A living tree capable of growth and expansion within its natural limits.”</p></div>'+
+ '<div class="mode" role="group" aria-label="How should we read the law?"><button aria-pressed="'+(mode==='frozen')+'" data-m="frozen">Frozen in 1867</button><button aria-pressed="'+(mode==='live')+'" data-m="live">A living tree</button></div>'+
+ '<div class="tree" id="tr">'+svg+'</div>'+
+ '<div class="sheet" style="padding:4px 12px"><label class="sm" for="yr"><b style="font-size:15px;color:var(--ink)">Year: '+yr+'</b> · drag to move through time</label><input id="yr" type="range" min="1867" max="2020" step="1" value="'+yr+'" aria-valuetext="'+yr+'"></div>'+
+ '<div class="row sp"><span class="hintline" style="text-align:left;flex:1" role="status" aria-live="polite" id="lfnote">'+(mode==='live'?'Tap a leaf. Each one is a right that Canadians won as the law grew.':'If the law could never grow, the tree stays small.')+'</span><button class="btn" id="n3">What happened next →</button></div>';
+ done[2]=1;steps();
+ document.querySelectorAll('.mode button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;q3();document.querySelector('.mode button[aria-pressed=true]').focus()}});
+ var r=$('yr');r.oninput=function(){yr=+r.value;var a=document.querySelector('.sheet label b');q3();$('yr').focus()};
+ document.querySelectorAll('.lf').forEach(function(g){var go2=function(){var l=shown[+g.dataset.i];$('lfnote').textContent=l[1]+': '+l[2]+({1867:'. The first constitution, with the word “persons”.',1916:'. Alberta, Manitoba and Saskatchewan gave women the provincial vote.',1929:'. The ruling that women are persons.',1960:'. Status First Nations people could vote in federal elections without giving up their status.',1982:'. The Charter of Rights and Freedoms became part of the constitution.'}[l[0]]||'')};g.onclick=go2;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go2()}}});
+ $('n3').onclick=function(){go(3)}}
+/* ---------- After ---------- */
+var T=[['FEB 15, 1930','Cairine Wilson is sworn in','She became Canada’s first woman senator. Emily Murphy, who had hoped for the job, was not chosen.'],
+['EVERY OCT 18','Persons Day','Canadians mark the day the ruling was made. Since 1979 the Governor General’s Awards in Commemoration of the Persons Case honour people who work for equality.'],
+['1999 AND 2000','Statues','A monument of the Famous Five stands in Calgary (1999) and another on Parliament Hill in Ottawa (2000).'],
+['OCT 2009','Honorary senators','The Senate named the five women honorary senators, long after they had died.'],
+['A LASTING IDEA','The living tree','Lawyers and judges still use Lord Sankey’s idea that the constitution can grow with the times.'],
+['NOT FINISHED','Others still waited','The ruling was about the Senate, not the vote. First Nations people could not vote federally until 1960, and many Asian Canadians waited until 1948.']];
+var open_=-1;
+function q4(){done[3]=1;steps();
+ $('stage').innerHTML='<div class="sheet" style="padding:8px 12px 8px 14px"><h2 style="margin:0">What the win changed</h2><p class="sm" style="margin:0">Tap a file card to open it.</p></div><div class="tiles" role="group" aria-label="After the case">'+T.map(function(t,i){return '<button class="tile" aria-expanded="'+(open_===i)+'" data-i="'+i+'"><b>'+t[0]+'</b><span class="t">'+t[1]+'</span><span class="d">'+t[2]+'</span></button>'}).join('')+'</div><div class="row sp" style="margin-top:auto"><button class="btn ghost" id="again">Read the case again</button></div>';
+ document.querySelectorAll('.tile').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;open_=(open_===i?-1:i);q4();document.querySelector('.tile[data-i="'+i+'"]').focus()}});
+ $('again').onclick=function(){go(0)}}
+var m=location.search.match(/step=(\d)/);var y=location.search.match(/year=(\d+)/);if(y)yr=+y[1];if(m){STEP=+m[1];if(STEP>0)sigd=[1,1,1,1,1]}
+steps();go(STEP);
 })();
 </script></body></html>
