@@ -185,7 +185,7 @@ def social_meta(path, title):
         out += f'<meta name="pin:media" content="{BASE}assets/social/{pin}"><meta name="pinterest-rich-pin" content="true">'
     return out, pin
 
-def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=()):
+def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=(), styles=()):
     """Write one complete HTML page."""
     frm = path
     root = link(frm, 'x')[:-1]  # relative prefix to the site root ('' or '../')
@@ -214,7 +214,7 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     analytics = ''
     if PROD:
         analytics = f'<script src="{root}assets/analytics.js?v={v("analytics.js")}" data-measurement-id="{e(SITE["analytics_id"])}" defer></script><script src="{root}assets/advertising.js?v={v("advertising.js")}" defer></script>'
-    extra = ''.join(f'<script src="{root}assets/{s}?v={v(s)}" defer></script>' for s in scripts)
+    extra = ''.join(f'<link rel="stylesheet" href="{root}assets/{s}?v={v(s)}">' for s in styles) + ''.join(f'<script src="{root}assets/{s}?v={v(s)}" defer></script>' for s in scripts)
     out = ('<!doctype html><html lang="en-CA"><head><meta charset="utf-8">'
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
            f'<title>{e(full_title)}</title><meta name="description" content="{e(description)}">{robots}'

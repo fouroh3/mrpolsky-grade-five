@@ -6,6 +6,7 @@ import extras
 import backbone
 import viz
 import research
+import adaptive
 import os, hashlib
 _SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
@@ -162,6 +163,7 @@ def build_lesson(b, subj, unit, i, l):
     blocks.append(('ad_break', '', b.ad(frm, 'reading-break')))
     if l.get('practice'):
         blocks.append(('practice', 'practice', b.quiz_section(l['practice'], 'practice', 'Your turn', 'Practice', 'Choose an answer. If you miss one, the feedback explains the thinking.')))
+    blocks.append(('adaptive', 'adaptive', adaptive.section(b.e, unit['id'], l['path'])))
     if l.get('connections'):
         c = l['connections']
         blocks.append(('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
@@ -200,7 +202,7 @@ def build_lesson(b, subj, unit, i, l):
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     b.page(frm, l.get('seo_title', l['title']), l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
-           publish=unit.get('publish', True))
+           publish=unit.get('publish', True), scripts=adaptive.SCRIPTS if adaptive.has(l['path']) else (), styles=adaptive.STYLES if adaptive.has(l['path']) else ())
 
 def build_hub(b, subj, unit):
     e, link = b.e, b.link

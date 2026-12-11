@@ -28,6 +28,13 @@ jobs:
       - name: Self-host the Wikimedia photos
         timeout-minutes: 30
         run: python3 tools/selfhost_photos.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Adaptive practice - engine tests and built-page checks
+        run: node scripts/check-adaptive.cjs
+      - name: Adaptive practice - independent answer check in Python
+        run: python3 scripts/verify_adaptive.py
       - name: Pre-publish checks
         run: python3 tools/prepublish_check.py
       - name: Publish plan (dry run, no secrets, uploads nothing)
