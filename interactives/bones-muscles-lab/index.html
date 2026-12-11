@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bones, Muscles and Nerves Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#e11d48;--accent-soft:#fde4ea;--chip:#eef3fa;--good:#15803d;--stage:#eaf2fb}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#fb7185;--accent-soft:#3a1522;--chip:#18243a;--good:#4ade80;--stage:#15223a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--stage)}
+canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;max-width:calc(100% - 20px)}
+.hud span{background:rgba(255,255,255,.88);color:#0f1f33;border:1px solid rgba(15,31,51,.18);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+html.dark .hud span{background:rgba(8,14,32,.78);color:#e8f0ff;border-color:rgba(140,175,255,.28)}
+.hud span:empty{display:none}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sl{display:flex;flex-direction:column;gap:0}
+label.row{white-space:nowrap;display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:6px}
+label.row small{font-weight:700;color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.btns button,.seg button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 6px;font-size:14px;line-height:1.15}
+.btns button:disabled{opacity:.45;cursor:default}
+.seg{display:grid;gap:6px;margin-top:6px;align-items:center}
+.seg.modes{grid-template-columns:repeat(2,1fr);margin-top:0}
+.seg.w3{grid-template-columns:auto repeat(3,1fr)}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg.c4{grid-template-columns:repeat(2,1fr)}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg .lab{font-weight:700;font-size:14px;padding-right:4px}
+.ctl{display:none}.ctl.on{display:block}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#2a0610!important}
+.go{background:var(--accent-soft)!important;border-color:var(--accent)!important;font-weight:800!important}
+.big{min-height:46px!important;font-size:16px!important}
+.status{font-weight:800;font-size:15px;margin:0;color:var(--ink)}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tries{font-size:13px;margin-top:6px;min-height:18px}
+.short{display:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:baseline}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}
+ .seg.modes{grid-template-columns:repeat(4,1fr);gap:5px}.seg.c4{grid-template-columns:repeat(4,1fr)}
+ .btns button,.seg button{font-size:12.5px;padding:0 2px}
+ .seg{margin-top:5px;gap:5px}.btns{gap:5px;margin-top:5px}
+ .full{display:none}.short{display:inline}
+ .status{font-size:14px}p{font-size:13px;margin-top:2px;line-height:1.3}
+ .hud span{font-size:12px;padding:1px 7px}
+ input[type=range]{margin:0 0 2px}
+ .seg.pt{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+<style id="g5-theme">
+/* topic theme: body */
+:root{--bg:#f3e6e0;--panel:#fffaf6;--ink:#3a1c22;--muted:#74504f;--line:#dcbdb6;--accent:#b3263e;--accent-soft:#f8dfe0;--chip:#f8ece7}
+html.dark{--bg:#1a0e11;--panel:#27161a;--ink:#f6e6e4;--muted:#cfaaa6;--line:#4d2b31;--accent:#ff8097;--accent-soft:#3d1c24;--chip:#321c21}
+html,body{background-color:var(--bg);background-image:radial-gradient(rgba(179,38,62,.07) 1.5px,transparent 2px);background-size:18px 18px}
+.card,.side>.card,.panel{border-radius:16px;box-shadow:inset 0 3px 0 var(--accent),0 2px 8px rgba(179,38,62,.08)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"SKELETON CHART";position:absolute;right:8px;top:auto;bottom:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#b3263e;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Interactive drawing of the body. Use the controls beside it."></canvas>
+    <div class="hud" aria-hidden="true"><span id="h1"></span><span id="h2" class="hide-sm"></span><span id="h3" class="hide-sm"></span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">Bend your arm</p><p id="sub"></p></div>
+    <div class="card">
+      <div class="seg modes" role="group" aria-label="Choose an activity">
+        <button type="button" data-mode="arm" aria-pressed="true"><span class="full">Bend your arm</span><span class="short">Arm</span></button>
+        <button type="button" data-mode="joints" aria-pressed="false">Joints</button>
+        <button type="button" data-mode="reflex" aria-pressed="false"><span class="full">Reflex arc</span><span class="short">Reflex</span></button>
+        <button type="button" data-mode="bones" aria-pressed="false"><span class="full">Bone facts</span><span class="short">Bones</span></button>
+      </div>
+
+      <div class="ctl on" data-for="arm">
+        <div class="sl" style="margin-top:8px"><label class="row" for="ang"><span>Elbow angle</span><small id="angT">110°</small></label>
+        <input id="ang" type="range" min="20" max="150" step="1" value="110"></div>
+        <div class="seg w3" role="group" aria-label="Weight in the hand"><span class="lab">Weight</span>
+          <button type="button" data-w="0" aria-pressed="true">0 kg</button><button type="button" data-w="1" aria-pressed="false">1 kg</button><button type="button" data-w="3" aria-pressed="false">3 kg</button></div>
+        <div class="btns"><button type="button" id="curl" class="go">Curl it</button><button type="button" id="lever" aria-pressed="false">Lever view</button></div>
+      </div>
+
+      <div class="ctl" data-for="joints">
+        <div class="seg c4 pt" role="group" aria-label="Joint type" style="margin-top:8px">
+          <button type="button" data-j="hinge" aria-pressed="true"><i class="dot" style="background:#0284c7"></i>Hinge</button>
+          <button type="button" data-j="ball" aria-pressed="false"><i class="dot" style="background:#7c3aed"></i><span class="full">Ball and socket</span><span class="short">Ball</span></button>
+          <button type="button" data-j="pivot" aria-pressed="false"><i class="dot" style="background:#16a34a"></i>Pivot</button>
+          <button type="button" data-j="glide" aria-pressed="false"><i class="dot" style="background:#ea580c"></i><span class="full">Gliding</span><span class="short">Glide</span></button>
+        </div>
+        <p class="hide-sm" style="margin-top:8px">You can also tap a coloured dot on the skeleton.</p>
+      </div>
+
+      <div class="ctl" data-for="reflex">
+        <div class="seg c2" role="group" aria-label="Reflex activity" style="margin-top:8px">
+          <button type="button" data-r="arc" aria-pressed="true">Hot pan</button><button type="button" data-r="ruler" aria-pressed="false">Ruler drop</button></div>
+        <div id="rArc"><div class="btns" style="grid-template-columns:1fr"><button type="button" id="touch" class="go big">Touch the hot pan</button></div></div>
+        <div id="rRul" style="display:none">
+          <div class="btns" style="grid-template-columns:1fr"><button type="button" id="catch" class="go big">Start</button></div>
+          <div class="tries" id="tries" aria-live="polite">No tries yet.</div>
+          <div class="btns" style="grid-template-columns:1fr;margin-top:4px"><button type="button" id="clr">Clear tries</button></div>
+        </div>
+      </div>
+
+      <div class="ctl" data-for="bones">
+        <div class="seg c3 pt" role="group" aria-label="Bone to learn about" style="margin-top:8px">
+          <button type="button" data-p="skull" aria-pressed="false">Skull</button><button type="button" data-p="spine" aria-pressed="false">Spine</button><button type="button" data-p="ribs" aria-pressed="false">Ribs</button>
+          <button type="button" data-p="pelvis" aria-pressed="false">Pelvis</button><button type="button" data-p="femur" aria-pressed="false">Femur</button><button type="button" data-p="ankle" aria-pressed="false">Ankle</button>
+        </div>
+        <div class="btns" style="grid-template-columns:1fr"><button type="button" id="fact" class="go">Fun fact</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (simple, honest teaching physics)
+ ARM (mode 1): 2-D side view. Shoulder S fixed, upper arm hangs straight down (length 27.5 cm), forearm 26 cm.
+  1 drawing unit = 0.25 cm. Interior elbow angle theta (180 = straight). Forearm angle from vertical phi = 180 - theta.
+  Biceps runs from the shoulder blade (front) to the radius, 3 cm below the elbow. Its muscle-tendon length L is measured from the
+  drawn geometry. Tendon length is constant, so belly length = L - tendon (it gets shorter when the elbow bends).
+  Muscle volume is constant, so belly thickness ~ 1 / belly length (short means fat). Triceps does the same on the back side.
+  Contraction fraction c = how much of its full length range the muscle has given up (0 to 1). Colour and thickness follow c.
+  Torque to hold the arm: tau = (m_f g r_f + m g r_h) sin(phi), forearm+hand m_f = 1.6 kg at r_f = 0.17 m, load m at r_h = 0.28 m.
+  Biceps force Fb = tau / r_b with r_b the PERPENDICULAR distance from the elbow to the biceps line (measured from the drawing, about 3 cm).
+  This is a class-3 lever: the effort (biceps pull) sits between the fulcrum (elbow) and the load (hand). The effort is close to the fulcrum and the load is far,
+  so the effort arm (about 3 cm) is much shorter than the load arm (about 28 cm) and the muscle must pull about 8 to 10 times the load.
+  Triceps tension when the arm is straightening is a rounded teaching value (not computed).
+ REFLEX (mode 3): teaching times (rounded): sensory nerve to cord 10 ms, cord switch 5 ms, motor nerve 15 ms, hand pulled away at 30 ms,
+  message reaches brain about 70 ms, brain "knows" and says Ouch at about 100 ms. Animation is slow motion (40 times slower).
+  RULER DROP: ruler released after a random 1.2 to 3.5 s. Free fall d = 1/2 g t^2, g = 9.8 m/s^2. Reaction time = tap time - release time.
+  A metre stick is used so reaction times up to 0.45 s can be caught (d = 100 cm). Screen and tap add a little delay, so values read slightly high. */
+const D2R=Math.PI/180,G=9.8;
+const cv=$('c'),ctx=cv.getContext('2d');
+let W=300,H=300,dpr=1;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+addEventListener('resize',size);try{new ResizeObserver(size).observe($('stage'))}catch(e){}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function hx(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function mixc(a,b,t){const p=hx(a),q=hx(b);return'rgb('+Math.round(p[0]+(q[0]-p[0])*t)+','+Math.round(p[1]+(q[1]-p[1])*t)+','+Math.round(p[2]+(q[2]-p[2])*t)+')'}
+let P;
+function pal(){const d=document.documentElement.classList.contains('dark');
+ return d?{d:1,bg:'#15223a',ink:'#eaf0fa',mut:'#a9b8cf',bone:'#f6ecd0',boneL:'#bda66c',dark:'#6b5a33',skin:'rgba(255,205,170,.16)',glow:'#fbbf24',tend:'#f1e5c4',tendL:'#c2ae78',m0:'#f6a7b8',m1:'#e11d48',mL:'#b3173d',nerve:'#eab308',nerveD:'rgba(234,179,8,.38)',pill:'rgba(8,14,32,.8)',ok:'#4ade80',pan:'#64748b',brain:'#f2b6c6',ruler:'#f4d37a',rulerL:'#7a5a12',skin2:'#f0c3a0',blue:'#60a5fa'}
+ :{d:0,bg:'#eaf2fb',ink:'#0f1f33',mut:'#4b5d73',bone:'#f8efd4',boneL:'#a58d52',dark:'#5b4a2a',skin:'rgba(240,170,130,.24)',glow:'#f59e0b',tend:'#f4ead0',tendL:'#b19c62',m0:'#fbb6c4',m1:'#e11d48',mL:'#9f1239',nerve:'#eab308',nerveD:'rgba(202,155,0,.38)',pill:'rgba(255,255,255,.9)',ok:'#15803d',pan:'#475569',brain:'#f7bfce',ruler:'#f6d873',rulerL:'#7a5a12',skin2:'#f2c9a5',blue:'#2563eb'}}
+function txt(s,x,y,px,col,al,wt){ctx.font=(wt||700)+' '+Math.round(px)+'px system-ui,-apple-system,Segoe UI,sans-serif';ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=P.bg;ctx.strokeText(s,x,y);ctx.fillStyle=col||P.ink;ctx.fillText(s,x,y)}
+function bone(x1,y1,x2,y2,w,glow,knob){
+ const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L*w*.34,ny=dx/L*w*.34,kr=w*.5;
+ ctx.lineCap='round';if(glow){ctx.shadowColor=P.glow;ctx.shadowBlur=16}
+ ctx.strokeStyle=P.boneL;ctx.lineWidth=w+3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ const ks=knob===false?[]:[[x1,y1],[x2,y2]];
+ ks.forEach(k=>[-1,1].forEach(s=>{ctx.fillStyle=P.boneL;ctx.beginPath();ctx.arc(k[0]+nx*s,k[1]+ny*s,kr+1.5,0,7);ctx.fill()}));
+ ctx.strokeStyle=glow?mixc('#f8efd4','#fde68a',.6):P.bone;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ ks.forEach(k=>[-1,1].forEach(s=>{ctx.fillStyle=glow?'#fde9a0':P.bone;ctx.beginPath();ctx.arc(k[0]+nx*s,k[1]+ny*s,kr,0,7);ctx.fill()}));
+ ctx.shadowBlur=0}
+function blob(x,y,rx,ry,glow,rot){ctx.save();if(glow){ctx.shadowColor=P.glow;ctx.shadowBlur=16}ctx.fillStyle=glow?'#fde9a0':P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,7);ctx.fill();ctx.stroke();ctx.restore()}
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+// muscle: spindle from A to B, half width hw, bowed by vector bw; c = contraction 0..1
+function muscle(ax,ay,bx,by,hw,bw,c){
+ const N=20,dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,T=[],B=[];
+ for(let i=0;i<=N;i++){const s=i/N,sn=Math.sin(Math.PI*s),cx=ax+dx*s+bw[0]*sn,cy=ay+dy*s+bw[1]*sn,w=hw*Math.pow(sn,.62);T.push([cx+nx*w,cy+ny*w]);B.push([cx-nx*w,cy-ny*w])}
+ ctx.save();if(c>.5){ctx.shadowColor='#e11d48';ctx.shadowBlur=14*(c-.5)*2}
+ ctx.beginPath();T.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));for(let i=N;i>=0;i--)ctx.lineTo(B[i][0],B[i][1]);ctx.closePath();
+ ctx.fillStyle=mixc(P.m0,P.m1,c);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle=P.mL;ctx.stroke();
+ ctx.clip();ctx.strokeStyle='rgba(255,255,255,'+(.25+.3*c).toFixed(2)+')';ctx.lineWidth=1.6;
+ [-.55,0,.55].forEach(k=>{ctx.beginPath();for(let i=0;i<=N;i++){const s=i/N,sn=Math.sin(Math.PI*s),cx=ax+dx*s+bw[0]*sn,cy=ay+dy*s+bw[1]*sn,w=hw*Math.pow(sn,.62)*k;i?ctx.lineTo(cx+nx*w,cy+ny*w):ctx.moveTo(cx+nx*w,cy+ny*w)}ctx.stroke()});
+ ctx.restore()}
+function tendon(pts,w){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=P.tendL;ctx.lineWidth=w+3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.strokeStyle=P.tend;ctx.lineWidth=w;ctx.stroke()}
+function arrow(x1,y1,x2,y2,col,w){const a=Math.atan2(y2-y1,x2-x1),h=Math.max(7,w*3);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.45)*h,y2-Math.sin(a-.45)*h);ctx.lineTo(x2-Math.cos(a+.45)*h,y2-Math.sin(a+.45)*h);ctx.closePath();ctx.fill()}
+
+// ================= state
+let mode='arm',tNow=0;
+let ang=110,wt=0,leverOn=false,curl=false,dirMove=0,lastMove=-9,drag=false;
+let jsel='hinge',pbone=null,factI=-1,factT=-9;
+let rsub='arc',rt=-1,rtouch=false; // rt = sim ms since touch (-1 idle)
+const RS={phase:'idle',rel:0,fallStart:0,d:0,ms:0,early:false,miss:false,tries:[]};
+let EV={hand:[0,0],E:[0,0],u:1},lastStatus='';
+
+// ================= ARM geometry
+const U_=110,F_=105;
+function bLen(phi){const d=[Math.sin(phi),Math.cos(phi)],n=[-Math.cos(phi),Math.sin(phi)];const ib=[d[0]*12-n[0]*4,U_+d[1]*12-n[1]*4],ob=[8,10];return Math.hypot(ib[0]-ob[0],ib[1]-ob[1])}
+function tLen(phi){const d=[Math.sin(phi),Math.cos(phi)],n=[-Math.cos(phi),Math.sin(phi)];const p=[n[0]*9-d[0]*6,U_+n[1]*9-d[1]*6],t0=[-9,10],w=[-9,U_-8];return Math.hypot(w[0]-t0[0],w[1]-t0[1])+Math.hypot(p[0]-w[0],p[1]-w[1])}
+const PH0=30*D2R,PH1=160*D2R,BMAX=bLen(PH0),BMIN=bLen(PH1),TMIN=tLen(PH0),TMAX=tLen(PH1);
+function armCalc(){
+ const th=ang,phi=(180-th)*D2R,d=[Math.sin(phi),Math.cos(phi)],n=[-Math.cos(phi),Math.sin(phi)];
+ const L=bLen(phi),cb=clamp((BMAX-L)/(BMAX-BMIN),0,1),Lt=tLen(phi),ct=clamp((TMAX-Lt)/(TMAX-TMIN),0,1);
+ const ib=[d[0]*12-n[0]*4,U_+d[1]*12-n[1]*4],ob=[8,10];
+ // perpendicular distance from elbow (0,U_) to the biceps line ob->ib, in metres (1 unit = 0.0025 m)
+ const lx=ib[0]-ob[0],ly=ib[1]-ob[1],ll=Math.hypot(lx,ly),rb=Math.max(.02,Math.abs((0-ob[0])*ly-(U_-ob[1])*lx)/ll*.0025);
+ const tau=(1.6*G*.17+wt*G*.28)*Math.sin(phi),Fb=tau/rb;
+ let bt=Fb+12,tt=12;
+ if(dirMove>0&&tNow-lastMove<1.2){bt=12+.25*Fb;tt=45+40*(1-ct)*0+wt*10}
+ return{phi,d,n,L,cb,ct,ib,ob,rb,tau,Fb,bt,tt,Lt}}
+function drawArm(){
+ const u=Math.min(W/300,(H-50)/235,2.3),sx=W*.4,y0=Math.max(40,(H-34-225*u)/2+10);
+ const A=armCalc(),X=(x,y)=>[sx+x*u,y0+y*u];
+ const S=X(0,0),E=X(0,U_),Hd=X(A.d[0]*F_,U_+A.d[1]*F_);
+ EV={hand:Hd,E,u,S};
+ // soft skin silhouette
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=P.skin;ctx.lineWidth=40*u;ctx.beginPath();ctx.moveTo(S[0],S[1]);ctx.lineTo(E[0],E[1]);ctx.lineTo(Hd[0],Hd[1]);ctx.stroke();
+ // shoulder blade, collar bone
+ bone(S[0]-48*u,S[1]-4*u,S[0],S[1],6*u,false);blob(S[0]-6*u,S[1]+2*u,12*u,9*u,false);
+ // forearm bones
+ const nA=[A.n[0]*2.8*u,A.n[1]*2.8*u],wr=X(A.d[0]*(F_-14),U_+A.d[1]*(F_-14));
+ bone(E[0]+nA[0],E[1]+nA[1],wr[0]+nA[0],wr[1]+nA[1],5.2*u,false);bone(E[0]-nA[0],E[1]-nA[1],wr[0]-nA[0],wr[1]-nA[1],5.2*u,false);
+ // humerus
+ bone(S[0],S[1],E[0],E[1]-3*u,9.5*u,false);
+ // hand
+ const hd=[A.d[0],A.d[1]];blob(wr[0]+hd[0]*8*u,wr[1]+hd[1]*8*u,11*u,8*u,false,Math.atan2(hd[1],hd[0]));
+ for(let k=-1;k<=1;k++){const a=Math.atan2(hd[1],hd[0])+k*.22;bone(wr[0]+hd[0]*12*u,wr[1]+hd[1]*12*u,Hd[0]+Math.cos(a)*5*u+hd[0]*5*u,Hd[1]+Math.sin(a)*5*u+hd[1]*5*u,3.4*u,false,false)}
+ // elbow hinge pin
+ ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;ctx.beginPath();ctx.arc(E[0],E[1],8*u,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle=P.boneL;ctx.beginPath();ctx.arc(E[0],E[1],2.6*u,0,7);ctx.fill();
+ // triceps (back, left)
+ const T0=X(-9,10),Wp=X(-9,U_-8),Pp=X(A.n[0]*9-A.d[0]*6,U_+A.n[1]*9-A.d[1]*6);
+ const tlen=A.Lt-24,tdir=[(Wp[0]-T0[0])/(U_-18)/u,(Wp[1]-T0[1])/(U_-18)/u];
+ const tEnd=[T0[0]+tdir[0]*tlen*u,T0[1]+tdir[1]*tlen*u],thw=7.2*(70/tlen)*u*(.88+.16*A.ct);
+ tendon([tEnd,Wp,Pp],4.4*u);
+ muscle(T0[0],T0[1],tEnd[0],tEnd[1],thw,[-5*u-thw*.25,0],A.ct);
+ // biceps (front, right)
+ const Ob=X(A.ob[0],A.ob[1]),Ib=X(A.ib[0],A.ib[1]),Lb=A.L,belly=Lb-26,bd=[(Ib[0]-Ob[0])/Lb/u,(Ib[1]-Ob[1])/Lb/u];
+ const bEnd=[Ob[0]+bd[0]*belly*u,Ob[1]+bd[1]*belly*u],bhw=6.4*(86/belly)*u*(.9+.14*A.cb);
+ tendon([bEnd,Ib],4.4*u);
+ muscle(Ob[0],Ob[1],bEnd[0],bEnd[1],bhw,[5*u+bhw*.25,0],A.cb);
+ // weight
+ if(wt>0){const hc=[Hd[0]+A.d[0]*4*u,Hd[1]+A.d[1]*4*u],r=(8+4.5*Math.sqrt(wt))*u;ctx.fillStyle=P.d?'#94a3b8':'#64748b';ctx.strokeStyle=P.d?'#e2e8f0':'#1e293b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hc[0],hc[1]+r*.6,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=P.d?'#0f172a':'#fff';ctx.font='800 '+Math.max(10,Math.round(r*.8))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(wt+' kg',hc[0],hc[1]+r*.6)}
+ const fs=Math.max(11,12*u);
+ function vlab(a,b,t){const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.save();ctx.translate(x,y);ctx.rotate(ang+(Math.cos(ang)<0?Math.PI:0));ctx.font='800 '+Math.max(10,Math.round(8.6*u))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(159,18,57,.85)';ctx.strokeText(t,0,0);ctx.fillStyle='#fff';ctx.fillText(t,0,0);ctx.restore()}
+ if(Math.min(bhw,thw)>6*u){vlab(T0,tEnd,'TRICEPS');vlab(Ob,bEnd,'BICEPS')}
+ else{txt('Triceps',T0[0]-thw-6*u,(T0[1]+tEnd[1])/2,fs,P.ink,'right');txt('Biceps',(Ob[0]+bEnd[0])/2+bhw+10*u,(Ob[1]+bEnd[1])/2,fs,P.ink,'left')}
+ if(ang>85)txt('Humerus',S[0]+13*u,S[1]+5*u,fs*.92,P.mut,'left');
+ if(u>.8&&!leverOn)txt('Elbow hinge',E[0]-14*u,E[1]+17*u,fs*.92,P.mut,'right');
+ // lever view
+ if(leverOn){
+  const fx=E[0],fy=E[1];ctx.fillStyle='#f59e0b';ctx.strokeStyle='#92400e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(fx,fy+3*u);ctx.lineTo(fx-9*u,fy+19*u);ctx.lineTo(fx+9*u,fy+19*u);ctx.closePath();ctx.fill();ctx.stroke();
+  txt('Fulcrum',fx-12*u,fy+30*u,fs*.9,'#b45309','right');
+  const ef=22*u+Math.min(38,A.Fb/10)*u,ex=Ib[0]+(Ob[0]-Ib[0])/Lb/u*0,ey=Ib[1];const bdx=-bd[0],bdy=-bd[1];
+  arrow(Ib[0],Ib[1],Ib[0]+bdx*ef,Ib[1]+bdy*ef,P.m1,3);txt('Effort',Ib[0]+bdx*ef+8*u,Ib[1]+bdy*ef+2,fs*.9,P.m1,'left');
+  const lm=wt*G+1.6*G,lx=Hd[0]+A.d[0]*6*u,ly=Hd[1]+A.d[1]*6*u+(wt>0?(8+4.5*Math.sqrt(wt))*u*1.3:0);arrow(lx,ly,lx,ly+(14+Math.min(30,lm/1.2))*u,P.blue,3);txt('Load',lx+9*u,ly+14*u,fs*.9,P.blue,'left');
+  // dimension line along forearm
+  const o=[A.n[0]*26*u,A.n[1]*26*u];ctx.setLineDash([4,4]);ctx.strokeStyle=P.mut;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(E[0]+o[0],E[1]+o[1]);ctx.lineTo(Hd[0]+o[0],Hd[1]+o[1]);ctx.stroke();ctx.setLineDash([]);
+  const mid=[(E[0]+Hd[0])/2+o[0],(E[1]+Hd[1])/2+o[1]];if(u>.6)txt('28 cm',mid[0]+A.n[0]*14*u,mid[1]+A.n[1]*14*u,fs*.9,P.mut,A.n[0]<0?'right':'left')}
+ // drag handle
+ const pulse=.5+.5*Math.sin(tNow*4);if(!drag&&!curl){ctx.strokeStyle=P.glow;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(Hd[0],Hd[1],(16+3*pulse)*Math.max(.8,u),0,7);ctx.stroke()}
+ // tension bars
+ const bw=Math.min(150,W*.36),bx=W-bw-16,by=16;
+ ctx.fillStyle=P.pill;rrect(bx-8,by-8,bw+16,58,10);ctx.fill();
+ [['Biceps',A.bt,A.cb],['Triceps',A.tt,A.ct]].forEach((r,i)=>{const y=by+i*26;ctx.font='700 12px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=P.ink;ctx.fillText(r[0],bx,y+4);ctx.textAlign='right';ctx.fillText(Math.round(r[1])+' N',bx+bw,y+4);
+  ctx.fillStyle=P.d?'#2b3b59':'#d9e2ef';rrect(bx,y+13,bw,7,3.5);ctx.fill();ctx.fillStyle=mixc(P.m0,P.m1,Math.min(1,r[1]/300));rrect(bx,y+13,Math.max(5,bw*Math.min(1,r[1]/400)),7,3.5);ctx.fill()});
+ EV.A=A}
+
+// ================= SKELETON (front view). natural size: x -90..90, y 0..450
+const JT={hinge:'#0284c7',ball:'#7c3aed',pivot:'#16a34a',glide:'#ea580c'};
+const JINFO={
+ hinge:{n:'Hinge joint',e:'Elbow and knee',rom:'Elbow: about 0° to 145°',s:'A hinge joint opens and closes like a door. It moves back and forth in one line. Elbows and knees are hinges.'},
+ ball:{n:'Ball-and-socket joint',e:'Shoulder and hip',rom:'Moves in almost every direction',s:'A round end sits in a cup. It can swing and circle in almost every direction. Shoulders and hips are ball-and-socket joints.'},
+ pivot:{n:'Pivot joint',e:'Neck',rom:'Turn: about 80° each way',s:'A pivot joint lets one bone spin around another, like a peg in a ring. It lets you turn your head to say no.'},
+ glide:{n:'Gliding joint',e:'Wrist',rom:'Small slides and tilts',s:'Flat bone surfaces slide over each other. Your wrist has many small bones that glide, so your hand can tilt and wave.'}};
+const BINFO={
+ skull:{n:'Skull',j:[1,1,1],s:'Protects the brain. Supports your face, eyes and teeth. Only the jaw can move, so you can talk and chew.'},
+ spine:{n:'Spine',j:[1,1,1],s:'Protects the spinal cord, the cable of nerves inside. Holds the body up. Small bones called vertebrae let you bend and twist.'},
+ ribs:{n:'Ribs',j:[1,0,1],s:'Protect your heart and lungs like a cage. They also move a little: they swing up and out when you breathe in.'},
+ pelvis:{n:'Pelvis',j:[1,1,1],s:'Holds up the body weight and protects organs in the belly. The legs join it at the hip sockets so you can walk.'},
+ femur:{n:'Femur',j:[0,1,1],s:'The thigh bone is the longest and strongest bone. It holds up your body and big muscles pull on it to move your leg.'},
+ ankle:{n:'Ankle and foot',j:[0,1,1],s:'The ankle joins the leg to the foot. Each foot has 26 bones. They carry your weight and bend as you walk.'},
+ ear:{n:'Ear bones',j:[0,0,1],s:'The tiniest bones in your body are inside your ear. The smallest, the stirrup, is only about 3 mm long. They pass sound along.'}};
+const FACTS=[
+ {t:'Adults have 206 bones.',s:'Adults have 206 bones. Children have more. A baby is born with about 300 soft bones, and some of them fuse (join together) as you grow.',hl:'all'},
+ {t:'The femur is the longest bone.',s:'The femur in your thigh is the longest bone in your body. It is about one quarter of your height.',hl:'femur'},
+ {t:'The smallest bone is in your ear.',s:'The smallest bone is the stirrup in the middle ear. It is only about 3 mm long, smaller than a grain of rice.',hl:'ear'},
+ {t:'More than half your bones are in your hands and feet.',s:'Each hand has 27 bones and each foot has 26. Together that is 106 of your 206 bones, more than half.',hl:'hf'}];
+let JP=[];
+function skel(u,ox,oy,pose,hl,animJ){
+ const X=(x,y)=>[ox+x*u,oy+y*u],has=k=>hl.has(k)||hl.has('all');JP=[];
+ const sg2=[-1,1];
+ // legs
+ sg2.forEach(sg=>{
+  const g=pose.hip*(sg===1?1:1),H0=[sg*26,230],gm=g,K=[H0[0]+sg*Math.sin(gm)*100,H0[1]+Math.cos(gm)*100],kf=pose.knee,Ls=92*Math.cos(kf),A=[K[0]+sg*Math.sin(gm*.4)*Ls*.3,K[1]+Ls];
+  const a=X(H0[0],H0[1]),k=X(K[0],K[1]),an=X(A[0],A[1]);
+  bone(k[0],k[1]+2*u,an[0],an[1],7*u,false);bone(k[0]+sg*4*u,k[1]+4*u,an[0]+sg*3*u,an[1]-4*u,3*u,false,false);
+  bone(a[0],a[1],k[0],k[1],9*u,has('femur')||hl.has('hf')&&false);
+  // foot
+  const fg=has('ankle')||hl.has('hf');blob(an[0],an[1]+7*u*Math.max(.5,Math.cos(kf)),10*u,6*u,fg);
+  for(let i=-1;i<=1;i++)bone(an[0]+i*4*u,an[1]+10*u*Math.max(.5,Math.cos(kf)),an[0]+i*6.5*u,an[1]+24*u*Math.max(.55,Math.cos(kf)),3.4*u,fg,false);
+  JP.push({t:'hinge',x:k[0],y:k[1]},{t:'ball',x:a[0],y:a[1]});
+  ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;ctx.beginPath();ctx.arc(k[0],k[1],6*u,0,7);ctx.fill();ctx.stroke();});
+ // pelvis
+ const pg=has('pelvis');ctx.save();if(pg){ctx.shadowColor=P.glow;ctx.shadowBlur=16}
+ const R=[[6,198],[24,186],[42,188],[50,206],[44,230],[30,244],[14,246],[6,238],[0,248]];
+ ctx.beginPath();R.forEach((p,i)=>{const q=X(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});for(let i=R.length-1;i>=0;i--){const q=X(-R[i][0],R[i][1]);ctx.lineTo(q[0],q[1])}ctx.closePath();
+ ctx.fillStyle=pg?'#fde9a0':P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.fill();ctx.stroke();ctx.restore();
+ ctx.fillStyle=P.boneL;sg2.forEach(sg=>{const q=X(sg*27,226);ctx.beginPath();ctx.arc(q[0],q[1],5.5*u,0,7);ctx.fill();const s2=X(sg*20,214);ctx.globalAlpha=.35;ctx.beginPath();ctx.ellipse(s2[0],s2[1],6*u,9*u,0,0,7);ctx.fill();ctx.globalAlpha=1});
+ // spine
+ const spg=has('spine');for(let i=0;i<15;i++){const y=66+i*9.3,w=(9+i*.45)*u*1.1,q=X(0,y);ctx.save();if(spg){ctx.shadowColor=P.glow;ctx.shadowBlur=14}ctx.fillStyle=spg?'#fde9a0':P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=1.8;rrect(q[0]-w,q[1]-3.8*u,2*w,7.4*u,3*u);ctx.fill();ctx.stroke();ctx.restore()}
+ // ribs
+ const rg=has('ribs');ctx.save();if(rg){ctx.shadowColor=P.glow;ctx.shadowBlur=14}
+ const rw=[28,36,40,40,36,30,24];
+ for(let i=0;i<7;i++){const y=104+i*11.5;sg2.forEach(sg=>{const a=X(sg*6,y),b=X(sg*rw[i],y+3),c=X(sg*(rw[i]-2),y+16),d=X(sg*7,y+16+i*0.4);
+  ctx.lineCap='round';[[P.boneL,5.2*u+2.5],[rg?'#fde9a0':P.bone,5.2*u]].forEach(s=>{ctx.strokeStyle=s[0];ctx.lineWidth=s[1];ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.bezierCurveTo(b[0],b[1]-4*u,c[0],c[1]-6*u,d[0],d[1]);ctx.stroke()})})}
+ const st=X(-4,100),st2=X(4,176);ctx.fillStyle=rg?'#fde9a0':P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;rrect(st[0],st[1],8*u,(st2[1]-st[1])*.85,3*u);ctx.fill();ctx.stroke();ctx.restore();
+ // clavicles
+ sg2.forEach(sg=>{const a=X(sg*3,96),b=X(sg*44,101);bone(a[0],a[1],b[0],b[1],4.6*u,false,false)});
+ // arms
+ sg2.forEach(sg=>{
+  const al=pose.arm*(sg===1?1:1),sh=[sg*48,104],a0=al,E=[sh[0]+sg*Math.sin(a0)*82,sh[1]+Math.cos(a0)*82],ba=a0+pose.elbow,Wr=[E[0]+sg*Math.sin(ba)*70,E[1]+Math.cos(ba)*70];
+  const s=X(sh[0],sh[1]),e=X(E[0],E[1]),w=X(Wr[0],Wr[1]);
+  bone(s[0],s[1],e[0],e[1]-0,8*u,false);
+  const dd=[(w[0]-e[0]),(w[1]-e[1])],dl=Math.hypot(dd[0],dd[1])||1,nn=[-dd[1]/dl*2.6*u,dd[0]/dl*2.6*u];
+  bone(e[0]+nn[0],e[1]+nn[1],w[0]+nn[0],w[1]+nn[1],4.4*u,false,false);bone(e[0]-nn[0],e[1]-nn[1],w[0]-nn[0],w[1]-nn[1],4.4*u,false,false);
+  // hand with gliding carpals
+  const ha=Math.atan2(dd[1],dd[0])-sg*pose.tilt,hv=[Math.cos(ha),Math.sin(ha)],hn=[-hv[1],hv[0]];
+  for(let r=0;r<2;r++)for(let c=-1;c<=1;c++){const sl=pose.glide*(r?1:-1)*2.2*u,q=[w[0]+hv[0]*(4+r*6)*u+hn[0]*(c*5.4*u+sl),w[1]+hv[1]*(4+r*6)*u+hn[1]*(c*5.4*u+sl)];ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=1.6;rrect(q[0]-2.6*u,q[1]-2.6*u,5.2*u,5.2*u,1.6*u);ctx.fill();ctx.stroke()}
+  for(let c=-2;c<=2;c++){const a2=ha+c*.14,p1=[w[0]+hv[0]*17*u,w[1]+hv[1]*17*u],p2=[w[0]+Math.cos(a2)*34*u,w[1]+Math.sin(a2)*34*u];bone(p1[0]+hn[0]*c*2.4*u,p1[1]+hn[1]*c*2.4*u,p2[0],p2[1],2.4*u,false,false)}
+  [[s,'ball'],[e,'hinge'],[w,'glide']].forEach(j=>{JP.push({t:j[1],x:j[0][0],y:j[0][1]});ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;ctx.beginPath();ctx.arc(j[0][0],j[0][1],(j[1]==='ball'?7:5.4)*u,0,7);ctx.fill();ctx.stroke()});
+  if(animJ==='hinge'&&sg===1){ctx.strokeStyle=JT.hinge;ctx.lineWidth=3;ctx.setLineDash([4,3]);ctx.beginPath();const r0=Math.atan2(Math.cos(a0),sg*Math.sin(a0)),r1=Math.atan2(Math.cos(ba),sg*Math.sin(ba));ctx.arc(e[0],e[1],26*u,r0,r1,r1<r0);ctx.stroke();ctx.setLineDash([])}
+ });
+ // skull
+ const sk=has('skull'),c0=X(0,34),tn=pose.turn,fx=Math.sin(tn)*13*u,sc=Math.cos(tn);
+ ctx.save();if(sk){ctx.shadowColor=P.glow;ctx.shadowBlur=16}
+ ctx.fillStyle=sk?'#fde9a0':P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2.6;ctx.beginPath();ctx.ellipse(c0[0],c0[1],26*u,28*u,0,0,7);ctx.fill();ctx.stroke();
+ const j1=X(-15,52),j2=X(15,52);rrect(j1[0],j1[1],30*u,13*u,5*u);ctx.fill();ctx.stroke();ctx.restore();
+ ctx.fillStyle=P.dark;[-1,1].forEach(s=>{ctx.beginPath();ctx.ellipse(c0[0]+fx+s*9.5*u*sc,c0[1]-1*u,5.2*u*Math.max(.35,sc),6*u,0,0,7);ctx.fill()});
+ ctx.beginPath();ctx.moveTo(c0[0]+fx*1.15,c0[1]+7*u);ctx.lineTo(c0[0]+fx*1.15-3*u*sc,c0[1]+14*u);ctx.lineTo(c0[0]+fx*1.15+3*u*sc,c0[1]+14*u);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=P.dark;ctx.lineWidth=1.6;ctx.beginPath();for(let i=-2;i<=2;i++){const qx=c0[0]+fx*.8+i*4.4*u*sc;ctx.moveTo(qx,c0[1]+25*u);ctx.lineTo(qx,c0[1]+30*u)}ctx.stroke();
+ JP.push({t:'pivot',x:c0[0],y:X(0,70)[1]});
+ // ears (smallest bone)
+ const eg=has('ear')||hl.has('ear');const pu=eg?.5+.5*Math.sin(tNow*5):0;
+ sg2.forEach(sg=>{const q=X(sg*27,38);ctx.fillStyle=eg?P.glow:P.boneL;ctx.beginPath();ctx.arc(q[0],q[1],(3+eg*2*pu)*Math.max(.8,u),0,7);ctx.fill();if(eg){ctx.strokeStyle=P.glow;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],(9+6*pu)*Math.max(.8,u),0,7);ctx.stroke()}});
+}
+function skelBox(){const u=Math.min(W/200,H/520,1.5);return{u,ox:W/2,oy:(H-450*u)/2+14*u}}
+function drawJoints(){
+ const b=skelBox(),T=tNow,s=.5-.5*Math.cos(T*2.4),pose={arm:.12,elbow:0,hip:.07,knee:0,turn:0,tilt:0,glide:0};
+ if(jsel==='hinge'){pose.elbow=s*145*D2R;pose.knee=s*62*D2R}
+ else if(jsel==='ball'){pose.arm=.15+(.5-.5*Math.cos(T*1.5))*2.6;pose.hip=.05+(.5-.5*Math.cos(T*1.6))*.62}
+ else if(jsel==='pivot'){pose.turn=Math.sin(T*1.6)*80*D2R}
+ else{pose.tilt=Math.sin(T*2.6)*.3;pose.glide=Math.sin(T*2.6)}
+ skel(b.u,b.ox,b.oy,pose,new Set(),jsel);
+ // joint dots
+ JP.forEach(j=>{const on=j.t===jsel,r=(on?10+3*Math.sin(T*5):6.5)*Math.max(.85,b.u*.8);ctx.fillStyle=JT[j.t];ctx.globalAlpha=on?.95:.7;ctx.beginPath();ctx.arc(j.x,j.y,r*.62,0,7);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=on?JT[j.t]:'rgba(255,255,255,.9)';ctx.lineWidth=on?3:2;ctx.beginPath();ctx.arc(j.x,j.y,r,0,7);ctx.stroke()});
+ if(jsel==='pivot'){const c=b.ox,y=b.oy+70*b.u;ctx.strokeStyle=JT.pivot;ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.ellipse(c,y,30*b.u,8*b.u,0,.15*Math.PI,.85*Math.PI);ctx.stroke();ctx.beginPath();ctx.ellipse(c,y,30*b.u,8*b.u,0,1.15*Math.PI,1.85*Math.PI);ctx.stroke();ctx.setLineDash([])}
+ return pose}
+function drawBones(){
+ const b=skelBox(),hl=new Set();
+ if(pbone)hl.add(pbone);const f=FACTS[factI];if(f&&tNow-factT<9&&!pbone)hl.add(f.hl);
+ skel(b.u,b.ox,b.oy,{arm:.12,elbow:0,hip:.07,knee:0,turn:0,tilt:0,glide:0},hl,null);
+ if(!pbone&&!f)txt('Tap a bone!',b.ox+54*b.u,b.oy+30*b.u,Math.max(12,13*b.u),P.mut,'left')}
+
+// ================= REFLEX ARC
+const REF={sens:10,cord:15,mot:30,pull:50,brain:70,ouch:100,end:125,speed:40};
+function polyAt(pts,f){let tot=0;const L=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(l);tot+=l}
+ let d=clamp(f,0,1)*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const k=L[i]?clamp(d/L[i],0,1):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k,i,k]}d-=L[i]}return pts[pts.length-1]}
+function litPath(pts,f,w,u){ // dim full nerve, bright up to f
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=P.nerveD;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+ if(f>0){const e=polyAt(pts,f),part=pts.slice(0,e[2]+1);part.push([e[0],e[1]]);ctx.save();ctx.shadowColor='#eab308';ctx.shadowBlur=10;ctx.strokeStyle=P.nerve;ctx.lineWidth=w;ctx.beginPath();part.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore()}}
+function dot(p,r){ctx.save();ctx.shadowColor='#eab308';ctx.shadowBlur=14;ctx.fillStyle='#fde047';ctx.strokeStyle='#a16207';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();ctx.stroke();ctx.restore()}
+let spanFn=null;
+function drawReflex(){
+ const u=Math.min(W/400,H/330,2),ox=(W-400*u)/2,oy=(H-330*u)/2+4,X=(x,y)=>[ox+x*u,oy+y*u];
+ const t=rt<0?0:rt,fs=Math.max(11,12*u),NX=282,inkN=P.d?'#fde047':'#a16207',inkM=P.d?'#fda4af':'#be123c';
+ // torso hint and spine
+ const tq=X(NX-56,90);ctx.fillStyle=P.skin;rrect(tq[0],tq[1],112*u,214*u,30*u);ctx.fill();
+ for(let i=0;i<14;i++){const q=X(NX,86+i*13.4);ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=1.8;rrect(q[0]-12*u,q[1]-4.8*u,24*u,9.6*u,3.5*u);ctx.fill();ctx.stroke()}
+ const cordTop=X(NX,76),cordBot=X(NX,268);ctx.strokeStyle=P.nerveD;ctx.lineWidth=6*u;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cordTop[0],cordTop[1]);ctx.lineTo(cordBot[0],cordBot[1]);ctx.stroke();
+ // arm with withdraw
+ const wp=t<REF.mot?0:clamp((t-REF.mot)/(REF.pull-REF.mot),0,1),pe=wp*wp*(3-2*wp),fa=(152+58*pe)*D2R;
+ const SH=X(246,190),EL=X(160,222),dv=[Math.cos(fa),Math.sin(fa)],WR=[EL[0]+dv[0]*86*u,EL[1]+dv[1]*86*u],TIP=[EL[0]+dv[0]*106*u,EL[1]+dv[1]*106*u];
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=P.skin;ctx.lineWidth=44*u;ctx.beginPath();ctx.moveTo(SH[0],SH[1]);ctx.lineTo(EL[0],EL[1]);ctx.lineTo(TIP[0],TIP[1]);ctx.stroke();
+ // pan and heat
+ const pan=X(14,284);ctx.fillStyle=P.pan;rrect(pan[0],pan[1],108*u,13*u,5*u);ctx.fill();rrect(pan[0]-44*u,pan[1]+2*u,48*u,7*u,3*u);ctx.fill();
+ ctx.strokeStyle='#dc2626';ctx.lineWidth=2.6*u;
+ for(let k=0;k<4;k++){const x0=pan[0]+(16+k*25)*u;ctx.globalAlpha=.8;ctx.beginPath();for(let j=0;j<=7;j++){const y=pan[1]-j*5*u,x=x0+Math.sin(j*.9+tNow*4+k)*3.2*u;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.globalAlpha=1}
+ const l1=X(68,312);txt('Hot pan',l1[0],l1[1],fs,'#dc2626','center');
+ // bones and hand
+ bone(SH[0],SH[1],EL[0],EL[1],9*u,false);bone(EL[0],EL[1],WR[0],WR[1],7*u,false);
+ blob(WR[0]+dv[0]*12*u,WR[1]+dv[1]*12*u,13*u,8.5*u,false,fa);
+ // muscle
+ const U1=[SH[0]+(EL[0]-SH[0])*.3,SH[1]+(EL[1]-SH[1])*.3],F1=[EL[0]+dv[0]*34*u,EL[1]+dv[1]*34*u];
+ const cc=t<REF.mot?0:clamp((t-REF.mot)/8,0,1),mhw=(5.4+4.2*cc)*u;
+ muscle(U1[0],U1[1],F1[0],F1[1],mhw,[0,-9*u],cc);
+ ctx.fillStyle=P.bone;ctx.strokeStyle=P.boneL;ctx.lineWidth=2;ctx.beginPath();ctx.arc(SH[0],SH[1],7*u,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(EL[0],EL[1],6*u,0,7);ctx.fill();ctx.stroke();
+ // nerves
+ const nrm=[-dv[1],dv[0]],nS=nrm[1]>0?nrm:[-nrm[0],-nrm[1]],N=X(NX,198),so=14*u;
+ const sens=[[TIP[0]-dv[0]*6*u+nS[0]*so*.5,TIP[1]-dv[1]*6*u+nS[1]*so*.5],[WR[0]+nS[0]*so,WR[1]+nS[1]*so],[EL[0]+nS[0]*so,EL[1]+nS[1]*so],X(250,204),N];
+ const M=[(U1[0]+F1[0])/2,(U1[1]+F1[1])/2-mhw-10*u];
+ const mot=[N,X(266,180),X(236,170),[U1[0]+8*u,U1[1]-20*u],M];
+ const brainP=[N,X(NX,140),X(NX,92),X(NX,72)];
+ const sf=t<=0?0:clamp(t/REF.sens,0,1),mf=t<REF.cord?0:clamp((t-REF.cord)/(REF.mot-REF.cord),0,1),bf=t<REF.sens?0:clamp((t-REF.sens)/(REF.brain-REF.sens),0,1);
+ litPath(sens,rt<0?0:sf,3.6*u,u);litPath(mot,mf,3.6*u,u);litPath(brainP,bf,4.4*u,u);
+ // junction node
+ const jt=t>=REF.sens&&t<REF.cord+14?1:0;ctx.save();if(t>=REF.sens){ctx.shadowColor='#eab308';ctx.shadowBlur=16}ctx.fillStyle=t>=REF.sens?'#fde047':P.bone;ctx.strokeStyle='#a16207';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(N[0],N[1],6.5*u,0,7);ctx.fill();ctx.stroke();ctx.restore();
+ if(jt){const k=(t-REF.sens)/(REF.cord+14-REF.sens);ctx.strokeStyle='rgba(234,179,8,'+(1-k).toFixed(2)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(N[0],N[1],(8+18*k)*u,0,7);ctx.stroke()}
+ // sensor
+ const pr=.5+.5*Math.sin(tNow*6);ctx.strokeStyle='#dc2626';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(sens[0][0],sens[0][1],(6+(t<REF.sens&&rt>=0?5*pr:0))*u,0,7);ctx.stroke();ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(sens[0][0],sens[0][1],3.2*u,0,7);ctx.fill();
+ if(rt>=0){if(t<REF.sens)dot(polyAt(sens,sf),5*u);if(t>=REF.cord&&t<REF.mot)dot(polyAt(mot,mf),5*u);if(t>=REF.sens&&t<REF.brain)dot(polyAt(brainP,bf),5.4*u)}
+ // brain
+ const bc=X(NX,46),bz=t>=REF.brain&&t<REF.ouch?1+.05*Math.sin(tNow*14):1;ctx.fillStyle=P.brain;ctx.strokeStyle='#be185d';ctx.lineWidth=2.4;ctx.beginPath();ctx.ellipse(bc[0],bc[1],48*u*bz,30*u*bz,0,0,7);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#be185d';ctx.lineWidth=1.8;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(bc[0],bc[1]-28*u);ctx.bezierCurveTo(bc[0]-8*u,bc[1]-8*u,bc[0]+8*u,bc[1]+6*u,bc[0],bc[1]+28*u);ctx.moveTo(bc[0]-30*u,bc[1]-8*u);ctx.quadraticCurveTo(bc[0]-18*u,bc[1],bc[0]-32*u,bc[1]+12*u);ctx.moveTo(bc[0]+30*u,bc[1]-8*u);ctx.quadraticCurveTo(bc[0]+18*u,bc[1],bc[0]+32*u,bc[1]+12*u);ctx.stroke();ctx.globalAlpha=1;
+ // labels at fixed spots
+ let q=X(NX-54,46);txt('Brain',q[0],q[1],fs,P.ink,'right');
+ q=X(NX+18,262);txt('Spinal cord',q[0],q[1],fs,P.ink,'left');
+ q=X(6,242);txt('Skin sensor',q[0],q[1],fs,'#dc2626','left');
+ q=X(150,262);txt('Sensory nerve',q[0],q[1],fs,inkN,'left');
+ q=X(96,150);txt('Motor nerve',q[0],q[1],fs,inkN,'left');
+ q=X(136,184);txt('Muscle',q[0],q[1],fs,inkM,'left');
+ if(t>=REF.sens&&t<REF.cord+30){q=X(NX+16,190);txt('Reflex',q[0],q[1],fs,inkN,'left');q=X(NX+16,204);txt('connects here',q[0],q[1],fs,inkN,'left')}
+ if(t>=REF.ouch){const bx=bc[0]+52*u,by=bc[1]-14*u;ctx.fillStyle='#fff';ctx.strokeStyle='#dc2626';ctx.lineWidth=2.4;rrect(bx,by-14*u,60*u,30*u,12*u);ctx.fill();ctx.stroke();ctx.fillStyle='#dc2626';ctx.font='900 '+Math.round(16*u)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Ouch!',bx+30*u,by+1*u)}
+ return t}
+
+// ================= RULER DROP
+function drawRuler(){
+ const ppc=(H*.62)/100,cx=W*.5,yf=H*.8,rw=Math.max(40,Math.min(84,ppc*15)),fall=RS.phase==='fall'?Math.min(100,.5*G*Math.pow((performance.now()-RS.rel)/1000,2)*100):(RS.phase==='done'||RS.phase==='early'&&false?RS.d:0);
+ const off=(RS.phase==='done'||RS.phase==='miss')?RS.d*ppc:fall*ppc,top=yf-100*ppc+off;
+ // ruler
+ ctx.fillStyle=P.ruler;ctx.strokeStyle=P.rulerL;ctx.lineWidth=2;rrect(cx-rw/2,top,rw,100*ppc,4);ctx.fill();ctx.stroke();
+ ctx.strokeStyle=P.rulerL;ctx.fillStyle=P.rulerL;ctx.lineWidth=1.3;ctx.font='700 '+Math.max(10,Math.round(ppc*4.6))+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+ for(let cm=0;cm<=100;cm+=1){const y=yf+off-cm*ppc;if(y<top||y>top+100*ppc)continue;const len=cm%10===0?rw*.5:cm%5===0?rw*.34:rw*.2;ctx.beginPath();ctx.moveTo(cx-rw/2,y);ctx.lineTo(cx-rw/2+len,y);ctx.stroke();if(cm%10===0&&cm>0&&ppc>1.2)ctx.fillText(String(cm),cx-rw/2+len+3,y)}
+ if(ppc>1.2)ctx.fillText('cm',cx-rw/2+6,top+100*ppc-8);
+ // fingers (draw over ruler bottom)
+ ctx.fillStyle=P.skin2;ctx.strokeStyle='#c98f66';ctx.lineWidth=2;
+ [-1,1].forEach(s=>{rrect(cx+s*(rw/2+2)-(s<0?16:0),yf-6,16,H-yf+40,8);ctx.fill();ctx.stroke()});
+ rrect(cx-rw/2-40,yf+30,rw+80,H,16);ctx.fill();ctx.stroke();
+ // marker line at fingers
+ ctx.strokeStyle=P.m1;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(cx-rw/2-34,yf);ctx.lineTo(cx-rw/2-4,yf);ctx.moveTo(cx+rw/2+4,yf);ctx.lineTo(cx+rw/2+34,yf);ctx.stroke();ctx.setLineDash([]);
+ // big words
+ const fs=Math.max(18,Math.min(34,H*.075)),ty=Math.max(24,H*.1);
+ let lines=[];
+ if(RS.phase==='idle')lines=[['Press Start',P.ink]];
+ else if(RS.phase==='wait')lines=[['Get ready...',P.ink]];
+ else if(RS.phase==='fall')lines=[['NOW!',P.ok]];
+ else if(RS.phase==='early')lines=[['Too early!',P.m1]];
+ else if(RS.phase==='miss')lines=[['Missed it',P.m1]];
+ else lines=[[Math.round(RS.ms)+' ms',P.ink]];
+ const side=cx-rw/2-48,rx=cx+rw/2+48;
+ ctx.font='900 '+Math.round(fs)+'px system-ui';
+ txt(lines[0][0],cx>W*.5?cx:cx,ty,fs,lines[0][1],'center',900);
+ if(RS.phase==='done'){const f=Math.max(11,H*.034);txt('Caught at '+RS.d.toFixed(1)+' cm',cx,ty+fs*.95,f,P.mut,'center')}
+ if(RS.phase==='fall'||RS.phase==='done'){/* nothing extra */}
+ // reading arrow
+}
+
+// ================= status
+function round(n){return Math.round(n)}
+function describe(){
+ let a='',b='',good=false,h1='',h2='',h3='';
+ if(mode==='arm'){const A=EV.A||armCalc(),th=Math.round(ang);
+  h1='Muscles only pull!';h2='Elbow '+th+'°';
+  const pairs='Muscles only pull, so they work in pairs.';
+  if(dirMove<0&&tNow-lastMove<1.2){a='The biceps pulls, so the arm bends.';b='The biceps gets short, fat and bright. The triceps relaxes and stretches long and thin. Tendons tie the muscles to the bones.'}
+  else if(dirMove>0&&tNow-lastMove<1.2){a='The triceps pulls, so the arm straightens.';b='A muscle cannot push. The triceps pulls the forearm the other way. The biceps relaxes and gets long and thin.'}
+  else if(th<=55){a='The biceps is short, fat and tight.';b='Elbow bent to '+th+'°. The triceps is long and thin and relaxed. '+pairs}
+  else if(th>=130){a='The triceps is short and tight now.';b='Elbow almost straight at '+th+'°. The biceps is long, thin and relaxed. '+pairs}
+  else{a='Both muscles are partly tight.';b='Elbow at '+th+'°. Drag the hand to bend or straighten. The biceps bends the arm and the triceps straightens it.'}
+  if(wt>0){const ratio=A.Fb/(wt*G);a='The '+wt+' kg weight makes the biceps work harder.';b='It pulls about '+round(A.Fb)+' N for a '+round(wt*G)+' N weight. The muscle is close to the elbow, so it pulls about '+round(ratio)+' times as hard.'}
+  if(leverOn){a='The arm is a lever (class 3).';b='The elbow is the fulcrum. The biceps pulls only 3 cm from the elbow. The weight is 28 cm away. A short effort arm means a big pull.'}
+  h3=''}
+ else if(mode==='joints'){const j=JINFO[jsel];a=j.n+': '+j.e;b=j.s;h1=j.n;h2=j.rom}
+ else if(mode==='reflex'&&rsub==='arc'){
+  const t=rt;h1='Time '+(Math.max(0,t)/1000).toFixed(3)+' s';h2=rt>=0?'Slow motion (40 times slower)':'';
+  if(t<0){a='A reflex is a fast, automatic response.';b='Press the button to touch the hot pan. Watch the message race along the nerves.'}
+  else if(t<REF.sens){a='The skin sensor sends a message.';b='A sensory nerve carries the "hot!" message toward the spinal cord.'}
+  else if(t<REF.cord){a='The spinal cord connects right away.';b='It passes the message to a motor nerve without waiting for the brain. A second message also heads up to the brain.'}
+  else if(t<REF.mot){a='A motor nerve carries the order to the muscle.';b='Motor nerves carry messages from the spinal cord out to muscles.'}
+  else if(t<REF.ouch){a='At 0.03 s the muscle pulls and the hand jumps away.';b='The brain is still getting the message. The reflex finished before you even knew it was hot.';good=true}
+  else{a='At about 0.1 s the brain says Ouch!';b='The reflex took about 0.03 s. Knowing took about 0.1 s. The reflex is faster because the message skips the brain.';good=true}}
+ else if(mode==='reflex'){h1=RS.phase==='done'?Math.round(RS.ms)+' ms':'Reaction time';
+  const n=RS.tries.length;
+  if(RS.phase==='idle'){a='Test your reaction time.';b='Press Start. When the ruler drops, press Catch as fast as you can. Typical people take 200 to 300 ms.'}
+  else if(RS.phase==='wait'){a='Get ready...';b='Watch the ruler. Do not tap until it falls.'}
+  else if(RS.phase==='fall'){a='Catch it now!';b='The ruler is falling faster and faster because of gravity.'}
+  else if(RS.phase==='early'){a='Too early!';b='Wait for the ruler to fall. Press Start to try again.'}
+  else if(RS.phase==='miss'){a='The ruler fell all the way.';b='That was slower than 450 ms. Press Start to try again.'}
+  else{const m=RS.ms;a='Your reaction time was '+Math.round(m)+' ms.';b=(m<200?'Super quick! ':m<=300?'That is a typical time. ':'A little slow, try again. ')+'Your eyes see it, your brain decides, and your hand muscle moves. The ruler fell '+RS.d.toFixed(1)+' cm.';good=m<=300}}
+ else{if(pbone){const i=BINFO[pbone];a=i.n+': '+['protect','support','move'].filter((x,k)=>i.j[k]).join(', ');b=i.s;h1=i.n;h2=['Protect','Support','Move'].filter((x,k)=>i.j[k]).join(' · ')}
+  else if(factI>=0&&tNow-factT<9){a=FACTS[factI].t;b=FACTS[factI].s;h1='Fun fact'}
+  else{a='Tap a bone to see its jobs.';b='Bones protect, support and help us move. Try the skull, spine, ribs, pelvis, femur or ankle.';h1='Bone facts'}}
+ const key=a+'|'+b;if(key!==lastStatus){lastStatus=key;$('st').textContent=a;$('sub').textContent=b}
+ $('st').className='status'+(good?' good':'');
+ $('h1').textContent=h1;$('h2').textContent=h2;$('h3').textContent=h3}
+
+// ================= controls
+function setMode(m){mode=m;lastStatus='';curl=false;$('curl').textContent='Curl it';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+ document.querySelectorAll('.ctl').forEach(c=>c.classList.toggle('on',c.dataset.for===m));
+ cv.setAttribute('aria-label',{arm:'Drawing of an arm with bones, biceps and triceps. Drag the hand or use the elbow slider.',joints:'Skeleton with four kinds of joints. Pick a joint type to watch it move.',reflex:'Diagram of a reflex arc from the hand to the spinal cord and brain, or a ruler drop game.',bones:'Skeleton. Tap a bone to learn its job.'}[m]);
+ if(m==='reflex')resetRuler(true);describe()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function setAng(v,fromUser){const n=clamp(v,20,150);if(n!==ang){dirMove=n>ang?1:-1;lastMove=tNow}ang=n;$('ang').value=String(Math.round(n));$('angT').textContent=Math.round(n)+'°'}
+$('ang').oninput=e=>{curl=false;$('curl').textContent='Curl it';setAng(+e.target.value)};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wt=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));lastMove=-9;lastStatus='';describe()});
+$('curl').onclick=()=>{curl=!curl;$('curl').textContent=curl?'Stop':'Curl it'};
+$('lever').onclick=e=>{leverOn=!leverOn;e.currentTarget.setAttribute('aria-pressed',String(leverOn));lastStatus='';describe()};
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pickJ(b.dataset.j));
+function pickJ(j){jsel=j;document.querySelectorAll('[data-j]').forEach(o=>o.setAttribute('aria-pressed',String(o.dataset.j===j)));lastStatus='';describe()}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>pickB(b.dataset.p));
+function pickB(p){pbone=p;factI=factI;document.querySelectorAll('[data-p]').forEach(o=>o.setAttribute('aria-pressed',String(o.dataset.p===p)));lastStatus='';describe()}
+$('fact').onclick=()=>{factI=(factI+1)%FACTS.length;factT=tNow;pbone=null;document.querySelectorAll('[data-p]').forEach(o=>o.setAttribute('aria-pressed','false'));lastStatus='';describe()};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rsub=b.dataset.r;document.querySelectorAll('[data-r]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('rArc').style.display=rsub==='arc'?'block':'none';$('rRul').style.display=rsub==='ruler'?'block':'none';resetRuler(true);lastStatus='';describe()});
+$('touch').onclick=()=>{rt=0;rtouch=true;lastStatus='';describe()};
+function resetRuler(hard){RS.phase='idle';if(hard){rt=-1;rtouch=false}updCatch()}
+function updCatch(){const b=$('catch');b.textContent={idle:'Start',wait:'Wait...',fall:'CATCH!',early:'Try again',miss:'Try again',done:'Go again'}[RS.phase]}
+function rulerPress(){
+ const ph=RS.phase,now=performance.now();
+ if(ph==='idle'||ph==='done'||ph==='early'||ph==='miss'){RS.phase='wait';RS.rel=now+1200+Math.random()*2300;RS.d=0}
+ else if(ph==='wait'){RS.phase='early'}
+ else if(ph==='fall'){const t=(now-RS.rel)/1000;RS.ms=t*1000;RS.d=.5*G*t*t*100;
+  if(RS.d>100){RS.phase='miss'}else{RS.phase='done';RS.tries.push(RS.ms);if(RS.tries.length>10)RS.tries.shift();showTries()}}
+ updCatch();lastStatus='';describe()}
+function showTries(){const n=RS.tries.length;if(!n){$('tries').textContent='No tries yet.';return}const avg=RS.tries.reduce((a,b)=>a+b,0)/n;$('tries').textContent='Tries: '+RS.tries.map(x=>Math.round(x)).join(', ')+' ms. Average: '+Math.round(avg)+' ms.'}
+$('catch').addEventListener('pointerdown',e=>{e.preventDefault();rulerPress();$('catch').dataset.pd='1'});
+$('catch').addEventListener('click',e=>{if($('catch').dataset.pd==='1'){$('catch').dataset.pd='';return}rulerPress()});
+$('clr').onclick=()=>{RS.tries=[];showTries()};
+// stage pointer
+function toNat(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function dragTo(x,y){const E=EV.E;const phi=Math.atan2(x-E[0],y-E[1])/D2R;setAng(180-clamp(phi,30,160));curl=false;$('curl').textContent='Curl it'}
+cv.addEventListener('pointerdown',e=>{const [x,y]=toNat(e);
+ if(mode==='arm'){drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}dragTo(x,y)}
+ else if(mode==='joints'){let best=null,bd=1e9;const r=Math.max(22,skelBox().u*16);JP.forEach(j=>{const d=Math.hypot(j.x-x,j.y-y);if(d<r&&d<bd){bd=d;best=j}});if(best)pickJ(best.t)}
+ else if(mode==='bones'){const b=skelBox(),nx=(x-b.ox)/b.u,ny=(y-b.oy)/b.u;let p=null;
+  if(Math.abs(Math.abs(nx)-27)<12&&Math.abs(ny-38)<12)p='ear';
+  else if(nx*nx/1100+(ny-34)*(ny-34)/1300<=1&&ny<66)p='skull';
+  else if(Math.abs(nx)<10&&ny>60&&ny<204)p='spine';
+  else if(Math.abs(nx)<48&&ny>=96&&ny<184)p='ribs';
+  else if(Math.abs(nx)<54&&ny>=184&&ny<246)p='pelvis';
+  else if(Math.abs(nx)<44&&ny>=246&&ny<335)p='femur';
+  else if(Math.abs(nx)<46&&ny>=385&&ny<450)p='ankle';
+  if(p)pickB(p);else{lastStatus='';$('st').textContent='Try a bone with a name.';$('sub').textContent='Tap the skull, spine, ribs, pelvis, femur or ankle.';lastStatus='x'}}
+ else if(mode==='reflex'){if(rsub==='ruler')rulerPress();else if(rt<0||rt>=REF.end){rt=0;rtouch=true;lastStatus='';describe()}}});
+cv.addEventListener('pointermove',e=>{if(drag){const [x,y]=toNat(e);dragTo(x,y)}});
+const up=()=>{drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+// ================= loop
+let lt=performance.now(),fr=0,t0=lt;
+function render(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);P=pal();ctx.fillStyle=P.bg;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.setLineDash([]);
+ if(mode==='arm')drawArm();else if(mode==='joints')drawJoints();else if(mode==='bones')drawBones();else if(rsub==='arc')drawReflex();else drawRuler()}
+function loop(now){requestAnimationFrame(loop);if(document.hidden){lt=now;return}
+ const dt=Math.min(.05,(now-lt)/1000);lt=now;tNow=(now-t0)/1000;
+ if(curl&&!reduce){const v=95+55*Math.cos(tNow*1.9);const n=clamp(v,35,150);const old=ang;ang=n;dirMove=n>old?1:-1;lastMove=tNow;$('ang').value=String(Math.round(n));$('angT').textContent=Math.round(n)+'°'}
+ if(rtouch&&rt>=0){rt+=dt*1000/REF.speed;if(rt>=REF.end){rt=REF.end;rtouch=false}}
+ if(RS.phase==='wait'&&performance.now()>=RS.rel){RS.phase='fall';updCatch();lastStatus='';describe()}
+ if(RS.phase==='fall'){const t=(performance.now()-RS.rel)/1000;if(.5*G*t*t*100>100){RS.phase='miss';RS.d=100;updCatch();lastStatus='';describe()}}
+ render();if(++fr%5===0||fr<3)describe()}
+document.addEventListener('visibilitychange',()=>{lt=performance.now()});
+window.__bm={set:o=>{if(o.mode)setMode(o.mode);if(o.ang!=null)setAng(o.ang);if(o.wt!=null){wt=o.wt}if(o.j)pickJ(o.j);if(o.p)pickB(o.p);if(o.lever!=null)leverOn=o.lever;if(o.rsub){rsub=o.rsub;$('rArc').style.display=rsub==='arc'?'block':'none';$('rRul').style.display=rsub==='ruler'?'block':'none'}if(o.rt!=null){rt=o.rt;rtouch=false}},arm:()=>{const A=armCalc();return{cb:A.cb,ct:A.ct,Fb:A.Fb,rb:A.rb,L:A.L,bt:A.bt,tt:A.tt,BMAX,BMIN,TMAX,TMIN}},RS,press:rulerPress,REF};
+size();resetRuler(true);describe();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

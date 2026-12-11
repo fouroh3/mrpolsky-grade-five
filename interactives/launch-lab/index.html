@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atlatl and Bow Launch Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(11,26,46,.72);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.legend{position:absolute;right:10px;top:42px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#0b1a2e;background:rgba(255,255,255,.8);padding:3px 8px;border-radius:8px;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row,.lbl{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:600;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button,.row2 button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 4px;line-height:1.15}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true]{color:#061428}
+.row2{display:flex;gap:6px;margin-top:2px}.row2 button{flex:1}
+.row2 #go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+html.dark .row2 #go{color:#061428}
+.status{font-weight:700;font-size:15px;margin:0;color:var(--ink)}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}input[type=range]{margin:0 0 2px}.seg{margin:3px 0 5px}.status{font-size:14px}p{font-size:13px;margin-top:2px}.hud span{font-size:12px;padding:2px 6px}.legend{top:36px;right:8px;font-size:11px;gap:7px;padding:2px 6px}.hud{left:8px;top:8px;gap:4px}}
+@media (max-width:620px){.ctl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px}.ctl .lbl{font-size:13px}.ctl .seg{margin:3px 0}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+<style id="g5-theme">
+/* topic theme: flight */
+:root{--bg:#d6e9f6;--panel:#fbfdff;--ink:#14293d;--muted:#4a6379;--line:#a7c4da;--accent:#e4572e;--accent-soft:#fde3d9;--chip:#e9f2f9}
+html.dark{--bg:#0b1623;--panel:#13243a;--ink:#e8f0f9;--muted:#a5b9ce;--line:#27425f;--accent:#ff8a63;--accent-soft:#3b2318;--chip:#1a2d45}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(228,87,46,.07) 0 10px,transparent 10px 20px)}
+.card,.side>.card,.panel{border-radius:8px;border-top:6px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"LAUNCH LOG";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#e4572e;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="A prairie field with a launcher on the left. Flights fly to the right over a ground ruler in metres."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hD">Distance: 0 m</span><span id="hH">Max height: 0 m</span><span id="hT">Time: 0.0 s</span></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#f97316"></i>Thrust</span><span><i style="background:#8b5cf6"></i>Drag</span><span><i style="background:#dc2626"></i>Weight</span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">Pick a launcher and an angle, then press Launch.</p><p id="sub">Which angle sends it the farthest?</p></div>
+    <div class="card">
+      <div class="lbl hide-sm" id="lL">Launcher</div>
+      <div class="seg" role="group" aria-labelledby="lL" id="lau"><button type="button" data-k="hand" aria-pressed="false">Hand throw</button><button type="button" data-k="atlatl" aria-pressed="true">Atlatl</button><button type="button" data-k="bow" aria-pressed="false">Bow</button></div>
+      <label class="row" for="ang">Launch angle <small id="angT">30°</small></label>
+      <input id="ang" type="range" min="5" max="60" value="30">
+      <div class="ctl"><div class="lbl" id="lF">Feathers on the back</div>
+      <div class="seg two" role="group" aria-labelledby="lF" id="fea"><button type="button" data-f="1" aria-pressed="true">On</button><button type="button" data-f="0" aria-pressed="false">Off</button></div></div>
+      <div class="row2"><button type="button" id="go">Launch</button><button type="button" id="clr">Clear</button></div>
+    </div>
+    <div class="card hide-sm"><p style="margin:0">People on the plains hunted with atlatls for thousands of years before the bow and arrow arrived.</p><p id="spd">Launch speeds are approximate: hand about 18 m/s, atlatl about 30 m/s, bow about 45 m/s.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+/* MODEL (real physics, SI units)
+   2D point projectile, launched at speed v0 and angle theta from a release height of 1.6 m.
+   Forces: weight W = m g (g = 9.81 m/s^2, straight down)
+           drag   D = 1/2 rho Cd A v^2 (rho = 1.2 kg/m^3, A = frontal area of the shaft), opposite the velocity.
+   a = (W + D) / m, integrated with small fixed steps (1/400 s).
+   Feathers on: fins keep the shaft pointed along its velocity, so it meets the air tip first (low Cd).
+   Feathers off: the shaft tumbles end over end, so drag is about 3 times larger (Cd x3, wobbling with the spin),
+   and each throw scatters a little (launch angle +-3 deg, speed +-4%).
+   Projectiles (approximate): hand-thrown spear 0.10 kg, 2.2 cm thick, 18 m/s;
+   atlatl dart 0.08 kg, 1.2 cm thick, 30 m/s; arrow 0.03 kg, 0.8 cm thick, 45 m/s. Cd about 1.6 to 2 (long thin shaft, frontal area).
+   Thrust shown at launch = average push m v0 / push time (hand 0.15 s, atlatl 0.12 s, bow string 0.02 s).
+   With drag and a raised release point, the best angle comes out near 40 to 45 degrees. */
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+const G=9.81,RHO=1.2,Y0=1.6,DT=1/400;
+const L={
+ hand:{name:'Hand throw',short:'Hand',thing:'spear',v:18,m:.10,d:.022,Cd:1.6,push:.15,col:['#0e7490','#22d3ee'],
+  why:'Your arm swings and lets go. The spear leaves at about 18 m/s.'},
+ atlatl:{name:'Atlatl',short:'Atlatl',thing:'dart',v:30,m:.08,d:.012,Cd:2.0,push:.12,col:['#1d4ed8','#60a5fa'],
+  why:'The atlatl works like a longer arm. Your hand moves the same, but the end of the atlatl moves much faster, so the dart leaves faster.'},
+ bow:{name:'Bow',short:'Bow',thing:'arrow',v:45,m:.03,d:.008,Cd:2.0,push:.02,col:['#15803d','#4ade80'],
+  why:'The bent bow stores energy. The string springs back and pushes the light arrow very fast, about 45 m/s.'}};
+let kind='atlatl',ang=30,fl=true;
+let trails=[];   // finished flights
+let cur=null;    // current flight {k,fl,ang,pts:[{t,x,y,vx,vy,cm}],T,R,H,t, phase}
+let tNow=0,phase='ready',launchT=0;const LAUNCH=.45;
+
+function simulate(k,a0,feath){const p=L[k];let a=a0,v=p.v,seed=Math.random()*6.28;
+ if(!feath){a+=(Math.random()*2-1)*3;v*=1+(Math.random()*2-1)*.04}
+ const A=Math.PI*p.d*p.d/4,base=.5*RHO*p.Cd*A;
+ let x=0,y=Y0,vx=v*Math.cos(a*Math.PI/180),vy=v*Math.sin(a*Math.PI/180),t=0,H=Y0;const pts=[{t:0,x,y,vx,vy,cm:feath?1:3}];
+ for(let i=0;i<60000;i++){ // bounded
+  const cm=feath?1:3*(1+.35*Math.sin(t*25+seed)); // tumbling: drag changes as it spins
+  const sp=Math.hypot(vx,vy),c=base*cm;
+  vx+=(-c*sp*vx/p.m)*DT;vy+=(-G-c*sp*vy/p.m)*DT;
+  const nx=x+vx*DT,ny=y+vy*DT;t+=DT;
+  if(ny<=0){const f=y/(y-ny);x=x+(nx-x)*f;t=t-DT+DT*f;y=0;pts.push({t,x,y,vx,vy,cm});break}
+  x=nx;y=ny;H=Math.max(H,y);if(i%4===0)pts.push({t,x,y,vx,vy,cm})}
+ return{k,fl:feath,ang:a0,pts,T:t,R:x,H,t:0,spin:0}}
+function stateAt(f,t){const P=f.pts;let lo=0,hi=P.length-1;if(t>=P[hi].t)return P[hi];
+ for(let i=0;i<40&&hi-lo>1;i++){const mid=(lo+hi)>>1;if(P[mid].t<=t)lo=mid;else hi=mid}
+ const a=P[lo],b=P[hi],u=(t-a.t)/((b.t-a.t)||1);return{t,x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,vx:a.vx+(b.vx-a.vx)*u,vy:a.vy+(b.vy-a.vy)*u,cm:a.cm}}
+
+// ---------- drawing ----------
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,dpr=1;
+function size(){const r=cv.getBoundingClientRect();dpr=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',size);
+let S=8,Starget=8;const X0=()=>Math.max(44,Math.min(70,Wd*.1)),RUL=30;
+const gY=()=>Ht-RUL;
+function targetScale(){let R=30,H=6;trails.forEach(f=>{R=Math.max(R,f.R);H=Math.max(H,f.H)});if(cur){R=Math.max(R,cur.R);H=Math.max(H,cur.H)}
+ const wa=Wd-X0()-26,ha=gY()-70;return Math.min(wa/(R*1.08),ha/(H*1.15))}
+const sc=()=>Math.min(1.15,Math.max(.72,Math.min(Wd,Ht*1.6)/560)); // size of drawn objects
+// The person is drawn bigger than life, so each path starts at the drawn hand. That small offset shrinks to zero
+// in a straight line by the landing point, so distances on the ruler stay exact.
+function armTip(k,a,swing){const armA=k==='bow'?a:-2.2+(a+2.2)*swing,aL=k==='bow'?22:20,hx=Math.cos(armA)*aL,hy=-47-Math.sin(armA)*aL;
+ if(k==='atlatl')return[hx+Math.cos(armA)*20,hy-Math.sin(armA)*20,armA];if(k==='bow')return[hx+Math.cos(a)*6,hy-Math.sin(a)*6,armA];return[hx,hy,armA]}
+function toScr(x,y,f){const s=sc(),tp=armTip(f.k,f.ang*Math.PI/180,1),u=Math.max(0,1-x/f.R);return[X0()+x*S+(tp[0]-14)*s*u,gY()-y*S-(-tp[1]*s-Y0*S)*u]}
+function arrow(x,y,dx,dy,col){const len=Math.hypot(dx,dy);if(len<3)return;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;ctx.lineCap='round';const ux=dx/len,uy=dy/len,hd=Math.min(12,len*.6);
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*hd*.7,y+dy-uy*hd*.7);ctx.stroke();ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-ux*hd-uy*hd*.55,y+dy-uy*hd+ux*hd*.55);ctx.lineTo(x+dx-ux*hd+uy*hd*.55,y+dy-uy*hd-ux*hd*.55);ctx.fill()}
+function niceStep(m){const raw=70/S;const c=[1,2,5,10,20,25,50,100];for(const s of c)if(s>=raw)return s;return 100}
+function drawScene(dark){
+ const g=gY();
+ const sky=ctx.createLinearGradient(0,0,0,g);sky.addColorStop(0,dark?'#0c1f3d':'#8fcaf2');sky.addColorStop(1,dark?'#2a3f5f':'#f3e9cf');ctx.fillStyle=sky;ctx.fillRect(0,0,Wd,g);
+ // sun or moon
+ ctx.fillStyle=dark?'rgba(226,232,240,.85)':'rgba(255,236,170,.95)';ctx.beginPath();ctx.arc(Wd*.72,Math.max(84,g*.3),Math.min(26,Wd*.04),0,7);ctx.fill();
+ // distant hills (two layers)
+ const hill=(base,amp,f,ph,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,g);for(let i=0;i<=60;i++){const x=i/60*Wd;ctx.lineTo(x,g-base-amp*(Math.sin(x*f+ph)*.6+Math.sin(x*f*2.3+ph*1.7)*.4))}ctx.lineTo(Wd,g);ctx.fill()};
+ hill(g*.2,g*.06,.006,1,dark?'#24364f':'#a9bfcf');hill(g*.1,g*.04,.011,3,dark?'#2b4436':'#b8c98f');
+ // prairie grass
+ ctx.fillStyle=dark?'#2f4a2c':'#c9b45f';ctx.fillRect(0,g-8,Wd,8);
+ ctx.strokeStyle=dark?'#3f6139':'#a8923c';ctx.lineWidth=1.3;ctx.beginPath();for(let i=0;i<Math.min(260,Wd/5);i++){const x=(i*37.7)%Wd,h=5+(i*13%9);ctx.moveTo(x,g);ctx.lineTo(x+((i%3)-1)*2,g-h)}ctx.stroke();
+ // ruler band
+ ctx.fillStyle=dark?'#3b2f22':'#8a6a3e';ctx.fillRect(0,g,Wd,RUL);
+ const st=niceStep(),x0=X0();ctx.fillStyle='#fff7e6';ctx.strokeStyle='#fff7e6';ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.lineWidth=1;
+ for(let i=0;i<=200;i++){const m=i*st/ (st>=10?2:1);const x=x0+m*S;if(x>Wd+5)break;const major=Math.abs(m/st-Math.round(m/st))<1e-6;ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g+(major?9:5));ctx.stroke();const tx=m+(i===0?'':' m');if(major&&x+ctx.measureText(tx).width/2<Wd-3)ctx.fillText(tx,x,g+21)}}
+function person(dark,swing,k,deg){ // simple silhouette. swing: 0 = wound up, 1 = released
+ const s=sc(),x=X0()-14*s,g=gY(),col=dark?'#cbd5e1':'#2b3443';ctx.save();ctx.translate(x,g);ctx.scale(s,s);ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineCap='round';
+ ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(-2,-26);ctx.lineTo(5,0);ctx.stroke(); // legs
+ ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-2,-26);ctx.lineTo(0,-50);ctx.stroke(); // body
+ ctx.beginPath();ctx.arc(1,-60,7,0,7);ctx.fill(); // head
+ const a=deg*Math.PI/180,armA=armTip(k,a,swing)[2]; // arm swings from behind the head to the launch angle
+ const sh=[0,-47],aL=k==='bow'?22:20,hx=sh[0]+Math.cos(armA)*aL,hy=sh[1]-Math.sin(armA)*aL;
+ ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(sh[0],sh[1]);ctx.lineTo(hx,hy);ctx.stroke();
+ let tip=[hx,hy];
+ if(k==='atlatl'){ctx.strokeStyle=dark?'#e2b77a':'#7c4a1e';ctx.lineWidth=4;const ex=hx+Math.cos(armA)*20,ey=hy-Math.sin(armA)*20;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(ex,ey);ctx.stroke();tip=[ex,ey]}
+ if(k==='bow'){const pull=swing<1?10*(1-swing):0;ctx.strokeStyle=dark?'#e2b77a':'#7c4a1e';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(hx-Math.cos(a)*12,hy+Math.sin(a)*12,18,-a-1.15,-a+1.15);ctx.stroke();
+  const ux=Math.cos(a),uy=-Math.sin(a),cx=hx-ux*12,cy=hy-uy*12,e1=[cx+18*Math.cos(-a-1.15),cy+18*Math.sin(-a-1.15)],e2=[cx+18*Math.cos(-a+1.15),cy+18*Math.sin(-a+1.15)],nk=[hx-ux*(4+pull),hy-uy*(4+pull)];
+  ctx.strokeStyle=dark?'#f8fafc':'#111827';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(e1[0],e1[1]);ctx.lineTo(nk[0],nk[1]);ctx.lineTo(e2[0],e2[1]);ctx.stroke();tip=[hx+ux*6,hy+uy*6]}
+ ctx.restore();return[x+tip[0]*s,g+tip[1]*s]}
+function projectile(x,y,rot,k,feath,alpha){const s=sc(),len=(k==='bow'?30:k==='atlatl'?38:34)*s;ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rot);
+ ctx.strokeStyle='#8b5a2b';ctx.lineWidth=k==='hand'?3.2:2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-len*.5,0);ctx.lineTo(len*.5,0);ctx.stroke();
+ ctx.fillStyle='#6b7280';ctx.beginPath();ctx.moveTo(len*.5+6*s,0);ctx.lineTo(len*.5-2,-3*s);ctx.lineTo(len*.5-2,3*s);ctx.fill(); // stone point
+ if(feath){ctx.fillStyle='#e7e2d6';ctx.strokeStyle='#57534e';ctx.lineWidth=.8;[-1,1].forEach(sg=>{ctx.beginPath();ctx.moveTo(-len*.5+1,0);ctx.lineTo(-len*.5-3*s,sg*5*s);ctx.lineTo(-len*.5+9*s,sg*1.5);ctx.lineTo(-len*.5+10*s,0);ctx.fill();ctx.stroke()})}
+ ctx.restore()}
+function path(f,upto,col,alpha,dash){const P=f.pts;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.setLineDash(dash?[6,5]:[]);ctx.beginPath();
+ for(let i=0;i<P.length&&P[i].t<=upto;i++){const[sx,sy]=toScr(P[i].x,P[i].y,f);i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy)}
+ if(upto<f.T){const q=stateAt(f,upto),[sx,sy]=toScr(q.x,q.y,f);ctx.lineTo(sx,sy)}ctx.stroke();ctx.restore()}
+function label(txt,x,y,col,dark,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.font='700 12px system-ui';const w=ctx.measureText(txt).width+10;x=Math.min(Wd-w/2-3,Math.max(w/2+3,x));
+ ctx.fillStyle=dark?'rgba(11,18,32,.85)':'rgba(255,255,255,.9)';ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-9,w,18,6):ctx.rect(x-w/2,y-9,w,18);ctx.fill();ctx.stroke();
+ ctx.fillStyle=dark?'#f1f5f9':'#0f1f33';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+.5);ctx.restore()}
+function draw(){const dark=document.documentElement.classList.contains('dark');S+=(Starget-S)*.12;
+ drawScene(dark);const g=gY();
+ // old flights: faded paths + landing labels (stacked so they do not overlap)
+ const placed=[];const all=cur&&phase==='landed'?trails.concat([cur]):trails;
+ all.forEach((f,i)=>{const isCur=f===cur,col=L[f.k].col[dark?1:0],al=isCur?1:.42;if(!isCur)path(f,f.T,col,al,!f.fl);
+  const[lx]=toScr(f.R,0,f);let ly=g-20;for(let j=0;j<placed.length&&j<30;j++){const p=placed[j];if(Math.abs(p[0]-lx)<(Wd<480?70:120)&&Math.abs(p[1]-ly)<17){ly=p[1]-19;j=-1}}placed.push([lx,ly]);
+  ctx.fillStyle=col;ctx.globalAlpha=al;ctx.beginPath();ctx.arc(lx,g-1,3.5,0,7);ctx.fill();ctx.globalAlpha=1;
+  label(Wd<480?`${L[f.k].short} ${f.ang}°: ${Math.round(f.R)}`:`${L[f.k].short} ${f.ang}°${f.fl?'':', no feathers'}: ${Math.round(f.R)} m`,lx,ly,col,dark,isCur?1:.75)});
+ // launcher and current flight
+ let swing=1;if(phase==='launch')swing=Math.min(1,(tNow-launchT)/LAUNCH);if(phase==='ready')swing=kind==='bow'?0:.02;
+ const tip=person(dark,phase==='flying'||phase==='landed'?1:swing,cur&&phase!=='ready'?cur.k:kind,cur&&phase!=='ready'?cur.ang:ang);
+ if(phase==='ready'||phase==='launch'){const k=cur&&phase==='launch'?cur.k:kind,p=L[k],a=(phase==='launch'?cur.ang:ang)*Math.PI/180,ra=-a; // the dart is held aimed along the launch direction while the arm swings
+  const s=sc(),len=(k==='bow'?30:k==='atlatl'?38:34)*s,ux=Math.cos(-ra),uy=Math.sin(-ra),px=tip[0],py=tip[1];
+  projectile(px,py,ra,k,phase==='launch'?cur.fl:fl,1);
+  if(phase==='launch'){const F=p.m*p.v/p.push,W=p.m*G,ratio=F/W,lenA=Math.min(150*s,F*2.2*s); // thrust arrows share one scale (2.2 px per newton) so launchers compare
+   const nx=-uy*10*s,ny=-ux*10*s;arrow(px-ux*len*.5+nx,py+uy*len*.5+ny,ux*lenA,-uy*lenA,'#f97316');ctx.fillStyle=dark?'#fdba74':'#9a3412';ctx.font='700 12px system-ui';ctx.textAlign='left';
+   ctx.fillText(`Thrust: about ${Math.round(ratio/5)*5||Math.round(ratio)}× its weight`,Math.min(Wd-180,px+12),Math.max(80,py-24*s))}}
+ if(cur&&(phase==='flying'||phase==='landed')){const col=L[cur.k].col[dark?1:0];const t=phase==='landed'?cur.T:cur.t;path(cur,t,col,1,!cur.fl);
+  const q=stateAt(cur,t),[sx,sy]=toScr(q.x,q.y,cur),dir=Math.atan2(-q.vy,q.vx);let rot=dir;if(!cur.fl)rot=dir+cur.spin;
+  if(phase==='landed'){rot=cur.fl?Math.atan2(-q.vy,q.vx):.35+cur.spin*0}
+  projectile(sx,phase==='landed'&&cur.fl?sy-4:sy-2,rot,cur.k,cur.fl,1);
+  if(phase==='flying'){const p=L[cur.k],s=sc(),K=46*s,W=p.m*G,sp=Math.hypot(q.vx,q.vy),D=.5*RHO*p.Cd*q.cm*Math.PI*p.d*p.d/4*sp*sp,r=D/W*K;
+   arrow(sx,sy,0,K,'#dc2626');const hl=(cur.k==='bow'?15:cur.k==='atlatl'?19:17)*s,ux=q.vx/sp,uy=-q.vy/sp;arrow(sx-ux*hl,sy-uy*hl,-ux*r,-uy*r,'#8b5cf6')}}}
+
+// ---------- UI text ----------
+let best=0,lastMsg='';
+function ui(){const st=$('st'),sb=$('sub');let a,b,cls='status';
+ if(phase==='ready'){a='Pick a launcher and an angle, then press Launch.';b=L[kind].why+(fl?'':' No feathers: it will tumble.')}
+ else if(phase==='launch'){const p=L[cur.k];a=`Launch! Thrust pushes the ${p.thing} forward.`;b=p.why}
+ else if(phase==='flying'){const q=stateAt(cur,cur.t),p=L[cur.k];
+  a=q.vy>0?'Rising: weight pulls it down and drag slows it, so it climbs slower and slower.':'Falling: weight pulls it back down to the ground.';
+  b=cur.fl?`Feathers keep the ${p.thing} pointing forward, so it cuts through the air with less drag.`:`No feathers, so it tumbles. It hits the air sideways, so drag is about 3 times bigger.`}
+ else{const f=cur,p=L[f.k];a=`Landed ${Math.round(f.R)} m away after ${f.T.toFixed(1)} s.`;
+  const others=trails.filter(t=>t!==f);
+  if(f.R>=best-1e-9&&others.length)cls='status good',a+=' Your farthest flight yet!';
+  if(f.ang<30)b='Low angle: it hits the ground before it can go far. Try aiming a bit higher.';
+  else if(f.ang>50)b='High angle: it spends its speed going up, not forward. Try aiming a bit lower.';
+  else if(f.ang>=36&&f.ang<=46)b='This angle is close to the best one for distance. Try a few nearby angles to check.';
+  else b='Try a few more angles. Which one goes the farthest?';
+  if(!f.fl)b='No feathers: it tumbled, so drag was much bigger and it fell short. '+b.split('. ')[0]+'.'}
+ st.className=cls;if(st.textContent!==a)st.textContent=a;if(sb.textContent!==b)sb.textContent=b;
+ const f=cur&&phase!=='ready'&&phase!=='launch'?cur:null,q=f?stateAt(f,phase==='landed'?f.T:f.t):null;
+ let mh=0;if(f){const tt=phase==='landed'?f.T:f.t;for(let i=0;i<f.pts.length&&f.pts[i].t<=tt;i++)mh=Math.max(mh,f.pts[i].y)}
+ $('hD').textContent='Distance: '+(q?Math.round(q.x):0)+' m';$('hH').textContent=(Wd<440?'Height: ':'Max height: ')+(f?(mh<10?mh.toFixed(1):Math.round(mh)):0)+' m';$('hT').textContent='Time: '+(f?(phase==='landed'?f.T:f.t).toFixed(1):'0.0')+' s'}
+
+function launch(){if(cur&&phase!=='ready'){if(!trails.includes(cur))trails.push(cur)}
+ if(trails.length>8)trails.shift();
+ cur=simulate(kind,ang,fl);phase='launch';launchT=tNow;Starget=targetScale();ui()}
+function land(){phase='landed';if(!trails.includes(cur))trails.push(cur);best=Math.max(best,cur.R);ui();
+ $('c').setAttribute('aria-label',`Landed ${Math.round(cur.R)} metres away. Highest point ${cur.H.toFixed(1)} metres.`)}
+$('go').onclick=launch;
+$('clr').onclick=()=>{trails=[];cur=null;phase='ready';best=0;Starget=targetScale();ui()};
+$('ang').oninput=e=>{ang=+e.target.value;$('angT').textContent=ang+'°';if(phase==='landed')phase='ready';ui()};
+document.querySelectorAll('#lau button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#lau button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));if(phase==='landed')phase='ready';ui()});
+document.querySelectorAll('#fea button').forEach(b=>b.onclick=()=>{fl=b.dataset.f==='1';document.querySelectorAll('#fea button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));if(phase==='landed')phase='ready';
+ if(phase==='ready'){$('st').textContent=fl?'Feathers keep the arrow pointing forward, so it cuts through the air with less drag.':'Without feathers it tumbles, so it hits the air sideways and drag is about 3 times bigger.';$('sub').textContent='Launch to see the difference.';return}ui()});
+
+let last=performance.now(),fr=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!document.hidden){tNow+=dt;
+  if(phase==='launch'&&tNow-launchT>=LAUNCH){phase='flying';cur.t=0}
+  else if(phase==='flying'){cur.t+=dt;if(!cur.fl)cur.spin+=dt*14;if(cur.t>=cur.T){cur.t=cur.T;land()}}
+  draw();if(++fr%6===0&&phase!=='ready')ui()}
+ requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+// test hook: run a whole flight instantly
+window.__lab={sim:(k,a,f)=>{const r=simulate(k,a,f);return{R:r.R,H:r.H,T:r.T}},set:(k,a,f)=>{document.querySelector(`#lau [data-k=${k}]`).click();document.querySelector(`#fea [data-f="${f?1:0}"]`).click();const r=$('ang');r.value=a;r.dispatchEvent(new Event('input'))},launch,finish:()=>{if(cur){phase='flying';cur.t=cur.T;land()}},state:()=>({phase,R:cur&&cur.R,H:cur&&cur.H,T:cur&&cur.T,trails:trails.length})};
+size();Starget=S=targetScale();ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

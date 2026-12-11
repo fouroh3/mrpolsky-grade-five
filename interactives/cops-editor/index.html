@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>COPS Editor</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#6d28d9;--accent-soft:#ede9fe;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;
+ --C:#0369a1;--O:#b45309;--P:#be185d;--S:#15803d;--paper:#fffdf5;--rule:#e5e7eb}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#a78bfa;--accent-soft:#2a1f4d;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--bad:#f87171;--bad-soft:#3a1717;
+ --C:#38bdf8;--O:#fbbf24;--P:#f472b6;--S:#4ade80;--paper:#17263d;--rule:#22344f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 auto 0 0}
+.btn{min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 10px;font-size:13px;font-weight:650}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#1a1033}
+.cops{display:flex;gap:6px;flex-wrap:wrap}
+.cop{flex:1 1 0;min-width:68px;border:1px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--card);display:flex;align-items:center;gap:6px;font-size:12px}
+.cop b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff;font-size:13px;flex:none}
+.dark .cop b{color:#0b1a2e}
+.cop span{color:var(--muted)}.cop strong{margin-left:auto;font-size:13px}
+.c-C b{background:var(--C)}.c-O b{background:var(--O)}.c-P b{background:var(--P)}.c-S b{background:var(--S)}
+.paper{border:1px solid var(--line);border-radius:14px;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);padding:8px 12px;overflow:auto;min-height:0}
+.para{margin:0 0 10px;line-height:30px;font-size:16px}
+.para:before{content:"";display:inline-block;width:22px}
+.w{border:0;background:none;padding:2px 1px;margin:0;border-radius:5px;font-size:16px;line-height:1.2;min-height:30px}
+.w:hover{background:var(--accent-soft)}
+.w[aria-pressed="true"]{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.w.fixed{font-weight:750;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.w.fixed.C{text-decoration-color:var(--C)}.w.fixed.O{text-decoration-color:var(--O)}.w.fixed.P{text-decoration-color:var(--P)}.w.fixed.S{text-decoration-color:var(--S)}
+.w.hint{background:var(--accent-soft)}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:8px 10px;min-height:92px;display:flex;flex-direction:column;gap:6px}
+.panel p{margin:0;font-size:13.5px}
+.panel.ok{background:var(--ok-soft);border-color:var(--ok)}.panel.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{min-height:38px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:6px 10px;font-size:14px;font-weight:650}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){.cop span{display:none}.cop{min-width:0;padding:4px 6px}.para,.w{font-size:15px}.panel{min-height:104px}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f4f0f9;--card:#ffffff;--ink:#1d1535;--muted:#5b5575;--line:#ddd3ee;--soft:#f1ecfa;--accent:#7c3aed;--paper:#ffffff;--band:linear-gradient(100deg,#0f0a1e,#2b1b4f);--band2:#f59e0b;--thfont:Manrope,system-ui,sans-serif;--thhead:Manrope,system-ui,sans-serif}
+html.dark,.dark{--page:#0d0a18;--card:#17122b;--ink:#f3effc;--muted:#bdb5d6;--line:#352b5c;--soft:#120e22;--accent:#c4b5fd;--paper:#17122b}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22240%22 viewBox=%220 0 420 240%22%3E%3Crect x=%2210%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%2210%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%2244%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%2244%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%2278%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%2278%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22112%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22112%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22146%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22146%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22180%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22180%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22214%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22214%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22248%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22248%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22282%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22282%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22316%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22316%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22350%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22350%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3Crect x=%22384%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.3)%22/%3E%3Crect x=%22384%22 y=%22224%22 width=%2218%22 height=%2212%22 rx=%223%22 fill=%22rgba(124,58,237,.5)%22/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:420px 240px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%2224%22 y=%2214%22 width=%2264%22 height=%2244%22 rx=%224%22/%3E%3Cpath d=%22M24 26 h64 M40 14 l-8 12 M56 14 l-8 12 M72 14 l-8 12%22/%3E%3Cpath d=%22M130 22 l44 14 l-44 14z%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.top{border-top:6px dashed rgba(255,255,255,.28)!important}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><h1>COPS Editor</h1><span id="lvl" style="font-size:13px;color:var(--muted)"></span><button class="btn" id="hint" type="button">Hint</button><button class="btn" id="nextlvl" type="button">Next story →</button></div>
+ <div class="cops" aria-label="Mistakes fixed by type">
+  <div class="cop c-C"><b>C</b><span>Capitals</span><strong id="nC">0/0</strong></div>
+  <div class="cop c-O"><b>O</b><span>Organization</span><strong id="nO">0/0</strong></div>
+  <div class="cop c-P"><b>P</b><span>Punctuation</span><strong id="nP">0/0</strong></div>
+  <div class="cop c-S"><b>S</b><span>Spelling</span><strong id="nS">0/0</strong></div>
+ </div>
+ <div class="paper" id="paper" aria-label="Story draft. Each word is a button. Tap a word that has a mistake."></div>
+ <div class="panel" id="panel" role="status" aria-live="polite"><p id="msg"></p><div class="opts" id="opts"></div></div>
+</div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+// A word written as {w, fix, cat, wrong:[[option, feedback]], why} is a mistake. cat O means "start a new paragraph before this word".
+const E=(w,fix,cat,why,wrong)=>({w,fix,cat,why,wrong});
+const NEWP='¶ Start a new paragraph here';
+const LEVELS=[
+ {title:'Camping in Banff',text:[
+  E('last','Last','C','The first word of a sentence always gets a capital.',[['last.','It needs a capital letter, not a period.']]),'summer','my','cousin','and','I','went','camping','in',
+  E('banff.','Banff.','C','Banff is the name of a place, so it needs a capital.',[['banff!','The end mark is fine. Look at the first letter.']]),'We','set','up','our','tent','beside','a',
+  E('river','river.','P','A sentence ends here, so it needs a period before the next one starts.',[['River','River is not a name here, so no capital.'],['river,','A comma can’t join two whole sentences.']]),'The','water','was',
+  E('beutiful','beautiful','S','Beautiful is spelled b-e-a-u-t-i-f-u-l. Say it slowly: beau-ti-ful.',[['butiful','Close! There is an e-a after the b.']]),'and','so','cold','it','made','my','teeth','hurt.',
+  E('at','At','C','A new sentence starts here, so it needs a capital.',[['at,','The comma is not the problem. How does every sentence start?']]),'night','we',
+  E('herd','heard','S','Herd means a group of animals. Heard (h-e-a-r-d) means you listened with your ears.',[['hurd','Not a word. Think of the word "ear" inside it.']]),'coyotes','howling','far','away.']},
+ {title:'Biscuit hates baths',text:[
+  'My','dog','Biscuit','hates','baths.','Every',
+  E('saturday,','Saturday,','C','Days of the week are names, so they always get a capital.',[['saturday.','The comma is fine. Look at the first letter.']]),'Mom','fills','the','tub,','and','Biscuit','hides','under','my','bed.',
+  E('Come','“Come','P','These are Mom’s exact words, so they need opening quotation marks.',[['come','It already has the right capital.']]),
+  E('here','here,','P','Put a comma before the name of the person you are talking to.',[['Here','No capital needed in the middle of a sentence.']]),
+  E('Biscuit!','Biscuit!”','P','Close the quotation marks after Mom’s last spoken word.',[['biscuit!','Biscuit is a name. Keep the capital.']]),
+  E('mom','Mom','C','Mom is used as a name here (instead of her name), so it gets a capital.',[['mom.','Mom is still talking about Biscuit in the same sentence.']]),'called.','He',
+  E("did'nt","didn't",'S','The apostrophe goes where the missing letter was: did not → didn’t.',[['didnt','A contraction needs an apostrophe to show the missing letter.']]),'move','a','whisker.',
+  E('The','The','O','Time jumps to the next morning. A new time or place means a new paragraph.',[['the','It is the start of a sentence, so the capital is right.']],true),'next','morning,','Biscuit','was','waiting','by','the','tub,','wagging','his','tail.']},
+ {title:'The northern lights',text:[
+  'Have','you','ever','seen','the','northern',
+  E('lights.','lights?','P','This sentence asks something, so it ends with a question mark.',[['Lights.','No capital needed, and the end mark is the real problem.']]),'Last','winter,','my','grandma','woke','me','up','at','midnight.','“Look','outside,”','she','whispered.','The','sky','was','glowing','green','and','purple','like','a','giant','curtain.','I',
+  E('couldnt','couldn’t','P','Could not shortens to couldn’t. The apostrophe shows where the o went.',[['could’nt','The apostrophe goes where the missing letter was: between n and t.']]),
+  E('beleive','believe','S','Remember: i before e, except after c. Be-lie-ve.',[['beleave','Not quite. There is a "lie" in the middle: be-LIE-ve.']]),'my','eyes.',
+  E('In','In','O','The story jumps to the next day at school. New time, new paragraph.',[['in','It starts a sentence, so the capital is right.']],true),'the','morning,','I','told','everyone','at','school,','but','nobody','believed','me',
+  E('exept','except','S','Except is spelled e-x-c-e-p-t. You can hear the "s" sound from the c.',[['excpt','You need the e after the c: ex-cept.']]),'my','teacher,',
+  E('mr.','Mr.','C','Mr. is part of a person’s name, so it gets a capital.',[['mr','Keep the period. Look at the first letter.']]),'Singh.']}
+];
+LEVELS.forEach(L=>L.text=L.text.map(t=>typeof t==='string'?{w:t}:t));
+const $=s=>document.querySelector(s);let li=0,state=[],picked=-1,misses=0;
+function load(){
+ const L=LEVELS[li];state=L.text.map(t=>({...t,done:false,breakBefore:false}));picked=-1;misses=0;
+ $('#lvl').textContent=`Story ${li+1} of ${LEVELS.length}: ${L.title}`;render();count();
+ msg(`This draft has ${state.filter(t=>t.cat).length} mistakes. Tap a word you think is wrong. Check one COPS letter at a time.`);
+}
+function render(){
+ let html='<p class="para">';
+ state.forEach((t,i)=>{
+  if(t.breakBefore)html+='</p><p class="para">';
+  const shown=t.done&&t.cat!=='O'?t.fix:t.w;
+  html+=`<button type="button" class="w${t.done?' fixed '+t.cat:''}" data-i="${i}" aria-pressed="${picked===i}">${shown.replace(/</g,'&lt;')}</button> `;
+ });
+ $('#paper').innerHTML=html+'</p>';
+ document.querySelectorAll('.w').forEach(b=>b.addEventListener('click',()=>tap(+b.dataset.i)));
+}
+function count(){for(const c of 'COPS'){const all=state.filter(t=>t.cat===c);$('#n'+c).textContent=`${all.filter(t=>t.done).length}/${all.length}`}}
+function msg(t,cls,opts){const p=$('#panel');p.className='panel'+(cls?' '+cls:'');$('#msg').innerHTML=t;$('#opts').innerHTML='';
+ (opts||[]).forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=label;b.addEventListener('click',fn);$('#opts').appendChild(b)});
+ const f=$('#opts button');if(f&&opts&&opts.length>1)f.focus()}
+function tap(i){
+ const t=state[i];picked=i;render();
+ if(t.done){msg(`You already fixed this one. ${t.why}`,'ok');return}
+ if(!t.cat){misses++;msg(`<b>“${t.w}”</b> looks fine to me. Read the sentence aloud and listen for where you pause or stop.`,'bad');return}
+ const fixLabel=t.cat==='O'?NEWP:`Change to “${t.fix}”`;
+ let opts=[[fixLabel,()=>right(i)],...t.wrong.map(([o,fb])=>[`Change to “${o}”`,()=>{misses++;msg(`<b>Not quite.</b> ${fb}`,'bad',choices(i))}])];
+ if(t.cat==='O')opts.push(['It is fine as it is',()=>{msg('<b>Look again.</b> Does the story jump to a new time or place here?','bad',choices(i))}]);
+ msg(`You tapped <b>“${t.w}”</b>. What should it be?`,'',shuffle(opts,i));
+ function choices(j){return shuffle(opts,j)}
+}
+function shuffle(a,seed){return a.map((x,k)=>[x,(k*7+seed*3)%5]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}
+function right(i){
+ const t=state[i];t.done=true;if(t.cat==='O')t.breakBefore=true;picked=-1;render();count();
+ const left=state.filter(x=>x.cat&&!x.done).length;
+ if(!left){msg(`<b>✓ All fixed!</b> ${t.why} ${misses===0?'You found every mistake without a wrong tap.':'Editors tap carefully: you made '+misses+' extra tap'+(misses===1?'':'s')+'.'}`,'ok',[[li<LEVELS.length-1?'Next story →':'Start again',next]]);return}
+ msg(`<b>✓ Fixed (${t.cat}).</b> ${t.why} ${left} to go.`,'ok');
+ const nb=document.querySelectorAll('.w')[i];nb&&nb.focus();
+}
+function next(){li=(li+1)%LEVELS.length;load()}
+$('#nextlvl').addEventListener('click',next);
+$('#hint').addEventListener('click',()=>{const k=state.findIndex(t=>t.cat&&!t.done);if(k<0)return;
+ // highlight the sentence around the next mistake
+ let s=k;while(s>0&&!/[.!?”]$/.test(state[s-1].w))s--;let e=k;while(e<state.length-1&&!/[.!?]$/.test(state[e].w))e++;
+ document.querySelectorAll('.w').forEach((b,j)=>b.classList.toggle('hint',j>=s&&j<=e));
+ const names={C:'Capitals',O:'Organization',P:'Punctuation',S:'Spelling'};
+ msg(`Hint: there is a <b>${names[state[k].cat]}</b> mistake in the highlighted sentence.`)});
+load();
+window.__cops={state:()=>state,tap,right};
+</script>
+</body>
+</html>

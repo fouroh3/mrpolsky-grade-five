@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Ten-Times Zoom | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#eef4ff;--muted:#a9bad3;--bg:#0b1a2e;--panel:#12253f;--line:#28405f;
+  --m:#a78bfa;--th:#34d399;--o:#60a5fa;--d:#f472b6;color-scheme:dark;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}html,body{margin:0}
+html.embedded,html.embedded body{background:transparent}html.embedded body{padding:0}
+body{background:var(--bg);padding:14px;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#1d3a63 0%,#0e2038 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:300px}
+#scene{display:block;width:100%;height:100%;min-height:300px}
+.scale-note{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);background:#0b1a2ecc;padding:4px 9px;border-radius:999px}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kicker{font:800 11px/1 Manrope,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.value{font:800 clamp(34px,5.4vw,54px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;color:var(--c,#fff);white-space:nowrap;transition:color .3s}
+.name{font:700 18px/1.3 Manrope,Arial,sans-serif;margin:0}
+.rel{font-size:14px;color:var(--muted);margin:2px 0 0}
+.rel b{color:var(--ink)}
+.fact{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,#60a5fa);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.55;margin:0;transition:border-color .3s}
+.fact strong{display:block;font:800 14px Manrope,Arial,sans-serif;margin-bottom:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{border:0;border-radius:12px;padding:11px 10px;font:800 15px Manrope,Arial,sans-serif;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.go small{font:600 11.5px 'DM Sans',Arial,sans-serif;opacity:.85;margin-top:2px}
+.go.in{background:#1e3a5f;color:#fff;border:1px solid #36557d}
+.go.out{background:#2563eb;color:#fff}
+.go:disabled{opacity:.35;cursor:default}
+.go:not(:disabled):hover{filter:brightness(1.12)}
+.tour{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:40px;align-self:flex-start}
+.tour[aria-pressed=true]{background:#fbbf24;color:#0b1a2e;border-color:#fbbf24}
+.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 10px repeat(3,minmax(0,1fr));gap:4px;align-items:stretch}
+.col{border:0;background:var(--panel);border-radius:9px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;border-top:3px solid var(--pc);opacity:.78;transition:opacity .2s,background .2s,transform .2s}
+.col span{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.15;text-align:center;min-height:22px;display:flex;align-items:center;hyphens:manual}
+.col b{font:800 22px/1 Manrope,Arial,sans-serif;min-height:24px;color:var(--pc)}
+.col[aria-current=true]{opacity:1;background:#1f3c63;transform:translateY(-3px)}
+.col:hover{opacity:1}
+.dot{display:flex;align-items:flex-end;justify-content:center;font:800 26px/1 Manrope,Arial,sans-serif;padding-bottom:6px;color:#fff}
+.col em{display:none;font:700 10px/1 'DM Sans',Arial,sans-serif;font-style:normal;color:var(--muted);min-height:12px}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){
+  .wrap{grid-template-columns:1fr}
+  .stage,#scene{min-height:250px}
+}
+@media(max-width:420px){.col span{display:none}.col em{display:block}}
+@media(max-width:520px){
+  .col span{font-size:8px;min-height:20px}
+  .col b{font-size:17px}
+  .chart{gap:2px;grid-template-columns:repeat(7,minmax(0,1fr)) 6px repeat(3,minmax(0,1fr))}
+  .dot{font-size:20px}
+  .fact{font-size:13.5px}
+  .value{font-size:34px}
+  .go{font-size:14px}
+}
+</style>
+</head>
+<body>
+<script>try{if(window.frameElement)document.documentElement.classList.add('embedded')}catch(e){}</script>
+<div class="wrap">
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 640 400" role="img" aria-labelledby="sceneLabel"><title id="sceneLabel">Base-ten block</title><g id="world"></g></svg>
+    <div class="scale-note" id="scaleNote">Each small cube is 1 cm</div>
+  </div>
+  <div class="side">
+    <div>
+      <div class="kicker">You are looking at</div>
+      <div class="value" id="value">1</div>
+      <p class="name" id="name">one</p>
+      <p class="rel" id="rel"></p>
+    </div>
+    <p class="fact" id="fact" aria-live="polite"></p>
+    <div class="controls">
+      <button class="go in" id="zin" type="button">÷ 10 &nbsp;Zoom in<small id="zinS"></small></button>
+      <button class="go out" id="zout" type="button">× 10 &nbsp;Zoom out<small id="zoutS"></small></button>
+    </div>
+    <button class="tour" id="tour" type="button" aria-pressed="false">▶ Play the whole journey</button>
+  </div>
+</div>
+<div class="chart" id="chart" role="group" aria-label="Place value chart. Pick a place to jump to it."></div>
+<p class="hint">Tip: use the arrow keys, or tap any place in the chart. Watch the 1 move one place each time you multiply or divide by 10.</p>
+
+<script>
+(() => {
+'use strict';
+// Each place: exponent e (value = 10^e). Values are written out as text so nothing is rounded.
+const P = [
+  {e:6, ab:'M', v:'1 000 000', n:'one million', short:'Millions', per:'m', fact:['A cube 1 metre on every side.','Line up a million 1 cm cubes and you get this giant cube. It would hold 1000 litres of water, and a few Grade 5 students could squeeze inside it.']},
+  {e:5, ab:'HTh', v:'100 000', n:'one hundred thousand', short:'Hundred thou­sands', per:'th', fact:['A slab 1 metre wide, 1 metre long and 10 cm thick.','That is ten of the metre-long rods side by side. Two students could sit on it.']},
+  {e:4, ab:'TTh', v:'10 000', n:'ten thousand', short:'Ten thou­sands', per:'th', fact:['A rod 1 metre long.','Ten of the litre cubes in a row, as long as a metre stick. Compare it with the student standing beside it.']},
+  {e:3, ab:'Th', v:'1000', n:'one thousand', short:'Thou­sands', per:'th', fact:['A cube 10 cm on every side.','It would hold exactly 1 litre of water, the same as a 1 L milk carton.']},
+  {e:2, ab:'H', v:'100', n:'one hundred', short:'Hun­dreds', per:'o', fact:['A flat 10 cm by 10 cm.','About the size of a drink coaster. Ten of the 10 cm rods side by side.']},
+  {e:1, ab:'T', v:'10', n:'ten', short:'Tens', per:'o', fact:['A rod 10 cm long.','About the length of a new crayon. Ten 1 cm cubes in a row.']},
+  {e:0, ab:'O', v:'1', n:'one', short:'Ones', per:'o', fact:['A cube 1 cm on every side.','About as wide as your fingernail. This is the cube we start counting with.']},
+  {e:-1, ab:'t', v:'0.1', n:'one tenth', short:'Tenths', per:'d', fact:['A thin slice: 1 cm by 1 cm, but only 1 mm thick.','Cut the 1 cm cube into 10 equal slices. Each slice is one tenth.']},
+  {e:-2, ab:'h', v:'0.01', n:'one hundredth', short:'Hun­dredths', per:'d', fact:['A thin stick: 1 cm long, 1 mm wide, 1 mm thick.','Cut a tenth slice into 10 sticks. Each stick is one hundredth of the cube.']},
+  {e:-3, ab:'th', v:'0.001', n:'one thousandth', short:'Thou­sandths', per:'d', fact:['A speck 1 mm on every side.','On a ruler, 1 mm is the gap between two of the tiniest marks. It takes a thousand of these to build one 1 cm cube!']},
+];
+const COL = {m:['#ddd6fe','#8b5cf6','#6d28d9','#a78bfa'], th:['#bbf7d0','#22c55e','#15803d','#34d399'], o:['#bfdbfe','#3b82f6','#1d4ed8','#60a5fa'], d:['#fbcfe8','#ec4899','#be185d','#f472b6']};
+const byE = e => P.find(p => p.e === e);
+const C = Math.cos(Math.PI / 6), S = 0.5;
+const W = 640, H = 400;
+
+// block size in cm for place e: a cube, a rod (x10 long) or a flat (x10 long and wide)
+function dims(e) {
+  const k = Math.floor(e / 3), s = Math.pow(10, k), r = e - 3 * k;
+  return r === 0 ? [s, s, s] : r === 1 ? [10 * s, s, s] : [10 * s, 10 * s, s];
+}
+// where the 10 pieces of place e-1 sit inside a block of place e
+function pieceOffset(e, i) {
+  const [w, d, h] = dims(e - 1), r = ((e % 3) + 3) % 3;
+  return r === 1 ? [i * w, 0, 0] : r === 2 ? [0, i * d, 0] : [0, 0, i * h];
+}
+const KID = 140; // a Grade 5 student is about 140 cm tall
+function bbox(e) {
+  const [w, d, h] = dims(e);
+  let x0 = -d * C, x1 = w * C, y0 = -h, y1 = (w + d) * S;
+  if (e >= 4) { const kx = (w + d * 0.5 + w * 0.12) , ky = d * 0.5; // kid's spot on the ground
+    const sx = (kx - ky) * C, sy = (kx + ky) * S; x1 = Math.max(x1, sx + KID * 0.32); y0 = Math.min(y0, sy - KID); y1 = Math.max(y1, sy + 4); }
+  return [x0, y0, x1, y1];
+}
+function fit(e) {
+  const [x0, y0, x1, y1] = bbox(e), pad = 0.68;
+  const sc = Math.min(W * pad / (x1 - x0), H * pad / (y1 - y0));
+  return {sc, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2};
+}
+const pt = (x, y, z) => [(x - y) * C, (x + y) * S - z];
+function boxPath(o, dm, cam, col, alpha) {
+  const [ox, oy, oz] = o, [w, d, h] = dm;
+  const T = (x, y, z) => { const [a, b] = pt(ox + x, oy + y, oz + z); return [(a - cam.cx) * cam.sc + W / 2, (b - cam.cy) * cam.sc + H / 2 + 10]; };
+  const f = pts => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z';
+  const px = Math.max(w, d, h) * cam.sc;
+  const stroke = px > 14 ? `stroke="#0b1a2e" stroke-opacity=".45" stroke-width="${px > 60 ? 1.2 : 0.7}"` : '';
+  const op = alpha < 1 ? ` opacity="${alpha.toFixed(2)}"` : '';
+  return `<g${op}><path d="${f([T(0,0,h),T(w,0,h),T(w,d,h),T(0,d,h)])}" fill="${col[0]}" ${stroke}/>` +
+         `<path d="${f([T(0,d,h),T(w,d,h),T(w,d,0),T(0,d,0)])}" fill="${col[1]}" ${stroke}/>` +
+         `<path d="${f([T(w,0,h),T(w,d,h),T(w,d,0),T(w,0,0)])}" fill="${col[2]}" ${stroke}/></g>`;
+}
+function kid(e, cam, alpha) {
+  const [w, d] = dims(e), kx = w + d * 0.5 + w * 0.12, ky = d * 0.5;
+  const [a, b] = pt(kx, ky, 0);
+  const x = (a - cam.cx) * cam.sc + W / 2, y = (b - cam.cy) * cam.sc + H / 2 + 10, u = KID * cam.sc / 140;
+  // a simple standing figure, 140 units tall, drawn from the feet up
+  return `<g opacity="${alpha.toFixed(2)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${u.toFixed(4)})" fill="#fbbf24">` +
+    `<circle cx="0" cy="-128" r="12"/><path d="M-15,-112 h30 a6,6 0 0 1 6,6 v46 h-9 v-38 h-2 v100 h-11 v-58 h-4 v58 h-11 v-100 h-2 v38 h-9 v-46 a6,6 0 0 1 6,-6z"/></g>` +
+    `<text x="${(x + 24).toFixed(1)}" y="${(y - 4).toFixed(1)}" fill="#fde68a" font-size="12" font-family="DM Sans,Arial" font-weight="700" opacity="${alpha.toFixed(2)}">about 140 cm</text>`;
+}
+
+const len = cm => cm >= 100 ? (cm / 100) + ' m' : cm >= 1 ? cm + ' cm' : Math.round(cm * 10) + ' mm';
+function edgeLabels(e, cam) {
+  const [w, d, h] = dims(e);
+  const T = (x, y, z) => { const [a, b] = pt(x, y, z); return [(a - cam.cx) * cam.sc + W / 2, (b - cam.cy) * cam.sc + H / 2 + 10]; };
+  const tag = (p, q, txt, dx, dy, anchor) => {
+    const x = (p[0] + q[0]) / 2 + dx, y = (p[1] + q[1]) / 2 + dy;
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" fill="#fff" font-size="14" font-weight="800" font-family="Manrope,Arial" paint-order="stroke" stroke="#0b1a2e" stroke-width="4" stroke-linejoin="round">${txt}</text>`;
+  };
+  let s = tag(T(0, d, 0), T(w, d, 0), len(w), -10, 20, 'end');
+  if (d !== w) s += tag(T(w, 0, 0), T(w, d, 0), len(d), 12, 20, 'start');
+  if (h !== w && h !== d) s += tag(T(w, d, 0), T(w, d, h), len(h), 10, 4, 'start');
+  return s;
+}
+const world = document.getElementById('world');
+let cur = 0;           // exponent now shown
+let anim = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// draw block e made of its 10 pieces; `show` = how many pieces are in (0..10, may be fractional for a fly-in)
+function render(e, cam, show = 10, fadeOthers = 1, kidAlpha = e >= 4 ? 1 : 0, labels = false) {
+  const col = COL[byE(e).per], pcol = COL[(byE(e - 1) || byE(e)).per];
+  let s = '';
+  const pd = dims(e - 1);
+  for (let i = 0; i < 10; i++) {
+    const t = Math.max(0, Math.min(1, show - i));
+    if (t <= 0) continue;
+    const off = pieceOffset(e, i), lift = (1 - t) * Math.max(...dims(e)) * 0.6;
+    const alpha = (i === 0 ? 1 : fadeOthers) * Math.min(1, t * 1.4);
+    s += boxPath([off[0], off[1], off[2] + lift], pd, cam, i === 0 && fadeOthers < 1 ? pcol : col, alpha);
+  }
+  if (kidAlpha > 0.01) s += kid(e, cam, kidAlpha);
+  if (labels) s += edgeLabels(e, cam);
+  world.innerHTML = s;
+}
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function lerpCam(a, b, t) { return {sc: Math.exp(Math.log(a.sc) + (Math.log(b.sc) - Math.log(a.sc)) * t), cx: a.cx + (b.cx - a.cx) * t, cy: a.cy + (b.cy - a.cy) * t}; }
+
+function go(to, done) {
+  if (to < -3 || to > 6 || to === cur) { done && done(); return; }
+  if (anim) cancelAnimationFrame(anim.id);
+  const from = cur, step = to > from ? 1 : -1;
+  if (Math.abs(to - from) > 1 || reduce) {
+    // a long jump: hop one place at a time, quickly
+    const hops = [];
+    for (let e = from + step; step > 0 ? e <= to : e >= to; e += step) hops.push(e);
+    const next = () => { if (!hops.length) { done && done(); return; } stepTo(hops.shift(), reduce ? 0 : 420, next); };
+    next(); return;
+  }
+  stepTo(to, 1100, done);
+}
+function stepTo(to, ms, done) {
+  const from = cur; cur = to; updateText();
+  const a = fit(from), b = fit(to), t0 = performance.now();
+  const frame = now => {
+    const t = ms ? Math.min(1, (now - t0) / ms) : 1, k = ease(t);
+    if (to > from) {
+      // zoom out: copies of the old block fly in to build the new one
+      render(to, lerpCam(a, b, k), 1 + 9 * Math.min(1, t * 1.25), 1, to >= 4 ? (from >= 4 ? 1 : k) : 0);
+    } else {
+      // zoom in: the other nine pieces fade away and we dive into the first one
+      if (t < 1) render(from, lerpCam(a, b, k), 10, 1 - k, from >= 4 ? (to >= 4 ? 1 : 1 - k) : 0);
+      else render(to, b);
+    }
+    if (t < 1) anim = {id: requestAnimationFrame(frame)}; else { anim = null; render(to, b, 10, 1, to >= 4 ? 1 : 0, true); done && done(); }
+  };
+  anim = {id: requestAnimationFrame(frame)};
+}
+
+const $ = id => document.getElementById(id);
+const chart = $('chart');
+P.forEach((p, i) => {
+  if (p.e === -1) { const dt = document.createElement('div'); dt.className = 'dot'; dt.textContent = '.'; dt.setAttribute('aria-hidden', 'true'); chart.appendChild(dt); }
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'col'; b.style.setProperty('--pc', COL[p.per][3]);
+  b.innerHTML = `<span>${p.short}</span><em aria-hidden="true">${p.ab}</em><b></b>`;
+  b.setAttribute('aria-label', p.short.replace(/­/g, '') + ': ' + p.n);
+  b.onclick = () => { stopTour(); go(p.e); };
+  b.dataset.e = p.e; chart.appendChild(b);
+});
+function updateText() {
+  const p = byE(cur), c = COL[p.per][3];
+  document.body.style.setProperty('--c', c);
+  $('value').textContent = p.v; $('name').textContent = p.n;
+  const up = byE(cur + 1), dn = byE(cur - 1);
+  $('rel').innerHTML = dn ? `<b>10 × ${dn.v}</b> = ${p.v}` : `This is the smallest place in Grade 5.`;
+  $('fact').innerHTML = `<strong>${p.fact[0]}</strong>${p.fact[1]}`;
+  $('zin').disabled = !dn; $('zout').disabled = !up;
+  $('zinS').textContent = dn ? 'to ' + dn.v : 'smallest place';
+  $('zoutS').textContent = up ? 'to ' + up.v : 'biggest place here';
+  $('scaleNote').textContent = cur >= 4 ? 'Drawn to scale next to a Grade 5 student' : cur >= 0 ? 'Each piece is drawn to scale' : 'Zoomed in: we are looking very closely';
+  document.getElementById('sceneLabel').textContent = `${p.n}: ${p.fact[0]}`;
+  // the place value chart: a 1 in this place, zeros between it and the ones place
+  chart.querySelectorAll('.col').forEach(b => {
+    const e = +b.dataset.e; let d = '';
+    if (e === cur) d = '1';
+    else if (cur > 0 && e >= 0 && e < cur) d = '0';
+    else if (cur < 0 && e <= 0 && e > cur) d = '0';
+    b.querySelector('b').textContent = d;
+    b.setAttribute('aria-current', e === cur ? 'true' : 'false');
+  });
+}
+$('zin').onclick = () => { stopTour(); go(cur - 1); };
+$('zout').onclick = () => { stopTour(); go(cur + 1); };
+addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); stopTour(); go(cur - 1); }
+  if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); stopTour(); go(cur + 1); }
+});
+let touring = false, tourTimer = null;
+function stopTour() { touring = false; clearTimeout(tourTimer); $('tour').setAttribute('aria-pressed', 'false'); $('tour').textContent = '▶ Play the whole journey'; }
+$('tour').onclick = () => {
+  if (touring) { stopTour(); return; }
+  touring = true; $('tour').setAttribute('aria-pressed', 'true'); $('tour').textContent = '■ Stop the journey';
+  const startAt = () => { if (!touring) return; if (cur < 6) go(cur + 1, () => { tourTimer = setTimeout(startAt, 1500); }); else stopTour(); };
+  if (cur !== -3) go(-3, () => { tourTimer = setTimeout(startAt, 1400); }); else startAt();
+};
+const params = new URLSearchParams(location.search);
+cur = Math.max(-3, Math.min(6, parseInt(params.get('start') || '0', 10) || 0));
+updateText(); render(cur, fit(cur), 10, 1, cur >= 4 ? 1 : 0, true);
+})();
+</script>
+<script>
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) {} })();
+</script>
+</body>
+</html>

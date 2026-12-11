@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Purpose Sorter: inform, persuade or entertain?</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#1d4ed8;--accent-soft:#dbeafe;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b45309;--bad-soft:#fef3c7;--paper:#fffdf5}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#60a5fa;--accent-soft:#12284a;--ok:#4ade80;--ok-soft:#12301f;--bad:#fbbf24;--bad-soft:#3a2a0a;--paper:#17263d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:16px;margin:0 auto 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px;background:var(--soft)}
+.main{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 13px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#06142e}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.fb{border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);min-height:40px}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+input[type=text],textarea,select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px;font-size:15px}
+textarea{resize:vertical;line-height:1.45}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6;overflow:auto}
+.paper h3{margin:8px 0 2px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}.paper h3:first-child{margin-top:0}.paper p{margin:0 0 4px}
+.checks{display:grid;gap:4px;font-size:13.5px}.checks div{display:flex;gap:7px;align-items:flex-start}
+.checks i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block;margin-top:1px;font-style:normal;font-size:11px;line-height:14px;text-align:center}
+.checks .on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--soft);padding:5px 11px;font-size:13px;font-weight:600;min-height:34px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.main{grid-template-columns:1fr}}
+.q{font-size:18px;line-height:1.5;font-weight:600;padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts .btn{min-height:54px}.opts .btn.right{background:var(--ok-soft);border-color:var(--ok)}.opts .btn.wrong{background:var(--bad-soft);border-color:var(--bad)}.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}@media (max-width:420px){.opts{grid-template-columns:1fr}.opts .btn{min-height:46px}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f0eee6;--card:#fbfaf5;--ink:#171717;--muted:#5a5a52;--line:#d4d1c4;--soft:#f3f1e9;--accent:#b91c1c;--paper:#fbfaf5;--band:linear-gradient(100deg,#161616,#2b2b2b);--band2:#b91c1c;--thfont:Georgia,"Times New Roman",serif;--thhead:Georgia,"Times New Roman",serif}
+html.dark,.dark{--page:#121212;--card:#1c1c1c;--ink:#efeee8;--muted:#bdbbb0;--line:#3a3a36;--soft:#171717;--accent:#f87171;--paper:#1c1c1c}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ctext x=%2220%22 y=%2246%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 font-size=%2226%22 fill=%22rgba(255,255,255,.22)%22 stroke=%22none%22%3EEXTRA%21%3C/text%3E%3Cpath d=%22M150 18 h70 M150 30 h70 M150 42 h46%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px)!important;background-size:6px 6px!important}.top h1{font-variant:small-caps;letter-spacing:.04em}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app"><div class="top"><h1>Purpose Sorter</h1><span class="pill" id="score">0 / 0</span><button class="btn" id="again" type="button">Start over</button></div>
+<div class="main" style="grid-template-columns:1fr"><div class="box"><div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div><h2 id="cnt">Text 1 of 12</h2><div class="q" id="q" aria-live="polite"></div>
+<div class="opts" role="group" aria-label="Choose the main purpose"><button class="btn" data-a="inform" type="button">Inform<br><small>teach or explain</small></button><button class="btn" data-a="persuade" type="button">Persuade<br><small>change your mind</small></button><button class="btn" data-a="entertain" type="button">Entertain<br><small>be fun or tell a story</small></button></div>
+<div class="row"><button class="btn primary" id="next" type="button" hidden>Next text</button></div></div></div>
+<div class="fb" id="fb" role="status" aria-live="polite">Read the text. What is the writer mainly trying to do?</div></div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const $=(s,r=document)=>r.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=[
+["Beavers build dams with branches and mud to make ponds.","inform","It gives a fact about how beavers live. It teaches."],
+["Every school should have a garden. Gardens teach kids where food comes from, and they make recess better!","persuade","“Should” and “better” show an opinion. The writer wants you to agree."],
+["The dragon sneezed, and the whole village turned the colour of tangerines.","entertain","It is an imaginary story meant to be fun."],
+["To make a paper airplane, fold the sheet in half the long way, then open it.","inform","It explains how to do something."],
+["You will love Frosty Bites! Buy two and your whole family will be happier.","persuade","It is an ad. It wants you to buy something."],
+["Knock, knock. Who is there? Boo. Boo who? Do not cry, it is only a joke!","entertain","A joke is meant to make you laugh."],
+["Our class collected cans for the food bank last week, and the bin is now full.","inform","It reports what happened, like a news story."],
+["Homework should be shorter. Tired kids cannot learn well.","persuade","It states a position and gives a reason. That is an opinion piece."],
+["Maya tiptoed down the hall, holding her breath. Something in the attic was humming.","entertain","It builds suspense in a story."],
+["Lakes freeze from the top down because ice is lighter than water.","inform","It explains why something happens."],
+["Please vote yes for the new park. Our kids deserve a safe place to play!","persuade","It asks you to do something and gives a reason."],
+["The giant slid down the rainbow and landed in a bowl of porridge.","entertain","A silly imaginary scene, written for fun."]];
+let i=0,ok=0,done=false;const q=$('#q'),fb=$('#fb'),nx=$('#next');
+function show(){done=false;const t=T[i];q.textContent=t[0];$('#cnt').textContent='Text '+(i+1)+' of '+T.length;$('#bar').style.width=(i/T.length*100)+'%';nx.hidden=true;document.querySelectorAll('[data-a]').forEach(b=>{b.className='btn';b.disabled=false});fb.className='fb';fb.textContent='Read the text. What is the writer mainly trying to do?'}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(done)return;done=true;const t=T[i],good=b.dataset.a===t[1];if(good)ok++;b.classList.add(good?'right':'wrong');if(!good)document.querySelector('[data-a="'+t[1]+'"]').classList.add('right');document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+ fb.className='fb '+(good?'ok':'bad');fb.textContent=(good?'Yes! ':'Not quite. It is mainly to '+t[1]+'. ')+t[2];$('#score').textContent=ok+' / '+(i+1);nx.hidden=false;nx.textContent=i<T.length-1?'Next text':'See my score'});
+nx.onclick=()=>{if(i<T.length-1){i++;show()}else{$('#bar').style.width='100%';q.textContent='You got '+ok+' out of '+T.length+'.';nx.hidden=true;fb.className='fb '+(ok>=10?'ok':'');fb.textContent=ok>=10?'Excellent! Remember, many texts have more than one purpose, but one is usually the main one.':'Good try. Remember: inform = facts and how-to, persuade = opinions and “should”, entertain = stories and jokes. Try again!';$('#cnt').textContent='Finished';document.querySelectorAll('[data-a]').forEach(b=>b.disabled=true)}};
+$('#again').onclick=()=>{i=0;ok=0;$('#score').textContent='0 / 0';show()};show();
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Air Pressure, Wind &amp; Fronts Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b45309;--cold:#2563eb;--warm:#dc2626}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#fbbf24;--cold:#7cb1ff;--warm:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--chip)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.only-sm{display:none}.hud span{background:rgba(11,26,46,.78);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card[hidden]{display:none}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.where{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.reads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.reads div{background:var(--chip);border-radius:10px;padding:6px 4px;text-align:center;min-width:0}
+.reads b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.reads small{display:block;font-size:11.5px;line-height:1.2;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:700;color:var(--accent);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 0}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg button,.row2 button,.opt{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 4px;font-size:13.5px}
+.seg button[aria-pressed=true],.row2 button[aria-pressed=true],.row2 button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true],html.dark .row2 button[aria-pressed=true],html.dark .row2 button.pri{color:#061428}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 button{flex:1;font-size:14px}
+.row2 button[hidden]{display:none}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{text-align:left;padding:6px 10px;line-height:1.25;width:100%}
+.opt.right{border-color:var(--good);background:var(--accent-soft)}.opt.wrong{border-color:var(--bad)}
+.tip b{color:var(--accent)}
+.tip p{color:var(--ink);margin:0}
+.view[hidden]{display:none}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){#hMode{display:none}.reads-card{display:none}.only-sm{display:inline}.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:6px}.card{padding:7px 10px}.hide-sm{display:none}input[type=range]{margin:0}.reads b{font-size:15px}.reads div{padding:4px 2px}.where{display:none}.status{font-size:14px}p{font-size:13px;margin-top:2px}.row2{margin-top:6px}.seg button,.row2 button{font-size:13px}.app.q .qhide{display:none}.opt{font-size:13px;padding:4px 8px}.opts{gap:4px;margin-top:4px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:660px){.card{padding:8px 12px}.side{gap:8px}}
+</style>
+<style id="g5-theme">
+/* topic theme: weather */
+:root{--bg:#dfe9f2;--panel:#f6f9fc;--ink:#12283d;--muted:#486178;--line:#9db4c9;--accent:#1d6fb8;--accent-soft:#d7e8f7;--chip:#e8f0f8}
+html.dark{--bg:#0c1520;--panel:#14212f;--ink:#e6eef7;--muted:#a3b6ca;--line:#27415a;--accent:#6fb4f2;--accent-soft:#183552;--chip:#1a2a3b}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(29,111,184,.05) 0 2px,transparent 2px 26px)}
+.card,.side>.card,.panel{border-radius:8px;box-shadow:inset 0 4px 0 #1d6fb8,inset 0 5px 0 #f2b632}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"SYNOPTIC MAP";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#12283d;color:#f2b632;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="stage">
+    <canvas id="c" tabindex="0" role="img" aria-label="Weather map of western Canada with a side view below it. Drag H and L to change pressure. With the canvas selected, press H or L to choose one and use the arrow keys to move it."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hMode">Weather map</span><span id="hRead" class="only-sm"></span></div>
+  </div>
+  <div class="side">
+    <div class="card qhide" aria-live="polite"><p class="status" id="st">Wind</p><p id="sub"></p><p id="sub2" class="hide-sm"></p></div>
+    <div class="card qhide reads-card">
+      <p class="where" id="where">Your pin</p>
+      <div class="reads">
+        <div><b id="r1">101.3</b><small id="l1">kPa</small></div>
+        <div><b id="r2">0</b><small id="l2">Wind km/h</small></div>
+        <div><b id="r3">N</b><small id="l3">From</small></div>
+      </div>
+    </div>
+    <div class="card" id="ctl">
+      <div class="seg" role="group" aria-label="Choose a view">
+        <button type="button" id="mP" aria-pressed="true">Highs and lows</button>
+        <button type="button" id="mF" aria-pressed="false">Fronts</button>
+      </div>
+      <div class="view" id="vP">
+        <div class="row2"><button type="button" id="bClose">Closer</button><button type="button" id="bApart">Apart</button><button type="button" id="bReset">Reset</button></div>
+        <p class="hide-sm" style="margin-top:8px">Drag <b>H</b> and <b>L</b>. Tap the map to move your pin.</p>
+      </div>
+      <div class="view" id="vF" hidden>
+        <div class="seg" role="group" aria-label="Type of front" style="margin-top:6px">
+          <button type="button" id="fC" aria-pressed="true">Cold front</button>
+          <button type="button" id="fW" aria-pressed="false">Warm front</button>
+        </div>
+        <label class="row" for="hr" style="margin-top:6px">Time <small id="hrT">Hour 0</small></label>
+        <input id="hr" type="range" min="0" max="24" step="0.1" value="0">
+        <div class="row2"><button type="button" id="play">Play</button><button type="button" id="fore">Forecaster</button></div>
+      </div>
+    </div>
+    <div class="card" id="quiz" hidden>
+      <p class="where">Forecaster</p>
+      <p class="status" id="qQ">What will Calgary's weather be tonight?</p>
+      <div class="opts" id="qOpts"></div>
+      <p id="qFb" aria-live="polite"></p>
+      <div class="row2"><button type="button" id="qGo" class="pri" hidden>Watch it happen</button><button type="button" id="qBack">Back</button></div>
+    </div>
+    <div class="card tip hide-sm" id="tip"><p></p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (simple but physically based; the map is schematic and not to scale; no real data)
+   World coordinates: x = km east, y = km north. Pressure in kPa. Sea-level average = 101.3 kPa.
+   Pressure field: P = 101.3 + sum of Gaussian bumps, one per centre: A*exp(-d^2 / (2*sigma^2)). H has A>0 (+1.0 kPa), L has A<0 (-1.3 kPa).
+   Pressure gradient = dP/dx, dP/dy in Pa per metre (1 kPa per km = 1 Pa per m).
+   Geostrophic wind in the Northern Hemisphere: u = -(1/(rho f)) dP/dy, v = +(1/(rho f)) dP/dx, with air density rho = 1.2 kg/m3
+   and the Coriolis parameter f = 2*Omega*sin(51 deg N) = 1.13e-4 per s. This wind blows ALONG the isobars with low pressure on its left,
+   so it goes clockwise around H and counterclockwise around L, and speed grows with the pressure gradient (closer isobars = stronger wind).
+   Friction near the ground: speed x 0.6 and the wind is turned 20 degrees toward low pressure (so air spirals OUT of H and IN to L).
+   Vertical motion: air spirals in at L, so it must rise (clouds, rain). Air spirals out at H, so air sinks from above (clear, dry).
+   Fronts: a front is the edge of a moving air mass. Position is a straight line moving at a steady speed.
+   Cold front: 37.5 km/h toward the east, slope about 1:24 in the drawing (real: about 1:50, very steep). Heavy cold air undercuts warm air and lifts it fast: narrow band of showers.
+   Warm front: 22 km/h toward the north, slope about 1:45 (real: 1:100 to 1:200, very gentle). Warm air slides up over cold air: cirrus, altostratus, nimbostratus, long steady rain.
+   Calgary weather depends on D = how far (km) Calgary is ahead of the front. Cold front passes Calgary at Hour 12, warm front at Hour 16.
+   Temperature: cold front 15 C to 5 C (a 10 C drop), warm front 3 C to 9 C (a 6 C rise). Wind shift: SW to NW (cold), SE to SW (warm). */
+const RHO=1.2,F=1.13e-4,FRIC=.6,TURN=20*Math.PI/180;
+const CAL={x:880,y:390},EDM={x:940,y:560};
+const DEF={H:{x:560,y:700,A:1.0,s:380},L:{x:1300,y:330,A:-1.3,s:360}};
+const H={...DEF.H},L={...DEF.L};
+const pin={x:1080,y:760};
+const NAMES=['N','NE','E','SE','S','SW','W','NW'];
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const compass=d=>NAMES[Math.round(d/45)%8];
+function field(x,y){let p=101.3,gx=0,gy=0;for(const k of [H,L]){const dx=x-k.x,dy=y-k.y,e=k.A*Math.exp(-(dx*dx+dy*dy)/(2*k.s*k.s));p+=e;gx-=e*dx/(k.s*k.s);gy-=e*dy/(k.s*k.s)}
+ const u=-gy/(RHO*F),v=gx/(RHO*F),c=Math.cos(TURN),s=Math.sin(TURN),u2=(u*c-v*s)*FRIC*3.6,v2=(u*s+v*c)*FRIC*3.6;
+ return{p,u:u2,v:v2,sp:Math.hypot(u2,v2),g:Math.hypot(gx,gy)*100}}
+const fromDeg=(u,v)=>(Math.atan2(u,v)*180/Math.PI+540)%360;
+// ---------- fronts ----------
+let kind='cold',hour=0,playing=false,mode='P';
+const relF=(k,t)=>k==='cold'?-450+37.5*t:-352+22*t;
+function wx(k,D){let T,from,spd,rain,cloud,sky;
+ if(k==='cold'){T=15-10*sm(40,-60,D);from=225+90*sm(60,-60,D);spd=22+8*sm(60,-60,D)+16*Math.exp(-(D/90)*(D/90));
+  rain=sm(-80,-40,D)*sm(100,60,D);cloud=Math.max(rain,(.12+.5*sm(400,150,D))*sm(-260,-60,D));
+  sky=rain>.5?'Storm':cloud>.55?'Cloudy':cloud>.28?(D>0?'Cumulus':'Clearing'):'Clear'}
+ else{T=3+6*sm(60,-140,D);from=135+90*sm(60,-100,D);spd=18+7*sm(60,-100,D);
+  rain=Math.max(.55*sm(-10,30,D)*sm(150,110,D),.15*sm(-100,-60,D)*sm(10,-20,D));
+  const c=.05+.25*sm(450,380,D)+.5*sm(300,220,D)+.2*sm(150,100,D);cloud=c*sm(-250,-20,D);
+  sky=rain>.4?'Rain':rain>.08?'Drizzle':D>420?'Clear':D>280?'Cirrus':D>0?'Grey':cloud>.3?'Clearing':'Clear'}
+ return{T,from,spd,rain,cloud,sky,D}}
+const lineX=(r,y)=>CAL.x+r+.3*(y-CAL.y),lineY=(r,x)=>CAL.y+r+.12*(x-CAL.x);
+function frontAt(x,y){const r=relF(kind,hour);return wx(kind,kind==='cold'?x-lineX(r,y):y-lineY(r,x))}
+function windVec(w){const a=w.from*Math.PI/180;return{u:-w.spd*Math.sin(a),v:-w.spd*Math.cos(a)}}
+function windHere(x,y){if(mode==='P'){const f=field(x,y);return{u:f.u,v:f.v,sp:f.sp}}const w=windVec(frontAt(x,y));return{u:w.u,v:w.v,sp:Math.hypot(w.u,w.v)}}
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');
+let Wd=0,Ht=0,mapR={x:0,y:0,w:1,h:1},secR={x:0,y:0,w:1,h:1},sc=.3,dark=false,T=0,parts=[],isoD=true,isoP=[],drag=null,selKey='H';
+const CX=920,CY=500;
+const sx=x=>mapR.x+mapR.w/2+(x-CX)*sc,sy=y=>mapR.y+mapR.h/2-(y-CY)*sc,wxp=px=>(px-mapR.x-mapR.w/2)/sc+CX,wyp=py=>-(py-mapR.y-mapR.h/2)/sc+CY;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0);
+ if(Wd/Ht>1.35){const mw=Math.round(Wd*(Wd<460?.5:.5));mapR={x:0,y:0,w:mw-2,h:Ht};secR={x:mw+2,y:0,w:Wd-mw-2,h:Ht}}
+ else{const mh=Math.round(Ht*.5);mapR={x:0,y:0,w:Wd,h:mh-2};secR={x:0,y:mh+2,w:Wd,h:Ht-mh-2}}
+ sc=Math.min(mapR.w/1050,mapR.h/1000);isoD=true;initParts();clampCentres()}
+addEventListener('resize',size);try{new ResizeObserver(()=>size()).observe(cv)}catch(e){}
+function clampCentres(){const m=28/sc;for(const k of [H,L,pin]){k.x=Math.max(wxp(mapR.x)+m,Math.min(wxp(mapR.x+mapR.w)-m,k.x));k.y=Math.max(wyp(mapR.y+mapR.h)+m,Math.min(wyp(mapR.y)-m,k.y))}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,7)}
+function blob(x,y,s,c){ctx.fillStyle=c;circ(x-.55*s,y+.1*s,.42*s);ctx.fill();circ(x-.05*s,y-.22*s,.55*s);ctx.fill();circ(x+.5*s,y+.05*s,.45*s);ctx.fill();ctx.fillRect(x-.55*s,y+.1*s,1.05*s,.42*s)}
+function cloud(x,y,s,fill,edge){if(edge)blob(x,y,s*1.1,edge);blob(x,y,s,fill)}
+function sun(x,y,r){ctx.strokeStyle='#f59e0b';ctx.lineWidth=Math.max(1.5,r*.2);ctx.lineCap='round';for(let i=0;i<8;i++){const a=i*Math.PI/4+T*.3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*1.3,y+Math.sin(a)*r*1.3);ctx.lineTo(x+Math.cos(a)*r*1.8,y+Math.sin(a)*r*1.8);ctx.stroke()}ctx.fillStyle='#fbbf24';circ(x,y,r);ctx.fill();ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.5;ctx.stroke()}
+function rain(x,y,w,len,n,col){ctx.strokeStyle=col||'#0284c7';ctx.lineWidth=1.6;ctx.lineCap='round';for(let i=0;i<n;i++){const px=x+w*(i+.5)/n,ph=((T*1.4+i*.37)%1);ctx.globalAlpha=.9*Math.sin(Math.PI*ph);ctx.beginPath();ctx.moveTo(px-ph*3,y+ph*len*.6);ctx.lineTo(px-ph*3-1.5,y+ph*len*.6+len*.4);ctx.stroke()}ctx.globalAlpha=1}
+function bolt(x,y,s){ctx.fillStyle='#fbbf24';ctx.strokeStyle='#92400e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+.2*s,y);ctx.lineTo(x-.45*s,y+.9*s);ctx.lineTo(x-.05*s,y+.9*s);ctx.lineTo(x-.3*s,y+1.8*s);ctx.lineTo(x+.5*s,y+.7*s);ctx.lineTo(x+.1*s,y+.7*s);ctx.closePath();ctx.fill();ctx.stroke()}
+function arrow(x1,y1,x2,y2,col,lw,hd,halo){const a=Math.atan2(y2-y1,x2-x1),h=hd||7;const go=(c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.moveTo(x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5));ctx.lineTo(x2,y2);ctx.lineTo(x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5));ctx.stroke()};if(halo)go(halo,lw+2.5);go(col,lw)}
+function txt(s,x,y,col,font,al,halo){ctx.font=font;ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.lineJoin='round';if(halo){ctx.strokeStyle=halo;ctx.lineWidth=3.5;ctx.strokeText(s,x,y)}ctx.fillStyle=col;ctx.fillText(s,x,y)}
+function chip(s,x,y,bg,fg,fs,al){ctx.font=`700 ${fs}px system-ui`;const w=ctx.measureText(s).width+10,h=fs+7,x0=al==='r'?x-w:al==='c'?x-w/2:x;ctx.fillStyle=bg;rr(x0,y-h/2,w,h,h/2.4);ctx.fill();ctx.fillStyle=fg;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(s,x0+5,y+.5)}
+const pal=()=>dark?{ocean:'#173152',land:'#27382c',usa:'#2e3b2b',alb:'#34503a',bord:'#8fa5be',mtn:'#5d6a7c',mtnc:'#cbd5e1',ink:'#e2e8f0',halo:'rgba(11,18,32,.85)',iso:'rgba(214,226,242,.85)',wind:'#ffffff',windh:'rgba(8,16,30,.7)',cl:'#e2e8f0',cle:'#64748b',bg:'#0b1220'}:{ocean:'#a9c8e8',land:'#e9e8d6',usa:'#e0e0c9',alb:'#f7f3da',bord:'#5b6b80',mtn:'#9aa3ae',mtnc:'#ffffff',ink:'#1e293b',halo:'rgba(255,255,255,.85)',iso:'rgba(30,58,95,.85)',wind:'#0b3a6b',windh:'rgba(255,255,255,.75)',cl:'#ffffff',cle:'#94a3b8',bg:'#dde6f1'};
+// ---------- particles ----------
+function spawn(p){p.x=mapR.x+Math.random()*mapR.w;p.y=mapR.y+Math.random()*mapR.h;p.age=0;p.life=1.6+Math.random()*2}
+function initParts(){const n=Math.max(30,Math.min(170,Math.round(mapR.w*mapR.h/1500)));parts=[];for(let i=0;i<n;i++){const p={};spawn(p);p.age=Math.random()*p.life;parts.push(p)}}
+function stepParts(dt,P){ctx.lineCap='round';for(const p of parts){const w=windHere(wxp(p.x),wyp(p.y)),k=1.15;p.age+=dt;
+ const vx=w.u*k,vy=-w.v*k;p.x+=vx*dt;p.y+=vy*dt;
+ if(p.age>p.life||p.x<mapR.x||p.x>mapR.x+mapR.w||p.y<mapR.y||p.y>mapR.y+mapR.h){spawn(p);continue}
+ const al=Math.sin(Math.PI*p.age/p.life),len=.45;ctx.strokeStyle=dark?`rgba(255,255,255,${.75*al})`:`rgba(11,58,107,${.6*al})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x-vx*len,p.y-vy*len);ctx.lineTo(p.x+.01,p.y+.01);ctx.stroke()}}
+// ---------- isobars ----------
+function buildIso(){const g=9,nx=Math.ceil(mapR.w/g)+1,ny=Math.ceil(mapR.h/g)+1,v=new Float32Array(nx*ny);let mn=99,mx=0;mn=1e9;
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=field(wxp(mapR.x+i*g),wyp(mapR.y+j*g)).p;v[j*nx+i]=p;if(p<mn)mn=p;if(p>mx)mx=p}
+ isoP=[];for(let k=-12;k<=12;k++){const Lv=101.3+.4*k;if(Lv<mn||Lv>mx)continue;const path=new Path2D(),mids=[];
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=v[j*nx+i],b=v[j*nx+i+1],c=v[(j+1)*nx+i+1],d=v[(j+1)*nx+i],x=mapR.x+i*g,y=mapR.y+j*g,pts=[];
+   if((a<Lv)!==(b<Lv))pts.push([x+g*(Lv-a)/(b-a),y]);if((b<Lv)!==(c<Lv))pts.push([x+g,y+g*(Lv-b)/(c-b)]);if((d<Lv)!==(c<Lv))pts.push([x+g*(Lv-d)/(c-d),y+g]);if((a<Lv)!==(d<Lv))pts.push([x,y+g*(Lv-a)/(d-a)]);
+   if(pts.length===2||pts.length===4){for(let q=0;q<pts.length;q+=2){path.moveTo(pts[q][0],pts[q][1]);path.lineTo(pts[q+1][0],pts[q+1][1])}mids.push([(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2])}}
+  if(mids.length)isoP.push({k,Lv,path,lab:mids[Math.floor(mids.length*.5)]})}
+ isoD=false}
+// ---------- map ----------
+function drawMap(){
+ const P=pal(),R=mapR;ctx.save();rr(R.x,R.y,R.w,R.h,12);ctx.clip();
+ ctx.fillStyle=P.land;ctx.fillRect(R.x,R.y,R.w,R.h);
+ // USA strip and ocean
+ ctx.fillStyle=P.usa;ctx.fillRect(R.x,sy(260),R.w,R.y+R.h-sy(260)+2);
+ ctx.fillStyle=P.ocean;ctx.beginPath();const coast=[[300,-3000],[300,0],[340,100],[330,200],[300,350],[330,500],[290,650],[350,800],[340,950],[400,1100],[400,3000]];
+ ctx.moveTo(sx(-4000),sy(-3000));coast.forEach(p=>ctx.lineTo(sx(p[0]),sy(p[1])));ctx.lineTo(sx(-4000),sy(3000));ctx.closePath();ctx.fill();ctx.strokeStyle=P.bord;ctx.lineWidth=1;ctx.stroke();
+ // Alberta
+ ctx.fillStyle=P.alb;ctx.fillRect(sx(760),sy(960),400*sc,700*sc);ctx.strokeStyle=P.bord;ctx.lineWidth=2;ctx.strokeRect(sx(760),sy(960),400*sc,700*sc);
+ ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx(330),sy(260));ctx.lineTo(sx(4000),sy(260));ctx.stroke();ctx.setLineDash([]);
+ // mountains (Rockies) on the west
+ const mw=Math.max(11,56*sc),mh=mw*.9;for(let i=0;i<9;i++){const x=sx(724+(i%2)*34),y=sy(300+i*76);ctx.fillStyle=P.mtn;ctx.beginPath();ctx.moveTo(x-mw/2,y+mh/2);ctx.lineTo(x,y-mh/2);ctx.lineTo(x+mw/2,y+mh/2);ctx.closePath();ctx.fill();ctx.fillStyle=P.mtnc;ctx.beginPath();ctx.moveTo(x-mw*.14,y-mh*.2);ctx.lineTo(x,y-mh/2);ctx.lineTo(x+mw*.14,y-mh*.2);ctx.closePath();ctx.fill()}
+ const fs=Math.max(9,Math.min(12,R.w/30));
+ txt('ALBERTA',sx(960),sy(900),P.ink,`700 ${fs}px system-ui`,'center',P.halo);
+ if(R.w>200){txt('B.C.',sx(540),sy(850),P.ink,`600 ${fs}px system-ui`,'center');txt('SASK.',sx(1350),sy(850),P.ink,`600 ${fs}px system-ui`,'center');txt('USA',sx(960),sy(150),P.ink,`600 ${fs}px system-ui`,'center');txt('Rockies',sx(715),sy(1000),P.ink,`600 ${fs-1}px system-ui`,'center')}
+ const lh=mode==='P'?hl():null;
+ if(mode==='P'){
+  if(isoD)buildIso();
+  // clear (high) and cloudy (low) shading
+  const gH=ctx.createRadialGradient(sx(H.x),sy(H.y),0,sx(H.x),sy(H.y),H.s*1.5*sc);gH.addColorStop(0,'rgba(255,236,150,.5)');gH.addColorStop(1,'rgba(255,236,150,0)');ctx.fillStyle=gH;ctx.fillRect(R.x,R.y,R.w,R.h);
+  const gL=ctx.createRadialGradient(sx(L.x),sy(L.y),0,sx(L.x),sy(L.y),L.s*1.5*sc);gL.addColorStop(0,dark?'rgba(148,163,184,.5)':'rgba(71,85,105,.4)');gL.addColorStop(1,'rgba(71,85,105,0)');ctx.fillStyle=gL;ctx.fillRect(R.x,R.y,R.w,R.h);
+  ctx.strokeStyle=P.iso;ctx.lineJoin='round';for(const o of isoP){ctx.lineWidth=o.k===0?2.2:1.3;ctx.stroke(o.path)}
+  if(R.w>250)for(const o of isoP)if(o.k%2===0)txt(o.Lv.toFixed(1),o.lab[0],o.lab[1],P.ink,'700 10px system-ui','center',P.halo);
+  for(let i=0;i<5;i++){const a=i*1.26+T*.1,r=L.s*.55*sc;cloud(sx(L.x)+Math.cos(a)*r,sy(L.y)+Math.sin(a)*r*.8,Math.max(6,r*.2),dark?'#94a3b8':'#cbd5e1',dark?'#475569':'#64748b')}
+  stepParts(dtG,P);
+  // wind arrows grid
+  const gs=Math.max(46,Math.min(70,R.w/6));for(let px=R.x+gs/2;px<R.x+R.w;px+=gs)for(let py=R.y+gs/2;py<R.y+R.h;py+=gs){const w=field(wxp(px),wyp(py));if(w.sp<3)continue;const len=Math.min(gs*.7,6+w.sp*.34),a=Math.atan2(-w.v,w.u),x1=px-Math.cos(a)*len/2,y1=py-Math.sin(a)*len/2;arrow(x1,y1,x1+Math.cos(a)*len,y1+Math.sin(a)*len,P.wind,1.8,5,P.windh)}
+  // H and L
+  const fl=(k,key,letter,col,ic)=>{const x=sx(k.x),y=sy(k.y),r=16;
+   if(ic==='sun')sun(x,y-r-12,7);else{cloud(x,y-r-13,8,dark?'#cbd5e1':'#e2e8f0',dark?'#64748b':'#475569');rain(x-8,y-r-8,16,8,3,'#38bdf8')}
+   ctx.fillStyle=dark?'#0b1220':'#fff';circ(x,y,r);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=selKey===key&&document.activeElement===cv?5:3.5;ctx.stroke();
+   txt(letter,x,y+1,col,'800 20px system-ui','center');if(R.w>250)txt((101.3+k.A).toFixed(1)+' kPa',x,y+r+10,P.ink,'700 10.5px system-ui','center',P.halo)};
+  fl(H,'H','H',dark?'#7cb1ff':'#1d4ed8','sun');fl(L,'L','L',dark?'#f87171':'#b91c1c','cloud');
+  // pin
+  const f=field(pin.x,pin.y),x=sx(pin.x),y=sy(pin.y);if(f.sp>2){const a=Math.atan2(-f.v,f.u),len=Math.min(70,14+f.sp*.7);arrow(x,y,x+Math.cos(a)*len,y+Math.sin(a)*len,'#f59e0b',3.5,9,'rgba(0,0,0,.65)')}
+  ctx.fillStyle='#f59e0b';circ(x,y,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='#0f1f33';ctx.lineWidth=1;circ(x,y,7);ctx.stroke();
+  txt('Pin',x+10,y-10,P.ink,'700 11px system-ui','left',P.halo);
+ }else{
+  const r=relF(kind,hour),col=kind==='cold'?(dark?'#60a5fa':'#2563eb'):(dark?'#f87171':'#dc2626');
+  const band=(d1,d2,fill,pat)=>{ctx.beginPath();if(kind==='cold'){ctx.moveTo(sx(lineX(r,-300)+d1),sy(-300));ctx.lineTo(sx(lineX(r,1300)+d1),sy(1300));ctx.lineTo(sx(lineX(r,1300)+d2),sy(1300));ctx.lineTo(sx(lineX(r,-300)+d2),sy(-300))}
+   else{ctx.moveTo(sx(-600),sy(lineY(r,-600)+d1));ctx.lineTo(sx(2600),sy(lineY(r,2600)+d1));ctx.lineTo(sx(2600),sy(lineY(r,2600)+d2));ctx.lineTo(sx(-600),sy(lineY(r,-600)+d2))}
+   ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(pat){ctx.save();ctx.clip();ctx.strokeStyle=pat;ctx.lineWidth=1.4;ctx.beginPath();for(let q=-R.h;q<R.w+R.h;q+=8){ctx.moveTo(R.x+q+((T*20)%8),R.y);ctx.lineTo(R.x+q-R.h*.35+((T*20)%8),R.y+R.h)}ctx.stroke();ctx.restore()}};
+  const cl=dark?'rgba(226,232,240,':'rgba(71,85,105,';
+  if(kind==='cold'){band(60,300,cl+'.14)');band(-50,70,'rgba(30,64,175,.38)','rgba(14,116,200,.75)');band(-250,-50,cl+'.07)')}
+  else{band(280,440,cl+'.12)');band(130,280,cl+'.25)');band(0,130,'rgba(30,64,175,.3)','rgba(14,116,200,.7)')}
+  // front line and symbols
+  const p0=kind==='cold'?[sx(lineX(r,-300)),sy(-300)]:[sx(-600),sy(lineY(r,-600))],p1=kind==='cold'?[sx(lineX(r,1300)),sy(1300)]:[sx(2600),sy(lineY(r,2600))];
+  const dx=p1[0]-p0[0],dy=p1[1]-p0[1],ln=Math.hypot(dx,dy),tx=dx/ln,ty=dy/ln;let nx=-ty,ny=tx;const ahead=kind==='cold'?1:-1;if(nx*ahead<0&&kind==='cold'||(kind==='warm'&&ny>0)){nx=-nx;ny=-ny}
+  ctx.strokeStyle=col;ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();
+  const sp=Math.max(26,Math.min(36,R.w/9)),sz=sp*.36;ctx.fillStyle=col;
+  // start where the line enters the view: scan a bounded number of steps
+  for(let d=0,n=0;d<ln&&n<260;d+=sp,n++){const x=p0[0]+tx*d,y=p0[1]+ty*d;if(x<R.x-20||x>R.x+R.w+20||y<R.y-20||y>R.y+R.h+20)continue;
+   ctx.beginPath();if(kind==='cold'){ctx.moveTo(x-tx*sz*.8,y-ty*sz*.8);ctx.lineTo(x+tx*sz*.8,y+ty*sz*.8);ctx.lineTo(x+nx*sz*1.5,y+ny*sz*1.5)}else{const a0=Math.atan2(ny,nx);ctx.arc(x,y,sz*.9,a0-Math.PI/2,a0+Math.PI/2)}ctx.closePath();ctx.fill()}
+  // wind arrows
+  const gs=Math.max(56,Math.min(80,R.w/5));for(let px=R.x+gs/2;px<R.x+R.w;px+=gs)for(let py=R.y+gs/2;py<R.y+R.h;py+=gs){const w=windHere(wxp(px),wyp(py)),a=Math.atan2(-w.v,w.u),len=8+w.sp*.5,x1=px-Math.cos(a)*len/2,y1=py-Math.sin(a)*len/2;arrow(x1,y1,x1+Math.cos(a)*len,y1+Math.sin(a)*len,P.wind,1.8,5,P.windh)}
+  stepParts(dtG,P);
+  // storm icons on cold band
+  if(kind==='cold'){for(let q=0;q<9;q++){const y=300+q*110,x=lineX(r,y)+15,px=sx(x),py=sy(y);if(px>R.x&&px<R.x+R.w&&py>R.y&&py<R.y+R.h){cloud(px,py,Math.max(7,sc*28),dark?'#94a3b8':'#64748b','#1e293b');if(Math.sin(T*5+q*1.7)>.5)bolt(px,py+4,Math.max(5,sc*14))}}}
+  txt(kind==='cold'?'Cold front':'Warm front',Math.max(R.x+8,Math.min(R.x+R.w-8,(p0[0]+p1[0])/2)),R.y+R.h-14,col,'800 13px system-ui','left',P.halo);
+ }
+ // cities
+ for(const c of [[CAL,'Calgary'],[EDM,'Edmonton']]){const x=sx(c[0].x),y=sy(c[0].y);ctx.fillStyle=P.ink;circ(x,y,4);ctx.fill();ctx.strokeStyle=dark?'#0b1220':'#fff';ctx.lineWidth=1.5;ctx.stroke();if(R.w>200)txt(c[1],x+7,y+(c[1]==='Calgary'?9:0),P.ink,'700 11px system-ui','left',P.halo)}
+ if(mode==='F'){const x=sx(CAL.x),y=sy(CAL.y),w=wx(kind,frontAt(CAL.x,CAL.y).D);const by=y-26;ctx.fillStyle=dark?'#111b2e':'#fff';ctx.strokeStyle=P.bord;ctx.lineWidth=1;rr(x-34,by-17,68,28,9);ctx.fill();ctx.stroke();icon(x-18,by-3,w,.55);txt(Math.round(w.T)+'°C',x+4,by-3,P.ink,'800 13px system-ui','left')}
+ // compass
+ txt('N',R.x+R.w-16,R.y+14,P.ink,'800 12px system-ui','center');arrow(R.x+R.w-16,R.y+40,R.x+R.w-16,R.y+23,P.ink,2,5);
+ txt('Not to scale',R.x+8,R.y+R.h-8,P.ink,'600 10px system-ui','left',P.halo);
+ ctx.restore()}
+function hl(){}
+let dtG=0;
+function icon(x,y,w,s){const k=s||1;if(w.rain>.5){cloud(x,y-3*k,7*k,'#94a3b8','#475569');rain(x-7*k,y+3*k,14*k,7*k,3,'#38bdf8')}else if(w.rain>.08){cloud(x,y-2*k,7*k,'#cbd5e1','#64748b');rain(x-5*k,y+4*k,10*k,5*k,2,'#38bdf8')}else if(w.cloud>.6)cloud(x,y,8*k,'#e2e8f0','#64748b');else if(w.cloud>.25){sun(x+5*k,y-4*k,5*k);cloud(x-2*k,y+2*k,6*k,'#f1f5f9','#64748b')}else sun(x,y,6*k)}
+// ---------- side views ----------
+function secBase(R,sky1,sky2){ctx.save();rr(R.x,R.y,R.w,R.h,12);ctx.clip();const gyy=R.y+R.h-Math.max(24,R.h*.13),g=ctx.createLinearGradient(0,R.y,0,gyy);g.addColorStop(0,sky1);g.addColorStop(1,sky2);ctx.fillStyle=g;ctx.fillRect(R.x,R.y,R.w,R.h);return gyy}
+function ground(R,gy){const P=pal();ctx.fillStyle=dark?'#2b4a33':'#6aa14f';ctx.fillRect(R.x,gy,R.w,R.y+R.h-gy);ctx.fillStyle=dark?'#3a6045':'#86bb68';ctx.fillRect(R.x,gy,R.w,3)}
+function drawSec(){
+ const R=secR,P=pal(),fs=Math.max(10,Math.min(13,R.w/28)),r=relF(kind,hour),cold=kind==='cold';
+ const gy=secBase(R,dark?'#0f2540':'#b9dcf6',dark?'#1b3558':'#e6f3fc'),top=R.y+Math.min(30,R.h*.12),av=gy-top-4,u=av/12,pk=R.w/900,kx=k=>R.x+(k+450)/900*R.w,hy=h=>gy-h;
+ // Pixel geometry (heights are stretched): cold front slope is steep (about 70 degrees), warm front slope is gentle (about 30 degrees).
+ const tanW=Math.min(.6,.62*av/(450*pk)),cs=.38,nh=av*.1,surfW=X=>Math.min(av,Math.max(0,X-r)*pk*tanW),nose=h=>.1*av*Math.sin(Math.PI*Math.min(h,nh)/nh),surfC=h=>kx(r)-cs*h+nose(h);
+ ctx.fillStyle=dark?'rgba(248,113,113,.22)':'rgba(220,38,38,.17)';ctx.fillRect(R.x,R.y,R.w,gy-R.y);
+ const cb=dark?'rgba(59,130,246,.62)':'rgba(37,99,235,.6)',eb=dark?'#93c5fd':'#1d4ed8';
+ ctx.beginPath();
+ if(cold){ctx.moveTo(R.x-10,gy);ctx.lineTo(surfC(0),gy);for(let h=av/40;h<=av+.1;h+=av/40)ctx.lineTo(surfC(h),hy(h));ctx.lineTo(R.x-10,hy(av));ctx.closePath();ctx.fillStyle=cb;ctx.fill();ctx.strokeStyle=eb;ctx.lineWidth=2.5;ctx.stroke()}
+ else{ctx.moveTo(kx(r),gy);for(let X=r;X<=450.1;X+=15)ctx.lineTo(kx(X),hy(surfW(X)));ctx.lineTo(R.x+R.w+10,hy(surfW(450)));ctx.lineTo(R.x+R.w+10,gy);ctx.closePath();ctx.fillStyle=cb;ctx.fill();ctx.strokeStyle=eb;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(kx(r),gy);for(let X=r;X<=450.1;X+=15)ctx.lineTo(kx(X),hy(surfW(X)));ctx.stroke()}
+ const cw=dark?'#cbd5e1':'#ffffff',ce=dark?'#64748b':'#94a3b8';
+ if(cold){
+  for(let i=0;i<5;i++){const X=r+150+i*65;if(X>450)continue;ctx.globalAlpha=Math.min(1,(.12+.5*sm(400,150,X-r))*1.4);cloud(kx(X),hy(av*(.2+((i*7)%3)*.04)),R.w*.028*(1.3-i*.12),cw,ce);ctx.globalAlpha=1}
+  for(let i=0;i<3;i++){const X=r-120-i*70,a=sm(-260,-60,X-r)*.8;if(a>.05){ctx.globalAlpha=a;cloud(kx(X),hy(av*(.45+i*.1)),R.w*.02,cw,ce);ctx.globalAlpha=1}}
+  const cx=kx(r+20),rp=Math.min(R.w*.045,av*.11),b0=av*.16,t0=av*.8;
+  ctx.fillStyle=dark?'#64748b':'#94a3b8';for(let h=b0,i=0;h<=t0;h+=rp*.4,i++){circ(cx+Math.sin(i*1.9)*rp*.35,hy(h),rp*(h>av*.6?1.25:1.05+.2*Math.sin(i)));ctx.fill()}
+  ctx.fillStyle=cw;for(let h=av*.3,i=0;h<=t0;h+=rp*.5,i++){circ(cx+Math.sin(i*1.9)*rp*.35+rp*.25,hy(h)-rp*.1,rp*(.8+.12*Math.cos(i*2.3)));ctx.fill()}
+  ctx.fillStyle=dark?'#e2e8f0':'#f8fafc';ctx.strokeStyle=ce;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(cx+rp*2.2,hy(t0+rp*.5),rp*3,rp*.55,0,0,7);ctx.fill();ctx.stroke();circ(cx,hy(t0),rp*.9);ctx.fill();
+  ctx.fillStyle=dark?'#475569':'#64748b';ctx.beginPath();ctx.ellipse(cx,hy(b0),rp*2.2,rp*.45,0,0,7);ctx.fill();
+  rain(kx(r-55),hy(b0),kx(r+75)-kx(r-55),b0,10,'#0ea5e9');
+  if(Math.sin(T*6)>.3)bolt(cx+rp*.6,hy(b0)+2,Math.max(8,R.w*.025));
+  for(let i=0;i<5;i++){const h0=av*(.08+i*.15),ph=(T*.9+i*.31)%1,x=surfC(h0)+rp*.8-ph*8,y=hy(h0)-ph*av*.12;ctx.globalAlpha=Math.sin(Math.PI*ph);arrow(x+4,y+15,x,y,'#dc2626',3,6,'rgba(255,255,255,.75)');ctx.globalAlpha=1}
+  arrow(R.x+R.w*.05,gy-av*.2,R.x+R.w*.05+Math.min(46,R.w*.14),gy-av*.2,'#fff',3.5,8,'rgba(30,64,175,.8)');
+  if(R.w>230){const lw=ctx.measureText('Cumulonimbus').width+12;chip('Cumulonimbus',Math.max(R.x+6,Math.min(R.x+R.w-lw-6,cx+rp*1.6)),hy(av*.52),dark?'#0b1220':'#fff',dark?'#e2e8f0':'#0f1f33',fs-1)}
+ }else{
+  const tp=(D,D1,D2)=>Math.max(.1,Math.min(1,(D-D1)/50+.1,(D2-D)/50+.1)),layer=(D1,D2,off,th,fill,edge)=>{ctx.beginPath();for(let D=D1;D<=D2+.1;D+=15)ctx.lineTo(kx(r+D),hy(surfW(r+D)+(off+th*tp(D,D1,D2))*u));for(let D=D2;D>=D1-.1;D-=15)ctx.lineTo(kx(r+D),hy(surfW(r+D)+off*u));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.stroke()}};
+  layer(280,470,.7,.35,dark?'rgba(226,232,240,.4)':'rgba(255,255,255,.8)',null);
+  for(let i=0;i<7;i++){const X=r+290+i*26,y=hy(surfW(X)+(.9+(i%2)*.4)*u);ctx.strokeStyle=dark?'#e2e8f0':'#ffffff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(kx(X),y);ctx.quadraticCurveTo(kx(X+18),y-6,kx(X+36),y+2);ctx.stroke()}
+  layer(130,285,.25,1.1,dark?'rgba(203,213,225,.78)':'rgba(226,232,240,.95)',ce);
+  layer(0,135,.1,1.8,'rgba(100,116,139,.93)',dark?'#334155':'#475569');
+  layer(-85,0,.15,.6,dark?'rgba(148,163,184,.6)':'rgba(203,213,225,.8)',null);
+  const xa=kx(r+8),xb=kx(r+130),yb=hy(surfW(r+8)+.1*u);rain(xa,yb,xb-xa,gy-yb,14,'#0ea5e9');
+  const ang=Math.atan(tanW*1);for(let i=0;i<5;i++){const ph=(T*.22+i/5)%1,X=r+10+ph*420;if(X>440)continue;const x=kx(X),y=hy(surfW(X)+.4*u);ctx.globalAlpha=Math.sin(Math.PI*ph);arrow(x-12*Math.cos(ang),y+12*Math.sin(ang),x+8*Math.cos(ang),y-8*Math.sin(ang),'#dc2626',3,6,'rgba(255,255,255,.75)');ctx.globalAlpha=1}
+  arrow(R.x+R.w*.05,gy-av*.12,R.x+R.w*.05+Math.min(40,R.w*.12),gy-av*.12,'#fb7185',3.5,8,'rgba(127,29,29,.8)')
+ }
+ ground(R,gy);
+ const fx=kx(r);if(fx>R.x+3&&fx<R.x+R.w-3){ctx.fillStyle=cold?'#2563eb':'#dc2626';ctx.beginPath();if(cold){ctx.moveTo(fx-7,gy);ctx.lineTo(fx+7,gy);ctx.lineTo(fx+7,gy-14)}else{ctx.arc(fx,gy,8,Math.PI,0)}ctx.closePath();ctx.fill()}
+ const cx=kx(0),w=wx(kind,-r);ctx.strokeStyle=dark?'#fff':'#0f1f33';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,gy);ctx.lineTo(cx,top-2);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#f59e0b';circ(cx,gy-1,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ ctx.font=`700 ${fs}px system-ui`;const cwid=ctx.measureText('Calgary 00°C').width+10;
+ chip('Calgary '+Math.round(w.T)+'°C',Math.max(R.x+6,Math.min(R.x+R.w-6-cwid,cx-cwid/2)),top+12,dark?'#111b2e':'#0f1f33','#fff',fs);
+ const sk=cold?['West','East']:['South','North'],gm=gy+(R.y+R.h-gy)/2+1;txt(sk[0],R.x+8,gm,'#fff',`700 ${fs}px system-ui`,'left');txt(sk[1],R.x+R.w-8,gm,'#fff',`700 ${fs}px system-ui`,'right');
+ if(R.h>150&&R.w>260){chip('Cold air',R.x+8,top+12+fs+9,'#1d4ed8','#fff',fs);chip('Warm air',R.x+R.w-8,top+12+fs+9,'#b91c1c','#fff',fs,'r')}
+ if(!cold&&R.w>230){const lb=(D,t,k)=>{const X=r+D,x=kx(X);if(x>R.x+50&&x<R.x+R.w-40)txt(t,x,hy(surfW(X)+k*u),dark?'#e2e8f0':'#0f1f33',`700 ${fs-1}px system-ui`,'center',P.halo)};lb(375,'Cirrus',1.9);lb(210,'Altostratus',1.9);lb(65,'Nimbostratus',2.4)}
+ if(R.h>120&&R.w>260)txt(cold?'Side view: steep slope, fast lift':'Side view: gentle slope, slow lift',R.x+R.w/2,R.y+R.h-8,'#fff',`700 ${fs-1}px system-ui`,'center');
+ ctx.restore()}
+function drawPressSec(){
+ const R=secR,P=pal(),fs=Math.max(10,Math.min(13,R.w/28)),gy=secBase(R,dark?'#14263f':'#c4d9ee',dark?'#22395a':'#eaf3fb'),top=R.y+Math.min(34,R.h*.14),mid=R.x+R.w/2,lc=R.x+R.w*.25,hc=R.x+R.w*.75,ht=gy-top;
+ const f=field(pin.x,pin.y),lowSide=f.p<101.3;
+ // grey sky on the low side, sunny on the high side
+ ctx.fillStyle=dark?'rgba(71,85,105,.55)':'rgba(100,116,139,.45)';ctx.fillRect(R.x,R.y,R.w/2,gy-R.y);ctx.fillStyle=dark?'rgba(250,204,21,.12)':'rgba(253,224,71,.28)';ctx.fillRect(mid,R.y,R.w/2,gy-R.y);
+ // clouds and rain on the low side
+ for(let i=0;i<3;i++)cloud(lc+(i-1)*R.w*.1,top+ht*.22+(i%2)*8,Math.max(10,R.w*.055),dark?'#94a3b8':'#e2e8f0',dark?'#475569':'#64748b');
+ rain(lc-R.w*.15,top+ht*.38,R.w*.3,ht*.5,9,'#0ea5e9');
+ sun(hc,top+ht*.2,Math.max(8,Math.min(15,R.w*.04)));
+ ctx.fillStyle=dark?'#2b4a33':'#6aa14f';ctx.fillRect(R.x,gy,R.w,R.y+R.h-gy);ctx.fillStyle=dark?'#3a6045':'#86bb68';ctx.fillRect(R.x,gy,R.w,3);
+ // arrows: air rises at L, sinks at H
+ const gh=Math.max(6,gy-top);
+ for(let i=0;i<3;i++){const ph=(T*.6+i/3)%1,x=lc+(i-1)*R.w*.07,y=gy-12-ph*ht*.45;ctx.globalAlpha=Math.sin(Math.PI*ph);arrow(x,y+20,x,y,'#ea580c',3.5,7,'rgba(255,255,255,.75)');ctx.globalAlpha=1}
+ for(let i=0;i<3;i++){const ph=(T*.6+i/3)%1,x=hc+(i-1)*R.w*.07,y=top+ht*.4+ph*ht*.45;ctx.globalAlpha=Math.sin(Math.PI*ph);arrow(x,y-20,x,y,'#2563eb',3.5,7,'rgba(255,255,255,.75)');ctx.globalAlpha=1}
+ const ay=gy-8,ll=R.w*.1;arrow(lc-R.w*.22,ay,lc-R.w*.22+ll,ay,P.wind,2.5,6,P.windh);arrow(mid-R.w*.02,ay,mid-R.w*.02-ll,ay,P.wind,2.5,6,P.windh);
+ arrow(hc,ay,hc+ll*1.2,ay,P.wind,2.5,6,P.windh);arrow(hc,ay,hc-ll*1.2,ay,P.wind,2.5,6,P.windh);
+ ctx.strokeStyle=dark?'#fff':'#0f1f33';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(mid,R.y+4);ctx.lineTo(mid,gy);ctx.stroke();ctx.setLineDash([]);
+ const hx=lowSide?R.x:mid;ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;rr(hx+3,R.y+3,R.w/2-6,R.h-6,10);ctx.stroke();
+ chip('Low (L)',lc,R.y+14,dark?'#7f1d1d':'#b91c1c','#fff',fs,'c');chip('High (H)',hc,R.y+14,dark?'#1e3a8a':'#1d4ed8','#fff',fs,'c');
+ if(R.h>130){txt(R.w>260?'Air rises. Clouds and rain.':'Rises: rain',lc,R.y+R.h-8,'#fff',`700 ${fs-1}px system-ui`,'center');txt(R.w>260?'Air sinks. Clear sky.':'Sinks: clear',hc,R.y+R.h-8,'#fff',`700 ${fs-1}px system-ui`,'center')}
+ chip('Your pin is here',lowSide?lc:hc,R.y+14+fs+10,'#f59e0b','#1b1200',fs-1,'c');
+ ctx.restore()}
+function draw(){dark=document.documentElement.classList.contains('dark');const P=pal();ctx.fillStyle=P.bg;ctx.fillRect(0,0,Wd,Ht);drawMap();if(mode==='P')drawPressSec();else drawSec()}
+// ---------- UI ----------
+const cache={};function setT(id,t){if(cache[id]!==t){cache[id]=t;$(id).textContent=t}}
+function dirName(d){return NAMES[Math.round(d/45)%8]}
+const FULL={N:'north',NE:'northeast',E:'east',SE:'southeast',S:'south',SW:'southwest',W:'west',NW:'northwest'};
+function uiP(){const f=field(pin.x,pin.y),dr=fromDeg(f.u,f.v),dn=dirName(dr),sp=f.sp;
+ setT('where','Your pin');setT('r1',f.p.toFixed(1));setT('l1','kPa');setT('r2',String(Math.round(sp)));setT('l2','Wind km/h');setT('r3',sp<3?'Calm':dn);setT('l3','From');
+ let a,b;if(sp<5){a='Almost calm at your pin';b='The pressure is nearly the same all around it, so air hardly moves.'}
+ else{a=`${Math.round(sp)} km/h wind from the ${FULL[dn]}`;b=(sp>45?'The lines are close together, so pressure changes fast and the wind is strong.':sp>20?'The lines are a medium distance apart, so the wind is moderate.':'The lines are far apart, so pressure changes slowly and the wind is gentle.')}
+ const c=f.p>101.8?'High pressure: air sinks here, so the sky is clear.':f.p<100.8?'Low pressure: air rises here, so clouds and rain form.':'Pressure is near normal, so the sky is partly cloudy.';
+ const st=$('st');st.className='status';setT('st',a);setT('sub',b);setT('sub2',c);setT('hMode','Pressure map');setT('hRead',f.p.toFixed(1)+' kPa, '+(sp<3?'calm':Math.round(sp)+' km/h from '+dn))}
+function uiF(){const r=relF(kind,hour),D=-r,w=wx(kind,D),dn=dirName(w.from);
+ setT('where','Weather at Calgary');setT('r1',Math.round(w.T)+'°C');setT('l1','Temperature');setT('r2',w.sky);setT('l2','Sky');setT('r3',dn+' '+Math.round(w.spd));setT('l3','Wind km/h');
+ let a,b,c='';const d0=kind==='cold'?15:3,dT=Math.round(w.T-d0);
+ if(kind==='cold'){
+  if(D>300){a='Cold front is far away';b='It is still warm and sunny in Calgary. The cold air is far to the west.'}
+  else if(D>100){a='The cold front is coming';b='Cold air pushes under warm air and lifts it. The lifted air cools and puffy clouds start to grow.'}
+  else if(D>70){a='The front is almost here';b='Wind gets gusty. Warm air is being shoved up very fast.'}
+  else if(D>-50){a='Cold front passing Calgary!';b='Cold air is heavy and steep, so it pushes warm air up fast. That makes short, heavy showers and maybe thunder.'}
+  else if(D>-200){a='The front has passed';b=`Cold air from the northwest is here. It is ${Math.abs(dT)} °C cooler and clouds are breaking up.`}
+  else{a='Clear and cooler';b=`Cold air is dry and sinks, so the sky is clear. It is ${Math.abs(dT)} °C cooler than before.`}
+ }else{
+  if(D>420){a='Warm front is far away';b='It is cool and clear in Calgary. The warm air is far to the south.'}
+  else if(D>280){a='Cirrus clouds first';b='Warm air slides up over cold air. Thin, high cirrus clouds show up first, a long way ahead.'}
+  else if(D>130){a='Clouds are thickening';b='The slope is gentle, so the sky slowly turns grey. These altostratus clouds dim the Sun. Rain is coming.'}
+  else if(D>0){a='Long, steady rain';b='Warm air climbs a gentle slope, so thick nimbostratus clouds bring rain for many hours.'}
+  else if(D>-80){a='Warm front passing';b='The wind turns to the southwest and the rain thins out.'}
+  else{a='Warm air has arrived';b=`It is ${Math.abs(dT)} °C warmer and the clouds are breaking up.`}
+ }
+ const st=$('st');st.className='status';setT('st',a);setT('sub',b);setT('sub2',kind==='cold'?'The wind swings from the southwest to the northwest as the front passes.':'The wind swings from the southeast to the southwest as the front passes.');
+ setT('hMode',(kind==='cold'?'Cold front':'Warm front'));setT('hrT','Hour '+Math.round(hour));setT('hRead',Math.round(w.T)+'°C, '+w.sky.toLowerCase()+', wind '+dn+' '+Math.round(w.spd));$('hr').value=hour}
+function tipText(){const t=$('tip').firstElementChild;const s=mode==='P'?'Wind does not go straight from H to L. Earth spins, so it bends the wind: clockwise around H, counterclockwise around L.':kind==='cold'?'A cold front is cold air pushing under warm air. Think of a heavy snow shovel scooping warm air up.':'A warm front is warm air sliding gently up over cold air, like a ramp.';if(t.textContent!==s)t.textContent=s}
+// ---------- quiz ----------
+const Q={cold:{opts:['Sunny and warm all night','Short heavy showers, maybe thunder, then clear and cooler','Steady rain all night, then warmer'],ok:1,fb:['Not quite. A cold front is coming from the west. Its cold air will reach Calgary tonight.','Correct! The cold front pushes warm air up fast, so showers are short and heavy. Then cold, dry air brings clear skies and a temperature drop.','Not quite. Steady rain and warmer air belong to a warm front. A cold front is short and stormy, then cooler.']},
+ warm:{opts:['Quick thunderstorm, then clear and colder','Clear and cool all night','Clouds thicken, long steady rain, then milder'],ok:2,fb:['Not quite. That is a cold front. A warm front slides up a gentle slope, so the rain is long and steady, not short and stormy.','Not quite. Cirrus and grey clouds are already on the way from the south, and the warm front is coming.','Correct! Warm air climbs a gentle slope, so clouds thicken in order (cirrus, altostratus, nimbostratus) and rain falls for hours. Then it gets about 6 °C warmer.']}};
+let quiz=false;
+function openQuiz(){quiz=true;playing=false;hour=6;$('play').textContent='Play';$('app').classList.add('q');$('ctl').hidden=true;$('quiz').hidden=false;$('qFb').textContent='';$('qGo').hidden=true;
+ const o=$('qOpts');o.innerHTML='';Q[kind].opts.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;b.onclick=()=>pick(i,b);o.appendChild(b)});$('qOpts').firstElementChild.focus()}
+function pick(i,b){const q=Q[kind],good=i===q.ok;[...$('qOpts').children].forEach(x=>x.classList.remove('right','wrong'));b.classList.add(good?'right':'wrong');$('qFb').textContent=q.fb[i];$('qFb').style.color=good?'var(--good)':'var(--bad)';$('qFb').style.fontWeight='700';$('qGo').hidden=!good}
+function closeQuiz(){quiz=false;$('app').classList.remove('q');$('ctl').hidden=false;$('quiz').hidden=true}
+$('fore').onclick=openQuiz;$('qBack').onclick=closeQuiz;$('qGo').onclick=()=>{closeQuiz();if(hour>=24)hour=0;playing=true;$('play').textContent='Pause'};
+// ---------- controls ----------
+function setMode(m){mode=m;playing=false;$('play').textContent='Play';closeQuiz();$('mP').setAttribute('aria-pressed',String(m==='P'));$('mF').setAttribute('aria-pressed',String(m==='F'));$('vP').hidden=m!=='P';$('vF').hidden=m!=='F';isoD=true;tipText()}
+$('mP').onclick=()=>setMode('P');$('mF').onclick=()=>setMode('F');
+function setKind(k){kind=k;$('fC').setAttribute('aria-pressed',String(k==='cold'));$('fW').setAttribute('aria-pressed',String(k==='warm'));hour=0;playing=false;$('play').textContent='Play';tipText()}
+$('fC').onclick=()=>setKind('cold');$('fW').onclick=()=>setKind('warm');
+$('hr').oninput=e=>{playing=false;$('play').textContent='Play';hour=+e.target.value};
+$('play').onclick=()=>{if(playing){playing=false}else{if(hour>=23.95)hour=0;playing=true}$('play').textContent=playing?'Pause':'Play'};
+const move=(f)=>{const mx=(H.x+L.x)/2,my=(H.y+L.y)/2,sep=Math.hypot(H.x-L.x,H.y-L.y);if(sep*f<420)f=420/Math.max(sep,1);for(const k of [H,L]){k.x=mx+(k.x-mx)*f;k.y=my+(k.y-my)*f}clampCentres();isoD=true};
+$('bClose').onclick=()=>move(.65);$('bApart').onclick=()=>move(1.5);$('bReset').onclick=()=>{Object.assign(H,DEF.H);Object.assign(L,DEF.L);pin.x=1080;pin.y=760;clampCentres();isoD=true};
+// drag
+function ptr(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointerdown',e=>{if(mode!=='P')return;const[px,py]=ptr(e);if(px<mapR.x||px>mapR.x+mapR.w||py<mapR.y||py>mapR.y+mapR.h)return;
+ const dH=Math.hypot(px-sx(H.x),py-sy(H.y)),dL=Math.hypot(px-sx(L.x),py-sy(L.y)),lim=30;
+ if(Math.min(dH,dL)<lim){drag=dH<dL?H:L;selKey=dH<dL?'H':'L'}else{drag=pin}
+ cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});mv(px,py);e.preventDefault()});
+function mv(px,py){if(!drag)return;drag.x=wxp(px);drag.y=wyp(py);clampCentres();isoD=true}
+cv.addEventListener('pointermove',e=>{if(drag){const[px,py]=ptr(e);mv(px,py)}});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('keydown',e=>{if(mode!=='P')return;const k=e.key;if(k==='h'||k==='H'){selKey='H';return}if(k==='l'||k==='L'){selKey='L';return}
+ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[k];if(!d)return;const o=selKey==='H'?H:L;o.x+=d[0]*30;o.y+=d[1]*30;clampCentres();isoD=true;e.preventDefault()});
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!document.hidden){T+=dt;dtG=dt;if(playing){hour=Math.min(24,hour+dt*1.7);if(hour>=24){playing=false;$('play').textContent='Play'}}
+  if(mode==='P')uiP();else uiF();draw()}
+ requestAnimationFrame(loop)}
+window.frontsLab={state:()=>({mode,kind,hour,H:{...H},L:{...L},pin:{...pin},pinField:field(pin.x,pin.y),cal:wx(kind,-relF(kind,hour))}),setHour:h=>{hour=h},field,wx,relF,setPin:(x,y)=>{pin.x=x;pin.y=y},moveH:(x,y)=>{H.x=x;H.y=y;isoD=true},moveL:(x,y)=>{L.x=x;L.y=y;isoD=true}};
+setMode('P');size();tipText();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

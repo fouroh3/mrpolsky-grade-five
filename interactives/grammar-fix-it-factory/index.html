@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fix-It Factory: spot and fix grammar mistakes</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.belt{position:relative;height:18px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,var(--soft) 14px 28px);background-size:28px 100%;animation:belt 1.2s linear infinite;border:1px solid var(--line)}
+@keyframes belt{to{background-position:28px 0}}
+.lights{display:flex;gap:6px;align-items:center}
+.lt{width:14px;height:14px;border-radius:50%;background:var(--line);border:2px solid var(--muted)}
+.lt.now{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.lt.ok{background:var(--good);border-color:var(--good)}.lt.miss{background:var(--prep);border-color:var(--prep)}
+.sheet{padding:16px 14px;display:flex;flex-wrap:wrap;gap:8px 5px;justify-content:center;align-content:center;min-height:118px}
+.w{min-height:46px;padding:6px 10px;border-radius:12px;border:2px solid transparent;background:var(--soft);font-weight:800;font-size:19px;cursor:pointer}
+.w:hover{border-color:var(--muted)}
+.w.sel{border-color:var(--accent);background:var(--accent-soft)}
+.w.fixed{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.w.cleared{background:transparent;color:var(--muted);cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:50px}
+.chip{min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--card);font-weight:800;font-size:17px;cursor:pointer;box-shadow:var(--shadow)}
+.chip:hover{background:var(--accent-soft)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 9px;margin-right:6px}
+.end{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;flex:1}
+.end .big{font-size:34px;font-weight:900;color:var(--accent)}
+.stars{font-size:26px;letter-spacing:4px}
+@media (max-width:520px){.w{font-size:17px;padding:5px 8px;min-height:44px}.sheet{padding:10px 8px;min-height:100px}}
+
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
+html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Fix-It Factory</span><h1>Spot the mistake. Fix the sentence.</h1>
+<p class="sub">Tap the word that is wrong, then pick the fix. Some sentences are perfect!</p></div><div class="hud" id="hud"></div></div>
+<div class="stage" id="stage">
+ <div class="row"><div class="lights" id="lights" aria-label="Progress"></div><span class="spacer"></span><span class="count" id="cnt"></span></div>
+ <div class="belt" aria-hidden="true"></div>
+ <div class="card sheet" id="sheet" role="group" aria-label="Sentence"></div>
+ <div class="chips" id="chips" role="group" aria-label="Fixes"></div>
+ <div class="fb" id="fb">A sentence has rolled in. Read it. Is there one mistake?</div>
+ <div class="row"><button class="btn" id="perfect">Looks perfect</button><button class="btn" id="hint">Hint</button><button class="btn" id="hear">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="next" disabled>Next</button></div>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+// opts[0] is the correct fix. raw:true means options replace the whole token.
+const T={agree:'Subject-verb agreement',tense:'Verb tense',apos:'Apostrophes',homo:'Look-alike words',cap:'Capital letters',comma:'Commas',spell:'Spelling',pron:'Pronouns',usage:'Word choice'};
+const POOL=[
+ {t:'The goalie make a huge save.',b:2,o:['makes','making','maked'],g:'agree',w:'“Goalie” is one person, so the verb needs an -s: makes.'},
+ {t:'My friends and I was building a snow fort.',b:4,o:['were','is','be'],g:'agree',w:'“My friends and I” is more than one, so we use were, not was.'},
+ {t:'Its a perfect day for skating.',b:0,o:['It’s','Its’','Itss'],g:'apos',w:'It’s means “it is”. The apostrophe takes the place of the missing i.'},
+ {t:'The dog wagged it’s tail happily.',b:3,o:['its','its’','it is'],g:'apos',w:'Its (no apostrophe) shows the tail belongs to the dog. It’s always means “it is”.'},
+ {t:'There going to win the championship.',b:0,o:['They’re','Their','There'],g:'homo',w:'They’re = they are. Say “They are going to win”: it works!'},
+ {t:'I put you’re hat on the shelf.',b:3,o:['your','youre','you are'],g:'homo',w:'Your shows the hat belongs to you. You’re means “you are”.'},
+ {t:'She is taller then her brother.',b:3,o:['than','then','them'],g:'homo',w:'Than is for comparing two things. Then is for time (“and then we left”).'},
+ {t:'Our flight leaves tomorow morning.',b:3,o:['tomorrow','tommorow','tomorrowe'],g:'spell',w:'Tomorrow has one m and two r’s.'},
+ {t:'The twin’s shared a bedroom for years.',b:1,o:['twins','twins’','twin'],g:'apos',w:'A plain plural (more than one) does not need an apostrophe. Apostrophes show ownership or missing letters.'},
+ {t:'The childrens boots were by the door.',b:1,o:['children’s','childrens’','childs'],g:'apos',w:'Children is already plural, so we add ’s to show the boots belong to them.'},
+ {t:'Yesterday we walk to the lake.',b:2,o:['walked','walks','walking'],g:'tense',w:'“Yesterday” tells us it already happened, so we use the past tense: walked.'},
+ {t:'Tomorrow, I will went to the rink.',b:4,o:['go','went','going'],g:'tense',w:'After “will” we use the plain verb: will go.'},
+ {t:'Last night, Mom bringed us hot chocolate.',b:3,o:['brought','brang','brings'],g:'tense',w:'Bring is an irregular verb. Its past tense is brought, not “bringed”.'},
+ {t:'toronto is the biggest city in Canada.',b:0,o:['Toronto','TORONTO','toronto,'],g:'cap',w:'City names are proper nouns, and proper nouns start with a capital letter.'},
+ {t:'We visited Banff in july.',b:4,o:['July','JULY','Julie'],g:'cap',w:'Months are proper nouns. They start with a capital letter.',r:1},
+ {t:'Jake and me built a robot.',b:2,o:['I','mine','myself'],g:'pron',w:'Say it alone: “I built a robot.” Not “me built”. So it is Jake and I.'},
+ {t:'She gave the ticket to he.',b:5,o:['him','his','hes'],g:'pron',w:'After the word “to” we use him (the object form), not he.'},
+ {t:'Each of the players have a water bottle.',b:4,o:['has','having','are'],g:'agree',w:'“Each” means one at a time, so it is singular: each … has.'},
+ {t:'My brother and sister likes to fish.',b:4,o:['like','liking','is like'],g:'agree',w:'Two people (brother and sister) need the plural verb: like.'},
+ {t:'Before we left, Dad pack the car.',b:4,o:['packed','packs','packing'],g:'tense',w:'“Before we left” is in the past, so the verb is past too: packed.'},
+ {t:'Yes I would love another pancake.',b:0,o:['Yes,','Yes;','Yes:'],g:'comma',raw:1,w:'A comma follows a starter word like “Yes” to give the reader a small pause.'},
+ {t:'Whos going to the game?',b:0,o:['Who’s','Whose','Whos’'],g:'apos',w:'Who’s means “who is”. Whose (no apostrophe) shows ownership.'},
+ {t:'I ate to sandwiches at lunch.',b:2,o:['two','too','tu'],g:'homo',w:'Two is the number 2. “To” points toward something and “too” means also.'},
+ {t:'The principle of our school is kind.',b:1,o:['principal','principel','principals'],g:'homo',w:'Principal ends in “pal”: the principal is your pal. A principle is a rule.'},
+ {t:'Mia didn’t spoke to anyone all day.',b:2,o:['speak','spoken','speaks'],g:'tense',w:'After didn’t we use the plain verb: didn’t speak.'},
+ {t:'The cheetah ran quick across the field.',b:3,o:['quickly','quicker','quickest'],g:'usage',w:'“Quickly” tells how it ran. A word that describes a verb is an adverb, and many end in -ly.'},
+ {t:'Maya and Zoe packed her bags.',b:4,o:['their','his','its'],g:'pron',w:'Two girls own the bags, so the pronoun must be plural: their.'},
+ {t:'We didn’t see no bears on the trail.',b:3,o:['any','none','nobody'],g:'usage',w:'“Didn’t” already says no. Adding “no” makes a double negative. Use any.'},
+ {t:'I seen a moose near the cabin.',b:1,o:['saw','sawn','see'],g:'tense',w:'Saw is the past tense on its own. Seen needs a helper: I have seen.'},
+ {t:'She sings beautiful.',b:1,o:['beautifully','beauty','beautifuler'],g:'usage',w:'“Sings” is a verb, so we need an adverb to describe it: beautifully.'},
+ {t:'Their canoe drifted slowly toward the shore.',b:-1,g:'homo',w:'Their shows the canoe belongs to them. Correct!'},
+ {t:'It’s colder than it was yesterday.',b:-1,g:'apos',w:'It’s = it is, and than compares. All correct!'},
+ {t:'Dad and I were baking bannock.',b:-1,g:'pron',w:'“Dad and I” is plural, so were is right. Correct!'},
+ {t:'Each player has a jersey.',b:-1,g:'agree',w:'Each is singular, so has is right.'},
+ {t:'My cousin’s dog chased the ball.',b:-1,g:'apos',w:'One cousin owns the dog, so ’s is right.'},
+ {t:'We saw two moose by the lake.',b:-1,g:'homo',w:'Two (the number) is right. Moose stays moose in the plural!'}
+];
+const N=8;
+const sc=Score($('#hud'));
+let deck=[],i=0,cur=null,toks=[],sel=-1,done=false,missed=false,firsts=0,hinted=false;
+function lights(){$('#lights').innerHTML=deck.map((_,k)=>`<span class="lt ${k<i?(deck[k].res||'ok'):''} ${k===i?'now':''}"></span>`).join('')}
+function start(){deck=shuffle(POOL).slice(0,N);i=0;firsts=0;sc.reset();show()}
+function show(){
+ if(i>=N){end();return}
+ cur=deck[i];toks=cur.t.split(' ');sel=-1;done=false;missed=false;hinted=false;
+ $('#sheet').innerHTML=toks.map((w,k)=>`<button class="w" data-k="${k}" aria-label="Word ${k+1}: ${esc(w)}">${esc(w)}</button>`).join('');
+ $$('.w').forEach(b=>b.addEventListener('click',()=>pickWord(+b.dataset.k)));
+ $('#chips').innerHTML='';$('#next').disabled=true;$('#perfect').disabled=false;$('#hint').disabled=false;
+ $('#cnt').textContent=`Sentence ${i+1} of ${N}`;lights();
+ fb($('#fb'),'','A sentence has rolled in. Read it. Is there one mistake?');
+}
+function strip(w){const m=w.match(/[.,!?]+$/);return m?[w.slice(0,-m[0].length),m[0]]:[w,'']}
+function pickWord(k){
+ if(done)return;sel=k;$$('.w').forEach((b,j)=>b.classList.toggle('sel',j===k));
+ if(k!==cur.b){
+  if(cur.b<0){wrong(`“${esc(strip(toks[k])[0])}” is fine. In fact, this whole sentence is correct!`);}
+  else wrong(`“${esc(strip(toks[k])[0])}” is fine. Look at the other words again.`);
+  $('#chips').innerHTML='';return}
+ const opts=shuffle(cur.o);
+ $('#chips').innerHTML=opts.map(o=>`<button class="chip">${esc(o)}</button>`).join('');
+ $$('.chip').forEach(c=>c.addEventListener('click',()=>pickFix(c.textContent)));
+ fb($('#fb'),'','Yes, that word needs a fix. Which fix is right?');
+}
+function wrong(msg){missed=true;sc.wrong();const f=$('#fb');fb(f,'bad',msg);anim(f,'shake');lights()}
+function pickFix(o){
+ if(done)return;
+ if(o!==cur.o[0]){missed=true;sc.wrong();anim($('#sheet'),'shake');const sh=cur.raw?o:strip(toks[cur.b])[0];
+  fb($('#fb'),'bad',`“${esc(o)}” does not fix it. Try another fix. Think: ${esc(cur.w)}`);return}
+ const [base,p]=strip(toks[cur.b]);toks[cur.b]=cur.raw?o:o+p;
+ const b=$$('.w')[cur.b];b.textContent=toks[cur.b];b.classList.remove('sel');b.classList.add('fixed');anim(b,'pop');
+ finish(true,`Fixed! <span class="tag">${T[cur.g]}</span>${esc(cur.w)}`)}
+function finish(ok,msg){
+ done=true;$$('.w').forEach(b=>b.disabled=true);$('#chips').innerHTML='';
+ if(!missed){firsts++;sc.right(10+Math.min(sc.streak,5)*2)}else{sc.pts+=3;sc.render()}
+ deck[i].res=missed?'miss':'ok';lights();
+ fb($('#fb'),'good',msg);say(toks.join(' '));
+ $('#next').disabled=false;$('#perfect').disabled=true;$('#hint').disabled=true;$('#next').focus()}
+$('#perfect').addEventListener('click',()=>{if(done)return;
+ if(cur.b<0){finish(true,`Right, nothing to fix. <span class="tag">${T[cur.g]}</span>${esc(cur.w)}`)}
+ else{wrong(`There is a mistake hiding in this one. Look for a word that does not fit. Tip: this one is about <b>${T[cur.g].toLowerCase()}</b>.`)}});
+$('#hint').addEventListener('click',()=>{if(done)return;hinted=true;missed=true;fb($('#fb'),'',cur.b<0?'Hint: this sentence might already be perfect.':`Hint: it is about <b>${T[cur.g].toLowerCase()}</b>.`)});
+$('#hear').addEventListener('click',()=>say(toks.join(' ')));
+$('#next').addEventListener('click',()=>{if(i>=N){$('#next').textContent='Next';start()}else{i++;show()}});
+function end(){i=N;
+ const stars=firsts>=7?'★★★':firsts>=5?'★★☆':'★☆☆';
+ $('#sheet').innerHTML=`<div class="end"><span class="stars" aria-label="${stars.split('★').length-1} stars">${stars}</span><span class="big">${firsts} / ${N}</span><span>fixed right the first time</span></div>`;
+ $('#chips').innerHTML='';$('#cnt').textContent='Shift complete';
+ fb($('#fb'),'good',firsts>=7?'Master mechanic! Your best streak is saved on this device.':'Good shift! Play again for new sentences. Each shift is different.');
+ $('#next').textContent='New shift';$('#next').disabled=false;$('#perfect').disabled=true;$('#hint').disabled=true;
+ i=N}
+start();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Polygon Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Name that shape</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Name it</button><button class="btn" id="m2" aria-pressed="false">Regular?</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,S,ans;
+function reg(n,r,rot){var p=[];for(var i=0;i<n;i++){var a=(rot||-90)*Math.PI/180+i*2*Math.PI/n;p.push([100+r*Math.cos(a),80+r*Math.sin(a)])}return p}
+var NAMES={3:'Triangle',4:'Quadrilateral',5:'Pentagon',6:'Hexagon',7:'Heptagon',8:'Octagon'};
+var SH=[
+ {p:reg(3,70),n:3,r:1,l:'equilateral triangle'},{p:[[40,130],[160,130],[120,30]],n:3,r:0,l:'triangle'},{p:[[40,40],[160,40],[160,120],[40,120]],n:4,r:0,l:'rectangle'},
+ {p:[[50,30],[150,30],[150,130],[50,130]],n:4,r:1,l:'square'},{p:[[60,30],[170,30],[140,130],[30,130]],n:4,r:0,l:'parallelogram'},{p:[[70,30],[130,30],[170,130],[30,130]],n:4,r:0,l:'trapezoid'},
+ {p:reg(5,68),n:5,r:1,l:'regular pentagon'},{p:[[40,110],[60,35],[120,25],[170,70],[130,130]],n:5,r:0,l:'pentagon'},{p:reg(6,68,0),n:6,r:1,l:'regular hexagon'},{p:[[30,80],[70,30],[140,30],[170,80],[140,130],[70,130]],n:6,r:0,l:'hexagon'},
+ {p:reg(7,68),n:7,r:1,l:'regular heptagon'},{p:reg(8,68,-67.5),n:8,r:1,l:'regular octagon'},{p:[[40,40],[100,25],[170,50],[160,100],[120,130],[60,120],[30,90],[35,60]],n:8,r:0,l:'octagon'},
+ {curve:1,n:0,l:'circle (curved, so not a polygon)'},{open:1,n:0,l:'open shape (not closed, so not a polygon)'}];
+function svg(s){var h='<svg class="fig" viewBox="0 0 200 160" role="img" aria-label="A shape">';
+ if(s.curve)h+='<circle cx="100" cy="80" r="62" fill="#1464ed" fill-opacity=".25" stroke="#1464ed" stroke-width="4"/>';
+ else if(s.open)h+='<polyline points="40,130 60,40 120,30 170,70 130,130" fill="none" stroke="#1464ed" stroke-width="4" stroke-linejoin="round"/>';
+ else h+='<polygon points="'+s.p.map(function(q){return q.join(',')}).join(' ')+'" fill="#1464ed" fill-opacity=".25" stroke="#1464ed" stroke-width="4" stroke-linejoin="round"/>'+s.p.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="#0f172a"/>'}).join('');
+ return h+'</svg>'}
+function nx(){S=SH[Math.floor(Math.random()*SH.length)];if(mode===2){var pl=SH.filter(function(x){return x.n>0});S=pl[Math.floor(Math.random()*pl.length)]}draw()}
+function draw(){var opts,right;
+ if(mode===1){opts=['Triangle','Quadrilateral','Pentagon','Hexagon','Heptagon','Octagon','Not a polygon'];right=S.n?NAMES[S.n]:'Not a polygon'}else{opts=['Regular','Irregular'];right=S.r?'Regular':'Irregular'}
+ $('pane').innerHTML=svg(S)+'<div class="q">'+(mode===1?'What is this shape?':'Are all the sides and all the angles equal?')+'</div><div class="ch" id="ch">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><p id="f" role="status" style="margin:6px 0"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=b.textContent===right;b.classList.add(ok?'good':'bad');$('f').innerHTML=ok?'<b>Yes!</b> '+(S.n?'It has '+S.n+' straight sides, all closed in: a '+S.l+'.':'It is a '+S.l+'. A polygon needs straight sides and must be closed.'):'Count the straight sides, and check that the shape is closed with no curves.';if(ok)$('nx').hidden=false}});$('nx').onclick=nx}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);nx()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};nx();
+
+})();
+</script></body></html>

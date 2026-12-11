@@ -1,0 +1,135 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Mounties, Then and Now</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+html.dark{--sk1:#14233f;--sk2:#2a3f66;--hill:#39507a;--bld:#c9d6ea;--bld2:#8da3c6}
+:root{--sk1:#bfdcf5;--sk2:#fdf1d6;--hill:#d8c79a;--bld:#f7f1e4;--bld2:#b8a67a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{display:grid;gap:8px;padding:8px;max-width:1100px;margin:0 auto}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1}
+.stage{position:relative;height:clamp(170px,38vh,270px);border-radius:14px;overflow:hidden;background:var(--sk1)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.stage .yr{position:absolute;left:12px;top:8px;font:800 clamp(26px,5vw,38px)/1 Manrope,sans-serif;color:var(--ink);text-shadow:0 1px 0 var(--paper)}
+.stage .tip{position:absolute;right:10px;bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.steps{display:flex;gap:4px}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:13px}
+.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.panel p{margin:0 0 6px}.big{font:800 20px/1.2 Manrope,sans-serif;margin:0 0 4px}
+.nav{display:flex;gap:8px;margin-top:6px}.nav .btn{flex:1}
+.verdict{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;color:#fff}
+.ch{display:grid;gap:6px;margin-top:6px}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.note{font-size:12.5px;color:var(--muted)}
+.yrbig{font:800 30px/1 Manrope,sans-serif;color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tok{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.stamp{transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.tok,.stamp{transition:none;animation:none}}
+.who{padding:6px 10px;border-radius:10px;background:var(--soft);margin:6px 0}
+.march{animation:march 14s linear infinite alternate}@keyframes march{from{transform:translateX(0)}to{transform:translateX(-40px)}}@media(prefers-reduced-motion:reduce){.march{animation:none}}
+.rowbtn{cursor:pointer}.rowbtn:focus-visible rect.hit{stroke:var(--blue);stroke-width:3}
+
+/* NWMP theme: scarlet, navy and gold, shared with the other March West / Mounties activities */
+:root{--blue:#b3202a;--soft:#f6efd9;--line:#d8c9a0;--paper:#fffaf0;--bg:#e9eef7;--gold:#8a6a12;--navy:#14213d}
+html.dark{--blue:#ff8a96;--soft:#223257;--line:#41557f;--paper:#1a2744;--bg:#0c1424;--gold:#e8c35e}
+.app{padding:0;gap:0}
+.top{margin:0;padding:9px 12px;background:linear-gradient(100deg,#14213d,#1d3158);color:#fff;border-bottom:4px solid #b3202a;box-shadow:0 3px 0 #d9b04a;justify-content:flex-start;gap:6px 12px;position:relative;z-index:2}
+.top .crest{width:40px;height:40px;flex:none}
+.top h1{font-size:clamp(14px,2.4vw,19px);letter-spacing:.09em;text-transform:uppercase;color:#fff}
+.top h1 small{display:block;color:#e8d9a8;font:600 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;margin-top:3px}
+.top .hint{color:#e8d9a8;margin-left:auto;font-size:12.5px}
+.app>*:not(.top){margin:8px 8px 0}.app>*:last-child{margin-bottom:8px}
+.panel,.mapwrap{border-color:#d8c9a0}
+.panel{border-left:5px solid #b3202a;background:var(--paper)}
+.panel h2,.big{color:var(--navy)}html.dark .panel h2,html.dark .big{color:#fff}
+.btn.pri{background:#b3202a;border-color:#b3202a;color:#fff;box-shadow:0 3px 0 #7b1219}html.dark .btn.pri{color:#fff}
+.tag{background:var(--navy);color:#e8c35e;letter-spacing:.07em}
+@media(max-width:560px){.top .hint{display:none}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="crest" viewBox="0 0 48 48"><circle cx="24" cy="27" r="19" fill="#b3202a" stroke="#d9b04a" stroke-width="3"/><circle cx="24" cy="27" r="14" fill="none" stroke="#d9b04a" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M24 15l3 7 8 .6-6 5 2 8-7-4.2-7 4.2 2-8-6-5 8-.6z" fill="#fbf6e6"/><path d="M14 9l3 4 4-3 3 4 3-4 4 3 3-4v6H14z" fill="#d9b04a" stroke="#8a6a12" stroke-width=".8"/></symbol></defs></svg><div class="app">
+<div class="top"><svg class="crest" aria-hidden="true" viewBox="0 0 48 48"><use href="#crest"/></svg><h1>The Mounties, then and now<small>North-West Mounted Police · 1873 to today</small></h1><p class="hint">Step through 150 years, then flip to “today”.</p></div>
+<div class="stage" id="stage"></div>
+<div class="steps" id="steps" role="tablist" aria-label="Years"></div>
+<div class="tabs" role="group" aria-label="View"><button class="btn" id="b-then" aria-pressed="true">Then</button><button class="btn" id="b-now" aria-pressed="false">What it means today</button></div>
+<div class="panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+})();
+</script>
+<script>
+(function(){})();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var E=[
+{y:'1873',h:'A police force for the West',t:'After the Cypress Hills killings of at least 20 Assiniboine (Nakoda) people, Parliament created the North-West Mounted Police on May 23, 1873. The land was huge, the settlers were few, and Canada wanted peace and order before the settlers came.',n:'Many people still ask: whose peace, and whose order? The NWMP were also part of a plan to open the West to settlement.'},
+{y:'1874',h:'The Great March West',t:'About 300 men, with horses, wagons, cannons and cattle, marched from Manitoba across the prairie in 1874. Some turned back, but most arrived. They built Fort Macleod and stopped the whisky trade.',n:'A single police force, with the same rules for everyone, was a new idea on the Canadian prairie. Fort Macleod is still a town today.'},
+{y:'1877',h:'Treaty 7',t:'The Mounties had built trust with Blackfoot leaders, including Crowfoot. In 1877 the Blackfoot Confederacy, the Tsuut’ina and the Stoney Nakoda signed Treaty 7. The buffalo were disappearing, and leaders wanted the best deal for their people.',n:'Treaties are still in force. The treaty promises, and how they were kept, are still discussed in Alberta today.'},
+{y:'1885',h:'The railway and the rebellion',t:'In 1885 the Métis and some First Nations, led by Louis Riel and Gabriel Dumont, resisted Canada. The Mounties fought at Duck Lake. The CPR carried troops west fast, and the conflict ended in defeat. Riel was hanged.',n:'Many Métis and First Nations people lost land and rights. Louis Riel is now seen by many as a hero and a founder of Manitoba.'},
+{y:'1898',h:'The Klondike Gold Rush',t:'Thousands rushed north for gold. Sam Steele and the Mounties kept order at the Chilkoot and White Passes, and required each person to bring a year of supplies. Dawson City stayed peaceful compared to many gold towns.',n:'The Yukon became a territory in 1898. The police brought Canadian law to the North.'},
+{y:'1920',h:'The RCMP',t:'In 1920 the NWMP joined with the Dominion Police and became the Royal Canadian Mounted Police (RCMP), a national force. Mounties also fought in the South African War and both World Wars.',n:'Today the RCMP serves every province and territory except Ontario and Quebec for provincial policing, and much of the country’s small towns.'},
+{y:'Today',h:'A symbol, and a force to keep improving',t:'The red serge, the Musical Ride and Sergeant Preston have made the Mountie a symbol of Canada. The RCMP is also working on its history with First Nations, Métis and Inuit peoples, and on being fair to everyone.',n:'You can see the red serge on Canada Day, at Remembrance Day and at royal visits.'}];
+
+var st=0,mode='then';
+function rider(x,y,s,flag){return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="17" ry="7.5" fill="#5b3a1a"/><path d="M12 -4 l9 -11 l6 3 l-8 12z" fill="#5b3a1a"/><path d="M-14 -3 q-8 4 -9 14" stroke="#5b3a1a" stroke-width="3" fill="none"/>'
+ +[-10,-4,6,12].map(function(l){return '<rect x="'+l+'" y="6" width="3" height="13" fill="#4a2f14"/>'}).join('')
+ +'<rect x="-3" y="-17" width="9" height="13" rx="3" fill="#c81e1e"/><circle cx="1.5" cy="-21" r="4.2" fill="#e8c39a"/><rect x="-4" y="-27" width="11" height="3" fill="#6b4423"/><rect x="-1" y="-31" width="5" height="5" fill="#6b4423"/>'
+ +(flag?'<line x1="8" y1="-17" x2="8" y2="-46" stroke="#4a2f14" stroke-width="1.6"/><path d="M8 -46 h16 v9 h-16z" fill="#c81e1e"/>':'')+'</g>'}
+function tipi(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><polygon points="0,-46 -24,0 24,0" fill="'+(c||'#e8d5a8')+'" stroke="#8b6b3a" stroke-width="2"/><path d="M0 -46 l-2 -8 M0 -46 l3 -8" stroke="#8b6b3a" stroke-width="2"/><polygon points="0,-18 -6,0 6,0" fill="#6b4a22"/></g>'}
+function tent(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><polygon points="0,-30 -26,0 26,0" fill="#f2efe6" stroke="#8b8b8b" stroke-width="2"/><polygon points="0,-30 -4,0 4,0" fill="#555"/></g>'}
+function wagon(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-18" y="-18" width="36" height="14" rx="3" fill="#d9c9a0" stroke="#8b6b3a" stroke-width="2"/><path d="M-18 -18 q18 -16 36 0" fill="#f2efe6" stroke="#8b6b3a" stroke-width="2"/><circle cx="-10" cy="-2" r="7" fill="none" stroke="#5b3a1a" stroke-width="3"/><circle cx="12" cy="-2" r="7" fill="none" stroke="#5b3a1a" stroke-width="3"/></g>'}
+function pine(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-2" y="-6" width="4" height="8" fill="#5b3a1a"/><polygon points="0,-44 -13,-6 13,-6" fill="#2f6b4f"/><polygon points="0,-58 -10,-28 10,-28" fill="#3a7d5c"/></g>'}
+function mtn(pts,c){return '<polygon points="'+pts+'" fill="'+c+'"/>'}
+function sceneG(i){var g='';
+ if(i===0){g+=tipi(90,200,1.5)+tipi(150,205,1.1,'#d9c08c')+tipi(48,208,.9);g+=rider(430,214,2.2,true);g+='<text x="230" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="var(--ink)" stroke="var(--sk2)" stroke-width="3" paint-order="stroke">One small force, a huge land</text>'}
+ if(i===1){g+='<g class="march">';for(var k=0;k<9;k++){var x=40+k*66,y=206+((k%3)-1)*8,sc=1+(k%3)*.1;g+=rider(x,y,sc*1.35,k===0)}g+=wagon(150,232,1.1)+wagon(340,236,1.1)+wagon(520,232,1.1)+'</g>'}
+ if(i===2){g+=[0,1,2,3].map(function(k){return tipi(60+k*52,212,1.05+k%2*.15)}).join('')+tent(420,214,1.2)+tent(480,216,1)+tent(545,212,1.15);g+=rider(300,218,1.8,true);g+='<path d="M302 150 v-30 M302 120 h20 v12 h-20z" stroke="#4a2f14" stroke-width="2" fill="#c81e1e"/>'}
+ if(i===3){g+='<path d="M0 220 L640 206" stroke="#5b3a1a" stroke-width="6"/>';for(var t=10;t<640;t+=24)g+='<line x1="'+t+'" y1="'+(220-t*.022)+'" x2="'+(t+4)+'" y2="'+(232-t*.022)+'" stroke="#5b3a1a" stroke-width="5"/>';
+  g+='<g transform="translate(120 190)"><rect x="0" y="-26" width="70" height="26" fill="#2b2b2b"/><rect x="46" y="-44" width="24" height="18" fill="#2b2b2b"/><rect x="-2" y="-52" width="12" height="26" fill="#444"/><circle cx="14" cy="4" r="8" fill="#5b3a1a"/><circle cx="52" cy="4" r="8" fill="#5b3a1a"/><circle cx="-6" cy="-62" r="9" fill="#e8e8e8" opacity=".7"/><circle cx="-18" cy="-78" r="12" fill="#e8e8e8" opacity=".5"/></g>';
+  [0,1,2].forEach(function(k){g+='<g transform="translate('+(205+k*54)+' 190)"><rect x="0" y="-22" width="48" height="22" fill="#7a2e22"/><circle cx="10" cy="4" r="7" fill="#5b3a1a"/><circle cx="38" cy="4" r="7" fill="#5b3a1a"/></g>'});
+  g+=rider(470,222,1.5,false)+rider(530,226,1.5,false)+rider(590,224,1.5,false)}
+ if(i===4){g+=mtn('0,230 90,90 170,230','#cfd9e6')+mtn('120,230 260,60 400,230','#e6edf5')+mtn('330,230 470,100 640,230','#cfd9e6')+'<polygon points="260,60 232,112 260,100 280,116" fill="#fff"/>'+pine(30,232,1.2)+pine(610,232,1.1);
+  var pts=[[70,226],[130,206],[110,186],[170,170],[150,150],[210,134],[240,112],[262,88]];
+  g+='<polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="2 6"/>';
+  pts.forEach(function(p,i){g+='<circle cx="'+p[0]+'" cy="'+(p[1]-6)+'" r="5" fill="#3b4a66"/><rect x="'+(p[0]-5)+'" y="'+(p[1]-3)+'" width="10" height="8" rx="2" fill="#a0522d"/>'});
+  g+='<line x1="262" y1="88" x2="262" y2="62" stroke="#4a2f14" stroke-width="2"/><path d="M262 62 h20 v11 h-20z" fill="#c81e1e"/>'}
+ if(i===5){g+='<circle cx="320" cy="110" r="64" fill="#fff" stroke="#c81e1e" stroke-width="7"/><circle cx="320" cy="110" r="50" fill="#c81e1e"/><polygon points="320,66 331,98 365,98 338,118 348,152 320,132 292,152 302,118 275,98 309,98" fill="#fff"/><path d="M262 178 q58 24 116 0" fill="none" stroke="#c9a227" stroke-width="7"/>';
+  g+=rider(120,226,1.6,false)+rider(190,230,1.6,false)+rider(450,230,1.6,false)+rider(520,226,1.6,false)}
+ if(i===6){for(var r=0;r<2;r++)for(var k=0;k<7;k++){g+=rider(100+k*72,(r?238:216),r?1.7:1.4,false)}
+  g+='<g transform="translate(320 90)"><path d="M0 -30 L9 -9 L32 -9 L13 6 L20 29 L0 15 L-20 29 L-13 6 L-32 -9 L-9 -9z" fill="#c81e1e" opacity=".85"/></g>'}
+ return g}
+function stage(){var h='<svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Scene for '+E[st].y+'"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(st===3?'#f2b36b':'var(--sk1)')+'"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient></defs><rect x="-1200" y="-200" width="3040" height="460" fill="url(#sk)"/><circle cx="'+(st===3?520:90)+'" cy="'+(st===3?96:56)+'" r="24" fill="#f6c667" opacity=".85"/>';
+ if(st!==4)h+='<path d="M-1200 214 L-1200 400 L1840 400 L1840 214 Q1500 196 1160 210 T480 206 T0 214Z" fill="var(--hill)" transform="translate(0 0)"/><path d="M0 214 Q160 190 320 206 T640 200 V260 H0Z" fill="var(--hill)"/>';
+ else h+='<rect x="-1200" y="226" width="3040" height="200" fill="#e9eff7"/>';
+ h+=sceneG(st);return h+'</svg><div class="yr">'+E[st].y+'</div><div class="tip">'+(E[st].tip||'')+'</div>'}
+var TIPS=['Parliament creates the NWMP','Crossing the prairie','Treaty 7','Duck Lake and Batoche','Klondike','Now the RCMP','Still changing'];
+function draw(){var e=E[st];e.tip=TIPS[st];
+ $('pane').innerHTML='<div class="big">'+e.h+'</div>'+(mode==='then'?'<p>'+e.t+'</p>':'<p class="who">'+e.n+'</p>')+'<div class="nav"><button class="btn" id="bk"'+(st?'':' disabled')+'>← Back</button><button class="btn pri" id="nx"'+(st<E.length-1?'':' disabled')+'>'+(st<E.length-1?'Next: '+E[st+1].y+' →':'The end')+'</button></div>';
+ $('stage').innerHTML=stage();
+ document.querySelectorAll('#steps button').forEach(function(b,i){b.setAttribute('aria-selected',i===st)});
+ $('b-then').setAttribute('aria-pressed',mode==='then');$('b-now').setAttribute('aria-pressed',mode==='now');
+ $('bk').onclick=function(){if(st>0){st--;draw()}};$('nx').onclick=function(){if(st<E.length-1){st++;draw()}}}
+$('steps').innerHTML=E.map(function(e,i){return '<button role="tab" data-i="'+i+'">'+e.y+'</button>'}).join('');
+$('steps').onclick=function(e){var b=e.target.closest('button');if(!b)return;st=+b.dataset.i;draw()};
+$('b-then').onclick=function(){mode='then';draw()};$('b-now').onclick=function(){mode='now';draw()};
+var q=location.search.match(/step=(\d+)/);if(q)st=Math.min(E.length-1,+q[1]);if(/mode=now/.test(location.search))mode='now';draw();
+})();
+</script></body></html>

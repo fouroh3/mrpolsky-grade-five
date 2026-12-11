@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5874a"/><stop offset=".5" stop-color="#f6c280"/><stop offset="1" stop-color="#fde9c2"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#fff2c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6bb86"/><stop offset="1" stop-color="#c88e5c"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1d10" stop-opacity="0"/><stop offset="1" stop-color="#3b1d10" stop-opacity=".35"/></linearGradient>
+<pattern id="brk" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="none"/><path d="M0 .5H22M0 5.5H22M5.5 .5V5.5M16.5 5.5V10" stroke="#6f321c" stroke-opacity=".35" stroke-width="1" fill="none"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="610" cy="175" r="150" fill="url(#sun)"/>
+<circle cx="610" cy="175" r="34" fill="#fffbe6"/>
+<g fill="#fff" opacity=".35"><ellipse cx="120" cy="80" rx="90" ry="9"/><ellipse cx="180" cy="98" rx="60" ry="6"/><ellipse cx="450" cy="55" rx="80" ry="7"/><ellipse cx="720" cy="95" rx="60" ry="6"/></g>
+<!-- far citadel mound -->
+<g opacity=".9">
+<path d="M380 262 L420 226 H770 L800 250 V270 H380Z" fill="#d79f6c"/>
+<rect x="470" y="206" width="150" height="22" fill="#cf9363"/>
+<rect x="480" y="190" width="46" height="18" fill="#c98c5d"/>
+<rect x="640" y="210" width="70" height="18" fill="#cf9363"/>
+<path d="M470 214H620M480 198H526" stroke="#b97a4c" stroke-width="1.5"/>
+<g stroke="#b97a4c" stroke-width="2"><path d="M490 190v18M500 190v18M510 190v18"/></g>
+</g>
+<!-- distant acacia trees -->
+<g fill="#7a8a5a" opacity=".8"><ellipse cx="30" cy="252" rx="30" ry="12"/><ellipse cx="780" cy="258" rx="26" ry="10"/></g>
+<g stroke="#6a4a30" stroke-width="3"><path d="M30 252v22M780 258v16"/></g>
+<!-- town row -->
+<g>
+<rect x="-10" y="262" width="120" height="90" fill="#b9633c"/><rect x="-10" y="262" width="120" height="8" fill="#9c4a2a"/>
+<rect x="110" y="276" width="100" height="76" fill="#c9764a"/><rect x="110" y="276" width="100" height="8" fill="#a85a35"/>
+<rect x="210" y="256" width="110" height="96" fill="#bb6a42"/><rect x="210" y="256" width="110" height="8" fill="#9c4a2a"/>
+<rect x="470" y="268" width="110" height="84" fill="#c26e45"/><rect x="470" y="268" width="110" height="8" fill="#a15330"/>
+<rect x="580" y="250" width="130" height="102" fill="#b2603a"/><rect x="580" y="250" width="130" height="8" fill="#93472a"/>
+<rect x="710" y="272" width="100" height="80" fill="#c9764a"/><rect x="710" y="272" width="100" height="8" fill="#a85a35"/>
+<g fill="url(#brk)"><rect x="-10" y="262" width="120" height="90"/><rect x="110" y="276" width="100" height="76"/><rect x="210" y="256" width="110" height="96"/><rect x="470" y="268" width="110" height="84"/><rect x="580" y="250" width="130" height="102"/><rect x="710" y="272" width="100" height="80"/></g>
+<g fill="#4a2414"><rect x="30" y="290" width="14" height="10"/><rect x="70" y="290" width="14" height="10"/><rect x="140" y="300" width="14" height="10"/><rect x="240" y="282" width="14" height="10"/><rect x="280" y="282" width="14" height="10"/><rect x="500" y="294" width="14" height="10"/><rect x="620" y="276" width="14" height="10"/><rect x="670" y="276" width="14" height="10"/><rect x="745" y="298" width="14" height="10"/>
+<path d="M50 352v-34a9 9 0 0 1 18 0v34Z"/><path d="M165 352v-30a9 9 0 0 1 18 0v30Z"/><path d="M540 352v-30a9 9 0 0 1 18 0v30Z"/><path d="M640 352v-34a9 9 0 0 1 18 0v34Z"/></g>
+<rect x="240" y="244" width="30" height="12" fill="#a78450"/><path d="M240 244l5-6h20l5 6z" fill="#8c6c3e"/>
+<path d="M610 250v-26M616 250v-26" stroke="#7a5230" stroke-width="3"/><path d="M606 224h14" stroke="#7a5230" stroke-width="3"/>
+</g>
+<!-- kiln and smoke -->
+<path d="M395 352 V318 Q395 296 420 296 Q445 296 445 318 V352Z" fill="#a85a35"/>
+<path d="M395 352 V318 Q395 296 420 296 Q445 296 445 318 V352Z" fill="url(#brk)"/>
+<path d="M410 352v-14a10 10 0 0 1 20 0v14z" fill="#2f160c"/><path d="M414 352v-8a6 6 0 0 1 12 0v8z" fill="#f08a2c"/>
+<path d="M420 292 q-14 -22 6 -40 q18 -18 -4 -44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/>
+<!-- ground -->
+<rect y="348" width="800" height="102" fill="url(#gnd)"/>
+<path d="M0 372 H800" stroke="#a87444" stroke-width="2" opacity=".5"/>
+<path d="M0 380 Q200 386 400 380 T800 382 V386 Q600 392 400 386 T0 386Z" fill="#9c6a3c" opacity=".35"/>
+<!-- bricks stack left -->
+<g transform="translate(40 385)">
+<rect x="0" y="22" width="60" height="12" fill="#b9633c"/><rect x="5" y="10" width="60" height="12" fill="#c9764a"/><rect x="0" y="-2" width="60" height="12" fill="#b9633c"/>
+<path d="M30 -2v12M20 10v12M44 10v12M30 22v12" stroke="#6f321c" stroke-opacity=".5"/>
+</g>
+<!-- raw stone basket -->
+<g transform="translate(125 392)"><path d="M0 0 H52 L46 36 H6Z" fill="#8a6a3c"/><path d="M0 0 H52" stroke="#6f5230" stroke-width="3"/><path d="M8 10 H45M10 20 H42M12 30 H40" stroke="#6f5230" stroke-opacity=".6"/>
+<circle cx="12" cy="-2" r="7" fill="#c2410c"/><circle cx="25" cy="-5" r="8" fill="#d4531a"/><circle cx="38" cy="-2" r="7" fill="#b3380c"/><circle cx="31" cy="-10" r="6" fill="#e0662b"/></g>
+<!-- PERSON behind bench -->
+<g transform="translate(330 352) scale(1.3) translate(-330 -352)">
+<ellipse cx="330" cy="352" rx="150" ry="10" fill="#3b1d10" opacity=".18"/>
+<!-- torso -->
+<path d="M292 352 L296 296 Q300 284 322 282 Q344 284 350 296 L354 352Z" fill="#a46a44"/>
+<!-- hair + head -->
+<circle cx="296" cy="252" r="11" fill="#1f1510"/>
+<rect x="315" y="270" width="14" height="16" rx="5" fill="#9a6340"/>
+<ellipse cx="324" cy="256" rx="15" ry="18" fill="#a46a44"/>
+<path d="M308 254 Q306 232 324 232 Q342 232 340 254 Q336 244 324 244 Q312 244 308 254Z" fill="#1f1510"/>
+<circle cx="331" cy="257" r="1.5" fill="#2a1a12"/><circle cx="321" cy="257" r="1.5" fill="#2a1a12"/>
+<!-- cloth shawl -->
+<path d="M296 296 Q316 288 340 296 L354 352 L324 352 Z" fill="#b3411f"/>
+<path d="M296 296 Q316 288 340 296 L342 304 Q318 296 298 304Z" fill="#f3e3c3"/>
+<path d="M292 320 L354 340" stroke="#f3e3c3" stroke-width="4" opacity=".0"/>
+<!-- necklace -->
+<path d="M306 294 Q324 316 342 294" fill="none" stroke="#d4531a" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7"/>
+<!-- arms -->
+<path d="M298 298 Q276 318 270 340" fill="none" stroke="#a46a44" stroke-width="13" stroke-linecap="round"/>
+<path d="M346 298 Q372 316 378 338" fill="none" stroke="#a46a44" stroke-width="13" stroke-linecap="round"/>
+<g stroke="#f3e3c3" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 5"><path d="M276 326 L270 338"/><path d="M374 324 L378 336"/></g>
+<circle cx="270" cy="342" r="7" fill="#a46a44"/><circle cx="378" cy="341" r="7" fill="#a46a44"/>
+</g>
+<!-- BENCH -->
+<g>
+<rect x="190" y="344" width="290" height="16" fill="#8a5a38"/>
+<rect x="190" y="344" width="290" height="4" fill="#b98253"/>
+<rect x="196" y="360" width="278" height="58" fill="#a8573a"/>
+<rect x="196" y="360" width="278" height="58" fill="url(#brk)"/>
+<rect x="196" y="360" width="278" height="58" fill="url(#shade)"/>
+<!-- mat -->
+<rect x="215" y="336" width="240" height="9" fill="#efe0b8"/><path d="M215 340H455" stroke="#c9b27a" stroke-width="1"/>
+<!-- bead strings -->
+<path d="M222 335 Q250 312 282 335" fill="none" stroke="#c2410c" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 10"/>
+<path d="M395 335 Q420 316 446 335" fill="none" stroke="#2e8b8b" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 9"/>
+<path d="M388 335 Q352 322 394 335" fill="none" stroke="#f1e6cf" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 9"/>
+<g><circle cx="300" cy="332" r="6" fill="#d4531a"/><circle cx="310" cy="333" r="5" fill="#b3380c"/><circle cx="318" cy="331" r="5" fill="#e0662b"/><circle cx="360" cy="332" r="5.5" fill="#c2410c"/><circle cx="370" cy="333" r="5" fill="#f1e6cf"/></g>
+<!-- bow drill -->
+<path d="M410 330 L452 330" stroke="#5a3a20" stroke-width="3" stroke-linecap="round"/>
+<path d="M418 322 Q432 318 446 322" fill="none" stroke="#5a3a20" stroke-width="2"/>
+<!-- small pot -->
+<path d="M240 335 q-2 -14 10 -14 q12 0 10 14z" fill="#9c3d22"/><rect x="240" y="332" width="20" height="3" fill="#2f160c" opacity=".5"/>
+</g>
+<!-- storage jars right -->
+<g>
+<g transform="translate(540 340)"><path d="M0 0 Q-24 20 -18 54 Q0 66 18 54 Q24 20 0 0Z" fill="#b8472a"/><path d="M-20 30 Q0 36 20 30M-19 40 Q0 46 19 40" stroke="#2f160c" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="0" cy="0" rx="9" ry="3" fill="#7a2c18"/></g>
+<g transform="translate(590 356)"><path d="M0 0 Q-30 24 -22 64 Q0 78 22 64 Q30 24 0 0Z" fill="#c9553a"/><path d="M-25 36 Q0 44 25 36M-23 48 Q0 56 23 48" stroke="#2f160c" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="0" cy="0" rx="11" ry="3.5" fill="#8a3520"/></g>
+<g transform="translate(655 380)"><path d="M0 0 Q-20 16 -15 44 Q0 54 15 44 Q20 16 0 0Z" fill="#b8472a"/><ellipse cx="0" cy="0" rx="8" ry="3" fill="#7a2c18"/></g>
+</g>
+<!-- small foreground weeds -->
+<g stroke="#6f7a3a" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M10 440q4-18 8-22M18 440q0-14-6-24M690 440q4-18 10-22M700 440q0-14-4-24M760 436q4-16 8-18"/></g>
+<rect y="395" width="800" height="55" fill="url(#shade)" opacity=".5"/>
+</svg>

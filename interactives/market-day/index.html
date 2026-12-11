@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Farm to Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--teal-soft:#e3f4f1;--gold:#b45309;--gold-soft:#fbf1df;--good:#15803d;--bad:#b91c1c;--good-soft:#e5f5ea;--bad-soft:#fdecec;
+  --sky1:#a9d6ee;--sky2:#f9e8c6;--sun:#ffd36a;--sand:#ecd8ab;--sand2:#dcbf88;--dune:#e4c993;--dune2:#d6b67b;
+  --water:#3d8fbb;--water2:#69bde0;--waterline:#bfe6f5;
+  --field0:#c9a468;--field1:#aab45b;--field2:#88ad4b;--field3:#6e9a3b;--crop:#557f28;--grain:#e2b33c;--furrow:#9b7444;
+  --brick:#d59c63;--brick2:#b97b45;--roof:#9a6235;--door:#58381f;--shade:rgba(90,55,20,.16);
+  --skin:#a56a42;--hair:#2a1c12;--robe1:#f4ecdc;--robe2:#2f8088;--robe3:#c55a2f;--robe4:#6d5db3;--robe5:#d4a52c;
+  --palm:#4c7a31;--palm2:#5f9139;--trunk:#8a5e38;--reed:#6b8f39;
+  --stone:#a59a8a;--stone2:#8b806f;--silver:#d5dce3;--silver2:#9fa9b4;--coin:#d9b44a;--coin2:#a9831f;--fire:#f28a24;--smoke:#d8d0c6;
+  --cloth1:#c0442f;--cloth2:#2d6fa8;--cloth3:#e0b23a;--bread:#d79a4e;--bread2:#b8772f;--fish:#8fa9b8;--fish2:#6b8797;
+  --awn1:#c8553d;--awn2:#2f8088;--awn3:#d9a43a;--awn4:#6d5db3;--awnw:#fbf3e3;--cloud:rgba(255,255,255,.7);
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 18px rgba(16,35,69,.07);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;--blue:#7fb0ff;
+  --teal:#5eead4;--teal-soft:#123c3c;--gold:#f6b65a;--gold-soft:#3a2d17;--good:#6ee7a0;--bad:#fca5a5;--good-soft:#123a2a;--bad-soft:#3d1d24;
+  --sky1:#15274a;--sky2:#5a4560;--sun:#f3b75a;--sand:#7c6a48;--sand2:#6a5a3b;--dune:#736242;--dune2:#655535;
+  --water:#1f5a7c;--water2:#3c87ad;--waterline:#6fb3d3;
+  --field0:#7a6340;--field1:#68763a;--field2:#577530;--field3:#486a28;--crop:#7fae45;--grain:#d9a838;--furrow:#5d4627;
+  --brick:#9d724b;--brick2:#855c39;--roof:#6c4628;--door:#2c1c0f;--shade:rgba(0,0,0,.25);
+  --skin:#94603c;--hair:#1a120b;--robe1:#d9cfba;--robe2:#2b7078;--robe3:#ad5130;--robe4:#5f54a0;--robe5:#bd9327;
+  --palm:#3e6629;--palm2:#4d7a30;--trunk:#6f4b2d;--reed:#567430;
+  --stone:#8a8072;--stone2:#71675a;--silver:#c3cad2;--silver2:#87919c;--coin:#d0a940;--coin2:#9a7619;--fire:#f5932e;--smoke:#9d958c;
+  --awnw:#e9dcc2;--cloud:rgba(170,160,200,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 12px 6px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:17px;margin:0;line-height:1.15;letter-spacing:-.01em}
+.kicker{font-size:11.5px;color:var(--teal);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1 1 100%;background:var(--soft);border-radius:12px;padding:3px}
+.tab{white-space:nowrap;min-height:40px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 4px}
+.tab .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:11.5px;font-weight:700;color:var(--ink);flex:none}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tab[aria-selected="true"] .n{background:var(--teal);color:var(--paper)}
+@media (min-width:640px){.tabs{flex:0 1 560px}}
+@media (min-width:640px) and (max-width:860px){.tab{font-size:12.5px;gap:4px}}
+
+.step{flex:1;min-height:0;display:none;grid-template-rows:minmax(110px,1fr) auto}
+.step.active{display:grid}
+.scene{min-height:0;position:relative;overflow:hidden;background:var(--sky2)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{background:var(--paper);border-top:1px solid var(--line);padding:10px 12px 12px;overflow:auto;max-height:68vh;display:flex;flex-direction:column;gap:8px}
+@media (min-width:700px) and (min-aspect-ratio:3/2), (min-width:1000px){
+  .step{grid-template-rows:1fr;grid-template-columns:1fr minmax(320px,370px)}
+  .panel{border-top:0;border-left:1px solid var(--line);max-height:none;padding:16px 18px;gap:11px}
+  h1{font-size:20px}
+}
+.phead{display:flex;align-items:center;gap:6px}
+.phead h2{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:800;margin:0;flex:1;line-height:1.2}
+.btn{min-height:40px;min-width:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--muted);padding:6px 8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lead{margin:0;color:var(--muted)}
+.lead b,.lead strong{color:var(--ink)}
+.def{font-style:normal;border-bottom:1px dotted var(--muted)}
+.fb{margin:0;padding:8px 10px;border-radius:10px;background:var(--soft);min-height:40px;font-size:13.5px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.warm{background:var(--gold-soft)}
+.pretend{font-size:11.5px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:1px 7px;border-radius:999px;white-space:nowrap}
+
+/* farm */
+.toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tog{min-height:48px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;cursor:pointer;padding:5px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;font-size:13px;line-height:1.15;text-align:center}
+.tog small{font-weight:500;color:var(--muted);font-size:11.5px}
+.tog[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.tog[aria-pressed="true"] small{color:var(--teal)}
+.meter{display:flex;flex-direction:column;gap:4px}
+.meter .lbl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.meter .lbl b{color:var(--ink)}
+.bar{position:relative;height:16px;border-radius:8px;background:var(--line);overflow:visible}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--field2),var(--grain));transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.bar .eat{position:absolute;top:0;bottom:0;border-radius:8px 0 0 8px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.0) 0 5px,rgba(0,0,0,.12) 5px 8px)}
+.bar .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);transition:all .3s}
+.chip.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+.sublbl{font-size:12px;color:var(--muted);font-weight:600}
+
+/* barter */
+.status{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px}
+.need{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.need i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);display:inline-grid;place-items:center;font-style:normal;font-size:10px}
+.need.got i{background:var(--good);border-color:var(--good);color:var(--paper)}
+.trades{margin-left:auto;font-weight:700;color:var(--muted)}
+.stallinfo{font-size:13.5px;padding:6px 10px;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0}
+.basket{display:flex;flex-wrap:wrap;gap:6px}
+.item{min-height:42px;padding:4px 12px 4px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;font-size:13px}
+.item:hover{border-color:var(--teal)}
+.item svg{width:30px;height:30px;flex:none}
+.item .ct{color:var(--muted);font-weight:600}
+
+/* money */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--soft);padding:3px;border-radius:11px}
+.seg button{min-height:40px;border:0;background:transparent;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted);line-height:1.1;padding:2px 4px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.sub{display:none;flex-direction:column;gap:8px}
+.sub.active{display:flex}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.buyrow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}
+.buyrow .btn{padding:6px 6px}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.gallery button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;padding:2px;display:grid;place-items:center}
+.gallery button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.gallery svg{width:36px;height:36px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper output{min-width:34px;text-align:center;font-weight:800;font-size:18px;font-family:Manrope,"DM Sans",sans-serif}
+
+/* taxes */
+.slider{display:flex;flex-direction:column;gap:2px}
+.slider label{display:flex;justify-content:space-between;font-weight:700;font-size:13.5px}
+.slider label span{color:var(--gold)}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--gold);cursor:pointer}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv{padding:5px 8px;border-radius:10px;background:var(--soft);font-size:12.5px;color:var(--muted);line-height:1.25}
+.kv b{display:block;font-size:16px;color:var(--ink);font-family:Manrope,"DM Sans",sans-serif}
+.kv.bad b{color:var(--bad)}.kv.good b{color:var(--good)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.5px}
+.svc div{display:flex;align-items:center;gap:6px;min-width:0}
+.svc .m{flex:none;width:34px;height:7px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.svc .m i{position:absolute;inset:0 auto 0 0;background:var(--teal);transition:width .4s}
+.today{font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin:0}
+.today b{color:var(--teal)}
+
+@media (max-width:699px){
+  .panel{padding:8px 12px 10px;gap:6px}
+  .phead h2{font-size:15px}
+  .lead,.fb{font-size:13px}
+  .kv b{display:inline;font-size:15px;margin-right:4px}
+}
+.show-short{display:none}
+@media (max-height:700px) and (max-width:699px){
+  .hide-short{display:none}.show-short{display:inline}
+}
+@media (max-width:420px){
+  .tab .lbl-long{display:none}
+  .kicker{display:none}
+}
+@media (min-width:421px){.tab .lbl-short{display:none}}
+
+/* art */
+.art .sky{fill:url(#gsky)}
+.fade{transition:opacity .6s ease, transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hidden-art{opacity:0;pointer-events:none}
+.pop{transform-box:fill-box;transform-origin:50% 100%}
+.pop.hidden-art{transform:scale(.4) translateY(10px)}
+.canal{stroke:var(--water2);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:7 5;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.beam{transform-box:view-box;transform-origin:378px 258px;animation:dip 3.4s ease-in-out infinite}
+@keyframes dip{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+.oxmove{animation:plough 7s ease-in-out infinite alternate}
+@keyframes plough{from{transform:translateX(0)}to{transform:translateX(96px)}}
+.boat{animation:sail 9s ease-in-out infinite alternate}
+@keyframes sail{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+.smoke circle{animation:puff 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.smoke circle:nth-child(2){animation-delay:1s}.smoke circle:nth-child(3){animation-delay:2s}
+@keyframes puff{0%{opacity:0;transform:translateY(6px) scale(.6)}30%{opacity:.85}100%{opacity:0;transform:translateY(-22px) scale(1.5)}}
+.glow{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.65}to{opacity:1}}
+.crop{transition:opacity .5s}
+.stall{cursor:pointer}
+.stall .sel{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:6 4;opacity:0;transition:opacity .2s}
+.stall.on .sel{opacity:1}
+.stall:focus{outline:none}
+.stall:focus-visible .sel{opacity:1;stroke-dasharray:none}
+.stall:hover .awning{filter:brightness(1.07)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.bounce{animation:bounce .5s}
+@keyframes bounce{40%{transform:translateY(-8px)}}
+.pan,.beam2{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.svc-art{transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+.nowrap{white-space:nowrap}
+.colA,.colB{display:contents}
+.show-narrow{display:none}
+@media (max-width:699px){.hide-narrow{display:none}.show-narrow{display:inline}}
+@media (min-width:560px) and (max-width:999px) and (max-aspect-ratio:3/2){
+  .panel.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-content:start}
+  .panel.two .phead{grid-column:1/-1}
+  .panel.two .colA,.panel.two .colB{display:flex;flex-direction:column;gap:8px;min-width:0}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.tlog{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.tl-h{font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal,#0f766e)}
+.tl-row{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:var(--soft,#edf4ff);font-size:13px;animation:tlin .35s ease}
+.tl-row svg{width:22px;height:22px;flex:none}.tl-n{width:18px;height:18px;border-radius:50%;background:var(--teal,#0f766e);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.tl-ar{opacity:.6}.tl-t{margin-left:auto;color:var(--muted,#536481);font-size:12px}
+.tl-empty{font-size:13px;color:var(--muted,#536481);padding:8px 10px;border:1px dashed var(--line,#e3eaf4);border-radius:10px}
+@keyframes tlin{from{opacity:0;transform:translateY(-6px)}}
+.scene{position:relative}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf 1.9s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--dx),420px) rotate(520deg);opacity:.9}}
+@media (max-height:760px) and (max-width:620px){.tlog{display:none}}
+</style>
+<link id="topic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
+<style id="topic-skin">
+/* Mesopotamian clay tablet: baked clay header with wedge marks, brick rule */
+:root{--bg:#efe0bf;--paper:#fff8e6;--line:#d8bd88;--ink:#2d1d0b;--muted:#6a5230;--clay:#b8743f}
+html.dark{--bg:#18110b;--paper:#2a1e12;--line:#5a4426;--clay:#7d4a24}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.03em}
+header.top{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg stroke='%23000' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8l7 3-7 3M14 6v10M18 8l6 3-6 3M8 24l6 3-6 3M18 26h9M20 22v10'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(#c98a52,#a9672f);color:#fff4dc;border-bottom:4px solid #6a3c18;box-shadow:0 3px 0 #d9b27a}
+.kicker{color:#ffe7b0;letter-spacing:.14em;text-transform:uppercase}
+.brand h1{color:#fff6e0;text-shadow:0 2px 0 rgba(80,40,10,.45)}
+.tabs{background:rgba(70,35,10,.3)}
+.tab{background:rgba(255,240,205,.16);border-color:rgba(255,240,205,.5);color:#fff4dc}
+.tab[aria-selected="true"]{background:#fff3d4;color:#5a3010;border-color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><span class="kicker">Ancient economies</span><h1>From Farm to Market</h1></div>
+  <div class="tabs" role="tablist" aria-label="Steps">
+    <button class="tab" role="tab" id="tab-farm" aria-controls="step-farm" data-step="farm"><span class="n">1</span><span class="lbl-long">Farm &amp; surplus</span><span class="lbl-short">Farm</span></button>
+    <button class="tab" role="tab" id="tab-barter" aria-controls="step-barter" data-step="barter"><span class="n">2</span><span class="lbl-long">Barter</span><span class="lbl-short">Barter</span></button>
+    <button class="tab" role="tab" id="tab-money" aria-controls="step-money" data-step="money"><span class="n">3</span><span class="lbl-long">Money &amp; banks</span><span class="lbl-short">Money</span></button>
+    <button class="tab" role="tab" id="tab-taxes" aria-controls="step-taxes" data-step="taxes"><span class="n">4</span><span class="lbl-long">Taxes</span><span class="lbl-short">Taxes</span></button>
+  </div>
+</header>
+
+<!-- SHARED DEFS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="-40" x2="0" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/>
+    </linearGradient>
+    <symbol id="i-pot" viewBox="0 0 40 40"><path d="M13 6h14v3c0 1-2 2-2 3 6 3 9 8 9 13 0 7-6 11-14 11S6 32 6 25c0-5 3-10 9-13 0-1-2-2-2-3z" fill="var(--robe3)"/><path d="M9 21h22" stroke="var(--awnw)" stroke-width="2"/><path d="M8 26h24" stroke="var(--door)" stroke-width="1.5" opacity=".5"/></symbol>
+    <symbol id="i-bread" viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="15" ry="9" fill="var(--bread)"/><ellipse cx="20" cy="21" rx="13" ry="7" fill="var(--bread2)" opacity=".35"/><path d="M12 18l4 5M18 16l4 6M24 16l4 5" stroke="var(--awnw)" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 40 40"><path d="M5 20c6-8 18-9 25 0-7 9-19 8-25 0z" fill="var(--fish)"/><path d="M29 20l8-7v14z" fill="var(--fish2)"/><circle cx="12" cy="18.5" r="1.8" fill="var(--hair)"/><path d="M17 15c2 3 2 7 0 10" stroke="var(--fish2)" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-cloth" viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="22" rx="3" fill="var(--cloth2)"/><path d="M6 15h28M6 25h28" stroke="var(--cloth3)" stroke-width="3"/><path d="M6 20h28" stroke="var(--awnw)" stroke-width="1.5"/></symbol>
+    <symbol id="i-dates" viewBox="0 0 40 40"><path d="M6 20h28l-4 13H10z" fill="var(--brick2)"/><g fill="var(--roof)"><ellipse cx="13" cy="18" rx="3.5" ry="5"/><ellipse cx="20" cy="17" rx="3.5" ry="5"/><ellipse cx="27" cy="18" rx="3.5" ry="5"/><ellipse cx="16.5" cy="13" rx="3.5" ry="5"/><ellipse cx="23.5" cy="13" rx="3.5" ry="5"/></g><path d="M8 24h24" stroke="var(--door)" stroke-width="1" opacity=".5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 40 40"><path d="M20 4c9 0 16 7 16 16s-7 15-16 16S4 29 4 20 11 4 20 4z" fill="var(--coin)"/><path d="M20 8c7 0 12 5 12 12s-5 12-12 12S8 27 8 20s5-12 12-12z" fill="var(--coin2)" opacity=".22"/><g fill="var(--coin2)"><circle cx="16" cy="20" r="7.5"/><circle cx="9.5" cy="20" r="3"/><circle cx="10.5" cy="14.5" r="3"/><circle cx="14.5" cy="11" r="3"/><circle cx="10.5" cy="25.5" r="3"/><circle cx="14.5" cy="29" r="3"/><circle cx="19.5" cy="28.5" r="2.6"/><path d="M19 14.5 L31.5 13.5 Q30.5 18 24.5 19 Z"/><path d="M19 23 L30.5 27.5 Q27.5 22 23.5 21 Z"/><circle cx="23.5" cy="13" r="2.2"/></g><circle cx="20.5" cy="17.2" r="1.3" fill="var(--coin)"/></symbol>
+    <symbol id="i-cowrie" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="11" ry="15" fill="#efe4cf"/><ellipse cx="20" cy="20" rx="11" ry="15" fill="none" stroke="#c9b48f" stroke-width="1.5"/><path d="M20 8c-2 8-2 16 0 24" stroke="#8a6d45" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M17 12h2M17 17h2M17 22h2M17 27h2M21 12h2M21 17h2M21 22h2M21 27h2" stroke="#8a6d45" stroke-width="1.2"/></symbol>
+    <symbol id="i-spade" viewBox="0 0 40 40"><path d="M17 4h6v8h-6z" fill="#7c8d6a"/><path d="M11 12h18l1 22-6-3-4 4-4-4-6 3z" fill="#8fa07b"/><path d="M20 15v15" stroke="#5d6e4c" stroke-width="1.5"/></symbol>
+    <symbol id="i-knife" viewBox="0 0 40 40"><path d="M8 34c2-12 10-24 24-30l2 3C24 13 17 22 14 34z" fill="#8fa07b"/><circle cx="10.5" cy="35" r="3" fill="none" stroke="#7c8d6a" stroke-width="2"/><path d="M14 28c3-8 9-15 16-20" stroke="#5d6e4c" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-qin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#8d9a74"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#6e7b57" stroke-width="1.5"/><rect x="15" y="15" width="10" height="10" fill="var(--paper)" stroke="#6e7b57" stroke-width="1.5"/><path d="M10 18v4M30 18v4" stroke="#6e7b57" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- STEP 1 FARM -->
+<section class="step" id="step-farm" role="tabpanel" aria-labelledby="tab-farm">
+  <div class="scene">
+    <svg class="art" id="farmArt" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A village beside a river with fields. It grows into a town as you add farming improvements."></svg>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Grow more food</h2><button class="btn ghost" id="farmReset">Reset</button><button class="btn" data-go="barter">Next &rarr;</button></div>
+    <p class="lead">Ten farming families live by the river. Each family eats <b>10 baskets</b> of grain a year. <span class="pretend">pretend numbers</span><span class="hide-short"> Switch on new farming tools:</span></p>
+    <div class="toggles">
+      <button class="tog" aria-pressed="false" data-imp="canal">Canals<small>+30 baskets</small></button>
+      <button class="tog" aria-pressed="false" data-imp="shaduf">Shaduf<small>+20 baskets</small></button>
+      <button class="tog" aria-pressed="false" data-imp="plough">Ox plough<small>+20 baskets</small></button>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="lbl"><span>Harvest <b id="mHarvest">100</b></span><span>Families eat <b>100</b></span><span>Extra (<span class="def">surplus</span>) <b id="mExtra">0</b></span></div>
+      <div class="bar"><div class="fill" id="mFill"></div><div class="eat" style="width:55.6%"></div><div class="mark" style="left:55.6%"></div></div>
+    </div>
+    <div class="hide-short"><div class="sublbl" id="chipsLbl">People freed to do other jobs: 0</div>
+      <div class="chips" id="jobChips"></div></div>
+    <p class="fb" id="farmFb" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- STEP 2 BARTER -->
+<section class="step" id="step-barter" role="tabpanel" aria-labelledby="tab-barter">
+  <div class="scene">
+    <svg class="art" id="barterArt" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-label="A market with four stalls. Choose a stall to trade with."></svg>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Barter: swap goods</h2><button class="btn ghost" id="barterHint">Hint</button><button class="btn ghost" id="barterReset">Start over</button></div>
+    <p class="lead"><b>Barter</b> means swapping goods without money. You are a potter with 3 pots. Get <b>bread, fish and cloth</b>. Pick a stall, then tap something in your basket to offer it.</p>
+    <div class="status"><span class="need" data-need="bread"><i></i>Bread</span><span class="need" data-need="fish"><i></i>Fish</span><span class="need" data-need="cloth"><i></i>Cloth</span><span class="trades" id="tradeCt">Trades: 0</span></div>
+    <div class="stallinfo" id="stallInfo"></div>
+    <div class="basket" id="basket" aria-label="Your basket"></div>
+    <p class="fb" id="barterFb" aria-live="polite"></p>
+    <div class="tlog" id="tradeLog" aria-label="Your trades so far"></div>
+  </div>
+</section>
+
+<!-- STEP 3 MONEY -->
+<section class="step" id="step-money" role="tabpanel" aria-labelledby="tab-money">
+  <div class="scene">
+    <svg class="art" id="moneyArt" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+  <div class="panel">
+    <div class="phead hide-short"><h2>Money makes it easier</h2><button class="btn" data-go="taxes">Next &rarr;</button></div>
+    <div class="seg" role="group" aria-label="Part">
+      <button aria-pressed="true" data-sub="weigh">Weigh silver</button>
+      <button aria-pressed="false" data-sub="coins">Coins</button>
+      <button aria-pressed="false" data-sub="bank">Temple bank</button>
+    </div>
+    <div class="sub active" id="sub-weigh">
+      <p class="lead">In Mesopotamia (about 3000&ndash;2000 BCE), people paid with <b>barley or silver weighed on a scale</b>. A <b>shekel</b> was a weight of about 8 grams. The cloth seller wants <b>1 shekel of silver</b> <span class="pretend">pretend price</span>. Add silver until it balances.</p>
+      <div class="row"><button class="btn" id="silverLess" aria-label="Take a bit of silver off">&minus; Take off</button><button class="btn primary" id="silverMore" aria-label="Add a bit of silver">+ Add silver</button><span class="sublbl" id="silverCt">0 bits</span></div>
+      <p class="fb" id="weighFb" aria-live="polite"></p>
+    </div>
+    <div class="sub" id="sub-coins">
+      <p class="lead">About <b>600 BCE</b> in Lydia (western Turkey), people stamped lumps of metal with a <b>lion</b>: some of the first <b>coins</b>. The stamp showed the weight was already checked, so no scale was needed!<span class="hide-short"> The metal was a mix of gold and silver.</span> You sold your pots for 4 coins <span class="pretend">pretend</span>.</p>
+      <div class="buyrow" id="buyRow">
+        <button class="btn" data-buy="bread">Bread &middot; 1</button>
+        <button class="btn" data-buy="fish">Fish &middot; 1</button>
+        <button class="btn" data-buy="cloth">Cloth &middot; 2</button>
+        <button class="btn ghost" id="coinReset" aria-label="Shop again">Again</button>
+      </div>
+      <p class="fb" id="coinFb" aria-live="polite"></p>
+      <div><div class="sublbl hide-short">Money around the ancient world (tap one):</div>
+      <div class="gallery" id="gallery">
+        <button aria-pressed="false" data-g="lion" aria-label="Lydian lion coin"><svg><use href="#i-coin"/></svg></button>
+        <button aria-pressed="false" data-g="cowrie" aria-label="Cowrie shell"><svg><use href="#i-cowrie"/></svg></button>
+        <button aria-pressed="false" data-g="spade" aria-label="Chinese spade money"><svg><use href="#i-spade"/></svg></button>
+        <button aria-pressed="false" data-g="knife" aria-label="Chinese knife money"><svg><use href="#i-knife"/></svg></button>
+        <button aria-pressed="false" data-g="qin" aria-label="Qin round coin"><svg><use href="#i-qin"/></svg></button>
+      </div></div>
+    </div>
+    <div class="sub" id="sub-bank">
+      <p class="lead">Temples and palaces <b>stored grain and silver</b> and <b>made loans</b>: early banks (about 2000 BCE).<span class="hide-short"> Scribes wrote it all down on clay tablets.</span> You grew <b>10 extra sacks</b> <span class="pretend">pretend</span>. How many will you store at the temple? You trade the rest away now.</p>
+      <div class="row"><div class="stepper"><button class="btn" id="storeLess" aria-label="Store one less sack">&minus;</button><output id="storeOut" aria-live="polite">5</output><button class="btn" id="storeMore" aria-label="Store one more sack">+</button></div><span class="sublbl hide-narrow">sacks at the temple</span><button class="btn primary" id="nextYear" style="margin-left:auto">Next year &rarr;</button></div>
+      <p class="fb" id="bankFb" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4 TAXES -->
+<section class="step" id="step-taxes" role="tabpanel" aria-labelledby="tab-taxes">
+  <div class="scene">
+    <svg class="art" id="taxArt" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+  </div>
+  <div class="panel two">
+    <div class="phead"><h2>The tax collector</h2><button class="btn ghost" id="taxReset">Reset</button></div>
+    <div class="colA">
+    <p class="lead">Each family harvests <b>100 baskets</b> <span class="pretend">pretend</span>. A <b>scribe</b> takes a share as <b>tax</b>: what people must give their rulers to pay for things everyone needs.</p>
+    <div class="slider"><label for="tax">Tax per family <span id="taxOut">10 of 100 baskets</span></label><input type="range" id="tax" min="0" max="60" step="5" value="10"></div>
+    <div class="split"><div class="kv" id="kvKeep"><b id="keepN">90</b><span class="hide-narrow">family </span>keeps <span class="nowrap">(needs 75)</span></div><div class="kv" id="kvTown"><b id="townN">10</b><span class="hide-narrow">town gets</span><span class="show-narrow">to town</span> <span class="nowrap">(needs 20)</span></div></div>
+    </div><div class="colB">
+    <div class="svc hide-short" id="svc" aria-label="What the tax pays for"></div>
+    <p class="fb" id="taxFb" aria-live="polite"></p>
+    <p class="today hide-short"><b>Then and now:</b> <span class="hide-short">In Ancient Egypt, officials measured the Nile flood to guess the harvest and set taxes, and some people paid with work instead of grain. </span>Taxes today pay for roads, schools, hospitals, firefighters and more.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- theme ---------- */
+(function(){
+  var root=document.documentElement,mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,parentHtml=null;
+  try{ if(window.parent&&window.parent!==window){ parentHtml=window.parent.document.documentElement; } }catch(e){parentHtml=null}
+  function apply(){
+    var d=false;
+    if(parentHtml){ try{ d=parentHtml.classList.contains("dark"); }catch(e){ d=mq&&mq.matches; } }
+    else d=!!(mq&&mq.matches);
+    root.classList.toggle("dark",d);
+  }
+  apply();
+  if(parentHtml){ try{ new MutationObserver(apply).observe(parentHtml,{attributes:true,attributeFilter:["class"]}); }catch(e){} }
+  else if(mq){ if(mq.addEventListener) mq.addEventListener("change",apply); else if(mq.addListener) mq.addListener(apply); }
+})();
+
+/* ---------- svg helpers ---------- */
+function bg(groundY,groundFill){
+  return '<rect class="sky" x="-3000" y="-3000" width="6640" height="'+(3000+groundY)+'"/>'+
+    '<rect x="-3000" y="'+groundY+'" width="6640" height="3000" fill="'+(groundFill||"var(--sand)")+'"/>';
+}
+function person(x,y,s,robe,opts){
+  opts=opts||{};
+  var g='<g transform="translate('+x+','+y+') scale('+(s||1)+')">';
+  g+='<ellipse cx="0" cy="0.5" rx="7" ry="1.8" fill="var(--shade)"/>';
+  g+='<path d="M-5,-17 Q0,-20 5,-17 L7,0 L-7,0 Z" fill="'+robe+'"/>';
+  if(opts.arm) g+='<path d="'+opts.arm+'" stroke="'+robe+'" stroke-width="3" stroke-linecap="round" fill="none"/>';
+  g+='<circle cx="0" cy="-22" r="4.6" fill="var(--skin)"/>';
+  g+=opts.cap?'<path d="M-5,-23 Q0,-30 5,-23 Z" fill="'+opts.cap+'"/>':'<path d="M-4.6,-23 Q0,-28.5 4.6,-23 Q2,-25 -4.6,-23Z" fill="var(--hair)"/>';
+  if(opts.face){ g+=opts.face; }
+  return g+'</g>';
+}
+function house(x,y,w,h,opts){
+  opts=opts||{};
+  var s='<g>';
+  s+='<rect x="'+(x+3)+'" y="'+(y+h-2)+'" width="'+w+'" height="4" fill="var(--shade)"/>';
+  s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(opts.fill||"var(--brick)")+'" rx="1.5"/>';
+  s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="3" fill="var(--brick2)"/>';
+  s+='<rect x="'+(x+w*0.62)+'" y="'+y+'" width="'+(w*0.38)+'" height="'+h+'" fill="var(--brick2)" opacity=".45"/>';
+  s+='<rect x="'+(x+w*0.22)+'" y="'+(y+h*0.45)+'" width="'+Math.max(4,w*0.2)+'" height="'+(h*0.55)+'" fill="var(--door)" rx="1"/>';
+  if(opts.window) s+='<rect x="'+(x+w*0.68)+'" y="'+(y+h*0.3)+'" width="'+(w*0.14)+'" height="'+(h*0.18)+'" fill="var(--door)"/>';
+  return s+'</g>';
+}
+function palm(x,y,s){
+  s=s||1;
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'+
+    '<path d="M0,0 C-2,-14 2,-28 -1,-42" stroke="var(--trunk)" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<g fill="var(--palm)"><path d="M-1,-42 C-10,-50 -22,-46 -28,-36 C-18,-42 -10,-42 -1,-42Z"/><path d="M-1,-42 C8,-52 22,-48 27,-37 C18,-43 8,-43 -1,-42Z"/>'+
+    '<path d="M-1,-42 C-6,-54 -2,-62 6,-64 C1,-56 0,-50 -1,-42Z" fill="var(--palm2)"/><path d="M-1,-42 C-14,-44 -22,-38 -24,-28 C-16,-36 -8,-40 -1,-42Z" fill="var(--palm2)"/><path d="M-1,-42 C12,-44 20,-38 22,-28 C14,-36 7,-40 -1,-42Z"/></g>'+
+    '<circle cx="-3" cy="-40" r="2.2" fill="var(--roof)"/><circle cx="1" cy="-39" r="2.2" fill="var(--roof)"/></g>';
+}
+function reeds(x,y,n){
+  var s='<g stroke="var(--reed)" stroke-width="1.6" stroke-linecap="round">';
+  for(var i=0;i<n;i++){var dx=x+i*4,h=10+((i*7)%9);s+='<path d="M'+dx+','+y+' q'+(i%2?2:-2)+','+(-h/2)+' '+(i%2?1:-1)+','+(-h)+'"/>';}
+  return s+'</g>';
+}
+function ziggurat(x,y,s){
+  s=s||1;
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'+
+    '<rect x="-48" y="-14" width="96" height="14" fill="var(--brick2)"/><rect x="-36" y="-28" width="72" height="14" fill="var(--brick)"/>'+
+    '<rect x="-24" y="-42" width="48" height="14" fill="var(--brick2)"/><rect x="-12" y="-56" width="24" height="14" fill="var(--brick)"/>'+
+    '<path d="M-5,0 L-5,-42 L5,-42 L5,0Z" fill="var(--sand2)"/><path d="M-5,-6h10M-5,-12h10M-5,-18h10M-5,-24h10M-5,-30h10M-5,-36h10" stroke="var(--brick2)" stroke-width="1"/>'+
+    '<rect x="-36" y="-28" width="72" height="2" fill="var(--shade)"/><rect x="-24" y="-42" width="48" height="2" fill="var(--shade)"/></g>';
+}
+function clouds(){
+  var c='<g fill="var(--cloud)">';
+  [[120,46,1],[330,28,.8],[470,70,.65],[-120,60,.9],[760,40,.9]].forEach(function(k){
+    c+='<g transform="translate('+k[0]+','+k[1]+') scale('+k[2]+')"><ellipse cx="0" cy="0" rx="34" ry="9"/><ellipse cx="-10" cy="-6" rx="14" ry="10"/><ellipse cx="8" cy="-8" rx="16" ry="12"/></g>';});
+  return c+'</g>';
+}
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+/* ---------- fit scenes ---------- */
+var FOCUS={farmArt:[0,118,640,242],barterArt:[0,92,640,258],moneyArt:function(){return money.sub==='weigh'?[0,84,640,246]:money.sub==='coins'?[0,46,640,300]:[0,100,640,260];},taxArt:[0,58,640,302]};
+function fit(svg){
+  var r=svg.getBoundingClientRect();if(!r.width||!r.height)return;
+  var f=FOCUS[svg.id];if(typeof f==='function')f=f();var a=r.width/r.height,x,y,W,H;
+  if(a>=f[2]/f[3]){H=f[3];W=H*a;x=f[0]+f[2]/2-W/2;y=f[1];}
+  else{W=f[2];H=W/a;x=f[0];y=f[1]+f[3]-H;}
+  svg.setAttribute("viewBox",[x,y,W,H].map(function(v){return v.toFixed(1)}).join(" "));
+}
+function fitAll(){$$("svg.art").forEach(fit);}
+window.addEventListener("resize",fitAll);
+try{new ResizeObserver(fitAll).observe(document.body);}catch(e){}
+
+/* ---------- tabs ---------- */
+var steps=["farm","barter","money","taxes"];
+var tabs=$$(".tab");
+function show(step,focus){
+  if(steps.indexOf(step)<0) step="farm";
+  tabs.forEach(function(t){var on=t.dataset.step===step;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+  steps.forEach(function(s){$("#step-"+s).classList.toggle("active",s===step);});
+  try{var u=new URL(location.href);u.searchParams.set("step",step);history.replaceState(null,"",u);}catch(e){}
+  if(step==="money") updateCoinCompare();
+  fitAll();
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click",function(){show(t.dataset.step)});
+  t.addEventListener("keydown",function(e){
+    var k=e.key,j=null;
+    if(k==="ArrowRight")j=(i+1)%4;else if(k==="ArrowLeft")j=(i+3)%4;else if(k==="Home")j=0;else if(k==="End")j=3;
+    if(j!==null){e.preventDefault();show(steps[j],true);}
+  });
+});
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go,true)})});
+
+/* =========================================================
+   STEP 1: FARM
+   ========================================================= */
+var JOBS=[
+  {id:"potter",name:"Potter"},{id:"weaver",name:"Weaver"},{id:"metal",name:"Metalworker"},
+  {id:"scribe",name:"Scribe"},{id:"priest",name:"Priest"},{id:"soldier",name:"Soldier"},{id:"trader",name:"Trader"}];
+var IMP={canal:30,shaduf:20,plough:20};
+var IMPTXT={
+  canal:"<b>Irrigation canals</b> are ditches that carry river water to the fields, even when it doesn't rain.",
+  shaduf:"A <b>shaduf</b> is a long pole with a bucket on one end and a heavy weight on the other. It makes lifting river water much easier.",
+  plough:"An <b>ox-drawn plough</b>: a strong ox pulls a blade that breaks up hard soil, much faster than digging by hand."};
+var farm={canal:false,shaduf:false,plough:false};
+
+(function buildFarm(){
+  var s='';
+  s+=bg(150);
+  s+='<circle cx="560" cy="58" r="24" fill="var(--sun)" opacity=".9"/>'+clouds();
+  s+='<path d="M-3000,152 L60,152 C120,120 190,128 250,146 C310,124 380,126 430,148 C500,130 580,132 640,150 L3640,152 L3640,170 L-3000,170Z" fill="var(--dune)"/>';
+  s+='<path d="M-3000,160 C40,150 140,142 260,158 C360,150 480,146 3640,160 L3640,180 L-3000,180Z" fill="var(--dune2)" opacity=".55"/>';
+  // back wall of town (soldier) + ziggurat (priest)
+  s+='<g id="b-priest" class="fade pop hidden-art">'+ziggurat(560,180,1.05)+person(596,182,0.8,"var(--robe1)",{cap:"var(--robe1)"})+'</g>';
+  s+='<g id="b-soldier" class="fade pop hidden-art"><rect x="372" y="150" width="120" height="22" fill="var(--brick2)"/>';
+  for(var c=0;c<10;c++) s+='<rect x="'+(372+c*12)+'" y="145" width="7" height="6" fill="var(--brick2)"/>';
+  s+='<rect x="366" y="136" width="20" height="38" fill="var(--brick)"/><rect x="366" y="132" width="6" height="5" fill="var(--brick)"/><rect x="380" y="132" width="6" height="5" fill="var(--brick)"/><rect x="373" y="150" width="6" height="10" fill="var(--door)"/>'+
+    person(404,186,0.8,"var(--robe3)",{cap:"var(--silver2)"})+'<path d="M410,188 L410,158" stroke="var(--trunk)" stroke-width="1.6"/><path d="M408,160 l2,-6 2,6z" fill="var(--silver2)"/></g>';
+  // fields
+  s+='<g id="fields">';
+  var rows=[184,212,240,268],plots=[[18,166],[176,326]];
+  var tid=0,crops='';
+  rows.forEach(function(ry,ri){
+    plots.forEach(function(px,pi){
+      var sk=(3-ri)*6;
+      s+='<path class="plot" d="M'+(px[0]+sk)+','+ry+' L'+(px[1]+sk)+','+ry+' L'+(px[1]+sk-6)+','+(ry+22)+' L'+(px[0]+sk-6)+','+(ry+22)+'Z" fill="var(--field0)"/>';
+      for(var k=0;k<9;k++){
+        var cx=px[0]+sk+10+k*((px[1]-px[0]-20)/8),cy=ry+16,lvl=[0,2,1,3,0,2,1,3,1][k];
+        crops+='<g class="crop" data-l="'+lvl+'"><path d="M'+cx+','+cy+' l-3,-9 M'+cx+','+cy+' l0,-11 M'+cx+','+cy+' l3,-9" stroke="var(--crop)" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+(cy-11)+'" r="1.8" fill="var(--grain)"/></g>';
+      }
+      tid++;
+    });
+  });
+  s+='<g id="furrows" class="fade hidden-art" stroke="var(--furrow)" stroke-width="1" opacity=".7">';
+  rows.forEach(function(ry,ri){var sk=(3-ri)*6;for(var f=0;f<3;f++)s+='<path d="M'+(20+sk)+','+(ry+5+f*6)+' L'+(322+sk)+','+(ry+5+f*6)+'"/>';});
+  s+='</g>'+crops+'</g>';
+  // canal network
+  s+='<g id="canal" class="fade hidden-art"><path d="M170,300 L170,208 M171,180 L171,208" stroke="var(--door)" stroke-width="8" opacity=".25" stroke-linecap="round"/>'+
+     '<path class="canal" d="M170,302 L170,181"/><path class="canal" d="M20,209 L330,209 M18,237 L326,237 M16,265 L322,265"/></g>';
+  // houses (10 farmer families)
+  var hs=[[410,196,26,18],[442,192,22,17],[470,200,28,19],[504,196,22,17],[532,202,26,18],[566,198,24,18],[598,204,24,17],[420,226,24,18],[452,222,26,19],[600,232,24,18]];
+  hs.forEach(function(h){s+=house(h[0],h[1],h[2],h[3],{window:true});});
+  // specialists
+  s+='<g id="b-scribe" class="fade pop hidden-art">'+house(486,226,30,22,{fill:"var(--sand2)"})+'<rect x="520" y="238" width="10" height="13" rx="2" fill="var(--awnw)" stroke="var(--brick2)"/><path d="M522,242h6M522,245h6M522,248h4" stroke="var(--brick2)" stroke-width=".8"/>'+person(536,252,0.75,"var(--robe1)")+'</g>';
+  s+='<g id="b-potter" class="fade pop hidden-art">'+house(372,252,28,20)+'<path d="M404,272 a12,12 0 0 1 24,0Z" fill="var(--brick2)"/><path d="M412,272 a4,4 0 0 1 8,0Z" class="glow" fill="var(--fire)"/>'+
+     '<g transform="translate(430,262) scale(.32)"><use href="#i-pot" width="40" height="40"/></g><g transform="translate(441,264) scale(.26)"><use href="#i-pot" width="40" height="40"/></g>'+person(392,286,0.75,"var(--robe3)")+'</g>';
+  s+='<g id="b-weaver" class="fade pop hidden-art">'+house(546,232,28,20)+'<path d="M580,252 V232 M598,252 V232 M578,234 H600" stroke="var(--trunk)" stroke-width="2"/><path d="M582,236 v12 M585,236 v12 M588,236 v12 M591,236 v12 M594,236 v12" stroke="var(--cloth1)" stroke-width="1.5"/><path d="M581,242 h16" stroke="var(--cloth3)" stroke-width="3"/>'+person(608,258,0.75,"var(--robe4)")+'</g>';
+  s+='<g id="b-metal" class="fade pop hidden-art">'+house(456,256,26,19,{fill:"var(--stone)"})+'<rect x="488" y="258" width="14" height="18" rx="3" fill="var(--stone2)"/><circle cx="495" cy="270" r="3.5" class="glow" fill="var(--fire)"/>'+
+     '<g class="smoke" fill="var(--smoke)"><circle cx="495" cy="252" r="4"/><circle cx="497" cy="250" r="4"/><circle cx="493" cy="252" r="4"/></g>'+person(512,282,0.75,"var(--robe2)")+'</g>';
+  // river
+  s+='<path d="M-3000,296 L0,296 C150,282 320,322 470,308 C560,300 600,302 640,304 L3640,304 L3640,350 L640,350 C560,346 480,356 330,346 C200,338 120,344 0,346 L-3000,346Z" fill="var(--water)"/>';
+  s+='<path d="M40,312 q20,-4 40,0 M220,326 q20,-4 40,0 M420,320 q20,-4 40,0 M560,318 q16,-3 32,0 M120,334 q18,-3 36,0" stroke="var(--waterline)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>';
+  s+='<path d="M-3000,344 L0,344 C120,342 200,336 330,344 C480,354 560,344 640,348 L3640,348 L3640,3000 L-3000,3000Z" fill="var(--sand2)"/>';
+  s+=reeds(10,348,6)+reeds(250,350,5)+reeds(520,352,7)+reeds(300,300,4)+reeds(560,302,4);
+  s+=palm(350,292,0.75)+palm(30,184,0.7)+palm(612,300,0.8)+palm(92,352,0.7);
+  // trader boat
+  s+='<g id="b-trader" class="fade hidden-art"><g class="boat"><path d="M440,324 Q470,334 500,324 L496,330 Q470,338 444,330Z" fill="var(--trunk)"/><path d="M470,326 V292" stroke="var(--trunk)" stroke-width="2"/><path d="M471,294 L492,320 L471,320Z" fill="var(--awnw)"/>'+person(458,328,0.6,"var(--robe5)")+'</g></g>';
+  // shaduf
+  s+='<g id="shaduf" class="fade hidden-art"><rect x="374" y="258" width="5" height="40" fill="var(--trunk)"/><rect x="368" y="296" width="18" height="4" fill="var(--trunk)"/>'+
+     '<g class="beam"><path d="M344,246 L416,272" stroke="var(--trunk)" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="346" cy="250" rx="7" ry="6" fill="var(--stone2)"/><path d="M414,271 L414,296" stroke="var(--hair)" stroke-width="1"/><path d="M408,295 h12 l-2,8 h-8z" fill="var(--brick2)"/></g>'+
+     person(392,300,0.75,"var(--robe2)",{arm:"M0,-14 L10,-22"})+'</g>';
+  // farmers
+  s+='<g id="farmers">'+person(90,232,0.75,"var(--robe1)",{arm:"M0,-13 l7,6"})+person(250,262,0.75,"var(--robe5)",{arm:"M0,-13 l-7,6"})+person(130,288,0.75,"var(--robe2)")+'</g>';
+  // ox plough
+  s+='<g id="plough" class="fade hidden-art"><g class="oxmove"><g transform="translate(70,268)">'+
+     '<path d="M-26,8 L-12,2" stroke="var(--trunk)" stroke-width="2"/><path d="M-28,10 l-4,6" stroke="var(--silver2)" stroke-width="2.5"/>'+
+     '<rect x="-6" y="11" width="3" height="9" fill="var(--hair)"/><rect x="2" y="11" width="3" height="9" fill="var(--hair)"/><rect x="14" y="11" width="3" height="9" fill="var(--hair)"/><rect x="20" y="11" width="3" height="9" fill="var(--hair)"/>'+
+     '<ellipse cx="9" cy="5" rx="17" ry="9" fill="var(--roof)"/><ellipse cx="6" cy="3" rx="9" ry="5" fill="var(--brick2)" opacity=".5"/><circle cx="27" cy="2" r="6.5" fill="var(--roof)"/><path d="M24,-4 q-2,-6 -6,-6 M30,-4 q2,-6 6,-6" stroke="var(--awnw)" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+     person(-36,22,0.7,"var(--robe4)",{arm:"M0,-13 l8,-3"})+'</g></g></g>';
+  $("#farmArt").innerHTML=s;
+})();
+
+var chipsEl=$("#jobChips");
+JOBS.forEach(function(j){var c=document.createElement("span");c.className="chip";c.id="chip-"+j.id;c.textContent=j.name;chipsEl.appendChild(c);});
+var farmLastMsg="";
+function renderFarm(){
+  var harvest=100,lvl=0;
+  for(var k in IMP){if(farm[k]){harvest+=IMP[k];lvl++;}}
+  var extra=harvest-100,n=extra/10;
+  $("#mHarvest").textContent=harvest;$("#mExtra").textContent=extra;
+  $("#mFill").style.width=(harvest/180*100)+"%";
+  $$(".plot").forEach(function(p){p.setAttribute("fill","var(--field"+lvl+")")});
+  $$("#fields .crop").forEach(function(c){c.style.opacity=(+c.dataset.l<=lvl)?1:0});
+  $("#canal").classList.toggle("hidden-art",!farm.canal);
+  $("#shaduf").classList.toggle("hidden-art",!farm.shaduf);
+  $("#plough").classList.toggle("hidden-art",!farm.plough);
+  $("#furrows").classList.toggle("hidden-art",!farm.plough);
+  JOBS.forEach(function(j,i){var on=i<n;$("#chip-"+j.id).classList.toggle("on",on);$("#b-"+j.id).classList.toggle("hidden-art",!on);});
+  $("#chipsLbl").textContent="People freed to do other jobs: "+n;
+  $$(".tog").forEach(function(b){b.setAttribute("aria-pressed",farm[b.dataset.imp])});
+  var fb=$("#farmFb"),msg;
+  if(n===0) msg="The harvest is <b>just enough</b> to feed the farmers. Everyone has to farm, so nobody has time for other jobs.";
+  else{
+    var jobs=JOBS.slice(0,n).map(function(j){return j.name.toLowerCase()}).join(", ");
+    msg=(farmLastMsg?farmLastMsg+" ":"")+"Now <b>"+extra+" extra baskets</b> feed "+n+" people who don't have to farm";
+    if(n===7) msg="<b>Your village has grown into a town!</b> "+extra+" extra baskets feed 7 people who don't farm. Extra food let people take new jobs. That is how cities began.";
+    else msg+=": "+jobs+".";
+  }
+  fb.innerHTML=msg;fb.className="fb"+(n===7?" good":"");
+}
+$$(".tog").forEach(function(b){b.addEventListener("click",function(){
+  var k=b.dataset.imp;farm[k]=!farm[k];
+  farmLastMsg=farm[k]?IMPTXT[k]:"";
+  if(!farm[k]){farmLastMsg="Without the "+(k==="canal"?"canals":k==="shaduf"?"shaduf":"ox plough")+", the harvest drops by "+IMP[k]+" baskets.";}
+  renderFarm();
+})});
+$("#farmReset").addEventListener("click",function(){farm={canal:false,shaduf:false,plough:false};farmLastMsg="";renderFarm();});
+
+/* =========================================================
+   STEP 2: BARTER
+   ========================================================= */
+var STALLS=[
+  {id:"baker",name:"Baker",has:"bread",wants:"fish",awn:"var(--awn1)",robe:"var(--robe1)"},
+  {id:"fisher",name:"Fisher",has:"fish",wants:"pot",awn:"var(--awn2)",robe:"var(--robe2)"},
+  {id:"weaver",name:"Weaver",has:"cloth",wants:"bread",awn:"var(--awn3)",robe:"var(--robe4)"},
+  {id:"dates",name:"Date seller",has:"dates",wants:"goat",awn:"var(--awn4)",robe:"var(--robe5)"}];
+var NAMES={pot:["pot","pots"],bread:["bread","bread"],fish:["fish","fish"],cloth:["cloth","cloth"],dates:["dates","dates"],goat:["goat","goats"]};
+var bar={inv:{pot:3},sel:0,trades:0,won:false};
+var tradesWhenWon=null;
+
+(function buildMarket(){
+  var s=bg(232,"var(--sand)");
+  s+='<circle cx="90" cy="46" r="20" fill="var(--sun)" opacity=".9"/>'+clouds();
+  // city wall & buildings behind
+  s+='<rect x="-3000" y="132" width="6640" height="100" fill="var(--brick)"/>';
+  s+='<rect x="-3000" y="132" width="6640" height="6" fill="var(--brick2)"/>';
+  for(var i=-6;i<60;i++) s+='<rect x="'+(i*14)+'" y="124" width="8" height="9" fill="var(--brick)"/>';
+  s+='<path d="M290,232 V172 a30,30 0 0 1 60,0 V232Z" fill="var(--brick2)"/><path d="M298,232 V176 a22,22 0 0 1 44,0 V232Z" fill="var(--door)"/>';
+  s+='<rect x="270" y="110" width="20" height="122" fill="var(--brick2)"/><rect x="350" y="110" width="20" height="122" fill="var(--brick2)"/>';
+  s+=ziggurat(470,132,0.8)+palm(150,134,0.8)+palm(610,134,0.7);
+  // stalls
+  var xs=[14,170,326,482];
+  STALLS.forEach(function(st,i){
+    var x=xs[i],w=144;
+    var g='<g class="stall" tabindex="0" role="button" data-i="'+i+'" aria-label="'+st.name+': has '+NAMES[st.has][0]+', wants '+NAMES[st.wants][0]+'">';
+    g+='<rect class="sel" x="'+(x-4)+'" y="138" width="'+(w+8)+'" height="150" rx="10"/>';
+    g+='<rect x="'+(x+6)+'" y="160" width="4" height="100" fill="var(--trunk)"/><rect x="'+(x+w-10)+'" y="160" width="4" height="100" fill="var(--trunk)"/>';
+    g+=person(x+w/2,246,1.05,st.robe,{arm:"M0,-14 L-8,-6"});
+    // awning
+    var aw='<g class="awning"><path d="M'+x+',166 L'+(x+12)+',146 L'+(x+w-12)+',146 L'+(x+w)+',166Z" fill="'+st.awn+'"/>';
+    for(var k=0;k<6;k++){var sx=x+k*(w/6);aw+='<path d="M'+(sx)+',166 h'+(w/12)+' v8 q'+(-w/24)+',5 '+(-w/12)+',0Z" fill="'+(k%2?st.awn:"var(--awnw)")+'"/>';aw+='<path d="M'+(sx+w/12)+',166 h'+(w/12)+' v8 q'+(-w/24)+',5 '+(-w/12)+',0Z" fill="'+(k%2?"var(--awnw)":st.awn)+'"/>';}
+    aw+='</g>';g+=aw;
+    // table
+    g+='<rect x="'+(x+2)+'" y="236" width="'+(w-4)+'" height="12" fill="var(--trunk)"/><rect x="'+(x+8)+'" y="248" width="'+(w-16)+'" height="26" fill="var(--roof)"/><rect x="'+(x+2)+'" y="236" width="'+(w-4)+'" height="3" fill="var(--brick2)"/>';
+    // goods
+    var sym="#i-"+st.has;
+    [[18,206],[48,200],[78,206],[108,200],[33,214],[93,214]].forEach(function(p,j){
+      if(st.has==="dates"&&j>3) return;
+      g+='<use href="'+sym+'" x="'+(x+p[0]-4)+'" y="'+(p[1])+'" width="30" height="30"/>';
+    });
+    g+='<g class="want" transform="translate('+(x+w-34)+',104)"><path d="M0,0 h30 a6,6 0 0 1 6,6 v22 a6,6 0 0 1 -6,6 h-10 l-6,8 -2,-8 h-12 a6,6 0 0 1 -6,-6 v-22 a6,6 0 0 1 6,-6z" fill="var(--paper)" stroke="var(--line)"/><use href="#i-'+st.wants+'" x="3" y="2" width="30" height="30"/></g>';
+    g+='</g>';
+    s+=g;
+  });
+  // ground details & you
+  s+='<path d="M-3000,290 L3640,290" stroke="var(--sand2)" stroke-width="2"/>';
+  s+='<g id="you" transform="translate(320,338)">'+person(0,0,1.25,"var(--robe3)",{arm:"M0,-14 L10,-6"})+'<g id="youPots"></g></g>';
+  $("#barterArt").innerHTML=s;
+  // goat symbol for date seller bubble
+})();
+// goat symbol
+(function(){
+  var d=$("defs");
+  var sym=el("symbol",{id:"i-goat",viewBox:"0 0 40 40"});
+  sym.innerHTML='<ellipse cx="18" cy="22" rx="11" ry="7" fill="#e7dcc8"/><rect x="10" y="26" width="2.5" height="9" fill="#8a7a62"/><rect x="15" y="27" width="2.5" height="8" fill="#8a7a62"/><rect x="21" y="27" width="2.5" height="8" fill="#8a7a62"/><rect x="25" y="26" width="2.5" height="9" fill="#8a7a62"/><path d="M27,19 l6,-6 4,3 -4,6z" fill="#e7dcc8"/><path d="M32,13 q-1,-6 -5,-7 M34,14 q1,-6 4,-7" stroke="#8a7a62" stroke-width="1.6" fill="none"/><path d="M35,21 l1,4" stroke="#8a7a62" stroke-width="1.5"/>';
+  d.appendChild(sym);
+})();
+
+function invTotal(){var t=0;for(var k in bar.inv)t+=bar.inv[k];return t}
+function renderBarter(){
+  var st=STALLS[bar.sel];
+  $$("#barterArt .stall").forEach(function(g,i){g.classList.toggle("on",i===bar.sel);g.setAttribute("aria-pressed",i===bar.sel)});
+  $("#stallInfo").innerHTML="<b>"+st.name+"</b> has <b>"+NAMES[st.has][0]+"</b> &middot; wants <b>"+NAMES[st.wants][0]+"</b>";
+  var bk=$("#basket");bk.innerHTML="";
+  ["pot","fish","bread","cloth"].forEach(function(k){
+    var n=bar.inv[k]||0;if(!n)return;
+    var b=document.createElement("button");b.className="item";b.dataset.item=k;
+    b.setAttribute("aria-label","Offer 1 "+NAMES[k][0]+" to the "+st.name.toLowerCase()+" (you have "+n+")");
+    b.innerHTML='<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>'+NAMES[k][0][0].toUpperCase()+NAMES[k][0].slice(1)+' <span class="ct">&times;'+n+'</span>';
+    b.addEventListener("click",function(){
+      offer(k);
+      var again=$('#basket .item[data-item="'+k+'"]')||$("#basket .item");
+      if(again&&!document.activeElement.closest("#basket"))again.focus({preventScroll:true});
+    });
+    bk.appendChild(b);
+  });
+  ["bread","fish","cloth"].forEach(function(k){$('[data-need="'+k+'"]').classList.toggle("got",(bar.inv[k]||0)>0)});
+  $("#tradeCt").textContent="Trades: "+bar.trades;
+  var lg=bar.log||[];
+  $("#tradeLog").innerHTML=lg.length?'<div class="tl-h">Your trades</div>'+lg.slice(-6).map(function(t,i){return '<div class="tl-row"><span class="tl-n">'+(i+1+Math.max(0,lg.length-6))+'</span><svg aria-hidden="true"><use href="#i-'+t[0]+'"/></svg><span class="tl-ar">&rarr;</span><svg aria-hidden="true"><use href="#i-'+t[1]+'"/></svg><span class="tl-t">'+t[2]+'</span></div>'}).join(''):'<div class="tl-empty">Your trades will show up here, one swap at a time.</div>';
+  var yp="";var pots=bar.inv.pot||0;
+  for(var i=0;i<pots;i++) yp+='<use href="#i-pot" x="'+(14+i*14)+'" y="-24" width="22" height="22"/>';
+  var others=["fish","bread","cloth"],ox=-36;
+  others.forEach(function(k){for(var i=0;i<(bar.inv[k]||0);i++){yp+='<use href="#i-'+k+'" x="'+ox+'" y="-20" width="20" height="20"/>';ox-=16;}});
+  $("#youPots").innerHTML=yp;
+}
+function confetti(){var host=$("#step-barter .scene");if(!host||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cols=["#e8523f","#f2b134","#2f8f83","#5b6fd6","#e07aa6"];var w=document.createElement("div");w.className="confetti";for(var i=0;i<36;i++){var p=document.createElement("i");p.style.left=(5+Math.random()*90)+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+"s";p.style.setProperty("--dx",(Math.random()*80-40)+"px");w.appendChild(p)}host.appendChild(w);setTimeout(function(){host.removeChild(w)},2600)}
+function setFb(id,html,cls){var f=$(id);f.innerHTML=html;f.className="fb"+(cls?" "+cls:"");}
+function anim(node,cls){if(!node)return;node.classList.remove(cls);void node.getBoundingClientRect();node.classList.add(cls);}
+function offer(k){
+  var st=STALLS[bar.sel],stallG=$$("#barterArt .stall")[bar.sel];
+  if(bar.won){ }
+  if(st.wants==="goat"){
+    setFb("#barterFb","The date seller only wants a <b>goat</b> today. Nobody here has a goat, so no trade!","bad");anim(stallG,"shake");return;
+  }
+  if(st.wants!==k){
+    setFb("#barterFb","The "+st.name.toLowerCase()+" doesn't need "+NAMES[k][1]+" today. The "+st.name.toLowerCase()+" only wants <b>"+NAMES[st.wants][0]+"</b>.","bad");
+    anim(stallG,"shake");return;
+  }
+  bar.inv[k]--;bar.inv[st.has]=(bar.inv[st.has]||0)+1;bar.trades++;(bar.log=bar.log||[]).push([k,st.has,st.name]);
+  anim($("#you"),"bounce");
+  var won=(bar.inv.bread>0&&bar.inv.fish>0&&bar.inv.cloth>0);
+  renderBarter();
+  if(won){
+    bar.won=true;confetti();if(tradesWhenWon===null||bar.trades<tradesWhenWon)tradesWhenWon=bar.trades;
+    setFb("#barterFb","<b>You did it in "+bar.trades+" trades!</b> Barter only works when each person has what the other wants, at the same time. Economists call this the <b>double coincidence of wants</b>. Money fixes this problem: see step 3.","good");
+    return;
+  }
+  var msg="Swap! You gave 1 "+NAMES[k][0]+" and got 1 "+NAMES[st.has][0]+".";
+  var stuck=true;for(var it in bar.inv){if(bar.inv[it]>0&&STALLS.some(function(s){return s.wants===it}))stuck=false;}
+  if(stuck){setFb("#barterFb",msg+" <b>Uh oh:</b> nobody at the market wants what you have left. With barter you can get stuck! Press <b>Start over</b>.","warm");return;}
+  setFb("#barterFb",msg);
+}
+$$("#barterArt .stall").forEach(function(g){
+  function pick(){bar.sel=+g.dataset.i;renderBarter();var st=STALLS[bar.sel];setFb("#barterFb","You visit the "+st.name.toLowerCase()+". Now tap something in your basket to offer it.");}
+  g.addEventListener("click",pick);
+  g.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var all=$$("#barterArt .stall"),i=+g.dataset.i,j=(i+(e.key==="ArrowRight"?1:3))%4;all[j].focus();}
+  });
+});
+$("#barterReset").addEventListener("click",function(){bar={inv:{pot:3},sel:0,trades:0,won:false,log:[]};renderBarter();setFb("#barterFb","Fresh start: you have 3 pots again.");});
+$("#barterHint").addEventListener("click",function(){setFb("#barterFb","<b>Hint:</b> The fisher wants pots. The baker wants fish. The weaver wants bread. So: pots &rarr; fish &rarr; bread &rarr; cloth. You need some of each at the end!","warm");});
+
+/* =========================================================
+   STEP 3: MONEY
+   ========================================================= */
+var money={sub:"weigh",bits:0,coins:4,bought:{},buys:0,store:5,year:1};
+(function buildMoney(){
+  var s='';
+  // ===== weigh scene (inside a storeroom)
+  s+='<g id="m-weigh">';
+  s+='<rect x="-3000" y="-3000" width="6640" height="3262" fill="var(--brick)"/><rect x="-3000" y="262" width="6640" height="3000" fill="var(--sand2)"/>';
+  for(var r=0;r<24;r++)for(var c=-14;c<42;c++){s+='<rect x="'+(c*24+(r%2?12:0))+'" y="'+(-124+r*16)+'" width="22" height="14" fill="var(--brick2)" opacity=".2"/>';}
+  s+='<rect x="-3000" y="254" width="6640" height="8" fill="var(--brick2)"/>';
+  s+='<path d="M520,262 V150 a35,35 0 0 1 70,0 V262Z" fill="var(--sky2)"/><path d="M520,262 V150 a35,35 0 0 1 70,0 V262Z" fill="none" stroke="var(--brick2)" stroke-width="6"/>'+palm(570,262,0.9);
+  // shelf with tablets and jars
+  s+='<rect x="10" y="128" width="150" height="6" fill="var(--trunk)"/>';
+  [[18,0],[36,1],[54,0]].forEach(function(t){s+='<rect x="'+t[0]+'" y="'+(104+t[1]*4)+'" width="14" height="'+(24-t[1]*4)+'" rx="2.5" fill="var(--awnw)" stroke="var(--brick2)" stroke-width=".8"/><path d="M'+(t[0]+3)+','+(110+t[1]*4)+'h8M'+(t[0]+3)+','+(114+t[1]*4)+'h8M'+(t[0]+3)+','+(118+t[1]*4)+'h6" stroke="var(--brick2)" stroke-width=".8"/>';});
+  s+='<use href="#i-pot" x="72" y="94" width="36" height="36"/><use href="#i-pot" x="104" y="102" width="28" height="28"/><use href="#i-pot" x="128" y="98" width="32" height="32"/>';
+  s+='<g transform="translate(60,262)"><path d="M0,0 c-4,-30 6,-46 20,-48 c14,2 24,18 20,48z" fill="var(--awnw)"/><path d="M8,-36 l24,0" stroke="var(--brick2)" stroke-width="2"/><path d="M4,-8 h32" stroke="var(--brick2)"/></g>';
+  s+='<g transform="translate(98,262)"><path d="M0,0 c-3,-24 4,-38 16,-40 c12,2 19,16 16,40z" fill="var(--awnw)"/><path d="M6,-30 l20,0" stroke="var(--brick2)" stroke-width="2"/></g>';
+  s+='<rect x="300" y="272" width="40" height="10" rx="3" fill="var(--trunk)"/><rect x="246" y="280" width="148" height="12" rx="4" fill="var(--roof)"/><rect x="250" y="292" width="8" height="24" fill="var(--roof)"/><rect x="382" y="292" width="8" height="24" fill="var(--roof)"/>';
+  s+='<rect x="316" y="110" width="8" height="164" fill="var(--trunk)"/><circle cx="320" cy="108" r="7" fill="var(--coin2)"/>';
+  s+='<g id="beam2" class="beam2" style="transform-box:view-box;transform-origin:320px 110px"><rect x="190" y="106" width="260" height="8" rx="4" fill="var(--trunk)"/><circle cx="200" cy="110" r="3" fill="var(--coin2)"/><circle cx="440" cy="110" r="3" fill="var(--coin2)"/></g>';
+  s+='<g id="panL" class="pan"><path d="M200,110 L172,190 M200,110 L228,190" stroke="var(--hair)" stroke-width="1.2"/><path d="M164,190 h72 q-6,16 -36,16 q-30,0 -36,-16z" fill="var(--coin2)"/>'+
+     '<g transform="translate(200,190)"><ellipse cx="0" cy="-11" rx="22" ry="12" fill="var(--stone)"/><ellipse cx="4" cy="-6" rx="16" ry="5" fill="var(--stone2)" opacity=".45"/><circle cx="-9" cy="-21" r="7.5" fill="var(--stone2)"/><path d="M-3,-23 l12,1 -12,4z" fill="var(--stone2)"/><circle cx="-11" cy="-23" r="1.2" fill="var(--hair)"/></g></g>';
+  s+='<g id="panR" class="pan"><path d="M440,110 L412,190 M440,110 L468,190" stroke="var(--hair)" stroke-width="1.2"/><path d="M404,190 h72 q-6,16 -36,16 q-30,0 -36,-16z" fill="var(--coin2)"/><g id="bits"></g></g>';
+  s+=person(486,326,1.9,"var(--robe4)",{arm:"M0,-14 L-10,-20"})+person(150,326,1.9,"var(--robe3)",{arm:"M0,-14 L10,-20"});
+  s+='</g>';
+  // ===== coin scene (outdoor market)
+  s+='<g id="m-coins">'+bg(240)+clouds();
+  s+='<rect x="-3000" y="176" width="6640" height="64" fill="var(--brick)"/><rect x="-3000" y="176" width="6640" height="5" fill="var(--brick2)"/>';
+  for(var i=-20;i<70;i++) s+='<rect x="'+(i*14)+'" y="169" width="8" height="8" fill="var(--brick)"/>';
+  s+=palm(40,240,0.9)+palm(610,240,0.8);
+  s+='<g transform="translate(118,128)"><circle r="76" fill="var(--paper)" opacity=".8"/><circle r="76" fill="none" stroke="var(--coin2)" stroke-width="3" stroke-dasharray="4 6"/><use href="#i-coin" x="-62" y="-62" width="124" height="124"/></g>';
+  var cx=[250,370,490],aw=["var(--awn1)","var(--awn2)","var(--awn3)"];["bread","fish","cloth"].forEach(function(k,i){
+    var x=cx[i];
+    s+='<g id="cs-'+k+'"><rect x="'+(x+4)+'" y="160" width="4" height="96" fill="var(--trunk)"/><rect x="'+(x+92)+'" y="160" width="4" height="96" fill="var(--trunk)"/>'+
+       '<path d="M'+x+',172 L'+(x+10)+',150 L'+(x+90)+',150 L'+(x+100)+',172Z" fill="'+aw[i]+'"/><path d="M'+x+',172 h100 v6 h-100z" fill="var(--awnw)"/>'+
+       '<rect x="'+(x-2)+'" y="236" width="104" height="10" fill="var(--trunk)"/><rect x="'+(x+4)+'" y="246" width="92" height="26" fill="var(--roof)"/>'+
+       '<use href="#i-'+k+'" x="'+(x+22)+'" y="186" width="56" height="56"/>'+
+       '<g transform="translate('+(x+50)+',258)">'+(k==="cloth"?'<use href="#i-coin" x="-19" y="-9" width="18" height="18"/><use href="#i-coin" x="1" y="-9" width="18" height="18"/>':'<use href="#i-coin" x="-9" y="-9" width="18" height="18"/>')+'</g>'+
+       '<g class="tick" opacity="0"><circle cx="'+(x+92)+'" cy="152" r="13" fill="var(--teal)"/><path d="M'+(x+86)+',152 l5,5 9,-10" stroke="var(--paper)" stroke-width="3" fill="none"/></g></g>';
+  });
+  s+=person(200,336,1.5,"var(--robe3)",{arm:"M0,-14 L10,-6"})+'<g id="purse"></g>';
+  s+='</g>';
+  // ===== bank scene
+  s+='<g id="m-bank">'+bg(252)+clouds();
+  s+=palm(600,252,0.9)+palm(300,252,0.8);
+  s+=ziggurat(470,206,1.6);
+  s+='<rect x="384" y="194" width="172" height="58" fill="var(--sand2)"/><rect x="384" y="194" width="172" height="6" fill="var(--brick2)"/><path d="M458,252 v-28 a12,12 0 0 1 24,0 v28z" fill="var(--door)"/><rect x="384" y="200" width="172" height="3" fill="var(--shade)"/>';
+  s+='<g id="templeSacks"></g>';
+  s+=house(50,196,86,56,{window:true})+'<g id="homeSacks"></g>';
+  s+='<g id="bankFields"><path id="bf" d="M-3000,270 L3640,270 L3640,3000 L-3000,3000Z" fill="var(--field2)"/></g>';
+  s+='<g id="crack" opacity="0" stroke="var(--furrow)" stroke-width="2" fill="none"><path d="M40,290 l20,8 -6,12 18,6 M200,300 l14,-6 10,10 16,-4 M330,288 l-8,12 12,8 M470,302 l16,-8 8,12 M580,292 l-12,10 6,10"/></g>';
+  s+='<g id="bankCrops"></g>';
+  s+=person(150,268,1.3,"var(--robe3)")+person(500,268,1.2,"var(--robe1)",{cap:"var(--robe1)"})+'<rect x="508" y="244" width="10" height="13" rx="2" fill="var(--awnw)" stroke="var(--brick2)"/>';
+  s+='</g>';
+  $("#moneyArt").innerHTML=s;
+  var bc="";for(var i=0;i<26;i++){var x=10+i*24,y=292+(i%3)*14;bc+='<path d="M'+x+','+y+' l-3,-10 M'+x+','+y+' l0,-12 M'+x+','+y+' l3,-10" stroke="var(--crop)" stroke-width="1.8"/><circle cx="'+x+'" cy="'+(y-12)+'" r="2" fill="var(--grain)"/>';}
+  $("#bankCrops").innerHTML=bc;
+})();
+function sack(x,y,s){return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><path d="M-10,0 q-3,-12 5,-17 l-3,-5 q5,-2 8,1 q3,-3 8,-1 l-3,5 q8,5 5,17z" fill="var(--awnw)" stroke="var(--brick2)" stroke-width="1"/><path d="M-5,-17 q5,2 10,0" stroke="var(--brick2)" stroke-width="1.5" fill="none"/></g>';}
+function renderMoney(){
+  $$(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.sub===money.sub)});
+  ["weigh","coins","bank"].forEach(function(k){$("#sub-"+k).classList.toggle("active",k===money.sub);$("#m-"+k).style.display=k===money.sub?"":"none";});
+  fit($("#moneyArt"));
+  // weigh
+  var n=money.bits,ang=Math.max(-14,Math.min(14,(n-4)*3.5));
+  if(n===0) ang=-14;
+  $("#beam2").style.transform="rotate("+ang+"deg)";
+  var rad=ang*Math.PI/180,dyL=-120*Math.sin(rad),dyR=120*Math.sin(rad),dxL=120-120*Math.cos(rad);
+  $("#panL").style.transform="translate("+dxL+"px,"+dyL+"px)";
+  $("#panR").style.transform="translate("+(-dxL)+"px,"+dyR+"px)";
+  var bh="";for(var i=0;i<n;i++){var bx=414+(i%3)*18+(Math.floor(i/3)%2)*8,by=188-Math.floor(i/3)*8;bh+='<path transform="translate('+bx+','+by+') scale(1.6)" d="M0,0 l5,-4 6,1 2,4 -4,3 -8,0z" fill="var(--silver)" stroke="var(--silver2)" stroke-width=".6"/>';}
+  $("#bits").innerHTML=bh;
+  $("#silverCt").textContent=n+(n===1?" bit":" bits")+" of silver";
+  $("#silverLess").disabled=n===0;$("#silverMore").disabled=n>=8;
+  var wf;
+  if(n===0) wf="The stone weight on the left weighs exactly 1 shekel. Weights were often carved like a sleeping duck.";
+  else if(n<4) wf="Not enough silver yet: the weight side is still lower.";
+  else if(n===4) wf="<b>Balanced!</b> 4 bits = 1 shekel. You can buy the cloth. But it was slow: every trade needed a scale, and people had to check the silver was pure.";
+  else wf="Too much! The silver side went down. Take some off so you don't pay extra.";
+  setFb("#weighFb",wf,n===4?"good":"");
+  // coins
+  ["bread","fish","cloth"].forEach(function(k){var got=!!money.bought[k];$("#cs-"+k+" .tick").setAttribute("opacity",got?1:0);var b=$('[data-buy="'+k+'"]');b.disabled=got||money.coins<(k==="cloth"?2:1);});
+  var p="";for(var i=0;i<money.coins;i++)p+='<use href="#i-coin" x="'+(226+i*30)+'" y="300" width="30" height="30"/>';
+  $("#purse").innerHTML=p;
+  // bank
+  $("#storeOut").textContent=money.store;
+  $("#storeLess").disabled=money.year>1||money.store<=0;$("#storeMore").disabled=money.year>1||money.store>=10;
+  var bad=money.year>1,ts="",hsx="";
+  var atTemple=bad?Math.max(0,money.store-6):money.store,home=bad?Math.min(6,money.store):0;
+  for(var i=0;i<atTemple;i++)ts+=sack(398+(i%5)*22+(i%5>1?28:0),270-Math.floor(i/5)*20,0.95);
+  for(var i=0;i<home;i++)hsx+=sack(180+(i%3)*22,270-Math.floor(i/3)*20,0.95);
+  if(!bad){for(var i=0;i<10-money.store;i++)hsx+='<g opacity=".4">'+sack(180+(i%5)*22,270-Math.floor(i/5)*20,0.95)+'</g>';}
+  $("#templeSacks").innerHTML=ts;$("#homeSacks").innerHTML=hsx;
+  $("#bf").setAttribute("fill",bad?"var(--field0)":"var(--field2)");
+  $("#crack").setAttribute("opacity",bad?1:0);$("#bankCrops").style.opacity=bad?0.15:1;
+  $("#nextYear").textContent=bad?"Try again":"Next year →";
+}
+function updateCoinCompare(){
+  if(money.buys===3) coinDone();
+}
+function coinDone(){
+  var cmp=tradesWhenWon!==null?"With barter it took you <b>"+tradesWhenWon+" trades</b>.":"With barter it takes at least <b>6 trades</b>.";
+  setFb("#coinFb","<b>Done in 3 buys!</b> "+cmp+" Everyone accepts coins, so you never have to find someone who wants pots.","good");
+}
+$$(".seg button").forEach(function(b){b.addEventListener("click",function(){money.sub=b.dataset.sub;renderMoney();})});
+$("#silverMore").addEventListener("click",function(){if(money.bits<8){money.bits++;renderMoney();}});
+$("#silverLess").addEventListener("click",function(){if(money.bits>0){money.bits--;renderMoney();}});
+$$("[data-buy]").forEach(function(b){b.addEventListener("click",function(){
+  var k=b.dataset.buy,price=k==="cloth"?2:1;if(money.bought[k]||money.coins<price)return;
+  money.coins-=price;money.bought[k]=true;money.buys++;renderMoney();
+  if(money.buys===3)coinDone();else setFb("#coinFb","You paid "+price+(price>1?" coins":" coin")+" for "+NAMES[k][0]+". "+money.coins+" left. No scale, no searching!");
+})});
+$("#coinReset").addEventListener("click",function(){money.coins=4;money.bought={};money.buys=0;renderMoney();setFb("#coinFb","You have 4 coins. Buy bread, fish and cloth.");});
+var GAL={
+  lion:"<b>Lydian coin</b>, about 600 BCE (western Turkey): a lump of gold-and-silver metal stamped with a lion's head. Some of the world's first coins.",
+  cowrie:"<b>Cowrie shells</b>: small, shiny sea shells. They were used as money in Shang China, and later in West Africa.",
+  spade:"<b>Spade money</b>: bronze money shaped like a small digging tool. China, about 600&ndash;500 BCE.",
+  knife:"<b>Knife money</b>: bronze money shaped like a knife, from China around the same time.",
+  qin:"<b>Round coin with a square hole</b>: the Qin made this the standard coin about 221 BCE. China kept using this shape for about 2,000 years."};
+$$("#gallery button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#gallery button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+  setFb("#coinFb",GAL[b.dataset.g],"warm");
+})});
+$("#storeLess").addEventListener("click",function(){if(money.store>0){money.store--;renderMoney();bankIntro();}});
+$("#storeMore").addEventListener("click",function(){if(money.store<10){money.store++;renderMoney();bankIntro();}});
+function bankIntro(){setFb("#bankFb","You store <b>"+money.store+"</b> at the temple and trade away <b>"+(10-money.store)+"</b> now (for a feast, new tools...). Press <b>Next year</b> to see what happens.");}
+$("#nextYear").addEventListener("click",function(){
+  if(money.year>1){money.year=1;renderMoney();bankIntro();return;}
+  money.year=2;renderMoney();
+  var s=money.store,msg="<b>Bad harvest!</b> Your family needs 6 sacks to get through the year. ";
+  if(s>=6){msg+="You go to the temple and take back 6 of your "+s+" sacks. Your family eats! Storing grain protected you."+(s>6?" You still have "+(s-6)+" saved.":"");setFb("#bankFb",msg,"good");}
+  else{
+    var borrow=6-s,pay=borrow+Math.ceil(borrow/3);
+    msg+=(s>0?"You take back your "+s+" and ":"You ")+"<b>borrow "+borrow+"</b> from the temple. Next harvest you pay back <b>"+pay+"</b>. The extra "+(pay-borrow)+" is <b>interest</b>: the price of borrowing.<span class=\"hide-short\"> Hammurabi's laws (about 1754 BCE) had rules about loans and interest.</span>";
+    setFb("#bankFb",msg,"warm");
+  }
+});
+
+/* =========================================================
+   STEP 4: TAXES
+   ========================================================= */
+var SVC=[{id:"granary",name:"Granary (food store)"},{id:"canals",name:"Canal repairs"},{id:"walls",name:"Soldiers & walls"},{id:"temple",name:"Temple"},{id:"roads",name:"Officials & roads"}];
+(function buildTax(){
+  var s=bg(150);
+  s+='<circle cx="250" cy="44" r="18" fill="var(--sun)" opacity=".9"/>'+clouds();
+  s+='<g id="t-temple">'+ziggurat(565,108,1.2)+'</g>';
+  // town wall
+  s+='<g id="t-walls"><rect x="330" y="100" width="3310" height="56" fill="var(--brick2)"/>';
+  for(var c=0;c<60;c++) s+='<rect x="'+(330+c*12)+'" y="93" width="7" height="8" fill="var(--brick2)"/>';
+  s+='<rect x="330" y="100" width="3310" height="5" fill="var(--roof)" opacity=".35"/>';
+  s+='<rect x="466" y="80" width="40" height="76" fill="var(--brick)"/><rect x="466" y="73" width="9" height="8" fill="var(--brick)"/><rect x="481" y="73" width="9" height="8" fill="var(--brick)"/><rect x="497" y="73" width="9" height="8" fill="var(--brick)"/><path d="M476,156 v-28 a10,10 0 0 1 20,0 v28z" fill="var(--door)"/>';
+  s+='<g id="crumble" opacity="0"><path d="M360,92 l6,12 10,-4 8,14 10,-8 4,-14z M560,92 l4,16 12,-6 10,10 6,-20z" fill="var(--sky2)"/><path d="M366,104 l10,-4 8,14 10,-8" stroke="var(--brick)" stroke-width="2" fill="none"/><g fill="var(--brick2)"><rect x="364" y="160" width="9" height="6" rx="1"/><rect x="378" y="163" width="7" height="5" rx="1"/><rect x="566" y="160" width="10" height="6" rx="1"/><rect x="582" y="162" width="6" height="5" rx="1"/></g></g>';
+  s+='<g id="guards">';
+  [392,612].forEach(function(gx){s+=person(gx,97,0.85,"var(--robe3)",{cap:"var(--silver2)"})+'<path d="M'+(gx+6)+',99 V68" stroke="var(--trunk)" stroke-width="1.6"/><path d="M'+(gx+4)+',70 l2,-6 2,6z" fill="var(--silver2)"/>';});
+  s+='</g></g>';
+  // road from gate
+  s+='<g id="t-roads"><path d="M474,156 L498,156 L612,360 L462,360Z" fill="var(--sand2)"/><path d="M486,162 L536,360" stroke="var(--awnw)" stroke-width="2" stroke-dasharray="10 9" opacity=".8"/>'+
+     '<g id="potholes" opacity="0" fill="var(--furrow)"><ellipse cx="494" cy="196" rx="8" ry="3"/><ellipse cx="520" cy="262" rx="12" ry="4"/><ellipse cx="560" cy="320" rx="13" ry="4.5"/></g>'+
+     '<g id="official">'+person(548,248,1,"var(--robe4)",{cap:"var(--robe4)"})+'</g></g>';
+  // fields
+  s+='<path d="M-3000,152 L300,152 L286,222 L-3000,222Z" fill="var(--field3)"/>';
+  for(var r=0;r<5;r++){s+='<path d="M-60,'+(160+r*13)+' L'+(296-r*3)+','+(160+r*13)+'" stroke="var(--crop)" stroke-width="3.5" stroke-dasharray="2 5"/>';}
+  for(var r=0;r<5;r++){s+='<path d="M-58,'+(156+r*13)+' L'+(294-r*3)+','+(156+r*13)+'" stroke="var(--grain)" stroke-width="2" stroke-dasharray="1.5 5.5" opacity=".8"/>';}
+  // canal
+  s+='<g id="t-canals"><path d="M-3000,229 L294,229" stroke="var(--door)" stroke-width="12" opacity=".18"/><g id="canalWater"><path d="M-3000,229 L294,229" stroke="var(--water)" stroke-width="8"/><path class="canal" d="M-40,229 L292,229" style="stroke:var(--waterline);stroke-width:2"/></g>'+
+     '<path id="canalBroken" d="M-30,229 h60 m14,0 h50 m22,0 h40 m18,0 h60 m16,0 h44" stroke="var(--water)" stroke-width="6" opacity="0"/>'+
+     '<g id="mud" opacity="0" fill="var(--furrow)"><ellipse cx="38" cy="229" rx="12" ry="6"/><ellipse cx="128" cy="229" rx="16" ry="6"/><ellipse cx="198" cy="229" rx="12" ry="6"/><ellipse cx="270" cy="229" rx="12" ry="6"/></g></g>';
+  // granary domes
+  s+='<g id="t-granary">';
+  [[352,46,62],[398,40,54],[440,36,48]].forEach(function(d){var x=d[0],w=d[1],h=d[2];
+    s+='<ellipse cx="'+x+'" cy="238" rx="'+(w/2+3)+'" ry="4" fill="var(--shade)"/><path d="M'+(x-w/2)+',236 C'+(x-w/2)+','+(236-h*0.7)+' '+(x-w/4)+','+(236-h)+' '+x+','+(236-h)+' C'+(x+w/4)+','+(236-h)+' '+(x+w/2)+','+(236-h*0.7)+' '+(x+w/2)+',236Z" fill="var(--brick)"/>'+
+       '<path d="M'+x+','+(236-h)+' C'+(x+w/4)+','+(236-h)+' '+(x+w/2)+','+(236-h*0.7)+' '+(x+w/2)+',236 L'+(x+w/6)+',236Z" fill="var(--brick2)" opacity=".45"/><rect x="'+(x-5)+'" y="'+(236-h-4)+'" width="10" height="5" rx="2" fill="var(--brick2)"/><rect x="'+(x-5)+'" y="'+(236-h*0.35)+'" width="10" height="'+(h*0.35)+'" rx="2" fill="var(--door)"/>';});
+  s+='<path d="M334,236 l14,-58 M342,236 l14,-58 M336,226 h9 M338,216 h9 M341,206 h9 M343,196 h9 M346,186 h9" stroke="var(--trunk)" stroke-width="1.6"/>';
+  s+='<g id="granaryStore"></g></g>';
+  // families
+  s+='<g id="families"></g>';
+  // scribe
+  s+='<g id="scribe"><rect x="230" y="318" width="26" height="12" rx="2" fill="var(--trunk)"/>'+person(243,322,1.2,"var(--robe1)",{arm:"M0,-14 L11,-10"})+'<rect x="254" y="298" width="13" height="16" rx="2.5" fill="var(--awnw)" stroke="var(--brick2)"/><path d="M256,303h9M256,306h9M256,309h6" stroke="var(--brick2)" stroke-width=".9"/></g>';
+  s+='<g id="familyPile"></g><g id="taxPile"></g>';
+  s+='<g id="flow" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M176,322 h30 m-7,-6 l7,6 -7,6"/><path d="M330,296 C340,270 356,262 380,258 m-8,-6 l8,6 -7,6"/></g>';
+  $("#taxArt").innerHTML=s;
+})();
+function basket(x,y,s){return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><path d="M-10,-13 h20 l-3,13 h-14z" fill="var(--brick2)"/><path d="M-9.4,-9 h18.8 M-8.5,-4.5 h17" stroke="var(--roof)" stroke-width="1.2"/><ellipse cx="0" cy="-13" rx="10" ry="3.6" fill="var(--grain)"/></g>';}
+var famPos=[[36,266],[104,270],[172,266]];
+function face(mood){
+  var m=mood>0?'<path d="M-2.2,-19.8 q2.2,2.4 4.4,0" stroke="var(--hair)" stroke-width="1" fill="none"/>':mood<0?'<path d="M-2.2,-18.4 q2.2,-2.2 4.4,0" stroke="var(--hair)" stroke-width="1" fill="none"/>':'<path d="M-2,-19 h4" stroke="var(--hair)" stroke-width="1"/>';
+  return '<circle cx="-1.7" cy="-22.6" r=".8" fill="var(--hair)"/><circle cx="1.7" cy="-22.6" r=".8" fill="var(--hair)"/>'+m;
+}
+var svcEl=$("#svc");
+SVC.forEach(function(v){var d=document.createElement("div");d.innerHTML='<span class="m"><i id="m-'+v.id+'"></i></span><span>'+v.name+'</span>';svcEl.appendChild(d);});
+function renderTax(){
+  var t=+$("#tax").value,keep=100-t,f=Math.min(1,t/20);
+  $("#taxOut").textContent=t+" of 100 baskets";
+  $("#tax").setAttribute("aria-valuetext",t+" baskets of every 100");
+  $("#keepN").textContent=keep;$("#townN").textContent=t;
+  $("#kvKeep").className="kv "+(keep<75?"bad":"good");$("#kvTown").className="kv "+(t<20?"bad":"good");
+  SVC.forEach(function(v){$("#m-"+v.id).style.width=(f*100)+"%";});
+  var weak=f<0.5,mid=f<1;
+  var gs="",gn=Math.round(f*5);for(var i=0;i<gn;i++)gs+=basket(360+i*20,262-(i%2)*4,0.95);
+  $("#granaryStore").innerHTML=gs;
+  $("#canalWater").setAttribute("opacity",weak?0:1);$("#canalBroken").setAttribute("opacity",weak?0.7:0);$("#mud").setAttribute("opacity",weak?1:mid?0.6:0);
+  $("#crumble").setAttribute("opacity",weak?1:0);$("#guards").setAttribute("opacity",f===0?0:weak?0.45:1);
+  $("#t-temple").setAttribute("opacity",weak?0.6:1);
+  $("#potholes").setAttribute("opacity",weak?1:mid?0.5:0);$("#official").setAttribute("opacity",f===0?0:1);
+  var mood=keep<75?-1:(t<10?-1:t<20?0:1);
+  var fam="";
+  famPos.forEach(function(p,i){
+    fam+=house(p[0]-18,p[1]-28,40,28,{window:true});
+    fam+=person(p[0]+26,p[1]+28,1.2,["var(--robe2)","var(--robe5)","var(--robe4)"][i],{face:face(mood),arm:t>=40?"M0,-14 L6,-26":null});
+  });
+  $("#families").innerHTML=fam;
+  var fp="",tp="",fs=Math.round(keep/10),ts=Math.round(t/10);
+  for(var i=0;i<fs;i++) fp+=basket(26+(i%5)*24,346-Math.floor(i/5)*16,1);
+  for(var i=0;i<ts;i++) tp+=basket(288+(i%3)*24,346-Math.floor(i/3)*16,1);
+  $("#familyPile").innerHTML=fp;$("#taxPile").innerHTML=tp;
+  $("#flow").setAttribute("opacity",t>0?1:0);
+  var msg,cls="";
+  if(t===0){msg="<b>No tax at all!</b> Families keep everything, but nobody pays to fix canals, fill the granary or guard the walls. A bad year would mean no saved food.";cls="bad";}
+  else if(t<15){msg="<b>Too low.</b> Canals fill with mud and break, the granary is almost empty and the walls crumble. A <b>famine</b> (a time with almost no food) would be a disaster.";cls="bad";}
+  else if(t<20){msg="<b>Getting closer.</b> Most things are partly paid for, but the granary and canals still need more.";cls="warm";}
+  else if(t<=25){msg="<b>Balanced</b> for our pretend town: families have enough to eat, and the town can pay for the granary, canals, soldiers, temple and officials.<span class=\"show-short\"> Today, taxes pay for roads, schools, hospitals and firefighters.</span>";cls="good";}
+  else if(t<40){msg="<b>Too high.</b> Families keep only "+keep+" baskets, less than the 75 they need. Children go hungry and people grumble.";cls="bad";}
+  else{msg="<b>Way too high!</b> Families are hungry and angry. In history, very heavy taxes sometimes made people run away or rebel.";cls="bad";}
+  setFb("#taxFb",msg,cls);
+}
+$("#tax").addEventListener("input",renderTax);
+$("#taxReset").addEventListener("click",function(){$("#tax").value=10;renderTax();});
+
+/* ---------- init ---------- */
+renderFarm();renderBarter();setFb("#barterFb","You're at the <b>baker</b>'s stall. Try offering a pot!");
+renderMoney();setFb("#coinFb","You have 4 coins. Buy bread, fish and cloth.");bankIntro();
+renderTax();
+var q=null;try{q=new URLSearchParams(location.search).get("step");}catch(e){}
+show(q||"farm");
+})();
+</script>
+</body>
+</html>

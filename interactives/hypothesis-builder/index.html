@@ -1,0 +1,110 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hypothesis Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#dfe7f3;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--violet:#6d4bd8;--sky1:#bfe3fb;--sky2:#eaf6ff;--grass:#7fb36b;--grass2:#6aa25a;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--violet:#b9a6ff;--sky1:#10294a;--sky2:#1b3a63;--grass:#3b6a3f;--grass2:#33603a;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 18px;max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7);flex:none}
+html.dark .top{background:linear-gradient(100deg,#1c3f7d,#3a2f80)}
+h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0;color:#fff}
+.hint{margin:0;color:#eef3ff;font-size:15px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5);min-height:0}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:6px}
+.stage svg{width:100%;height:100%;display:block}
+.side{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn[aria-pressed=true]{color:#0d192b}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:15px;color:var(--muted);margin:0}
+.fb{padding:12px 14px;border-radius:12px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper));font-size:16px}
+.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.lbl{font:800 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.hint{font-size:13px}.main{grid-template-columns:1fr;grid-template-rows:minmax(150px,.9fr) minmax(0,1.1fr)}.side{padding:10px 12px}}
+.stage{background:linear-gradient(var(--sky1),var(--sky2))}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sent{font:700 clamp(18px,2vw,22px)/2.0 Manrope,sans-serif;padding:16px 18px;background:var(--soft);border-radius:16px}
+.sent .w{color:var(--muted);font-weight:700}
+.sent select{font:inherit;font-weight:800;border-radius:10px;border:2.5px solid var(--blue);background:var(--paper);color:var(--ink);padding:2px 8px;max-width:100%}
+.sent select.s1{border-color:var(--blue)}.sent select.s2{border-color:var(--teal)}.sent select.s3{border-color:#d97706}.sent select.s4{border-color:var(--violet)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;border:2px solid}
+.chip.c1{border-color:var(--blue)}.chip.c2{border-color:var(--teal)}.chip.c3{border-color:#d97706}.chip.c4{border-color:var(--violet)}
+.chip i{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
+.sub{font-size:14px;color:var(--muted);margin:0}
+.verdict{position:absolute;left:14px;right:14px;bottom:12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);font-weight:700;font-size:15px;text-align:center}
+</style><style id="g5-theme">
+/* topic theme: clipboard */
+:root{--bg:#d9dde3;--panel:#fffffb;--ink:#1c2430;--muted:#515d6d;--line:#b6c4d6;--accent:#c0392b;--accent-soft:#fbe4df;--chip:#eef2f7}
+html.dark{--bg:#14171c;--panel:#1f242c;--ink:#eceff4;--muted:#aab4c2;--line:#38414e;--accent:#ff8a78;--accent-soft:#3a2420;--chip:#2a303a;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#c0392b;color:#fff;font-family:"Courier New",ui-monospace,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(90,120,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,170,.10) 1px,transparent 1px);background-size:20px 20px}
+.card,.side>.card,.panel{border-radius:3px;border-left:5px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.08);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,120,170,.12) 23px 24px)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Courier New",ui-monospace,monospace}
+.stage{position:relative}
+.stage::after{content:"HYPOTHESIS FORM";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#c0392b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Build a hypothesis</h1><p class="hint">A hypothesis is a testable guess with a reason.</p></div>
+<div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Your experiment"></svg><div class="verdict" id="vd">Build your hypothesis, then press Test it.</div></div>
+<div class="card side"><div class="tabs" id="tabs" role="group" aria-label="Experiments"></div>
+<div class="sent" id="sent"></div><div class="chips" id="chips"></div>
+<div class="row"><button class="btn pri" id="chk">Test it ▶</button></div><div id="fb" role="status"></div></div></div></div>
+
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)};
+
+var S=[
+{n:'🌱 Plants and light',a:['I change the amount of light','I change the colour of the pot','I change the plant’s name'],b:['the plant’s height','the pot’s shape','my mood'],c:['grow taller','grow shorter','stay the same'],d:['plants use light to make food','I like plants','it is Tuesday'],ch:'amount of light',lv:['Dark','Some light','Lots of light'],ev:'Plants in more light make more food, so they grow taller.'},
+{n:'🛝 Ramps and cars',a:['I raise the ramp higher','I paint the car','I change the car’s name'],b:['how far the car rolls','how loud the room is','the colour of the ramp'],c:['increase','decrease','stay the same'],d:['a steeper ramp means more push','cars like to go fast','it is cool'],ch:'ramp height',lv:['Low','Medium','High'],ev:'A higher ramp gives the car more speed, so it rolls farther.'},
+{n:'🧊 Ice and salt',a:['I add more salt to the ice','I use a blue bowl','I change the ice’s name'],b:['how fast the ice melts','how pretty the ice looks','what I had for lunch'],c:['speed up','slow down','stay the same'],d:['salt lowers water’s freezing point','ice is cold','I like salt'],ch:'amount of salt',lv:['No salt','A little','A lot'],ev:'Salt makes ice melt at a lower temperature, so it melts faster.'}];
+var cur=0,tested=false,anim=null;
+var C=['c1','c2','c3','c4'];
+function draw(){var s=S[cur];$('tabs').innerHTML=S.map(function(x,i){return '<button class="btn" data-i="'+i+'" aria-pressed="'+(i===cur)+'" style="min-height:40px;padding:4px 12px;font-size:15px">'+x.n+'</button>'}).join('');
+ function sel(id,o,k){return '<select id="'+id+'" class="s'+k+'" aria-label="'+['If','Then','Will','Because'][k-1]+' part">'+o.map(function(t,i){return '<option value="'+i+'">'+t+'</option>'}).join('')+'</select>'}
+ $('sent').innerHTML='<span class="w">If</span> '+sel('a',s.a,1)+', <span class="w">then</span> '+sel('b',s.b,2)+' <span class="w">will</span> '+sel('c',s.c,3)+', <span class="w">because</span> '+sel('d',s.d,4)+'.';
+ $('chips').innerHTML='<span class="chip c1"><i></i>I change</span><span class="chip c2"><i></i>I measure</span><span class="chip c3"><i></i>My prediction</span><span class="chip c4"><i></i>My reason</span>';
+ $('fb').innerHTML='';tested=false;$('vd').textContent='Build your hypothesis, then press Test it.';scene(0,0);
+ $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;draw()}})}
+function ground(){return '<rect y="300" width="560" height="80" fill="var(--grass)"/><rect y="300" width="560" height="10" fill="var(--grass2)"/>'}
+function scene(k,ok){ // k 0..1 progress; ok = hypothesis testable
+ var h='<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>';
+ if(cur===0){h+='<rect y="300" width="560" height="80" fill="#8b5e34"/><rect y="300" width="560" height="8" fill="#6b4423"/>';
+  var X=[110,280,450],L=[0,.5,1],gr=[.25,.6,1];
+  X.forEach(function(x,i){var hgt=40+gr[i]*(k||0)*150+(k?0:0);if(!k)hgt=40;var ox=x;
+   if(i>0||true){var ray=L[i];h+='<g opacity="'+(.15+ray*.85)+'">'+(ray?'<circle cx="'+ox+'" cy="48" r="'+(14+ray*8)+'" fill="url(#g1)"/>':'<circle cx="'+ox+'" cy="48" r="14" fill="#475569"/>')+'</g>'}
+   h+='<path d="M'+(ox-26)+' 300 L'+(ox-20)+' 340 L'+(ox+20)+' 340 L'+(ox+26)+' 300Z" fill="#c2410c"/>'+
+   '<path d="M'+ox+' 300 V'+(300-hgt)+'" stroke="#22863a" stroke-width="7" stroke-linecap="round"/><ellipse cx="'+(ox-17)+'" cy="'+(300-hgt*.55)+'" rx="18" ry="9" fill="#34a853" transform="rotate(-25 '+(ox-17)+' '+(300-hgt*.55)+')"/><ellipse cx="'+(ox+17)+'" cy="'+(300-hgt*.8)+'" rx="18" ry="9" fill="#34a853" transform="rotate(25 '+(ox+17)+' '+(300-hgt*.8)+')"/><circle cx="'+ox+'" cy="'+(300-hgt-4)+'" r="10" fill="#4ade80"/>'+
+   '<text x="'+ox+'" y="366" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">'+S[0].lv[i]+'</text>'+(k>=1?'<text x="'+ox+'" y="'+(300-hgt-20)+'" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">'+Math.round(hgt/6)+' cm</text>':'')})}
+ if(cur===1){h+=ground();var H=[36,72,108],D=[28,54,80];
+  H.forEach(function(hh,i){var bx=16+i*180,top=300-hh;h+='<path d="M'+bx+' 300 L'+(bx+72)+' 300 L'+bx+' '+top+'Z" fill="#c8a066" stroke="#8b6b3a" stroke-width="3" stroke-linejoin="round"/><rect x="'+(bx+72)+'" y="296" width="100" height="6" rx="3" fill="#a3814f"/>';
+   var px,py,rot=0;if(!k){px=bx+8;py=top-13;rot=Math.atan2(hh,72)*-1*180/Math.PI*-1}else if(k<.4){var u=k/.4;px=bx+8+u*64;py=top-13+u*hh;rot=Math.atan2(hh,72)*180/Math.PI}else{var v=(k-.4)/.6;px=bx+72+v*D[i];py=287;rot=0}
+   h+='<g transform="translate('+px+' '+py+') rotate('+rot+')"><rect x="-16" y="-9" width="32" height="14" rx="5" fill="#ef4444"/><rect x="-8" y="-15" width="16" height="8" rx="3" fill="#fca5a5"/><circle cx="-9" cy="6" r="5.5" fill="#1f2937"/><circle cx="9" cy="6" r="5.5" fill="#1f2937"/></g>';
+   if(k>=1)h+='<path d="M'+(bx+72)+' 322 H'+(bx+72+D[i])+'" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="'+(bx+72+D[i]/2)+'" y="342" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+['short','medium','far'][i]+' roll</text>';
+   h+='<text x="'+(bx+4)+'" y="'+(top-28)+'" font-size="15" font-weight="800" fill="var(--ink)">'+S[1].lv[i]+' ramp</text>'})}
+ if(cur===2){h+='<rect y="300" width="560" height="80" fill="#cbd5e1"/>';var M=[.2,.55,.9];
+  [0,1,2].forEach(function(i){var x=100+i*180,f=M[i]*(k||0),hh=70*(1-f*.9);h+='<rect x="'+(x-50)+'" y="'+(300-100)+'" width="100" height="100" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3" opacity=".7"/><rect x="'+(x-34)+'" y="'+(300-hh-10)+'" width="68" height="'+hh+'" rx="8" fill="#bae6fd" stroke="#7dd3fc" stroke-width="3"/><path d="M'+(x-34)+' '+(300-10)+' h68 v'+(12*f*3)+' h-68z" fill="#38bdf8" opacity=".6"/>'+(i?'<g fill="#fff" stroke="#94a3b8"><circle cx="'+(x-12)+'" cy="'+(300-hh-16)+'" r="3"/><circle cx="'+(x+8)+'" cy="'+(300-hh-14)+'" r="3"/>'+(i===2?'<circle cx="'+x+'" cy="'+(300-hh-20)+'" r="3"/>':'')+'</g>':'')+'<text x="'+x+'" y="344" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">'+S[2].lv[i]+'</text>'+(k>=1?'<text x="'+x+'" y="364" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">'+['melted a little','half melted','melted most'][i]+'</text>':'')})}
+ $('sv').innerHTML=h}
+$('chk').onclick=function(){var s=S[cur],a=+$('a').value,b=+$('b').value,d=+$('d').value,c=+$('c').value,m=[];
+ if(a!==0)m.push('The “if” part should be something you can change on purpose that fits the question.');
+ if(b!==0)m.push('The “then” part should be something you can measure that relates to what you changed.');
+ if(d!==0)m.push('The “because” part needs a real science reason, not a feeling.');
+ var ok=!m.length;
+ if(!ok){$('fb').innerHTML='<div class="fb no"><b>Not testable yet.</b> '+m.join(' ')+'</div>';$('vd').textContent='We cannot run that experiment yet. Fix the highlighted parts.';scene(0,0);return}
+ $('fb').innerHTML='<div class="fb"><b>A testable hypothesis!</b> You change one thing, measure one thing, and give a reason. Running the test…</div>';
+ if(anim)cancelAnimationFrame(anim);var st=performance.now(),dur=2400;(function f(n){var k=Math.min(1,(n-st)/dur);scene(cur===0?k:k,1);if(k<1)anim=requestAnimationFrame(f);else{
+  var agree=(cur===0&&c===0)||(cur===1&&c===0)||(cur===2&&c===0);
+  $('vd').textContent=agree?'The data support your prediction! '+s.ev:'The data do not match your prediction. That is OK: scientists learn from hypotheses that are wrong. '+s.ev;
+  $('fb').innerHTML='<div class="fb'+(agree?'':' no')+'"><b>'+(agree?'Your prediction matched.':'Your prediction did not match.')+'</b> '+(agree?'':'Check which way the data went. ')+'Next: write what you changed, what you measured and what you found.</div>'}})(st)};
+draw();
+
+})();</script></body></html>

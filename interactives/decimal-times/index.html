@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Decimals Times and Divide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.st{border-left:5px solid var(--blue);padding:4px 10px;margin:8px 0;border-radius:4px;background:color-mix(in srgb,var(--blue) 6%,var(--paper))}.st.ok{border-color:var(--teal)}.st b{display:block}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Think in tenths</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">× whole number</button><button class="btn" id="m2" aria-pressed="false">÷ whole number</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,div=false,P;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var UN={1:'tenths',2:'hundredths'};
+function mk(){var dp=rnd(1,2),k=rnd(2,9),units;
+ if(div){var q=rnd(12,99);units=q*k;P={dp:dp,k:k,units:units,res:q}}else{units=rnd(12,99);P={dp:dp,k:k,units:units,res:units*k}}
+ P.x=units/Math.pow(10,dp);P.ans=P.res/Math.pow(10,dp);draw()}
+function fx(v,d){return v.toFixed(d)}
+function draw(){var s1=P.units,s2=P.res;$('pane').innerHTML='<div class="q">'+fx(P.x,P.dp)+(div?' ÷ ':' × ')+P.k+' = ?</div>'+
+ '<div class="st" id="s1"><b>Step 1. How many '+UN[P.dp]+' is '+fx(P.x,P.dp)+'?</b><input class="in" id="a1" inputmode="numeric" aria-label="step 1"> '+UN[P.dp]+' <button class="btn" id="c1">Check</button></div>'+
+ '<div class="st" id="s2" hidden><b>Step 2. '+(div?'Divide':'Multiply')+' the whole numbers: '+P.units+(div?' ÷ ':' × ')+P.k+'</b><input class="in" id="a2" inputmode="numeric" aria-label="step 2"> '+UN[P.dp]+' <button class="btn" id="c2">Check</button></div>'+
+ '<div class="st" id="s3" hidden><b>Step 3. Write the answer as a decimal with '+P.dp+' decimal place'+(P.dp>1?'s':'')+'.</b><input class="in" id="a3" inputmode="decimal" aria-label="step 3"> <button class="btn" id="c3">Check</button></div>'+
+ '<p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('c1').onclick=function(){if(+$('a1').value===P.units){$('s1').classList.add('ok');$('s2').hidden=false;$('f').textContent=fx(P.x,P.dp)+' is '+P.units+' '+UN[P.dp]+'.'}else $('f').textContent='Ignore the point: '+fx(P.x,P.dp)+' is the same as '+P.units+' '+UN[P.dp]+' (each '+UN[P.dp].slice(0,-1)+'s piece is 1/'+Math.pow(10,P.dp)+').'};
+ $('c2').onclick=function(){if(+$('a2').value===P.res){$('s2').classList.add('ok');$('s3').hidden=false;$('f').textContent='Right: '+P.res+' '+UN[P.dp]+'.'}else $('f').textContent='Use what you know about whole numbers: '+P.units+(div?' ÷ ':' × ')+P.k+'.'};
+ $('c3').onclick=function(){if(Math.abs(parseFloat($('a3').value)-P.ans)<1e-9){$('s3').classList.add('ok');$('f').innerHTML='<b>Yes!</b> '+fx(P.x,P.dp)+(div?' ÷ ':' × ')+P.k+' = <b>'+fx(P.ans,P.dp)+'</b>. Estimate: '+Math.round(P.x)+(div?' ÷ ':' × ')+P.k+' is about '+Math.round(div?P.x/P.k:P.x*P.k)+'. '+(P.ans===Math.floor(P.ans)?'':'');$('nx').hidden=false}else $('f').textContent='Put the decimal point so that the last '+P.dp+' digit'+(P.dp>1?'s are':' is')+' the '+UN[P.dp]+'. '+P.res+' '+UN[P.dp]+' = ?'};
+ $('nx').onclick=mk}
+function go(d){div=d;$('m1').setAttribute('aria-pressed',!d);$('m2').setAttribute('aria-pressed',d);mk()}
+$('m1').onclick=function(){go(false)};$('m2').onclick=function(){go(true)};mk();
+})();
+</script></body></html>

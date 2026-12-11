@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Power Alberta Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c;--stage:#f8fafc;--grid:rgba(15,31,51,.14);--stext:#33465c}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171;--stage:#0c1527;--grid:rgba(232,238,248,.16);--stext:#c3d0e2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,36vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--stage)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hud{position:absolute;left:44px;top:36px;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none;right:8px}
+.hud span{background:rgba(11,26,46,.78);color:#fff;border-radius:8px;padding:2px 7px;font-size:12.5px;font-weight:600}
+.hud .bad{background:#b91c1c}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.status{font-weight:700;font-size:14.5px;margin:0;line-height:1.35}
+.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.where{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;display:flex;justify-content:space-between;gap:6px}
+.where b{color:var(--ink);text-transform:none;letter-spacing:0}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.score div{background:var(--chip);border-radius:10px;padding:5px 4px;text-align:center;min-width:0}
+.score b{display:block;font-size:16px;line-height:1.15;white-space:nowrap}
+.score small{display:block;font-size:11px;line-height:1.2;color:var(--muted);font-weight:600}
+.score .red b{color:var(--bad)}
+.src{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin-top:3px}
+.src .nm{display:flex;align-items:center;gap:7px;line-height:1.15;min-width:0;min-height:38px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px;text-align:left;cursor:pointer;border-radius:8px;padding:0 2px}
+.src .nm i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.25)}
+.src .nm span{min-width:0}
+.src .nm small{color:var(--muted);font-weight:600;font-size:11.5px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:800;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:30px;text-align:center;font-weight:800;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg button,.row2 button,.chips button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 4px;font-size:13.5px}
+.seg button[aria-pressed=true],.row2 button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true],html.dark .row2 button[aria-pressed=true],html.dark .chips button[aria-pressed=true]{color:#061428}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 button{flex:1;font-size:14px}
+.run{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;font-weight:800!important}
+html.dark .run{color:#061428!important}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.chips button{min-height:38px;padding:0 9px;font-size:13px}
+.info{font-size:13.5px;color:var(--ink);margin:0}
+.info b{font-size:15px}.info .yes{color:var(--good)}.info .no{color:var(--bad)}
+.info div{margin-top:3px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:900px){.app{grid-template-columns:minmax(0,1fr) 560px}.side{flex-direction:row;overflow:hidden}.col{flex:1 1 0;overflow:auto}}
+@media (max-width:620px){.hud{top:30px;left:34px;gap:3px}.hud span{font-size:11px;padding:1px 5px}.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,40%) minmax(0,1fr);gap:8px;padding:8px}.side{gap:6px}.card{padding:7px 10px}.hide-sm{display:none}.where{display:none}.status{font-size:14px}p{font-size:13px;margin-top:2px}.col{gap:6px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+<style id="g5-theme">
+/* topic theme: atlas */
+:root{--bg:#ecdfc2;--panel:#f8f0dc;--ink:#3a2812;--muted:#6a5436;--line:#c8b383;--accent:#a8442b;--accent-soft:#f0dcc0;--chip:#f1e5c8}
+html.dark{--bg:#1b150c;--panel:#2a2013;--ink:#f3e6c9;--muted:#c9b48b;--line:#4f3f24;--accent:#e58a63;--accent-soft:#3a2a17;--chip:#33271a}
+html,body{background-color:var(--bg);background-image:radial-gradient(rgba(120,80,30,.08) 1px,transparent 1.5px);background-size:14px 14px}
+.card,.side>.card,.panel{border-radius:4px;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"ENERGY ATLAS";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#a8442b;color:#fff7e6;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Graph of one day in a small city. A line shows how much power the city needs each hour. Coloured blocks show power made by the plants you chose. Red means not enough power."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hT">Tap the graph</span><span id="hN"></span><span id="hS"></span></div>
+  </div>
+  <div class="side">
+    <div class="col">
+      <div class="card" aria-live="polite"><p class="status" id="st"></p><p id="sub" class="hide-sm"></p></div>
+      <div class="card">
+        <p class="where">Scoreboard <b>for the whole day</b></p>
+        <div class="score">
+          <div><b id="sOk">0</b><small>Hours with enough (of 24)</small></div>
+          <div class="red"><b id="sBo">0</b><small>Blackout hours</small></div>
+          <div><b id="sWa">0</b><small>Wasted surplus (MWh)</small></div>
+          <div><b id="sCo">0</b><small>CO2 per day (coal = 100)</small></div>
+          <div><b id="sRe">0%</b><small>Renewable share</small></div>
+          <div><b id="sCs">0</b><small>Cost index (rough)</small></div>
+        </div>
+              </div>
+      <div class="card">
+        <div class="seg" role="group" aria-label="Season" id="seasons"></div>
+        <div class="row2">
+          <button type="button" id="run" class="run">Run the day</button>
+          <button type="button" id="batt" aria-pressed="false">Battery: off</button>
+        </div>
+      </div>
+      <div class="card hide-sm">
+        <p class="where">Try a mix</p>
+        <div class="seg c2" id="presets" role="group" aria-label="Preset mixes"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <p class="where"><span>Plants (100 MW each)</span><b id="used">0 of 20</b></p>
+        <div id="srcs"></div>
+        <div class="row2"><button type="button" id="wind">New windy day (random wind)</button></div>
+      </div>
+      <div class="card">
+        <p class="where">Tap a source to learn</p>
+        <div class="chips" id="chips" role="group" aria-label="Energy sources"></div>
+        <div class="info" id="info" aria-live="polite"></div>
+        <p class="hide-sm" style="font-size:12px">CO2 and cost are rough teaching numbers, not real data. Coal is 100, gas 50, the rest 0 to 5.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d);draw()}
+const $=id=>document.getElementById(id);
+
+/* ===== EDITABLE CONSTANTS (teaching numbers, rough on purpose) ===== */
+const PLANT_MW=100;            // one power plant = 100 megawatts of capacity
+const BUDGET=20;               // plants you may build
+const ALBERTA_TODAY={gas:12,wind:3,coal:1,hydro:1,solar:1,biomass:2,geo:0}; // about, rounded teaching mix (of 20 plants). "other 2" is shown as biomass.
+const CF={gas:.9,coal:.9,hydro:.9,biomass:.85,geo:.9};  // steady plants: share of capacity they can give
+const WIND_AVG={Winter:.42,Spring:.38,Summer:.28,Fall:.34}; // average wind output (about 35 percent over the year)
+const SOLAR={Winter:{day:8,peak:.35},Spring:{day:12,peak:.65},Summer:{day:16,peak:.80},Fall:{day:12,peak:.65}}; // daylight hours and noon output
+const SEASON_DEMAND={Winter:1.22,Spring:.95,Summer:1.05,Fall:1.0}; // cold winter and hot summer need more power
+const DEMAND_BASE_MW=1050;     // city demand scale
+const CO2={coal:100,gas:50,biomass:5,hydro:2,wind:2,solar:3,geo:3,battery:0}; // rough teaching index per unit of power
+const CAP_COST={coal:12,gas:8,hydro:16,wind:11,solar:12,geo:22,biomass:14}; // rough cost units per plant per day
+const FUEL_COST={coal:2.0,gas:3.0,biomass:2.5};                              // rough fuel cost per 1000 MWh
+const BATTERY={units:4,mwhEach:100,hoursEach:4,cost:10,eff:.95};            // 4 x 100 MWh, each can empty in 4 h, so 100 MW total
+const GEO_MAX=1;               // few sites in Alberta
+/* MODEL: Hour by hour (24 steps), power made must equal power used.
+   Demand(h) = base * season factor * daily shape (low at night, bump near 7:30, big peak near 6:30 pm; summer adds an afternoon bump).
+   Wind(h) = capacity * hourly wind factor from a seeded random walk, windier at night, season average above, never above 95%.
+   Solar(h) = capacity * peak * sin(pi * (h - sunrise) / daylight), zero when the Sun is down. Alberta daylight: about 8 h in Dec, 16 h in Jun.
+   Steady plants give capacity * CF and may be turned down. Order used: wind and solar first (free fuel), then geothermal, hydro, biomass, gas, coal.
+   Extra wind or solar charges the battery (95 percent in, 95 percent out, max 100 MW, 400 MWh), else it is wasted. In quiet hours spare steady plants may charge it too. The battery empties only when plants run short.
+   The day is run twice so the battery starts the day with what it kept the night before. */
+
+const SRC=[
+ {id:'gas',name:'Natural gas',color:'#8b5cf6',max:BUDGET,tag:''},
+ {id:'coal',name:'Coal',color:'#374151',max:BUDGET,tag:''},
+ {id:'hydro',name:'Hydro (water)',color:'#0284c7',max:BUDGET,tag:''},
+ {id:'wind',name:'Wind',color:'#14b8a6',max:BUDGET,tag:''},
+ {id:'solar',name:'Solar',color:'#f59e0b',max:BUDGET,tag:''},
+ {id:'geo',name:'Geothermal',color:'#c2410c',max:GEO_MAX,tag:'few sites in Alberta'},
+ {id:'biomass',name:'Biomass',color:'#65a30d',max:BUDGET,tag:''}
+];
+const STACK=['geo','hydro','biomass','coal','gas','wind','solar'];
+const RENEW={wind:1,solar:1,hydro:1,geo:1,biomass:1};
+const INFO={
+ gas:{n:'Natural gas',r:0,from:'Gas from deep underground, made from tiny plants and animals that lived millions of years ago. It is burned to boil water and spin a generator.',pro:'Turns up and down fast and works any hour.',con:'Burning it makes CO2. It will run out someday.'},
+ coal:{n:'Coal',r:0,from:'A black rock dug from the ground. It formed from ancient swamp plants. It is burned to make steam.',pro:'A lot of steady power for a long time.',con:'The most CO2 and smoke of all.'},
+ hydro:{n:'Hydro (water)',r:1,from:'Falling or flowing river water spins a turbine. Rain and snow fill the rivers again.',pro:'Steady power with no burning.',con:'Dams change rivers and fish homes. You need a big river.'},
+ wind:{n:'Wind',r:1,from:'Moving air spins big blades. The Sun heats Earth unevenly, and that makes wind.',pro:'Free fuel and no CO2. Southern Alberta is windy.',con:'Slows down or stops on calm days.'},
+ solar:{n:'Solar',r:1,from:'Sunlight hits solar panels and makes electricity right away.',pro:'Clean and quiet.',con:'Nothing at night and less in winter.'},
+ geo:{n:'Geothermal',r:1,from:'Hot rock and hot water deep in the ground. The heat makes steam.',pro:'Steady day and night with almost no CO2.',con:'Only a few good sites in Alberta, and drilling is costly.'},
+ biomass:{n:'Biomass',r:1,from:'Wood waste, crop leftovers and farm waste. It is burned or turned to gas. New plants grow back.',pro:'Uses waste and works any hour.',con:'Burning gives smoke and some CO2. It needs lots of material.'},
+ oil:{n:'Oil',r:0,from:'Thick liquid from underground, made from ancient sea life. Alberta has oil sands.',pro:'Easy to carry and store as fuel.',con:'Makes CO2 and spills hurt nature. Mostly used for vehicles, not power.'},
+ uranium:{n:'Uranium',r:0,from:'A heavy metal dug from the ground. Splitting its atoms makes heat. It is not used for power in Alberta.',pro:'Huge steady power with almost no CO2.',con:'Used fuel stays dangerous for a very long time and must be stored safely.'}
+};
+const PRESETS=[
+ {n:'All coal',m:{coal:18},b:0},
+ {n:'Mostly gas',m:{gas:16,hydro:1,wind:2,solar:1},b:0},
+ {n:'Wind and solar only (no battery)',m:{wind:12,solar:8},b:0},
+ {n:'Balanced mix',m:{gas:8,hydro:3,wind:4,solar:3,biomass:1,geo:1},b:1},
+ {n:'Alberta today (approximate)',m:ALBERTA_TODAY,b:0,note:'about, rounded teaching mix'}
+];
+const SEASONS=['Winter','Spring','Summer','Fall'];
+const HRS=['12 am','1 am','2 am','3 am','4 am','5 am','6 am','7 am','8 am','9 am','10 am','11 am','noon','1 pm','2 pm','3 pm','4 pm','5 pm','6 pm','7 pm','8 pm','9 pm','10 pm','11 pm'];
+let plants={},battOn=false,season='Winter',windDraw=0,cursor=null,running=false,reveal=24,res=null,lastT=0,pick='gas';
+SRC.forEach(s=>plants[s.id]=0);
+const fmt=n=>Math.round(n).toLocaleString('en-CA');
+
+/* ---------- model ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function windProfile(){
+ const r=rng(1234+SEASONS.indexOf(season)*97+windDraw*131),avg=WIND_AVG[season],raw=[];let x=0;
+ for(let h=0;h<24;h++){x=.82*x+(r()+r()+r()-1.5)*.55;raw.push(avg*(1+.28*Math.cos(2*Math.PI*(h-2)/24))*(1+x))}
+ const m=raw.reduce((a,b)=>a+b,0)/24;
+ return raw.map(v=>Math.max(.02,Math.min(.95,v*avg/m)));
+}
+function solarProfile(){const o=SOLAR[season],rise=12-o.day/2,out=[];for(let h=0;h<24;h++){const t=h+.5,x=(t-rise)/o.day;out.push(x>0&&x<1?o.peak*Math.sin(Math.PI*x):0)}return out}
+function demandProfile(){
+ const out=[];for(let h=0;h<24;h++){const t=h+.5,g=(c,s,a)=>a*Math.exp(-((t-c)*(t-c))/(2*s*s));
+  let p=.55+g(7.5,1.6,.2)+g(13,3.5,.08)+g(18.5,2.2,season==='Winter'?.5:.4);
+  if(season==='Summer')p+=g(16,2.6,.15);
+  out.push(DEMAND_BASE_MW*SEASON_DEMAND[season]*p)}
+ return out}
+function simulate(){
+ const W=windProfile(),S=solarProfile(),D=demandProfile(),capB=battOn?BATTERY.units*BATTERY.mwhEach:0,pB=battOn?BATTERY.units*BATTERY.mwhEach/BATTERY.hoursEach:0;
+ let soc=0,out=null;
+ for(let pass=0;pass<2;pass++){
+  out={D,W,S,rows:[],soc:[],avail:[]};
+  for(let h=0;h<24;h++){
+   const u={wind:plants.wind*PLANT_MW*W[h],solar:plants.solar*PLANT_MW*S[h],geo:0,hydro:0,biomass:0,gas:0,coal:0,battery:0};
+   let need=D[h],used=0;
+   const va=u.wind+u.solar;used=Math.min(va,need);let surplus=va-used;
+   const cutRatio=va>0?used/va:0;u.wind*=cutRatio;u.solar*=cutRatio;
+   need-=used;
+   let cap=va;
+   ['geo','hydro','biomass','gas','coal'].forEach(id=>{const c=plants[id]*PLANT_MW*CF[id];cap+=c;const g=Math.min(c,need);u[id]=g;need-=g});
+   let wasted=surplus,chg=0;const cg={};
+   if(battOn&&surplus>0){const ch=Math.min(surplus,pB,(capB-soc)/BATTERY.eff);soc+=ch*BATTERY.eff;wasted=surplus-ch;chg=ch}
+   if(battOn&&need>0.001){const d=Math.min(need,pB,soc*BATTERY.eff);soc-=d/BATTERY.eff;u.battery=d;need-=d}
+   else if(battOn){let room=Math.min(pB-chg,(capB-soc)/BATTERY.eff);['geo','hydro','biomass','gas','coal'].forEach(id=>{const sp=Math.max(0,plants[id]*PLANT_MW*CF[id]-u[id]),g=Math.max(0,Math.min(sp,room));if(g>0){cg[id]=g;room-=g;soc+=g*BATTERY.eff}})}
+   out.rows.push({u,cg,short:Math.max(0,need),wasted,total:Object.values(u).reduce((a,b)=>a+b,0)});out.soc.push(soc);
+  }}
+ let ok=0,wasted=0,co2=0,ren=0,srv=0,fuel=0;const mwh={};
+ out.rows.forEach(r=>{if(r.short<=0.5)ok++;wasted+=r.wasted;for(const k in r.u){mwh[k]=(mwh[k]||0)+r.u[k]}for(const k in r.cg){mwh[k]=(mwh[k]||0)+r.cg[k]}});
+ for(const k in mwh){co2+=mwh[k]*(CO2[k]||0);srv+=mwh[k];if(RENEW[k])ren+=mwh[k];if(FUEL_COST[k])fuel+=mwh[k]/1000*FUEL_COST[k]}
+ let capex=0;SRC.forEach(s=>capex+=plants[s.id]*CAP_COST[s.id]);if(battOn)capex+=BATTERY.cost;
+ out.ok=ok;out.bo=24-ok;out.wasted=wasted;out.co2=srv>0?co2/srv:0;out.ren=srv>0?ren/srv*100:0;out.cost=capex+fuel;out.mwh=mwh;
+ return out}
+
+/* ---------- UI build ---------- */
+const srcsEl=$('srcs');
+SRC.forEach(s=>{const d=document.createElement('div');d.className='src';
+ d.innerHTML=`<button type="button" class="nm" data-i="${s.id}" aria-label="Learn about ${s.name}"><i style="background:${s.color}"></i><span>${s.name}${s.tag?`<small style="display:block;white-space:normal">${s.tag}</small>`:''}</span></button>
+ <div class="step"><button type="button" data-d="-1" data-s="${s.id}" aria-label="Fewer ${s.name} plants">&minus;</button><output id="o_${s.id}" aria-live="off">0</output><button type="button" data-d="1" data-s="${s.id}" aria-label="More ${s.name} plants">+</button></div>`;
+ srcsEl.appendChild(d)});
+srcsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s){const id=b.dataset.s,s=SRC.find(x=>x.id===id),used=total();plants[id]=Math.max(0,Math.min(s.max,plants[id]+ +b.dataset.d));if(total()>BUDGET)plants[id]-=total()-BUDGET;stopRun();update()}
+ else if(b.dataset.i){setPick(b.dataset.i)}});
+const total=()=>SRC.reduce((a,s)=>a+plants[s.id],0);
+const chips=$('chips');
+Object.keys(INFO).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=INFO[k].n.replace(' (water)','');b.dataset.k=k;b.setAttribute('aria-pressed','false');chips.appendChild(b)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPick(b.dataset.k)});
+function setPick(k){pick=k;const i=INFO[k];[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('info').innerHTML=`<b>${i.n}</b> &nbsp; Renewable? <b class="${i.r?'yes':'no'}">${i.r?'Yes':'No'}</b><div><b>Where from:</b> ${i.from}</div><div><b>Good:</b> ${i.pro}</div><div><b>Not so good:</b> ${i.con}</div>`}
+const sea=$('seasons');SEASONS.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.dataset.s=s;b.setAttribute('aria-pressed',s===season);sea.appendChild(b)});
+sea.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;season=b.dataset.s;[...sea.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stopRun();update()});
+const pre=$('presets');PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.n;b.dataset.i=i;b.setAttribute('aria-pressed','false');if(i===4)b.style.gridColumn='1/-1';pre.appendChild(b)});
+pre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRESETS[+b.dataset.i];SRC.forEach(s=>plants[s.id]=p.m[s.id]||0);battOn=!!p.b;[...pre.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stopRun();update()});
+$('batt').onclick=()=>{battOn=!battOn;stopRun();update()};
+$('wind').onclick=()=>{windDraw++;stopRun();update()};
+$('run').onclick=()=>{if(running){stopRun();update();return}running=true;reveal=0;cursor=0;lastT=0;$('run').textContent='Stop';update()};
+function stopRun(){if(running){running=false;reveal=24;$('run').textContent='Run the day'}}
+
+/* ---------- status ---------- */
+function why(h){const r=res.rows[h],bits=[],hasS=plants.solar>0,hasW=plants.wind>0;
+ if(hasS&&res.S[h]<.01)bits.push('the Sun is down');
+ if(hasW&&res.W[h]<.45)bits.push('the wind is light');
+ if(!['gas','coal','hydro','geo','biomass'].some(k=>plants[k]>0))bits.push('no steady plants are ready to fill the gap');
+ if(!bits.length)bits.push('there are not enough plants for this hour');
+ return bits.join(' and ')}
+function status(){
+ const el=$('st'),sub=$('sub');el.className='status';
+ const h=cursor!=null?Math.min(23,Math.floor(cursor)):null;
+ if(total()===0){el.textContent='Add some power plants to start. The city needs power every hour.';sub.textContent='Tap + next to a source. Each plant makes up to 100 MW.';return}
+ if(h!=null){const r=res.rows[h],d=res.D[h];
+  if(r.short>0.5){el.className='status bad';el.textContent=`${HRS[h]}: the city needs ${fmt(d)} MW but only ${fmt(r.total)} MW is ready. Blackout, because ${why(h)}.`}
+  else if(r.wasted>1){el.className='status good';el.textContent=`${HRS[h]}: enough power, with ${fmt(r.wasted)} MW to spare. ${battOn&&res.soc[h]>=0?'The extra goes into the battery or is wasted.':'The extra is wasted.'}`}
+  else{el.className='status good';el.textContent=`${HRS[h]}: the city needs ${fmt(d)} MW and plants make ${fmt(r.total)} MW. Power matches use.${r.u.battery>0?' The battery is helping.':''}`}
+  sub.textContent=`Wind is at ${Math.round(res.W[h]*100)}% of its size. Solar is at ${Math.round(res.S[h]/ (SOLAR[season].peak||1)*100)}% of its best.`;return}
+ if(res.bo===0){el.className='status good';el.textContent=`All 24 hours have enough power. ${res.ren>=50?'More than half of it is renewable.':'Now try adding more renewable plants.'}`;
+  sub.textContent=res.wasted>200?'Some extra power is wasted. Try fewer plants of the kind that makes extra, or turn on the battery.':'Press Run the day to watch it hour by hour.'}
+ else{let worst=0;res.rows.forEach((r,i)=>{if(r.short>res.rows[worst].short)worst=i});el.className='status bad';
+  el.textContent=`${res.bo} blackout hour${res.bo>1?'s':''}. Worst at ${HRS[worst]}: short by ${fmt(res.rows[worst].short)} MW because ${why(worst)}.`;
+  sub.textContent='Plants that you can turn on any time (gas, coal, hydro, biomass, geothermal) fill the gaps. Wind and solar change with the weather.'}
+}
+
+/* ---------- canvas ---------- */
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,mL=36,mB=20,mT=30,mR=8;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0);draw()}
+addEventListener('resize',size);
+const hatch=(()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle='rgba(220,38,38,.35)';g.fillRect(0,0,8,8);g.strokeStyle='#dc2626';g.lineWidth=2;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.stroke();return c})();
+const hatch2=(()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.strokeStyle='rgba(245,158,11,.9)';g.lineWidth=1.3;g.beginPath();g.moveTo(-2,10);g.lineTo(10,-2);g.stroke();return c})();
+const YMAX=2000;
+function draw(){
+ if(!Wd||!res)return;const dark=document.documentElement.classList.contains('dark');
+ const small=Wd<300;mL=small?30:38;mT=small?30:32;mB=small?16:20;
+ const x0=mL,x1=Wd-mR,y0=Ht-mB,y1=mT,pw=x1-x0,ph=y0-y1,cw=pw/24;
+ const X=h=>x0+h*cw,Y=v=>y0-v/YMAX*ph,ink=dark?'#e8eef8':'#0f1f33',txt=dark?'#c3d0e2':'#33465c',grid=dark?'rgba(232,238,248,.16)':'rgba(15,31,51,.14)';
+ ctx.clearRect(0,0,Wd,Ht);ctx.font='600 11px system-ui';ctx.textBaseline='middle';
+ // night shading from sunrise/sunset
+ const o=SOLAR[season],rise=12-o.day/2,set=12+o.day/2;
+ ctx.fillStyle=dark?'rgba(2,6,23,.45)':'rgba(30,58,138,.07)';ctx.fillRect(X(0),y1,(rise-0)*cw,ph);ctx.fillRect(X(set),y1,(24-set)*cw,ph);
+ // grid
+ ctx.textAlign='right';ctx.lineWidth=1;for(let v=0;v<=YMAX;v+=500){ctx.strokeStyle=grid;ctx.beginPath();ctx.moveTo(x0,Y(v));ctx.lineTo(x1,Y(v));ctx.stroke();ctx.fillStyle=txt;ctx.fillText(v,x0-4,Y(v))}
+ ctx.save();ctx.translate(10,(y0+y1)/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('Power (MW)',0,0);ctx.restore();
+ ctx.textAlign='center';[[0,'12 am'],[6,'6 am'],[12,'noon'],[18,'6 pm'],[24,'12 am']].forEach(([h,l])=>{ctx.fillStyle=txt;ctx.textAlign=h===0?'left':h===24?'right':'center';ctx.fillText(l,X(h)+(h===0?-mL+4:h===24?4:0),Ht-mB/2+1)});
+ const nR=Math.min(24,Math.max(0,reveal));
+ for(let h=0;h<24;h++){
+  const r=res.rows[h],xa=X(h)+.5,w=cw-1,vis=h+1<=nR+.001||h<nR;
+  if(h>=Math.ceil(nR)&&running)continue;
+  let acc=0;STACK.concat(['battery']).forEach(id=>{const v=r.u[id]||0;if(v<=0)return;const col=id==='battery'?'#ec4899':SRC.find(s=>s.id===id).color;ctx.fillStyle=col;ctx.fillRect(xa,Y(acc+v),w,Y(acc)-Y(acc+v));acc+=v});
+  if(r.wasted>1){ctx.fillStyle=ctx.createPattern(hatch2,'repeat');ctx.fillRect(xa,Y(acc+r.wasted),w,Y(acc)-Y(acc+r.wasted))}
+  if(r.short>.5){ctx.fillStyle=ctx.createPattern(hatch,'repeat');ctx.fillRect(xa,Y(res.D[h]),w,Y(acc)-Y(res.D[h]));ctx.strokeStyle='#dc2626';ctx.lineWidth=1.5;ctx.strokeRect(xa+.5,Y(res.D[h])+.5,w-1,Y(acc)-Y(res.D[h])-1)}
+ }
+ // demand line (stepped)
+ ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();
+ const last=running?Math.ceil(nR):24;
+ for(let h=0;h<last;h++){const y=Y(res.D[h]);if(h===0)ctx.moveTo(X(h),y);else ctx.lineTo(X(h),y);ctx.lineTo(X(h+1),y)}ctx.stroke();
+ // battery stored line
+ if(battOn){ctx.strokeStyle='#ec4899';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();for(let h=0;h<last;h++){const y=Y(res.soc[h]);if(h===0)ctx.moveTo(X(h)+cw/2,y);else ctx.lineTo(X(h)+cw/2,y)}ctx.stroke();ctx.setLineDash([])}
+ // legend line
+ ctx.textAlign='left';ctx.fillStyle=ink;ctx.fillRect(x0+2,y1-17,14,3);ctx.fillStyle=txt;ctx.font=`600 ${small?10:11}px system-ui`;ctx.fillText(small?'City needs':'Power the city needs',x0+20,y1-15);
+ if(battOn){ctx.strokeStyle='#ec4899';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x0+(small?84:130),y1-15);ctx.lineTo(x0+(small?96:144),y1-15);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=txt;ctx.fillText(small?'Battery MWh':'Battery stored (MWh)',x0+(small?100:148),y1-15)}
+ // cursor
+ if(cursor!=null){const cx=X(Math.max(0,Math.min(24,cursor)));ctx.strokeStyle=dark?'#fbbf24':'#b45309';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,y1-4);ctx.lineTo(cx,y0);ctx.stroke();ctx.fillStyle=dark?'#fbbf24':'#b45309';ctx.beginPath();ctx.arc(cx,y1-4,4,0,7);ctx.fill()}
+}
+function huds(){
+ const h=cursor!=null?Math.min(23,Math.floor(cursor)):null;
+ if(h==null){$('hT').textContent='Tap the graph to check an hour';$('hN').textContent='';$('hS').textContent='';return}
+ const r=res.rows[h];$('hT').textContent=HRS[h];$('hN').textContent='Needs '+fmt(res.D[h])+' MW';$('hS').textContent='Supply '+fmt(r.total)+' MW';$('hS').className=r.short>.5?'bad':''}
+function update(){
+ res=simulate();
+ SRC.forEach(s=>{$('o_'+s.id).textContent=plants[s.id]});
+ const t=total();$('used').textContent=t+' of '+BUDGET;
+ srcsEl.querySelectorAll('button[data-d="1"]').forEach(b=>{const s=SRC.find(x=>x.id===b.dataset.s);b.disabled=t>=BUDGET||plants[s.id]>=s.max});
+ srcsEl.querySelectorAll('button[data-d="-1"]').forEach(b=>b.disabled=plants[b.dataset.s]<=0);
+ $('batt').setAttribute('aria-pressed',battOn);$('batt').textContent='Battery: '+(battOn?'on':'off');
+ $('sOk').textContent=res.ok;$('sBo').textContent=res.bo;$('sWa').textContent=fmt(res.wasted);$('sCo').textContent=Math.round(res.co2);$('sRe').textContent=Math.round(res.ren)+'%';$('sCs').textContent=Math.round(res.cost);
+ [...pre.children].forEach(b=>{const p=PRESETS[+b.dataset.i];b.setAttribute('aria-pressed',(!!p.b===battOn)&&SRC.every(s=>(p.m[s.id]||0)===plants[s.id]))});
+ status();huds();draw()}
+// tap or drag on graph
+let drag=false;
+function setCur(e){if(running)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-mL)/((Wd-mL-mR)/24);cursor=Math.max(0,Math.min(23.99,x));status();huds();draw()}
+cv.addEventListener('pointerdown',e=>{drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}setCur(e)});
+cv.addEventListener('pointermove',e=>{if(drag)setCur(e)});
+cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointercancel',()=>drag=false);
+// animation (pauses when hidden)
+function frame(t){
+ if(running&&!document.hidden){if(!lastT)lastT=t;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;cursor=Math.min(24,cursor+dt*2);reveal=cursor;
+  if(cursor>=24){running=false;reveal=24;cursor=null;$('run').textContent='Run the day';update()}else{if(cursor>=24)cursor=23.99;status();huds();draw()}}
+ else lastT=0;
+ requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{lastT=0});
+// start: Alberta today
+SRC.forEach(s=>plants[s.id]=ALBERTA_TODAY[s.id]||0);
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+setPick('gas');size();update();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
