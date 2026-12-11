@@ -36,6 +36,7 @@ def blurb(desc, limit):
     """A short plain blurb: drop the 'Grade 5 lesson:' lead-in, keep whole sentences, never end on 'Mr.' or cut a word in half."""
     d = re.sub(r'^(Grade 5 [a-z ]*?(lesson|guide|unit)?:\s*)', '', desc.strip(), flags=re.I)
     d = re.sub(r'\s*(for )?Grade 5( [A-Za-z ]+)?\.$', '', d).strip() or d      # trailing "Grade 5 Social Studies." label adds nothing
+    d = re.sub(r'\s*Grade 5 (Social Studies|Math|Science|Language Arts)\b[^.]*\.?\s*$', '', d).strip() or d   # closing "Grade 5 Social Studies lesson with a map..." label
     d = d.rstrip(' ,;:')
     d = d[:1].upper() + d[1:]
     d = d if re.search(r'[.?!)]$', d) else d + '.'
@@ -120,8 +121,22 @@ def lesson_photos():
             out[l['path']] = {'file': str(dest), 'pos': ph.get('pos', '50% 50%'), 'credit': 'Photo: ' + (credit + ' \u00b7 ' if credit else '') + ph['license']}
     return out
 
+def lesson_terms():
+    """page path -> up to 4 of the lesson's own key words, for pins that have no photo (each pin then shows its own topic)."""
+    out = {}
+    for f in sorted((ROOT / 'content/units').glob('*.json')):
+        for l in json.loads(f.read_text()).get('lessons', []):
+            words = [v[0] for v in (l.get('vocab') or []) if isinstance(v, (list, tuple)) and v and 3 <= len(v[0]) <= 22]
+            if l.get('path') and len(words) >= 3:
+                pick = words[:4]
+                while len(pick) > 3 and sum(map(len, pick)) > 38:   # long words: three tiles, so nothing is squeezed
+                    pick.pop()
+                out[l['path']] = pick
+    return out
+
 def main():
     photos = lesson_photos()
+    terms = lesson_terms()
     idx = {e['p']: e for e in json.loads((DIST / 'search-index.json').read_text()) if '#' not in e['p']}
     site = json.loads((ROOT / 'content/site.json').read_text())
     by_path = {s['path']: s['id'] for s in site['subjects']}
@@ -159,7 +174,7 @@ def main():
         if rel == 'index.html':
             desc = 'Free lessons, videos, games and practice.'
         cards.append({'slug': slug(rel), 'title': title, 'kicker': '' if is_home else kicker, 'unit': unit, 'chips': chips,
-                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 185), 'kind': ent.get('k'), 'photo': photos.get(rel), 'arts': [str(a) for a in arts],
+                      'desc_wide': blurb(desc, 88), 'desc': blurb(desc, 185), 'kind': ent.get('k'), 'photo': photos.get(rel), 'terms': None if photos.get(rel) else terms.get(rel), 'arts': [str(a) for a in arts],
                       'accent': accent or acc2, 'dark': dark, 'band': band, 'accent2': acc2,
                       'fit': next((v for k, v in FOCUS.items() if str(arts[0]).endswith(k)), None) if len(arts) == 1 else None,
                       'vertical': ent.get('k') in ('Lesson', 'Unit', 'Subject') or rel == 'index.html'})
