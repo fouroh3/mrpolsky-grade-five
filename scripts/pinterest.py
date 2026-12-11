@@ -4,7 +4,7 @@
 Every lesson (and unit hub) already has a tall 2:3 pin image from scripts/social_cards.py. This module turns that into:
 
 1. Four RSS feeds, written on every build to dist/feeds/pinterest-<subject>.xml. Pinterest "Auto-publish Pins from RSS"
-   reads one feed per board. A feed lists only pages NOT yet in content/pinterest-pinned.json, so a new lesson becomes a pin
+   reads one feed per board. A feed lists the subject's landing page (so it is never empty) plus pages NOT yet in content/pinterest-pinned.json, so a new lesson becomes a pin
    by itself and nothing already pinned by the CSV is pinned twice.
 2. Bulk-upload CSVs (Pinterest "Create multiple Pins": max 200 per file), written only when asked:
        python3 scripts/build.py --production --launch --pinterest-csv
@@ -57,6 +57,24 @@ def pins(b):
                     'unit': unit, 'board': board, 'feed': feed, 'keywords': ', '.join(words), 'lesson': lesson})
     return out
 
+def subject_pins(b):
+    """The four subject landing pages. They are not in the CSVs, so each feed always carries one genuinely new pin
+    (Pinterest refuses a feed with no items) and nothing is pinned twice."""
+    out = []
+    for p in b.PAGES:
+        if p['publish'] and p['kind'] == 'CollectionPage' and len(p['crumbs']) == 1 and p['crumbs'][0] in BOARDS:
+            subject = p['crumbs'][0]
+            img = b.social_img(p['path'], True)
+            if not img:
+                continue
+            board, feed, stem = BOARDS[subject]
+            desc = re.sub(r'\s+', ' ', p['description']).strip()
+            out.append({'path': p['path'], 'url': b.BASE + p['path'], 'image': b.BASE + 'assets/social/' + img, 'imgfile': b.ROOT / 'site/assets/social' / img,
+                        'title': clip(f'Grade 5 {subject}: Free Lessons, Videos and Practice', 100),
+                        'description': clip(desc, 380) + f' Free Grade 5 {subject} lessons for students, teachers and parents. Mr. Polsky, Alberta.',
+                        'subject': subject, 'board': board, 'feed': feed})
+    return out
+
 def feed_xml(b, subject, items):
     board, feed, _ = BOARDS[subject]
     now = email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
@@ -81,7 +99,7 @@ def build(b):
     (b.DIST / 'feeds').mkdir(exist_ok=True)
     counts = {}
     for subject, (_, feed, _) in BOARDS.items():
-        new = [x for x in allpins if x['subject'] == subject and x['path'] not in pinned]
+        new = [x for x in subject_pins(b) if x['subject'] == subject] + [x for x in allpins if x['subject'] == subject and x['path'] not in pinned]
         (b.DIST / 'feeds' / feed).write_text(feed_xml(b, subject, new))
         counts[subject] = len(new)
     print(f'Pinterest: {len(allpins)} pin-able pages, {len(pinned)} already pinned; feed items {counts}')
