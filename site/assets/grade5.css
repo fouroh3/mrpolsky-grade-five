@@ -2538,3 +2538,8 @@ nav.hp-who a:nth-child(n){margin:0}
 .subject-units .uc-subj{display:none}
 @media(max-width:1100px){.subject-units[data-tcols="4"]>.unit-card{--cols:4}.subject-units[data-tcols="2"]>.unit-card{--cols:2}}
 @media(max-width:640px){.subject-units[data-tcols]>.unit-card{flex:0 0 100%}}
+
+/* Breadcrumbs: short trail (parent pages only), wraps tight on small screens */
+.breadcrumb{flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.4}
+.breadcrumb a,.breadcrumb span{white-space:normal}
+.breadcrumb>span{opacity:.7}
