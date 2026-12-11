@@ -26,7 +26,7 @@ ORDER = [
     ('stories', 'explore'), ('meet', 'explore'), ('geo', 'explore'), ('explore', 'explore'), ('visit', 'explore'), ('lab', 'explore'), ('map', 'explore'),
     ('examples', 'examples'), ('misconception', 'examples'),
     ('guided', 'guided'), ('ad_break', 'guided'),
-    ('practice', 'practice'), ('write', 'practice'),
+    ('practice', 'practice'), ('adaptive', 'practice'), ('write', 'practice'),
     ('connections', 'connections'), ('challenge', 'connections'), ('missions', 'connections'),
     ('research', 'activities'), ('activities', 'activities'), ('grownups', 'activities'),
 ]

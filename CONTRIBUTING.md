@@ -71,6 +71,15 @@ Lesson fields (every section except Learn It is optional and appears only if pre
 
 Also: `path, title, intro, description, teaches`, and optional `seo_title` (hub or lesson) for the browser/search title. Lead it with the topic name searchers type, for example "The Interior Plains of Canada: Land, Climate and Resources".
 
+## Adaptive practice (Math)
+
+Every Math lesson has a themed, adaptive practice card right after its Practice quiz, in the same Practice step. Nothing else on the lesson moves.
+
+- `content/adaptive-practice.json` lists the skills each lesson practises (by lesson `path`) and the topic theme of each unit. Add a lesson here to give it a card.
+- `site/assets/adaptive-engine.js` is the question engine (no DOM). A skill is `def(id, label, gen)`: `gen(level, R)` returns a question built from its own numbers (prompt, picture, answer key, hints, worked steps, and `wrong` for common slips). Decimals use whole numbers scaled by 10^places, so there is no rounding error. Mastery (level, streak, last five outcomes) is saved in `localStorage` as `g5-learning-v1`; finishing a set also ticks the lesson in `g5-progress`.
+- `site/assets/adaptive-practice.js` builds the card; `adaptive-practice.css` holds the seven themes (chalk, workshop, receipt, bakery, notebook, blueprint, gameshow), each with a dark version.
+- Tests: `node scripts/check-adaptive.cjs` (every skill, level and seed; keys, wrong answers, variety, built pages) and `python3 scripts/verify_adaptive.py` (recomputes every answer a second way in Python with exact Fraction/Decimal arithmetic). Both run in the PR check. A new skill needs a branch in the Python verifier.
+
 ## House rules
 
 - Student-friendly Grade 5 language everywhere.
