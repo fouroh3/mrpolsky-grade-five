@@ -543,6 +543,7 @@ window.g5ImgFail = img => { const s = document.createElement('span'); s.classNam
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Voices for Meet the people: picks a female or male browser voice and shifts pitch and speed by age. */
+const JS_BASE = (document.currentScript && document.currentScript.src) || ([...document.scripts].find(x => /grade5\.js/.test(x.src)) || {}).src || location.href;
 const meetVoice = (() => {
   const synth = window.speechSynthesis, can = !!(synth && window.SpeechSynthesisUtterance);
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -559,14 +560,25 @@ const meetVoice = (() => {
   const AGE = {child: [1.35, 1.02], adult: [1, .95], elder: [.9, .86]};
   let playing = null, autoOn = false;
   const reset = b => { b.classList.remove('is-playing'); b.querySelector('span').textContent = b.dataset.label; };
-  const stop = () => { try { synth.cancel(); } catch {} if (playing) { reset(playing); playing = null; } };
+  let clip = null;
+  const stop = () => { try { synth && synth.cancel(); } catch {} if (clip) { clip.pause(); clip = null; } if (playing) { reset(playing); playing = null; } };
   addEventListener('pagehide', stop);
   try { autoOn = localStorage.getItem('g5-meet-auto') === '1'; } catch {}
   return prof => ({
-    ok: can, noAuto: IOS, auto: () => autoOn && !IOS,
-    say(text, btn, quiet) {
+    ok: can || !!prof.audio, noAuto: IOS, auto: () => autoOn && !IOS,
+    say(text, btn, quiet, file) {
       if (playing === btn && !quiet) { stop(); return; }
       stop(); load();
+      /* Recorded voice (AI-made once, saved as MP3 in assets/audio/meet); falls back to the browser voice if the file will not play. */
+      if (prof.audio && file) {
+        const a = clip = new Audio(new URL('audio/meet/' + prof.audio + '/' + file + '.mp3', JS_BASE).href);
+        btn.dataset.label = btn.dataset.label || btn.querySelector('span').textContent;
+        btn.classList.add('is-playing'); btn.querySelector('span').textContent = 'Stop'; playing = btn;
+        const done = () => { if (clip === a) { clip = null; if (playing === btn) { reset(btn); playing = null; } } };
+        a.onended = done; a.onerror = () => { if (clip === a) { clip = null; playing = null; reset(btn); if (can) this.say(text, btn, true); } };
+        a.play().catch(() => a.onerror()); return;
+      }
+      if (!can) return;
       const u = new SpeechSynthesisUtterance(text), v = pick(prof.sex === 'm' ? 'm' : 'f'), a = AGE[prof.age] || AGE.adult;
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-CA';
       u.pitch = Math.max(.4, Math.min(1.9, prof.pitch || (prof.sex === 'm' ? .92 : 1.04) * a[0])); u.rate = prof.rate || a[1];
@@ -586,11 +598,15 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
   const intro = [...chat.children].map(n => n.cloneNode(true));
   /* Each person has their own voice: {sex:'f'|'m', age:'child'|'adult'|'elder'}. Browser voices only; nothing is sent anywhere. */
   let prof = {}; try { prof = JSON.parse(card.dataset.voice || '{}'); } catch {}
-  const hear = meetVoice(prof), firstName = /^(an?|the) /i.test(name) ? 'them' : name.split(' ')[0];
+  const qaIntro = (chat.querySelector('.meet-row.is-them p') || {}).textContent || '', hear = meetVoice(prof), firstName = /^(an?|the) /i.test(name) ? 'them' : name.split(' ')[0];
   const prog = mk('div', 'meet-progress'), bar = mk('span', 'meet-bar'), count = mk('span', 'meet-count');
   prog.append(mk('span', 'meet-track'), count); prog.firstChild.append(bar); asks.before(prog);
   if (hear.ok && !hear.noAuto) { const lab = mk('label', 'meet-auto'), cb = mk('input'); cb.type = 'checkbox'; cb.checked = hear.auto();
     cb.addEventListener('change', () => hear.toggleAuto(cb.checked)); lab.append(cb, document.createTextNode(' Read answers aloud')); prog.after(lab); }
+  if (prof.audio) { const ib = chat.querySelector('.meet-row.is-them .meet-bubble');
+    if (ib && hear.ok) { const hb = mk('button', 'meet-hear'); hb.type = 'button'; hb.setAttribute('aria-label', 'Hear ' + name + ' say hello');
+      hb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span>';
+      hb.querySelector('span').textContent = 'Hear ' + firstName; hb.addEventListener('click', () => hear.say(qaIntro, hb, false, 'intro')); ib.append(hb); } }
   const upd = () => { bar.style.width = (asked.size / qa.length * 100) + '%'; count.textContent = asked.size ? `${asked.size} of ${qa.length} questions asked` : `${qa.length} questions to ask ${firstName}`; };
   const avatar = () => { const a = mk('span', 'meet-avatar'); const src = card.querySelector('.meet-portrait'); if (src) a.innerHTML = src.innerHTML; return a; };
   const bubble = (cls, who, text) => { const row = mk('div', 'meet-row ' + cls), b = mk('div', 'meet-bubble ' + cls);
@@ -608,7 +624,7 @@ document.querySelectorAll('.meet-card[data-meet]').forEach(card => {
       setTimeout(() => { reply.classList.remove('is-typing'); reply.querySelector('p').textContent = x.a;
         if (hear.ok) { const hb = mk('button', 'meet-hear'); hb.type = 'button'; hb.setAttribute('aria-label', 'Hear ' + name + ' say this');
           hb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span>';
-          hb.querySelector('span').textContent = 'Hear ' + firstName; hb.addEventListener('click', () => hear.say(x.a, hb)); reply.append(hb); if (hear.auto()) hear.say(x.a, hb, true); }
+          hb.querySelector('span').textContent = 'Hear ' + firstName; hb.addEventListener('click', () => hear.say(x.a, hb, false, String(i))); reply.append(hb); if (hear.auto()) hear.say(x.a, hb, true, String(i)); }
         chat.scrollTop = chat.scrollHeight; render();
         if (asked.size === qa.length) { asks.replaceChildren(mk('p', 'meet-done', `You asked ${name.split(' ')[0]} everything.`), own()); } }, reduce ? 0 : 900); });
     asks.append(b); }); };
