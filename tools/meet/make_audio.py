@@ -6,10 +6,12 @@ The page plays the MP3 when it exists and falls back to the browser voice otherw
 import json, pathlib, glob, subprocess, sys, re
 R = pathlib.Path(__file__).resolve().parents[2]
 # name -> (kokoro voice, speed, slug). Voices: a=American, b=British; f/m = female/male.
+# Choice notes: Kokoro has no style prompt, only preset voices, so match sex, age, pitch and accent; check pitch with librosa.pyin.
+# Hopper: af_nicole is breathy and slow (155 Hz, 13.9 s for a test line), so use af_alloy (141 Hz, brisk and firm): she was a Navy rear admiral known for crisp, dry speech.
 VOICES = {
- 'Grace Hopper': ('af_nicole', 1.0, 'grace-hopper'),
+ 'Grace Hopper': ('af_alloy', 1.05, 'grace-hopper'),
  'Benjamin Franklin': ('am_michael', .92, 'benjamin-franklin'),
- 'Ahmes the scribe': ('bm_george', .92, 'ahmes'),
+ 'Ahmes the scribe': ('bm_lewis', .92, 'ahmes'),
 }
 def main():
     from kokoro_onnx import Kokoro
