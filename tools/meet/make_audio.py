@@ -36,6 +36,7 @@ def write_json():
     by = {}
     for f, c, slug in people():
         if c['name'] in CAST and (R / 'site/assets/audio/meet' / slug / 'intro.mp3').exists(): by.setdefault(f, []).append((c, slug))
+    for f in set(f for f, c, slug in people() if c['name'] not in CAST and c.get('voice', {}).get('audio')): by.setdefault(f, [])
     for f, items in by.items():
         s = open(f, encoding='utf-8').read(); d = json.loads(s); fmt = None
         for ind in (1, 2):
@@ -46,6 +47,8 @@ def write_json():
         mp = {(c['name'], c['intro']): slug for c, slug in items}
         for l in d.get('lessons', []):
             for c in l.get('meet') or []:
+                if isinstance(c, dict) and c.get('name') not in CAST and c.get('voice', {}).get('audio'):
+                    c['voice'].pop('audio'); c['voice'].pop('kokoro', None)
                 if isinstance(c, dict) and (c.get('name'), c.get('intro')) in mp:
                     c.setdefault('voice', {}).update({'audio': mp[(c['name'], c['intro'])], 'kokoro': CAST[c['name']][0]})
         open(f, 'w', encoding='utf-8').write(json.dumps(d, indent=fmt[0], ensure_ascii=fmt[2]) + fmt[1])
