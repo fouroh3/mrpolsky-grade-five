@@ -5,7 +5,8 @@ MP3s: site/assets/audio/meet/<slug>/intro.mp3 and <n>.mp3 (n = question index). 
 The page plays the MP3 and falls back to the browser voice if it cannot."""
 import json, pathlib, glob, subprocess, sys, re, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from voice_cast import CAST
+from voice_cast import CAST, resolved
+RES = resolved()
 R = pathlib.Path(__file__).resolve().parents[2]
 def slugify(s): return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip('-')
 def people():
@@ -24,10 +25,11 @@ def gen():
     k = Kokoro(sys.argv[2], sys.argv[3]); sh, n = int(sys.argv[4]), int(sys.argv[5])
     for i, (f, c, slug) in enumerate(people()):
         if i % n != sh or c['name'] not in CAST: continue
-        v, sp, st = CAST[c['name']]; out = R / 'site/assets/audio/meet' / slug; out.mkdir(parents=True, exist_ok=True)
+        v, sp, st, _lab = RES[c['name']]; out = R / 'site/assets/audio/meet' / slug; out.mkdir(parents=True, exist_ok=True)
         for name, text in [('intro', c['intro'])] + [(str(j), x['a']) for j, x in enumerate(c['qa'])]:
             if (out / (name + '.mp3')).exists(): continue
-            a, rate = k.create(re.sub(r'\s+', ' ', text).strip(), voice=v, speed=sp, lang='en-gb' if v[0] == 'b' else 'en-us')
+            vv = v if isinstance(v, str) else k.get_voice_style(v[0]) * v[2] + k.get_voice_style(v[1]) * (1 - v[2])
+            a, rate = k.create(re.sub(r'\s+', ' ', text).strip(), voice=vv, speed=sp, lang='en-gb' if (v if isinstance(v, str) else v[0])[0] == 'b' else 'en-us')
             wav = out / (name + '.wav'); sf.write(wav, a, rate)
             af = ['-af', f'asetrate={rate * 2 ** (st / 12):.0f},aresample={rate},atempo={1 / 2 ** (st / 12):.5f}'] if st else []
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, *af, '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '40k', out / (name + '.mp3')], check=True); wav.unlink()
@@ -50,7 +52,7 @@ def write_json():
                 if isinstance(c, dict) and c.get('name') not in CAST and c.get('voice', {}).get('audio'):
                     c['voice'].pop('audio'); c['voice'].pop('kokoro', None)
                 if isinstance(c, dict) and (c.get('name'), c.get('intro')) in mp:
-                    c.setdefault('voice', {}).update({'audio': mp[(c['name'], c['intro'])], 'kokoro': CAST[c['name']][0]})
+                    c.setdefault('voice', {}).update({'audio': mp[(c['name'], c['intro'])], 'kokoro': RES[c['name']][3]})
         open(f, 'w', encoding='utf-8').write(json.dumps(d, indent=fmt[0], ensure_ascii=fmt[2]) + fmt[1])
         print('json', pathlib.Path(f).name, len(items))
 {'gen': gen, 'json': write_json}[sys.argv[1]]()

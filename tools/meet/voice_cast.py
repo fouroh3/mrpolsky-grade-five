@@ -32,3 +32,20 @@ CAST = {
  'Summer Dawson (from Wonder)': ('af_jessica', 1.0, 0), 'Via Pullman (from Wonder)': ('af_jessica', 1.0, 0),
  'Noah Webster': ('bm_george', .9, 0),
 }
+
+# Every character gets a different voice. There are only ~25 natural English voices, so when a voice is already taken the next
+# person gets a mix of that voice and a partner of the same sex and accent group (Kokoro supports mixing voices), at a different ratio.
+PARTNERS = {'am': ['am_adam', 'am_michael', 'am_eric', 'am_echo', 'am_liam', 'am_fenrir', 'am_puck', 'am_onyx'],
+            'bm': ['bm_george', 'bm_lewis', 'bm_daniel', 'bm_fable'],
+            'af': ['af_nova', 'af_sarah', 'af_heart', 'af_kore', 'af_river', 'af_jessica', 'af_alloy', 'af_aoede'],
+            'bf': ['bf_emma', 'bf_isabella', 'bf_alice', 'bf_lily']}
+RATIOS = [.7, .6, .8, .65, .75, .55]
+def resolved():
+    """name -> (voice name or (base, partner, ratio), speed, semitones, label)"""
+    used, out = {}, {}
+    for name, (v, sp, st) in CAST.items():
+        k = used.get(v, 0); used[v] = k + 1
+        if k == 0: out[name] = (v, sp, st, v); continue
+        pool = [p for p in PARTNERS[v[:2]] if p != v]; p = pool[(k - 1) % len(pool)]; r = RATIOS[(k - 1) % len(RATIOS)]
+        out[name] = ((v, p, r), sp, st, f'{v} {int(r * 100)}% + {p}')
+    return out
