@@ -166,7 +166,7 @@ export function survey(ctx, stop) {
   const plaque = sign('30°N  31°E', 1.5, 0.55, { bg: '#2c5aa0', fg: '#fff4d6', size: 96 }); plaque.position.set(P.x, y + 1.02, P.z + 0.91); plaque.rotation.y = 0; g.add(plaque);
   const nlab = sign('N', 0.9, 0.9, { bg: '#eadfc6', fg: '#b9583a', size: 150, w: 256, h: 256 }); nlab.rotation.x = -Math.PI / 2; nlab.position.set(P.x, y + 0.6, P.z - 7.6); g.add(nlab);
   const lat = [], lon = [];
-  for (let k = -2; k <= 6; k++) { const z = P.z - k * 20, x = P.x + 5 + k * 5; lat.push(ctx.labels.add(V(x, H(x, z) + 1.4, z), `${30 + k}°N`, 'chip warm', { max: 75, show: false })); }
+  for (let k = -2; k <= 6; k++) { const z = P.z - k * 20, x = P.x + 5 + k * 5; lat.push(ctx.labels.add(V(x, H(x, z) + 1.4, z), `${30 + k}°N`, 'chip warm', { max: 46, show: false })); }
   for (let k = -4; k <= 1; k++) { const x = P.x + k * 20, z = P.z - 6 - (k % 2 ? 8 : 0); lon.push(ctx.labels.add(V(x, H(x, z) + 1.4, z), `${31 + k}°E`, 'chip cool', { max: 75, show: false })); }
   const elev = [[P.x, P.z - 3, 0], [0, -62, 0], [-34, -24, 0], [0, 0, 0], [0, -232, 0]].map(([x, z]) => ctx.labels.add(V(x, Math.max(H(x, z), -0.6) + 2.4, z + 3), `${Math.max(0, Math.round(H(x, z) + 0.7))} m`, 'chip hot', { max: 120, show: false }));
   let a = 0, mode = 'lat';
