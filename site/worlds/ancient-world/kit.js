@@ -30,17 +30,27 @@ function masonry(mat) {
   mat.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tuv; varying vec3 vTuv;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTuv = tuv;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vTuv;
+varying vec3 vTuv; float mHgt = 0.;
 float mh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mh(i), mh(i + vec2(1., 0.)), f.x), mix(mh(i + vec2(0., 1.)), mh(i + 1.), f.x), f.y); }`).replace('#include <color_fragment>', `#include <color_fragment>
-{ float id = floor(vTuv.z + .5); vec2 q = vTuv.xy; float grain = mn(q * 6.) * .6 + mn(q * 21.) * .4, m = 1.;
+float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mh(i), mh(i + vec2(1., 0.)), f.x), mix(mh(i + vec2(0., 1.)), mh(i + 1.), f.x), f.y); }
+float mf(vec2 p){ return mn(p) * .5 + mn(p * 2.03 + 7.1) * .3 + mn(p * 4.1 + 3.7) * .2; }`).replace('#include <color_fragment>', `#include <color_fragment>
+{ float raw = floor(vTuv.z + .5), top = step(9.5, raw), id = raw - 10. * top; vec2 q = vTuv.xy; float w = max(fwidth(q.x), fwidth(q.y)), near = smoothstep(.5, .1, w);
+  float grain = mf(q * 9.), blot = mf(q * .55 + id * 3.), m = 1.; vec3 tone = vec3(1.);
   if (id > .5) { vec2 s = id < 1.5 ? vec2(1.1, .55) : id < 2.5 ? vec2(.5, .21) : id < 3.5 ? vec2(.36, .52) : vec2(3.6, .3);
-    vec2 g = q / s; float row = floor(g.y); g.x += id > 3.5 ? mh(vec2(row, 3.)) : .5 * mod(row, 2.); vec2 c = floor(g), f = fract(g); float tint = mh(c + id * 17.);
-    vec2 e = min(f, 1. - f) * s; float w = max(fwidth(q.x), fwidth(q.y)), line = smoothstep(0., .03 + w, min(e.x, e.y));
-    if (id > 2.5 && id < 3.5) m = (.74 + .34 * f.y) * (.9 + .2 * tint) * mix(.66, 1., smoothstep(0., .03 + w, e.x));
-    else m = mix(id > 3.5 ? .72 : .6, 1., line) * (.86 + .28 * tint) * (1. + .1 * smoothstep(.0, .12, f.y * s.y) * (1. - smoothstep(.12, .3, f.y * s.y)) - .05);
-    m = mix(.93, m, smoothstep(.5, .12, w)); }
-  diffuseColor.rgb *= m * (.88 + .24 * grain); }`);
+    vec2 g = q / s; float row = floor(g.y); g.x += id > 3.5 ? mh(vec2(row, 3.)) : .5 * mod(row, 2.); vec2 c = floor(g), f = fract(g); float tint = mh(c + id * 17.), tint2 = mh(c * 1.7 + 5.);
+    vec2 e = min(f, 1. - f) * s; float edge = min(e.x, e.y) + (mn(q * 14.) - .5) * .03, line = smoothstep(0., .035 + w, edge);
+    if (id > 2.5 && id < 3.5) { m = (.7 + .38 * f.y) * (.86 + .28 * tint) * mix(.6, 1., smoothstep(0., .03 + w, e.x)); mHgt = .03 * f.y; }
+    else { m = mix(id > 3.5 ? .7 : .55, 1., line) * (.82 + .36 * tint); mHgt = .022 * line; }
+    tone = mix(vec3(1.), vec3(1.06, 1., .9) + (tint2 - .5) * vec3(.1, .02, -.08), .7);          // each block a little warmer or cooler
+    float chip = smoothstep(.62, .8, mn(q * 5.3 + c)) * smoothstep(.12, .0, edge) ; m += .12 * chip;     // worn, paler corners
+    if (top < .5) { float streak = mf(vec2(q.x * 2.6, q.y * .22)); m *= 1. - .22 * smoothstep(.5, .85, streak);   // rain streaks down the wall
+      m *= 1. - .3 * exp(-max(q.y, 0.) * 2.2) * (.6 + .8 * blot); tone *= mix(vec3(.9, .86, .74), vec3(1.), smoothstep(0., .9, q.y)); } // damp, dusty base
+    m = mix(.9, m, near); mHgt *= near; }
+  else if (top < .5 && w < .2) m *= 1. - .12 * exp(-max(q.y, 0.) * 3.);
+  mHgt += .006 * grain * near;
+  diffuseColor.rgb *= tone * m * (.8 + .26 * blot) * (.9 + .2 * grain); }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1);
+  vec3 grad = sign(det) * (dFdx(mHgt) * r1 + dFdy(mHgt) * r2); normal = normalize(abs(det) * normal - 1.6 * grad); }`);
   };
   return mat;
 }
@@ -65,9 +75,9 @@ export class Batch {
         else if (h > 0.07 && h < 0.17 && l > 0.62 && sa < 0.72) id = 1;
         else if (h > 0.01 && h < 0.13 && sa > 0.22 && sa < 0.8 && l > 0.42 && l <= 0.7) id = 2;
         else if (h > 0.03 && h < 0.12 && l > 0.18 && l <= 0.42) id = 4; }
-      const ox = (x * 0.731 + z * 0.377) % 1.1, oy = (y * 0.613) % 0.55;
+      const ox = (x * 0.731 + z * 0.377) % 1.1, oy = 0;
       for (let i = 0; i < a.length; i += 3) { const ax = Math.abs(nn[i]), ay = Math.abs(nn[i + 1]), az = Math.abs(nn[i + 2]), lx = a[i] * sx, ly = a[i + 1] * sy, lz = a[i + 2] * sz;
-        if (ay > ax && ay > az) B.tuv.push(lx + ox, lz + oy, id); else if (ax > az) B.tuv.push(lz + ox, ly + oy, id); else B.tuv.push(lx + ox, ly + oy, id); }
+        if (ay > ax && ay > az) B.tuv.push(lx + ox, lz + ox * 0.7, id + 10); else if (ax > az) B.tuv.push(lz + ox, ly + oy, id); else B.tuv.push(lx + ox, ly + oy, id); }
     }
     for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); B.pos.push(_p.x, _p.y, _p.z); B.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); B.nor.push(_n.x, _n.y, _n.z); }
     return this;
@@ -203,14 +213,22 @@ export class Labels {
     const it = Object.assign({ pos, el, show: true, max: 60, min: 0 }, opts); this.items.push(it); return it;
   }
   update(w, h) {
-    const cam = this.camera;
+    // Nearest labels win. A label that would sit on top of a nearer one is hidden, so names never pile up.
+    const cam = this.camera, live = this.live || (this.live = []); live.length = 0;
     for (const it of this.items) {
       let vis = it.show;
       if (vis) {
         const d = cam.position.distanceTo(it.pos); vis = d < it.max && d >= it.min;
-        if (vis) { this.v.copy(it.pos).project(cam); vis = this.v.z < 1 && Math.abs(this.v.x) < 1.15 && Math.abs(this.v.y) < 1.15; if (vis) { const x = (this.v.x * 0.5 + 0.5) * w, y = (-this.v.y * 0.5 + 0.5) * h; it.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; if (it.fade) it.el.style.opacity = Math.max(0.35, Math.min(1, 1.25 - d / it.max)).toFixed(2); } }
+        if (vis) { this.v.copy(it.pos).project(cam); vis = this.v.z < 1 && Math.abs(this.v.x) < 1.15 && Math.abs(this.v.y) < 1.15; if (vis) { it.sx = (this.v.x * 0.5 + 0.5) * w; it.sy = (-this.v.y * 0.5 + 0.5) * h; it.d = d - (it.on ? 4 : 0) - (it.button ? 6 : 0); live.push(it); } }
       }
-      if (it.el.hidden === vis) it.el.hidden = !vis;
+      if (!vis) { it.on = false; if (!it.el.hidden) it.el.hidden = true; }
+    }
+    live.sort((a, b) => a.d - b.d); const placed = this.placed || (this.placed = []); placed.length = 0;
+    for (const it of live) {
+      if (!it.fw) { it.fw = (it.el.textContent.length * 7.4 + 30) / 2; it.bh = 30; } it.bw = it.el.classList.contains('far') ? 17 : it.fw;
+      let ok = true; for (const p of placed) if (Math.abs(p.sx - it.sx) < p.bw + it.bw + 6 && Math.abs((p.sy - p.bh / 2) - (it.sy - it.bh / 2)) < (p.bh + it.bh) / 2 + 4) { ok = false; break; }
+      it.on = ok; if (ok) { placed.push(it); it.el.style.transform = `translate(${it.sx.toFixed(1)}px,${it.sy.toFixed(1)}px) translate(-50%,-100%)`; if (it.fade) it.el.style.opacity = Math.max(0.35, Math.min(1, 1.25 - it.d / it.max)).toFixed(2); }
+      if (it.el.hidden === ok) it.el.hidden = !ok;
     }
   }
 }
