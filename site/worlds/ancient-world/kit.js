@@ -104,11 +104,11 @@ export class People {
     const part = (g, x, y, z, rz = 0, rx = 0) => { g.rotateX(rx); g.rotateZ(rz); g.translate(x, y, z); return g.index ? g.toNonIndexed() : g; };
     const merge = list => { const n = list.reduce((a, g) => a + g.attributes.position.count, 0), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0; for (const g of list) { pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o); o += g.attributes.position.array.length; } const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return m; };
     // robe, shoulders and sleeves share the clothing colour; head, neck and forearms share the skin colour
-    const body = merge([part(new THREE.CylinderGeometry(0.17, 0.29, 0.98, 12), 0, 0.49, 0), part(new THREE.CylinderGeometry(0.13, 0.21, 0.36, 12), 0, 1.15, 0), part(new THREE.SphereGeometry(0.2, 12, 6), 0, 1.2, 0),
+    const body = merge([part(new THREE.CylinderGeometry(0.17, 0.29, 0.98, 9), 0, 0.49, 0), part(new THREE.CylinderGeometry(0.13, 0.21, 0.36, 9), 0, 1.15, 0), part(new THREE.SphereGeometry(0.2, 9, 5), 0, 1.2, 0),
       part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), -0.25, 1.06, 0.02, -0.28), part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), 0.25, 1.06, 0.02, 0.28)]);
-    const head = merge([part(new THREE.SphereGeometry(0.135, 14, 10).scale(0.94, 1.08, 1), 0, 1.5, 0), part(new THREE.SphereGeometry(0.022, 6, 4), 0, 1.47, 0.135), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
+    const head = merge([part(new THREE.SphereGeometry(0.135, 10, 7).scale(0.94, 1.08, 1), 0, 1.5, 0), part(new THREE.SphereGeometry(0.022, 6, 4), 0, 1.47, 0.135), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
       part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), -0.33, 0.74, 0.08, -0.12, -0.35), part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), 0.33, 0.74, 0.08, 0.12, -0.35)]);
-    const hat = merge([part(new THREE.SphereGeometry(0.148, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.5), 0, 1.515, -0.02, 0, -0.5)]);
+    const hat = merge([part(new THREE.SphereGeometry(0.148, 10, 5, 0, Math.PI * 2, 0, Math.PI * 0.5), 0, 1.515, -0.02, 0, -0.5)]);
     const eyes = merge([part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), -0.05, 1.525, 0.122), part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), 0.05, 1.525, 0.122), part(new THREE.BoxGeometry(0.06, 0.009, 0.01), 0, 1.435, 0.128)]);
     const mk = g => { const m = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial(), cap); m.castShadow = true; m.frustumCulled = false; m.count = 0; parent.add(m); return m; };
     this.body = mk(body); this.head = mk(head); this.hat = mk(hat); this.eyes = mk(eyes); this.eyes.castShadow = false; this.eyes.material.color.set('#241a14'); this.list = []; this.cap = cap; this.r = rng(99); this.dirty = true;
