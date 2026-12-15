@@ -35,6 +35,7 @@ python3 -m http.server -d dist 8000   # look at it
 | Code-drawn hero art | `scripts/art.py` |
 | Shared CSS / JS | `site/assets/grade5.css`, `site/assets/grade5.js` (Grade 8 design system in `site.css`, `design-system.css`) |
 | Flagship interactives | `site/interactives/<name>/index.html` (one self-contained file each, `noindex`) |
+| Walkable 3D worlds | `site/worlds/<name>/` (a full-screen page of its own, several ES modules plus `vendor/three.module.min.js`, `noindex`). Opt-in keys: unit `world{name, nav, kicker, heading, text, facts[], cta, image, alt}` puts it on the hub; lesson `world_stop{name, stop, n, title, text}` adds a "Walk there in 3D" link under Explore. `node scripts/check-world.mjs` checks stops, links and terrain. |
 | Unit-only images, PDFs, SVGs | `site/assets/units/<unit-id>/` |
 
 Anything in `site/` is copied to `dist/` as-is. Keep your own files inside your own unit folders so threads do not collide. If you must change a shared file (`build.py`, `unit_pages.py`, `grade5.css/js`), keep the change small and say so in your PR.
