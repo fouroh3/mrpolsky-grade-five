@@ -9,6 +9,8 @@ import { LAND2 } from './civs2.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const LAND = { ...LAND1, ...LAND2 };
+const DOME = new THREE.SphereGeometry(0.5, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.5, 1);
+const ROBES = ['#f2e9d3', '#e6d6a4', '#c9654a', '#8a6a4a', '#d9c79a', '#b9583a', '#6d3f8a', '#e8dcc0', '#c69a68', '#4a6a8a'];
 const PAVE = { greece: '#e4dccb', egypt: '#e0c68c', indus: '#c9905f', persia: '#d9cdb4', kush: '#d6b07a', mali: '#d0a46a', rome: '#bfb9ac', sumer: '#d6b98a', china: '#bcb6a8', arabia: '#dfa88c', axum: '#cdc4b2', benin: '#bd7a52' };
 
 // A drawing helper that turns local (u, v) into world (x, z) and keeps the district facing its road.
@@ -103,7 +105,8 @@ export function buildCivs(ctx) {
     const ped = spots.artifacts || [[-6, -9], [-8.5, 6.5], [-3, 10.5]];
     civ.artifacts.forEach((a, i) => {
       const [u, v] = ped[i], x = d.X(u), z = d.Z(v);
-      d.cyl(u, 0, v, 0.62, 0.16, C.limeDark, 8); d.cyl(u, 0.16, v, 0.44, 0.84, C.lime, 8, 0.86); d.cyl(u, 1.0, v, 0.52, 0.1, civ.accent, 8);
+      d.cyl(u, 0, v, 0.74, 0.1, '#8d8679', 24); d.cyl(u, 0.1, v, 0.62, 0.1, '#a39c8d', 24); d.cyl(u, 0.2, v, 0.4, 0.74, '#f2ede0', 20, 0.9); d.cyl(u, 0.2, v, 0.43, 0.05, '#b98a3a', 20); d.cyl(u, 0.9, v, 0.4, 0.05, '#b98a3a', 20); d.cyl(u, 0.94, v, 0.56, 0.07, '#f2ede0', 24, 0.72); d.cyl(u, 1.01, v, 0.56, 0.06, civ.accent, 24); d.cyl(u, 1.07, v, 0.5, 0.035, '#b98a3a', 24);
+      const glass = new THREE.Mesh(DOME, MAT.glass); glass.position.set(x, d.y + 1.1, z); glass.renderOrder = 3; d.g.add(glass);
       const m = model(a.model, a.color); m.position.set(x, d.y + 1.12, z); m.scale.setScalar(1.25); d.g.add(m);
       const gl = glowSprite('#ffe9a8', 1.7); gl.position.set(x, d.y + 1.5, z); gl.material.opacity = 0; d.g.add(gl);
       let extra = null;
@@ -111,7 +114,7 @@ export function buildCivs(ctx) {
       if (a.fx === 'water') { extra = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.05, 0.26), new THREE.MeshBasicMaterial({ color: '#4fb3d9', transparent: true, opacity: 0 })); extra.position.set(x, d.y + 1.32, z); extra.rotation.y = d.rot; d.g.add(extra); }
       if (a.fx === 'smoke') { extra = new THREE.Group(); for (let k = 0; k < 5; k++) { const sp = glowSprite('#cfc8be', 0.5); sp.material.blending = THREE.NormalBlending; sp.material.opacity = 0; sp.userData.k = k; extra.add(sp); } extra.position.set(x, d.y + 1.4, z); d.g.add(extra); }
       hitBox(ctx, d.g, x, d.y, z, 1.5, 2.3, 1.5, { artifact: a, civ }); colliders.push({ x, z, r: 0.8 });
-      Object.assign(a, { civ, mesh: m, glow: gl, extra, used: 0, x, z, y: d.y + 1.12, label: ctx.labels.add(V(x, d.y + 2.35, z), a.name, 'chip find', { max: 15, button: true }) });
+      Object.assign(a, { civ, mesh: m, glow: gl, glass, extra, used: 0, x, z, y: d.y + 1.12, label: ctx.labels.add(V(x, d.y + 2.35, z), a.name, 'chip find', { max: 15, button: true }) });
     });
     // people to talk with
     const stand = spots.people || [[-4, -3.5], [-2.5, 4.5], [1, -6]];
@@ -121,6 +124,12 @@ export function buildCivs(ctx) {
       hitBox(ctx, d.g, p.x, d.y, p.z, 1.1, 2.2, 1.1, { talk: p }); colliders.push({ x: p.x, z: p.z, r: 0.55 });
       p.label = ctx.labels.add(V(p.x, d.y + 2.35, p.z), 'Talk to ' + p.name.replace(/^(A|The) /, m => m.toLowerCase()), 'chip meet', { max: 22, button: true });
     });
+    // life: banners round the rim, fire bowls at the entrance, and small groups of people talking
+    const taken = [...civ.artifacts.map(a => [a.x, a.z, 2.6]), ...civ.people.map(p => [p.x, p.z, 2.4])], rr = d.r;
+    const free = (x, z, r) => taken.every(t => Math.hypot(t[0] - x, t[1] - z) > t[2] + r) && colliders.every(c => Math.hypot(c.x - x, c.z - z) > c.r + r + 0.4);
+    for (let k = 0; k < 10; k++) { const an = (k + 0.5) / 10 * 6.283, u = Math.cos(an) * 16.6, v = Math.sin(an) * 16.6; if (u < -13 && Math.abs(v) < 6) continue; if (!free(d.X(u), d.Z(v), 0.3)) continue; d.cyl(u, 0, v, 0.09, 5.2, C.woodDark, 8); d.ball(u, 5.3, v, 0.16, C.gold, 1, 2); d.box(u + Math.cos(an + 1.57) * 0.42, 3.3, v + Math.sin(an + 1.57) * 0.42, 0.05, 1.8, 0.8, civ.accent, -an); d.box(u + Math.cos(an + 1.57) * 0.42, 3.22, v + Math.sin(an + 1.57) * 0.42, 0.055, 0.12, 0.8, C.gold, -an); }
+    civ.fires = []; for (const sgn of [-1, 1]) { const u = -15.2, v = sgn * 6.4; if (!free(d.X(u), d.Z(v), 0.4)) continue; d.cyl(u, 0, v, 0.34, 0.12, '#8d8679', 16); d.cyl(u, 0.12, v, 0.07, 1.0, '#b98a3a', 10); d.cyl(u, 1.12, v, 0.2, 0.24, '#b98a3a', 16, 1.9); d.ball(u, 1.4, v, 0.2, '#ff8a3a', 0.8, 1); const f = d.glow(u, 1.62, v, '#ffb347', 1.5); f.material.opacity = 0.75; civ.fires.push(f); colliders.push({ x: d.X(u), z: d.Z(v), r: 0.5 }); }
+    let groups = 0; for (let k = 0; k < 40 && groups < 5; k++) { const an = rr() * 6.283, rad = 7 + rr() * 8, u = Math.cos(an) * rad, v = Math.sin(an) * rad, x = d.X(u), z = d.Z(v); if ((u < -2 && Math.abs(v) < 4.2) || !free(x, z, 1.5)) continue; const n = 2 + (rr() > 0.5 ? 1 : 0), a0 = rr() * 6.283; for (let i = 0; i < n; i++) { const pa = a0 + i / n * 6.283; ctx.people.add({ x: x + Math.sin(pa) * 0.62, z: z + Math.cos(pa) * 0.62, ry: pa + Math.PI, color: rr() > 0.72 ? civ.accent : ROBES[Math.floor(rr() * ROBES.length)], hat: rr() > 0.6 ? ROBES[Math.floor(rr() * ROBES.length)] : null, sway: 1.1, scale: 0.9 + rr() * 0.2 }); } taken.push([x, z, 1.6]); colliders.push({ x, z, r: 0.9 }); groups++; }
     d.g.add(d.b.mesh());
     out.push(civ);
   });
@@ -128,6 +137,7 @@ export function buildCivs(ctx) {
     civs: out,
     update(t, dt, still) {
       for (const civ of out) { if (civ.spots.update) civ.spots.update(t, dt, id => { const a = civ.artifacts.find(x => x.id === id); return a && a.used > 0 ? t - a.used : Infinity; }, still); }
+      if (!still) for (const civ of out) civ.fires.forEach((f, i) => { f.material.opacity = 0.6 + 0.2 * Math.sin(t * 9 + i * 2 + civ.x) + 0.1 * Math.sin(t * 23 + i); f.scale.setScalar(1.4 + 0.15 * Math.sin(t * 13 + i)); });
       for (const civ of out) for (const a of civ.artifacts) {
         const k = a.used > 0 ? Math.max(0, 1 - (t - a.used) / 3.2) : 0; // 1 just after use, falling to 0
         a.mesh.rotation.y = still ? 0.4 : t * 0.35 + (a.fx === 'spin' ? (1 - (1 - k) ** 3) * 18 : 0);

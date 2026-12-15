@@ -18,18 +18,24 @@ export const C = {
 export const MAT = {
   solid: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 }),
   lite: new THREE.MeshLambertMaterial({ vertexColors: true }),
+  metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.85, envMapIntensity: 1.25 }),
+  gloss: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.05, envMapIntensity: 0.95 }),
+  glass: new THREE.MeshStandardMaterial({ color: '#dff1f5', roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.16, envMapIntensity: 1.6, depthWrite: false }),
   glow: c => new THREE.MeshBasicMaterial({ color: c }),
   gold: new THREE.MeshStandardMaterial({ color: '#f0bb45', metalness: 0.3, roughness: 0.38, emissive: '#6a4206', emissiveIntensity: 0.55 }),
 };
 
-// A Batch merges many simple coloured shapes into one mesh (one draw call).
+// Colours that are drawn as polished metal, and as glazed tile, lacquer or polished marble.
+const METAL = new Set(['#e0a83c', '#f0bb45', '#b98a3a', '#d9a441', '#ffe08a', '#c8862a', '#b9772e']);
+const GLOSS = new Set(['#2c5aa0', '#2a9d8f', '#f2ede0', '#f7f2e6', '#a53a2b', '#c8323c', '#047857', '#6d28d9', '#1f6f4a', '#e4dccb']);
+// A Batch merges many simple coloured shapes into a few meshes: matte, metal and gloss.
 export class Batch {
-  constructor(seed = 7) { this.pos = []; this.col = []; this.nor = []; this.rand = rng(seed); }
+  constructor(seed = 7) { this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [] })); this.rand = rng(seed); }
   add(g, x, y, z, sx, sy, sz, color, rx = 0, ry = 0, rz = 0, vary = 0.06) {
     _m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz));
     const a = g.attributes.position.array, nn = g.attributes.normal.array; _nm.getNormalMatrix(_m); _c.set(color);
-    const k = 1 + (this.rand() - 0.5) * 2 * vary, r = _c.r * k, gg = _c.g * k, b = _c.b * k;
-    for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); this.pos.push(_p.x, _p.y, _p.z); this.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); this.nor.push(_n.x, _n.y, _n.z); }
+    const k = 1 + (this.rand() - 0.5) * 2 * vary, r = _c.r * k, gg = _c.g * k, b = _c.b * k, B = this.buf[typeof color === 'string' ? (METAL.has(color) ? 1 : GLOSS.has(color) ? 2 : 0) : 0];
+    for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); B.pos.push(_p.x, _p.y, _p.z); B.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); B.nor.push(_n.x, _n.y, _n.z); }
     return this;
   }
   // y is always the BASE of the shape (except ball, which is centred)
@@ -45,13 +51,16 @@ export class Batch {
     return this.add(geo('prism', () => { const sh = new THREE.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.5, 0); sh.lineTo(0, 1); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); g.rotateY(Math.PI / 2); return g; }), x, y, z, w, h, d, color, 0, ry, 0);
   }
   mesh(material = MAT.solid, shadow = true) {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3)); g.computeBoundingSphere();
-    const m = new THREE.Mesh(g, material); m.castShadow = shadow; m.receiveShadow = true;
-    this.pos = []; this.col = []; this.nor = [];
-    return m;
+    const make = (list, mat) => {
+      const g = new THREE.BufferGeometry(), cat = k => { const n = list.reduce((a, B) => a + B[k].length, 0), out = new Float32Array(n); let o = 0; for (const B of list) { out.set(B[k], o); o += B[k].length; } return out; };
+      g.setAttribute('position', new THREE.BufferAttribute(cat('pos'), 3)); g.setAttribute('color', new THREE.BufferAttribute(cat('col'), 3)); g.setAttribute('normal', new THREE.BufferAttribute(cat('nor'), 3)); g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, mat); m.castShadow = shadow; m.receiveShadow = true; return m;
+    };
+    const B = this.buf; let out;
+    if (material !== MAT.solid) out = make(B, material);
+    else { const parts = [[B[0], MAT.solid], [B[1], MAT.metal], [B[2], MAT.gloss]].filter(p => p[0].pos.length); if (!parts.length) parts.push([B[0], MAT.solid]); out = make([parts[0][0]], parts[0][1]); for (const p of parts.slice(1)) out.add(make([p[0]], p[1])); }
+    this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [] }));
+    return out;
   }
 }
 
@@ -93,27 +102,28 @@ const SKIN = ['#c68e60', '#a56f45', '#8a5a36', '#d6a67a', '#6f4728', '#b98052'];
 export class People {
   constructor(parent, cap = 220) {
     const part = (g, x, y, z, rz = 0, rx = 0) => { g.rotateX(rx); g.rotateZ(rz); g.translate(x, y, z); return g.index ? g.toNonIndexed() : g; };
-    const merge = list => { const n = list.reduce((a, g) => a + g.attributes.position.count, 0), pos = new Float32Array(n * 3); let o = 0; for (const g of list) { pos.set(g.attributes.position.array, o); o += g.attributes.position.array.length; } const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.computeVertexNormals(); return m; };
+    const merge = list => { const n = list.reduce((a, g) => a + g.attributes.position.count, 0), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0; for (const g of list) { pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o); o += g.attributes.position.array.length; } const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return m; };
     // robe, shoulders and sleeves share the clothing colour; head, neck and forearms share the skin colour
-    const body = merge([part(new THREE.CylinderGeometry(0.17, 0.29, 0.98, 7), 0, 0.49, 0), part(new THREE.CylinderGeometry(0.13, 0.21, 0.36, 7), 0, 1.15, 0), part(new THREE.SphereGeometry(0.2, 7, 4), 0, 1.2, 0),
+    const body = merge([part(new THREE.CylinderGeometry(0.17, 0.29, 0.98, 12), 0, 0.49, 0), part(new THREE.CylinderGeometry(0.13, 0.21, 0.36, 12), 0, 1.15, 0), part(new THREE.SphereGeometry(0.2, 12, 6), 0, 1.2, 0),
       part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), -0.25, 1.06, 0.02, -0.28), part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), 0.25, 1.06, 0.02, 0.28)]);
-    const head = merge([part(new THREE.SphereGeometry(0.135, 8, 6), 0, 1.5, 0), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
+    const head = merge([part(new THREE.SphereGeometry(0.135, 14, 10).scale(0.94, 1.08, 1), 0, 1.5, 0), part(new THREE.SphereGeometry(0.022, 6, 4), 0, 1.47, 0.135), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
       part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), -0.33, 0.74, 0.08, -0.12, -0.35), part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), 0.33, 0.74, 0.08, 0.12, -0.35)]);
-    const hat = merge([part(new THREE.SphereGeometry(0.15, 8, 4, 0, Math.PI * 2, 0, Math.PI * 0.52), 0, 1.5, -0.012)]);
+    const hat = merge([part(new THREE.SphereGeometry(0.148, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.5), 0, 1.515, -0.02, 0, -0.5)]);
+    const eyes = merge([part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), -0.05, 1.525, 0.122), part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), 0.05, 1.525, 0.122), part(new THREE.BoxGeometry(0.06, 0.009, 0.01), 0, 1.435, 0.128)]);
     const mk = g => { const m = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial(), cap); m.castShadow = true; m.frustumCulled = false; m.count = 0; parent.add(m); return m; };
-    this.body = mk(body); this.head = mk(head); this.hat = mk(hat); this.list = []; this.cap = cap; this.r = rng(99); this.dirty = true;
+    this.body = mk(body); this.head = mk(head); this.hat = mk(hat); this.eyes = mk(eyes); this.eyes.castShadow = false; this.eyes.material.color.set('#241a14'); this.list = []; this.cap = cap; this.r = rng(99); this.dirty = true;
   }
   add(o) {
     if (this.list.length >= this.cap) return null;
     const p = Object.assign({ x: 0, z: 0, y: null, ry: 0, color: C.linen, skin: SKIN[Math.floor(this.r() * SKIN.length)], hair: HAIR[Math.floor(this.r() * HAIR.length)], hat: null, scale: 0.95 + this.r() * 0.15, show: 1, shown: 1, phase: this.r() * 6.28, path: null, speed: 1, u: this.r() * 100, sway: 0.5, bow: 0 }, o);
-    p.i = this.list.length; this.list.push(p); this.body.count = this.head.count = this.hat.count = this.list.length;
+    p.i = this.list.length; this.list.push(p); this.body.count = this.head.count = this.hat.count = this.eyes.count = this.list.length;
     this.paint(p); return p;
   }
   paint(p) { this.body.setColorAt(p.i, _c.set(p.color)); this.head.setColorAt(p.i, _c.set(p.skin)); this.hat.setColorAt(p.i, _c.set(p.hat || p.hair)); this.dirty = true; }
   update(t, dt, groundAt, still) {
     for (const p of this.list) {
       p.shown = lerp(p.shown, p.show, Math.min(1, dt * 5));
-      if (p.shown < 0.01 && p.show === 0) { _m.makeScale(0, 0, 0); this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m); this.hat.setMatrixAt(p.i, _m); continue; }
+      if (p.shown < 0.01 && p.show === 0) { _m.makeScale(0, 0, 0); this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m); this.hat.setMatrixAt(p.i, _m); this.eyes.setMatrixAt(p.i, _m); continue; }
       let bob = 0;
       if (p.path && !still) {
         p.u += dt * p.speed; const n = p.path.length, total = p.loop === false ? n - 1 : n; let u = p.u % total; if (u < 0) u += total;
@@ -124,9 +134,9 @@ export class People {
       const lean = still ? 0 : Math.sin(t * 1.3 + p.phase) * 0.03 * p.sway;
       _m.compose(_p.set(p.x, y, p.z), _q.setFromEuler(_e.set(p.bow * 0.5 + lean, p.ry, lean)), _s.set(s, s, s));
       this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m);
-      this.hat.setMatrixAt(p.i, _m);
+      this.hat.setMatrixAt(p.i, _m); this.eyes.setMatrixAt(p.i, _m);
     }
-    for (const m of [this.body, this.head, this.hat]) { m.instanceMatrix.needsUpdate = true; if (this.dirty && m.instanceColor) m.instanceColor.needsUpdate = true; }
+    for (const m of [this.body, this.head, this.hat, this.eyes]) { m.instanceMatrix.needsUpdate = true; if (this.dirty && m.instanceColor) m.instanceColor.needsUpdate = true; }
     this.dirty = false;
   }
 }

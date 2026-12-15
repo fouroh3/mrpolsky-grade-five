@@ -86,7 +86,7 @@ export function buildEnvMap(renderer, scene) {
 }
 export function buildLights(scene, env, quality) {
   const hemi = new THREE.HemisphereLight('#cfe2ff', '#b89a6a', 0.8); scene.add(hemi);
-  const sun = new THREE.DirectionalLight('#ffe3b4', 2.3); sun.castShadow = quality.shadows;
+  const sun = new THREE.DirectionalLight('#ffe3b4', 2.7); sun.castShadow = quality.shadows;
   const size = quality.shadowSize; sun.shadow.mapSize.set(size, size);
   Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 260 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
   scene.add(sun, sun.target); env.sun = sun; env.hemi = hemi; env.sunOffset = new THREE.Vector3(70, 92, 58);
@@ -194,7 +194,7 @@ export function applyMood(scene, env, night, haze = 0) {
   const fogC = col('#ecdcb6').lerp(col('#7a5a66'), night).lerp(col('#6b635e'), haze * 0.8);
   scene.fog.color.copy(fogC); scene.fog.near = T(70, 46, haze); scene.fog.far = T(330, 190, haze);
   env.hemi.intensity = T(0.8, 0.5, night) * T(1, 0.72, haze); env.hemi.color.set('#cfe2ff').lerp(col('#6f78c0'), night); env.hemi.groundColor.set('#c2a878').lerp(col('#5a3f3a'), night);
-  env.sun.intensity = T(2.3, 1.35, night) * T(1, 0.45, haze); env.sun.color.set('#ffe3b4').lerp(col('#ff9a5a'), night);
+  env.sun.intensity = T(2.7, 1.5, night) * T(1, 0.45, haze); env.sun.color.set('#ffe3b4').lerp(col('#ff9a5a'), night);
   env.sunOffset.set(T(70, 96, night), T(92, 30, night), T(58, 30, night));
   sky.sunDir.value.copy(env.sunOffset).normalize();
   env.clouds.material.emissive.set('#b9b2a6').lerp(col('#7a4a52'), night);
