@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { rng, lerp } from './terrain.js';
 export { THREE };
 
-const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _n = new THREE.Vector3(), _nm = new THREE.Matrix3();
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _n = new THREE.Vector3(), _nm = new THREE.Matrix3(), _hsl = {};
 const GEO = {};
 const geo = (key, make) => { if (!GEO[key]) { const g = make(); GEO[key] = g.index ? g.toNonIndexed() : g; } return GEO[key]; };
 const up = g => { g.translate(0, 0.5, 0); return g; };
@@ -25,41 +25,75 @@ export const MAT = {
   gold: new THREE.MeshStandardMaterial({ color: '#f0bb45', metalness: 0.3, roughness: 0.38, emissive: '#6a4206', emissiveIntensity: 0.55 }),
 };
 
+// Drawn masonry for the matte materials: stone blocks, bricks, roof tiles and planks, with a little grain everywhere.
+function masonry(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tuv; varying vec3 vTuv;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTuv = tuv;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vTuv;
+float mh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mh(i), mh(i + vec2(1., 0.)), f.x), mix(mh(i + vec2(0., 1.)), mh(i + 1.), f.x), f.y); }`).replace('#include <color_fragment>', `#include <color_fragment>
+{ float id = floor(vTuv.z + .5); vec2 q = vTuv.xy; float grain = mn(q * 6.) * .6 + mn(q * 21.) * .4, m = 1.;
+  if (id > .5) { vec2 s = id < 1.5 ? vec2(1.1, .55) : id < 2.5 ? vec2(.5, .21) : id < 3.5 ? vec2(.36, .52) : vec2(3.6, .3);
+    vec2 g = q / s; float row = floor(g.y); g.x += id > 3.5 ? mh(vec2(row, 3.)) : .5 * mod(row, 2.); vec2 c = floor(g), f = fract(g); float tint = mh(c + id * 17.);
+    vec2 e = min(f, 1. - f) * s; float w = max(fwidth(q.x), fwidth(q.y)), line = smoothstep(0., .03 + w, min(e.x, e.y));
+    if (id > 2.5 && id < 3.5) m = (.74 + .34 * f.y) * (.9 + .2 * tint) * mix(.66, 1., smoothstep(0., .03 + w, e.x));
+    else m = mix(id > 3.5 ? .72 : .6, 1., line) * (.86 + .28 * tint) * (1. + .1 * smoothstep(.0, .12, f.y * s.y) * (1. - smoothstep(.12, .3, f.y * s.y)) - .05);
+    m = mix(.93, m, smoothstep(.5, .12, w)); }
+  diffuseColor.rgb *= m * (.88 + .24 * grain); }`);
+  };
+  return mat;
+}
+masonry(MAT.solid); masonry(MAT.lite);
+
 // Colours that are drawn as polished metal, and as glazed tile, lacquer or polished marble.
 const METAL = new Set(['#e0a83c', '#f0bb45', '#b98a3a', '#d9a441', '#ffe08a', '#c8862a', '#b9772e']);
 const GLOSS = new Set(['#2c5aa0', '#2a9d8f', '#f2ede0', '#f7f2e6', '#a53a2b', '#c8323c', '#047857', '#6d28d9', '#1f6f4a', '#e4dccb']);
 // A Batch merges many simple coloured shapes into a few meshes: matte, metal and gloss.
 export class Batch {
-  constructor(seed = 7) { this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [] })); this.rand = rng(seed); }
+  constructor(seed = 7) { this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [], tuv: [] })); this.rand = rng(seed); this.tk = 0; }
   add(g, x, y, z, sx, sy, sz, color, rx = 0, ry = 0, rz = 0, vary = 0.06) {
     _m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz));
     const a = g.attributes.position.array, nn = g.attributes.normal.array; _nm.getNormalMatrix(_m); _c.set(color);
     const k = 1 + (this.rand() - 0.5) * 2 * vary, r = _c.r * k, gg = _c.g * k, b = _c.b * k, B = this.buf[typeof color === 'string' ? (METAL.has(color) ? 1 : GLOSS.has(color) ? 2 : 0) : 0];
+    // Masonry: big walls, floors and roofs get a drawn pattern (1 cut stone, 2 brick, 3 roof tile, 4 planks), chosen by colour.
+    let id = 0; const tk = this.tk; this.tk = 0;
+    if (B === this.buf[0]) {
+      if (tk && Math.max(sx, sy, sz) >= 1.7 && sx * sy * sz > 0.5) { _c.getHSL(_hsl); const { h, s: sa, l } = _hsl;
+        if (tk === 2) id = (h < 0.11 || h > 0.95) && sa > 0.2 ? 3 : l > 0.35 && sa < 0.5 ? 1 : 0;
+        else if (sa < 0.3 && l > 0.3 && l < 0.93) id = 1;
+        else if (h > 0.07 && h < 0.17 && l > 0.62 && sa < 0.72) id = 1;
+        else if (h > 0.01 && h < 0.13 && sa > 0.22 && sa < 0.8 && l > 0.42 && l <= 0.7) id = 2;
+        else if (h > 0.03 && h < 0.12 && l > 0.18 && l <= 0.42) id = 4; }
+      const ox = (x * 0.731 + z * 0.377) % 1.1, oy = (y * 0.613) % 0.55;
+      for (let i = 0; i < a.length; i += 3) { const ax = Math.abs(nn[i]), ay = Math.abs(nn[i + 1]), az = Math.abs(nn[i + 2]), lx = a[i] * sx, ly = a[i + 1] * sy, lz = a[i + 2] * sz;
+        if (ay > ax && ay > az) B.tuv.push(lx + ox, lz + oy, id); else if (ax > az) B.tuv.push(lz + ox, ly + oy, id); else B.tuv.push(lx + ox, ly + oy, id); }
+    }
     for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); B.pos.push(_p.x, _p.y, _p.z); B.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); B.nor.push(_n.x, _n.y, _n.z); }
     return this;
   }
   // y is always the BASE of the shape (except ball, which is centred)
-  box(x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0) { return this.add(geo('box', () => up(new THREE.BoxGeometry(1, 1, 1))), x, y, z, w, h, d, color, rx, ry, rz); }
+  box(x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0) { this.tk = 1; return this.add(geo('box', () => up(new THREE.BoxGeometry(1, 1, 1))), x, y, z, w, h, d, color, rx, ry, rz); }
   cyl(x, y, z, r, h, color, seg = 10, top = 1, ry = 0, rx = 0, rz = 0) { return this.add(geo('cyl' + seg + '_' + top, () => up(new THREE.CylinderGeometry(top, 1, 1, seg))), x, y, z, r, h, r, color, rx, ry, rz); }
-  cone(x, y, z, r, h, color, seg = 8, ry = 0) { return this.add(geo('cone' + seg, () => up(new THREE.CylinderGeometry(0, 1, 1, seg))), x, y, z, r, h, r, color, 0, ry, 0); }
+  cone(x, y, z, r, h, color, seg = 8, ry = 0) { this.tk = seg === 4 ? 1 : 0; return this.add(geo('cone' + seg, () => up(new THREE.CylinderGeometry(0, 1, 1, seg))), x, y, z, r, h, r, color, 0, ry, 0); }
   ball(x, y, z, r, color, sy = 1, detail = 1) { return this.add(geo('ico' + detail, () => new THREE.IcosahedronGeometry(1, detail)), x, y, z, r, r * sy, r, color); }
   dome(x, y, z, r, h, color) { return this.add(geo('dome', () => new THREE.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2)), x, y, z, r, h, r, color); }
   arch(x, y, z, r, color, ry = 0, depth = 1, thick = 1) { // half ring standing up; opening faces local z
     return this.add(geo('arch', () => new THREE.TorusGeometry(1, 0.16, 4, 9, Math.PI)), x, y, z, r, r, depth, color, 0, ry, 0);
   }
   prism(x, y, z, w, h, d, color, ry = 0) { // triangular roof prism, ridge along local x
-    return this.add(geo('prism', () => { const sh = new THREE.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.5, 0); sh.lineTo(0, 1); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); g.rotateY(Math.PI / 2); return g; }), x, y, z, w, h, d, color, 0, ry, 0);
+    this.tk = 2; return this.add(geo('prism', () => { const sh = new THREE.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.5, 0); sh.lineTo(0, 1); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); g.rotateY(Math.PI / 2); return g; }), x, y, z, w, h, d, color, 0, ry, 0);
   }
   mesh(material = MAT.solid, shadow = true) {
     const make = (list, mat) => {
       const g = new THREE.BufferGeometry(), cat = k => { const n = list.reduce((a, B) => a + B[k].length, 0), out = new Float32Array(n); let o = 0; for (const B of list) { out.set(B[k], o); o += B[k].length; } return out; };
-      g.setAttribute('position', new THREE.BufferAttribute(cat('pos'), 3)); g.setAttribute('color', new THREE.BufferAttribute(cat('col'), 3)); g.setAttribute('normal', new THREE.BufferAttribute(cat('nor'), 3)); g.computeBoundingSphere();
+      g.setAttribute('position', new THREE.BufferAttribute(cat('pos'), 3)); g.setAttribute('color', new THREE.BufferAttribute(cat('col'), 3)); g.setAttribute('normal', new THREE.BufferAttribute(cat('nor'), 3)); if (list.every(B => B.tuv.length === B.pos.length)) g.setAttribute('tuv', new THREE.BufferAttribute(cat('tuv'), 3)); g.computeBoundingSphere();
       const m = new THREE.Mesh(g, mat); m.castShadow = shadow; m.receiveShadow = true; return m;
     };
     const B = this.buf; let out;
     if (material !== MAT.solid) out = make(B, material);
     else { const parts = [[B[0], MAT.solid], [B[1], MAT.metal], [B[2], MAT.gloss]].filter(p => p[0].pos.length); if (!parts.length) parts.push([B[0], MAT.solid]); out = make([parts[0][0]], parts[0][1]); for (const p of parts.slice(1)) out.add(make([p[0]], p[1])); }
-    this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [] }));
+    this.buf = [0, 1, 2].map(() => ({ pos: [], col: [], nor: [], tuv: [] }));
     return out;
   }
 }
@@ -106,24 +140,23 @@ export class People {
     // robe, shoulders and sleeves share the clothing colour; head, neck and forearms share the skin colour
     const body = merge([part(new THREE.CylinderGeometry(0.17, 0.29, 0.98, 9), 0, 0.49, 0), part(new THREE.CylinderGeometry(0.13, 0.21, 0.36, 9), 0, 1.15, 0), part(new THREE.SphereGeometry(0.2, 9, 5), 0, 1.2, 0),
       part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), -0.25, 1.06, 0.02, -0.28), part(new THREE.CylinderGeometry(0.062, 0.075, 0.42, 5), 0.25, 1.06, 0.02, 0.28)]);
-    const head = merge([part(new THREE.SphereGeometry(0.135, 10, 7).scale(0.94, 1.08, 1), 0, 1.5, 0), part(new THREE.SphereGeometry(0.022, 6, 4), 0, 1.47, 0.135), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
+    const head = merge([part(new THREE.SphereGeometry(0.135, 10, 7).scale(0.94, 1.08, 1), 0, 1.5, 0), part(new THREE.ConeGeometry(0.02, 0.06, 6), 0, 1.49, 0.128, 0, 0.6), part(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 6), 0, 1.36, 0),
       part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), -0.33, 0.74, 0.08, -0.12, -0.35), part(new THREE.CylinderGeometry(0.045, 0.052, 0.34, 5), 0.33, 0.74, 0.08, 0.12, -0.35)]);
     const hat = merge([part(new THREE.SphereGeometry(0.148, 10, 5, 0, Math.PI * 2, 0, Math.PI * 0.5), 0, 1.515, -0.02, 0, -0.5)]);
-    const eyes = merge([part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), -0.05, 1.525, 0.122), part(new THREE.SphereGeometry(0.019, 6, 4).scale(1, 1.25, 0.6), 0.05, 1.525, 0.122), part(new THREE.BoxGeometry(0.06, 0.009, 0.01), 0, 1.435, 0.128)]);
     const mk = g => { const m = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial(), cap); m.castShadow = true; m.frustumCulled = false; m.count = 0; parent.add(m); return m; };
-    this.body = mk(body); this.head = mk(head); this.hat = mk(hat); this.eyes = mk(eyes); this.eyes.castShadow = false; this.eyes.material.color.set('#241a14'); this.list = []; this.cap = cap; this.r = rng(99); this.dirty = true;
+    this.body = mk(body); this.head = mk(head); this.hat = mk(hat);  this.list = []; this.cap = cap; this.r = rng(99); this.dirty = true;
   }
   add(o) {
     if (this.list.length >= this.cap) return null;
     const p = Object.assign({ x: 0, z: 0, y: null, ry: 0, color: C.linen, skin: SKIN[Math.floor(this.r() * SKIN.length)], hair: HAIR[Math.floor(this.r() * HAIR.length)], hat: null, scale: 0.95 + this.r() * 0.15, show: 1, shown: 1, phase: this.r() * 6.28, path: null, speed: 1, u: this.r() * 100, sway: 0.5, bow: 0 }, o);
-    p.i = this.list.length; this.list.push(p); this.body.count = this.head.count = this.hat.count = this.eyes.count = this.list.length;
+    p.i = this.list.length; this.list.push(p); this.body.count = this.head.count = this.hat.count = this.list.length;
     this.paint(p); return p;
   }
   paint(p) { this.body.setColorAt(p.i, _c.set(p.color)); this.head.setColorAt(p.i, _c.set(p.skin)); this.hat.setColorAt(p.i, _c.set(p.hat || p.hair)); this.dirty = true; }
   update(t, dt, groundAt, still) {
     for (const p of this.list) {
       p.shown = lerp(p.shown, p.show, Math.min(1, dt * 5));
-      if (p.shown < 0.01 && p.show === 0) { _m.makeScale(0, 0, 0); this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m); this.hat.setMatrixAt(p.i, _m); this.eyes.setMatrixAt(p.i, _m); continue; }
+      if (p.shown < 0.01 && p.show === 0) { _m.makeScale(0, 0, 0); this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m); this.hat.setMatrixAt(p.i, _m); continue; }
       let bob = 0;
       if (p.path && !still) {
         p.u += dt * p.speed; const n = p.path.length, total = p.loop === false ? n - 1 : n; let u = p.u % total; if (u < 0) u += total;
@@ -134,9 +167,9 @@ export class People {
       const lean = still ? 0 : Math.sin(t * 1.3 + p.phase) * 0.03 * p.sway;
       _m.compose(_p.set(p.x, y, p.z), _q.setFromEuler(_e.set(p.bow * 0.5 + lean, p.ry, lean)), _s.set(s, s, s));
       this.body.setMatrixAt(p.i, _m); this.head.setMatrixAt(p.i, _m);
-      this.hat.setMatrixAt(p.i, _m); this.eyes.setMatrixAt(p.i, _m);
+      this.hat.setMatrixAt(p.i, _m);
     }
-    for (const m of [this.body, this.head, this.hat, this.eyes]) { m.instanceMatrix.needsUpdate = true; if (this.dirty && m.instanceColor) m.instanceColor.needsUpdate = true; }
+    for (const m of [this.body, this.head, this.hat]) { m.instanceMatrix.needsUpdate = true; if (this.dirty && m.instanceColor) m.instanceColor.needsUpdate = true; }
     this.dirty = false;
   }
 }

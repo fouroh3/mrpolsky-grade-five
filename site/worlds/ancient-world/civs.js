@@ -6,6 +6,8 @@ import { CIVS } from './civdata.js';
 import { glowSprite, hitBox } from './stops1.js';
 import { LAND1 } from './civs1.js';
 import { LAND2 } from './civs2.js';
+import { figure } from './figures.js';
+import { model } from './artifacts.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const LAND = { ...LAND1, ...LAND2 };
@@ -50,38 +52,6 @@ export function frame(ctx, pad, seed) {
   return d;
 }
 
-// Small models for the artifacts. Each is its own little mesh so it can turn, lift and glow when used.
-function model(kind, color) {
-  const b = new Batch(5), c = color;
-  const K = {
-    tablet: () => { b.box(0, 0, 0, 0.5, 0.09, 0.66, c, 0, -0.5); b.cyl(0.36, 0.02, 0.1, 0.02, 0.5, '#d8c27a', 5, 1, 0, 1.2); },
-    tokens: () => { for (let i = 0; i < 7; i++) b.ball(Math.cos(i * 0.9) * 0.2 * (i % 3 ? 1 : 0.4), 0.07, Math.sin(i * 0.9) * 0.2 * (i % 3 ? 1 : 0.4), 0.075, c, 0.7); b.cyl(0, 0, 0, 0.36, 0.035, '#7d5a3a', 12); },
-    wheel: () => { b.cyl(0, 0.38, 0, 0.38, 0.1, c, 14, 1, 0, Math.PI / 2); b.cyl(0, 0.38, 0, 0.07, 0.16, '#5a3a20', 8, 1, 0, Math.PI / 2); b.box(0, 0.36, 0, 0.7, 0.05, 0.11, '#6f4a2a'); },
-    scroll: () => { b.box(0, 0.02, 0, 0.5, 0.02, 0.6, c, 0, -0.35); b.cyl(0, 0.18, -0.27, 0.05, 0.56, '#8a5a34', 7, 1, 0, 0, Math.PI / 2); b.cyl(0, -0.02, 0.29, 0.05, 0.56, '#8a5a34', 7, 1, 0, 0, Math.PI / 2); },
-    slab: () => { b.box(0, 0, 0, 0.62, 0.1, 0.62, c); b.cyl(0, 0.1, 0, 0.22, 0.03, '#8a7a5a', 12); },
-    crown: () => { b.cyl(0, 0, 0, 0.2, 0.3, '#f2ede0', 10, 0.75); b.cyl(0, 0.24, 0, 0.16, 0.22, '#b23a2b', 10, 1.25); b.ball(0, 0.5, 0.05, 0.06, c); },
-    seal: () => { b.box(0, 0.06, 0, 0.34, 0.12, 0.34, c); b.box(0, 0.18, 0, 0.12, 0.08, 0.2, c); b.box(0, 0, 0, 0.5, 0.04, 0.5, '#b56f45'); },
-    weights: () => { [0.2, 0.15, 0.11, 0.08].forEach((s, i) => b.box(-0.24 + i * 0.17, 0, 0, s, s, s, i % 2 ? c : '#8d7f66')); },
-    brick: () => { b.box(0, 0, 0, 0.56, 0.14, 0.28, c); b.box(0.04, 0.14, 0.02, 0.56, 0.14, 0.28, '#a8623c', 0.3); },
-    spoon: () => { b.box(0, 0, 0, 0.62, 0.04, 0.62, '#b98a4a'); b.ball(0, 0.08, 0.1, 0.1, c, 0.55); b.box(0, 0.07, -0.1, 0.05, 0.035, 0.3, c); },
-    cloth: () => { b.cyl(0, 0.1, 0, 0.11, 0.6, c, 10, 1, 0, 0, Math.PI / 2); b.box(0, 0.02, 0.2, 0.56, 0.02, 0.36, c, 0, 0.12); b.cyl(0, 0.1, 0, 0.115, 0.08, '#e0a83c', 10, 1, 0, 0, Math.PI / 2); },
-    figure: () => { b.cyl(0, 0, 0, 0.13, 0.42, c, 8, 0.7); b.ball(0, 0.5, 0, 0.09, c); b.box(0, 0.22, 0, 0.3, 0.1, 0.1, c); },
-    mask: () => { b.cyl(0, 0.3, 0, 0.24, 0.07, c, 12, 1, 0, Math.PI / 2); b.box(-0.09, 0.36, 0.04, 0.07, 0.05, 0.03, '#2a2622'); b.box(0.09, 0.36, 0.04, 0.07, 0.05, 0.03, '#2a2622'); b.box(0, 0.2, 0.04, 0.16, 0.07, 0.03, '#2a2622'); b.cyl(0, 0, 0, 0.03, 0.26, '#6f4a2a', 5); },
-    disc: () => { b.cyl(0, 0.3, 0, 0.26, 0.05, c, 16, 1, 0, Math.PI / 2); b.cyl(0, 0.3, 0, 0.12, 0.062, '#3a3530', 12, 1, 0, Math.PI / 2); b.cyl(0, 0, 0, 0.03, 0.08, '#6f4a2a', 5); },
-    arch: () => { b.box(-0.24, 0, 0, 0.12, 0.34, 0.22, c); b.box(0.24, 0, 0, 0.12, 0.34, 0.22, c); b.arch(0, 0.34, 0, 0.3, c, 0, 0.22, 0.4); },
-    basin: () => { b.box(0, 0, 0, 0.7, 0.12, 0.3, c); b.box(0, 0.12, 0.13, 0.7, 0.08, 0.04, c); b.box(0, 0.12, -0.13, 0.7, 0.08, 0.04, c); },
-    bowl: () => { b.cyl(0, 0, 0, 0.1, 0.1, c, 10, 1.6); b.cyl(0, 0.1, 0, 0.26, 0.16, c, 10, 0.62); b.cyl(0, 0.22, 0, 0.2, 0.03, '#3a2a1c', 10); },
-    book: () => { b.box(0, 0, 0, 0.44, 0.1, 0.58, c, 0.2); b.box(0, 0.1, 0, 0.4, 0.02, 0.54, '#f2e9d3', 0.2); b.box(-0.02, 0.12, 0, 0.44, 0.02, 0.58, c, 0.2); },
-    bow: () => { b.arch(0, 0.36, 0, 0.36, c, Math.PI / 2, 0.05, 0.14); b.box(0, 0.02, 0, 0.012, 0.7, 0.012, '#e8dcc0'); b.cyl(0.12, 0.05, 0, 0.012, 0.62, '#d8c27a', 4); },
-    ingot: () => { b.box(0, 0, 0, 0.36, 0.12, 0.2, c, 0.2); b.box(0.1, 0.12, 0.02, 0.3, 0.1, 0.18, c, -0.3); b.box(-0.22, 0, 0.2, 0.3, 0.07, 0.2, '#f2f0ea', 0.5); },
-    stela: () => { b.box(0, 0, 0, 0.3, 0.06, 0.24, '#7d776b'); b.box(0, 0.06, 0, 0.16, 0.74, 0.11, c); b.cyl(0, 0.8, 0, 0.08, 0.11, c, 10, 1, 0, Math.PI / 2); for (let i = 0; i < 4; i++) b.box(0, 0.14 + i * 0.16, 0.056, 0.07, 0.07, 0.01, '#4a463e'); },
-    bell: () => { b.cyl(0, 0.18, 0, 0.2, 0.26, c, 10, 0.5); b.ball(0, 0.16, 0, 0.05, '#6f4a2a'); b.cyl(0, 0.44, 0, 0.03, 0.1, '#6f4a2a', 5); b.box(0, 0, 0, 0.4, 0.03, 0.4, '#6f4a2a'); },
-    head: () => { b.cyl(0, 0, 0, 0.13, 0.16, c, 9, 0.8); b.ball(0, 0.34, 0, 0.17, c, 1.2); b.cyl(0, 0.5, 0, 0.13, 0.12, c, 9, 0.7); }
-  };
-  (K[kind] || K.slab)();
-  return b.mesh(MAT.solid, true);
-}
-
 function marksTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = 'rgba(40,24,10,.9)'; g.lineWidth = 3; g.lineCap = 'round';
   for (let r = 0; r < 5; r++) for (let k = 0; k < 7; k++) { const x = 14 + k * 15, y = 18 + r * 23, a = (r * 7 + k * 3) % 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + [8, 0, 7, -5][a], y + [0, 10, 9, 9][a]); g.stroke(); if (a === 2) { g.beginPath(); g.moveTo(x + 7, y); g.lineTo(x, y + 9); g.stroke(); } }
@@ -120,7 +90,7 @@ export function buildCivs(ctx) {
     const stand = spots.people || [[-4, -3.5], [-2.5, 4.5], [1, -6]];
     civ.people.forEach((p, i) => {
       const [u, v] = stand[i], look = spots.looks?.[i] || {};
-      p.civ = civ; p.fig = d.person(u, v, Object.assign({ scale: 1.12, sway: 0.9 }, look)); p.x = d.X(u); p.z = d.Z(v);
+      p.civ = civ; p.x = d.X(u); p.z = d.Z(v); p.fig = figure(p.slug, 40 + i + n * 3); p.fig.position.set(p.x, d.y, p.z); p.fig.rotation.y = (look.face ?? -Math.PI / 2) + d.rot; p.fig.scale.setScalar(1.12); p.ry0 = p.fig.rotation.y; d.g.add(p.fig); d.cyl(u, 0, v, 0.5, 0.045, '#a39c8d', 22);
       hitBox(ctx, d.g, p.x, d.y, p.z, 1.1, 2.2, 1.1, { talk: p }); colliders.push({ x: p.x, z: p.z, r: 0.55 });
       p.label = ctx.labels.add(V(p.x, d.y + 2.35, p.z), 'Talk to ' + p.name.replace(/^(A|The) /, m => m.toLowerCase()), 'chip meet', { max: 22, button: true });
     });
@@ -138,6 +108,7 @@ export function buildCivs(ctx) {
     update(t, dt, still) {
       for (const civ of out) { if (civ.spots.update) civ.spots.update(t, dt, id => { const a = civ.artifacts.find(x => x.id === id); return a && a.used > 0 ? t - a.used : Infinity; }, still); }
       if (!still) for (const civ of out) civ.fires.forEach((f, i) => { f.material.opacity = 0.6 + 0.2 * Math.sin(t * 9 + i * 2 + civ.x) + 0.1 * Math.sin(t * 23 + i); f.scale.setScalar(1.4 + 0.15 * Math.sin(t * 13 + i)); });
+      if (!still) for (const civ of out) for (const p of civ.people) { p.fig.rotation.y = p.ry0 + Math.sin(t * 0.5 + p.x) * 0.12; p.fig.rotation.z = Math.sin(t * 0.9 + p.z) * 0.012; }
       for (const civ of out) for (const a of civ.artifacts) {
         const k = a.used > 0 ? Math.max(0, 1 - (t - a.used) / 3.2) : 0; // 1 just after use, falling to 0
         a.mesh.rotation.y = still ? 0.4 : t * 0.35 + (a.fx === 'spin' ? (1 - (1 - k) ** 3) * 18 : 0);
