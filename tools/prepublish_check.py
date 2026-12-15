@@ -32,7 +32,7 @@ def main():
     pages = [f for f in man if f.endswith('.html')]
     for f in pages:
         t = (DIST / f).read_text(errors='ignore')
-        interactive = f.startswith('interactives/')
+        interactive = f.startswith(('interactives/', 'worlds/'))   # framed tools and full-screen worlds: noindex by design, reached from lessons
         if not interactive:
             if re.search(r'name="robots"[^>]*noindex', t) and f not in ('404.html', 'offline.html'):
                 err(f'noindex on a published page: {f}')

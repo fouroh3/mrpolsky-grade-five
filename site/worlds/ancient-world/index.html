@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3557">
+<title>The Crossroads: Walk Through the Ancient World | Grade 5 Social Studies</title>
+<meta name="description" content="Walk through an illustrated ancient river valley and city. Twelve stops, one for each Ancient Civilizations lesson.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
+<link rel="stylesheet" href="./walk.css">
+<script>try{var t=JSON.parse(localStorage.getItem('polsky-theme'));if(t===true)document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="../../assets/analytics.js" data-measurement-id="G-479K2VMMQ0" defer></script>
+</head>
+<body>
+<a class="skip" href="#card">Skip to the stop information</a>
+<div id="app">
+  <canvas id="view" tabindex="0" role="application" aria-label="The Crossroads, a 3D ancient world. W A S D or arrow keys to walk, hold Shift to run, drag to look. Press Enter at a stop to open it. Use the Jump to a stop menu to go anywhere."></canvas>
+  <div id="labels"></div>
+  <div id="pins"></div>
+  <header id="bar">
+    <a class="back" href="../../social/ancient-civilizations/index.html" aria-label="Back to the Ancient Civilizations unit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Unit</span></a>
+    <div class="brand"><strong>The Crossroads</strong><span>Walk through the ancient world</span></div>
+    <label class="jump"><span class="sr">Jump to a stop</span><select id="jump"></select></label>
+    <button id="passport-btn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span class="lbl">Passport</span><b id="count">0/12</b></button>
+    <button id="help-btn" type="button" aria-label="How to move" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></button>
+    <button id="theme-btn" type="button" aria-label="Switch between day and dusk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <button id="full-btn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+  <canvas id="map" width="220" height="440" role="img" aria-label="Map of the walk. Use the Jump to a stop menu to travel."></canvas>
+  <aside id="card" aria-label="Stop information" tabindex="-1" hidden></aside>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <p id="hint" aria-hidden="true"></p>
+  <p id="status" class="sr" role="status" aria-live="polite"></p>
+  <div id="fade" aria-hidden="true"></div>
+  <div id="loading"><div><strong>The Crossroads</strong><span>Building the valley…</span></div></div>
+</div>
+
+<dialog id="passport" aria-labelledby="passport-title">
+  <form method="dialog" class="dlg-head"><h2 id="passport-title">Ancient World Passport</h2><button aria-label="Close">×</button></form>
+  <div id="passport-body"></div>
+  <div class="dlg-foot"><label>Name <input id="pp-name" autocomplete="off" maxlength="40" placeholder="Stays on this device"></label><button id="pp-print" type="button" class="primary">Print or save as PDF</button></div>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <form method="dialog" class="dlg-head"><h2 id="help-title">How to explore</h2><button aria-label="Close">×</button></form>
+  <div class="help-grid">
+    <div><h3>Keyboard and mouse</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk</li><li>Hold <kbd>Shift</kbd> to run</li><li>Drag to look around. <kbd>Q</kbd> and <kbd>E</kbd> also turn.</li><li>Click a glowing thing to use it</li><li><kbd>Enter</kbd> opens the nearest stop. <kbd>N</kbd> goes to the next stop.</li></ul></div>
+    <div><h3>Touch</h3><ul><li>Left thumb on the circle to walk</li><li>Drag anywhere else to look</li><li>Tap a numbered pin to travel there</li><li>Tap stones, stands and statues to use them</li></ul></div>
+  </div>
+  <p class="note">The Crossroads is an illustration made for this site. It mixes ideas from many ancient places into one valley so you can walk between them. It is not one real place. Each stop tells you which real civilizations it comes from.</p>
+</dialog>
+
+<section id="fallback" hidden aria-labelledby="fb-title">
+  <h1 id="fb-title">The Crossroads</h1>
+  <p>This device could not start the 3D world, so here are the twelve stops as a list. Every stop links to its lesson.</p>
+  <ol id="fb-list"></ol>
+</section>
+<noscript><p style="padding:1rem">The Crossroads is a 3D world and needs JavaScript. You can still read every lesson in the <a href="../../social/ancient-civilizations/index.html">Ancient Civilizations unit</a>.</p></noscript>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
