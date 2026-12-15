@@ -210,7 +210,7 @@ async function boot() {
     { const a0 = Math.atan2(P.x - a.x, P.z - a.z); let ang = a0;
       if (!solids) { solids = []; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.material !== ctx.hitMat && o.visible && !CIVS.some(c => c.artifacts.some(x => x.mesh === o || x.extra === o))) solids.push(o); }); }
       vT.set(a.x, a.y + 0.3, a.z); for (let i = 0; i < 12; i++) { const t = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.5; let clear = true; for (const off of [0, -1.2, 1.2]) { vO.set(Math.sin(t) * 2.6 + Math.cos(t) * off, 0.55, Math.cos(t) * 2.6 - Math.sin(t) * off).normalize(); ray.set(vT, vO); ray.far = 3.6; if (ray.intersectObjects(solids, false).length) { clear = false; break; } } if (clear) { ang = t; break; } } state.inspect = { a, ang, h: 0.42, r: 1.9 }; } document.documentElement.classList.add('inspecting');
-    body.append(el('p', '', a.about));
+    body.append(el('p', '', a.about)); if (a.scan) body.append(el('p', 'credit', a.scan.credit));
     const out = el('p', 'read'); out.hidden = true; out.setAttribute('aria-live', 'polite');
     const use = btn('primary use', a.use, () => { a.used = performance.now() / 1000; out.hidden = false; out.textContent = a.result; lastShadow.t = 0; keep.hidden = false; });
     const keep = btn('', '', () => { if (!save.satchel.includes(key)) { save.satchel.push(key); persist(); } sync(); announce(`${a.name} is in your satchel.`); refreshProgress(); });
@@ -283,7 +283,7 @@ async function boot() {
   function setTier(n) {
     quality.tier = n;
     if (n >= 1 && quality.ratio > 1) { quality.ratio = 1; renderer.setPixelRatio(1); resize(); }
-    if (n >= 2 && !quality.lite) { quality.lite = true; scene.environment = null; scene.traverse(o => { if (o.material === MAT.solid || o.material === MAT.metal || o.material === MAT.gloss) o.material = MAT.lite; if (o.material === MAT.glass) o.visible = false; }); quality.noGlass = true; }
+    if (n >= 2 && !quality.lite) { quality.lite = true; scene.environment = null; scene.traverse(o => { if (o.material === MAT.solid || o.material === MAT.metal || o.material === MAT.gloss) o.material = MAT.lite; if (o.material === MAT.glass) o.visible = false; if (o.material && o.material.envMapIntensity && o.parent && o.parent.userData.scan) o.material.envMapIntensity = 0; }); quality.noGlass = true; }
     if (n >= 2 && quality.shadows) { quality.shadows = false; env.sun.castShadow = false; renderer.shadowMap.needsUpdate = true; }
     if (n >= 3) { quality.ratio = 0.7; renderer.setPixelRatio(0.7); resize(); if (env.tufts) env.tufts.visible = false; if (env.clouds) env.clouds.visible = false; }
   }
@@ -328,7 +328,7 @@ async function boot() {
     renderer.render(scene, camera);
     labels.update(w, h); pinLabels.update(w, h);
     const nextStop = STOPS.find(s => !save.visited.includes(s.id)) || null;
-    for (const c of CIVS) { for (const p of c.people) p.label.show = state.person !== p; if (!quality.noGlass) for (const a of c.artifacts) a.glass.visible = !(insLast && insLast.a === a && insK > 0.02); const d = Math.hypot(P.x - c.x, P.z - c.z); c.pin.el.classList.toggle('far', d > 120); c.pin.show = d > 26 && state.civ !== c; }
+    for (const c of CIVS) { for (const p of c.people) p.label.show = state.person !== p; if (!quality.noGlass) for (const a of c.artifacts) a.glass.visible = !a.scan && !(insLast && insLast.a === a && insK > 0.02); const d = Math.hypot(P.x - c.x, P.z - c.z); c.pin.el.classList.toggle('far', d > 120); c.pin.show = d > 26 && state.civ !== c; }
     if (frames % 5 === 0) { const n = card.hidden || card.classList.contains('min') ? nearThing() : null; state.near = n; const txt = n ? (n.talk ? '💬 Talk to ' + lower(n.talk.name) : '🔍 Look at the ' + n.artifact.name.toLowerCase()) : ''; if (actBtn.textContent !== txt) actBtn.textContent = txt; actBtn.hidden = !n; }
     for (const s of STOPS) { const d = Math.hypot(P.x - s.focus[0], P.z - s.focus[1]); s.pin.el.classList.toggle('far', d > 46); s.pin.show = !(state.current === s && d < 30) && (d < 90 || s === nextStop); }
     // arrive at a stop: open its card once

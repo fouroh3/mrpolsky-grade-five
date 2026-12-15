@@ -203,3 +203,6 @@ dialog#media{width:min(1100px,calc(100vw - 16px))}
   dialog#passport .dlg-head button,#pp-print{display:none}
   .stamp{break-inside:avoid;opacity:1}
 }
+
+/* credit line for a real 3D scan */
+#card .credit { font-size: .78rem; line-height: 1.35; color: var(--muted, #5b5345); margin: .1rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--a, #b98a3a); }

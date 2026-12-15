@@ -8,6 +8,7 @@ import { LAND1 } from './civs1.js';
 import { LAND2 } from './civs2.js';
 import { figure } from './figures.js';
 import { model } from './artifacts.js';
+import { scan } from './scans.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const LAND = { ...LAND1, ...LAND2 };
@@ -72,12 +73,12 @@ export function buildCivs(ctx) {
     d.sign(civ.short.toUpperCase(), -16, 4.55, 0, 6.4, 1.05, { bg: civ.accent, fg: '#fff4d6', size: 110, w: 1024, h: 168 });
     d.box(-16, 4.45, 0, 0.14, 0.14, 6.9, C.woodDark);
     // artifacts on pedestals
-    const ped = spots.artifacts || [[-6, -9], [-8.5, 6.5], [-3, 10.5]];
+    const ped = (spots.artifacts || [[-6, -9], [-8.5, 6.5], [-3, 10.5]]).concat([spots.scan || [-11.5, -4.2]]);
     civ.artifacts.forEach((a, i) => {
       const [u, v] = ped[i], x = d.X(u), z = d.Z(v);
       d.cyl(u, 0, v, 0.74, 0.1, '#8d8679', 24); d.cyl(u, 0.1, v, 0.62, 0.1, '#a39c8d', 24); d.cyl(u, 0.2, v, 0.4, 0.74, '#f2ede0', 20, 0.9); d.cyl(u, 0.2, v, 0.43, 0.05, '#b98a3a', 20); d.cyl(u, 0.9, v, 0.4, 0.05, '#b98a3a', 20); d.cyl(u, 0.94, v, 0.56, 0.07, '#f2ede0', 24, 0.72); d.cyl(u, 1.01, v, 0.56, 0.06, civ.accent, 24); d.cyl(u, 1.07, v, 0.5, 0.035, '#b98a3a', 24);
       const glass = new THREE.Mesh(DOME, MAT.glass); glass.position.set(x, d.y + 1.1, z); glass.renderOrder = 3; d.g.add(glass);
-      const m = model(a.model, a.color); m.position.set(x, d.y + 1.12, z); m.scale.setScalar(1.25); d.g.add(m);
+      const m = a.scan ? scan(a.scan) : model(a.model, a.color); m.position.set(x, d.y + 1.12, z); if (a.scan) glass.visible = false; else m.scale.setScalar(1.25); d.g.add(m);
       const gl = glowSprite('#ffe9a8', 1.7); gl.position.set(x, d.y + 1.5, z); gl.material.opacity = 0; d.g.add(gl);
       let extra = null;
       if (a.fx === 'marks') { extra = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: marks, transparent: true, opacity: 0, depthWrite: false })); extra.position.set(x, d.y + 1.95, z); d.g.add(extra); }

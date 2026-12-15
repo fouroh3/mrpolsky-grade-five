@@ -9,7 +9,7 @@ Artifacts and the three guides below are written here. Every fact in them comes 
 
 Run:  python3 tools/make_world_data.py     (then python3 scripts/build.py)
 """
-import hashlib, html, io, json
+import hashlib, html, io, json, os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +67,28 @@ ARTIFACTS = {
 }
 
 # Guides for the three districts with no Meet page. They are imagined and only say what the Civilization file says.
+# Real objects: open-licensed 3D scans from Wikimedia Commons, made small by tools/make_world_scans.py.
+# Each is added to its civilization only when its file is in site/worlds/ancient-world/scans/.
+def S(i, name, about, use, result, sid, h, look, turn, credit, licence, source):
+    return dict(id=i, name=name, model='scan', color='#ece6d8', about=about, use=use, result=result, fx='glow',
+                scan=dict(id=sid, h=h, look=look, turn=turn, credit=credit, licence=licence, source=source))
+SCANS = {
+ 'egypt': S('pharaoh', 'Statue of a pharaoh', 'This is a real statue, scanned in 3D. It shows Thutmose III, a pharaoh of Egypt, carved in dark granite. It was found at the temple of Karnak.',
+            'Walk around it', 'Look at the striped headcloth. It is called a nemes, and it was worn by the pharaoh.', 'thutmose', 1.15, 'granite', 0,
+            'Real object: 3D scan by Omar El Atabany, Wikimedia Commons, CC BY-SA 4.0. Made smaller for this site.', 'CC BY-SA 4.0',
+            'https://commons.wikimedia.org/wiki/File:Statue_of_King_Thutmose_III,_3D_photogrammetry_scan_(STL).stl'),
+ 'rome': S('emperor', 'Portrait of an emperor', 'This is a real Roman portrait, scanned in 3D. It shows Caracalla, who was emperor about 1,800 years ago.',
+           'Look him in the eye', 'Roman sculptors carved real faces, frowns and all. Portraits like this showed people across the empire who ruled them.', 'caracalla', 0.82, 'marble', 0,
+           'Real object: 3D scan by AsPJT, Wikimedia Commons, public domain (CC0). Made smaller for this site.', 'CC0',
+           'https://commons.wikimedia.org/wiki/File:Bust_of_Emperor_Caracalla.stl'),
+ 'greece': S('thinker', 'Portrait of Socrates', 'This is a real marble portrait, scanned in 3D. It shows Socrates, one of the Greek thinkers who asked big questions.',
+             'Ask a big question', 'Socrates taught by asking questions, one after another, until people saw the problem in a new way.', 'socrates', 0.8, 'marble', 0,
+             'Real object: 3D scan by Scan the World (MyMiniFactory), Wikimedia Commons, free to use with credit. Made smaller for this site.', 'Attribution',
+             'https://commons.wikimedia.org/wiki/File:Scan-the-World-msr-socrates-5.stl'),
+}
+for _cid, _s in SCANS.items():
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'worlds', 'ancient-world', 'scans', _s['scan']['id'] + '.bin')): ARTIFACTS[_cid].append(_s)
+
 def G(slug, name, role, intro, qa): return dict(slug=slug, name=name, role=role, tagline=role, when='', place='', intro=intro, imagined=True, guide=True, ask=[dict(q=q, a=a, fact=f) for q, a, f in qa])
 GUIDES = {
  'arabia': G('guide-arabia', 'A caravan guide of Petra', 'Imagined guide', 'This guide is imagined. Everything they say comes from what historians know about Petra and the caliphates.', [

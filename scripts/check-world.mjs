@@ -1,6 +1,6 @@
 // Checks for the walkable world at site/worlds/ancient-world (pure data and terrain, no browser).
 // Run: node scripts/check-world.mjs
-import { readFileSync } from 'node:fs';
+import fs, { readFileSync } from 'node:fs';
 import { STOPS } from '../site/worlds/ancient-world/data.js';
 import { WORLD, START, canWalk, walkHeight, latOf, lonOf, PAD } from '../site/worlds/ancient-world/terrain.js';
 
@@ -36,7 +36,8 @@ for (const c of CIVS) {
   ok(inWorld(ax, az) && canWalk(ax, az, ax, az), `${c.id}: district entrance can be stood on`);
   ok(c.ideas.length >= 3 && c.wow && c.legacy && c.when && c.where, `${c.id}: has ideas, a wow fact and a legacy`);
   ok(c.lessons.length > 0 && c.lessons.every(l => slugs.has(l.slug)), `${c.id}: lessons exist in the unit`);
-  ok(c.artifacts.length === 3 && c.artifacts.every(a => a.about && a.use && a.result), `${c.id}: three artifacts to use`);
+  ok(c.artifacts.length >= 3 && c.artifacts.every(a => a.about && a.use && a.result), `${c.id}: three or more artifacts to use`);
+  for (const a of c.artifacts.filter(a => a.scan)) ok(a.scan.credit && a.scan.licence && fs.existsSync(new URL(`../site/worlds/ancient-world/scans/${a.scan.id}.bin`, import.meta.url)), `${c.id}: scan ${a.scan.id} has its file, credit and licence`);
   ok(c.people.length >= 1, `${c.id}: someone to talk with`);
   for (const p of c.people) { nPeople++; ok(p.ask.length >= 3 && p.ask.every(q => q.q && q.a), `${p.slug}: questions and answers`); if (!p.guide) ok(slugs.has('meet-' + p.slug), `${p.slug}: meet page exists`); else ok(p.imagined, `${p.slug}: guide is marked imagined`); if (p.photo) ok(fs2.existsSync(new URL('../site/worlds/ancient-world/' + p.photo.src, import.meta.url)) && p.photo.credit && p.photo.alt, `${p.slug}: photo file, alt and credit`); }
   nArt += c.artifacts.length;
