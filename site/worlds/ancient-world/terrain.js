@@ -16,7 +16,7 @@ export function noise(x, y) {
 export const fbm = (x, y) => noise(x, y) * 0.55 + noise(x * 2.1 + 9, y * 2.1 + 4) * 0.3 + noise(x * 4.3 + 2, y * 4.3 + 7) * 0.15;
 export function rng(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
 
-export const WORLD = { minX: -96, maxX: 96, minZ: -268, maxZ: 40, walk: { minX: -70, maxX: 70, minZ: -248, maxZ: 30 } };
+export const WORLD = { minX: -200, maxX: 200, minZ: -300, maxZ: 44, walk: { minX: -164, maxX: 164, minZ: -268, maxZ: 31 } };
 export const START = { x: 0, z: 24, yaw: 0 };
 export const riverZ = x => -62 + 7 * Math.sin(x * 0.05) + 3 * Math.sin(x * 0.021 + 1.3);
 export const VOLCANO = { x: -76, z: -106, r: 36, h: 31 };
@@ -25,6 +25,7 @@ export const WALLS = [
   { z: -200, gap: 3.6, minX: -64, maxX: 64, name: 'Far wall' }
 ];
 export const BRIDGE = { x: 1, z0: -71, z1: -53, half: 1.9, y: 1.75 };
+export const BRIDGES = [BRIDGE, { x: 104, z0: riverZ(104) - 9, z1: riverZ(104) + 9, half: 1.9, y: 1.75 }, { x: -118, z0: riverZ(-118) - 9, z1: riverZ(-118) + 9, half: 1.9, y: 1.75 }];
 
 // Each stop stands on a levelled pad. `id` matches a lesson slug's stop in data.js.
 export const PADS = [
@@ -41,11 +42,24 @@ export const PADS = [
   { id: 'wall', x: 0, z: -194, r: 9, h: 3.6 },
   { id: 'library', x: 0, z: -232, r: 12, h: 10.5 }
 ];
+// Twelve civilization districts stand on two outer roads, six on each side of the valley.
+export const EAST_ROAD = 104, WEST_ROAD = -118;
+export const DISTRICTS = [
+  { id: 'greece', x: 132, z: 8, h: 7.6 }, { id: 'egypt', x: 132, z: -34, h: 2.4 }, { id: 'indus', x: 132, z: -102, h: 2.2 },
+  { id: 'persia', x: 132, z: -148, h: 4.3 }, { id: 'kush', x: 132, z: -194, h: 4.3 }, { id: 'mali', x: 132, z: -240, h: 4.3 },
+  { id: 'rome', x: -146, z: 8, h: 7.6 }, { id: 'sumer', x: -146, z: -34, h: 2.4 }, { id: 'china', x: -146, z: -102, h: 2.2 },
+  { id: 'arabia', x: -146, z: -148, h: 4.3 }, { id: 'axum', x: -146, z: -194, h: 4.3 }, { id: 'benin', x: -146, z: -240, h: 4.3 }
+];
+for (const d of DISTRICTS) { d.r = 17; PADS.push(d); }
 export const PAD = Object.fromEntries(PADS.map(p => [p.id, p]));
 export const DIG_PIT = { x: -34, z: -26, half: 4.4, depth: 2.4 };
 
 export const ROAD = [[0, 30], [0, 6], [-5, -14], [-3, -34], [1, -50], [1, -74], [-4, -90], [2, -106], [0, -122], [0, -142], [0, -170], [0, -200], [0, -218], [0, -232]];
 export const SPURS = [
+  [[EAST_ROAD, 18], [EAST_ROAD, -252]], [[WEST_ROAD, 18], [WEST_ROAD, -252]],
+  [[0, 18], [EAST_ROAD, 18]], [[0, 18], [WEST_ROAD, 18]], [[0, -216], [EAST_ROAD, -216]], [[0, -216], [WEST_ROAD, -216]],
+  [[2, -78], [60, -80], [EAST_ROAD, -80]], [[-3, -40], [-60, -42], [WEST_ROAD, -42]],
+  ...[8, -34, -102, -148, -194, -240].flatMap(z => [[[EAST_ROAD, z], [132, z]], [[WEST_ROAD, z], [-146, z]]]),
   [[-5, -14], [-20, -20], [-34, -24]], [[-1, -36], [14, -38], [30, -38]], [[-3, -86], [-18, -86], [-30, -86]],
   [[1, -102], [12, -100], [22, -100]], [[2, -124], [22, -126], [38, -126]], [[0, -160], [-16, -160], [-32, -162]], [[0, -166], [16, -168], [32, -168]]
 ];
@@ -69,8 +83,8 @@ export function rawHeight(x, z) {
   h += 1.7 * smooth(-110, -128, z);
   const ax = Math.abs(x);
   h += (fbm(x * 0.045 + 3, z * 0.045 + 11) - 0.5) * (0.5 + 3.2 * smooth(22, 64, ax)) * smooth(3, 16, d);
-  h += (16 + 9 * fbm(x * 0.03, z * 0.03 + 40)) * smooth(60, 96, ax);
-  h += 15 * smooth(-246, -268, z) + 12 * smooth(30, 40, z);
+  h += (16 + 9 * fbm(x * 0.03, z * 0.03 + 40)) * smooth(166, 200, ax);
+  h += 15 * smooth(-272, -300, z) + 12 * smooth(32, 44, z);
   // library hill
   h += 7.2 * Math.exp(-(((x) / 26) ** 2 + ((z + 232) / 20) ** 2));
   // dig mound
@@ -98,12 +112,12 @@ export function heightAt(x, z) {
   return h;
 }
 export function bridgeDeck(x, z) {
-  if (Math.abs(x - BRIDGE.x) > BRIDGE.half) return -Infinity;
-  return BRIDGE.y * smooth(BRIDGE.z0 - 4, BRIDGE.z0, z) * smooth(BRIDGE.z1 + 4, BRIDGE.z1, z) - 0.001;
+  for (const B of BRIDGES) if (Math.abs(x - B.x) <= B.half && z > B.z0 - 4 && z < B.z1 + 4) return B.y * smooth(B.z0 - 4, B.z0, z) * smooth(B.z1 + 4, B.z1, z) - 0.001;
+  return -Infinity;
 }
 export function walkHeight(x, z) {
   const t = heightAt(x, z), b = bridgeDeck(x, z);
-  if (b > t && z > BRIDGE.z0 - 4 && z < BRIDGE.z1 + 4) return Math.max(t, b);
+  if (b > t) return b;
   return t;
 }
 // Solid things the walker cannot pass through. Stops add to this list as they build.
@@ -111,7 +125,8 @@ export const colliders = [];
 export function canWalk(x, z) {
   const w = WORLD.walk;
   if (x < w.minX || x > w.maxX || z < w.minZ || z > w.maxZ) return false;
-  for (const wall of WALLS) if (Math.abs(z - wall.z) < 1.5 && Math.abs(x) > wall.gap) return false;
+  for (const wall of WALLS) if (Math.abs(z - wall.z) < 1.5 && Math.abs(x) > wall.gap && Math.abs(x) < 66) return false;
+  if (Math.abs(Math.abs(x) - 64) < 1.5 && z < WALLS[0].z + 1.5 && z > WALLS[1].z - 1.5) return false;
   if (Math.hypot(x - VOLCANO.x, z - VOLCANO.z) < VOLCANO.r * 0.72) return false;
   const dx = Math.abs(x - DIG_PIT.x), dz = Math.abs(z - DIG_PIT.z);
   if (dx < DIG_PIT.half + 0.5 && dz < DIG_PIT.half + 0.5) return false;

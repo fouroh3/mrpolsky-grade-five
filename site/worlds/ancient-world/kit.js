@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { rng, lerp } from './terrain.js';
 export { THREE };
 
-const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _n = new THREE.Vector3(), _nm = new THREE.Matrix3();
 const GEO = {};
 const geo = (key, make) => { if (!GEO[key]) { const g = make(); GEO[key] = g.index ? g.toNonIndexed() : g; } return GEO[key]; };
 const up = g => { g.translate(0, 0.5, 0); return g; };
@@ -16,19 +16,20 @@ export const C = {
 };
 
 export const MAT = {
-  solid: new THREE.MeshLambertMaterial({ vertexColors: true }),
+  solid: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 }),
+  lite: new THREE.MeshLambertMaterial({ vertexColors: true }),
   glow: c => new THREE.MeshBasicMaterial({ color: c }),
   gold: new THREE.MeshStandardMaterial({ color: '#f0bb45', metalness: 0.3, roughness: 0.38, emissive: '#6a4206', emissiveIntensity: 0.55 }),
 };
 
 // A Batch merges many simple coloured shapes into one mesh (one draw call).
 export class Batch {
-  constructor(seed = 7) { this.pos = []; this.col = []; this.rand = rng(seed); }
+  constructor(seed = 7) { this.pos = []; this.col = []; this.nor = []; this.rand = rng(seed); }
   add(g, x, y, z, sx, sy, sz, color, rx = 0, ry = 0, rz = 0, vary = 0.06) {
     _m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz));
-    const a = g.attributes.position.array; _c.set(color);
+    const a = g.attributes.position.array, nn = g.attributes.normal.array; _nm.getNormalMatrix(_m); _c.set(color);
     const k = 1 + (this.rand() - 0.5) * 2 * vary, r = _c.r * k, gg = _c.g * k, b = _c.b * k;
-    for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); this.pos.push(_p.x, _p.y, _p.z); this.col.push(r, gg, b); }
+    for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); this.pos.push(_p.x, _p.y, _p.z); this.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); this.nor.push(_n.x, _n.y, _n.z); }
     return this;
   }
   // y is always the BASE of the shape (except ball, which is centred)
@@ -47,9 +48,9 @@ export class Batch {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
-    g.computeVertexNormals(); g.computeBoundingSphere();
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3)); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, material); m.castShadow = shadow; m.receiveShadow = true;
-    this.pos = []; this.col = [];
+    this.pos = []; this.col = []; this.nor = [];
     return m;
   }
 }

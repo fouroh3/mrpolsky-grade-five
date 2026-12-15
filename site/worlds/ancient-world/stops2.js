@@ -1,7 +1,7 @@
-// Set pieces for stops 7 to 12, plus the twelve "Meet the people" statues.
+// Set pieces for stops 7 to 12.
 import { THREE, Batch, C, MAT, palm, cypress, house, pot, sack, stall, column, sign, signTexture } from './kit.js';
 import { PAD, heightAt as H, WALLS, colliders, rng, lerp, clamp, smooth } from './terrain.js';
-import { CLASSES, PEOPLE, empireAt } from './data.js';
+import { CLASSES, empireAt } from './data.js';
 import { glowSprite, hitBox, ease } from './stops1.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -262,19 +262,4 @@ export function library(ctx, stop) {
     apply(v) { sel = ideas.indexOf(v.idea); stands.forEach((s, i) => s.label.show = i === sel); },
     update(t, dt) { stands.forEach((s, i) => { s.e = ease(ctx, s.e, i === sel ? 1 : 0, dt, 5); s.it.position.y = s.y + s.e * 0.28; if (!ctx.reduced()) s.it.rotation.y = i === sel ? t * 0.7 : s.it.rotation.y * 0.94; s.glow.material.opacity = s.e * 0.85; s.it.scale.setScalar(1 + s.e * 0.35); }); }
   };
-}
-
-// The twelve people to meet, as small statues along the road ---------------------------------------
-export function statues(ctx) {
-  const g = new THREE.Group(); ctx.scene.add(g); const b = new Batch(141);
-  const robe = [C.lapis, C.terra, C.gold, C.turq, C.red, '#d98a2b', C.white, C.terra, C.purple, C.lapis, C.gold, '#d9a441'];
-  PEOPLE.forEach((p, i) => {
-    const y = H(p.x, p.z) - 0.1, ry = p.x < 0 ? Math.PI / 2 - 0.5 : -Math.PI / 2 + 0.5;
-    b.box(p.x, y, p.z, 1.15, 0.25, 1.15, C.limeDark, ry); b.box(p.x, y + 0.25, p.z, 0.9, 0.95, 0.9, C.lime, ry); b.box(p.x, y + 1.2, p.z, 1.05, 0.12, 1.05, C.limeDark, ry);
-    b.cyl(p.x, y + 1.32, p.z, 0.34, 1.0, robe[i], 8, 0.6); b.ball(p.x, y + 2.52, p.z, 0.26, '#d8c3a0'); b.cyl(p.x, y + 2.7, p.z, 0.2, 0.2, i % 3 === 0 ? C.gold : robe[(i + 3) % 12], 8, 1.2);
-    const plate = sign(p.name.replace('The Bead-maker of ', 'Bead-maker of\n'), 0.84, 0.42, { bg: '#2c5aa0', fg: '#fff4d6', size: 60, w: 512, h: 256 }); plate.position.set(p.x + Math.sin(ry) * 0.46, y + 0.74, p.z + Math.cos(ry) * 0.46); plate.rotation.y = ry; g.add(plate);
-    hitBox(ctx, g, p.x, y, p.z, 1.5, 3.1, 1.5, { person: p }); colliders.push({ x: p.x, z: p.z, r: 0.85 });
-    p.label = ctx.labels.add(V(p.x, y + 3.25, p.z), 'Meet ' + p.name, 'chip meet', { max: 17, button: true }); p.y = y;
-  });
-  g.add(b.mesh());
 }

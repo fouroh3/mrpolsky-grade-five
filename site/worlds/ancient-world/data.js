@@ -201,18 +201,3 @@ export const STOPS = [
   }
 ];
 STOPS.forEach((s, i) => { s.n = i + 1; });
-
-export const PEOPLE = [
-  ['enheduanna', 'Enheduanna', 'High priestess and poet', 'The first author we know by name', [-5, -8]],
-  ['hammurabi', 'Hammurabi', 'King of Babylon', 'The Babylonian king of the famous laws', [5, -26]],
-  ['hatshepsut', 'Hatshepsut', 'Pharaoh of Egypt', 'The woman who ruled Egypt as pharaoh', [-4, -44]],
-  ['bead-maker', 'The Bead-maker of Mohenjo-daro', 'Bead-maker (an imagined person)', 'A bead-maker in a busy, planned Indus city', [6, -80]],
-  ['qin-shi-huang', 'Qin Shi Huang', 'First Emperor of China', 'He joined warring lands into one empire', [-7, -98]],
-  ['ashoka', 'Ashoka', 'Emperor of the Mauryan Empire', 'An emperor who chose peace after war', [6, -112]],
-  ['pericles', 'Pericles', 'Leader of Athens', 'The leader who helped Athens shine', [-5, -136]],
-  ['terentius-neo', 'Terentius Neo', 'Baker of Pompeii', 'The Pompeii baker whose portrait survived the volcano', [5, -150]],
-  ['claudia-severa', 'Claudia Severa', "Roman officer's wife", 'Her birthday invitation survives after 1,900 years', [-5, -176]],
-  ['cyrus', 'Cyrus the Great', 'Founder of the Persian Empire', 'He built the largest empire the world had seen', [5, -188]],
-  ['amanirenas', 'Amanirenas', 'Queen (Kandake) of Kush', 'The queen who stood up to Rome', [-5, -208]],
-  ['mansa-musa', 'Mansa Musa', 'Mansa (king) of Mali', 'The king who gave away so much gold', [5, -216]]
-].map(p => ({ slug: p[0], name: p[1], role: p[2], tagline: p[3], x: p[4][0], z: p[4][1] }));

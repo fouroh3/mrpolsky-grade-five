@@ -1,12 +1,12 @@
 // The landscape of the Crossroads: terrain, river, sky, light, and all the scenery that never changes.
 import { THREE, Batch, C, palm, tree, cypress, rock, house, softTexture } from './kit.js';
-import { WORLD, heightAt, riverZ, roadDist, PADS, VOLCANO, WALLS, BRIDGE, DIG_PIT, PAD, colliders, fbm, noise, rng, smooth, lerp, clamp, DEG } from './terrain.js';
+import { WORLD, heightAt, riverZ, roadDist, PADS, VOLCANO, WALLS, BRIDGES, DIG_PIT, PAD, colliders, fbm, noise, rng, smooth, lerp, clamp, DEG } from './terrain.js';
 
 const col = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => a.clone().lerp(b, clamp(t, 0, 1));
 
 export function buildTerrain(scene, env) {
-  const step = 1.6, nx = Math.round((WORLD.maxX - WORLD.minX) / step), nz = Math.round((WORLD.maxZ - WORLD.minZ) / step);
+  const step = 2, nx = Math.round((WORLD.maxX - WORLD.minX) / step), nz = Math.round((WORLD.maxZ - WORLD.minZ) / step);
   const g = new THREE.PlaneGeometry(WORLD.maxX - WORLD.minX, WORLD.maxZ - WORLD.minZ, nx, nz); g.rotateX(-Math.PI / 2);
   g.translate((WORLD.maxX + WORLD.minX) / 2, 0, (WORLD.maxZ + WORLD.minZ) / 2);
   const p = g.attributes.position, colors = new Float32Array(p.count * 3);
@@ -79,8 +79,13 @@ export function buildSky(scene, env) {
   return sky;
 }
 
+// A soft sky to light and reflect in the shaded materials.
+export function buildEnvMap(renderer, scene) {
+  const sc = new THREE.Scene(), m = new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec3 vD;void main(){float h=vD.y;vec3 c=h>0.?mix(vec3(1.,.93,.78),vec3(.42,.62,.95),pow(h,.5)):mix(vec3(.82,.7,.5),vec3(.5,.4,.28),-h);float s=max(dot(normalize(vD),normalize(vec3(.6,.75,.45))),0.);c+=vec3(1.,.9,.7)*pow(s,24.)*2.;gl_FragColor=vec4(c,1.);}' });
+  sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), m)); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0.04).texture; pm.dispose();
+}
 export function buildLights(scene, env, quality) {
-  const hemi = new THREE.HemisphereLight('#cfe2ff', '#b89a6a', 1.05); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight('#cfe2ff', '#b89a6a', 0.8); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#ffe3b4', 2.3); sun.castShadow = quality.shadows;
   const size = quality.shadowSize; sun.shadow.mapSize.set(size, size);
   Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 260 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
@@ -99,7 +104,8 @@ export function buildWater(scene, env) {
 export function buildScenery(scene, env) {
   const b = new Batch(11), r = rng(77), H = heightAt;
   // bridge
-  const B = BRIDGE, zc = (B.z0 + B.z1) / 2, len = B.z1 - B.z0;
+  for (const B of BRIDGES) {
+  const zc = (B.z0 + B.z1) / 2, len = B.z1 - B.z0;
   b.box(B.x, B.y - 0.22, zc, B.half * 2, 0.22, len, C.wood);
   for (let z = B.z0 + 0.4; z < B.z1; z += 0.9) b.box(B.x, B.y - 0.02, z, B.half * 2 + 0.1, 0.06, 0.7, z % 1.8 < 0.9 ? '#a8794a' : '#96693c');
   for (const s of [-1, 1]) {
@@ -107,17 +113,18 @@ export function buildScenery(scene, env) {
     b.box(B.x + s * B.half, B.y + 0.75, zc, 0.1, 0.1, len, C.woodDark); b.box(B.x + s * B.half, B.y + 0.4, zc, 0.07, 0.07, len, C.wood);
   }
   for (const [za, zb] of [[B.z0 - 4, B.z0], [B.z1 + 4, B.z1]]) { const ya = H(B.x, za) - 0.15, L = Math.hypot(4, B.y - ya); b.box(B.x, (ya + B.y) / 2 - 0.3, (za + zb) / 2, B.half * 2, 0.24, L + 0.2, '#b48a56', 0, (za < zb ? -1 : 1) * Math.asin((B.y - ya) / L)); }
+  }
   // palms and reeds along the river, trees on the hills
-  for (let x = -66; x <= 68; x += 5.5) for (const s of [-1, 1]) {
+  for (let x = -160; x <= 160; x += 5.5) for (const s of [-1, 1]) {
     const px = x + (r() - 0.5) * 3, pz = riverZ(px) + s * (7.2 + r() * 5.5);
-    if (Math.abs(px - B.x) < 5 || roadDist(px, pz) < 3 || PADS.some(q => Math.hypot(px - q.x, pz - q.z) < q.r + 1)) continue;
+    if (BRIDGES.some(B => Math.abs(px - B.x) < 5) || roadDist(px, pz) < 3 || PADS.some(q => Math.hypot(px - q.x, pz - q.z) < q.r + 1)) continue;
     if (px > 6 && px < 44) { if (r() < 0.7) continue; }
     palm(b, px, H(px, pz) - 0.1, pz, 5 + r() * 3.2, 0.1 + r() * 0.2, Math.floor(r() * 1e4));
     if (r() < 0.6) for (let k = 0; k < 5; k++) { const rx = px + (r() - 0.5) * 3, rz = riverZ(rx) + s * (4.6 + r() * 1.2); b.cone(rx, H(rx, rz) - 0.1, rz, 0.09, 1.1 + r() * 0.7, C.reed, 4); }
   }
   let placed = 0;
-  for (let i = 0; i < 900 && placed < 150; i++) {
-    const x = (r() - 0.5) * 176, z = WORLD.minZ + 12 + r() * (WORLD.maxZ - WORLD.minZ - 20), h = H(x, z), d = Math.abs(z - riverZ(x));
+  for (let i = 0; i < 2400 && placed < 330; i++) {
+    const x = (r() - 0.5) * (WORLD.maxX - WORLD.minX - 16), z = WORLD.minZ + 12 + r() * (WORLD.maxZ - WORLD.minZ - 20), h = H(x, z), d = Math.abs(z - riverZ(x));
     if (d < 20 || roadDist(x, z) < 4 || h > 21 || PADS.some(q => Math.hypot(x - q.x, z - q.z) < q.r + 3)) continue;
     if (Math.hypot(x - VOLCANO.x, z - VOLCANO.z) < VOLCANO.r * 0.8) continue;
     if (z < WALLS[0].z + 2 && z > WALLS[1].z - 2 && Math.abs(x) < 66) continue;
@@ -126,7 +133,7 @@ export function buildScenery(scene, env) {
   }
   for (let i = 0; i < 40; i++) { const a = r() * 6.28, d = VOLCANO.r * (0.35 + r() * 0.6), x = VOLCANO.x + Math.cos(a) * d, z = VOLCANO.z + Math.sin(a) * d; rock(b, x, H(x, z), z, 0.6 + r() * 1.6, '#4b423c'); }
   // pyramids on the eastern skyline (far scenery, labelled as a composite on the page)
-  for (const [x, z, s] of [[88, -38, 15], [93, -66, 11], [90, -14, 8]]) b.add(new THREE.ConeGeometry(1, 1, 4).toNonIndexed().translate(0, 0.5, 0), x, H(x, z) - 1, z, s, s * 1.25, s, '#e2cf9f', 0, Math.PI / 4, 0, 0.02);
+  for (const [x, z, s] of [[188, -62, 15], [192, -92, 11], [186, -22, 8]]) b.add(new THREE.ConeGeometry(1, 1, 4).toNonIndexed().translate(0, 0.5, 0), x, H(x, z) - 1, z, s, s * 1.25, s, '#e2cf9f', 0, Math.PI / 4, 0, 0.02);
   // city walls (the far wall's middle is built by the Rise and Fall stop)
   const wallRun = (x0, x1, z, skip) => {
     for (let x = x0; x < x1 - 0.01; x += 4) { const xa = x, xb = Math.min(x + 4, x1), xm = (xa + xb) / 2; if (skip && skip(xm)) continue; const y = Math.min(H(xa, z), H(xb, z)) - 0.6; b.box(xm, y, z, xb - xa + 0.05, 6.6, 2.4, C.mudLight); b.box(xm, y + 6.6, z, xb - xa + 0.05, 0.25, 2.8, C.mudDark); for (let k = 0; k < 2; k++) b.box(xa + 1 + k * 2, y + 6.85, z + 1.05, 1.1, 0.75, 0.5, C.mudLight); }
@@ -165,7 +172,7 @@ export function buildScenery(scene, env) {
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), p4 = new THREE.Vector3(), s4 = new THREE.Vector3(), c4 = new THREE.Color(); let n = 0;
   const gcols = ['#7f9a44', '#8ea64a', '#a3a04e', '#6f8f3e', '#b5a758'];
   for (let i = 0; i < 40000 && n < 9000; i++) {
-    const x = (r() - 0.5) * 150, z = WORLD.walk.minZ - 6 + r() * (WORLD.walk.maxZ - WORLD.walk.minZ + 12), h = H(x, z), d = Math.abs(z - riverZ(x));
+    const x = (r() - 0.5) * (WORLD.walk.maxX - WORLD.walk.minX + 10), z = WORLD.walk.minZ - 6 + r() * (WORLD.walk.maxZ - WORLD.walk.minZ + 12), h = H(x, z), d = Math.abs(z - riverZ(x));
     if (h < 1.25 || h > 16 || roadDist(x, z) < 2.3 || PADS.some(q => Math.hypot(x - q.x, z - q.z) < q.r - 1)) continue;
     if (z < WALLS[0].z && z > WALLS[1].z && Math.abs(x) < 64) continue;
     if (Math.hypot(x - VOLCANO.x, z - VOLCANO.z) < VOLCANO.r * 0.9) continue;
@@ -174,7 +181,7 @@ export function buildScenery(scene, env) {
   }
   tufts.count = n; tufts.receiveShadow = true; scene.add(tufts); env.tufts = tufts;
   const pebG = new THREE.IcosahedronGeometry(0.22, 0), pebs = new THREE.InstancedMesh(pebG, new THREE.MeshLambertMaterial({ flatShading: true }), 1400); n = 0;
-  for (let i = 0; i < 9000 && n < 1400; i++) { const x = (r() - 0.5) * 150, z = WORLD.walk.minZ - 6 + r() * (WORLD.walk.maxZ - WORLD.walk.minZ + 12), h = H(x, z); if (h < -1 || h > 20) continue; const rd = roadDist(x, z); if (rd > 4.5 && r() > 0.12) continue; if (rd < 1.4) continue; const sc = 0.5 + r() * 1.3; p4.set(x, h + 0.02, z); q4.setFromEuler(e4.set(r() * 3, r() * 3, 0)); s4.set(sc, sc * 0.6, sc); m4.compose(p4, q4, s4); pebs.setMatrixAt(n, m4); pebs.setColorAt(n, c4.set(['#b3a68d', '#9b907c', '#c9bb9c'][Math.floor(r() * 3)])); n++; }
+  for (let i = 0; i < 9000 && n < 1400; i++) { const x = (r() - 0.5) * (WORLD.walk.maxX - WORLD.walk.minX + 10), z = WORLD.walk.minZ - 6 + r() * (WORLD.walk.maxZ - WORLD.walk.minZ + 12), h = H(x, z); if (h < -1 || h > 20) continue; const rd = roadDist(x, z); if (rd > 4.5 && r() > 0.12) continue; if (rd < 1.4) continue; const sc = 0.5 + r() * 1.3; p4.set(x, h + 0.02, z); q4.setFromEuler(e4.set(r() * 3, r() * 3, 0)); s4.set(sc, sc * 0.6, sc); m4.compose(p4, q4, s4); pebs.setMatrixAt(n, m4); pebs.setColorAt(n, c4.set(['#b3a68d', '#9b907c', '#c9bb9c'][Math.floor(r() * 3)])); n++; }
   pebs.count = n; pebs.receiveShadow = true; scene.add(pebs);
   return mesh;
 }
@@ -186,7 +193,7 @@ export function applyMood(scene, env, night, haze = 0) {
   sky.sunCol.value.set('#fff1c9').lerp(col('#ffb070'), night); sky.haze.value = haze;
   const fogC = col('#ecdcb6').lerp(col('#7a5a66'), night).lerp(col('#6b635e'), haze * 0.8);
   scene.fog.color.copy(fogC); scene.fog.near = T(70, 46, haze); scene.fog.far = T(330, 190, haze);
-  env.hemi.intensity = T(1.05, 0.6, night) * T(1, 0.72, haze); env.hemi.color.set('#cfe2ff').lerp(col('#6f78c0'), night); env.hemi.groundColor.set('#c2a878').lerp(col('#5a3f3a'), night);
+  env.hemi.intensity = T(0.8, 0.5, night) * T(1, 0.72, haze); env.hemi.color.set('#cfe2ff').lerp(col('#6f78c0'), night); env.hemi.groundColor.set('#c2a878').lerp(col('#5a3f3a'), night);
   env.sun.intensity = T(2.3, 1.35, night) * T(1, 0.45, haze); env.sun.color.set('#ffe3b4').lerp(col('#ff9a5a'), night);
   env.sunOffset.set(T(70, 96, night), T(92, 30, night), T(58, 30, night));
   sky.sunDir.value.copy(env.sunOffset).normalize();
