@@ -413,9 +413,10 @@ def photos(l):
         by = (e(credit) + ' · ') if credit else ''
         ratio = p['w'] / p['h']
         box = f' style="aspect-ratio:{ratio:.3f}"' if ratio > 1.6 else ''
-        figs += (f'<figure class="real-photo"><a class="real-photo-img"{box} href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
+        figs += (f'<figure class="real-photo"><div class="real-photo-media"><a class="real-photo-img"{box} href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
                  f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}" style="object-position:{e(p.get("pos", "50% 50%"))}"></a>'
+                 f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></div>'
                  f'<figcaption><span class="real-photo-cap">{e(p["caption"])}</span>'
                  + (f'<span class="real-photo-notice"><b>Notice:</b> {e(p["notice"])}</span>' if p.get('notice') else '')
-                 + f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+                 + '</figcaption></figure>')
     return f'<div class="real-photos" id="see-the-real-thing"><h3>See the real thing</h3><div class="photo-row" data-n="{len(items)}">{figs}</div></div>'
