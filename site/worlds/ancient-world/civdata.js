@@ -665,6 +665,28 @@ export const CIVS = [
     "use": "Look closely",
     "result": "Every face is different. The army stood hidden underground for more than 2,000 years.",
     "fx": "glow"
+   },
+   {
+    "id": "fangyi",
+    "name": "Bronze wine vessel (fangyi)",
+    "model": "scan",
+    "color": "#ece6d8",
+    "about": "This is a real bronze vessel from ancient China, scanned in 3D. It is about 3,100 years old and 35 cm tall. It held wine for ceremonies. Its sides show animal masks called taotie, snakes and birds.",
+    "use": "Read the inscription",
+    "result": "Inside the vessel and inside its lid, 187 characters are cast into the bronze. They tell about three days of meetings and ceremonies held by the early Zhou rulers. It is one of the longest writings of its time.",
+    "fx": "glow",
+    "scan": {
+     "id": "fangyi",
+     "parts": [
+      "fangyi-body",
+      "fangyi-lid"
+     ],
+     "size": 0.74,
+     "turn": 0.4,
+     "credit": "Real object: fangyi, China, about 1100 BCE (Western Zhou). Freer Gallery of Art, National Museum of Asian Art, Smithsonian. 3D scan from Smithsonian Open Access, public domain (CC0). Smaller copy for this site.",
+     "licence": "CC0",
+     "source": "https://asia.si.edu/object/F1930.54a-b/"
+    }
    }
   ]
  },
@@ -798,6 +820,27 @@ export const CIVS = [
     "use": "Spin and throw",
     "result": "It sails away. The Games still bring people together today.",
     "fx": "spin"
+   },
+   {
+    "id": "kylix",
+    "name": "Greek drinking cup (kylix)",
+    "model": "scan",
+    "color": "#ece6d8",
+    "about": "This is a real cup from ancient Greece, scanned in 3D. It is about 2,800 years old. It is made of painted clay and is 22 cm wide.",
+    "use": "Hold it by the handles",
+    "result": "A kylix has a wide, shallow bowl and two handles. Greeks usually drank wine mixed with water, and a cup like this was passed around at dinner parties.",
+    "fx": "glow",
+    "scan": {
+     "id": "kylix",
+     "parts": [
+      "kylix"
+     ],
+     "size": 0.62,
+     "turn": 0.6,
+     "credit": "Real object: kylix, Greece, about 800 BCE, gift of Ruth Vollmer. Cooper Hewitt, Smithsonian Design Museum. 3D scan from Smithsonian Open Access, public domain (CC0). Smaller copy for this site.",
+     "licence": "CC0",
+     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/147728"
+    }
    }
   ]
  },

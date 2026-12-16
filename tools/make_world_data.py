@@ -67,27 +67,22 @@ ARTIFACTS = {
 }
 
 # Guides for the three districts with no Meet page. They are imagined and only say what the Civilization file says.
-# Real objects: open-licensed 3D scans from Wikimedia Commons, made small by tools/make_world_scans.py.
-# Each is added to its civilization only when its file is in site/worlds/ancient-world/scans/.
-def S(i, name, about, use, result, sid, h, look, turn, credit, licence, source):
+# Real objects: open-licensed 3D scans from the Smithsonian (Open Access, CC0). The files are in site/worlds/ancient-world/scans/
+# (<part>.thumb.glb, 20,000 triangles, and <part>.glb, 150,000 triangles). Facts come from the museum records, checked Dec 16 2026.
+def S(i, name, about, use, result, parts, size, turn, credit, source):
     return dict(id=i, name=name, model='scan', color='#ece6d8', about=about, use=use, result=result, fx='glow',
-                scan=dict(id=sid, h=h, look=look, turn=turn, credit=credit, licence=licence, source=source))
+                scan=dict(id=i, parts=parts, size=size, turn=turn, credit=credit, licence='CC0', source=source))
 SCANS = {
- 'egypt': S('pharaoh', 'Statue of a pharaoh', 'This is a real statue, scanned in 3D. It shows Thutmose III, a pharaoh of Egypt, carved in dark granite. It was found at the temple of Karnak.',
-            'Walk around it', 'Look at the striped headcloth. It is called a nemes, and it was worn by the pharaoh.', 'thutmose', 1.15, 'granite', 0,
-            'Real object: 3D scan by Omar El Atabany, Wikimedia Commons, CC BY-SA 4.0. Made smaller for this site.', 'CC BY-SA 4.0',
-            'https://commons.wikimedia.org/wiki/File:Statue_of_King_Thutmose_III,_3D_photogrammetry_scan_(STL).stl'),
- 'rome': S('emperor', 'Portrait of an emperor', 'This is a real Roman portrait, scanned in 3D. It shows Caracalla, who was emperor about 1,800 years ago.',
-           'Look him in the eye', 'Roman sculptors carved real faces, frowns and all. Portraits like this showed people across the empire who ruled them.', 'caracalla', 0.82, 'marble', 0,
-           'Real object: 3D scan by AsPJT, Wikimedia Commons, public domain (CC0). Made smaller for this site.', 'CC0',
-           'https://commons.wikimedia.org/wiki/File:Bust_of_Emperor_Caracalla.stl'),
- 'greece': S('thinker', 'Portrait of Socrates', 'This is a real marble portrait, scanned in 3D. It shows Socrates, one of the Greek thinkers who asked big questions.',
-             'Ask a big question', 'Socrates taught by asking questions, one after another, until people saw the problem in a new way.', 'socrates', 0.8, 'marble', 0,
-             'Real object: 3D scan by Scan the World (MyMiniFactory), Wikimedia Commons, free to use with credit. Made smaller for this site.', 'Attribution',
-             'https://commons.wikimedia.org/wiki/File:Scan-the-World-msr-socrates-5.stl'),
+ 'greece': S('kylix', 'Greek drinking cup (kylix)', 'This is a real cup from ancient Greece, scanned in 3D. It is about 2,800 years old. It is made of painted clay and is 22 cm wide.',
+             'Hold it by the handles', 'A kylix has a wide, shallow bowl and two handles. Greeks usually drank wine mixed with water, and a cup like this was passed around at dinner parties.', ['kylix'], 0.62, 0.6,
+             'Real object: kylix, Greece, about 800 BCE, gift of Ruth Vollmer. Cooper Hewitt, Smithsonian Design Museum. 3D scan from Smithsonian Open Access, public domain (CC0). Smaller copy for this site.',
+             'https://collection.cooperhewitt.org/view/objects/asitem/id/147728'),
+ 'china': S('fangyi', 'Bronze wine vessel (fangyi)', 'This is a real bronze vessel from ancient China, scanned in 3D. It is about 3,100 years old and 35 cm tall. It held wine for ceremonies. Its sides show animal masks called taotie, snakes and birds.',
+            'Read the inscription', 'Inside the vessel and inside its lid, 187 characters are cast into the bronze. They tell about three days of meetings and ceremonies held by the early Zhou rulers. It is one of the longest writings of its time.', ['fangyi-body', 'fangyi-lid'], 0.74, 0.4,
+            'Real object: fangyi, China, about 1100 BCE (Western Zhou). Freer Gallery of Art, National Museum of Asian Art, Smithsonian. 3D scan from Smithsonian Open Access, public domain (CC0). Smaller copy for this site.',
+            'https://asia.si.edu/object/F1930.54a-b/'),
 }
-for _cid, _s in SCANS.items():
-    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'worlds', 'ancient-world', 'scans', _s['scan']['id'] + '.bin')): ARTIFACTS[_cid].append(_s)
+for _cid, _s in SCANS.items(): ARTIFACTS[_cid].append(_s)
 
 def G(slug, name, role, intro, qa): return dict(slug=slug, name=name, role=role, tagline=role, when='', place='', intro=intro, imagined=True, guide=True, ask=[dict(q=q, a=a, fact=f) for q, a, f in qa])
 GUIDES = {

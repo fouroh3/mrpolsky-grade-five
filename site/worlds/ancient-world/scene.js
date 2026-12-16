@@ -1,10 +1,11 @@
 // The landscape of the Crossroads: terrain, river, sky, light, and all the scenery that never changes.
-import { THREE, Batch, C, palm, tree, cypress, rock, house, softTexture } from './kit.js';
+import { THREE, Batch, C, palm, tree, cypress, rock, house, softTexture, TERRAIN_TEX, PHOTO } from './kit.js';
 import { WORLD, heightAt, riverZ, roadDist, PADS, VOLCANO, WALLS, BRIDGES, DIG_PIT, PAD, colliders, fbm, noise, rng, smooth, lerp, clamp, DEG } from './terrain.js';
 
 const col = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => a.clone().lerp(b, clamp(t, 0, 1));
 
+export { PHOTO };
 export function buildTerrain(scene, env) {
   const step = 2, nx = Math.round((WORLD.maxX - WORLD.minX) / step), nz = Math.round((WORLD.maxZ - WORLD.minZ) / step);
   const g = new THREE.PlaneGeometry(WORLD.maxX - WORLD.minX, WORLD.maxZ - WORLD.minZ, nx, nz); g.rotateX(-Math.PI / 2);
@@ -34,15 +35,16 @@ export function buildTerrain(scene, env) {
   }
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3)); g.computeVertexNormals();
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const U = env.uniforms = { uDry: { value: 0 }, uAsh: { value: 0 }, uAshC: { value: new THREE.Vector2(PAD.nature.x, PAD.nature.z) }, uGrid: { value: 0 }, uGridA: { value: 0 }, uOrigin: { value: new THREE.Vector2(PAD.survey.x, PAD.survey.z) }, uWet: { value: -5 }, uDetail: { value: 1 } };
+  const U = env.uniforms = { uDry: { value: 0 }, uAsh: { value: 0 }, uAshC: { value: new THREE.Vector2(PAD.nature.x, PAD.nature.z) }, uGrid: { value: 0 }, uGridA: { value: 0 }, uOrigin: { value: new THREE.Vector2(PAD.survey.x, PAD.survey.z) }, uWet: { value: -5 }, uDetail: { value: 1 }, uSand: TERRAIN_TEX };
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;uniform float uDry,uAsh,uGrid,uGridA,uWet,uDetail;uniform vec2 uAshC,uOrigin;\nfloat tH(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat tN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(tH(i),tH(i+vec2(1.,0.)),f.x),mix(tH(i+vec2(0.,1.)),tH(i+1.),f.x),f.y);}\nfloat tF(vec2 p){return tN(p)*.5+tN(p*2.03+7.1)*.3+tN(p*4.1+3.7)*.2;}\nfloat tG=0.;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;uniform float uDry,uAsh,uGrid,uGridA,uWet,uDetail;uniform sampler2D uSand;uniform vec2 uAshC,uOrigin;\nfloat tH(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat tN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(tH(i),tH(i+vec2(1.,0.)),f.x),mix(tH(i+vec2(0.,1.)),tH(i+1.),f.x),f.y);}\nfloat tF(vec2 p){return tN(p)*.5+tN(p*2.03+7.1)*.3+tN(p*4.1+3.7)*.2;}\nfloat tG=0.;')
       .replace('#include <color_fragment>', `#include <color_fragment>
       if(uDetail>.5){ vec2 q=vWP.xz; float near=smoothstep(38.,6.,distance(cameraPosition,vWP)), sandy=1.-smoothstep(0.,.12,diffuseColor.g-diffuseColor.r);
         float blot=tF(q*.045), mid=tF(q*.31+4.), fine=tN(q*5.2)*.6+tN(q*13.)*.4;
         float rip=sin((q.x*.8+q.y*.35)*4.2+tF(q*.5)*7.)*.5+.5;
+        { vec3 st=texture2D(uSand,q/5.5).rgb; float sl=dot(st,vec3(.3,.6,.1))/.34; diffuseColor.rgb*=mix(1.,clamp(sl,.55,1.5),smoothstep(90.,8.,distance(cameraPosition,vWP))*sandy*.85+.1*smoothstep(90.,8.,distance(cameraPosition,vWP))); }
         diffuseColor.rgb*=(.8+.4*blot)*(.9+.2*mid)*mix(1.,.9+.2*fine,near);
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.05,1.01,.92),smoothstep(.55,.8,tF(q*.09+9.))*.7);
         diffuseColor.rgb*=1.-sandy*near*.07*smoothstep(.4,.9,rip);

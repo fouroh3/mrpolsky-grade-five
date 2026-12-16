@@ -26,28 +26,46 @@ export const MAT = {
 };
 
 // Drawn masonry for the matte materials: stone blocks, bricks, roof tiles and planks, with a little grain everywhere.
+// Real photographed surfaces (CC0 from Poly Haven, see tex/CREDITS.txt) give each pattern its detail. The vertex colour is still the
+// building's own colour, so the palette stays ours; the photo adds the blocks, cracks, tile and grain.
+export const PHOTO = { value: 1 };
+const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+const MT = { tS: { value: white }, tB: { value: white }, tT: { value: white }, tP: { value: white } };
+export const TERRAIN_TEX = { value: white };
+{ const L = new THREE.TextureLoader(), at = (name, u) => L.load(new URL(`./tex/${name}.jpg`, import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; u.value = t; });
+  at('stone', MT.tS); at('brick', MT.tB); at('tile', MT.tT); at('plank', MT.tP); at('sand', TERRAIN_TEX); }
 function masonry(mat) {
   mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, MT, { uPhoto: PHOTO });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tuv; varying vec3 vTuv;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTuv = tuv;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vTuv; float mHgt = 0.;
+varying vec3 vTuv; float mHgt = 0.; uniform sampler2D tS, tB, tT, tP; uniform float uPhoto;
 float mh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mh(i), mh(i + vec2(1., 0.)), f.x), mix(mh(i + vec2(0., 1.)), mh(i + 1.), f.x), f.y); }
 float mf(vec2 p){ return mn(p) * .5 + mn(p * 2.03 + 7.1) * .3 + mn(p * 4.1 + 3.7) * .2; }`).replace('#include <color_fragment>', `#include <color_fragment>
 { float raw = floor(vTuv.z + .5), top = step(9.5, raw), id = raw - 10. * top; vec2 q = vTuv.xy; float w = max(fwidth(q.x), fwidth(q.y)), near = smoothstep(.5, .1, w);
   float grain = mf(q * 9.), blot = mf(q * .55 + id * 3.), m = 1.; vec3 tone = vec3(1.);
-  if (id > .5) { vec2 s = id < 1.5 ? vec2(1.1, .55) : id < 2.5 ? vec2(.5, .21) : id < 3.5 ? vec2(.36, .52) : vec2(3.6, .3);
+  if (id > .5) {
+    if (uPhoto > .5) { vec3 t, avg; vec2 uv;
+      if (id < 1.5) { uv = q / 3.4; t = texture2D(tS, uv).rgb; avg = vec3(.377, .289, .176); }
+      else if (id < 2.5) { uv = q / 2.6; t = texture2D(tB, uv).rgb; avg = vec3(.228, .134, .063); }
+      else if (id < 3.5) { uv = q / 1.5; t = texture2D(tT, uv).rgb; avg = vec3(.311, .086, .027); }
+      else { uv = q / 2.4; t = texture2D(tP, uv).rgb; avg = vec3(.121, .075, .045); }
+      float tl = dot(t, vec3(.3, .6, .1)), al = dot(avg, vec3(.3, .6, .1));
+      vec3 det = clamp(mix(vec3(tl / al), t / avg, .45), .25, 2.2);
+      m = 1.; tone = mix(vec3(1.), det, .92); mHgt = (tl / al - 1.) * .012 * near;
+    } else {
+    vec2 s = id < 1.5 ? vec2(1.1, .55) : id < 2.5 ? vec2(.5, .21) : id < 3.5 ? vec2(.36, .52) : vec2(3.6, .3);
     vec2 g = q / s; float row = floor(g.y); g.x += id > 3.5 ? mh(vec2(row, 3.)) : .5 * mod(row, 2.); vec2 c = floor(g), f = fract(g); float tint = mh(c + id * 17.), tint2 = mh(c * 1.7 + 5.);
     vec2 e = min(f, 1. - f) * s; float edge = min(e.x, e.y) + (mn(q * 14.) - .5) * .03, line = smoothstep(0., .035 + w, edge);
     if (id > 2.5 && id < 3.5) { m = (.7 + .38 * f.y) * (.86 + .28 * tint) * mix(.6, 1., smoothstep(0., .03 + w, e.x)); mHgt = .03 * f.y; }
     else { m = mix(id > 3.5 ? .7 : .55, 1., line) * (.82 + .36 * tint); mHgt = .022 * line; }
-    tone = mix(vec3(1.), vec3(1.06, 1., .9) + (tint2 - .5) * vec3(.1, .02, -.08), .7);          // each block a little warmer or cooler
-    float chip = smoothstep(.62, .8, mn(q * 5.3 + c)) * smoothstep(.12, .0, edge) ; m += .12 * chip;     // worn, paler corners
-    if (top < .5) { float streak = mf(vec2(q.x * 2.6, q.y * .22)); m *= 1. - .22 * smoothstep(.5, .85, streak);   // rain streaks down the wall
-      m *= 1. - .3 * exp(-max(q.y, 0.) * 2.2) * (.6 + .8 * blot); tone *= mix(vec3(.9, .86, .74), vec3(1.), smoothstep(0., .9, q.y)); } // damp, dusty base
+    tone = mix(vec3(1.), vec3(1.06, 1., .9) + (tint2 - .5) * vec3(.1, .02, -.08), .7);
+    float chip = smoothstep(.62, .8, mn(q * 5.3 + c)) * smoothstep(.12, .0, edge); m += .12 * chip; }
+    if (top < .5) { float streak = mf(vec2(q.x * 2.6, q.y * .22)); m *= 1. - .22 * smoothstep(.5, .85, streak);
+      m *= 1. - .3 * exp(-max(q.y, 0.) * 2.2) * (.6 + .8 * blot); tone *= mix(vec3(.9, .86, .74), vec3(1.), smoothstep(0., .9, q.y)); }
     m = mix(.9, m, near); mHgt *= near; }
   else if (top < .5 && w < .2) m *= 1. - .12 * exp(-max(q.y, 0.) * 3.);
-  mHgt += .006 * grain * near;
   diffuseColor.rgb *= tone * m * (.8 + .26 * blot) * (.9 + .2 * grain); }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1);
   vec3 grad = sign(det) * (dFdx(mHgt) * r1 + dFdy(mHgt) * r2); normal = normalize(abs(det) * normal - 1.6 * grad); }`);
@@ -76,8 +94,10 @@ export class Batch {
         else if (h > 0.01 && h < 0.13 && sa > 0.22 && sa < 0.8 && l > 0.42 && l <= 0.7) id = 2;
         else if (h > 0.03 && h < 0.12 && l > 0.18 && l <= 0.42) id = 4; }
       const ox = (x * 0.731 + z * 0.377) % 1.1, oy = 0;
-      for (let i = 0; i < a.length; i += 3) { const ax = Math.abs(nn[i]), ay = Math.abs(nn[i + 1]), az = Math.abs(nn[i + 2]), lx = a[i] * sx, ly = a[i + 1] * sy, lz = a[i + 2] * sz;
-        if (ay > ax && ay > az) B.tuv.push(lx + ox, lz + ox * 0.7, id + 10); else if (ax > az) B.tuv.push(lz + ox, ly + oy, id); else B.tuv.push(lx + ox, ly + oy, id); }
+      for (let t = 0; t < a.length; t += 9) { // one flat face normal per triangle, so slanted faces (pyramids, roofs) are not smeared
+        const p = [0, 3, 6].map(o => [a[t + o] * sx, a[t + o + 1] * sy, a[t + o + 2] * sz]), e1 = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], e2 = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
+        let nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0]; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+        for (const [lx, ly, lz] of p) { if (Math.abs(ny) > 0.8) B.tuv.push(lx + ox, lz + ox * 0.7, id + 10); else { const h = Math.hypot(nx, nz) || 1, u = (-nz * lx + nx * lz) / h; B.tuv.push(u + ox, ly / Math.max(0.35, Math.sqrt(1 - ny * ny)) + oy, id); } } }
     }
     for (let i = 0; i < a.length; i += 3) { _p.set(a[i], a[i + 1], a[i + 2]).applyMatrix4(_m); B.pos.push(_p.x, _p.y, _p.z); B.col.push(r, gg, b); _n.set(nn[i], nn[i + 1], nn[i + 2]).applyMatrix3(_nm).normalize(); B.nor.push(_n.x, _n.y, _n.z); }
     return this;
