@@ -105,3 +105,6 @@ Do not add a new top-level section: add a block with an existing key, or give `b
 
 ## Site search
 The header search (all pages) reads `search-index.json` and `search-text.json`, which `scripts/search_index.py` builds from the finished HTML at the end of `build.py`. It indexes pages, section headings, word-pill vocabulary, "Meet the people" characters and embedded interactives automatically. Nothing to maintain per unit. UI lives in `site/assets/search.js` and `search.css`; the dialog markup is in `footer()` in `build.py`.
+
+## Images in lessons
+Read [IMAGES.md](IMAGES.md) before adding or placing any image in instructional content. It is Daniel's standing rule (editorial placement, sizes, exceptions) with the illustrated guide in `docs/`. Use the shared `photos` key and component; no page-specific image CSS.

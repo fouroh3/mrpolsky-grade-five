@@ -2559,25 +2559,26 @@ nav.hp-who a:nth-child(n){margin:0}
 .breadcrumb a,.breadcrumb span{white-space:normal}
 .breadcrumb>span{opacity:.7}
 
-/* Magazine layout (Daniel, Dec 16): the photo sits beside the Learn It text it illustrates. The photo, its caption and its credit are exactly as tall as that text. */
-.learn-with-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:var(--sp-6,1.5rem);align-items:stretch;margin:0 0 var(--sp-6,1.5rem);scroll-margin-top:84px}
-.learn-with-photo>.lwp-text{grid-template-columns:minmax(0,1fr)!important;align-content:center;margin:0}
-.learn-with-photo>.lwp-text>.idea{grid-column:auto!important}
-.lwp-photo{margin:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--paper,#fff);border:1.5px solid var(--line,#dbe4f1)}
-.lwp-img{display:block;position:relative;flex:1 1 auto;min-height:150px;max-height:380px;background:#0b1220;overflow:hidden}
-.lwp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.lwp-photo figcaption{display:grid;gap:.3rem;padding:.6rem .75rem .65rem;line-height:1.35}
-.lwp-cap{font-weight:650;font-size:.92rem}
-.lwp-notice{color:var(--ink-soft,#334766);font-size:.9rem;margin:-.6rem 0 var(--sp-6,1.5rem);max-width:760px}
+/* Editorial image placement (Daniel, Dec 16; see IMAGES.md). The figure (picture + caption) is one unit beside the Learn It text:
+   about 38% of the rail (30% for portrait photos), natural proportions, never cropped. Ideas that follow run the full rail. */
+.idea-list.learn-with-photo{display:grid;grid-template-columns:minmax(0,1fr) var(--lwp-w,38%)!important;column-gap:var(--sp-6,1.75rem);row-gap:var(--sp-6,1.5rem);align-items:start;scroll-margin-top:84px}
+.idea-list.learn-with-photo[data-side="left"]{grid-template-columns:var(--lwp-w,38%) minmax(0,1fr)!important}
+.learn-with-photo>.idea,.learn-with-photo>.lwp-cell{grid-column:1}
+.learn-with-photo[data-side="left"]>.idea.lwp-in,.learn-with-photo[data-side="left"]>.lwp-cell{grid-column:2}
+.learn-with-photo>.lwp-cell{grid-column:1/-1!important}
+.learn-with-photo>.lwp-photo{grid-column:2;grid-row:1/span var(--lwp-rows,1)}
+.learn-with-photo[data-side="left"]>.lwp-photo{grid-column:1}
+.learn-with-photo>.idea:not(.lwp-in){grid-column:1/-1}
+.lwp-photo{margin:0;display:flex;flex-direction:column;gap:.45rem}
+.lwp-img{display:block;border-radius:12px;overflow:hidden;background:#0b1220;line-height:0}
+.lwp-img img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#0b1220}
+.lwp-photo figcaption{display:grid;gap:.2rem;line-height:1.4;padding:0 .15rem}
+.lwp-cap{font-size:.88rem;color:var(--ink-soft,#334766)}
 .lwp-photo .real-photo-credit{font-size:.72rem;color:var(--muted,#536481)}
 .lwp-photo .real-photo-credit a{color:inherit}
+.lwp-notice{color:var(--ink-soft,#334766);font-size:.92rem;margin:var(--sp-4,1rem) 0 var(--sp-6,1.5rem);max-width:760px}
 @media(max-width:699px){
-  .learn-with-photo{grid-template-columns:minmax(0,1fr)}
-  .lwp-photo{flex-direction:row;align-items:stretch}
-  .lwp-img{flex:0 0 40%;min-height:130px;max-height:none}
-  .lwp-photo figcaption{align-content:center}
-}
-@media(max-width:420px){
-  .lwp-photo{flex-direction:column}
-  .lwp-img{flex:none;aspect-ratio:16/9;min-height:0;max-height:200px}
+  .idea-list.learn-with-photo,.idea-list.learn-with-photo[data-side="left"]{grid-template-columns:minmax(0,1fr)!important}
+  .learn-with-photo>.lwp-photo,.learn-with-photo[data-side="left"]>.lwp-photo{grid-column:1;grid-row:auto;max-width:420px}
+  .learn-with-photo[data-side="left"]>.idea.lwp-in,.learn-with-photo[data-side="left"]>.lwp-cell{grid-column:1}
 }

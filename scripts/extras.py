@@ -403,7 +403,8 @@ def civ_files(unit, link_to):
             f'<p>Who were they, when and where did they live, and what did they leave behind? Open a file for the quick facts, then jump to the lessons that use it.</p><div class="civ-grid">{cards}</div></section>')
 
 def photo_side(l):
-    """First photo as a column that sits beside the lesson's own text (magazine layout): picture, then caption and credit. Its height follows the text beside it."""
+    """First photo as an editorial figure beside the Learn It text (Editorial Image Placement Guide): natural proportions, never cropped,
+    caption attached. Width is about 38% of the rail for landscape and 30% for portrait photos."""
     items = l.get('photos')
     if not items or items[0].get('big'):
         return ''
@@ -411,28 +412,50 @@ def photo_side(l):
     credit = p['credit'] if p['credit'] != p['license'] else ''
     by = (e(credit) + ' · ') if credit else ''
     return (f'<figure class="lwp-photo" id="see-the-real-thing"><a class="lwp-img" href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
-            f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}" style="object-position:{e(p.get("pos", "50% 50%"))}"></a>'
+            f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}"></a>'
             f'<figcaption><span class="lwp-cap">{e(p["caption"])}</span>'
-            + f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+            f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+
+def _est_height(idea_html):
+    """Rough rendered height (px) of one Learn It idea in a ~500px column: title + wrapped lines + gap."""
+    txt = len(re.sub(r'<[^>]+>', '', idea_html))
+    return 40 + 25 * max(1, -(-txt // 54)) + 20
 
 def learn_with_photo(l, idea_items):
-    """Learn It ideas as one string. When the lesson has a photo, the first idea or two sit beside it, so the photo illustrates the text next to it."""
+    """Learn It ideas as one grid. With a photo, the figure sits beside the first plain-text idea(s) and spans as many ideas as it takes to
+    match the figure's height (image + caption), on the left or right. Later ideas run the full rail. Narrow screens reflow to one column,
+    with the figure after the first idea."""
     if not l.get('photos') or not idea_items or l['photos'][0].get('big'):
         return f'<div class="idea-list">{"".join(idea_items)}</div>'
-    # pair the photo with the first idea (or two) that is plain text, so wide diagrams keep their full width
+    p = l['photos'][0]
+    ratio = p['h'] / p['w']
     i = next((k for k, h in enumerate(idea_items) if 'idea-visual' not in h), None)
     if i is None:
-        i = len(idea_items) - 1
-    j, size = i, 0
-    while j < len(idea_items) and j < i + 3 and 'idea-visual' not in idea_items[j] and size < 650:
-        size += len(re.sub(r'<[^>]+>', '', idea_items[j]))
-        j += 1
-    j = max(j, i + 1)
-    before, side, rest = ''.join(idea_items[:i]), ''.join(idea_items[i:j]), ''.join(idea_items[j:])
+        return f'<div class="idea-list">{"".join(idea_items)}</div>'
+    # Balanced editorial (about 38% of the rail) by default; step down to a supporting inset when the text beside it is short.
+    for wide in ((0.30, 0.25) if ratio > 1.15 else (0.38, 0.32, 0.26)):
+        fig_h = 880 * wide * min(ratio, 1.4) + 90
+        j, h = i, 0
+        while j < len(idea_items) and j < i + 3 and 'idea-visual' not in idea_items[j] and h < fig_h * 0.9:
+            h += _est_height(idea_items[j])
+            j += 1
+        j = max(j, i + 1)
+        if h >= fig_h * 0.8:
+            break
+    side = l.get('photo_side') or ('left' if sum(map(ord, l.get('slug', l.get('title', '')))) % 3 == 0 else 'right')
+    cells = ''.join(x.replace('class="idea"', 'class="idea lwp-in"', 1) for x in idea_items[i:j])
+    cells = cells.replace('</article>', '</article>', 1)
+    first_end = cells.index('</article>') + len('</article>')
+    cells = cells[:first_end] + photo_side(l) + cells[first_end:]
+    before = ''.join(idea_items[:i])
+    rest = ''.join(idea_items[j:])
+    notice = (f'<p class="lwp-notice"><b>Notice:</b> {e(p["notice"])}</p>' if p.get('notice') else '')
     return ((f'<div class="idea-list">{before}</div>' if before else '')
-            + f'<div class="learn-with-photo"><div class="idea-list lwp-text">{side}</div>{photo_side(l)}</div>'
-            + (f'<p class="lwp-notice"><b>Notice:</b> {e(l["photos"][0]["notice"])}</p>' if l['photos'][0].get('notice') else '')
+            + f'<div class="idea-list learn-with-photo" data-side="{side}" style="--lwp-w:{int(wide * 100)}%;--lwp-rows:{j - i}">{cells}</div>{notice}'
             + (f'<div class="idea-list">{rest}</div>' if rest else ''))
+
+def photos_force(l):
+    return ''
 
 def photos(l):
     """'See the real thing': one or two real photographs (open licences, credited), placed right after the Learn It ideas.
