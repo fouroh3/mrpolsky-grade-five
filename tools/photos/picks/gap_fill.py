@@ -82,5 +82,32 @@ add('wonder','parts-2-3-via-summer', file="Photograph of Astronaut Malcolm Scott
 add('word-study','word-parts', file="Latin dictionary.jpg", w0=1408, h0=1120, credit="Dr. Marcus Gossler", license="CC BY-SA 3.0",
     alt="Several big old volumes of a Latin dictionary stacked on a reading-room table", caption="A big Latin dictionary. Many English prefixes and roots come from Latin words.", notice="Look for roots you know. Spect means see in inspect.")
 
+add('coding-design','algorithms', file="Pound cake recipe card - Handwritten 2024-05-21 103943 page 1.jpg", w0=994, h0=603, credit="SJGW", license="CC BY-SA 4.0",
+    alt="A handwritten recipe card listing ingredients and numbered steps for a pound cake", caption="A handwritten recipe card. A recipe is an algorithm: steps in order that always give the same cake.", notice="What happens if you do two steps in the wrong order?")
+add('grammar','spelling', file="Scrabble game in progress.jpg", w0=4908, h0=3252, credit="thebarrowboy", license="CC BY 2.0",
+    alt="A Scrabble board with wooden letter tiles spelling crossing words", caption="A Scrabble game in progress. Every word on the board is built from letters, just like prefixes and suffixes.", notice="Find a word that has a prefix or a suffix tile at its end or start.")
+add('poetry','sound-and-rhythm', file="Haiku about travel on display in Ueno Station (50516534571).jpg", w0=6240, h0=4160, credit="Real Estate Japan", license="CC BY 2.0",
+    alt="A framed display of a haiku poem about travel on a wall in a train station", caption="A haiku on display in Ueno Station in Tokyo. Poems can turn up in everyday places.", notice="Where have you seen a poem outside of a book?")
+add('story-writing','characters', file="Marionettes in line.jpg", w0=3968, h0=2848, credit="Herzi Pinki", license="CC BY-SA 3.0",
+    alt="A row of marionette puppets hanging side by side, each with a different costume and face", caption="Marionette puppets at a festival in Austria. Each one looks different, just like a good character.", notice="What makes one puppet feel different from the next? Look at faces and clothes.")
+add('reading-responses','questions-and-connections', file="Question mark road sign, Australia.jpg", w0=800, h0=648, credit="Colin Kinner", license="CC BY 2.0",
+    alt="A red triangle road sign with a white question mark on it, against a blue sky", caption="A road sign in Australia with a question mark. Good readers keep asking questions as they go.", notice="What question would you put on a sign for the book you are reading?")
+add('reading-responses','book-clubs', file="Old Books 01.JPG", w0=2400, h0=2466, credit="Ch. Maderthoner", license="CC0",
+    alt="A leaning stack of old books with worn leather covers", caption="A stack of old books. A book club gives every book a bigger audience than one reader.", notice="Which book would you choose for your club? Why?")
+add('inform-persuade-present','know-your-purpose', file="Thailand Traffic-signs Warning-sign-01a.jpg", w0=1649, h0=1649, credit="CEphoto, Uwe Aranas", license="CC BY-SA 4.0",
+    alt="A yellow diamond road sign showing a curve to the right", caption="A curve warning sign in Thailand. Every sign has a purpose: this one informs drivers and keeps them safe.", notice="Does this sign inform, persuade or entertain? Why does that matter?")
+add('inform-persuade-present','write-to-inform', file="StoreDanskeEncyklopaedi.jpg", w0=2592, h0=1944, credit="Henning Makholm", license="Public domain",
+    alt="A shelf of matching encyclopedia volumes with titles on the spines", caption="A full set of the Danish encyclopedia. Informational writing is made to explain facts clearly.", notice="Where would you look up a fact? How do you know the source is good?")
+add('inform-persuade-present','present-it', file="Gooseneck microphone on podium with stage bokeh lights 02.jpg", w0=6000, h0=4000, credit="A S M Jobaer", license="CC BY-SA 4.0",
+    alt="A close-up of a microphone on a podium with soft blurry stage lights behind it", caption="A microphone on a podium. Speaking up takes a clear voice, good pace and practice.", notice="What helps you speak clearly in front of a group?")
+add('wonder','parts-4-5-jack-justin', file="Jack-o'-lantern 20091031.jpg", w0=3648, h0=2736, credit="ami harikoshi", license="CC BY 2.0",
+    alt="A carved jack-o'-lantern pumpkin glowing orange in the dark", caption="A jack-o'-lantern. Halloween is a big night in Wonder, when masks change how people act.", notice="Why might a costume make someone feel braver, or more hidden?")
+add('wonder','themes-choose-kind', file="Kindness Rocks Project near Bochum.jpg", w0=942, h0=751, credit="Moonbarker", license="CC0",
+    alt="A small painted rock hidden at the foot of a pole, left for someone to find", caption="A painted rock from the Kindness Rocks Project in Germany. People hide them for strangers to find.", notice="What is one small kind thing you could leave for someone to find?")
+add('whole-number-operations','long-division-2-digit', file="Black(green)board-eqns.jpg", w0=696, h0=465, credit="Andrzej 22", license="CC0",
+    alt="A green blackboard covered in chalk equations", caption="A blackboard full of chalk equations. Long division is worked out step by step, line by line.", notice="Check each step on the board. What stays the same from one line to the next?")
+add('word-study','figurative-language', file="Its raining cats and cats (8294831941).jpg", w0=4928, h0=3280, credit="Takashi Hososhima", license="CC BY-SA 2.0",
+    alt="Several cats lying and sitting on floor cushions in a cat cafe", caption="A cat cafe in Tokyo. The photographer joked, It is raining cats and cats. The idiom is raining cats and dogs.", notice="Figurative language is not literal. What does raining cats and dogs really mean?")
+
 if __name__=='__main__':
     json.dump(build(P), sys.stdout, indent=1, ensure_ascii=False)
