@@ -1637,7 +1637,14 @@
           "license": "CC BY 2.0",
           "page": "https://commons.wikimedia.org/wiki/File:Sprint_to_the_finish_(7276146362).jpg"
         }
-      ]
+      ],
+      "world_stop": {
+        "name": "number-line-city",
+        "stop": "tenths",
+        "n": 2,
+        "title": "Stop 2: Tenths Avenue",
+        "text": "Zoom in by ten and watch one whole split into tenths, hundredths and thousandths."
+      }
     },
     {
       "path": "math/place-value/read-and-write-decimals.html",
@@ -2509,7 +2516,14 @@
           "notice": "Find where one mark sits between two numbers.",
           "pos": "50% 40%"
         }
-      ]
+      ],
+      "world_stop": {
+        "name": "number-line-city",
+        "stop": "wholes",
+        "n": 1,
+        "title": "Stop 1: Whole Plaza",
+        "text": "Walk a street that is a number line. Zoom from 2 to 3, then 2.3 to 2.4, then find 2.355."
+      }
     },
     {
       "path": "math/place-value/compare-and-order-numbers.html",
@@ -3389,5 +3403,20 @@
     "hook": "Canada has about 40 million people. A million is bigger than it sounds, and place value is how we handle it.",
     "question": "How do digits and decimals show exactly how big or small a number is?"
   },
-  "stories_heading": "True stories behind the math"
+  "stories_heading": "True stories behind the math",
+  "world": {
+    "name": "number-line-city",
+    "nav": "Walk Decimal Avenue",
+    "kicker": "Step inside it",
+    "heading": "Decimal Avenue: a street where every spot is a number",
+    "text": "Walk down a street where each lamp post is a number. Zoom in by ten to turn one whole into tenths, then hundredths, then thousandths. Tap the road to drop a flag, visit the fraction buildings, and deliver parcels to decimal addresses.",
+    "facts": [
+      "Zoom in by ten with a button, the wheel or a pinch",
+      "Every place value has its own colour: ones, tenths, hundredths, thousandths",
+      "Six delivery jobs, from 0.4 to 2.355"
+    ],
+    "cta": "Walk Decimal Avenue",
+    "image": "assets/units/place-value/world/decimal-avenue.jpg",
+    "alt": "A long city street with coloured lamp posts and number tags marking tenths along a painted number line."
+  }
 }
