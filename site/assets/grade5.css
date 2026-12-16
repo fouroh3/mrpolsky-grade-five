@@ -2543,3 +2543,7 @@ nav.hp-who a:nth-child(n){margin:0}
 .breadcrumb{flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.4}
 .breadcrumb a,.breadcrumb span{white-space:normal}
 .breadcrumb>span{opacity:.7}
+
+/* Five subject menus (Life Skills added): keep the header in one row between 1240 and 1480px */
+@media(min-width:1240px) and (max-width:1480px){.site-header .header-search{flex:0 1 170px;min-width:150px;width:170px}.site-header .header-search span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.site-header .desktop-nav{gap:4px}}
+@media(min-width:761px) and (max-width:1050px){.site-header .desktop-nav{gap:6px}.site-header .subject-nav-trigger{font-size:13px;padding-left:4px!important;padding-right:4px!important}.site-header .brand-family{gap:8px}}

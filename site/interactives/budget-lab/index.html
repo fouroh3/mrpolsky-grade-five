@@ -1,0 +1,111 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The money lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#14213d;--muted:#566581;--line:#e1e8f2;--paper:#fff;--bg:#f3f6fb;--soft:#eaf1ff;--ok:#0f766e;--bad:#be123c;--warn:#b45309;--a:#b45309;--a2:#78350f;--on:#fff;color-scheme:light}
+html.dark{--ink:#eef3ff;--muted:#b4c0d6;--line:#2f405c;--paper:#14233b;--bg:#0c1627;--soft:#1f3556;--ok:#5eead4;--bad:#fb7185;--warn:#fbbf24;--a:#fbbf24;--a2:#92400e;--on:#0c1627;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,var(--a2),var(--a));color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bar h1{margin:0;font:800 clamp(16px,2.6vw,21px)/1.1 Manrope,"DM Sans",sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bar p{margin:0;font-size:13px;opacity:.95}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{color:var(--ink);min-height:40px;padding:4px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);border-color:#fff;color:var(--paper)}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.55;cursor:default}
+.btn.pri{background:var(--a);border-color:var(--a);color:var(--on);text-align:center}
+.btn.on,.btn[aria-pressed=true]{background:var(--soft);border-color:var(--a)}
+.btn.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.btn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:8px}
+h2{font:800 clamp(15px,2.3vw,18px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.fb.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.fb.mid{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--paper))}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--a);transition:width .35s}
+svg text{font-family:"DM Sans",system-ui,sans-serif}
+.live{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{width:100%;accent-color:var(--a)}
+.sl{display:grid;grid-template-columns:120px 1fr 54px;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.money{font:800 22px Manrope,sans-serif}
+.coin{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706);border:1.5px solid #92400e;margin:1px}
+.jar{height:150px;border:3px solid var(--line);border-radius:12px 12px 24px 24px;position:relative;overflow:hidden;background:color-mix(in srgb,var(--soft) 60%,var(--paper))}
+.jar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#fbbf24,#d97706);transition:height .5s}
+.jar span{position:absolute;inset:0;display:grid;place-items:center;font:800 20px Manrope,sans-serif;text-shadow:0 1px 0 #fff8}
+html.dark .jar span{text-shadow:none}
+.bk{width:100%;border-collapse:collapse;font-size:14px}.bk td,.bk th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.bk th{font:800 13px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.bk button{all:unset;cursor:pointer;display:block;width:100%;padding:2px 4px;border-radius:6px}.bk button:focus-visible{outline:3px solid var(--a)}.bk button:hover,.bk .sel{background:var(--soft)}
+.ad{position:relative;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:14px;padding:10px;min-height:190px}
+.ad .hot{display:block;border:2px dashed rgba(255,255,255,.65);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font:700 14px "DM Sans",sans-serif;padding:6px 10px;cursor:pointer;text-align:left;margin:5px 0}
+.ad .hot.got{border-style:solid;border-color:#fde047;background:rgba(253,224,71,.22)}
+.ad .hot:focus-visible{outline:3px solid #fde047}
+.ad h3{margin:0 0 4px;font:800 20px Manrope,sans-serif}
+@media(max-width:700px){.cols2{grid-template-columns:1fr}.sl{grid-template-columns:90px 1fr 48px}.bar p{display:none}.jar{height:90px}}
+
+</style></head><body><div class="app"><div class="bar"><div><h1>The money lab</h1><p>Set goals, read a budget, plan a party and spot what influences your choices.</p></div><div class="tabs" role="tablist" id="tabs" aria-label="Pick an activity"></div></div><div class="main" id="main"></div><div class="live" id="live" role="status" aria-live="polite"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(t){$('live').textContent='';setTimeout(function(){$('live').textContent=t},30)}
+var framed=false;try{framed=parent!==window}catch(e){framed=true}
+var qs=new URLSearchParams(location.search);
+var MODES=[["goals", "Goals"], ["parts", "Budget parts"], ["build", "Build a budget"], ["choices", "Choices"]]; var mode=qs.get('mode');if(!MODES.some(function(m){return m[0]===mode}))mode=MODES[0][0];
+function drawTabs(){var t=$('tabs');t.innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" data-m="'+m[0]+'" aria-selected="'+(m[0]===mode)+'" tabindex="'+(m[0]===mode?0:-1)+'">'+m[1]+'</button>'}).join('');
+ Array.prototype.forEach.call(t.children,function(b,i){b.onclick=function(){mode=b.dataset.m;go()};b.onkeydown=function(e){var n=i+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);if(n!==i&&n>=0&&n<MODES.length){mode=MODES[n][0];go();t.children[n].focus();e.preventDefault()}}})}
+function go(){if(VIEWS._stop){VIEWS._stop();VIEWS._stop=null}drawTabs();var f=VIEWS[mode];f($('main'));}
+
+var $$=function(n){return '$'+(n/100).toFixed(2).replace(/\.00$/,'')};
+var GOALS=[['A new video game for $60',1],['A bike for the summer after next, about $400',0],['Save for a school trip next spring',0],['A $5 comic book',1],['Buy a gift for your friend’s birthday next week',1],['Save for a computer for high school',0]];
+var TARGETS=[{n:'A $24 board game',c:2400},{n:'Sports gear for $90',c:9000},{n:'A $600 laptop',c:60000}];
+var PARTS={inc:{n:'Income',t:'Money coming in: allowance, gifts, odd jobs, selling things.'},exp:{n:'Expenses',t:'Money going out. Some are needs (like a lunch). Some are wants (like a comic). Fixed ones stay the same each month. Flexible ones can change.'},sav:{n:'Savings',t:'Money you set aside on purpose for a goal. Pay yourself first by saving before you spend.'},bal:{n:'Balance',t:'Income minus everything you plan to spend or save. If it is zero or above, the budget works. Below zero is a deficit. You are planning to spend more than you have.'}};
+var BUILD={inc:12000,items:[{n:'Snacks and drinks',max:8000,step:500,v:3000,need:1},{n:'Decorations',max:4000,step:500,v:1000,need:0},{n:'Games and prizes',max:5000,step:500,v:2000,need:0},{n:'Music and speaker rental',max:4000,step:500,v:1500,need:0},{n:'Thank-you cards',max:2000,step:500,v:500,need:1}]};
+var AD=[['A famous athlete smiles in the poster','Celebrity endorsement','Famous people are paid to be seen with a product. It makes you link the product with someone you admire. It does not tell you whether the product is good.'],['LIMITED TIME ONLY! 3 DAYS LEFT!','Urgency','Making you feel you must hurry stops you from comparing prices and thinking.'],['“Everyone in grade 5 has one.”','Peer pressure and belonging','Ads use the feeling of fitting in. Ask yourself: does everyone really have one?'],['Was $59.99. Now $39.99!','Price anchoring','A high “was” price makes the new price look like a big win. Check what similar products cost.'],['Shiny, colourful packaging with action pictures','Packaging and design','Colour and pictures are chosen to catch your eye. The box is not the product.']];
+var INF=[['My older cousin says this is the best one.','Friends and family'],['It is $10 cheaper than the other one.','Price'],['I saw it on a video ad five times today.','Advertising and media'],['I want something made without harming the environment.','Values and beliefs'],['The reviews say it lasts for years.','Quality and reviews']];
+var INFC=['Friends and family','Price','Advertising and media','Values and beliefs','Quality and reviews'];
+var VIEWS={};
+VIEWS.goals=function(m){var gi=0,wk=5,cards=GOALS.map(function(g,i){return {t:g[0],a:g[1],b:null,i:i}}),sel=null;
+ function draw(){var left=cards.filter(function(c){return c.b===null});var T=TARGETS[gi],weeks=Math.ceil(T.c/(wk*100)),lab=weeks<=12?'short-term goal':weeks>=52?'long-term goal':'in between: break it into steps';var fill=Math.min(100,Math.round(1/weeks*100));
+  var h='<div class="cols2"><div class="panel"><h2>Sort the goals</h2><p class="hint">A <b>short-term goal</b> can be reached soon: days, weeks or a few months. A <b>long-term goal</b> takes a year or more. Tap a goal, then a bucket.</p><div class="row" style="min-height:44px">';
+  left.forEach(function(c){h+='<button class="btn" data-i="'+c.i+'" style="min-height:40px;'+(sel===c.i?'border-color:var(--a);background:var(--soft)':'')+'">'+esc(c.t)+'</button>'});h+='</div><div class="row" style="margin-top:8px"><button class="btn" data-b="1" style="flex:1;text-align:center">⚡ Short-term</button><button class="btn" data-b="0" style="flex:1;text-align:center">🏔 Long-term</button></div><div id="fb"></div></div>';
+  h+='<div class="panel"><h2>How long to save?</h2><div class="row" role="group" aria-label="Goal">';TARGETS.forEach(function(t,i){h+='<button class="btn" data-g="'+i+'" aria-pressed="'+(i===gi)+'" style="min-height:40px;padding:4px 10px">'+t.n+'</button>'});
+  h+='</div><div class="sl"><label for="wk"><b>I save each week</b></label><input type="range" id="wk" min="1" max="25" value="'+wk+'"><span>'+$$(wk*100)+'</span></div><div class="row"><div class="jar" style="flex:0 0 100px" aria-hidden="true"><i style="height:'+Math.max(4,fill)+'%"></i><span>'+$$(wk*100)+'</span></div><div style="flex:1;min-width:150px"><div class="money">'+weeks+' week'+(weeks===1?'':'s')+'</div><div class="hint">about '+(weeks/4.33).toFixed(1)+' months to reach '+$$(T.c)+'</div><span class="chip">'+lab+'</span></div></div></div></div>';m.innerHTML=h;
+  Array.prototype.forEach.call(m.querySelectorAll('[data-i]'),function(b){b.onclick=function(){sel=+b.dataset.i;draw()}});Array.prototype.forEach.call(m.querySelectorAll('[data-b]'),function(b){b.onclick=function(){if(sel===null)return;var c=cards[sel];c.b=+b.dataset.b;sel=null;draw();$('fb').innerHTML='<div class="fb'+(c.b===c.a?'':' no')+'">'+(c.b===c.a?'Yes. ':'Hmm. ')+esc(c.t)+' is a '+(c.a?'short-term':'long-term')+' goal.</div>'}});
+  Array.prototype.forEach.call(m.querySelectorAll('[data-g]'),function(b){b.onclick=function(){gi=+b.dataset.g;draw()}});$('wk').oninput=function(){wk=+this.value;draw();$('wk').focus()};
+  if(!left.length){var ok=cards.filter(function(c){return c.a===c.b}).length;$('fb').innerHTML='<div class="fb"><b>'+ok+' of '+cards.length+' sorted correctly.</b></div>'}}
+ draw();};
+VIEWS.parts=function(m){var k='inc';
+ function draw(){var inc=[['Allowance',4000],['Odd jobs',2000]],exp=[['Snacks (flexible, want)',1800],['Comic book (flexible, want)',1200],['Friend’s gift (flexible, need to give)',1000]],sav=2000;var ti=6000,te=4000,bal=ti-te-sav;
+  var tr=function(id,label,amt,sub){return '<tr><td>'+(id?'<button data-k="'+id+'" class="'+(id===k?'sel':'')+'">'+label+'</button>':'<span style="padding-left:12px">'+label+'</span>')+'</td><td style="text-align:right">'+(amt===''?'':$$(amt))+'</td></tr>'};
+  var h='<div class="cols2"><div class="panel"><h2>Inside a budget</h2><p class="hint">Tap a part of the budget to learn what it is.</p><table class="bk"><tr><th>My month</th><th style="text-align:right">Amount</th></tr>'+tr('inc','Income','')+inc.map(function(x){return tr('',x[0],x[1])}).join('')+tr('','Total income',ti)+tr('exp','Expenses','')+exp.map(function(x){return tr('',x[0],x[1])}).join('')+tr('','Total expenses',te)+tr('sav','Savings goal',sav)+tr('bal','Balance (income − expenses − savings)',bal)+'</table></div><div class="panel"><h2>'+PARTS[k].n+'</h2><div class="fb">'+PARTS[k].t+'</div><div class="fb mid" style="margin-top:8px"><b>Check:</b> $60 income − $40 expenses − $20 savings = $0. The budget is balanced.</div><p class="hint" style="margin-top:8px">A budget is a plan. You decide how to use your income before you spend it.</p></div></div>';m.innerHTML=h;
+  Array.prototype.forEach.call(m.querySelectorAll('[data-k]'),function(b){b.onclick=function(){k=b.dataset.k;draw();m.querySelector('[data-k="'+k+'"]').focus();say(PARTS[k].n+'. '+PARTS[k].t)}})}
+ draw();};
+VIEWS.build=function(m){var it=BUILD.items.map(function(x){return x.v});
+ function draw(){var sp=it.reduce(function(a,b){return a+b},0),bal=BUILD.inc-sp,pct=Math.min(100,Math.round(sp/BUILD.inc*100));
+  var h='<div class="panel"><div class="row" style="justify-content:space-between"><h2>Plan the class party</h2><span class="money">Income '+$$(BUILD.inc)+'</span></div><p class="hint">Bake sale $80 plus class fund $40. Share it between items. Leave at least <b>$10</b> in savings for next time.</p>';
+  BUILD.items.forEach(function(x,i){h+='<div class="sl"><label for="s'+i+'"><b>'+x.n+'</b><br><small style="color:var(--muted)">'+(x.need?'need':'want')+'</small></label><input type="range" id="s'+i+'" min="0" max="'+x.max+'" step="'+x.step+'" value="'+it[i]+'"><span>'+$$(it[i])+'</span></div>'});
+  h+='<div class="meter" style="height:16px;margin-top:6px"><i style="width:'+pct+'%;background:'+(bal<0?'var(--bad)':bal<1000?'var(--warn)':'var(--ok)')+'"></i></div><div class="row" style="justify-content:space-between;margin-top:4px"><span>Spending <b>'+$$(sp)+'</b></span><span class="money" style="color:'+(bal<0?'var(--bad)':bal<1000?'var(--warn)':'var(--ok)')+'">Balance '+(bal<0?'−':'')+$$(Math.abs(bal))+'</span></div>';
+  h+='<div class="fb'+(bal<0?' no':bal<1000?' mid':'')+'">'+(bal<0?'<b>Deficit.</b> You plan to spend more than you have. Trim a want first, like decorations or music. Keep the needs.':bal<1000?'Almost. Your balance is under $10. Trim a little to leave savings for next time.':'<b>Balanced.</b> You can cover the party and still save '+$$(bal)+'. Check that needs like snacks are still covered.')+'</div></div>';m.innerHTML=h;
+  BUILD.items.forEach(function(x,i){$('s'+i).oninput=function(){it[i]=+this.value;draw();$('s'+i).focus()}})}
+ draw();};
+VIEWS.choices=function(m){var got={},qi=0,sc=0,ans=false,mode='ad';
+ function draw(){var h='<div class="cols2"><div class="ad"><h3>FLASH-BOLT SNEAKERS</h3><p style="margin:0 0 4px;font-size:13px">Tap every part of this ad to see how it tries to influence you.</p>';
+  AD.forEach(function(a,i){h+='<button class="hot'+(got[i]?' got':'')+'" data-i="'+i+'">'+a[0]+'</button>'});h+='</div><div class="panel" id="side"></div></div>';m.innerHTML=h;
+  Array.prototype.forEach.call(m.querySelectorAll('.hot'),function(b){b.onclick=function(){var i=+b.dataset.i;got[i]=1;draw();$('side').innerHTML=side(i);say(AD[i][1])}});$('side').innerHTML=side(-1);
+  Array.prototype.forEach.call(m.querySelectorAll('[data-a]'),function(b){b.onclick=function(){if(ans)return;ans=true;var ok=b.dataset.a===INF[qi][1];if(ok)sc++;b.classList.add(ok?'good':'wrong');$('qf').innerHTML='<div class="fb'+(ok?'':' no')+'">'+(ok?'Yes.':'Better match: '+INF[qi][1]+'.')+'</div><button class="btn" id="qn" style="margin-top:6px">'+(qi<INF.length-1?'Next →':'Finish')+'</button>';$('qn').onclick=function(){qi++;ans=false;if(qi>=INF.length){qi=0;$('side').innerHTML='<h2>Done</h2><div class="fb"><b>'+sc+' of '+INF.length+'.</b> Many things influence your choices: friends, price, ads, values and quality. Noticing the influence helps you decide on purpose.</div>';sc=0}else $('side').innerHTML=side(-1)}}})}
+ function side(i){var h='';if(i>=0)h+='<h2>'+esc(AD[i][1])+'</h2><div class="fb">'+esc(AD[i][2])+'</div>';else h+='<h2>Consumer choices</h2><p class="hint">'+Object.keys(got).length+' of '+AD.length+' ad tricks found.</p>';
+  h+='<h3 style="margin:10px 0 4px;font:800 14px Manrope,sans-serif">What is influencing this choice? ('+(qi+1)+' of '+INF.length+')</h3><p style="margin:0 0 6px"><b>“'+esc(INF[qi][0])+'”</b></p><div class="row">'+INFC.map(function(c){return '<button class="btn" data-a="'+c+'" style="min-height:40px;padding:4px 10px">'+c+'</button>'}).join('')+'</div><div id="qf"></div>';return h}
+ draw();};
+
+go();})();</script></body></html>
