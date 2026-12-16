@@ -418,4 +418,4 @@ def photos(l):
                  f'<figcaption><span class="real-photo-cap">{e(p["caption"])}</span>'
                  + (f'<span class="real-photo-notice"><b>Notice:</b> {e(p["notice"])}</span>' if p.get('notice') else '')
                  + f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
-    return f'<div class="real-photos"><h3>See the real thing</h3><div class="photo-row" data-n="{len(items)}">{figs}</div></div>'
+    return f'<div class="real-photos" id="see-the-real-thing"><h3>See the real thing</h3><div class="photo-row" data-n="{len(items)}">{figs}</div></div>'

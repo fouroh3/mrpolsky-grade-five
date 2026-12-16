@@ -1367,6 +1367,19 @@ html.dark .gloss-search input{color:#edf4ff;background:#13243e}
   .photo-row[data-n="1"] .real-photo-img{aspect-ratio:auto!important;min-width:0;width:100%}
   .photo-row[data-n="1"] .real-photo-img img{height:100%;min-height:340px}
 }
+
+/* Photos stay small and inline (Daniel, Dec 16): a single photo is a compact card, never a banner.
+   Wide screens: 300px picture beside its caption, about 220px tall. Phones: a short 16:9 strip. */
+.real-photos{max-width:760px;scroll-margin-top:84px}
+.photo-row[data-n="1"] .real-photo-img{aspect-ratio:16/9;max-height:210px}
+@media(min-width:620px){
+  .photo-row[data-n="1"] .real-photo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:stretch}
+  .photo-row[data-n="1"] .real-photo-img{aspect-ratio:auto!important;min-height:0!important;height:100%;max-height:230px!important}
+  .photo-row[data-n="1"] .real-photo-img img{height:100%!important;min-height:0!important}
+  .photo-row[data-n="1"] .real-photo figcaption{align-content:center;padding:.9rem 1.1rem;gap:.5rem}
+  .photo-row[data-n="1"] .real-photo-cap{font-size:1rem;line-height:1.4}
+  .photo-row[data-n="1"] .real-photo-notice{font-size:.92rem}
+}
 @media(min-width:700px){
   .story-strip-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .story-strip-grid>*{grid-column:span 2}
