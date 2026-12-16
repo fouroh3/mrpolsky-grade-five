@@ -128,11 +128,11 @@ def build_lesson(b, subj, unit, i, l):
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path']), (l['title'], l['path'])]
     humanities = subj['id'] in ('social', 'la')
-    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>' + b.inline_links(frm, l.get('activities', []), n + 1)
+    ideas = [f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>' + b.inline_links(frm, l.get('activities', []), n + 1)
                     + (f'<div class="idea-visual">{x.get("visual") or viz.render(x.get("viz"))}</div>' if (x.get('visual') or x.get('viz')) else '') + '</div></article>'
-                    for n, x in enumerate(l['learn']))
+                    for n, x in enumerate(l['learn'])]
     aside = (f'<figure class="bp-scene"><img src="{L(l["card"])}" alt="" loading="lazy" width="760" height="340"></figure>' if l.get('card') else '')
-    blocks = [('story', 'story', extras.story(l, L)), ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + ('' if l.get('story') else extras.true_story(l)) + f'<div class="idea-list">{ideas}</div>' + extras.wow_facts(l)
+    blocks = [('story', 'story', extras.story(l, L)), ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>{e(l["learn_heading"])}</h2>' + ('' if l.get('story') else extras.true_story(l)) + extras.learn_with_photo(l, ideas) + extras.wow_facts(l)
              + extras.photos(l) + extras.vocab_list(l.get('vocab')) + extras.wow(l) + extras.dig_deeper(l)
              + (f'<h3 class="chapter-guide-heading">Chapter by chapter</h3>{chapter_guide(b, frm, l["chapters"], unit["id"])}' if l.get('chapters') else '') + '</section>')]
     # Backbone (scripts/backbone.py): every block says which step it belongs to; assemble() orders them the same way on every page.
