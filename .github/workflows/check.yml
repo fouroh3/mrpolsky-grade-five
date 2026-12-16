@@ -35,6 +35,10 @@ jobs:
         run: node scripts/check-adaptive.cjs
       - name: Adaptive practice - independent answer check in Python
         run: python3 scripts/verify_adaptive.py
+      - name: Walkable world - stops, links and terrain
+        run: node scripts/check-world.mjs
+      - name: Step-inside worlds (Math and Science) - models, stops and links
+        run: node scripts/check-worlds-ms.mjs
       - name: Pre-publish checks
         run: python3 tools/prepublish_check.py
       - name: Publish plan (dry run, no secrets, uploads nothing)

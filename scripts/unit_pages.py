@@ -89,6 +89,27 @@ def chapter_guide(b, frm, chapters, key='novel'):
         jump = f'<div class="chapter-jump" aria-label="Jump to a chapter or section"><span>{jump_label}</span>{links}</div>'
     return (f'<div class="chapter-guide">{jump}{cards}</div>')
 
+def world_feature(b, frm, w):
+    """Optional hub feature: a walkable 3D world on its own full-screen page (site/worlds/<name>/), shown as one big picture link."""
+    if not w:
+        return ''
+    e = b.e
+    href = b.link(frm, f"worlds/{w['name']}/index.html")
+    facts = ''.join(f'<li>{e(x)}</li>' for x in w.get('facts', []))
+    return (f'<section id="world" class="hub-world"><a class="hub-world-shot" href="{e(href)}" aria-label="{e(w["cta"])}">'
+            f'<img src="{e(b.link(frm, w["image"]))}" alt="{e(w["alt"])}" loading="lazy" width="1280" height="720"></a>'
+            f'<div class="hub-world-body"><div class="section-kicker">{e(w["kicker"])}</div><h2>{e(w["heading"])}</h2><p>{e(w["text"])}</p>'
+            f'{"<ul>" + facts + "</ul>" if facts else ""}<a class="hub-world-go" href="{e(href)}">{e(w["cta"])} →</a></div></section>')
+
+def world_stop(b, frm, x):
+    """Optional lesson link into one stop of a walkable world (lesson key world_stop)."""
+    if not x:
+        return ''
+    e = b.e
+    href = b.link(frm, f"worlds/{x['name']}/index.html") + f"?stop={x['stop']}"
+    return (f'<a class="world-stop" href="{e(href)}"><span class="world-stop-n" aria-hidden="true">{int(x["n"])}</span>'
+            f'<span class="world-stop-body"><b>Walk there in 3D</b><strong>{e(x["title"])}</strong><small>{e(x["text"])}</small></span><span class="world-stop-go" aria-hidden="true">→</span></a>')
+
 def centrepiece(b, frm, c):
     """Optional big, dark hub feature: the unit's flagship interactive, shown before the lesson list."""
     if not c:
@@ -147,7 +168,7 @@ def build_lesson(b, subj, unit, i, l):
         blocks.append(('geo', 'explore', f'<section id="explore" class="topic-section"><div class="section-kicker">Explore the map</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
     if l.get('explore'):
         x = l['explore']
-        blocks.append(('explore', '' if l.get('geo') else 'explore', f'<section id="{'explore2' if l.get('geo') else 'explore'}" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}</section>'))
+        blocks.append(('explore', '' if l.get('geo') else 'explore', f'<section id="{'explore2' if l.get('geo') else 'explore'}" class="topic-section"><div class="section-kicker">Explore</div><h2>{e(x["heading"])}</h2><p>{e(x["text"])}</p>{explore_block(b, frm, x)}{world_stop(b, frm, l.get('world_stop'))}</section>'))
     if l.get('examples'):
         head, kick, tip = (('Look closer', 'Think like a detective', 'Reveal one clue at a time. Guess what comes next before you tap.') if humanities
                            else ('Worked examples', 'See the thinking', 'Try to predict each step before you reveal it.'))
@@ -209,7 +230,7 @@ def build_hub(b, subj, unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('lessons', 'Lessons')] + ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
+    secs = [('lessons', 'Lessons')] + ([('world', unit['world']['nav'])] if unit.get('world') else []) + ([('stories', 'True stories')] if extras.story_strip(unit, L) else []) + ([('files', 'Civilization files')] if unit.get('files') else []) + [('goals', 'Learning goals')]
     if unit.get('centrepiece'): secs.append(('centrepiece', unit['centrepiece']['nav'] if unit.get('hub_explore') else 'Try it'))
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
@@ -241,7 +262,7 @@ def build_hub(b, subj, unit):
     if unit.get('class_notes'):
         notes = '<nav class="class-notes" aria-label="Class notes"><strong>Class notes</strong>' + ''.join(
             f'<a href="{L(n["url"])}" target="_blank" rel="noopener">{e(n["title"])} <span aria-hidden="true">↗</span></a>' for n in unit['class_notes']) + '</nav>'
-    parts = [extras.unit_big_picture(unit, L, journey=False), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>', extras.story_strip(unit, L),
+    parts = [extras.unit_big_picture(unit, L, journey=False), f'<section id="lessons" class="topic-section" data-progress-list><div class="section-kicker">Start where you need help</div><h2>Lessons</h2>{lesson_list}</section>', world_feature(b, frm, unit.get('world')), extras.story_strip(unit, L),
              extras.civ_files(unit, L),
              extras.goals_box(unit['goals'], unit.get('curriculum_note', '')) + notes,
              centrepiece(b, frm, unit.get('centrepiece')),
