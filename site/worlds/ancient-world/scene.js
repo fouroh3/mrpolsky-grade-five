@@ -33,13 +33,20 @@ export function buildTerrain(scene, env) {
     colors[i * 3] = c.r * k; colors[i * 3 + 1] = c.g * k; colors[i * 3 + 2] = c.b * k;
   }
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3)); g.computeVertexNormals();
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const U = env.uniforms = { uDry: { value: 0 }, uAsh: { value: 0 }, uAshC: { value: new THREE.Vector2(PAD.nature.x, PAD.nature.z) }, uGrid: { value: 0 }, uGridA: { value: 0 }, uOrigin: { value: new THREE.Vector2(PAD.survey.x, PAD.survey.z) }, uWet: { value: -5 } };
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const U = env.uniforms = { uDry: { value: 0 }, uAsh: { value: 0 }, uAshC: { value: new THREE.Vector2(PAD.nature.x, PAD.nature.z) }, uGrid: { value: 0 }, uGridA: { value: 0 }, uOrigin: { value: new THREE.Vector2(PAD.survey.x, PAD.survey.z) }, uWet: { value: -5 }, uDetail: { value: 1 } };
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;uniform float uDry,uAsh,uGrid,uGridA,uWet;uniform vec2 uAshC,uOrigin;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;uniform float uDry,uAsh,uGrid,uGridA,uWet,uDetail;uniform vec2 uAshC,uOrigin;\nfloat tH(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat tN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(tH(i),tH(i+vec2(1.,0.)),f.x),mix(tH(i+vec2(0.,1.)),tH(i+1.),f.x),f.y);}\nfloat tF(vec2 p){return tN(p)*.5+tN(p*2.03+7.1)*.3+tN(p*4.1+3.7)*.2;}\nfloat tG=0.;')
       .replace('#include <color_fragment>', `#include <color_fragment>
+      if(uDetail>.5){ vec2 q=vWP.xz; float near=smoothstep(38.,6.,distance(cameraPosition,vWP)), sandy=1.-smoothstep(0.,.12,diffuseColor.g-diffuseColor.r);
+        float blot=tF(q*.045), mid=tF(q*.31+4.), fine=tN(q*5.2)*.6+tN(q*13.)*.4;
+        float rip=sin((q.x*.8+q.y*.35)*4.2+tF(q*.5)*7.)*.5+.5;
+        diffuseColor.rgb*=(.8+.4*blot)*(.9+.2*mid)*mix(1.,.9+.2*fine,near);
+        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.05,1.01,.92),smoothstep(.55,.8,tF(q*.09+9.))*.7);
+        diffuseColor.rgb*=1.-sandy*near*.07*smoothstep(.4,.9,rip);
+        tG=(.5+.5*near)*(sandy*.05*rip+.06*mid); }
       float lum=dot(diffuseColor.rgb,vec3(.3,.6,.1));
       float green=smoothstep(0.0,0.10,diffuseColor.g-diffuseColor.r);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.70,.42)*(0.42+lum*1.25),uDry*green);
@@ -51,7 +58,9 @@ export function buildTerrain(scene, env) {
         float line=1.0-smoothstep(max(wd,wpx*0.9),max(wd,wpx*0.9)+wpx*1.2,dist);line*=clamp(0.5/wpx*wd,0.7,1.0);
         vec3 lc=uGrid<1.5?vec3(.82,.16,.10):(uGrid<2.5?vec3(.10,.30,.82):vec3(.45,.20,.55));
         diffuseColor.rgb=mix(diffuseColor.rgb,lc,line*.9*uGridA);
-      }`);
+      }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);
+        vec3 grad=sign(det)*(dFdx(tG)*r1+dFdy(tG)*r2);normal=normalize(abs(det)*normal-1.4*grad); }`);
   };
   const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; scene.add(mesh);
   return mesh;
@@ -88,7 +97,7 @@ export function buildLights(scene, env, quality) {
   const hemi = new THREE.HemisphereLight('#cfe2ff', '#b89a6a', 0.8); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#ffe3b4', 2.7); sun.castShadow = quality.shadows;
   const size = quality.shadowSize; sun.shadow.mapSize.set(size, size);
-  Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 260 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
+  Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 260 }); sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.3;
   scene.add(sun, sun.target); env.sun = sun; env.hemi = hemi; env.sunOffset = new THREE.Vector3(70, 92, 58);
 }
 

@@ -283,7 +283,7 @@ async function boot() {
   function setTier(n) {
     quality.tier = n;
     if (n >= 1 && quality.ratio > 1) { quality.ratio = 1; renderer.setPixelRatio(1); resize(); }
-    if (n >= 2 && !quality.lite) { quality.lite = true; scene.environment = null; scene.traverse(o => { if (o.material === MAT.solid || o.material === MAT.metal || o.material === MAT.gloss) o.material = MAT.lite; if (o.material === MAT.glass) o.visible = false; if (o.material && o.material.envMapIntensity && o.parent && o.parent.userData.scan) o.material.envMapIntensity = 0; }); quality.noGlass = true; }
+    if (n >= 2 && !quality.lite) { quality.lite = true; scene.environment = null; scene.traverse(o => { if (o.material === MAT.solid || o.material === MAT.metal || o.material === MAT.gloss) o.material = MAT.lite; if (o.material === MAT.glass) o.visible = false; if (o.material && o.material.envMapIntensity && o.parent && o.parent.userData.scan) o.material.envMapIntensity = 0; }); quality.noGlass = true; if (env.uniforms && env.uniforms.uDetail) env.uniforms.uDetail.value = 0; }
     if (n >= 2 && quality.shadows) { quality.shadows = false; env.sun.castShadow = false; renderer.shadowMap.needsUpdate = true; }
     if (n >= 3) { quality.ratio = 0.7; renderer.setPixelRatio(0.7); resize(); if (env.tufts) env.tufts.visible = false; if (env.clouds) env.clouds.visible = false; }
   }
