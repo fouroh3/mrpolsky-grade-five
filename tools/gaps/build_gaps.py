@@ -2,6 +2,7 @@
 import json, os, sys, importlib
 sys.path.insert(0, os.path.dirname(__file__))
 import art
+from extras_data import VIDEOS, PHOTOS, ACTS
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'content')
 for f in ['i_inference', 'i_genre', 'i_wellness', 'i_art', 'i_budget']:
     importlib.import_module(f)
@@ -27,7 +28,11 @@ for mod, subj, spec in UNITS:
     art.unit_art(u['id'], *spec)
     ls = []
     for i, l in enumerate(m.LESSONS, 1):
-        l = dict(l); l['path'] = f"{u['path'].rsplit('/', 1)[0]}/{l['slug']}.html"; l['card'] = f"assets/units/{u['id']}/lesson-{i}.svg"; ls.append(l)
+        l = dict(l); l['path'] = f"{u['path'].rsplit('/', 1)[0]}/{l['slug']}.html"; l['card'] = f"assets/units/{u['id']}/lesson-{i}.svg"
+        if l['slug'] in VIDEOS: l['video'] = VIDEOS[l['slug']]
+        if l['slug'] in PHOTOS: l['photos'] = PHOTOS[l['slug']]
+        if l['slug'] in ACTS: l['activities'] = ACTS[l['slug']]
+        ls.append(l)
     u['lessons'] = ls
     u['art'] = f"assets/units/{u['id']}/hero.svg"
     open(os.path.join(ROOT, 'units', u['id'] + '.json'), 'w', encoding='utf-8').write(json.dumps(u, ensure_ascii=False, indent=2) + '\n')

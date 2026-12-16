@@ -17,6 +17,7 @@ html.dark .jar span{text-shadow:none}
 .ad .hot:focus-visible{outline:3px solid #fde047}
 .ad h3{margin:0 0 4px;font:800 20px Manrope,sans-serif}
 @media(max-width:700px){.cols2{grid-template-columns:1fr}.sl{grid-template-columns:90px 1fr 48px}.bar p{display:none}.jar{height:90px}}
+@media(max-width:560px){.cols2{gap:5px}.bk{font-size:12px}.bk td,.bk th{padding:2px 6px}.bk th{font-size:11px}.panel:has(.bk)>.hint{display:none}.panel:has(.bk) h2{margin-bottom:0}.panel:has(.bk)+.panel .fb{margin-top:3px;font-size:12px}.panel:has([data-i])>.hint{font-size:11.5px;margin-bottom:3px}.panel:has([data-i]) .btn[data-i]{min-height:30px!important;padding:2px 8px;font-size:12px}.panel:has([data-g]) .btn{min-height:32px!important;font-size:12px}.sl{grid-template-columns:70px 1fr 44px;margin:1px 0;font-size:12px}.jar{flex:0 0 60px!important;height:56px;border-width:2px}.jar span{font-size:14px}.money{font-size:16px}.ad{min-height:0;padding:7px 9px}.ad h3{font-size:16px;margin:0 0 2px}.ad .hot{margin:3px 0;padding:4px 8px;font-size:12.5px}.ad .hint{font-size:11.5px}.panel:has([data-g]) .row{gap:4px}}
 '''
 JS = r'''
 var $$=function(n){return '$'+(n/100).toFixed(2).replace(/\.00$/,'')};

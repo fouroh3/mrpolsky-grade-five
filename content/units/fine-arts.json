@@ -28,48 +28,48 @@
       "choices": [
         "Blues and greens",
         "Greys",
-        "Black only",
-        "Reds, oranges and yellows"
+        "Reds, oranges and yellows",
+        "Black only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Warm colours feel lively.",
       "feedback": [
         "Warm colours feel lively.",
         "Warm colours feel lively.",
-        "Warm colours feel lively.",
-        ""
+        "",
+        "Warm colours feel lively."
       ]
     },
     {
       "q": "Which line often feels sharp and tense?",
       "choices": [
         "Smooth curve",
-        "Wavy",
         "Jagged",
+        "Wavy",
         "Dotted"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Jagged lines feel sharp.",
       "feedback": [
         "Jagged lines feel sharp.",
-        "Jagged lines feel sharp.",
         "",
+        "Jagged lines feel sharp.",
         "Jagged lines feel sharp."
       ]
     },
     {
       "q": "A steady beat is…",
       "choices": [
-        "The melody",
         "The even pulse you can tap your foot to",
+        "The melody",
         "The words",
         "The loudest note"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The beat is the steady pulse.",
       "feedback": [
-        "The beat is the steady pulse.",
         "",
+        "The beat is the steady pulse.",
         "The beat is the steady pulse.",
         "The beat is the steady pulse."
       ]
@@ -77,18 +77,18 @@
     {
       "q": "In a freeze frame, levels are…",
       "choices": [
-        "High, medium and low positions of the actors",
         "Volume settings",
         "Colours",
-        "Costumes"
+        "Costumes",
+        "High, medium and low positions of the actors"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Using levels makes the picture interesting.",
       "feedback": [
-        "",
         "Using levels makes the picture interesting.",
         "Using levels makes the picture interesting.",
-        "Using levels makes the picture interesting."
+        "Using levels makes the picture interesting.",
+        ""
       ]
     }
   ],
@@ -215,48 +215,48 @@
           "choices": [
             "Cool colours",
             "Grey",
-            "White",
-            "Warm colours"
+            "Warm colours",
+            "White"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Reds, oranges and yellows feel lively.",
           "feedback": [
             "Reds, oranges and yellows feel lively.",
             "Reds, oranges and yellows feel lively.",
-            "Reds, oranges and yellows feel lively.",
-            ""
+            "",
+            "Reds, oranges and yellows feel lively."
           ]
         },
         {
           "q": "What does low contrast feel like?",
           "choices": [
             "Loud and sharp",
-            "Angry",
             "Soft and calm",
+            "Angry",
             "Busy"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Close colours feel gentle.",
           "feedback": [
             "Close colours feel gentle.",
-            "Close colours feel gentle.",
             "",
+            "Close colours feel gentle.",
             "Close colours feel gentle."
           ]
         },
         {
           "q": "Dark purple with one pale light feels…",
           "choices": [
-            "Joyful",
             "Mysterious or spooky",
+            "Joyful",
             "Hot",
             "Sporty"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The dark and the pale spot create mystery.",
           "feedback": [
-            "The dark and the pale spot create mystery.",
             "",
+            "The dark and the pale spot create mystery.",
             "The dark and the pale spot create mystery.",
             "The dark and the pale spot create mystery."
           ]
@@ -266,18 +266,18 @@
         {
           "q": "Which palette suits a lonely scene?",
           "choices": [
-            "Grey-blue with little contrast",
             "Bright red and yellow",
             "Pink and orange",
-            "Neon green"
+            "Neon green",
+            "Grey-blue with little contrast"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Muted, quiet colours feel lonely.",
           "feedback": [
-            "",
             "Muted, quiet colours feel lonely.",
             "Muted, quiet colours feel lonely.",
-            "Muted, quiet colours feel lonely."
+            "Muted, quiet colours feel lonely.",
+            ""
           ]
         },
         {
@@ -285,16 +285,16 @@
           "choices": [
             "Because paint is cheap",
             "To fill space",
-            "By accident",
-            "To show the mood they want"
+            "To show the mood they want",
+            "By accident"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Choices create mood.",
           "feedback": [
             "Choices create mood.",
             "Choices create mood.",
-            "Choices create mood.",
-            ""
+            "",
+            "Choices create mood."
           ]
         }
       ],
@@ -379,7 +379,60 @@
         }
       ],
       "path": "life/fine-arts/colour-and-mood.html",
-      "card": "assets/units/fine-arts/lesson-1.svg"
+      "card": "assets/units/fine-arts/lesson-1.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "AQWkDfT2TH8",
+        "title": "Warm and Cool Colors Art Lesson for Kids",
+        "channel": "Color My Monday",
+        "minutes": 5,
+        "notice": "Sort the colours into warm and cool.",
+        "watch_for": [
+          "Which colours are warm?",
+          "Which are cool?",
+          "What mood does each create?"
+        ],
+        "after": {
+          "q": "Warm colours include…",
+          "choices": [
+            "red, orange and yellow",
+            "blue, green and purple",
+            "grey and black",
+            "white only"
+          ],
+          "answer": 0,
+          "explain": "Warm colours are reds, oranges and yellows.",
+          "feedback": [
+            "",
+            "Warm colours are reds, oranges and yellows.",
+            "Warm colours are reds, oranges and yellows.",
+            "Warm colours are reds, oranges and yellows."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Moses_Harris%2C_Prismatic_Colour_Wheel%2C_1766.jpg",
+          "w": 960,
+          "h": 1094,
+          "alt": "An old colour wheel from 1766 with red, yellow and blue and their mixes",
+          "caption": "Moses Harris’s colour wheel from 1766, one of the early printed colour wheels.",
+          "notice": "Find the warm side and the cool side.",
+          "credit": "Zenao1 (facsimile of Moses Harris)",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Moses_Harris,_Prismatic_Colour_Wheel,_1766.jpg",
+          "pos": "50% 40%"
+        }
+      ],
+      "activities": [
+        {
+          "type": "interactive",
+          "provider": "The Met",
+          "title": "MetKids",
+          "url": "https://archived.metmuseum.org/art/online-features/metkids/",
+          "desc": "Explore art by colour, line and time with the Met’s kids site."
+        }
+      ]
     },
     {
       "slug": "line-and-feeling",
@@ -473,32 +526,32 @@
           "q": "Which line feels calm?",
           "choices": [
             "Jagged zigzag",
-            "Thick scribble",
             "Smooth curve",
+            "Thick scribble",
             "Sharp spikes"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Smooth, gentle curves feel calm.",
           "feedback": [
             "Smooth, gentle curves feel calm.",
-            "Smooth, gentle curves feel calm.",
             "",
+            "Smooth, gentle curves feel calm.",
             "Smooth, gentle curves feel calm."
           ]
         },
         {
           "q": "Which line suggests movement?",
           "choices": [
-            "Short horizontal",
             "Diagonal",
+            "Short horizontal",
             "Flat",
             "None"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Diagonals feel active.",
           "feedback": [
-            "Diagonals feel active.",
             "",
+            "Diagonals feel active.",
             "Diagonals feel active.",
             "Diagonals feel active."
           ]
@@ -506,18 +559,18 @@
         {
           "q": "What do wavy lines often feel like?",
           "choices": [
-            "Playful or watery",
             "Angry",
             "Silent",
-            "Heavy"
+            "Heavy",
+            "Playful or watery"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "They look like waves or wind.",
           "feedback": [
-            "",
             "They look like waves or wind.",
             "They look like waves or wind.",
-            "They look like waves or wind."
+            "They look like waves or wind.",
+            ""
           ]
         }
       ],
@@ -527,32 +580,32 @@
           "choices": [
             "Smooth curve",
             "Dotted",
-            "Wavy",
-            "Jagged"
+            "Jagged",
+            "Wavy"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Sharp lines feel scary.",
           "feedback": [
             "Sharp lines feel scary.",
             "Sharp lines feel scary.",
-            "Sharp lines feel scary.",
-            ""
+            "",
+            "Sharp lines feel scary."
           ]
         },
         {
           "q": "Which tool changes a line’s feeling?",
           "choices": [
             "Eraser only",
-            "Ruler only",
             "Pressure and speed",
+            "Ruler only",
             "Nothing"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "How you draw it matters.",
           "feedback": [
             "How you draw it matters.",
-            "How you draw it matters.",
             "",
+            "How you draw it matters.",
             "How you draw it matters."
           ]
         }
@@ -638,7 +691,59 @@
         }
       ],
       "path": "life/fine-arts/line-and-feeling.html",
-      "card": "assets/units/fine-arts/lesson-2.svg"
+      "card": "assets/units/fine-arts/lesson-2.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "DQEVllmeWH4",
+        "title": "The Lines Song",
+        "channel": "Scratch Garden",
+        "minutes": 3,
+        "notice": "Count how many kinds of line you hear about.",
+        "watch_for": [
+          "Which lines are in the song?",
+          "Which feel calm?",
+          "Which feel excited?"
+        ],
+        "after": {
+          "q": "A line with sharp zigzags is…",
+          "choices": [
+            "jagged",
+            "smooth",
+            "dotted",
+            "wavy"
+          ],
+          "answer": 0,
+          "explain": "Jagged lines zigzag.",
+          "feedback": [
+            "",
+            "Jagged lines zigzag.",
+            "Jagged lines zigzag.",
+            "Jagged lines zigzag."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/960px-The_Great_Wave_off_Kanagawa.jpg",
+          "w": 960,
+          "h": 662,
+          "alt": "A woodblock print of a huge curling wave with Mount Fuji in the background",
+          "caption": "The Great Wave off Kanagawa by Hokusai, a Japanese woodblock print from about 1831.",
+          "notice": "Trace the curved wave lines, then the calm line of the mountain.",
+          "credit": "After Katsushika Hokusai",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "interactive",
+          "provider": "The Met",
+          "title": "MetKids",
+          "url": "https://archived.metmuseum.org/art/online-features/metkids/",
+          "desc": "Explore art by colour, line and time with the Met’s kids site."
+        }
+      ]
     },
     {
       "slug": "beat-and-rhythm",
@@ -732,16 +837,16 @@
         {
           "q": "What is a steady beat?",
           "choices": [
-            "A melody",
             "An even pulse",
+            "A melody",
             "The lyrics",
             "A loud note"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The pulse stays even.",
           "feedback": [
-            "The pulse stays even.",
             "",
+            "The pulse stays even.",
             "The pulse stays even.",
             "The pulse stays even."
           ]
@@ -749,18 +854,18 @@
         {
           "q": "What is rhythm?",
           "choices": [
-            "A pattern of long and short sounds",
             "The loudness",
             "The key",
-            "The singer"
+            "The singer",
+            "A pattern of long and short sounds"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Rhythm is the pattern.",
           "feedback": [
-            "",
             "Rhythm is the pattern.",
             "Rhythm is the pattern.",
-            "Rhythm is the pattern."
+            "Rhythm is the pattern.",
+            ""
           ]
         },
         {
@@ -768,16 +873,16 @@
           "choices": [
             "How high or low",
             "How loud",
-            "Who sings",
-            "How fast or slow"
+            "How fast or slow",
+            "Who sings"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "It is the speed of the beat.",
           "feedback": [
             "It is the speed of the beat.",
             "It is the speed of the beat.",
-            "It is the speed of the beat.",
-            ""
+            "",
+            "It is the speed of the beat."
           ]
         }
       ],
@@ -786,32 +891,32 @@
           "q": "A waltz is grouped in…",
           "choices": [
             "fours",
-            "twos only",
             "threes",
+            "twos only",
             "sevens"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "3 beats, strong-weak-weak.",
           "feedback": [
             "3 beats, strong-weak-weak.",
-            "3 beats, strong-weak-weak.",
             "",
+            "3 beats, strong-weak-weak.",
             "3 beats, strong-weak-weak."
           ]
         },
         {
           "q": "Which action keeps a steady beat?",
           "choices": [
-            "Tapping randomly",
             "Tapping your foot evenly",
+            "Tapping randomly",
             "Clapping off beat",
             "Stopping"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Even taps follow the beat.",
           "feedback": [
-            "Even taps follow the beat.",
             "",
+            "Even taps follow the beat.",
             "Even taps follow the beat.",
             "Even taps follow the beat."
           ]
@@ -898,7 +1003,59 @@
         }
       ],
       "path": "life/fine-arts/beat-and-rhythm.html",
-      "card": "assets/units/fine-arts/lesson-3.svg"
+      "card": "assets/units/fine-arts/lesson-3.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "HsZzcDjf_js",
+        "title": "What is the difference between beat and rhythm?",
+        "channel": "Music Explained",
+        "minutes": 4,
+        "notice": "Tap the beat along with the video.",
+        "watch_for": [
+          "What is the beat?",
+          "What is the rhythm?",
+          "Can you clap both?"
+        ],
+        "after": {
+          "q": "The steady pulse of music is the…",
+          "choices": [
+            "beat",
+            "melody",
+            "lyrics",
+            "rhythm only"
+          ],
+          "answer": 0,
+          "explain": "The beat is the pulse.",
+          "feedback": [
+            "",
+            "The beat is the pulse.",
+            "The beat is the pulse.",
+            "The beat is the pulse."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Djembe_drums.jpg/960px-Djembe_drums.jpg",
+          "w": 960,
+          "h": 640,
+          "alt": "Several djembe drums for sale in a craft village",
+          "caption": "Djembe drums for sale in the wood-carving village of Ahwiaa in Ghana.",
+          "notice": "Drums keep the beat for dancing and storytelling.",
+          "credit": "ZSM",
+          "license": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Djembe_drums.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "interactive",
+          "provider": "Chrome Music Lab",
+          "title": "Chrome Music Lab: Rhythm",
+          "url": "https://musiclab.chromeexperiments.com/Rhythm/",
+          "desc": "Make rhythms with a bouncing-ball pattern and different sounds."
+        }
+      ]
     },
     {
       "slug": "freeze-frames",
@@ -991,18 +1148,18 @@
         {
           "q": "What is a freeze frame?",
           "choices": [
-            "A still picture made by actors",
             "A moving dance",
             "A song",
-            "A script"
+            "A script",
+            "A still picture made by actors"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Actors hold a pose.",
           "feedback": [
-            "",
             "Actors hold a pose.",
             "Actors hold a pose.",
-            "Actors hold a pose."
+            "Actors hold a pose.",
+            ""
           ]
         },
         {
@@ -1010,32 +1167,32 @@
           "choices": [
             "To be silly",
             "To hide",
-            "To shorten the scene",
-            "To make the picture interesting"
+            "To make the picture interesting",
+            "To shorten the scene"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Levels guide the eyes.",
           "feedback": [
             "Levels guide the eyes.",
             "Levels guide the eyes.",
-            "Levels guide the eyes.",
-            ""
+            "",
+            "Levels guide the eyes."
           ]
         },
         {
           "q": "Which shows fear?",
           "choices": [
             "Slow smile",
-            "Hands on hips",
             "Wide eyes, hands raised",
+            "Hands on hips",
             "Yawn"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Wide eyes and raised hands show fear.",
           "feedback": [
             "Wide eyes and raised hands show fear.",
-            "Wide eyes and raised hands show fear.",
             "",
+            "Wide eyes and raised hands show fear.",
             "Wide eyes and raised hands show fear."
           ]
         }
@@ -1044,16 +1201,16 @@
         {
           "q": "Where should the audience look?",
           "choices": [
-            "At the floor",
             "At the focus",
+            "At the floor",
             "At the clock",
             "At the exit"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Actors help the audience look at the focus.",
           "feedback": [
-            "Actors help the audience look at the focus.",
             "",
+            "Actors help the audience look at the focus.",
             "Actors help the audience look at the focus.",
             "Actors help the audience look at the focus."
           ]
@@ -1061,18 +1218,18 @@
         {
           "q": "Which improves a tableau?",
           "choices": [
-            "Using all three levels and clear feelings",
             "All standing",
             "Looking at the floor",
-            "Moving around"
+            "Moving around",
+            "Using all three levels and clear feelings"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Variety and expression help.",
           "feedback": [
-            "",
             "Variety and expression help.",
             "Variety and expression help.",
-            "Variety and expression help."
+            "Variety and expression help.",
+            ""
           ]
         }
       ],
@@ -1157,7 +1314,50 @@
         }
       ],
       "path": "life/fine-arts/freeze-frames.html",
-      "card": "assets/units/fine-arts/lesson-4.svg"
+      "card": "assets/units/fine-arts/lesson-4.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "peDo55c4Bt0",
+        "title": "Tableau (freeze frame) - Drama Definitions",
+        "channel": "The Drama Coach - Lisa Southam",
+        "minutes": 2,
+        "notice": "Notice what makes a freeze frame work.",
+        "watch_for": [
+          "What is a tableau?",
+          "What do actors do with their bodies?",
+          "How long do they hold?"
+        ],
+        "after": {
+          "q": "A freeze frame is…",
+          "choices": [
+            "a still picture made by actors",
+            "a moving dance",
+            "a song",
+            "a script"
+          ],
+          "answer": 0,
+          "explain": "Actors hold a pose.",
+          "feedback": [
+            "",
+            "Actors hold a pose.",
+            "Actors hold a pose.",
+            "Actors hold a pose."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tableau_vivant_Caravaggio_%285%29.jpg/960px-Tableau_vivant_Caravaggio_%285%29.jpg",
+          "w": 960,
+          "h": 640,
+          "alt": "People posed still in costume to look like a painting",
+          "caption": "A tableau vivant, a “living picture,” of a Caravaggio painting performed in Braga, Portugal.",
+          "notice": "Notice the high, medium and low levels.",
+          "credit": "Joseolgon",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Tableau_vivant_Caravaggio_(5).jpg"
+        }
+      ]
     }
   ]
 }

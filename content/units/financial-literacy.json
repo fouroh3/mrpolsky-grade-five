@@ -28,48 +28,48 @@
       "choices": [
         "long-term",
         "impossible",
-        "a budget",
-        "short-term"
+        "short-term",
+        "a budget"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Short-term goals can be reached soon.",
       "feedback": [
         "Short-term goals can be reached soon.",
         "Short-term goals can be reached soon.",
-        "Short-term goals can be reached soon.",
-        ""
+        "",
+        "Short-term goals can be reached soon."
       ]
     },
     {
       "q": "Income minus expenses minus savings gives your…",
       "choices": [
         "goal",
-        "tax",
         "balance",
+        "tax",
         "price"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "The balance shows if the budget works.",
       "feedback": [
         "The balance shows if the budget works.",
-        "The balance shows if the budget works.",
         "",
+        "The balance shows if the budget works.",
         "The balance shows if the budget works."
       ]
     },
     {
       "q": "A deficit means…",
       "choices": [
-        "You saved a lot",
         "You plan to spend more than you have",
+        "You saved a lot",
         "You earned extra",
         "Everything is free"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "A deficit is below zero.",
       "feedback": [
-        "A deficit is below zero.",
         "",
+        "A deficit is below zero.",
         "A deficit is below zero.",
         "A deficit is below zero."
       ]
@@ -77,18 +77,18 @@
     {
       "q": "“Limited time only!” is trying to influence you with…",
       "choices": [
-        "urgency",
         "quality",
         "price comparison",
-        "a recipe"
+        "a recipe",
+        "urgency"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Urgency makes you rush.",
       "feedback": [
-        "",
         "Urgency makes you rush.",
         "Urgency makes you rush.",
-        "Urgency makes you rush."
+        "Urgency makes you rush.",
+        ""
       ]
     }
   ],
@@ -215,48 +215,48 @@
           "choices": [
             "Save for a car",
             "Save for college",
-            "Retire",
-            "Save for a $5 comic"
+            "Save for a $5 comic",
+            "Retire"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "A small amount can be saved soon.",
           "feedback": [
             "A small amount can be saved soon.",
             "A small amount can be saved soon.",
-            "A small amount can be saved soon.",
-            ""
+            "",
+            "A small amount can be saved soon."
           ]
         },
         {
           "q": "How long to save $40 at $8 a week?",
           "choices": [
             "4 weeks",
-            "6 weeks",
             "5 weeks",
+            "6 weeks",
             "8 weeks"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "40 ÷ 8 = 5.",
           "feedback": [
             "40 ÷ 8 = 5.",
-            "40 ÷ 8 = 5.",
             "",
+            "40 ÷ 8 = 5.",
             "40 ÷ 8 = 5."
           ]
         },
         {
           "q": "How can you reach a goal sooner?",
           "choices": [
-            "Save less",
             "Save more each week",
+            "Save less",
             "Wait",
             "Forget it"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "A bigger weekly amount means fewer weeks.",
           "feedback": [
-            "A bigger weekly amount means fewer weeks.",
             "",
+            "A bigger weekly amount means fewer weeks.",
             "A bigger weekly amount means fewer weeks.",
             "A bigger weekly amount means fewer weeks."
           ]
@@ -266,18 +266,18 @@
         {
           "q": "Which is long-term?",
           "choices": [
-            "Saving for a computer for high school",
             "A snack",
             "A pencil",
-            "A movie ticket"
+            "A movie ticket",
+            "Saving for a computer for high school"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "It takes years.",
           "feedback": [
-            "",
             "It takes years.",
             "It takes years.",
-            "It takes years."
+            "It takes years.",
+            ""
           ]
         },
         {
@@ -285,16 +285,16 @@
           "choices": [
             "It makes it cost less",
             "To skip saving",
-            "It is a rule",
-            "Small wins keep you going"
+            "Small wins keep you going",
+            "It is a rule"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Steps feel doable.",
           "feedback": [
             "Steps feel doable.",
             "Steps feel doable.",
-            "Steps feel doable.",
-            ""
+            "",
+            "Steps feel doable."
           ]
         }
       ],
@@ -379,7 +379,59 @@
         }
       ],
       "path": "life/financial-literacy/savings-goals.html",
-      "card": "assets/units/financial-literacy/lesson-1.svg"
+      "card": "assets/units/financial-literacy/lesson-1.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "94ie3J7e0BE",
+        "title": "Difference Between Short-term and Long-term Goals",
+        "channel": "Money Smart Kids GOBS",
+        "minutes": 3,
+        "notice": "Listen for how long each kind of goal takes.",
+        "watch_for": [
+          "Which examples are short-term?",
+          "Which are long-term?",
+          "What is your own goal?"
+        ],
+        "after": {
+          "q": "A long-term goal takes…",
+          "choices": [
+            "a year or more",
+            "a few days",
+            "one hour",
+            "no time"
+          ],
+          "answer": 0,
+          "explain": "Long-term goals take a year or more.",
+          "feedback": [
+            "",
+            "Long-term goals take a year or more.",
+            "Long-term goals take a year or more.",
+            "Long-term goals take a year or more."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Piggy-bank-968302.jpg/960px-Piggy-bank-968302.jpg",
+          "w": 960,
+          "h": 640,
+          "alt": "A homemade piggy bank made from a glass jar",
+          "caption": "A simple piggy bank made from a jar. Saving a little at a time adds up.",
+          "notice": "How would you decorate your savings jar?",
+          "credit": "stevepb",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Piggy-bank-968302.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Government of Canada",
+          "title": "Managing your money (Canada.ca)",
+          "url": "https://www.canada.ca/en/services/finance/manage.html",
+          "desc": "Plain-language money help to read with a grown-up."
+        }
+      ]
     },
     {
       "slug": "parts-of-a-budget",
@@ -474,32 +526,32 @@
           "q": "Which is income?",
           "choices": [
             "A snack",
-            "A gift you buy",
             "Allowance",
+            "A gift you buy",
             "A bill"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Income is money coming in.",
           "feedback": [
             "Income is money coming in.",
-            "Income is money coming in.",
             "",
+            "Income is money coming in.",
             "Income is money coming in."
           ]
         },
         {
           "q": "Which expense is flexible?",
           "choices": [
-            "A monthly fee",
             "Snacks",
+            "A monthly fee",
             "Rent",
             "Insurance"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "You can change snack spending.",
           "feedback": [
-            "You can change snack spending.",
             "",
+            "You can change snack spending.",
             "You can change snack spending.",
             "You can change snack spending."
           ]
@@ -507,18 +559,18 @@
         {
           "q": "What does a negative balance mean?",
           "choices": [
-            "You plan to spend more than you have",
             "You saved a lot",
             "You are rich",
-            "Nothing"
+            "Nothing",
+            "You plan to spend more than you have"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "It is a deficit.",
           "feedback": [
-            "",
             "It is a deficit.",
             "It is a deficit.",
-            "It is a deficit."
+            "It is a deficit.",
+            ""
           ]
         }
       ],
@@ -528,32 +580,32 @@
           "choices": [
             "Spend first",
             "Skip saving",
-            "Pay a friend",
-            "Save before you spend"
+            "Save before you spend",
+            "Pay a friend"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Saving first protects your goal.",
           "feedback": [
             "Saving first protects your goal.",
             "Saving first protects your goal.",
-            "Saving first protects your goal.",
-            ""
+            "",
+            "Saving first protects your goal."
           ]
         },
         {
           "q": "Income $80, expenses $50, savings $20. Balance?",
           "choices": [
             "$0",
-            "$30",
             "$10",
+            "$30",
             "$20"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "80 − 50 − 20 = 10.",
           "feedback": [
             "80 − 50 − 20 = 10.",
-            "80 − 50 − 20 = 10.",
             "",
+            "80 − 50 − 20 = 10.",
             "80 − 50 − 20 = 10."
           ]
         }
@@ -639,7 +691,46 @@
         }
       ],
       "path": "life/financial-literacy/parts-of-a-budget.html",
-      "card": "assets/units/financial-literacy/lesson-2.svg"
+      "card": "assets/units/financial-literacy/lesson-2.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "WRcgRimBac8",
+        "title": "Budgeting for Kids",
+        "channel": "MoneyMoments",
+        "minutes": 3,
+        "notice": "Spot income, expenses and savings.",
+        "watch_for": [
+          "What is income?",
+          "What is an expense?",
+          "What is left over?"
+        ],
+        "after": {
+          "q": "Money coming in is…",
+          "choices": [
+            "income",
+            "an expense",
+            "a deficit",
+            "a loan"
+          ],
+          "answer": 0,
+          "explain": "Income is money coming in.",
+          "feedback": [
+            "",
+            "Income is money coming in.",
+            "Income is money coming in.",
+            "Income is money coming in."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Government of Canada",
+          "title": "Managing your money (Canada.ca)",
+          "url": "https://www.canada.ca/en/services/finance/manage.html",
+          "desc": "Plain-language money help to read with a grown-up."
+        }
+      ]
     },
     {
       "slug": "build-a-budget",
@@ -730,16 +821,16 @@
         {
           "q": "What do you fund first?",
           "choices": [
-            "Wants",
             "Needs",
+            "Wants",
             "Prizes",
             "Decorations"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Needs come first.",
           "feedback": [
-            "Needs come first.",
             "",
+            "Needs come first.",
             "Needs come first.",
             "Needs come first."
           ]
@@ -747,18 +838,18 @@
         {
           "q": "If expenses are more than income, you should…",
           "choices": [
-            "trim a want",
             "spend more",
             "ignore it",
-            "buy more snacks"
+            "buy more snacks",
+            "trim a want"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Cut wants first.",
           "feedback": [
-            "",
             "Cut wants first.",
             "Cut wants first.",
-            "Cut wants first."
+            "Cut wants first.",
+            ""
           ]
         },
         {
@@ -766,16 +857,16 @@
           "choices": [
             "To be wasteful",
             "To burn it",
-            "No reason",
-            "For surprises and next time"
+            "For surprises and next time",
+            "No reason"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "A cushion protects you.",
           "feedback": [
             "A cushion protects you.",
             "A cushion protects you.",
-            "A cushion protects you.",
-            ""
+            "",
+            "A cushion protects you."
           ]
         }
       ],
@@ -784,32 +875,32 @@
           "q": "Income $100. You plan $60 snacks, $30 decorations, $20 music. What is wrong?",
           "choices": [
             "Nothing",
-            "Too little spent",
             "It totals $110, which is over budget",
+            "Too little spent",
             "Too many snacks"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "It is $10 over.",
           "feedback": [
             "It is $10 over.",
-            "It is $10 over.",
             "",
+            "It is $10 over.",
             "It is $10 over."
           ]
         },
         {
           "q": "Which is a want?",
           "choices": [
-            "Snacks",
             "Music",
+            "Snacks",
             "Thank-you cards",
             "Water"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Music is nice but not needed.",
           "feedback": [
-            "Music is nice but not needed.",
             "",
+            "Music is nice but not needed.",
             "Music is nice but not needed.",
             "Music is nice but not needed."
           ]
@@ -896,7 +987,46 @@
         }
       ],
       "path": "life/financial-literacy/build-a-budget.html",
-      "card": "assets/units/financial-literacy/lesson-3.svg"
+      "card": "assets/units/financial-literacy/lesson-3.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "cYGiipJOiLg",
+        "title": "Financial Literacy: Making a Budget",
+        "channel": "Learn Bright",
+        "minutes": 5,
+        "notice": "Follow the steps to build a budget.",
+        "watch_for": [
+          "What is the first step?",
+          "What goes in expenses?",
+          "How do they check the balance?"
+        ],
+        "after": {
+          "q": "To check a budget you compare…",
+          "choices": [
+            "income and expenses",
+            "colours",
+            "names",
+            "dates"
+          ],
+          "answer": 0,
+          "explain": "A budget works when income covers expenses.",
+          "feedback": [
+            "",
+            "A budget works when income covers expenses.",
+            "A budget works when income covers expenses.",
+            "A budget works when income covers expenses."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Government of Canada",
+          "title": "Managing your money (Canada.ca)",
+          "url": "https://www.canada.ca/en/services/finance/manage.html",
+          "desc": "Plain-language money help to read with a grown-up."
+        }
+      ]
     },
     {
       "slug": "consumer-choices",
@@ -991,18 +1121,18 @@
         {
           "q": "Which is an influence on a choice?",
           "choices": [
-            "Price",
             "The weather only",
             "Nothing",
-            "Luck"
+            "Luck",
+            "Price"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Price is a big one.",
           "feedback": [
-            "",
             "Price is a big one.",
             "Price is a big one.",
-            "Price is a big one."
+            "Price is a big one.",
+            ""
           ]
         },
         {
@@ -1010,32 +1140,32 @@
           "choices": [
             "facts",
             "quality",
-            "a review",
-            "urgency"
+            "urgency",
+            "a review"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "It makes you rush.",
           "feedback": [
             "It makes you rush.",
             "It makes you rush.",
-            "It makes you rush.",
-            ""
+            "",
+            "It makes you rush."
           ]
         },
         {
           "q": "What is a smart question before buying?",
           "choices": [
             "What is the colour?",
-            "What do my friends think?",
             "Do I need it and can I find it cheaper?",
+            "What do my friends think?",
             "Is it shiny?"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Compare and think.",
           "feedback": [
             "Compare and think.",
-            "Compare and think.",
             "",
+            "Compare and think.",
             "Compare and think."
           ]
         }
@@ -1044,16 +1174,16 @@
         {
           "q": "A friend says everyone has the new shoes. This is…",
           "choices": [
-            "a fact",
             "peer pressure",
+            "a fact",
             "price",
             "quality"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "It uses belonging.",
           "feedback": [
-            "It uses belonging.",
             "",
+            "It uses belonging.",
             "It uses belonging.",
             "It uses belonging."
           ]
@@ -1061,18 +1191,18 @@
         {
           "q": "Which gives the most reliable information about a product?",
           "choices": [
-            "Many detailed reviews and tests",
             "The ad",
             "A celebrity",
-            "The box"
+            "The box",
+            "Many detailed reviews and tests"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Independent reviews help.",
           "feedback": [
-            "",
             "Independent reviews help.",
             "Independent reviews help.",
-            "Independent reviews help."
+            "Independent reviews help.",
+            ""
           ]
         }
       ],
@@ -1157,7 +1287,59 @@
         }
       ],
       "path": "life/financial-literacy/consumer-choices.html",
-      "card": "assets/units/financial-literacy/lesson-4.svg"
+      "card": "assets/units/financial-literacy/lesson-4.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "NEsGX1ck2F4",
+        "title": "Ruff Ruffman: Say Cheese! How Ads Work",
+        "channel": "PBS KIDS",
+        "minutes": 4,
+        "notice": "Find the tricks the ad uses.",
+        "watch_for": [
+          "What does the ad want you to feel?",
+          "Which trick is used?",
+          "What would you ask before buying?"
+        ],
+        "after": {
+          "q": "Ads are made to…",
+          "choices": [
+            "persuade you to buy",
+            "teach spelling",
+            "give homework",
+            "tell time"
+          ],
+          "answer": 0,
+          "explain": "Advertising tries to persuade.",
+          "feedback": [
+            "",
+            "Advertising tries to persuade.",
+            "Advertising tries to persuade.",
+            "Advertising tries to persuade."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Billboard_advertising_Stevenson%27s_Bread_Vancouver_circa_1926.jpg/960px-Billboard_advertising_Stevenson%27s_Bread_Vancouver_circa_1926.jpg",
+          "w": 960,
+          "h": 668,
+          "alt": "A large painted billboard advertising bread in Vancouver around 1926",
+          "caption": "A billboard ad for Stevenson’s Bread in Vancouver, about 1926. Ads have been trying to influence choices for a long time.",
+          "notice": "What is this ad trying to make you feel?",
+          "credit": "Stuart Thomson (photographer)",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Billboard_advertising_Stevenson's_Bread_Vancouver_circa_1926.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Government of Canada",
+          "title": "Managing your money (Canada.ca)",
+          "url": "https://www.canada.ca/en/services/finance/manage.html",
+          "desc": "Plain-language money help to read with a grown-up."
+        }
+      ]
     }
   ]
 }

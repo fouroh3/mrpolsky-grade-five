@@ -28,18 +28,18 @@
     {
       "q": "Canada’s Food Guide suggests filling about half your plate with…",
       "choices": [
-        "vegetables and fruits",
         "sweet treats",
         "only protein",
-        "only grains"
+        "only grains",
+        "vegetables and fruits"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Half the plate should be vegetables and fruits.",
       "feedback": [
-        "",
         "Half the plate should be vegetables and fruits.",
         "Half the plate should be vegetables and fruits.",
-        "Half the plate should be vegetables and fruits."
+        "Half the plate should be vegetables and fruits.",
+        ""
       ]
     },
     {
@@ -47,48 +47,48 @@
       "choices": [
         "I run for a sticker.",
         "I run so my coach is happy.",
-        "I run to win a prize.",
-        "I run because it makes me feel great."
+        "I run because it makes me feel great.",
+        "I run to win a prize."
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Internal motivation comes from inside you.",
       "feedback": [
         "Internal motivation comes from inside you.",
         "Internal motivation comes from inside you.",
-        "Internal motivation comes from inside you.",
-        ""
+        "",
+        "Internal motivation comes from inside you."
       ]
     },
     {
       "q": "What does active listening include?",
       "choices": [
         "Planning your reply while they talk",
-        "Looking at your phone",
         "Looking at the speaker and saying back what you heard",
+        "Looking at your phone",
         "Interrupting"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Show you heard them.",
       "feedback": [
         "Show you heard them.",
-        "Show you heard them.",
         "",
+        "Show you heard them.",
         "Show you heard them."
       ]
     },
     {
       "q": "If someone says “stop”, you should…",
       "choices": [
-        "keep going if it is a joke",
         "stop right away",
+        "keep going if it is a joke",
         "ask them to explain",
         "wait to see if they mean it"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "A “stop” or “no” is always respected.",
       "feedback": [
-        "A “stop” or “no” is always respected.",
         "",
+        "A “stop” or “no” is always respected.",
         "A “stop” or “no” is always respected.",
         "A “stop” or “no” is always respected."
       ]
@@ -217,18 +217,18 @@
         {
           "q": "About how much of your plate should be vegetables and fruits?",
           "choices": [
-            "Half",
             "A quarter",
             "A tenth",
-            "None"
+            "None",
+            "Half"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Half the plate.",
           "feedback": [
-            "",
             "Half the plate.",
             "Half the plate.",
-            "Half the plate."
+            "Half the plate.",
+            ""
           ]
         },
         {
@@ -236,32 +236,32 @@
           "choices": [
             "Only gives sugar",
             "Replaces water",
-            "Makes you hungry",
-            "Builds and repairs your body"
+            "Builds and repairs your body",
+            "Makes you hungry"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Protein supports growth and repair.",
           "feedback": [
             "Protein supports growth and repair.",
             "Protein supports growth and repair.",
-            "Protein supports growth and repair.",
-            ""
+            "",
+            "Protein supports growth and repair."
           ]
         },
         {
           "q": "Which is the best drink for most meals?",
           "choices": [
             "Soda",
-            "Candy drink",
             "Water",
+            "Candy drink",
             "Energy drink"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Water is the drink of choice.",
           "feedback": [
             "Water is the drink of choice.",
-            "Water is the drink of choice.",
             "",
+            "Water is the drink of choice.",
             "Water is the drink of choice."
           ]
         }
@@ -270,16 +270,16 @@
         {
           "q": "Which breakfast is most balanced?",
           "choices": [
-            "A donut",
             "Oatmeal with berries and a glass of milk",
+            "A donut",
             "Candy",
             "Only juice"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Grain, fruit and protein.",
           "feedback": [
-            "Grain, fruit and protein.",
             "",
+            "Grain, fruit and protein.",
             "Grain, fruit and protein.",
             "Grain, fruit and protein."
           ]
@@ -287,18 +287,18 @@
         {
           "q": "Why is eating slowly helpful?",
           "choices": [
-            "You notice when you are full",
             "It makes food bigger",
             "It saves time",
-            "It is a rule"
+            "It is a rule",
+            "You notice when you are full"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Slow eating helps you tune in.",
           "feedback": [
-            "",
             "Slow eating helps you tune in.",
             "Slow eating helps you tune in.",
-            "Slow eating helps you tune in."
+            "Slow eating helps you tune in.",
+            ""
           ]
         }
       ],
@@ -383,7 +383,59 @@
         }
       ],
       "path": "life/health-wellness/fuel-your-body.html",
-      "card": "assets/units/health-wellness/lesson-1.svg"
+      "card": "assets/units/health-wellness/lesson-1.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "CsvBBfRDjbg",
+        "title": "New Canadian Food Guide",
+        "channel": "TVOkids",
+        "minutes": 3,
+        "notice": "Spot the plate and what goes on each part.",
+        "watch_for": [
+          "What fills half the plate?",
+          "What is the drink of choice?",
+          "What would you change in your lunch?"
+        ],
+        "after": {
+          "q": "Half of the plate is…",
+          "choices": [
+            "vegetables and fruits",
+            "candy",
+            "only bread",
+            "only meat"
+          ],
+          "answer": 0,
+          "explain": "The Food Guide plate is half vegetables and fruits.",
+          "feedback": [
+            "",
+            "The Food Guide plate is half vegetables and fruits.",
+            "The Food Guide plate is half vegetables and fruits.",
+            "The Food Guide plate is half vegetables and fruits."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Vegetables_on_a_market_stall_in_Lannion.jpg/960px-Vegetables_on_a_market_stall_in_Lannion.jpg",
+          "w": 960,
+          "h": 723,
+          "alt": "A market stall piled with fresh vegetables",
+          "caption": "Vegetables on a market stall in Lannion, France. Vegetables and fruits fill half the Food Guide plate.",
+          "notice": "How many colours can you count?",
+          "credit": "Syced",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vegetables_on_a_market_stall_in_Lannion.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Health Canada",
+          "title": "Canada’s Food Guide",
+          "url": "https://www.canada.ca/en/health-canada/services/food-guide.html",
+          "desc": "The Food Guide plate and healthy eating tips."
+        }
+      ]
     },
     {
       "slug": "move-and-motivation",
@@ -477,48 +529,48 @@
           "choices": [
             "I play to get a prize.",
             "I play because my friend says so.",
-            "I play so I win money.",
-            "I play soccer because it is fun."
+            "I play soccer because it is fun.",
+            "I play so I win money."
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Fun is inside you.",
           "feedback": [
             "Fun is inside you.",
             "Fun is inside you.",
-            "Fun is inside you.",
-            ""
+            "",
+            "Fun is inside you."
           ]
         },
         {
           "q": "How much activity do the guidelines suggest for ages 5 to 13?",
           "choices": [
             "10 minutes a week",
-            "Only on weekends",
             "At least 60 minutes a day",
+            "Only on weekends",
             "None"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Aim for at least an hour of energetic play.",
           "feedback": [
             "Aim for at least an hour of energetic play.",
-            "Aim for at least an hour of energetic play.",
             "",
+            "Aim for at least an hour of energetic play.",
             "Aim for at least an hour of energetic play."
           ]
         },
         {
           "q": "What can help if you do not feel like moving?",
           "choices": [
-            "Giving up",
             "Finding a friend or a fun activity",
+            "Giving up",
             "Waiting for summer",
             "Blaming yourself"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Solve the barrier.",
           "feedback": [
-            "Solve the barrier.",
             "",
+            "Solve the barrier.",
             "Solve the barrier.",
             "Solve the barrier."
           ]
@@ -528,18 +580,18 @@
         {
           "q": "Which is an external factor?",
           "choices": [
-            "A friend invites you",
             "You feel proud",
             "You enjoy the game",
-            "You are curious"
+            "You are curious",
+            "A friend invites you"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Friends are outside you.",
           "feedback": [
-            "",
             "Friends are outside you.",
             "Friends are outside you.",
-            "Friends are outside you."
+            "Friends are outside you.",
+            ""
           ]
         },
         {
@@ -547,16 +599,16 @@
           "choices": [
             "Doing everything on Sunday",
             "Waiting to feel like it",
-            "Skipping sleep",
-            "Doing a little every day at the same time"
+            "Doing a little every day at the same time",
+            "Skipping sleep"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Routines make habits.",
           "feedback": [
             "Routines make habits.",
             "Routines make habits.",
-            "Routines make habits.",
-            ""
+            "",
+            "Routines make habits."
           ]
         }
       ],
@@ -641,7 +693,59 @@
         }
       ],
       "path": "life/health-wellness/move-and-motivation.html",
-      "card": "assets/units/health-wellness/lesson-2.svg"
+      "card": "assets/units/health-wellness/lesson-2.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "eNqJYIns4Rk",
+        "title": "Types of Motivation: Intrinsic and Extrinsic",
+        "channel": "LearnFree",
+        "minutes": 1,
+        "notice": "Decide which kind of motivation each example shows.",
+        "watch_for": [
+          "Which comes from inside?",
+          "Which comes from a reward?",
+          "Which one keeps you going?"
+        ],
+        "after": {
+          "q": "Intrinsic motivation comes from…",
+          "choices": [
+            "inside you",
+            "a prize",
+            "other people",
+            "the weather"
+          ],
+          "answer": 0,
+          "explain": "Intrinsic means from inside.",
+          "feedback": [
+            "",
+            "Intrinsic means from inside.",
+            "Intrinsic means from inside.",
+            "Intrinsic means from inside."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Rideau_Canal_skating_6964.jpg/960px-Rideau_Canal_skating_6964.jpg",
+          "w": 960,
+          "h": 720,
+          "alt": "People skating on the frozen Rideau Canal in Ottawa",
+          "caption": "The Rideau Canal Skateway in Ottawa is a winter activity many people do just for fun.",
+          "notice": "Is this internal or external motivation? It could be both.",
+          "credit": "Ahunt",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Rideau_Canal_skating_6964.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "CSEP",
+          "title": "24-Hour Movement Guidelines (ages 5 to 17)",
+          "url": "https://csepguidelines.ca/guidelines/children-youth/",
+          "desc": "The Canadian guidelines for activity, sleep and screens."
+        }
+      ]
     },
     {
       "slug": "listen-and-share",
@@ -735,32 +839,32 @@
           "q": "What is active listening?",
           "choices": [
             "Waiting to talk",
-            "Looking away",
             "Giving full attention and showing you heard",
+            "Looking away",
             "Fixing the problem right away"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "It means paying attention and checking you understood.",
           "feedback": [
             "It means paying attention and checking you understood.",
-            "It means paying attention and checking you understood.",
             "",
+            "It means paying attention and checking you understood.",
             "It means paying attention and checking you understood."
           ]
         },
         {
           "q": "Which is an “I” message?",
           "choices": [
-            "“You never include me.”",
             "“I feel left out when I am not asked.”",
+            "“You never include me.”",
             "“You are mean.”",
             "“Everyone hates this.”"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "It starts with I and names a feeling.",
           "feedback": [
-            "It starts with I and names a feeling.",
             "",
+            "It starts with I and names a feeling.",
             "It starts with I and names a feeling.",
             "It starts with I and names a feeling."
           ]
@@ -768,18 +872,18 @@
         {
           "q": "What is a good question to start with?",
           "choices": [
-            "“What happened?”",
             "“Why are you being silly?”",
             "“Didn’t I tell you?”",
-            "“Who started it?”"
+            "“Who started it?”",
+            "“What happened?”"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Open questions invite sharing.",
           "feedback": [
-            "",
             "Open questions invite sharing.",
             "Open questions invite sharing.",
-            "Open questions invite sharing."
+            "Open questions invite sharing.",
+            ""
           ]
         }
       ],
@@ -789,32 +893,32 @@
           "choices": [
             "“Just do not worry.”",
             "“I got a better mark.”",
-            "“Everyone gets nervous.”",
-            "“That sounds stressful. Want to practise together?”"
+            "“That sounds stressful. Want to practise together?”",
+            "“Everyone gets nervous.”"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "You show you heard and offer help.",
           "feedback": [
             "You show you heard and offer help.",
             "You show you heard and offer help.",
-            "You show you heard and offer help.",
-            ""
+            "",
+            "You show you heard and offer help."
           ]
         },
         {
           "q": "Two people want different games. A compromise is…",
           "choices": [
             "Fighting",
-            "One always wins",
             "trying one game first and the other next",
+            "One always wins",
             "Skipping both"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Each side gives a little.",
           "feedback": [
             "Each side gives a little.",
-            "Each side gives a little.",
             "",
+            "Each side gives a little.",
             "Each side gives a little."
           ]
         }
@@ -900,7 +1004,46 @@
         }
       ],
       "path": "life/health-wellness/listen-and-share.html",
-      "card": "assets/units/health-wellness/lesson-3.svg"
+      "card": "assets/units/health-wellness/lesson-3.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "BW82k7lwI_U",
+        "title": "Active Listening: How To Communicate Effectively",
+        "channel": "AMAZE Org",
+        "minutes": 5,
+        "notice": "Watch the body language and the questions.",
+        "watch_for": [
+          "What does the listener do with their face and body?",
+          "What do they say back?",
+          "Think of when you were really heard."
+        ],
+        "after": {
+          "q": "Active listening includes…",
+          "choices": [
+            "showing you heard by saying it back",
+            "planning your reply",
+            "looking away",
+            "interrupting"
+          ],
+          "answer": 0,
+          "explain": "Repeat back what you heard.",
+          "feedback": [
+            "",
+            "Repeat back what you heard.",
+            "Repeat back what you heard.",
+            "Repeat back what you heard."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Kids Help Phone",
+          "title": "Kids Help Phone",
+          "url": "https://kidshelpphone.ca/",
+          "desc": "Free 24/7 support in Canada. Call, text or chat any time."
+        }
+      ]
     },
     {
       "slug": "respect-and-consent",
@@ -993,16 +1136,16 @@
         {
           "q": "What should you do when someone says “stop”?",
           "choices": [
-            "Keep going if it is funny",
             "Stop right away",
+            "Keep going if it is funny",
             "Ask them why",
             "Wait for a second time"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Stop means stop.",
           "feedback": [
-            "Stop means stop.",
             "",
+            "Stop means stop.",
             "Stop means stop.",
             "Stop means stop."
           ]
@@ -1010,18 +1153,18 @@
         {
           "q": "Which shows respect online?",
           "choices": [
-            "Ask a friend before posting their photo",
             "Post it anyway",
             "Share their messages",
-            "Tag them without asking"
+            "Tag them without asking",
+            "Ask a friend before posting their photo"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Ask first.",
           "feedback": [
-            "",
             "Ask first.",
             "Ask first.",
-            "Ask first."
+            "Ask first.",
+            ""
           ]
         },
         {
@@ -1029,16 +1172,16 @@
           "choices": [
             "stay quiet",
             "try harder to be polite",
-            "blame yourself",
-            "walk away and tell a trusted adult"
+            "walk away and tell a trusted adult",
+            "blame yourself"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "It is not your fault, and adults can help.",
           "feedback": [
             "It is not your fault, and adults can help.",
             "It is not your fault, and adults can help.",
-            "It is not your fault, and adults can help.",
-            ""
+            "",
+            "It is not your fault, and adults can help."
           ]
         }
       ],
@@ -1047,32 +1190,32 @@
           "q": "A classmate does not want a hug. What can you offer?",
           "choices": [
             "A hug anyway",
-            "A tease",
             "A wave or a high five",
+            "A tease",
             "Nothing"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "There are other friendly ways.",
           "feedback": [
             "There are other friendly ways.",
-            "There are other friendly ways.",
             "",
+            "There are other friendly ways.",
             "There are other friendly ways."
           ]
         },
         {
           "q": "Can a person change their mind after saying yes?",
           "choices": [
-            "No",
             "Yes, at any time",
+            "No",
             "Only on Tuesdays",
             "Only with a reason"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Consent can change.",
           "feedback": [
-            "Consent can change.",
             "",
+            "Consent can change.",
             "Consent can change.",
             "Consent can change."
           ]
@@ -1159,7 +1302,46 @@
         }
       ],
       "path": "life/health-wellness/respect-and-consent.html",
-      "card": "assets/units/health-wellness/lesson-4.svg"
+      "card": "assets/units/health-wellness/lesson-4.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "1wOqcU79Rh8",
+        "title": "Consent And Communication",
+        "channel": "AMAZE Org",
+        "minutes": 2,
+        "notice": "Listen for how people can ask, say yes or say no.",
+        "watch_for": [
+          "How can you ask?",
+          "What are ways to say no?",
+          "What should you do if someone does not stop?"
+        ],
+        "after": {
+          "q": "If someone says no, you…",
+          "choices": [
+            "respect it",
+            "ask again right away",
+            "wait and see",
+            "tease them"
+          ],
+          "answer": 0,
+          "explain": "A no is always respected.",
+          "feedback": [
+            "",
+            "A no is always respected.",
+            "A no is always respected.",
+            "A no is always respected."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Kids Help Phone",
+          "title": "Kids Help Phone",
+          "url": "https://kidshelpphone.ca/",
+          "desc": "Free 24/7 support in Canada. Call, text or chat any time."
+        }
+      ]
     },
     {
       "slug": "growing-and-changing",
@@ -1254,18 +1436,18 @@
         {
           "q": "Is it normal to start changing earlier or later than friends?",
           "choices": [
-            "Yes",
             "No, it means something is wrong",
             "Only for some people",
-            "Never"
+            "Never",
+            "Yes"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "There is a wide normal range.",
           "feedback": [
-            "",
             "There is a wide normal range.",
             "There is a wide normal range.",
-            "There is a wide normal range."
+            "There is a wide normal range.",
+            ""
           ]
         },
         {
@@ -1273,32 +1455,32 @@
           "choices": [
             "Skipping meals",
             "Staying up late",
-            "Avoiding water",
-            "Getting enough sleep"
+            "Getting enough sleep",
+            "Avoiding water"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Sleep supports growth.",
           "feedback": [
             "Sleep supports growth.",
             "Sleep supports growth.",
-            "Sleep supports growth.",
-            ""
+            "",
+            "Sleep supports growth."
           ]
         },
         {
           "q": "Who can you ask about your body?",
           "choices": [
             "Only the internet",
-            "No one",
             "A trusted adult, nurse or doctor",
+            "No one",
             "Only friends"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Trusted people give reliable answers.",
           "feedback": [
             "Trusted people give reliable answers.",
-            "Trusted people give reliable answers.",
             "",
+            "Trusted people give reliable answers.",
             "Trusted people give reliable answers."
           ]
         }
@@ -1307,16 +1489,16 @@
         {
           "q": "Your friend is teased about changing. What is kind?",
           "choices": [
-            "Join in",
             "Stand up for them and be kind",
+            "Join in",
             "Laugh",
             "Ignore it"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Kindness makes everyone safe.",
           "feedback": [
-            "Kindness makes everyone safe.",
             "",
+            "Kindness makes everyone safe.",
             "Kindness makes everyone safe.",
             "Kindness makes everyone safe."
           ]
@@ -1324,18 +1506,18 @@
         {
           "q": "Why do sweat and body odour increase?",
           "choices": [
-            "Your body makes more sweat and oil as you grow",
             "You are dirty",
             "It is a mistake",
-            "It means you are sick"
+            "It means you are sick",
+            "Your body makes more sweat and oil as you grow"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "It is part of normal changes.",
           "feedback": [
-            "",
             "It is part of normal changes.",
             "It is part of normal changes.",
-            "It is part of normal changes."
+            "It is part of normal changes.",
+            ""
           ]
         }
       ],
@@ -1420,7 +1602,46 @@
         }
       ],
       "path": "life/health-wellness/growing-and-changing.html",
-      "card": "assets/units/health-wellness/lesson-5.svg"
+      "card": "assets/units/health-wellness/lesson-5.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "00BYyDr8Xdg",
+        "title": "Taking Care of Your Body During Puberty",
+        "channel": "AMAZE Org",
+        "minutes": 3,
+        "notice": "Listen for the simple habits that help.",
+        "watch_for": [
+          "Which habits help?",
+          "Who can you ask?",
+          "What is one habit you will keep?"
+        ],
+        "after": {
+          "q": "Healthy habits during growth include…",
+          "choices": [
+            "sleep, hygiene and good food",
+            "skipping meals",
+            "staying up late",
+            "avoiding water"
+          ],
+          "answer": 0,
+          "explain": "Sleep, hygiene and food support growth.",
+          "feedback": [
+            "",
+            "Sleep, hygiene and food support growth.",
+            "Sleep, hygiene and food support growth.",
+            "Sleep, hygiene and food support growth."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Kids Help Phone",
+          "title": "Kids Help Phone",
+          "url": "https://kidshelpphone.ca/",
+          "desc": "Free 24/7 support in Canada. Call, text or chat any time."
+        }
+      ]
     }
   ]
 }

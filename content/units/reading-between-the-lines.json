@@ -27,18 +27,18 @@
     {
       "q": "What is an inference?",
       "choices": [
-        "A smart conclusion from clues in the text plus what you already know",
         "A wild guess with no clues",
         "A word the author repeats",
-        "The title of the story"
+        "The title of the story",
+        "A smart conclusion from clues in the text plus what you already know"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "An inference uses evidence. A guess does not.",
       "feedback": [
-        "",
         "An inference uses evidence. A guess does not.",
         "An inference uses evidence. A guess does not.",
-        "An inference uses evidence. A guess does not."
+        "An inference uses evidence. A guess does not.",
+        ""
       ]
     },
     {
@@ -46,48 +46,48 @@
       "choices": [
         "I just feel like she is nervous.",
         "My friend thinks so.",
-        "It sounds like a sad story.",
-        "The text says, “Her hands shook as she opened the door.”"
+        "The text says, “Her hands shook as she opened the door.”",
+        "It sounds like a sad story."
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Evidence points to the words or details in the text.",
       "feedback": [
         "Evidence points to the words or details in the text.",
         "Evidence points to the words or details in the text.",
-        "Evidence points to the words or details in the text.",
-        ""
+        "",
+        "Evidence points to the words or details in the text."
       ]
     },
     {
       "q": "A story told by “I” uses which point of view?",
       "choices": [
         "Third person",
-        "Second person",
         "First person",
+        "Second person",
         "Fourth person"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "The narrator is a character who says “I”.",
       "feedback": [
         "The narrator is a character who says “I”.",
-        "The narrator is a character who says “I”.",
         "",
+        "The narrator is a character who says “I”.",
         "The narrator is a character who says “I”."
       ]
     },
     {
       "q": "Which is the strongest evidence for an argument?",
       "choices": [
-        "“Everyone knows it is true.”",
         "A fact from a survey of 200 students",
+        "“Everyone knows it is true.”",
         "The author’s opinion",
         "A single story about one friend"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Facts and numbers that fit the claim are stronger than opinions.",
       "feedback": [
-        "Facts and numbers that fit the claim are stronger than opinions.",
         "",
+        "Facts and numbers that fit the claim are stronger than opinions.",
         "Facts and numbers that fit the claim are stronger than opinions.",
         "Facts and numbers that fit the claim are stronger than opinions."
       ]
@@ -218,18 +218,18 @@
         {
           "q": "What is the difference between an inference and a guess?",
           "choices": [
-            "An inference is based on clues",
             "An inference is always true",
             "A guess uses more evidence",
-            "They are the same thing"
+            "They are the same thing",
+            "An inference is based on clues"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Clues are what make it an inference.",
           "feedback": [
-            "",
             "Clues are what make it an inference.",
             "Clues are what make it an inference.",
-            "Clues are what make it an inference."
+            "Clues are what make it an inference.",
+            ""
           ]
         },
         {
@@ -237,32 +237,32 @@
           "choices": [
             "Sara just ate lunch",
             "Sara is angry at her lunchbox",
-            "Sara is going to a party",
-            "Sara is hungry"
+            "Sara is hungry",
+            "Sara is going to a party"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "An empty lunchbox and a rubbed stomach suggest hunger.",
           "feedback": [
             "An empty lunchbox and a rubbed stomach suggest hunger.",
             "An empty lunchbox and a rubbed stomach suggest hunger.",
-            "An empty lunchbox and a rubbed stomach suggest hunger.",
-            ""
+            "",
+            "An empty lunchbox and a rubbed stomach suggest hunger."
           ]
         },
         {
           "q": "Which makes an inference stronger?",
           "choices": [
             "Using fewer clues",
-            "Choosing a surprising answer",
             "More clues that point the same way",
+            "Choosing a surprising answer",
             "Skipping what you know"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Several matching clues make a stronger inference.",
           "feedback": [
             "Several matching clues make a stronger inference.",
-            "Several matching clues make a stronger inference.",
             "",
+            "Several matching clues make a stronger inference.",
             "Several matching clues make a stronger inference."
           ]
         }
@@ -271,16 +271,16 @@
         {
           "q": "Clues: sunscreen, a swimsuit, a towel on a car seat. What can you infer?",
           "choices": [
-            "The family is going skiing",
             "The family is going to the beach or pool",
+            "The family is going skiing",
             "It is snowing",
             "They are going to school"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Sunscreen, a swimsuit and a towel are things you take to swim.",
           "feedback": [
-            "Sunscreen, a swimsuit and a towel are things you take to swim.",
             "",
+            "Sunscreen, a swimsuit and a towel are things you take to swim.",
             "Sunscreen, a swimsuit and a towel are things you take to swim.",
             "Sunscreen, a swimsuit and a towel are things you take to swim."
           ]
@@ -288,18 +288,18 @@
         {
           "q": "Which sentence completes “I read… I know… so I think…” best?",
           "choices": [
-            "I read that he yawned and rubbed his eyes. I know that people do that when tired, so I think he is sleepy.",
             "I think he is sleepy because I like sleeping.",
             "He yawned. He is a yawner.",
-            "I know he is tired because everyone is."
+            "I know he is tired because everyone is.",
+            "I read that he yawned and rubbed his eyes. I know that people do that when tired, so I think he is sleepy."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "A good inference names the clue and what you know.",
           "feedback": [
-            "",
             "A good inference names the clue and what you know.",
             "A good inference names the clue and what you know.",
-            "A good inference names the clue and what you know."
+            "A good inference names the clue and what you know.",
+            ""
           ]
         }
       ],
@@ -399,7 +399,59 @@
         ]
       },
       "path": "la/reading-between-the-lines/making-inferences.html",
-      "card": "assets/units/reading-between-the-lines/lesson-1.svg"
+      "card": "assets/units/reading-between-the-lines/lesson-1.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "JdaD2FZQFEY",
+        "title": "Inferences | Making Inferences",
+        "channel": "GrammarSongs by Melissa",
+        "minutes": 6,
+        "notice": "Listen for how the video turns clues into an inference.",
+        "watch_for": [
+          "Which clues does the video use?",
+          "What do you already know that helps?",
+          "Think of your own inference."
+        ],
+        "after": {
+          "q": "What two things make an inference?",
+          "choices": [
+            "Clues from the text plus what you know",
+            "A guess plus a hope",
+            "The title plus the author",
+            "Only what you know"
+          ],
+          "answer": 0,
+          "explain": "Clues plus background knowledge.",
+          "feedback": [
+            "",
+            "Clues plus background knowledge.",
+            "Clues plus background knowledge.",
+            "Clues plus background knowledge."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Animal_tracks_%2853582214329%29.jpg/960px-Animal_tracks_%2853582214329%29.jpg",
+          "w": 960,
+          "h": 640,
+          "alt": "Animal tracks crossing fresh snow",
+          "caption": "Animal tracks in the snow at Justensen Flats, Utah. Tracks are clues about who passed by.",
+          "notice": "Which way did the animal go? What else could you work out?",
+          "credit": "BLMUtah",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Animal_tracks_(53582214329).jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Storyline Online",
+          "title": "Storyline Online read-alouds",
+          "url": "https://storylineonline.net/",
+          "desc": "Famous people read picture books aloud. Pause and make inferences."
+        }
+      ]
     },
     {
       "slug": "find-the-proof",
@@ -495,48 +547,48 @@
           "choices": [
             "Your opinion",
             "The longest sentence",
-            "The title only",
-            "Details from the text that support a claim"
+            "Details from the text that support a claim",
+            "The title only"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Evidence comes from the text itself.",
           "feedback": [
             "Evidence comes from the text itself.",
             "Evidence comes from the text itself.",
-            "Evidence comes from the text itself.",
-            ""
+            "",
+            "Evidence comes from the text itself."
           ]
         },
         {
           "q": "Which starter introduces evidence?",
           "choices": [
             "“I think I am great.”",
-            "“Whatever.”",
             "“The text says…”",
+            "“Whatever.”",
             "“Maybe, maybe not.”"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "It points to the text.",
           "feedback": [
             "It points to the text.",
-            "It points to the text.",
             "",
+            "It points to the text.",
             "It points to the text."
           ]
         },
         {
           "q": "What does C-E-E stand for?",
           "choices": [
-            "Choose, edit, end",
             "Claim, evidence, explain",
+            "Choose, edit, end",
             "Copy, echo, enter",
             "Clue, example, exit"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "You make a claim, give evidence and explain how it fits.",
           "feedback": [
-            "You make a claim, give evidence and explain how it fits.",
             "",
+            "You make a claim, give evidence and explain how it fits.",
             "You make a claim, give evidence and explain how it fits.",
             "You make a claim, give evidence and explain how it fits."
           ]
@@ -546,18 +598,18 @@
         {
           "q": "Which is the best evidence for “Tilly is brave”?",
           "choices": [
-            "Tilly crossed the dark bridge alone while her knees shook.",
             "Tilly has a blue coat.",
             "Tilly lives near a bridge.",
-            "Tilly likes pancakes."
+            "Tilly likes pancakes.",
+            "Tilly crossed the dark bridge alone while her knees shook."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Only the bridge crossing shows bravery.",
           "feedback": [
-            "",
             "Only the bridge crossing shows bravery.",
             "Only the bridge crossing shows bravery.",
-            "Only the bridge crossing shows bravery."
+            "Only the bridge crossing shows bravery.",
+            ""
           ]
         },
         {
@@ -565,16 +617,16 @@
           "choices": [
             "“The dam slows the stream so the water gets deeper.”",
             "Dams are big.",
-            "Beavers are brown.",
-            "The author says the dam slows the stream and the water gets deeper."
+            "The author says the dam slows the stream and the water gets deeper.",
+            "Beavers are brown."
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "A paraphrase is in your own words.",
           "feedback": [
             "A paraphrase is in your own words.",
             "A paraphrase is in your own words.",
-            "A paraphrase is in your own words.",
-            ""
+            "",
+            "A paraphrase is in your own words."
           ]
         }
       ],
@@ -665,7 +717,46 @@
         }
       ],
       "path": "la/reading-between-the-lines/find-the-proof.html",
-      "card": "assets/units/reading-between-the-lines/lesson-2.svg"
+      "card": "assets/units/reading-between-the-lines/lesson-2.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "JC24Qcpyn9E",
+        "title": "Choosing the best text evidence",
+        "channel": "Khan Academy",
+        "minutes": 5,
+        "notice": "Watch how the best evidence is chosen.",
+        "watch_for": [
+          "What claim is being proved?",
+          "Which detail fits best?",
+          "Why do other details not work?"
+        ],
+        "after": {
+          "q": "Strong text evidence is…",
+          "choices": [
+            "directly about the claim",
+            "the longest sentence",
+            "the first sentence",
+            "always a number"
+          ],
+          "answer": 0,
+          "explain": "Evidence must connect to the exact claim.",
+          "feedback": [
+            "",
+            "Evidence must connect to the exact claim.",
+            "Evidence must connect to the exact claim.",
+            "Evidence must connect to the exact claim."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Storyline Online",
+          "title": "Storyline Online read-alouds",
+          "url": "https://storylineonline.net/",
+          "desc": "Famous people read picture books aloud. Pause and make inferences."
+        }
+      ]
     },
     {
       "slug": "points-of-view",
@@ -763,32 +854,32 @@
           "q": "A narrator who says “I” is telling the story in…",
           "choices": [
             "third person",
-            "future tense",
             "first person",
+            "future tense",
             "poetry"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "First person uses I and we.",
           "feedback": [
             "First person uses I and we.",
-            "First person uses I and we.",
             "",
+            "First person uses I and we.",
             "First person uses I and we."
           ]
         },
         {
           "q": "Why might two honest people tell the same event differently?",
           "choices": [
-            "One of them is always lying",
             "They saw different parts and have different feelings",
+            "One of them is always lying",
             "They read different books",
             "They are both wrong"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Perspective comes from what you know and feel.",
           "feedback": [
-            "Perspective comes from what you know and feel.",
             "",
+            "Perspective comes from what you know and feel.",
             "Perspective comes from what you know and feel.",
             "Perspective comes from what you know and feel."
           ]
@@ -796,18 +887,18 @@
         {
           "q": "Which question helps you understand an author’s point of view?",
           "choices": [
-            "Who is telling this, and what might they leave out?",
             "How many pages are there?",
             "What is the font?",
-            "Is it long?"
+            "Is it long?",
+            "Who is telling this, and what might they leave out?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The narrator chooses what to include.",
           "feedback": [
-            "",
             "The narrator chooses what to include.",
             "The narrator chooses what to include.",
-            "The narrator chooses what to include."
+            "The narrator chooses what to include.",
+            ""
           ]
         }
       ],
@@ -817,32 +908,32 @@
           "choices": [
             "first person",
             "second person",
-            "poetry only",
-            "third person"
+            "third person",
+            "poetry only"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "It uses “she” and “her brother”.",
           "feedback": [
             "It uses “she” and “her brother”.",
             "It uses “she” and “her brother”.",
-            "It uses “she” and “her brother”.",
-            ""
+            "",
+            "It uses “she” and “her brother”."
           ]
         },
         {
           "q": "A character who was not at the party tells you what happened. How reliable is their account?",
           "choices": [
             "Perfect",
-            "The same as someone who was there",
             "Less reliable, because they were not there",
+            "The same as someone who was there",
             "Always lies"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "First-hand knowledge usually makes an account stronger.",
           "feedback": [
             "First-hand knowledge usually makes an account stronger.",
-            "First-hand knowledge usually makes an account stronger.",
             "",
+            "First-hand knowledge usually makes an account stronger.",
             "First-hand knowledge usually makes an account stronger."
           ]
         }
@@ -934,7 +1025,46 @@
         }
       ],
       "path": "la/reading-between-the-lines/points-of-view.html",
-      "card": "assets/units/reading-between-the-lines/lesson-3.svg"
+      "card": "assets/units/reading-between-the-lines/lesson-3.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "R9-ONtB1GBY",
+        "title": "Point of View for Kids: First and Third Person",
+        "channel": "Ms. Andy",
+        "minutes": 4,
+        "notice": "Listen for the clue words that tell you who is narrating.",
+        "watch_for": [
+          "Which pronouns signal first person?",
+          "Which signal third person?",
+          "Make up one sentence of each."
+        ],
+        "after": {
+          "q": "Which word is a first-person clue?",
+          "choices": [
+            "“I”",
+            "“she”",
+            "“they”",
+            "“it”"
+          ],
+          "answer": 0,
+          "explain": "First person uses I and we.",
+          "feedback": [
+            "",
+            "First person uses I and we.",
+            "First person uses I and we.",
+            "First person uses I and we."
+          ]
+        }
+      },
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "Storyline Online",
+          "title": "Storyline Online read-alouds",
+          "url": "https://storylineonline.net/",
+          "desc": "Famous people read picture books aloud. Pause and make inferences."
+        }
+      ]
     },
     {
       "slug": "read-like-a-critic",
@@ -1030,16 +1160,16 @@
         {
           "q": "Which is an opinion?",
           "choices": [
-            "“A soccer team has 11 players.”",
             "“Soccer is the most fun sport.”",
+            "“A soccer team has 11 players.”",
             "“The match lasts 90 minutes.”",
             "“Soccer started in England.”"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "“Most fun” is a feeling.",
           "feedback": [
-            "“Most fun” is a feeling.",
             "",
+            "“Most fun” is a feeling.",
             "“Most fun” is a feeling.",
             "“Most fun” is a feeling."
           ]
@@ -1047,18 +1177,18 @@
         {
           "q": "Which makes evidence strong?",
           "choices": [
-            "It is true, specific and about the claim",
             "It is long",
             "It is surprising",
-            "Everyone says it"
+            "Everyone says it",
+            "It is true, specific and about the claim"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Strong evidence is relevant and checkable.",
           "feedback": [
-            "",
             "Strong evidence is relevant and checkable.",
             "Strong evidence is relevant and checkable.",
-            "Strong evidence is relevant and checkable."
+            "Strong evidence is relevant and checkable.",
+            ""
           ]
         },
         {
@@ -1066,16 +1196,16 @@
           "choices": [
             "Proves a claim",
             "Always lies",
-            "Makes writing shorter",
-            "Leans toward one side"
+            "Leans toward one side",
+            "Makes writing shorter"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "Bias tilts how something is presented.",
           "feedback": [
             "Bias tilts how something is presented.",
             "Bias tilts how something is presented.",
-            "Bias tilts how something is presented.",
-            ""
+            "",
+            "Bias tilts how something is presented."
           ]
         }
       ],
@@ -1084,32 +1214,32 @@
           "q": "“Everyone knows this phone is amazing!” is…",
           "choices": [
             "strong, because it says everyone",
-            "proof from experts",
             "weak evidence, because it has no facts",
+            "proof from experts",
             "a science report"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "It is a loaded claim without proof.",
           "feedback": [
             "It is a loaded claim without proof.",
-            "It is a loaded claim without proof.",
             "",
+            "It is a loaded claim without proof.",
             "It is a loaded claim without proof."
           ]
         },
         {
           "q": "Where is the most reliable place to check a fact about the planets?",
           "choices": [
-            "A comment on a video",
             "A science museum or space agency website",
+            "A comment on a video",
             "A friend’s guess",
             "An ad"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Reliable sources are experts who check their facts.",
           "feedback": [
-            "Reliable sources are experts who check their facts.",
             "",
+            "Reliable sources are experts who check their facts.",
             "Reliable sources are experts who check their facts.",
             "Reliable sources are experts who check their facts."
           ]
@@ -1202,7 +1332,59 @@
         }
       ],
       "path": "la/reading-between-the-lines/read-like-a-critic.html",
-      "card": "assets/units/reading-between-the-lines/lesson-4.svg"
+      "card": "assets/units/reading-between-the-lines/lesson-4.svg",
+      "video": {
+        "provider": "youtube",
+        "id": "FIyt5pEcE_g",
+        "title": "Fact or Opinion for Kids",
+        "channel": "Teaching Without Frills",
+        "minutes": 2,
+        "notice": "Decide which examples can be checked.",
+        "watch_for": [
+          "Can this be proven?",
+          "Which words signal an opinion?",
+          "Think of one fact and one opinion."
+        ],
+        "after": {
+          "q": "Which can be checked and proven?",
+          "choices": [
+            "A fact",
+            "An opinion",
+            "A feeling",
+            "A wish"
+          ],
+          "answer": 0,
+          "explain": "Facts can be checked.",
+          "feedback": [
+            "",
+            "Facts can be checked.",
+            "Facts can be checked.",
+            "Facts can be checked."
+          ]
+        }
+      },
+      "photos": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/10/A_stack_of_newspapers.jpg",
+          "w": 960,
+          "h": 720,
+          "alt": "A tall stack of folded newspapers",
+          "caption": "A stack of newspapers. Every one contains facts, opinions and choices about what to include.",
+          "notice": "Which parts would be fact and which opinion?",
+          "credit": "Daniel R. Blume",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_stack_of_newspapers.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "type": "reference",
+          "provider": "CBC Kids News",
+          "title": "CBC Kids News",
+          "url": "https://www.cbc.ca/kidsnews",
+          "desc": "Real news for kids. Practise spotting facts, opinions and text features."
+        }
+      ]
     }
   ]
 }

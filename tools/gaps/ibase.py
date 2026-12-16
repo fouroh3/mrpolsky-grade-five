@@ -37,6 +37,7 @@ h2{font:800 clamp(15px,2.3vw,18px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4
 svg text{font-family:"DM Sans",system-ui,sans-serif}
 .live{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:560px){body{font-size:13px;line-height:1.3}.app{gap:5px;padding:5px}.bar{padding:5px 8px;gap:3px 8px;border-radius:11px}.bar p{display:none}.bar h1{font-size:15px}.tabs{gap:4px;flex-wrap:nowrap;overflow-x:auto;max-width:100%%;padding-bottom:2px}.tab{min-height:32px;padding:2px 10px;font-size:12.5px;white-space:nowrap;flex:none}.panel{padding:7px 9px;border-radius:11px}.btn{min-height:38px;padding:4px 10px;border-radius:10px}.hint{font-size:12px;margin:0 0 4px}h2{font-size:14px;margin:0 0 3px}.fb{margin-top:5px;padding:5px 8px}.row,.grid{gap:5px}}
 %(css)s
 </style></head><body><div class="app"><div class="bar"><div><h1>%(h1)s</h1><p>%(sub)s</p></div><div class="tabs" role="tablist" id="tabs" aria-label="Pick an activity"></div></div><div class="main" id="main"></div><div class="live" id="live" role="status" aria-live="polite"></div></div>
 <script>(function(){

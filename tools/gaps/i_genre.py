@@ -19,7 +19,8 @@ html.dark .mock{background:#1b2519;color:#e4eed7;border-color:#41533b}
 .mock .hot:hover,.mock .hot:focus-visible{border-color:var(--a)}.mock .hot.got{border-color:var(--ok);border-style:solid;background:color-mix(in srgb,var(--ok) 10%,transparent)}.mock .hot.tgt{border-color:var(--bad)}
 .badge{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--a);color:var(--on);font:700 12px "DM Sans",sans-serif;margin-right:4px;vertical-align:middle}
 .cap{font:italic 13px Georgia,serif;color:#5a6b50}html.dark .cap{color:#b5c8a8}
-@media(max-width:640px){.mock{grid-template-columns:1fr}.bar p{display:none}}
+@media(max-width:640px){.bar p{display:none}}
+@media(max-width:560px){.script{font-size:12px;line-height:1.28;padding:5px 7px}.ln{padding:1px 4px}.panel:has(.script)>.hint{display:none}.panel:has(.script) .btn{min-height:32px;font-size:12px;padding:2px 8px}.mock{grid-template-columns:1.5fr 1fr;padding:6px;gap:4px;font-size:12px}.mock h3{font-size:15px}.mock .hot{padding:2px 3px;font-size:12px}.mock b{font-size:12px!important}.badge{width:16px;height:16px;font-size:10px;margin-right:2px}.cap{font-size:11px}.mock .hot span[style]{font-size:11px!important}}
 '''
 JS = r'''
 var HERO=[
