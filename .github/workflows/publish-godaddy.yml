@@ -60,8 +60,15 @@ jobs:
           G5_FTP_PASS: ${{ secrets.G5_FTP_PASS }}
           G5_FTP_DIR: ${{ secrets.G5_FTP_DIR }}
         run: python3 scripts/publish_ftps.py
+      - name: Skip stale publishes
+        # Two merges close together can leave an older run waiting behind a newer one; it would then upload old files over new ones.
+        # Checked after the build, just before uploading: a push run publishes only while its commit is still the tip of main.
+        id: fresh
+        run: |
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$latest" = "$GITHUB_SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; else echo "current=false" >> "$GITHUB_OUTPUT"; echo "::warning::Commit $GITHUB_SHA is no longer the tip of main ($latest); not publishing it."; fi
       - name: Publish (live)
-        if: ${{ github.event_name == 'push' || (inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5') }}
+        if: ${{ steps.fresh.outputs.current == 'true' && (github.event_name == 'push' || (inputs.mode == 'publish' && inputs.confirm == 'PUBLISH GRADE 5')) }}
         env:
           G5_FTP_HOST: ${{ secrets.G5_FTP_HOST }}
           G5_FTP_USER: ${{ secrets.G5_FTP_USER }}
