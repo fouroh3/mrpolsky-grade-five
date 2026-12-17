@@ -6,6 +6,7 @@ Video keys:  watch_for[], after{q, choices[], answer, explain, feedback[]?}
 Unit keys:   pronounce{word: say}  (plus every vocab 'say' in the unit) -> read-aloud lexicon
 Hubs:        word_wall(unit) gathers every lesson's vocab automatically.
 """
+import re
 import json, html
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -401,10 +402,65 @@ def civ_files(unit, link_to):
     return ('<section id="files" class="topic-section civ-files"><div class="section-kicker">Reference</div><h2>Civilization files</h2>'
             f'<p>Who were they, when and where did they live, and what did they leave behind? Open a file for the quick facts, then jump to the lessons that use it.</p><div class="civ-grid">{cards}</div></section>')
 
+def photo_side(l):
+    """First photo as an editorial figure beside the Learn It text (Editorial Image Placement Guide): natural proportions, never cropped,
+    caption attached. Width is about 38% of the rail for landscape and 30% for portrait photos."""
+    items = l.get('photos')
+    if not items or items[0].get('big'):
+        return ''
+    p = items[0]
+    credit = p['credit'] if p['credit'] != p['license'] else ''
+    by = (e(credit) + ' · ') if credit else ''
+    return (f'<figure class="lwp-photo" id="see-the-real-thing"><a class="lwp-img" href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
+            f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}"></a>'
+            f'<figcaption><span class="lwp-cap">{e(p["caption"])}</span>'
+            f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+
+def _est_height(idea_html):
+    """Rough rendered height (px) of one Learn It idea in a ~500px column: title + wrapped lines + gap."""
+    txt = len(re.sub(r'<[^>]+>', '', idea_html))
+    return 40 + 25 * max(1, -(-txt // 54)) + 20 + (170 if 'idea-visual' in idea_html else 0)
+
+def learn_with_photo(l, idea_items):
+    """Learn It ideas as one grid. With a photo, the figure sits beside the first plain-text idea(s) and spans as many ideas as it takes to
+    match the figure's height (image + caption), on the left or right. Later ideas run the full rail. Narrow screens reflow to one column,
+    with the figure after the first idea."""
+    if not l.get('photos') or not idea_items or l['photos'][0].get('big'):
+        return f'<div class="idea-list">{"".join(idea_items)}</div>'
+    p = l['photos'][0]
+    ratio = p['h'] / p['w']
+    i = 0
+    note_h = 50 if p.get('notice') else 0
+    # Try 1-3 ideas beside the figure and figure widths from a supporting inset (22%) to balanced editorial (38-45%); keep the pair whose heights
+    # (picture + caption vs text) are closest. Portrait photos stay narrower.
+    widths = (0.22, 0.26, 0.30) if ratio > 1.15 else (0.22, 0.26, 0.30, 0.34, 0.38, 0.42)
+    best = None
+    for jj in (1, 2, 3):
+        if jj > len(idea_items):
+            break
+        h = note_h + sum(_est_height(x) for x in idea_items[:jj])
+        for w in widths:
+            fh = 880 * w * min(ratio, 1.4) + 110
+            gap = abs(h - fh) / max(h, fh) + (0.05 if w < 0.3 else 0) + (0.02 * (jj - 1))
+            if best is None or gap < best[0]:
+                best = (gap, jj, w)
+    _, j, wide = best
+    side = l.get('photo_side') or ('left' if sum(map(ord, l.get('slug', l.get('title', '')))) % 3 == 0 else 'right')
+    cells = ''.join(x.replace('class="idea"', 'class="idea lwp-in"', 1) for x in idea_items[i:j])
+    before = ''.join(idea_items[:i])
+    rest = ''.join(idea_items[j:])
+    notice = (f'<p class="lwp-notice lwp-in"><b>Notice:</b> {e(p["notice"])}</p>' if p.get('notice') else '')
+    return ((f'<div class="idea-list">{before}</div>' if before else '')
+            + f'<div class="idea-list learn-with-photo" data-side="{side}" style="--lwp-w:{int(wide * 100)}%;--lwp-rows:{j - i + (1 if notice else 0)}"><div class="lwp-text">{cells}{notice}</div>{photo_side(l)}</div>'
+            + (f'<div class="idea-list">{rest}</div>' if rest else ''))
+
+def photos_force(l):
+    return ''
+
 def photos(l):
     """'See the real thing': one or two real photographs (open licences, credited), placed right after the Learn It ideas.
     l['photos'] = [{src, w, h, alt, caption, notice?, credit, license, page, pos?}]."""
-    items = l.get('photos')
+    items = (l.get('photos') or [])[(0 if (l.get('photos') or [{}])[0].get('big') else 1):]   # the first photo sits beside the Learn It text (learn_with_photo)
     if not items:
         return ''
     figs = ''
@@ -413,9 +469,10 @@ def photos(l):
         by = (e(credit) + ' · ') if credit else ''
         ratio = p['w'] / p['h']
         box = f' style="aspect-ratio:{ratio:.3f}"' if ratio > 1.6 else ''
-        figs += (f'<figure class="real-photo"><a class="real-photo-img"{box} href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
+        figs += (f'<figure class="real-photo"><div class="real-photo-media"><a class="real-photo-img"{box} href="{e(p["page"])}" target="_blank" rel="noopener" aria-label="Open the photo and its licence on Wikimedia Commons">'
                  f'<img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="{p["w"]}" height="{p["h"]}" style="object-position:{e(p.get("pos", "50% 50%"))}"></a>'
+                 f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></div>'
                  f'<figcaption><span class="real-photo-cap">{e(p["caption"])}</span>'
                  + (f'<span class="real-photo-notice"><b>Notice:</b> {e(p["notice"])}</span>' if p.get('notice') else '')
-                 + f'<small class="real-photo-credit">Photo: {by}{e(p["license"])} · <a href="{e(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>')
+                 + '</figcaption></figure>')
     return f'<div class="real-photos"><h3>See the real thing</h3><div class="photo-row" data-n="{len(items)}">{figs}</div></div>'

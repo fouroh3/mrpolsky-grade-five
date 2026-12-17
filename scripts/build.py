@@ -515,7 +515,7 @@ def build_region_lesson(unit, i, l):
     def vis(n, x):
         v = x.get('visual') or region_visuals.for_idea(l['slug'], n, link(frm, l['card']), f'A drawn picture of the {l["nav_title"]} region. It shows typical things, not one real place.')
         return f'<div class="idea-visual">{v}</div>' if v else ''
-    ideas = ''.join(f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}{vis(n, x)}</div></article>' for n, x in enumerate(l['learn']))
+    ideas = [f'<article class="idea"{extras.say_attr(x)}><span>{n + 1:02d}</span><div><h3>{e(x["title"])}</h3><p>{e(x["body"])}</p>{idea_big(x)}{vis(n, x)}</div></article>' for n, x in enumerate(l['learn'])]
     glance = (f'<div class="snapshot-map">{region_map(frm, l["region"], interactive=False)}</div>'
               f'<dl class="fact-list glance-facts" aria-label="{e(l["title"])} at a glance">{facts}</dl>')
     prev_l = unit['lessons'][i - 1] if i > 0 else None
@@ -526,7 +526,7 @@ def build_region_lesson(unit, i, l):
     pager += '</nav>'
     blocks = [
         ('learn', 'learn', f'<section id="learn" class="topic-section"><div class="section-kicker">Learn it</div><h2>Get to know the {e(l["nav_title"])}.</h2>'
-                           f'<div class="idea-list">{ideas}</div>{extras.photos(l)}{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'),
+                           f'{extras.learn_with_photo(l, ideas)}{extras.photos(l)}{extras.vocab_list(l["vocab"])}{extras.dig_deeper(l)}</section>'),
         ('check', 'check', extras.quick_check(l)),
         ('video', 'video', video_section(l['video'])),
         ('video2', 'video2', video_section(l['video2'], 'video2', 'More to watch') if l.get('video2') else ''),
