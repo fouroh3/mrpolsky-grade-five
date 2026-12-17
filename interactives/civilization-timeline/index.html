@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ancient Civilizations Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--gold:#b45309;--sand:#e9d8b4;
+  --wall:#fbf8f1;--wall2:#f4eee1;--period:rgba(196,160,92,.16);--periodText:#7a5a1c;
+  --civ-fill:#d3ebe6;--civ-fill2:#bfe2dc;--civ-stroke:#0f766e;--civ-text:#0a4a44;
+  --emp-fill:#f8e2bf;--emp-fill2:#f2d3a2;--emp-stroke:#b45309;--emp-text:#6b2a0a;
+  --zero:#1464ed;--zeroSoft:rgba(20,100,237,.10);
+  --tick:#c9d3e1;--grid:rgba(16,35,69,.06);
+  --pin:#102345;--pinRing:#fbf8f1;
+  --sel:#1464ed;--bracket:#1464ed;
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 22px rgba(16,35,69,.07);
+  --noise-op:.5;
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;--blue:#7aa7ff;
+  --teal:#5eead4;--gold:#fbbf24;
+  --wall:#101f35;--wall2:#0c1829;--period:rgba(233,216,180,.07);--periodText:#e9d8b4;
+  --civ-fill:#134a45;--civ-fill2:#175a54;--civ-stroke:#5eead4;--civ-text:#d6fbf3;
+  --emp-fill:#4d2d10;--emp-fill2:#5e3814;--emp-stroke:#f5a524;--emp-text:#fde8c6;
+  --zero:#7aa7ff;--zeroSoft:rgba(122,167,255,.13);
+  --tick:#3a4d6c;--grid:rgba(237,244,255,.05);
+  --pin:#edf4ff;--pinRing:#101f35;
+  --sel:#7aa7ff;--bracket:#7aa7ff;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.25);
+  --noise-op:.25;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.4;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:8px;min-width:0}
+.titles{min-width:0;flex:1}
+h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(15px,2.2vw,19px);margin:0;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{display:flex;gap:10px;font-size:11.5px;color:var(--muted);margin-top:2px;flex-wrap:wrap;line-height:1.2}
+.key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{width:14px;height:9px;border-radius:3px;display:inline-block;border:1.5px solid}
+.sw.civ{background:var(--civ-fill);border-color:var(--civ-stroke)}
+.sw.emp{background:var(--emp-fill);border-color:var(--emp-stroke)}
+.sw.per{background:var(--period);border-color:transparent;outline:1px dashed var(--periodText);outline-offset:-1px;opacity:.9}
+.zoom{display:flex;gap:4px;flex:none}
+.ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);transition:background .15s,border-color .15s,transform .1s}
+.ibtn:hover{border-color:var(--blue)}
+.ibtn:active{transform:scale(.96)}
+.ibtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* ---------- band ---------- */
+.band{position:relative;min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:
+   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+   linear-gradient(180deg,var(--wall),var(--wall2));
+  box-shadow:var(--shadow);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.band.dragging{cursor:grabbing}
+.band svg.tl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.band:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.hint{position:absolute;right:8px;bottom:6px;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--wall) 85%,transparent);padding:2px 7px;border-radius:8px;pointer-events:none;transition:opacity .4s}
+.hint.gone{opacity:0}
+svg text{font-family:"DM Sans",system-ui,sans-serif}
+.tick-l{fill:var(--muted);font-size:11px;font-weight:600}
+.tick-line{stroke:var(--tick);stroke-width:1}
+.grid-line{stroke:var(--grid);stroke-width:1}
+.seg{cursor:pointer}
+.seg .solid{stroke-width:1.5}
+.seg.civ .solid{fill:var(--civ-fill);stroke:var(--civ-stroke)}
+.seg.civ.alt .solid{fill:var(--civ-fill2)}
+.seg.emp .solid{fill:var(--emp-fill);stroke:var(--emp-stroke)}
+.seg.emp.alt .solid{fill:var(--emp-fill2)}
+.seg.civ .in{fill:var(--civ-text)}
+.seg.emp .in{fill:var(--emp-text)}
+.seg .lbl{font-weight:700;pointer-events:none}
+.seg .lbl.out{fill:var(--ink);font-weight:600}
+.seg .hit{fill:transparent}
+.seg,.pin{transition:opacity .35s}
+.dim{opacity:.22}
+.seg.sel .solid{stroke:var(--sel);stroke-width:3}
+.seg:focus{outline:none}
+.seg:focus-visible .solid{stroke:var(--sel);stroke-width:3;stroke-dasharray:4 2}
+.pin{cursor:pointer}
+.pin .stem{stroke:var(--pin);stroke-opacity:.18;stroke-width:1;stroke-dasharray:2 3}
+.pin .dia{fill:var(--pin);stroke:var(--pinRing);stroke-width:2}
+.pin .plbl{fill:var(--ink);font-size:11px;font-weight:600;paint-order:stroke;stroke:var(--wall);stroke-width:3px;stroke-linejoin:round}
+.pin .hit{fill:transparent}
+.pin.sel .dia{fill:var(--sel)}
+.pin.sel .stem{stroke:var(--sel);stroke-opacity:.7;stroke-dasharray:none;stroke-width:1.5}
+.pin:focus{outline:none}
+.pin:focus-visible .dia{fill:var(--sel);stroke:var(--sel);stroke-width:3}
+.zero-line{stroke:var(--zero);stroke-width:2}
+.zero-band{fill:var(--zeroSoft)}
+.zero-tag rect{fill:var(--zero)}
+.zero-tag text{fill:var(--paper);font-size:10.5px;font-weight:700}
+html.dark .zero-tag text{fill:#0d192b}
+.era{fill:var(--zero);font-size:10.5px;font-weight:700;letter-spacing:.06em}
+.period{fill:var(--period)}
+.period-edge{stroke:var(--periodText);stroke-opacity:.45;stroke-dasharray:3 3}
+.period-l{fill:var(--periodText);font-size:11px;font-weight:700}
+.br-line{stroke:var(--bracket);stroke-width:2;fill:none}
+.br-fill{fill:var(--bracket);fill-opacity:.07}
+.br-tag rect{fill:var(--bracket)}
+.br-tag text{fill:#fff;font-size:12px;font-weight:700}
+html.dark .br-tag text{fill:#0d192b}
+.cont{fill:var(--civ-text);font-size:10px;font-weight:700}
+/* ---------- dock ---------- */
+.dock{container-type:inline-size;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;height:clamp(188px,38vh,236px);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none;padding:0 4px}
+.tab{flex:1;min-height:40px;border:0;background:none;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);border-bottom:3px solid transparent;padding:6px 4px 4px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.tab:hover{color:var(--ink)}
+.app.tall .dock{height:clamp(230px,48vh,300px)}
+.panel{flex:1;min-height:0;overflow:auto;padding:10px 12px;scrollbar-width:thin}
+.panel[hidden]{display:none}
+.lead{margin:0 0 8px;color:var(--ink)}
+.small{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--blue);color:var(--ink)}
+.chip:hover{border-color:var(--blue)}
+/* info card */
+.card-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.card-h h2{font-family:Manrope,"DM Sans",sans-serif;font-size:16px;margin:0;font-weight:800;letter-spacing:-.01em}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.badge.civ{background:var(--civ-fill);border-color:var(--civ-stroke);color:var(--civ-text)}
+.badge.emp{background:var(--emp-fill);border-color:var(--emp-stroke);color:var(--emp-text)}
+.badge.evt{background:var(--soft);border-color:var(--blue);color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.facts b{color:var(--ink);font-weight:700}
+.what{margin:0 0 4px}
+.why{margin:0 0 6px;padding-left:10px;border-left:3px solid var(--teal)}
+.why b{color:var(--teal)}
+.note{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.linkbtn{background:none;border:0;padding:0 2px;min-height:40px;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.row-actions{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
+/* years tool */
+.ytool{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.slots{display:grid;gap:6px}
+.slot{display:flex;align-items:center;gap:6px;padding:2px 4px 2px 2px;border-radius:12px;border:2px solid transparent}
+.slot.active{border-color:var(--blue);background:var(--soft)}
+.slot .who{width:46px;flex:none;min-height:40px;border:0;background:none;font-weight:800;font-size:12.5px;cursor:pointer;color:var(--muted);text-align:left;padding:0 4px;border-radius:10px}
+.slot.active .who{color:var(--blue)}
+.slot input{width:68px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--paper);font-weight:700;font-size:15px}
+.seg2{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg2 button{min-width:44px;min-height:38px;border:0;background:var(--paper);cursor:pointer;font-weight:700;font-size:12.5px;color:var(--muted)}
+.seg2 button[aria-pressed="true"]{background:var(--blue);color:#fff}
+html.dark .seg2 button[aria-pressed="true"]{color:#0d192b}
+.pick{position:relative;flex:1;min-width:40px;max-width:260px}
+.pick select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 26px 0 8px;font-size:12.5px;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.pick::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.result{min-width:0}
+.ans{font-family:Manrope,"DM Sans",sans-serif;font-weight:800;font-size:20px;line-height:1.15;margin:0 0 3px;color:var(--ink)}
+.ans small{font-family:"DM Sans",sans-serif;font-weight:600;font-size:12.5px;color:var(--muted)}
+.work{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
+.work li{margin:1px 0}
+.work b{color:var(--ink)}
+.work .short{color:var(--teal);font-weight:700}
+.warn{color:var(--gold);font-weight:700}
+/* explainer */
+.bce{display:grid;gap:4px;font-size:13.5px}
+.bce p{margin:0}
+.nl{width:100%;height:auto;max-height:86px;display:block}
+.nl text{font-family:"DM Sans",system-ui,sans-serif}
+.nl .t{fill:var(--ink);font-size:11px;font-weight:700}
+.nl .m{fill:var(--muted);font-size:10px;font-weight:600}
+.shortT{display:none}
+@media (max-width:520px){.long{display:none!important}.shortT{display:inline}.key{flex-wrap:nowrap}}
+.wideonly{display:none}
+.try{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.try h3{font-family:Manrope,"DM Sans",sans-serif;font-size:13px;margin:0 0 6px;font-weight:800;color:var(--teal);letter-spacing:.02em;text-transform:uppercase}
+.try details{border:1px solid var(--line);border-radius:12px;margin:0 0 6px;background:var(--bg)}
+.try summary{cursor:pointer;padding:9px 12px;font-weight:600;min-height:40px;list-style-position:inside}
+.try details p{margin:0;padding:0 12px 10px;color:var(--muted);font-size:13px}
+.try details p b{color:var(--ink)}
+.pick select option,.pick select optgroup{color:var(--ink);background:var(--paper)}
+@container (max-width:440px){
+  .pick{flex:none;width:44px;max-width:44px}
+  .pick select{color:transparent;padding:0;text-indent:-999px}
+  .pick::after{right:auto;left:50%;top:50%;width:16px;height:12px;border:0;transform:translate(-50%,-50%);
+    background:linear-gradient(var(--muted),var(--muted)) 0 0/100% 2px no-repeat,linear-gradient(var(--muted),var(--muted)) 0 5px/100% 2px no-repeat,linear-gradient(var(--muted),var(--muted)) 0 10px/100% 2px no-repeat}
+  .slot{gap:5px}
+  .slot .who{width:38px;font-size:12px}
+  .slot input{width:60px}
+  .seg2 button{min-width:40px}
+}
+@media (max-width:699px){.what .small{display:none}#slotHint{display:none}.result .tiphint{display:block}}
+.tiphint{display:none;margin:4px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:600px){
+  .ytool{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+}
+@media (min-width:700px) and (min-height:480px){
+  .app{grid-template-columns:minmax(0,1fr) clamp(280px,34vw,350px);grid-template-rows:auto minmax(0,1fr);padding:clamp(8px,1vw,12px);gap:clamp(8px,1vw,12px)}
+  header{grid-column:1 / -1}
+  .dock,.app.tall .dock{height:auto;grid-column:2;grid-row:2}
+  .ytool,.bce{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:14px 16px}
+  .ans{font-size:24px}
+  .wideonly{display:block}
+}
+@media (max-width:360px){
+  .tab{font-size:12px}
+  .key{gap:8px;font-size:11px}
+  .slot .who{width:40px}
+  .slot input{width:62px}
+  .seg2 button{min-width:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link id="topic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap">
+<style id="topic-skin">
+/* Greek temple: marble wall, carved header, meander (Greek key) border */
+:root{--wall:#f7f3ea;--wall2:#ece5d4;--paper:#fffdf7;--bg:#efe8d8;--line:#d6c9a8;--ink:#2a2418;--muted:#675c43}
+html.dark{--wall:#1b2233;--wall2:#141a28}
+h1{font-family:Cinzel,Georgia,serif;letter-spacing:.06em}
+header{background:linear-gradient(#f9f6ee,#e6dec9);border-bottom:0;color:var(--ink);position:relative;padding-bottom:14px}
+html.dark header{background:linear-gradient(#26304a,#1a2236);color:#f2ead6}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9V1h8v6H4V4h2' fill='none' stroke='%231f5fa8' stroke-width='1.6'/%3E%3Cpath d='M10 9h10V1' fill='none' stroke='%231f5fa8' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;border-top:2px solid #c9a24a;opacity:.9}
+.ibtn{border-color:#c9a24a;background:#fffdf7}
+html.dark .ibtn{background:#22304c}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="titles">
+      <h1><span class="long">Ancient Civilizations </span><span class="shortT">Ancient </span>Timeline</h1>
+      <div class="key" aria-label="Key">
+        <span><i class="sw civ"></i>Civilization<span class="long">or kingdom</span></span>
+        <span><i class="sw emp"></i>Empire</span>
+        <span class="long"><i class="sw per"></i>Main period we study</span>
+      </div>
+    </div>
+    <div class="zoom">
+      <button class="ibtn" id="zout" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="ibtn" id="zin" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="ibtn" id="zfit" aria-label="Show the whole timeline" title="Show everything (0)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <div class="band" id="band" tabindex="0" role="group" aria-roledescription="timeline" aria-label="Timeline from 3500 BCE to 1600 CE. Drag sideways or use the left and right arrow keys to move. Use plus and minus to zoom. Press Tab to visit each bar and event." >
+    <svg class="tl" id="tl" aria-hidden="false"></svg>
+    <div class="hint" id="hint">Drag to travel in time · + / − to zoom</div>
+  </div>
+
+  <section class="dock" aria-label="Details">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">Learn</button>
+      <button class="tab" role="tab" id="t-years" aria-controls="p-years" aria-selected="false" tabindex="-1">Years between</button>
+      <button class="tab" role="tab" id="t-bce" aria-controls="p-bce" aria-selected="false" tabindex="-1">BCE &amp; CE</button>
+    </div>
+    <div class="panel" id="p-learn" role="tabpanel" aria-labelledby="t-learn" aria-live="polite"></div>
+    <div class="panel" id="p-years" role="tabpanel" aria-labelledby="t-years" hidden>
+      <div class="ytool">
+        <div class="slots">
+          <div class="slot active" data-slot="0">
+            <button class="who" aria-label="Choose the From year by tapping the timeline">From</button>
+            <input type="number" inputmode="numeric" min="1" max="5000" aria-label="From year">
+            <div class="seg2" role="group" aria-label="From era"><button data-era="bce" aria-pressed="true">BCE</button><button data-era="ce" aria-pressed="false">CE</button></div>
+            <div class="pick"><select aria-label="Pick the From event"></select></div>
+          </div>
+          <div class="slot" data-slot="1">
+            <button class="who" aria-label="Choose the To year by tapping the timeline">To</button>
+            <input type="number" inputmode="numeric" min="1" max="5000" aria-label="To year">
+            <div class="seg2" role="group" aria-label="To era"><button data-era="bce" aria-pressed="false">BCE</button><button data-era="ce" aria-pressed="true">CE</button></div>
+            <div class="pick"><select aria-label="Pick the To event"></select></div>
+          </div>
+          <p class="small" id="slotHint" style="margin:0">Tap <b>From</b> or <b>To</b>, then tap the timeline, use the list <span aria-hidden="true">☰</span>, or type a year.</p>
+        </div>
+        <div class="result" aria-live="polite" id="result"></div>
+      </div>
+    </div>
+    <div class="panel" id="p-bce" role="tabpanel" aria-labelledby="t-bce" hidden>
+      <div class="bce">
+        <div>
+          <p><b>BCE</b> means “Before Common Era.” <b>CE</b> means “Common Era.” We live in 2026 CE.</p>
+          <p style="margin-top:4px">BCE years count <b>down</b> toward year 1, so a bigger BCE number is <b>longer ago</b>: 3000 BCE is older than 500 BCE. CE years count <b>up</b>.</p>
+          <p style="margin-top:4px">There is <b>no year 0</b>: the year after 1 BCE is 1 CE.</p>
+        </div>
+        <div>
+          <svg class="nl" viewBox="0 0 320 84" role="img" aria-label="Number line: 3 BCE, 2 BCE, 1 BCE, then a switch with no year zero, then 1 CE, 2 CE, 3 CE.">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+            <rect x="150" y="16" width="20" height="40" rx="5" fill="var(--zeroSoft)"/>
+            <line x1="12" y1="36" x2="308" y2="36" stroke="var(--muted)" stroke-width="2"/>
+            <line x1="160" y1="14" x2="160" y2="58" stroke="var(--zero)" stroke-width="2.5"/>
+            <g class="tks"></g>
+            <text x="160" y="10" text-anchor="middle" class="m" style="fill:var(--zero)">no year 0</text>
+            <g style="color:var(--gold)"><path d="M140 63 H34" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ah)"/></g>
+            <text x="88" y="80" text-anchor="middle" class="m">BCE: counting down ← older</text>
+            <g style="color:var(--teal)"><path d="M180 63 H286" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ah)"/></g>
+            <text x="232" y="80" text-anchor="middle" class="m">CE: counting up → newer</text>
+          </svg>
+          <div class="row-actions"><button class="linkbtn" id="zoomZero">Zoom in to the switch</button><button class="linkbtn" id="tryCalc">Try: 776 BCE to 79 CE</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= theme ================= */
+const root=document.documentElement;
+function parentDark(){try{const p=window.parent;if(p&&p!==window&&p.document&&p.document.documentElement){return {ok:true,dark:p.document.documentElement.classList.contains('dark')};}}catch(e){}return {ok:false};}
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function applyTheme(){const pd=parentDark();const d=pd.ok?pd.dark:!!(mq&&mq.matches);root.classList.toggle('dark',d);}
+applyTheme();
+try{const p=window.parent;if(p&&p!==window&&p.document){new MutationObserver(applyTheme).observe(p.document.documentElement,{attributes:true,attributeFilter:['class']});}}catch(e){}
+if(mq){const f=()=>{if(!parentDark().ok)applyTheme();};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);}
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= year helpers ================= */
+// Years are stored as signed numbers: negative = BCE, positive = CE (no 0).
+// Axis value: astronomical numbering, so 1 BCE = 0 and differences are exact.
+const AX=y=>y<0?y+1:y;
+const fromAX=a=>a<=0?a-1:a;
+const NOW=2026;
+const n=v=>Math.round(v).toLocaleString('en-CA');
+const fmt=y=>y<0?`${-y} BCE`:`${y} CE`;
+const fmtPlain=y=>y<0?`${-y} BCE`:`${y} CE`;
+const span=(a,b)=>Math.abs(AX(b)-AX(a));
+
+/* ================= data ================= */
+const ROWS=[
+ {segs:[
+  {id:'sumer',name:'Sumer (Mesopotamia)',short:'Sumer',type:'civ',s:-3500,e:-2000,where:'Between the Tigris and Euphrates rivers (today’s Iraq). Cities: Uruk, Ur.',
+   what:'The first cities of Mesopotamia, a name that means “land between the rivers.” Farmers used canals to water their fields.',
+   why:'Sumerians made cuneiform, one of the world’s first kinds of writing, around 3200 BCE.'},
+  {id:'babylon',name:'Babylon (Mesopotamia)',short:'Babylon',type:'civ',s:-1900,e:-539,alt:1,where:'City of Babylon, on the Euphrates River (today’s Iraq).',
+   what:'Babylon grew into a powerful city. Its most famous king, Hammurabi, ruled about 1792–1750 BCE.',
+   why:'Hammurabi’s laws were carved in stone for people to see: an early example of written law.',
+   note:'Babylon rose and fell more than once. In 539 BCE, Cyrus the Great of Persia took the city.'},
+  {id:'persia',name:'Persian (Achaemenid) Empire',short:'Persian Empire',type:'emp',s:-550,e:-330,where:'From today’s Iran to Turkey and Egypt. Cities: Persepolis, Susa.',
+   what:'Cyrus the Great built a huge empire. Alexander the Great conquered it.',
+   why:'Its Royal Road (about 2,500 km) let messengers cross the empire in about 7–9 days instead of about 90 days on foot.'}
+ ]},
+ {segs:[
+  {id:'nabataeans',name:'Nabataeans (Petra)',short:'Nabataeans',type:'civ',s:-400,fs:-300,e:106,where:'Petra, a city carved into rock (in today’s Jordan).',
+   what:'Arab traders who guided caravans of incense and spices across Arabia.',
+   why:'Trade made them rich enough to build Petra, until Rome took over in 106 CE.',
+   note:'They became powerful some time in the 300s BCE, so the start is fuzzy.'},
+  {id:'caliphates',name:'Arab caliphates',short:'Arab caliphates',type:'emp',s:632,e:1258,where:'From Arabia across the Middle East, North Africa and beyond. Capital Baghdad from 762 CE.',
+   what:'After 632 CE, Muslim rulers called caliphs built an empire very quickly.',
+   why:'In Baghdad’s House of Wisdom, scholars translated and improved Greek, Persian and Indian science, medicine and math.',
+   note:'Here the bar ends in 1258 CE, when Mongol armies destroyed Baghdad.'}
+ ]},
+ {segs:[{id:'egypt',name:'Ancient Egypt',short:'Ancient Egypt',type:'civ',s:-3100,e:-30,where:'Along the Nile River. Cities: Memphis, Thebes; pyramids at Giza.',
+   what:'Starts when Upper and Lower Egypt were united. Ends when Rome took over after Cleopatra.',
+   why:'Egypt lasted for thousands of years thanks to the Nile’s yearly flood, and gave us pyramids, hieroglyphs and a 365-day calendar.'}]},
+ {segs:[
+  {id:'kerma',name:'Kush: Kerma kingdom',short:'Kush (Kerma)',type:'civ',s:-2500,e:-1500,where:'On the Nile, south of Egypt (today’s Sudan).',
+   what:'Kerma was the first big kingdom of Kush, also called Nubia.',
+   why:'It shows that powerful African kingdoms grew up right beside Egypt, trading and sometimes fighting with it.'},
+  {id:'meroe',name:'Kush: Napata and Meroë',short:'Kush (Napata, Meroë)',type:'civ',s:-800,e:350,alt:1,where:'On the Nile in today’s Sudan. Capital later at Meroë.',
+   what:'Kush’s later kingdom. Kushite kings even ruled Egypt about 747–656 BCE.',
+   why:'Kush was famous for iron-working, powerful queens called Kandakes, and more pyramids than Egypt.'}
+ ]},
+ {segs:[{id:'axum',name:'Axum (Aksum)',short:'Axum',type:'civ',s:100,e:940,where:'Today’s Ethiopia and Eritrea, near the Red Sea.',
+   what:'A trading kingdom that sold ivory and gold across the Red Sea and made its own coins.',
+   why:'It became Christian in the 330s CE under King Ezana, and grew strong as Kush grew weak.'}]},
+ {segs:[{id:'indus',name:'Indus Valley (Harappan) civilization',short:'Indus Valley',type:'civ',s:-2600,e:-1900,where:'Along the Indus River (today’s Pakistan and northwest India). Cities: Mohenjo-daro, Harappa.',
+   what:'Big, carefully planned cities with grid streets, covered drains and standard weights.',
+   why:'Its writing still can’t be read, so there is lots left to discover.',
+   note:'Historians are still debating why the cities declined: shifting rivers and a drier climate may be part of it.'}]},
+ {segs:[
+  {id:'shang',name:'China: Shang dynasty',short:'Shang',type:'civ',s:-1600,e:-1046,where:'Near Anyang, by the Yellow River.',
+   what:'A dynasty (a family of rulers) that ruled early China.',
+   why:'Writing on Shang “oracle bones” is the earliest Chinese writing we know.'},
+  {id:'zhou',name:'China: Zhou dynasty',short:'Zhou',type:'civ',s:-1046,e:-256,alt:1,where:'Northern China, along the Yellow River.',
+   what:'The longest-lasting dynasty in China’s history. The thinker Confucius lived near its end.',
+   why:'Zhou rulers said heaven gave them the right to rule: the Mandate of Heaven.'},
+  {id:'qin',name:'China: Qin dynasty',short:'Qin',type:'emp',s:-221,e:-206,where:'All of China, ruled from near today’s Xi’an.',
+   what:'Qin Shi Huang united China and became its first emperor.',
+   why:'He made one kind of coins, writing and weights for the whole country. His Terracotta Army was found by farmers in 1974.'},
+  {id:'han',name:'China: Han dynasty',short:'Han',type:'emp',s:-206,e:220,alt:1,where:'China, ruled from Chang’an (Xi’an).',
+   what:'A long and rich dynasty that ruled a huge area.',
+   why:'Silk Road trade grew under the Han, and Cai Lun improved paper-making about 105 CE.'}
+ ]},
+ {segs:[{id:'greece',name:'Ancient Greece',short:'Ancient Greece',type:'civ',s:-800,e:-146,where:'Mountains, islands and coasts around the Aegean Sea. Cities: Athens, Sparta.',
+   what:'Many city-states (a city that rules itself and the land around it), linked by the sea.',
+   why:'Athens tried democracy, and Greeks started the Olympic Games. It ends here when Rome conquered Greece.'}]},
+ {segs:[
+  {id:'earlyrome',name:'Early Rome (kings)',short:'Early Rome',type:'civ',s:-753,e:-509,where:'Rome, on the Tiber River in Italy.',
+   what:'Legend says Rome was founded in 753 BCE. Kings ruled it at first.',
+   why:'A small town on a river grew into one of the biggest powers in history.',
+   note:'The 753 BCE date comes from a legend, not from records made at the time.'},
+  {id:'republic',name:'Roman Republic',short:'Roman Republic',type:'civ',s:-509,e:-27,alt:1,where:'Rome, then most of Italy and lands around the Mediterranean.',
+   what:'Romans replaced kings with elected leaders and a senate. The Republic also conquered many lands.',
+   why:'Countries today still use Roman ideas like a republic and a senate.'},
+  {id:'romanempire',name:'Roman Empire',short:'Roman Empire',type:'emp',s:-27,e:476,where:'All around the Mediterranean Sea.',
+   what:'Emperors ruled many peoples and lands. The bar ends when the western half ended.',
+   why:'Roman roads, aqueducts, arches and concrete still shape how we build today.',
+   note:'The eastern half (often called the Byzantine Empire) lasted until 1453 CE.'}
+ ]},
+ {segs:[
+  {id:'ghana',name:'Ghana Empire (Wagadu)',short:'Ghana Empire',type:'emp',s:300,fs:700,e:1200,where:'West Africa, north of today’s Ghana. Capital: Koumbi Saleh.',
+   what:'A West African empire. It is not the same place as the modern country of Ghana.',
+   why:'It grew rich by taxing the gold and salt trade across the Sahara.',
+   note:'Historians are still debating when it began: some say about 300 CE, others about 700 CE.'},
+  {id:'mali',name:'Mali Empire',short:'Mali Empire',type:'emp',s:1235,e:1600,alt:1,where:'West Africa, along the Niger River. Timbuktu was a centre of learning.',
+   what:'Founded by Sundiata Keita.',
+   why:'Mansa Musa’s trip to Mecca in 1324 with huge amounts of gold made Mali famous far away.'}
+ ]},
+ {segs:[{id:'songhai',name:'Songhai Empire',short:'Songhai',type:'emp',s:1460,e:1591,where:'West Africa, ruled from Gao on the Niger River.',
+   what:'A huge empire that grew as Mali weakened.',
+   why:'It ended after a Moroccan army won the Battle of Tondibi in 1591.'}]},
+ {segs:[{id:'ife',name:'Ife (Ile-Ife)',short:'Ife',type:'civ',s:1000,e:1400,fe:1500,where:'Ile-Ife, a Yoruba city in today’s Nigeria.',
+   what:'A Yoruba city that flourished (grew and did very well).',
+   why:'Its artists made amazingly lifelike brass and terracotta heads.',
+   note:'It flourished from about 1000 CE into the 1400s CE, so the end is fuzzy.'}]},
+ {segs:[{id:'benin',name:'Kingdom of Benin',short:'Kingdom of Benin',type:'civ',s:1180,e:1897,where:'Benin City, in today’s Nigeria (not the country called Benin).',
+   what:'A West African kingdom with huge earth walls around its land.',
+   why:'Famous for the Benin Bronzes. Its kings traced their family line back to Ife.',
+   note:'It lasted until 1897 CE, past the end of this timeline.'}]}
+];
+const PINS=[
+ {id:'writing',y:-3200,name:'Writing begins',short:'Writing',what:'Cuneiform (in Mesopotamia) and hieroglyphs (in Egypt) appear around this time.',why:'Writing let people keep records, laws and stories, and it lets historians read the past.'},
+ {id:'pyramid',y:-2560,name:'Great Pyramid of Giza',short:'Great Pyramid',what:'Built in Egypt for the pharaoh Khufu.',why:'It took huge planning and thousands of organized workers: a sign of a strong, organized state.'},
+ {id:'hammurabi',y:-1754,name:'Hammurabi’s laws',short:'Hammurabi’s laws',what:'King Hammurabi of Babylon has his laws carved in stone.',why:'One of the oldest written law codes, so people could know the rules.'},
+ {id:'olympics',y:-776,name:'First recorded Olympic Games',short:'1st Olympics',what:'Athletes compete at Olympia in Greece.',why:'The Olympics still happen today, about 2,800 years later!'},
+ {id:'coins',y:-600,name:'First coins',short:'First coins',what:'Lydia (in today’s western Turkey) stamps coins out of electrum, a gold and silver mix, around 630–600 BCE.',why:'Coins made buying and selling easier than bartering (trading goods for goods).'},
+ {id:'democracy',y:-508,name:'Democracy in Athens',short:'Democracy',what:'Citizens of Athens start voting on decisions.',why:'Many countries today are democracies. But in Athens, women, foreigners and enslaved people could not vote.'},
+ {id:'qinunify',y:-221,name:'Qin unites China',short:'Qin unites China',what:'Qin Shi Huang conquers the other states and becomes China’s first emperor.',why:'China became one country with the same coins, writing and weights.'},
+ {id:'silk',y:-130,name:'Silk Road trade begins',short:'Silk Road',what:'After Zhang Qian’s journeys west, Han China’s trade routes grow toward the Mediterranean.',why:'Silk, paper, horses, glass, and ideas like Buddhism travelled thousands of kilometres.'},
+ {id:'vesuvius',y:79,name:'Mount Vesuvius erupts',short:'Vesuvius',what:'A volcano in Italy buries the Roman town of Pompeii in ash.',why:'The ash preserved a whole Roman town for archaeologists to study.'},
+ {id:'paper',y:105,name:'Paper improved by Cai Lun',short:'Paper',what:'In Han China, Cai Lun improves the way paper is made.',why:'Cheaper paper made it easier to write, share and keep knowledge.'},
+ {id:'romefall',y:476,name:'Western Roman Empire ends',short:'Rome falls',what:'The last emperor in the west loses power.',why:'High costs, invasions and fights for power weakened it. 476 CE is often used as the end of “ancient times” in Europe.'},
+ {id:'musa',y:1324,name:'Mansa Musa’s pilgrimage',short:'Mansa Musa',what:'Mali’s ruler travels to Mecca with huge amounts of gold.',why:'People from Cairo to Mecca talked about Mali’s wealth, and Mali soon appeared on maps made in Europe.'},
+ {id:'tondibi',y:1591,name:'Battle of Tondibi',short:'Tondibi',what:'A Moroccan army with guns defeats the Songhai army.',why:'It ended the Songhai Empire.'}
+];
+const SEGS=[];ROWS.forEach((r,ri)=>r.segs.forEach(s=>{s.row=ri;s.kind='seg';SEGS.push(s);}));
+PINS.forEach(p=>p.kind='pin');
+const BYID={};SEGS.forEach(s=>BYID[s.id]=s);PINS.forEach(p=>BYID[p.id]=p);
+
+/* ================= view state ================= */
+const DOM0=AX(-3650),DOM1=1700; // axis-space domain
+const band=document.getElementById('band'),svg=document.getElementById('tl'),hint=document.getElementById('hint');
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+let W=300,H=300;
+const view={c:-1000,k:.1},target={c:-1000,k:.1};
+let highlight='all';// all | emp | civ
+let selected=null;
+let bracket=null; // {a,b} axis values
+const minK=()=>W/(DOM1-DOM0);
+const maxK=()=>W/9;
+function clampV(v){v.k=Math.min(maxK(),Math.max(minK(),v.k));const half=W/2/v.k;v.c=Math.min(DOM1-half,Math.max(DOM0+half,v.c));if(DOM1-DOM0<2*half)v.c=(DOM0+DOM1)/2;return v;}
+const X=a=>(a-view.c)*view.k+W/2;
+function setRange(a0,a1,instant){target.k=W/(a1-a0);target.c=(a0+a1)/2;clampV(target);if(instant||reduce){view.c=target.c;view.k=target.k;}kick();}
+function fit(){setRange(DOM0,DOM1);}
+
+/* ================= build svg ================= */
+const defs=el('defs',{},svg);
+function grad(id,v){const g=el('linearGradient',{id,x1:0,x2:1,y1:0,y2:0},defs);el('stop',{offset:0,style:`stop-color:var(${v});stop-opacity:${id.endsWith('in')?0:1}`},g);el('stop',{offset:1,style:`stop-color:var(${v});stop-opacity:${id.endsWith('in')?1:0}`},g);}
+grad('civin','--civ-fill');grad('civout','--civ-fill');grad('empin','--emp-fill');grad('empout','--emp-fill');
+const gBack=el('g',{},svg),gGrid=el('g',{},svg),gZero=el('g',{},svg),gRows=el('g',{},svg),gPins=el('g',{},svg),gAxis=el('g',{},svg),gBr=el('g',{},svg),gTop=el('g',{},svg);
+// period
+const perRect=el('rect',{class:'period'},gBack),perE1=el('line',{class:'period-edge'},gBack),perE2=el('line',{class:'period-edge'},gBack),perL=el('text',{class:'period-l'},gBack);
+perL.textContent='Main period we study: 3000 BCE – 500 CE';
+// zero
+const zBand=el('rect',{class:'zero-band'},gZero),zLine=el('line',{class:'zero-line'},gZero);
+const zTag=el('g',{class:'zero-tag'},gTop),zTagR=el('rect',{rx:6,height:18},zTag),zTagT=el('text',{y:13,'text-anchor':'middle'},zTag);
+const eraL=el('text',{class:'era','text-anchor':'end'},gTop),eraR=el('text',{class:'era'},gTop);
+eraL.textContent='← BCE';eraR.textContent='CE →';
+// segs
+const measure=document.createElement('canvas').getContext('2d');
+function tw(t,size,weight){measure.font=`${weight||700} ${size}px "DM Sans", system-ui, sans-serif`;return measure.measureText(t).width;}
+SEGS.forEach(s=>{
+  const g=el('g',{class:`seg ${s.type}${s.alt?' alt':''}`,tabindex:0,role:'button','data-id':s.id},gRows);
+  g.setAttribute('aria-label',`${s.name}, ${s.type==='emp'?'empire':'civilization'}, about ${fmtPlain(s.s)} to ${fmtPlain(s.e)}`);
+  s.hit=el('rect',{class:'hit'},g);
+  if(s.fs)s.fz=el('rect',{fill:`url(#${s.type}in)`},g);
+  if(s.fe)s.fz=el('rect',{fill:`url(#${s.type}out)`},g);
+  s.solid=el('rect',{class:'solid',rx:5},g);
+  s.lbl=el('text',{class:'lbl'},g);s.lbl.textContent=s.short;
+  if(s.id==='benin'){s.cont=el('text',{class:'cont','text-anchor':'end'},g);s.cont.textContent='→ 1897';}
+  s.g=g;
+});
+PINS.forEach(p=>{
+  const g=el('g',{class:'pin',tabindex:0,role:'button','data-id':p.id},gPins);
+  g.setAttribute('aria-label',`Event: ${p.name}, about ${fmtPlain(p.y)}`);
+  p.stem=el('line',{class:'stem'},g);p.hit=el('rect',{class:'hit'},g);
+  p.dia=el('path',{class:'dia',d:'M0 -6L6 0L0 6L-6 0Z'},g);
+  p.lbl=el('text',{class:'plbl'},g);p.lbl.textContent=p.short;
+  p.g=g;
+});
+// bracket
+const brFill=el('rect',{class:'br-fill'},gBr),brPath=el('path',{class:'br-line'},gBr),brTag=el('g',{class:'br-tag'},gBr),brTagR=el('rect',{rx:8,height:21},brTag),brTagT=el('text',{y:15.5,'text-anchor':'middle'},brTag);
+
+/* ================= render ================= */
+const STEPS=[1,2,5,10,25,50,100,250,500,1000];
+let geo={};
+function layout(){
+  const r=band.getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const sm=H<300;const axisH=26,pinH=sm?26:30,bottom=sm?24:26;
+  const top=axisH+pinH;const avail=H-top-bottom;
+  const rowH=Math.max(8,Math.min(42,avail/ROWS.length));
+  const barH=Math.max(5,Math.min(26,rowH-(rowH<14?3:rowH<20?4:6)));
+  const fs=barH>=22?13:barH>=17?12:barH>=14?11:10;
+  geo={axisH,pinH,top,rowH,barH,fs,bottom,rowsEnd:top+rowH*ROWS.length,nolbl:barH<10};
+  SEGS.forEach(s=>{s.tw=tw(s.short,fs,700);s.tiny=s.short.replace(/^(Ancient|Kingdom of) /,'').replace(/ (Empire|Republic|dynasty|caliphates)$/,'');s.twT=tw(s.tiny,fs,700);s.lbl.setAttribute('font-size',fs);});
+  PINS.forEach(p=>p.tw=tw(p.short,11,600));
+}
+function render(){
+  const {axisH,pinH,top,rowH,barH,fs}=geo;
+  const a0=view.c-W/2/view.k,a1=view.c+W/2/view.k;
+  // period
+  const p0=X(AX(-3000)),p1=X(AX(500));
+  perRect.setAttribute('x',p0);perRect.setAttribute('width',Math.max(0,p1-p0));perRect.setAttribute('y',axisH);perRect.setAttribute('height',H-axisH);
+  [[perE1,p0],[perE2,p1]].forEach(([l,x])=>{l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',axisH);l.setAttribute('y2',H);});
+  const plw=tw(perL.textContent,11,700);
+  let plx=Math.max(p0,0)+8;if(plx+plw>Math.min(p1,W)-8)plx=Math.min(p1,W)-8-plw;
+  perL.setAttribute('x',plx);perL.setAttribute('y',H-7);
+  perL.style.display=(Math.min(p1,W)-Math.max(p0,0)>plw+16)?'':'none';
+  // ticks
+  let step=STEPS[STEPS.length-1];for(const s of STEPS){if(s*view.k>=(s<=2?46:W<500?78:88)){step=s;break;}}
+  let html='';
+  // BCE ticks: label L at axis 1-L ; CE ticks at L
+  const ticks=[];
+  for(let L=step;1-L>=a0-step;L+=step){const a=1-L;if(a<=a1+step)ticks.push([a,`${L} BCE`]);if(L>6000)break;}
+  for(let L=step;L<=a1+step;L+=step){if(L>=a0-step)ticks.push([L,`${L} CE`]);}
+  if(step===2){ticks.push([0,'1 BCE']);ticks.push([1,'1 CE']);}
+  const every=Math.max(1,Math.ceil((step<=2?44:W<500?66:76)/(step*view.k)));
+  for(const [a,t] of ticks){const x=X(a);if(x<-60||x>W+60)continue;
+    const L=a<=0?1-a:a;const lab=(L===1&&step===2)||((Math.round(L/step)%every===0)&&!(a===0&&step>2));
+    html+=`<line class="grid-line" x1="${x}" x2="${x}" y1="${axisH}" y2="${H}"/><line class="tick-line" x1="${x}" x2="${x}" y1="${axisH-6}" y2="${axisH}"/>${lab?`<text class="tick-l" x="${x}" y="${axisH-10}" text-anchor="middle">${t}</text>`:''}`;}
+  gGrid.innerHTML=html;
+  gAxis.innerHTML=`<line class="tick-line" x1="0" x2="${W}" y1="${axisH}" y2="${axisH}"/>`;
+  // zero marker at 0.5 (between 1 BCE and 1 CE)
+  const zx=X(.5);const zw=0;
+  zBand.setAttribute('x',zx-zw/2);zBand.setAttribute('width',zw);zBand.setAttribute('y',axisH);zBand.setAttribute('height',H-axisH);
+  zLine.setAttribute('x1',zx);zLine.setAttribute('x2',zx);zLine.setAttribute('y1',view.k>40?axisH:22);zLine.setAttribute('y2',H);
+  const ztxt=view.k>40?'no year 0 here':'1 BCE | 1 CE';zTagT.textContent=ztxt;const zwid=tw(ztxt,10.5,700)+12;
+  const deep=view.k>40;const tagY=deep?axisH+5:4;
+  zTag.setAttribute('transform',`translate(${zx},${tagY})`);zTagR.setAttribute('x',-zwid/2);zTagR.setAttribute('width',zwid);
+  const zvis=zx>-80&&zx<W+80;zTag.style.display=zvis?'':'none';
+  const ew=tw('← BCE',10.5,700)+8;const zl=zx-zwid/2-ew-4,zr=zx+zwid/2+ew+4;
+  [...gGrid.querySelectorAll('text')].forEach(t=>{const x=+t.getAttribute('x'),w=tw(t.textContent,11,600)/2;if(zvis&&!deep&&x+w>zl&&x-w<zr)t.style.display='none';});
+  eraL.setAttribute('x',zx-zwid/2-6);eraL.setAttribute('y',tagY+13);eraR.setAttribute('x',zx+zwid/2+6);eraR.setAttribute('y',tagY+13);
+  eraL.style.display=eraR.style.display=zvis&&!deep?'':'none';
+  // rows
+  ROWS.forEach((r,ri)=>{
+    const yc=top+ri*rowH+rowH/2,y=yc-barH/2;
+    const xs=r.segs.map(s=>[X(AX(s.s)),X(AX(s.e))]);
+    r.segs.forEach((s,si)=>{
+      let x1=xs[si][0],x2=xs[si][1];
+      let sx1=x1,sx2=x2;
+      if(s.fs){const xf=X(AX(s.fs));sx1=xf;s.fz.setAttribute('x',x1);s.fz.setAttribute('width',Math.max(0,xf-x1));s.fz.setAttribute('y',y);s.fz.setAttribute('height',barH);}
+      if(s.fe){const xf=X(AX(s.fe));s.fz.setAttribute('x',x2);s.fz.setAttribute('width',Math.max(0,xf-x2));s.fz.setAttribute('y',y);s.fz.setAttribute('height',barH);}
+      const w=Math.max(3,sx2-sx1);
+      s.solid.setAttribute('x',sx1);s.solid.setAttribute('width',w);s.solid.setAttribute('y',y);s.solid.setAttribute('height',barH);
+      s.solid.setAttribute('rx',Math.min(5,w/2));
+      const fullR=s.fe?X(AX(s.fe)):x2;
+      const hw=Math.max(18,fullR-x1);const hx=(x1+fullR)/2-hw/2;
+      s.hit.setAttribute('x',hx);s.hit.setAttribute('width',hw);s.hit.setAttribute('y',yc-rowH/2);s.hit.setAttribute('height',rowH);
+      // label placement
+      const L=s.lbl;let t=s.tw;
+      L.textContent=s.short;
+      const v1=Math.max(sx1,0),v2=Math.min(sx2,W);
+      const prevEnd=si>0?xs[si-1][1]:-1e9,nextStart=si<r.segs.length-1?xs[si+1][0]:1e9;
+      const ty=yc+fs*0.36;
+      L.setAttribute('y',ty);L.classList.remove('out','in');L.removeAttribute('text-anchor');
+      if(v2-v1<t+12&&v2-v1>=s.twT+12&&s.tiny!==s.short){L.textContent=s.tiny;t=s.twT;}
+      if(v2-v1>=t+12){L.setAttribute('x',v1+6);L.classList.add('in');L.style.display='';}
+      else if(fullR+5+t<Math.min(nextStart-6,W-4)&&fullR+5>=0){L.setAttribute('x',fullR+5);L.classList.add('out');L.style.display='';}
+      else if(x1-5-t>Math.max(prevEnd+6,4)&&x1-5<=W){L.setAttribute('x',x1-5);L.setAttribute('text-anchor','end');L.classList.add('out');L.style.display='';}
+      else L.style.display='none';
+      if(geo.nolbl)L.style.display='none';
+      if(s.cont){const cx=Math.min(x2,W)-4;s.cont.setAttribute('x',cx);s.cont.setAttribute('y',ty);s.cont.style.display=(x2>W+2&&v2-v1>t+64)?'':'none';}
+    });
+  });
+  // pins
+  const py=axisH+pinH/2+3;
+  let lastEnd=-1e9;
+  const order=PINS.slice().sort((a,b)=>a.y-b.y);
+  const selPin=selected&&selected.kind==='pin'?selected:null;
+  order.forEach(p=>{
+    const x=X(AX(p.y));
+    p.g.setAttribute('transform',`translate(${x},0)`);
+    p.dia.setAttribute('transform',`translate(0,${py})`);
+    p.stem.setAttribute('x1',0);p.stem.setAttribute('x2',0);p.stem.setAttribute('y1',py+6);p.stem.setAttribute('y2',geo.rowsEnd);
+    p.hit.setAttribute('x',-14);p.hit.setAttribute('width',28);p.hit.setAttribute('y',py-15);p.hit.setAttribute('height',30);
+    p.lbl.setAttribute('y',py+4);p.lbl.setAttribute('x',9);
+    p._x=x;
+  });
+  // label culling, selected first
+  const shown=[];
+  const tryShow=p=>{const s=p._x+9,e=p._x+9+p.tw;if(e>W-2||s<2)return false;for(const [a,b] of shown){if(!(e+8<a||s>b+8))return false;}for(const o of PINS){if(o!==p&&o._x>s-8&&o._x<e+8)return false;}shown.push([s-14,e]);return true;};
+  const vis=new Set();
+  if(selPin&&tryShow(selPin))vis.add(selPin);
+  order.forEach(p=>{if(p!==selPin&&p._x>-10&&p._x<W+10&&tryShow(p))vis.add(p);});
+  PINS.forEach(p=>p.lbl.style.display=vis.has(p)?'':'none');
+  // bracket
+  if(bracket){
+    const xa=X(Math.min(bracket.a,bracket.b)),xb=X(Math.max(bracket.a,bracket.b));
+    const by=H-12;
+    brFill.setAttribute('x',xa);brFill.setAttribute('width',Math.max(0,xb-xa));brFill.setAttribute('y',axisH);brFill.setAttribute('height',by-axisH);
+    brPath.setAttribute('d',`M${xa} ${by-10}V${by}H${xb}V${by-10}`);
+    const t=bracket.label;brTagT.textContent=t;const w=tw(t,12,700)+16;
+    let cx=(xa+xb)/2;cx=Math.max(w/2+4,Math.min(W-w/2-4,cx));
+    brTag.setAttribute('transform',`translate(${cx},${by-11})`);perL.style.display='none';brTagR.setAttribute('x',-w/2);brTagR.setAttribute('width',w);
+    gBr.style.display='';
+  }else gBr.style.display='none';
+}
+function applyClasses(){
+  SEGS.forEach(s=>{
+    s.g.classList.toggle('sel',selected===s);
+    s.g.classList.toggle('dim',highlight!=='all'&&s.type!==highlight);
+  });
+  PINS.forEach(p=>{p.g.classList.toggle('sel',selected===p);p.g.classList.toggle('dim',highlight!=='all');});
+}
+
+/* ================= animation loop ================= */
+let raf=0;
+function kick(){if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){
+  raf=0;
+  const dc=target.c-view.c,dk=target.k-view.k;
+  if(reduce||(Math.abs(dc*view.k)<.3&&Math.abs(dk/view.k)<.002)){view.c=target.c;view.k=target.k;render();return;}
+  // zoom in log space for smoothness
+  const f=.2;view.k=Math.exp(Math.log(view.k)+(Math.log(target.k)-Math.log(view.k))*f);view.c+=dc*f;
+  render();raf=requestAnimationFrame(tick);
+}
+function zoomBy(f,cx){
+  if(cx==null)cx=W/2;
+  const aAt=target.c+(cx-W/2)/target.k;
+  target.k*=f;clampV(target);
+  target.c=aAt-(cx-W/2)/target.k;clampV(target);kick();
+}
+function panBy(px,instant){target.c+=px/target.k;clampV(target);if(instant){view.c=target.c;view.k=target.k;render();}else kick();}
+function ensureVisible(a0,a1){
+  const half=W/2/target.k,v0=target.c-half,v1=target.c+half;const pad=40/target.k;
+  if(a1-a0>(v1-v0)-2*pad){setRange(a0-(a1-a0)*.08-pad,a1+(a1-a0)*.08+pad);return;}
+  if(a0<v0+pad)target.c+=a0-(v0+pad);else if(a1>v1-pad)target.c+=a1-(v1-pad);
+  clampV(target);kick();
+}
+
+/* ================= interactions on band ================= */
+let ptrs=new Map(),drag=null,pinch=null,moved=false,downTarget=null;
+band.addEventListener('pointerdown',e=>{
+  if(e.button!==0&&e.pointerType==='mouse')return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){drag={x:e.clientX,y:e.clientY,c:target.c,id:e.pointerId};moved=false;downTarget=e.target.closest('[data-id]');}
+  else if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch={d:Math.hypot(p.x-q.x,p.y-q.y),k:target.k,mid:(p.x+q.x)/2-band.getBoundingClientRect().left};drag=null;moved=true;}
+});
+band.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size>=2){const [p,q]=[...ptrs.values()];const d=Math.hypot(p.x-q.x,p.y-q.y);const nk=pinch.k*d/pinch.d;zoomBy(nk/target.k,pinch.mid);view.k=target.k;view.c=target.c;render();return;}
+  if(!drag)return;
+  const dx=e.clientX-drag.x;
+  if(!moved&&Math.abs(dx)>5){moved=true;band.classList.add('dragging');try{band.setPointerCapture(e.pointerId);}catch(_){} hideHint();}
+  if(moved){target.c=drag.c-dx/target.k;clampV(target);view.c=target.c;view.k=target.k;render();}
+});
+function endPtr(e){
+  if(!ptrs.has(e.pointerId))return;
+  ptrs.delete(e.pointerId);
+  if(ptrs.size<2)pinch=null;
+  if(drag&&e.pointerId===drag.id){
+    if(!moved&&e.type==='pointerup'&&downTarget){choose(BYID[downTarget.getAttribute('data-id')],true);}
+    drag=null;band.classList.remove('dragging');
+  }
+  if(ptrs.size===0){drag=null;band.classList.remove('dragging');}
+}
+band.addEventListener('pointerup',endPtr);band.addEventListener('pointercancel',endPtr);
+band.addEventListener('wheel',e=>{
+  if(e.ctrlKey){e.preventDefault();const r=band.getBoundingClientRect();zoomBy(Math.exp(-e.deltaY*.01),e.clientX-r.left);hideHint();}
+  else if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();panBy(e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX,true);hideHint();}
+},{passive:false});
+band.addEventListener('scroll',()=>{band.scrollLeft=0;band.scrollTop=0;});
+band.addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='ArrowLeft'){panBy(-W*.15);e.preventDefault();}
+  else if(k==='ArrowRight'){panBy(W*.15);e.preventDefault();}
+  else if(k==='+'||k==='='){zoomBy(1.5);e.preventDefault();}
+  else if(k==='-'||k==='_'){zoomBy(1/1.5);e.preventDefault();}
+  else if(k==='0'||k==='Home'){fit();e.preventDefault();}
+  else if((k==='Enter'||k===' ')&&e.target.closest('[data-id]')){choose(BYID[e.target.closest('[data-id]').getAttribute('data-id')],false);e.preventDefault();}
+  else return;
+  hideHint();
+});
+band.addEventListener('focusin',e=>{
+  const t=e.target.closest&&e.target.closest('[data-id]');if(!t)return;
+  const o=BYID[t.getAttribute('data-id')];
+  if(o.kind==='pin')ensureVisible(AX(o.y),AX(o.y));else ensureVisible(AX(o.s),AX(Math.min(o.e,1650)));
+});
+document.getElementById('zin').onclick=()=>{zoomBy(1.6);hideHint();};
+document.getElementById('zout').onclick=()=>{zoomBy(1/1.6);hideHint();};
+document.getElementById('zfit').onclick=()=>{fit();};
+function hideHint(){hint.classList.add('gone');}
+
+/* ================= tabs ================= */
+const tabs=[...document.querySelectorAll('.tab')];
+function showTab(id){
+  curTab=id;setTall();
+  tabs.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+  if(id!=='years'&&bracket&&!keepBracket){/* keep bracket visible while learning */}
+}
+let keepBracket=true,curTab='learn';
+function setTall(){document.querySelector('.app').classList.toggle('tall',curTab!=='learn'||!!selected);}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>showTab(t.id.slice(2)));
+  t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(j!=null){tabs[j].focus();showTab(tabs[j].id.slice(2));e.preventDefault();}});
+});
+const activeTab=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true').id.slice(2);
+
+/* ================= Learn panel ================= */
+const pLearn=document.getElementById('p-learn');
+function learnDefault(){
+  pLearn.innerHTML=`<p class="lead">Each bar shows <b>when</b> a civilization or empire existed. Drag to travel through time. Tap a bar or ◆ event to learn more.</p>
+  <div class="chips" role="group" aria-label="Highlight">
+   <button class="chip" data-hl="all" aria-pressed="${highlight==='all'}">All</button>
+   <button class="chip" data-hl="civ" aria-pressed="${highlight==='civ'}"><i class="sw civ"></i>Civilizations</button>
+   <button class="chip" data-hl="emp" aria-pressed="${highlight==='emp'}"><i class="sw emp"></i>Empires</button>
+  </div>
+  <p class="small long" style="margin:8px 0 0">An <b>empire</b> is when one ruler or state controls many different peoples and lands, usually by conquest.</p>
+  <div class="try wideonly"><h3>Try this</h3>
+   <details data-pair="s:egypt,e:egypt|s:romanempire,e:romanempire"><summary>Which lasted longer: Ancient Egypt or the Roman Empire?</summary><p>Ancient Egypt: about <b>${n(span(-3100,-30))} years</b>. The Roman Empire: about <b>${n(span(-27,476))} years</b>. Egypt lasted about 6 times longer!</p></details>
+   <details data-pair="pin:pyramid,pin:olympics"><summary>Were the Great Pyramid and the first Olympics close in time?</summary><p>Not at all! They are about <b>${n(span(-2560,-776))} years</b> apart, almost as long as from the first Olympics to us.</p></details>
+   <details data-pair="pin:musa,today"><summary>Is Mansa Musa closer in time to Hammurabi or to us?</summary><p>To us! Hammurabi’s laws to Mansa Musa: about <b>${n(span(-1754,1324))} years</b>. Mansa Musa to today: about <b>${n(span(1324,NOW))} years</b>.</p></details>
+  </div>`;
+  pLearn.querySelectorAll('details[data-pair]').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const pr=d.dataset.pair.split('|')[0].split(',');setSlot(0,OPTS[pr[0]].y,pr[0]);setSlot(1,OPTS[pr[1]].y,pr[1]);compute(true);}));
+  pLearn.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{highlight=b.dataset.hl;applyClasses();learnDefault();
+    if(highlight==='emp')setRange(AX(-650),1640);});
+}
+function durationText(s){
+  if(s.fs){const a=span(s.fs,s.e),b=span(s.s,s.e);return `about ${n(a)} to ${n(b)} years`;}
+  if(s.fe){const a=span(s.s,s.e),b=span(s.s,s.fe);return `about ${n(a)} to ${n(b)} years`;}
+  return `about ${n(span(s.s,s.e))} years`;
+}
+function whenText(s){
+  const st=s.fs?`about ${fmt(s.s)} or ${fmt(s.fs)}`:`about ${fmt(s.s)}`;
+  return s.fe?`${st} – the 1400s CE`:`${st} – ${fmt(s.e)}`;
+}
+function showInfo(o){
+  if(!o){learnDefault();return;}
+  if(o.kind==='seg'){
+    pLearn.innerHTML=`<div class="card-h"><h2>${o.name}</h2><span class="badge ${o.type}">${o.type==='emp'?'Empire':'Civilization or kingdom'}</span></div>
+    <div class="facts"><span><b>When:</b> ${whenText(o)}</span><span><b>Lasted:</b> ${durationText(o)}</span></div>
+    <p class="what">${o.what} <span class="small">${o.where}</span></p>
+    <p class="why"><b>Why it matters:</b> ${o.why}</p>
+    ${o.note?`<p class="note">${o.note}</p>`:''}
+    <div class="row-actions"><button class="linkbtn" data-m="start">How long ago did it begin?</button><button class="linkbtn" data-m="len">Show how long it lasted</button><button class="linkbtn" data-m="back">All bars</button></div>`;
+  }else{
+    const ago=span(o.y,NOW);
+    pLearn.innerHTML=`<div class="card-h"><h2>${o.name}</h2><span class="badge evt">Event</span></div>
+    <div class="facts"><span><b>When:</b> about ${fmt(o.y)}</span><span><b>How long ago:</b> about ${n(ago)} years</span></div>
+    <p class="what">${o.what}</p>
+    <p class="why"><b>Why it matters:</b> ${o.why}</p>
+    <div class="row-actions"><button class="linkbtn" data-m="pinago">Show the working</button><button class="linkbtn" data-m="back">All bars</button></div>`;
+  }
+  pLearn.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    const m=b.dataset.m;
+    if(m==='back'){select(null);return;}
+    if(m==='start'){setSlot(0,o.s,optKey(o,'s'));setSlot(1,NOW,'today');}
+    if(m==='len'){setSlot(0,o.s,optKey(o,'s'));setSlot(1,o.e,optKey(o,'e'));}
+    if(m==='pinago'){setSlot(0,o.y,optKey(o));setSlot(1,NOW,'today');}
+    showTab('years');compute(true);
+  });
+}
+function select(o){selected=o;setTall();applyClasses();showInfo(o);render();}
+
+/* ================= Years tool ================= */
+const slots=[...document.querySelectorAll('.slot')];
+const state=[{y:-776,key:'pin:olympics'},{y:79,key:'pin:vesuvius'}];
+let activeSlot=0;
+function optKey(o,which){return o.kind==='pin'?'pin:'+o.id:`${which}:${o.id}`;}
+const OPTS={today:{y:NOW,label:'Today (2026 CE)',name:'today'}};
+PINS.forEach(p=>OPTS['pin:'+p.id]={y:p.y,label:`${p.name} (${fmtPlain(p.y)})`,name:p.short});
+SEGS.forEach(s=>{OPTS['s:'+s.id]={y:s.s,label:`${s.short} begins (${fmtPlain(s.s)})`,name:`${s.short} begins`};OPTS['e:'+s.id]={y:s.e,label:`${s.short} ends (${fmtPlain(s.e)})`,name:`${s.short} ends`};});
+function buildSelect(sel){
+  let h=`<option value="">Pick from the list…</option><option value="custom" hidden>Your year</option><option value="today">Today (2026 CE)</option><optgroup label="Events">`;
+  PINS.forEach(p=>h+=`<option value="pin:${p.id}">${OPTS['pin:'+p.id].label}</option>`);
+  h+=`</optgroup><optgroup label="Civilizations and empires">`;
+  SEGS.slice().sort((a,b)=>a.s-b.s).forEach(s=>{h+=`<option value="s:${s.id}">${OPTS['s:'+s.id].label}</option><option value="e:${s.id}">${OPTS['e:'+s.id].label}</option>`;});
+  sel.innerHTML=h+'</optgroup>';
+}
+slots.forEach((sl,i)=>{
+  const sel=sl.querySelector('select'),inp=sl.querySelector('input'),eras=[...sl.querySelectorAll('[data-era]')];
+  buildSelect(sel);
+  sl.querySelector('.who').onclick=()=>setActive(i);
+  sl.addEventListener('focusin',()=>setActive(i));
+  sel.onchange=()=>{if(!sel.value||sel.value==='custom')return;setSlot(i,OPTS[sel.value].y,sel.value);compute(true);};
+  inp.addEventListener('input',()=>{const v=parseInt(inp.value,10);const bce=eras[0].getAttribute('aria-pressed')==='true';state[i]={y:isNaN(v)?NaN:(v===0?0:(bce?-v:v)),key:'custom'};sel.value='custom';compute(false);});
+  eras.forEach(b=>b.onclick=()=>{eras.forEach(x=>x.setAttribute('aria-pressed',x===b));const v=Math.abs(state[i].y);if(!isNaN(v)&&v){state[i]={y:b.dataset.era==='bce'?-v:v,key:'custom'};sel.value='custom';}compute(true);});
+});
+function setActive(i){activeSlot=i;slots.forEach((s,j)=>s.classList.toggle('active',j===i));}
+function setSlot(i,y,key){
+  state[i]={y,key};const sl=slots[i];
+  sl.querySelector('input').value=Math.abs(y);
+  sl.querySelectorAll('[data-era]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.era==='bce')===(y<0)));
+  sl.querySelector('select').value=key||'custom';
+}
+const nameOf=st=>st.key&&st.key!=='custom'&&OPTS[st.key]?(st.key==='today'?'today':OPTS[st.key].name):null;
+const resEl=document.getElementById('result');
+function compute(move){
+  const [A,B]=state;
+  if(isNaN(A.y)||isNaN(B.y)){resEl.innerHTML=`<p class="small">Type a year in both boxes.</p>`;bracket=null;render();return;}
+  if(A.y===0||B.y===0){resEl.innerHTML=`<p class="ans warn">There is no year 0!</p><p class="small">The year after 1 BCE is 1 CE. Try 1 BCE or 1 CE instead.</p>`;bracket=null;render();return;}
+  if(Math.abs(A.y)>5000||Math.abs(B.y)>5000){resEl.innerHTML=`<p class="small">Try a year between 5000 BCE and 5000 CE.</p>`;bracket=null;render();return;}
+  // order earlier -> later
+  let e1=A,e2=B;if(AX(B.y)<AX(A.y)){e1=B;e2=A;}
+  const x=e1.y,y=e2.y,total=span(x,y);
+  const nm=(st)=>{const nmv=nameOf(st);return nmv&&nmv!=='today'?`${nmv} (${fmt(st.y)})`:nmv==='today'?`today (${fmt(st.y)})`:fmt(st.y);};
+  let lines=[];
+  if(x<0&&y<0){lines.push(`Both years are BCE. BCE years count <b>down</b>, so subtract the smaller number from the bigger one:`);lines.push(`<b>${-x} − ${-y} = ${n(total)}</b> years`);}
+  else if(x>0&&y>0){lines.push(`Both years are CE, so subtract:`);lines.push(`<b>${y} − ${x} = ${n(total)}</b> years`);}
+  else{
+    const X1=-x;
+    if(X1>1)lines.push(`${fmt(x)} → 1 BCE: <b>${X1} − 1 = ${n(X1-1)}</b> years`);
+    lines.push(`1 BCE → ${fmt(y)}: <b>${n(y)}</b> ${y===1?'year':'years'} (remember: no year 0)`);
+    if(X1>1)lines.push(`Total: <b>${n(X1-1)} + ${n(y)} = ${n(total)}</b> years`);
+    lines.push(`<span class="short">Shortcut: ${X1} + ${y} − 1 = ${n(total)}</span>`);
+  }
+  const fromNow=(e2.key==='today'||y===NOW);
+  resEl.innerHTML=`<p class="ans">${n(total)} ${total===1?'year':'years'} <small>${fromNow?'ago':'between'}</small></p>
+   <p class="small" style="margin:0 0 3px">From ${nm(e1)} to ${nm(e2)}</p>
+   <ul class="work">${lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+   ${fromNow?'':`<button class="linkbtn" id="agoBtn">How long ago is ${fmt(x)} from today?</button>`}
+   <p class="small tiphint">Tip: tap <b>From</b> or <b>To</b>, then tap the timeline.</p>`;
+  const ab=document.getElementById('agoBtn');if(ab)ab.onclick=()=>{setSlot(e1===A?0:1,x,e1.key);setSlot(e1===A?1:0,NOW,'today');compute(true);};
+  bracket={a:AX(x),b:AX(y),label:`${n(total)} years`};
+  if(move)ensureVisible(AX(x),Math.min(AX(y),1650));
+  render();
+}
+
+/* ================= choosing on the timeline ================= */
+function choose(o,fromPointer){
+  hideHint();
+  if(activeTab()==='years'){
+    const key=o.kind==='pin'?'pin:'+o.id:'s:'+o.id;
+    setSlot(activeSlot,o.kind==='pin'?o.y:o.s,key);
+    selected=o;applyClasses();
+    setActive(activeSlot===0?1:0);
+    compute(false);
+    return;
+  }
+  if(selected===o&&fromPointer){select(null);return;}
+  showTab('learn');select(o);
+}
+
+/* ================= BCE explainer extras ================= */
+(function(){const g=document.querySelector('.nl .tks');let h='';
+  const pos=[[30,'3 BCE'],[75,'2 BCE'],[120,'1 BCE'],[200,'1 CE'],[245,'2 CE'],[290,'3 CE']];
+  pos.forEach(([x,t])=>h+=`<line x1="${x}" x2="${x}" y1="30" y2="42" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="36" r="3.2" fill="var(--ink)"/><text class="t" x="${x}" y="25" text-anchor="middle">${t}</text>`);
+  
+  g.innerHTML=h;})();
+document.getElementById('zoomZero').onclick=()=>{setRange(-3.5,4.5);hideHint();};
+document.getElementById('tryCalc').onclick=()=>{setSlot(0,-776,'pin:olympics');setSlot(1,79,'pin:vesuvius');showTab('years');compute(true);};
+
+/* ================= init ================= */
+const q=new URLSearchParams(location.search);const focus=(q.get('focus')||'all').toLowerCase();
+function init(){
+  layout();
+  if(focus==='bce'){setRange(AX(-1000)-20,520,true);showTab('bce');}
+  else if(focus==='empires'){highlight='emp';setRange(AX(-600)-30,1640,true);}
+  else{setRange(DOM0,DOM1,true);}
+  setSlot(0,-776,'pin:olympics');setSlot(1,79,'pin:vesuvius');
+  applyClasses();learnDefault();
+  compute(false);bracket=null;// bracket appears once the student uses the tool
+  render();
+}
+let lastW=0,lastH=0;
+const ro=new ResizeObserver(()=>{const r=band.getBoundingClientRect();if(Math.abs(r.width-lastW)<1&&Math.abs(r.height-lastH)<1)return;
+  const a0=view.c-lastW/2/view.k,a1=view.c+lastW/2/view.k;const had=lastW>0;lastW=r.width;lastH=r.height;layout();
+  if(had){target.k=W/(a1-a0);target.c=(a0+a1)/2;clampV(target);view.c=target.c;view.k=target.k;}
+  render();});
+init();lastW=W;lastH=H;ro.observe(band);setTimeout(hideHint,7000);
+// show bracket when the Years tab is opened
+document.getElementById('t-years').addEventListener('click',()=>compute(true));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();render();});
+})();
+</script>
+</body>
+</html>

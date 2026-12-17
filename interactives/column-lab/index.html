@@ -1,0 +1,89 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Column Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr) auto}
+.work{display:grid;place-items:center;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+table{border-collapse:collapse;font:800 clamp(26px,8vw,40px) "DM Mono",ui-monospace,monospace}td{width:1.5em;height:1.4em;text-align:center;position:relative}
+td.small{font-size:.5em;color:var(--gold);height:1em}td.cur{background:color-mix(in srgb,var(--blue) 16%,transparent);border-radius:6px}td.ans{color:var(--teal)}
+hr{border:0;border-top:3px solid var(--ink);margin:0}
+.ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ask input{width:70px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--blue);background:var(--paper);color:var(--ink)}
+.fb{font-size:14px;min-height:20px;margin:4px 0 0}.fb.no{color:var(--red)}.fb.ok{color:var(--teal)}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Column lab: regroup</h1><div class="row"><button class="btn" id="mA" aria-pressed="true">Add</button><button class="btn" id="mS" aria-pressed="false">Subtract</button><button class="btn" id="nw">New problem</button></div></div>
+<div class="work"><table id="tb" aria-live="polite"></table></div>
+<div class="panel"><div class="ask"><label id="qq" for="in" style="font-weight:700"></label><input id="in" inputmode="numeric" autocomplete="off"><button class="btn pri" id="ok">Check</button><button class="btn" id="rg" hidden>Regroup</button></div><p class="fb" id="fb" role="status"></p></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,sub=false,S;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function newP(){var a,b;if(sub){a=rnd(3000,9999);b=rnd(1200,a-500)}else{a=rnd(1200,6999);b=rnd(1200,6999)}
+ S={a:String(a).split('').map(Number),b:String(b).split('').map(Number),col:0,carry:0,ans:[],top:null,regrouped:false,done:false};
+ while(S.b.length<S.a.length)S.b.unshift(0);S.top=S.a.slice();S.bb=S.b;render()}
+var NAMES=['ones','tens','hundreds','thousands','ten-thousands'];
+function render(){var n=S.a.length,i=n-1-S.col;var h='';
+ h+='<tr><td></td>'+S.top.map(function(_,k){return '<td class="small">'+(sub?(S.top[k]!==S.a[k]?S.top[k]:''):(S.carries&&S.carries[k]?S.carries[k]:''))+'</td>'}).join('')+'</tr>';
+ h+='<tr><td></td>'+S.top.map(function(v,k){return '<td'+(k===i&&!S.done?' class="cur"':'')+'>'+S.a[k]+'</td>'}).join('')+'</tr>';
+ h+='<tr><td>'+(sub?'−':'+')+'</td>'+S.b.map(function(v,k){return '<td'+(k===i&&!S.done?' class="cur"':'')+'>'+v+'</td>'}).join('')+'</tr><tr><td colspan="'+(n+1)+'"><hr></td></tr>';
+ var cells=[];for(var k=0;k<n;k++){var idx=n-1-k;cells[k]=S.ans[idx]!==undefined?S.ans[idx]:''}
+ var lead=(!sub&&S.ans.length>n)?S.ans[n]:'';h+='<tr><td class="ans">'+lead+'</td>'+Array.from({length:n},function(_,k){var v=S.ans[n-1-k];return '<td class="ans'+(k===i&&!S.done?' cur':'')+'">'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>';
+ $('tb').innerHTML=h;ask()}
+function ask(){if(S.done){$('qq').textContent='Done! Check: '+(sub?'add the answer and the bottom number to get the top number.':'estimate to see it makes sense.');$('in').hidden=true;$('ok').hidden=true;$('rg').hidden=true;return}
+ var n=S.a.length,i=n-1-S.col,top=S.top[i],bot=S.b[i];$('in').hidden=false;$('ok').hidden=false;
+ if(sub){var need=top<bot;$('rg').hidden=!need;$('qq').textContent=need?top+' is less than '+bot+'. You must regroup from the '+(NAMES[S.col+1]||'next')+' place.':NAMES[S.col]+': '+top+' − '+bot+' = ?'}
+ else{$('rg').hidden=true;$('qq').textContent=NAMES[S.col]+': '+top+' + '+bot+(S.carry?' + '+S.carry+' (carried)':'')+' = ?'}
+ $('in').value='';if(!$('rg').hidden)$('in').hidden=true;else $('in').focus()}
+function fb(m,ok){$('fb').textContent=m;$('fb').className='fb '+(ok?'ok':'no')}
+$('ok').onclick=function(){var v=parseInt($('in').value,10);if(isNaN(v)){fb('Type a number.',0);return}var n=S.a.length,i=n-1-S.col,top=S.top[i],bot=S.b[i];
+ if(sub){var r=top-bot;if(v!==r){fb('Not quite. '+top+' − '+bot+' is '+r+'.',0);return}S.ans[S.col]=r;fb('Yes!',1)}
+ else{var t=top+bot+S.carry;if(v!==t){fb('Not quite. Add '+top+' + '+bot+(S.carry?' + '+S.carry:'')+' = '+t+'.',0);return}S.ans[S.col]=t%10;S.carry=t>=10?1:0;fb(t>=10?'Yes. Write '+(t%10)+' and carry 1 to the next place.':'Yes!',1);if(t>=10){S.carries=S.carries||{};S.carries[i-1]=1}}
+ S.col++;if(S.col>=n){S.done=true;if(!sub&&S.carry){S.ans[n]=1}}render()};
+$('rg').onclick=function(){var n=S.a.length,i=n-1-S.col;var j=i-1;if(S.top[j]===0){fb('The next place is 0. Regroup from the next place that has something to give.',0);var k=j;while(k>=0&&S.top[k]===0)k--;if(k<0)return;for(var q=k;q<i;q++){}S.top[k]-=1;for(var q=k+1;q<i;q++)S.top[q]=9;S.top[i]+=10;S.lent=S.lent||{};S.lent[k]=1;render();return}
+ S.top[j]-=1;S.top[i]+=10;S.lent=S.lent||{};S.lent[j]=1;fb('Regrouped: 1 of the '+NAMES[S.col+1]+' became 10 '+NAMES[S.col]+'.',1);render()};
+$('in').addEventListener('keydown',function(e){if(e.key==='Enter')$('ok').click()});
+$('nw').onclick=newP;$('mA').onclick=function(){sub=false;$('mA').setAttribute('aria-pressed',true);$('mS').setAttribute('aria-pressed',false);newP()};$('mS').onclick=function(){sub=true;$('mS').setAttribute('aria-pressed',true);$('mA').setAttribute('aria-pressed',false);newP()};newP();
+})();
+</script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ratio lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.drops{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}.drops svg{max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(210px,56vw);margin:0 auto}.grid i{aspect-ratio:1;border-radius:3px;background:var(--soft);display:block}.grid i.on{background:#e11d48}
+.fr{font:800 28px Manrope,sans-serif;text-align:center}.sideby{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Ratio lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Paint ratios</button><button class="btn" id="m2" aria-pressed="false">Hundred grid</button><button class="btn" id="m3" aria-pressed="false">Same amount</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,P;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuf(a){return a.sort(function(){return Math.random()-.5})}
+function drop(x,c){return '<path d="M'+x+' 4 q-13 18 -13 28 a13 13 0 0 0 26 0 q0 -10 -13 -28z" fill="'+c+'" stroke="#1f2937" stroke-width="2"/>'}
+function drops(a,b){var o='<svg width="'+((a+b)*30+8)+'" height="44" viewBox="0 0 '+((a+b)*30+8)+' 44" role="img" aria-label="'+a+' red drops and '+b+' blue drops">';for(var i=0;i<a;i++)o+=drop(18+i*30,'#e11d48');for(i=0;i<b;i++)o+=drop(18+(a+i)*30,'#2563eb');return o+'</svg>'}
+function choice(opts,right,okMsg,badMsg){$('pane').insertAdjacentHTML('beforeend','<div class="opt" id="o">'+shuf(opts.slice()).map(function(x){return '<button>'+x+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New one</button></div>');
+ $('nx').onclick=function(){set(mode)};document.querySelectorAll('#o button').forEach(function(b){b.onclick=function(){if(b.textContent===right){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> '+okMsg}else{b.classList.add('miss');$('f').innerHTML='Not quite. '+(badMsg[b.textContent]||badMsg._)}}})}
+function mix(){var a=rnd(1,5),b=rnd(1,5);while(a===b)b=rnd(1,5);var t=a+b,k=rnd(1,4),q,right,opts,ok;
+ var bad={_:'Count the red and blue drops again. Part-to-part compares one colour with the other. Part-to-whole compares one colour with all the drops.'};
+ if(k===1){q='What is the ratio of red drops to blue drops?';right=a+' : '+b;opts=[a+' : '+b,b+' : '+a,a+' : '+t,t+' : '+a];ok=a+' red for every '+b+' blue is a part-to-part ratio, '+right+'.';bad[b+' : '+a]='That is blue to red. The order matters: red comes first.';bad[a+' : '+t]='That compares red to ALL the drops (part-to-whole).'}
+ else if(k===2){q='What is the ratio of blue drops to red drops?';right=b+' : '+a;opts=[b+' : '+a,a+' : '+b,b+' : '+t,a+' : '+t];ok=right+'. The first number goes with the first colour named.';bad[a+' : '+b]='The order is reversed. Blue is named first.'}
+ else if(k===3){q='What is the ratio of red drops to ALL the drops?';right=a+' : '+t;opts=[a+' : '+t,a+' : '+b,b+' : '+t,t+' : '+a];ok='There are '+t+' drops in all, so red to all is '+right+'. This is a part-to-whole ratio.';bad[a+' : '+b]='That compares red to blue, not to all the drops. Add them first: '+a+' + '+b+' = '+t+'.'}
+ else{q='What fraction of the drops are red?';right=a+'/'+t;opts=[a+'/'+t,a+'/'+b,b+'/'+t,t+'/'+a];ok=a+' of the '+t+' drops are red, so the fraction is '+right+'.';bad[a+'/'+b]='The denominator is the whole: all '+t+' drops.'}
+ $('pane').innerHTML='<p style="margin:0">A <b>ratio</b> compares two amounts. Look at the paint drops.</p><div class="drops">'+drops(a,b)+'</div><p class="q">'+q+'</p>';choice(opts,right,ok,bad)}
+var DS=[2,4,5,10,20,25,50,100];
+function grid(n){var o='<div class="grid" role="img" aria-label="Hundred grid with '+n+' squares shaded">';for(var i=0;i<100;i++)o+='<i class="'+(i<n?'on':'')+'"></i>';return o+'</div>'}
+function pct(){var d=pick(DS.slice(0,7)),a=rnd(1,d-1),n=a*100/d,v=rnd(1,2);
+ P={n:n};
+ if(v===1){$('pane').innerHTML='<p style="margin:0">A <b>percent</b> is a ratio out of 100. “Per cent” means “for every hundred”.</p><div class="sideby">'+grid(n)+'<div class="fr">'+n+' out of 100</div></div><p class="q">What percent of the grid is shaded?</p><div class="row"><input class="in" id="a" inputmode="numeric" aria-label="Percent"><b style="font-size:20px">%</b><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New one</button></div><p class="fb2" id="f" role="status"></p>';P.hint='Count the shaded squares. Out of 100 squares, each one is 1%.';P.ok=n+' out of 100 is '+n+'%.'}
+ else{$('pane').innerHTML='<p style="margin:0">Make the denominator 100 to find the percent.</p><div class="sideby">'+grid(n)+'<div class="fr"><sup>'+a+'</sup>⁄<sub>'+d+'</sub></div></div><p class="q">What percent is '+a+'/'+d+'?</p><div class="row"><input class="in" id="a" inputmode="numeric" aria-label="Percent"><b style="font-size:20px">%</b><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New one</button></div><p class="fb2" id="f" role="status"></p>';P.hint=d+' × '+(100/d)+' = 100, so multiply the top by '+(100/d)+' too. Or count the shaded squares.';P.ok=a+'/'+d+' = '+n+'/100 = '+n+'%.'}
+ $('nx').onclick=pct;function go(){var x=$('a').value.trim();if(x==='')return;$('f').innerHTML=(+x===P.n)?'<b>Yes!</b> '+P.ok:'Not quite. '+P.hint}
+ $('ck').onclick=go;$('a').onkeydown=function(e){if(e.key==='Enter')go()}}
+var BM=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[9,20],[13,25],[17,50],[3,20]];
+function fmt(p,t){var a=p[0],b=p[1],n=a*100/b;return {frac:a+'/'+b,dec:(n/100).toString().replace(/^0\./,'0.'),pct:n+'%',ratio:a+' out of '+b}[t]}
+function match(){var p=pick(BM),names={frac:'fraction',dec:'decimal',pct:'percent',ratio:'ratio (part to whole)'},ks=['frac','dec','pct','ratio'],from=pick(ks),to=pick(ks.filter(function(x){return x!==from&&x!=='ratio'||false}));
+ var right=fmt(p,to),opts=[right],tries=0;
+ while(opts.length<4&&tries++<40){var q=pick(BM);var o=fmt(q,to);if(opts.indexOf(o)<0)opts.push(o)}
+ $('pane').innerHTML='<p style="margin:0">Fractions, decimals and percents can name the <b>same amount</b>.</p><div class="fr" style="margin:8px 0">'+fmt(p,from)+'</div><p class="q">Which '+names[to]+' is equal to this '+names[from]+'?</p>';
+ var n=p[0]*100/p[1];choice(opts,right,fmt(p,'frac')+' = '+fmt(p,'dec')+' = '+fmt(p,'pct')+'. One amount, three names.',{_:'Check by converting: '+fmt(p,'frac')+' is '+n+' out of 100, which is '+n+'% or '+(n/100)+' as a decimal.'})}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)mix();else if(m===2)pct();else match()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});mix();
+})();
+</script></body></html>

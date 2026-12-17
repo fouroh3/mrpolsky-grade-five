@@ -1,0 +1,37 @@
+/* Shared subject disclosure navigation. */
+.subject-nav{position:relative;align-self:stretch;display:flex;align-items:center}
+.subject-nav-trigger{display:inline-flex;align-items:center;gap:7px;align-self:stretch;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.subject-nav-trigger svg{width:10px;height:7px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .15s}
+.subject-nav-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.subject-nav-trigger.active{color:var(--blue);box-shadow:none;font-weight:800}
+.subject-nav-panel{position:absolute;top:100%;left:-18px;width:272px;max-height:calc(100dvh - 96px);overflow-y:auto;padding:10px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:0 0 10px 10px;box-shadow:0 14px 28px #11264420;z-index:40;box-sizing:border-box}
+.subject-nav-panel[hidden]{display:none}.desktop-nav .subject-nav-panel a{display:block;padding:9px 12px;color:var(--ink);font-size:13px;line-height:1.45;border-radius:5px;font-weight:600;box-shadow:none}
+.desktop-nav .subject-nav-panel a:hover,.desktop-nav .subject-nav-panel a:focus-visible{background:var(--wash,#edf4ff);color:var(--blue)}
+.desktop-nav .subject-nav-panel .subject-nav-overview{font-size:15px;color:var(--blue);display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line);border-radius:0}
+.subject-nav-label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:13px 12px 4px}
+.subject-nav-panel ul{list-style:none;margin:0;padding:0}.subject-nav-resources{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+.subject-nav-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:5px}.subject-nav-trigger[aria-expanded=true]{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.subject-nav-trigger svg{transition:none}}
+
+/* A single rail contract: long Math labels have the same rows as Science. */
+@media(min-width:1101px){
+ .reference-unit{grid-template-columns:185px minmax(0,1fr)}
+ .reference-unit>.shared-unit-rail{width:185px;min-width:185px}
+ .shared-unit-rail .unit-rail-sticky nav{display:grid;gap:2px}
+ .shared-unit-rail .unit-rail-sticky nav>a{box-sizing:border-box;min-height:var(--rail-row,44px);height:var(--rail-row,44px);padding:4px 6px;gap:8px;font-size:11px;line-height:1.25;align-items:center}
+ .shared-unit-rail .unit-rail-sticky nav>a .unit-symbol{box-sizing:border-box;flex:0 0 28px;width:28px;height:28px;font-size:17px;display:grid;place-items:center}
+ .shared-unit-rail .unit-rail-sticky nav>a>span{min-width:0;overflow-wrap:normal}
+}
+.site-footer .pinterest-save{font-size:12px;white-space:nowrap;color:var(--muted)}
+/* Keep the theme control reachable at tablet widths. */
+@media(min-width:761px) and (max-width:1000px){.site-header .header-help{display:none}.site-header .nav-inner{gap:18px}}
+
+/* Keep the site-wide Science Lab destination readable on narrow tablets. */
+@media(min-width:761px) and (max-width:1050px){.site-header .nav-inner{gap:14px;padding-left:20px;padding-right:20px}.site-header .desktop-nav{gap:12px}.site-header .header-search{min-width:44px;width:44px;padding:10px}.site-header .header-search span{display:none}.site-header .header-help{margin-left:0}}
+
+/* Layout pass: panel top edge meets the active underline cleanly */
+.subject-nav-trigger.active[aria-expanded=true]{box-shadow:none}
+.subject-nav-panel{box-shadow:0 18px 36px #11264426}
+
+/* Fitted dropdowns: the last two open leftwards from their button so they never cover the search box. */
+.desktop-nav .subject-nav:nth-last-child(-n+2) .subject-nav-panel{left:auto;right:0}

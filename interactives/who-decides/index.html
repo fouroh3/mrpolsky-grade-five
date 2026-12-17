@@ -1,0 +1,119 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who decides?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:8px;border-radius:99px;background:var(--line)}.dots i.ok{background:var(--teal)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--blue)}
+.job{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 12%,transparent);animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.job .ic{font-size:40px;line-height:1}.job b{display:block;font:700 12px "DM Sans";letter-spacing:.06em;color:var(--blue);text-transform:uppercase}.job p{margin:0;font:800 clamp(18px,3vw,26px)/1.25 Manrope,sans-serif}
+.bld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 10px;border-radius:18px;border:2px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2));color:var(--ink);text-align:center;min-height:0}
+.b svg{width:100%;height:auto;max-height:150px;display:block}
+.b strong{font:800 16px/1.1 Manrope,sans-serif}.b small{color:var(--muted);font-size:12.5px;font-weight:500}
+.b:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}.b:disabled{cursor:default}
+.b.good{border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 30%,transparent)}.b.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.b .filed{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:14px}.b .filed i{width:10px;height:10px;border-radius:3px;background:var(--teal)}
+:root{--sky1:#dcecff;--sky2:#f4f7fc}html.dark{--sky1:#17304f;--sky2:#0f2038}
+.row2{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pill{padding:4px 12px;border-radius:99px;background:var(--soft);font-weight:700;font-size:13px}
+.end h2{font:800 clamp(22px,4vw,30px)/1.1 Manrope,sans-serif;margin:0 0 6px}
+.cheat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.cheat div{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:13.5px}.cheat b{display:block;margin-bottom:2px}
+@media(max-width:640px){.bld{gap:6px}.b strong{font-size:13.5px}.b small{display:none}.job{padding:10px 12px;gap:10px}.job .ic{font-size:30px}.cheat{grid-template-columns:1fr}.hint{display:none}}
+
+/*THEME*/
+
+body{background:linear-gradient(#e3e9f4,#f1f4fa)}
+html.dark body{background:linear-gradient(#0c1730,#0f2038)}
+.app{padding:10px;gap:10px}
+.bn{position:relative;background:linear-gradient(90deg,#c8102e 0 7%,#fffdf8 7% 93%,#c8102e 93%);border-radius:10px;padding:10px 9% 10px 76px;box-shadow:0 6px 16px rgba(0,0,0,.2);border:1px solid #9f1239}
+.bn .leaf{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:62px;height:62px;display:grid;place-items:center;font-size:36px}
+.bn h1{font:800 clamp(18px,3vw,25px)/1.1 Manrope,sans-serif;color:#101a33}
+.bn .kick{display:block;font:800 10.5px "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:#c8102e;margin-bottom:3px}
+.bn .hint{color:#4a5670}
+.job,.cheat div,.pill,.panel{--ink:#14203d;--muted:#4f5b75;--paper:#fffefb;--line:#dfe5f0;--soft:#eef2fa;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#14203d}
+
+.job{position:relative;border:1px solid #cfd8e8;border-top:11px solid #1e3a8a;border-radius:6px 6px 14px 14px;box-shadow:0 10px 22px rgba(15,32,70,.18);padding:16px 20px 14px}
+.job::before{content:"";position:absolute;inset:6px 8px;border:1px dashed rgba(30,58,138,.25);border-radius:4px;pointer-events:none}
+.job::after{content:"For decision";position:absolute;top:10px;right:14px;transform:rotate(5deg);border:2px solid #c8102e;color:#c8102e;padding:1px 8px;font:800 10.5px "DM Sans";letter-spacing:.14em;text-transform:uppercase;border-radius:3px;opacity:.85}
+.job b{color:#c8102e;font-family:Georgia,serif;letter-spacing:.14em}
+.job p{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.b{position:relative;border-width:2px;border-top-width:9px;border-radius:12px 12px 18px 18px;box-shadow:0 6px 14px rgba(15,32,70,.14)}
+.b:nth-child(1){border-top-color:#c8102e}.b:nth-child(2){border-top-color:#1d4ed8}.b:nth-child(3){border-top-color:#15803d}
+.b strong{background:linear-gradient(#ecd68e,#b8913a);color:#3a2b05;padding:3px 14px;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.25);font-family:Georgia,serif;letter-spacing:.04em}
+.b small{color:var(--muted)}
+.b.good::after{content:"Filed ✓";position:absolute;top:10px;right:6px;transform:rotate(8deg);border:2px solid #15803d;color:#15803d;background:rgba(255,255,255,.85);padding:0 7px;font:800 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;border-radius:3px}
+.b.bad::after{content:"Not here";position:absolute;top:10px;right:6px;transform:rotate(8deg);border:2px solid #c8102e;color:#c8102e;background:rgba(255,255,255,.85);padding:0 7px;font:800 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;border-radius:3px}
+.cheat div{border:1px solid #cfd8e8;border-left:6px solid #1e3a8a;border-radius:4px}
+.cheat div:nth-child(1){border-left-color:#c8102e}.cheat div:nth-child(3){border-left-color:#15803d}
+.pill{border:1px solid #cfd8e8}
+html.dark .row2 .pill,html.dark .row2 .tag{color:#14203d}
+.end h2{font-family:Georgia,serif}
+@media(max-width:640px){.bn{padding-left:60px}.bn .leaf{width:50px;font-size:28px}.job::after{display:none}}
+
+/*ENDTHEME*/
+</style></head><body><div class="app">
+<div class="top bn"><span class="leaf" aria-hidden="true">🍁</span><div><span class="kick">Government briefing · Grade 5 desk</span><h1>Who decides?</h1></div><p class="hint">Tap the building where this decision is made.</p></div><div class="wrap" id="wrap"></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var SV=[`<svg viewBox="0 -24 200 154" role="img" aria-label="Parliament with a tall tower"><rect x="10" y="84" width="180" height="40" rx="3" fill="#b59c73"/><rect x="78" y="40" width="44" height="84" fill="#a58c64"/><rect x="88" y="14" width="24" height="30" fill="#a58c64"/><path d="M84 14L100 -6L116 14z" fill="#2f7d6d"/><circle cx="100" cy="30" r="7" fill="#f8fafc"/><path d="M100 -6V-18" stroke="#be123c" stroke-width="3"/><path d="M100 -18h12l-4 4l4 4h-12z" fill="#be123c"/><rect x="18" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="40" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="62" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="84" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="106" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="128" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="150" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><rect x="172" y="96" width="9" height="22" rx="4.5" fill="#1f2a3a"/><path d="M10 84L40 66L78 84z" fill="#2f7d6d"/><path d="M190 84L160 66L122 84z" fill="#2f7d6d"/></svg>`,`<svg viewBox="0 0 200 130" role="img" aria-label="A legislature building with a dome"><rect x="14" y="88" width="172" height="36" rx="3" fill="#d9cfb6"/><rect x="66" y="58" width="68" height="34" fill="#cfc3a3"/><path d="M70 58q30 -50 60 0z" fill="#3a8f7d"/><path d="M100 18V4" stroke="#334155" stroke-width="3"/><path d="M100 4h14l-4 4l4 4h-14z" fill="#1464ed"/><rect x="26" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="48" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="70" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="92" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="114" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="136" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="158" y="98" width="9" height="22" rx="4.5" fill="#334155"/><rect x="92" y="100" width="16" height="24" fill="#5b4630"/><circle cx="100" cy="44" r="5" fill="#f8fafc"/></svg>`,`<svg viewBox="0 0 200 130" role="img" aria-label="City hall with a clock tower"><rect x="20" y="70" width="160" height="54" rx="3" fill="#c4875a"/><rect x="78" y="16" width="44" height="108" fill="#b3764a"/><path d="M74 16L100 -6L126 16z" fill="#8b3a2e"/><circle cx="100" cy="40" r="14" fill="#f8fafc"/><path d="M100 40V31M100 40l7 4" stroke="#1f2a3a" stroke-width="2.5" stroke-linecap="round"/><rect x="30" y="84" width="14" height="22" rx="3" fill="#fde68a"/><rect x="60" y="84" width="14" height="22" rx="3" fill="#fde68a"/><rect x="120" y="84" width="14" height="22" rx="3" fill="#fde68a"/><rect x="150" y="84" width="14" height="22" rx="3" fill="#fde68a"/><rect x="90" y="96" width="20" height="28" fill="#5b3a22"/></svg>`];
+var L=[['Federal','Ottawa','Whole country'],['Alberta','Edmonton','The province'],['City or town','Your community','Close to home']];
+var Q=[
+['🛂','Issuing passports and deciding who can become a citizen',0,'Passports and citizenship are for the whole country, so Parliament in Ottawa decides.'],
+['🏫','Deciding what students learn in Alberta schools',1,'Education is a provincial job. Alberta sets the curriculum and funds school boards.'],
+['🗑️','Picking up garbage and recycling on your street',2,'Local services like garbage pickup are run by your city or town.'],
+['🛡️','Defending the country and protecting its borders',0,'Defence and the border are federal. The Canadian Armed Forces answer to Ottawa.'],
+['🛣️','Building and fixing big highways between towns',1,'Provinces look after highways. Cities fix local streets.'],
+['📚','Running your public library and local parks',2,'Libraries and parks are usually run by cities and towns.'],
+['🏥','Running hospitals and the health care system',1,'Provinces run health care, with money support from the federal government.'],
+['✉️','Delivering mail across the country',0,'Canada Post is a federal service.'],
+['❄️','Plowing snow on your street',2,'Your city or town plows local streets.'],
+['🌲','Looking after provincial parks like Kananaskis',1,'Provincial parks belong to the province. National parks, like Banff, are federal.'],
+['🚌','Deciding where a new bus route goes',2,'Local transit is run by the city or town.'],
+['💵','Printing the money we use',0,'The Bank of Canada makes Canada’s bank notes. It is a federal job.']];
+var R;
+function start(){R={deck:shuffle(Q),i:0,sc:0,st:0,best:0,res:[],f:[[],[],[]],lock:0};draw()}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function dots(){var h='<div class="dots" aria-hidden="true">';for(var k=0;k<R.deck.length;k++)h+='<i class="'+(R.res[k]===1?'ok':R.res[k]===0?'no':k===R.i?'cur':'')+'"></i>';return h+'</div>'}
+function bld(q,reveal){return '<div class="bld">'+L.map(function(l,k){return '<button class="b'+(reveal&&k===q[2]?' good':'')+'" data-k="'+k+'" '+(R.lock?'disabled':'')+'>'+SV[k]+'<strong>'+l[0]+'</strong><small>'+l[1]+' · '+l[2]+'</small><span class="filed" aria-label="'+R.f[k].length+' decisions filed">'+R.f[k].map(function(){return '<i></i>'}).join('')+'</span></button>'}).join('')+'</div>'}
+function draw(){
+ if(R.i>=R.deck.length){var r=R.sc>=11?'Government Expert':R.sc>=8?'Civic Whiz':R.sc>=5?'Rising Citizen':'Keep Exploring';
+  $('wrap').innerHTML='<div class="panel end"><div class="pill">Final score</div><h2>'+r+': '+R.sc+' of '+R.deck.length+'</h2><p>Best streak: '+R.best+'. Governments share the work so each can decide what fits its people.</p><div class="cheat"><div><b>Federal</b>Passports, defence, money, mail, borders</div><div><b>Alberta</b>Schools, health, highways, provincial parks</div><div><b>City or town</b>Local streets, garbage, libraries, buses</div></div><p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">First Nations, Métis and Inuit communities also have their own governments and ways of deciding.</p><div class="row2" style="margin-top:10px"><button class="btn pri" id="re">Play again</button></div></div>'+'<div>'+bld(Q[0],false).replace(/disabled/g,'disabled')+'</div>';
+  document.querySelectorAll('.b').forEach(function(b){b.disabled=true});$('re').onclick=start;return}
+ var q=R.deck[R.i];
+ $('wrap').innerHTML=dots()+'<div class="row2"><span class="pill">Job '+(R.i+1)+' of '+R.deck.length+'</span><span class="pill">🔥 Streak '+R.st+'</span><span class="pill">Score '+R.sc+'</span></div><div class="job"><span class="ic" aria-hidden="true">'+q[0]+'</span><div><b>Who decides this?</b><p>'+q[1]+'</p></div></div>'+bld(q,false)+'<div id="fb" role="status" aria-live="polite"></div>';
+ document.querySelectorAll('.b').forEach(function(b){b.onclick=function(){if(R.lock)return;R.lock=1;var k=+b.dataset.k,ok=k===q[2];R.res[R.i]=ok?1:0;if(ok){R.sc++;R.st++;R.best=Math.max(R.best,R.st)}else R.st=0;R.f[q[2]].push(1);
+  document.querySelectorAll('.b').forEach(function(x){x.disabled=true});b.classList.add(ok?'good':'bad');if(!ok)document.querySelector('.b[data-k="'+q[2]+'"]').classList.add('good');
+  $('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?'Yes!':'It is '+L[q[2]][0]+'.')+'</b> '+q[3]+'</div><button class="btn pri" id="nx" style="margin-top:8px">'+(R.i+1>=R.deck.length?'See my result':'Next job')+' →</button>';
+  $('nx').onclick=function(){R.i++;R.lock=0;draw()};$('nx').focus()}})}
+start();
+
+})();</script></body></html>

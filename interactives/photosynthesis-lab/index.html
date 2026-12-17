@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photosynthesis Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--sun:#f59e0b;--co2:#64748b;--water:#0284c7;--o2:#38bdf8;--sugar:#d97706}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--co2:#94a3b8;--water:#38a9e8;--sugar:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,summary{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 12px;flex:none}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px;line-height:1.2}
+label.row small{font-weight:700;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:1px 0 4px;display:block}
+.seg{display:grid;gap:6px}
+.seg.c2{grid-template-columns:1fr 1fr}.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg button,.btn{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:2px 6px;font-size:14px}
+.seg button[aria-pressed=true],.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true],html.dark .btn[aria-pressed=true]{color:#061428}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 .btn{flex:1}
+.status{font-weight:700;font-size:15px;margin:0;line-height:1.3}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;font-size:13px;font-weight:700}
+.bar{height:12px;border-radius:7px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#d97706)}
+.lim{margin-top:5px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lim b{border-radius:8px;padding:1px 9px;color:#0b1a2e;background:#fde68a}
+.big{font-size:22px;font-weight:800;line-height:1.1}
+.tabs{margin-bottom:6px}
+details{font-size:13px}summary{cursor:pointer;font-weight:700;min-height:26px}
+.eq{margin:4px 0 0;font-size:14px;font-weight:700;line-height:1.5}
+.eq .sy{font-weight:600;color:var(--muted);font-size:13px;margin-top:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+#gr{width:100%;height:120px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:6px}
+.hid{display:none!important}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:auto;gap:6px;max-height:52vh}.card{padding:7px 10px}.hide-sm{display:none}input[type=range]{margin:0 0 2px;height:22px}#gr{height:96px}.status{font-size:14px}}
+@media (min-width:440px) and (max-width:620px){.side{display:grid;grid-template-columns:1fr 1fr;align-content:start;max-height:56vh}.side .ctl{grid-column:2;grid-row:1 / span 4}.side .wide{grid-column:1 / -1}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.sub{display:none}}
+</style>
+<style id="g5-theme">
+/* topic theme: field */
+:root{--bg:#e9f0dc;--panel:#fcfaf0;--ink:#1d3320;--muted:#4a5f45;--line:#aabf93;--accent:#2f7d3b;--accent-soft:#dcebcb;--chip:#eef3e2}
+html.dark{--bg:#0f1a10;--panel:#172616;--ink:#e6f1dc;--muted:#a9bf9d;--line:#2f4a2c;--accent:#7fd18a;--accent-soft:#21381f;--chip:#1d2f1b}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(47,125,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,125,59,.07) 1px,transparent 1px);background-size:26px 26px}
+.card,.side>.card,.panel{border-radius:10px 22px 10px 22px;box-shadow:inset 0 3px 0 var(--accent),0 1px 0 rgba(0,0,0,.04)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"LEAF LAB NOTES";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#2f7d3b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage"><canvas id="c" role="img" aria-label="A leaf cross-section next to a whole plant. Sunlight, carbon dioxide and water go in. Sugar and oxygen are made."></canvas></div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">Loading…</p></div>
+    <div class="card" id="mCard">
+      <div class="meter"><span>Sugar made</span><div class="bar" aria-hidden="true"><i id="sbar"></i></div></div>
+      <div class="meter" style="margin-top:3px"><span>Oxygen released</span><span class="big" id="o2t" style="font-size:16px">0 mL</span></div>
+      <div class="lim"><span>Holding it back:</span><b id="lim">Nothing</b></div>
+    </div>
+    <div class="card ctl">
+      <div class="seg c2 tabs" role="group" aria-label="Mode"><button type="button" id="mEx" aria-pressed="true">Explore</button><button type="button" id="mXp" aria-pressed="false">Experiments</button></div>
+      <div id="gExp">
+        <div class="seg c2" role="group" aria-label="Day or night" style="margin-bottom:5px"><button type="button" id="bDay" aria-pressed="true">Day</button><button type="button" id="bNight" aria-pressed="false">Night</button></div>
+        <label class="row" for="sL">Light <small id="vL">60%</small></label><input id="sL" type="range" min="0" max="100" value="60">
+        <label class="row" for="sW">Water <small id="vW">Moist</small></label><input id="sW" type="range" min="0" max="100" value="70">
+        <label class="row" for="sC">Carbon dioxide <small id="vC">High</small></label><input id="sC" type="range" min="0" max="100" value="70">
+        <label class="row" for="sT">Temperature <small id="vT">25 °C</small></label><input id="sT" type="range" min="0" max="40" value="25">
+        <div class="row2"><button type="button" class="btn" id="bFood" aria-pressed="false">Food chain</button><button type="button" class="btn" id="bReset">Reset</button></div>
+      </div>
+      <div id="gXp" class="hid">
+        <div class="seg c3" role="group" aria-label="Choose an investigation"><button type="button" data-e="0" aria-pressed="true">Light</button><button type="button" data-e="1" aria-pressed="false">No light</button><button type="button" data-e="2" aria-pressed="false">Dry soil</button></div>
+        <p class="sub hide-sm" id="xd" style="margin-top:5px"></p>
+        <label class="row" for="sX" style="margin-top:5px"><span id="xl">Lamp light</span> <small id="xv">50</small></label><input id="sX" type="range" min="0" max="100" value="50" step="10">
+        <div class="meter"><span id="yl">Bubbles per minute</span><span class="big" id="yv" style="font-size:20px">0</span></div>
+        <div class="row2"><button type="button" class="btn" id="bLog">Log data point</button><button type="button" class="btn" id="bClr">Clear</button></div>
+        <canvas id="gr" role="img" aria-label="Graph of your logged data points"></canvas>
+      </div>
+    </div>
+    <div class="card hide-sm wide"><details><summary>For curious kids: the word equation</summary>
+      <div class="eq"><span style="color:var(--co2)">carbon dioxide</span> + <span style="color:var(--water)">water</span> + <span style="color:var(--sun)">light energy</span> → <span style="color:var(--sugar)">sugar</span> + <span style="color:#0ea5e9">oxygen</span>
+      <div class="sy">6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</div></div></details></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (limiting-factor model, simplified from real plant science)
+   Each input is turned into a number from 0 to 1 (1 = plenty):
+     light  l = min(1, Light/85)        water w = min(1, Water/60)
+     CO2    c = min(1, CO2/60) * stomata opening
+   Stomata open wide when the plant has water, close when it is very dry, very hot (above about 33 C) and at night.
+   Temperature factor tf: enzymes work best from 25 to 30 C, slow in the cold, and slow again when too hot.
+   Photosynthesis rate = min(l, w, c) * tf   (the scarcest input sets the speed, like the slowest worker on a team).
+   Sugar (glucose) made and oxygen released both follow the rate: 6CO2 + 6H2O + light -> C6H12O6 + 6O2.
+   At night rate = 0, but the plant still breathes (respiration): it takes in a little oxygen and gives out CO2.
+   Demo scale: full speed = 0.8 mg sugar and 0.6 mL oxygen per second (not a real leaf's exact numbers). */
+const sm=a=>{a=Math.max(0,Math.min(1,a));return a*a*(3-2*a)};
+const tfun=t=>t<=25?0.05+0.95*sm(t/25):t<=30?1:1-0.85*sm((t-30)/10);
+function model(i){
+ const l=Math.min(1,i.L/85),w=Math.min(1,i.W/60),tf=tfun(i.T);
+ const open=i.day?(0.35+0.65*sm(i.W/40))*(1-0.75*sm((i.T-33)/7)):0.12;
+ const c=Math.min(1,i.C/60)*open;
+ const rate=Math.min(l,w,c)*tf;
+ const f=[['Light',l],['Water',w],['Carbon dioxide',c],['Temperature',tf]];
+ let low=f[0];f.forEach(x=>{if(x[1]<low[1])low=x});
+ return{l,w,c,tf,open,rate,lim:low[1]<0.95?low[0]:'Nothing',limv:low[1]};
+}
+const EX=[
+ {n:'Light vs bubbles',lbl:'Lamp light (%)',min:0,max:100,step:10,xmax:100,ymax:60,yl:'Bubbles per minute',scene:'pond',
+  d:'Count oxygen bubbles from pondweed. Move the lamp light, then log a point each time.'},
+ {n:'No light',lbl:'Minutes (lamp goes off at 3)',min:0,max:10,step:1,xmax:10,ymax:60,yl:'Bubbles per minute',scene:'pond',
+  d:'The lamp is on, then it is switched off at 3 minutes. Log the bubbles for each minute.'},
+ {n:'Dry soil',lbl:'Water in the soil (%)',min:0,max:100,step:10,xmax:100,ymax:100,yl:'Sugar made (%)',scene:'leaf',
+  d:'Water the plant less and less. Log how much sugar the leaf makes at each water level.'}];
+const S={mode:'explore',day:true,L:60,W:70,C:70,T:25,exp:0,xv:[50,0,80],pts:[[],[],[]],food:false,sugar:0,o2:0};
+function inputs(){
+ if(S.mode==='explore')return{L:S.day?S.L:0,W:S.W,C:S.C,T:S.T,day:S.day};
+ const x=S.xv[S.exp];
+ if(S.exp===0)return{L:x,W:80,C:50,T:25,day:true};
+ if(S.exp===1)return{L:x<=3?70:70*Math.exp(-(x-3)*1.6),W:80,C:50,T:25,day:true};
+ return{L:70,W:x,C:60,T:25,day:true};
+}
+function reading(){const m=model(inputs()),e=S.exp,x=S.xv[e];
+ if(e===2)return Math.round(m.rate*100);
+ return Math.max(0,Math.round(m.rate*60+Math.sin(x*12.9898+e*4.1)*0.7*Math.min(1,m.rate*4)))}
+function scene(){return S.mode==='explore'?(S.food?'food':'leaf'):EX[S.exp].scene}
+/* ---------- canvas ---------- */
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,G=null;
+function X(f){return G.b.x+G.b.w*f}function Y(f){return G.b.y+G.b.h*f}
+function geom(){
+ const tall=Wd<Ht*0.95;
+ const b=tall?{x:4,y:4,w:Wd-8,h:Ht*0.62-4}:{x:4,y:4,w:Wd*0.64-4,h:Ht-8};
+ const pb=tall?{x:0,y:Ht*0.62,w:Wd,h:Ht*0.38}:{x:Wd*0.64,y:0,w:Wd*0.36,h:Ht};
+ G={b,pb,tall};
+ G.nC=b.w<280?5:7;G.lx0=X(.03);G.lx1=X(.97);G.cw=(G.lx1-G.lx0)/G.nC;
+ G.sx=X(.42);G.yT=Y(.30);G.yE=Y(.36);G.yP=Y(.58);G.yS=Y(.80);G.yL=Y(.86);G.yB=Y(.97);
+ G.vr=Math.min(b.w*.06,b.h*.07);G.vx=X(.78);G.vy=Y(.675);
+ G.chl=[];for(let i=0;i<G.nC;i++)for(let k=0;k<3;k++)G.chl.push({x:G.lx0+G.cw*(i+.28+k*.22),y:G.yE+(G.yP-G.yE)*(.18+.1*((i+k)%3))});
+ let s=7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};G.sp=[];
+ for(let i=0;i<14;i++){const f=.1+.8*(i%7)/6+(r()-.5)*.05,fy=i<7?.67:.75;const ex={x:X(f),y:Y(fy+(r()-.5)*.03),rx:b.w*(.05+r()*.02),ry:b.h*.055};
+  if(Math.abs(f-.42)<.07&&ex.y>Y(.70))continue;if(Math.hypot(ex.x-G.vx,ex.y-G.vy)<G.vr*2.2)continue;G.sp.push(ex)}
+ const sy=pb.y+pb.h*.84,sx=pb.x+pb.w*.5;G.soil=sy;G.stx=sx;G.stTop=pb.y+pb.h*.2;
+ G.lf=[{x:sx,y:pb.y+pb.h*.27,a:-.5,s:1.25,hi:true},{x:sx,y:pb.y+pb.h*.42,a:.5+Math.PI,s:1,hi:false},{x:sx,y:pb.y+pb.h*.52,a:-.4,s:1,hi:false},{x:sx,y:pb.y+pb.h*.64,a:Math.PI+.4,s:.9,hi:false}];
+ P.length=0;
+}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;ctx.setTransform(d,0,0,d,0,0);geom()}
+addEventListener('resize',size);
+/* ---------- particles ---------- */
+const P=[];let acc={};const rnd=(a,b)=>a+Math.random()*(b-a);
+function mk(pts){const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,cum,len:cum[cum.length-1]||1}}
+function pos(p){const a=p.path,s=Math.min(p.s,a.len);let i=1;while(i<a.pts.length-1&&a.cum[i]<s)i++;const t=(s-a.cum[i-1])/((a.cum[i]-a.cum[i-1])||1);
+ return[a.pts[i-1][0]+(a.pts[i][0]-a.pts[i-1][0])*t,a.pts[i-1][1]+(a.pts[i][1]-a.pts[i-1][1])*t]}
+function add(k,pts,v,r,hold,view){if(P.length>=300)return;P.push({k,path:mk(pts),s:0,v,r,hold:hold||0,view:view||0,ph:Math.random()*6.3,t:0})}
+function spawnLeaf(k){const g=G,b=g.b,ch=g.chl[(Math.random()*g.chl.length)|0],m=cur;const u=b.w/340;
+ if(k==='co2'){const x0=g.sx+rnd(-.2,.2)*b.w;add('co2',[[x0,g.yB+8],[g.sx+rnd(-3,3),g.yL+5],[g.sx,g.yS-3],[g.sx+rnd(-.1,.1)*b.w,Y(.70)],[ch.x+rnd(-5,5),ch.y+6]],50*u+20,4.2*Math.max(.7,u),(.4+(1-m.rate)*3)*Math.random())}
+ else if(k==='o2'){add('o2',[[ch.x,ch.y+6],[ch.x+rnd(-8,8),Y(.66)],[g.sx+rnd(-5,5),g.yS-3],[g.sx,g.yL+4],[g.sx+rnd(-.14,.14)*b.w,b.y+b.h-2]],55*u+25,4.6*Math.max(.75,u),0)}
+ else if(k==='h2o'){add('h2o',[[b.x+b.w,g.vy+g.vr*.55],[g.vx,g.vy+g.vr*.4],[(g.vx+ch.x)/2,Y(.6)],[ch.x+rnd(-4,4),ch.y+8]],55*u+25,3.8*Math.max(.75,u),(.3+(1-m.rate)*2.5)*Math.random())}
+ else if(k==='sug'){add('sug',[[ch.x,ch.y+8],[(g.vx+ch.x)/2,Y(.62)],[g.vx,g.vy-g.vr*.4],[b.x+b.w,g.vy-g.vr*.55]],50*u+30,4.6*Math.max(.75,u),0)}
+ else if(k==='o2in'){const x0=g.sx+rnd(-.2,.2)*b.w;add('o2in',[[x0,g.yB+8],[g.sx,g.yL+5],[g.sx,g.yS-3],[ch.x,ch.y+6]],40*u+16,4.5*Math.max(.75,u),.3)}
+ else if(k==='co2out'){add('co2out',[[ch.x,ch.y+6],[g.sx,g.yS-3],[g.sx,g.yL+4],[g.sx+rnd(-.2,.2)*b.w,b.y+b.h-2]],40*u+16,4.5*Math.max(.75,u),0)}}
+function spawnPlant(k){const g=G,p=g.pb,sx=g.stx,hl=g.lf[0],lx=sx+Math.cos(hl.a)*p.w*.2;const rx=sx+rnd(-.12,.12)*p.w;
+ if(k==='h2o')add('h2o',[[rx,g.soil+p.h*.1],[sx,g.soil],[sx,hl.y],[lx,hl.y-6]],34+p.h*.1,2.4,0,1);
+ else if(k==='sug')add('sug',[[lx,hl.y-6],[sx,hl.y],[sx,g.soil],[rx,g.soil+p.h*.1]],26+p.h*.1,2.8,0,1);
+ else if(k==='o2')add('o2',[[lx,hl.y-8],[lx+rnd(-8,8),hl.y-p.h*.18]],18,3,0,1);
+ else if(k==='co2')add('co2',[[lx+rnd(-22,22),hl.y-p.h*.2],[lx,hl.y-8]],18,3,0,1)}
+function bubble(){if(P.length>=300)return;const w=pond;P.push({k:'bub',x:w.tx+rnd(-1,1),y:w.ty,v:rnd(50,70),r:rnd(3,4.5),ph:Math.random()*6,view:2,t:0})}
+let pond={tx:0,ty:0,top:0};
+let cur=model(inputs());
+function emit(dt){const m=cur,i=inputs(),sc=scene();if(sc==='food'||sc==='pond')return;
+ const R=m.rate,cn=Math.min(1,i.C/100)*m.open;
+ const rates=sc==='leaf'?{co2:5*cn*(i.day?1:0),h2o:4*Math.min(1,i.W/70)*(i.day?1:.3),sug:5.5*R,o2:5.5*R,o2in:i.day?0:1.3,co2out:i.day?0:1.2}:{};
+ for(const k in rates){acc[k]=(acc[k]||0)+rates[k]*dt;let n=0;while(acc[k]>=1&&n++<4){acc[k]--;spawnLeaf(k)}if(acc[k]>3)acc[k]=0}
+ const pr={h2o:5*Math.min(1,i.W/70)*(i.day?1:.3),sug:6*R,o2:3*R,co2:3*cn*(i.day?1:0)};
+ for(const k in pr){acc['p'+k]=(acc['p'+k]||0)+pr[k]*dt;let n=0;while(acc['p'+k]>=1&&n++<3){acc['p'+k]--;spawnPlant(k)}if(acc['p'+k]>3)acc['p'+k]=0}}
+function stepP(dt){for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=dt;
+ if(p.k==='bub'){p.y-=p.v*dt;p.x+=Math.sin(p.t*5+p.ph)*.4;if(p.y<pond.top){P.splice(i,1)}continue}
+ if(p.s<p.path.len)p.s+=p.v*dt;else if(p.hold>0)p.hold-=dt;else P.splice(i,1)}}
+/* ---------- drawing ---------- */
+function pal(){const dk=document.documentElement.classList.contains('dark'),nt=!S.day&&S.mode==='explore'&&scene()!=='pond';
+ return{dk,nt,dim:dk||nt,
+  bg0:nt?'#0a1030':dk?'#12304c':'#bfe3ff',bg1:nt?'#1a2556':dk?'#1b4264':'#eaf6ff',
+  pal:dk?'#2f6a37':'#9ad47d',spo:dk?'#3b7a42':'#bfe6a1',epi:dk?'#4a8a50':'#c3e6a4',air:dk?'#27553a':'#e6f6d2',line:dk?'#1d4023':'#4d8f3a',
+  chl:dk?'#22c55e':'#15a34a',chlo:dk?'#064e1f':'#0f5b2c',ink:(dk||nt)?'#e8eef8':'#0f1f33',pill:(dk||nt)?'rgba(10,20,40,.78)':'rgba(255,255,255,.85)',
+  co2:dk||nt?'#b6c2d2':'#7b8798',co2o:dk||nt?'#475569':'#475569'}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function label(t,x,y,al,c,size){ctx.font='700 '+(size||10.5)+'px system-ui,sans-serif';const w=ctx.measureText(t).width+8;let lx=al==='r'?x-w:al==='c'?x-w/2:x;
+ lx=Math.max(2,Math.min(Wd-w-2,lx));ctx.fillStyle=c.pill;rr(lx,y-8,w,16,6);ctx.fill();ctx.fillStyle=c.ink;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(t,lx+4,y+.5)}
+function sun(cx,cy,r,l,c,tm){ctx.save();const g=ctx.createRadialGradient(cx,cy,r*.4,cx,cy,r*(1.6+l));g.addColorStop(0,'rgba(245,158,11,'+(.5*l+.1)+')');g.addColorStop(1,'rgba(245,158,11,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*(1.6+l),0,7);ctx.fill();
+ ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.lineCap='round';for(let k=0;k<10;k++){const a=k*.628+tm*.2;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*1.25,cy+Math.sin(a)*r*1.25);ctx.lineTo(cx+Math.cos(a)*r*(1.45+.35*l),cy+Math.sin(a)*r*(1.45+.35*l));ctx.stroke()}
+ ctx.fillStyle='#fbbf24';ctx.strokeStyle='#f59e0b';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.stroke();ctx.restore()}
+function moon(cx,cy,r,c){ctx.fillStyle='#e8eef8';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.fillStyle='#0a1030';ctx.beginPath();ctx.arc(cx+r*.45,cy-r*.2,r*.85,0,7);ctx.fill();
+ ctx.fillStyle='#fff';for(let k=0;k<14;k++){const a=(k*97%100)/100,b=(k*53%100)/100;ctx.globalAlpha=.6;ctx.fillRect(a*Wd*.6+4,b*Ht*.25+3,1.6,1.6)}ctx.globalAlpha=1}
+function drawLeaf(c,tm){const g=G,b=g.b,i=inputs(),m=cur,l=Math.min(1,i.L/100);
+ const u=Math.min(1,b.w/340);
+ // sun or moon
+ const sr=Math.max(9,Math.min(b.w,b.h)*.07);
+ if(S.day||scene()!=='leaf')sun(X(.1),Y(.11),sr,l,c,tm);else moon(X(.1),Y(.11),sr,c);
+ // rays
+ if(l>.02){ctx.save();ctx.lineCap='round';ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.2;const n=Math.round(3+l*6);ctx.setLineDash([9,7]);ctx.lineDashOffset=-tm*40;
+  for(let k=0;k<n;k++){const tx=X(.2+.72*k/(n-1)),ty=g.yT,sx0=X(.1)+sr*1.6*.7,sy0=Y(.11)+sr*1.6*.7;ctx.globalAlpha=.25+.65*l;ctx.beginPath();ctx.moveTo(sx0,sy0);ctx.lineTo(tx,ty);ctx.stroke();
+   ctx.globalAlpha=(.2+.5*l)*.7;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(Math.min(X(.96),tx+(tx-sx0)*.1),g.yE+(g.yP-g.yE)*.5);ctx.stroke()}ctx.restore()}
+ // tissue
+ const x0=g.lx0,x1=g.lx1;
+ ctx.fillStyle=c.epi;ctx.strokeStyle=c.line;ctx.lineWidth=1;rr(x0,g.yT,x1-x0,g.yL-g.yT,5);ctx.fill();
+ ctx.fillStyle=c.air;ctx.fillRect(x0+1,g.yP,x1-x0-2,g.yS-g.yP);
+ // palisade cells
+ ctx.fillStyle=c.pal;for(let k=0;k<g.nC;k++){rr(x0+k*g.cw+1.5,g.yE+1,g.cw-3,g.yP-g.yE-1,5);ctx.fill();ctx.stroke()}
+ // epidermis cell lines
+ ctx.strokeStyle=c.line;for(let k=1;k<g.nC*2;k++){const xx=x0+k*g.cw/2;ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(xx,g.yT+3);ctx.lineTo(xx,g.yE);ctx.stroke()}ctx.globalAlpha=1;
+ // spongy cells
+ ctx.fillStyle=c.spo;g.sp.forEach(e=>{ctx.beginPath();ctx.ellipse(e.x,e.y,e.rx,e.ry,0,0,7);ctx.fill();ctx.stroke()});
+ // lower epidermis with stoma
+ const gap=2+b.w*.05*m.open,rx=Math.max(6,b.w*.026),gh=(g.yL-g.yS);
+ ctx.fillStyle=c.epi;ctx.strokeStyle=c.line;ctx.fillRect(x0,g.yS,g.sx-gap/2-rx*1.7-x0,gh);ctx.fillRect(g.sx+gap/2+rx*1.7,g.yS,x1-(g.sx+gap/2+rx*1.7),gh);
+ [-1,1].forEach(s=>{const cx=g.sx+s*(gap/2+rx*.85);ctx.fillStyle=dkg(c);ctx.beginPath();ctx.ellipse(cx,g.yS+gh/2,rx*.9,gh*.8,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=c.chl;[-.4,.3].forEach(o=>{ctx.beginPath();ctx.arc(cx+o*rx,g.yS+gh/2,1.6,0,7);ctx.fill()})});
+ // cuticle
+ ctx.strokeStyle=c.dk?'#d4a017':'#f3c94a';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(x0,g.yT-1);ctx.lineTo(x1,g.yT-1);ctx.stroke();
+ ctx.strokeStyle=c.line;ctx.lineWidth=1;rr(x0,g.yT,x1-x0,g.yL-g.yT,5);ctx.stroke();
+ // vein
+ const vr=g.vr;ctx.fillStyle=c.dk?'#173a55':'#cfe9f9';ctx.strokeStyle='#0284c7';ctx.lineWidth=1.5;
+ const tubeW=vr*.5;ctx.fillStyle='rgba(2,132,199,.28)';ctx.fillRect(g.vx,g.vy+vr*.55-tubeW/2,b.w+b.x-g.vx,tubeW);ctx.fillStyle='rgba(217,119,6,.3)';ctx.fillRect(g.vx,g.vy-vr*.55-tubeW/2,b.w+b.x-g.vx,tubeW);
+ ctx.fillStyle=c.dk?'#1d4766':'#e5f3fc';ctx.beginPath();ctx.arc(g.vx,g.vy,vr,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='rgba(2,132,199,.55)';ctx.beginPath();ctx.arc(g.vx-vr*.35,g.vy+vr*.15,vr*.38,0,7);ctx.fill();ctx.fillStyle='rgba(217,119,6,.65)';ctx.beginPath();ctx.arc(g.vx+vr*.35,g.vy-vr*.1,vr*.32,0,7);ctx.fill();
+ // chloroplasts
+ const glow=m.rate;g.chl.forEach(ch=>{if(glow>.05){ctx.fillStyle='rgba(250,250,150,'+(.35*glow)+')';ctx.beginPath();ctx.arc(ch.x,ch.y,6+5*glow,0,7);ctx.fill()}
+  ctx.fillStyle=c.chl;ctx.strokeStyle=c.chlo;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(ch.x,ch.y,4.4*Math.max(.8,u),2.8*Math.max(.8,u),0,0,7);ctx.fill();ctx.stroke()});
+ // labels
+ const sm2=b.w<300;
+ label('Cuticle (waxy coat)',x1,g.yT-9,'r',c);
+ if(!sm2)label('Palisade cells',x1-4,g.yP-9,'r',c);
+ label('Spongy layer',x0+6,Y(.70),'l',c);
+ label(b.w>470?'Stoma and guard cells':'Stoma',g.sx,Y(.935),'c',c);
+ if(!sm2)label('Vein',g.vx-vr*.3,g.vy-vr-9,'c',c);
+ if(!sm2){label(b.w>470?'Chloroplasts make sugar':'Chloroplast',x0+2,Y(.935),'l',c);ctx.strokeStyle=c.ink;ctx.globalAlpha=.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x0+14,Y(.935)-8);ctx.lineTo(g.chl[0].x,g.chl[0].y+3);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+ ctx.font='800 11px system-ui';ctx.fillStyle=c.ink;ctx.textAlign='left';ctx.fillText('Leaf close-up',b.x+8,b.y+12);
+ if(!sm2){label('Water in',b.x+b.w-1,g.vy+vr*.55,'r',c,9.5);label('Sugar out',b.x+b.w-1,g.vy-vr*.55,'r',c,9.5)}
+}
+function dkg(c){return c.dk?'#2e9a45':'#3fae55'}
+function drawPlant(c,tm){const g=G,p=g.pb,i=inputs(),m=cur,l=Math.min(1,i.L/100);
+ const sx=g.stx,sy=g.soil;
+ ctx.font='800 11px system-ui';ctx.fillStyle=c.ink;ctx.textAlign='left';ctx.fillText('Whole plant',p.x+8,p.y+14);
+ if(S.day||scene()!=='leaf'){const r=Math.min(p.w,p.h)*.07;sun(p.x+p.w*.84,p.y+p.h*.1,Math.max(6,r),l,c,tm)}
+ // soil
+ const wet=Math.min(1,i.W/100);ctx.fillStyle=c.dk?'#4a3320':(wet<.25?'#d2b07a':'#9a6a3c');ctx.fillRect(p.x+2,sy,p.w-4,p.y+p.h-sy-2);
+ ctx.fillStyle='rgba(2,100,160,'+(.04+.14*wet)+')';ctx.fillRect(p.x+2,sy,p.w-4,p.y+p.h-sy-2);
+ ctx.strokeStyle=c.dk?'#a98258':'#d7b88a';ctx.lineWidth=1.6;ctx.lineCap='round';const rb=p.y+p.h-4;
+ [[-.2,.12],[0,.15],[.2,.12],[-.1,.1],[.12,.1]].forEach(([dx,dy])=>{ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+dx*p.w*.4,sy+(rb-sy)*.5,sx+dx*p.w,rb-(.15-dy)*p.h*.3);ctx.stroke()});
+ // stem
+ const wilt=i.W<20?(1-i.W/20)*8:0;
+ ctx.strokeStyle='#3f8f33';ctx.lineWidth=Math.max(3,p.w*.03);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+wilt*.2,(sy+g.stTop)/2,sx+wilt,g.stTop+4);ctx.stroke();
+ // leaves
+ g.lf.forEach(f=>{ctx.save();ctx.translate(sx,f.y);const dir=Math.cos(f.a)>0?1:-1;ctx.rotate(f.a-(dir>0?0:Math.PI));ctx.scale(dir,1);const L=p.w*.22*f.s;
+  ctx.fillStyle=f.hi?'#4cc05a':'#3aa84c';ctx.strokeStyle='#1f6b2d';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(L*.5,-L*.34,L,0);ctx.quadraticCurveTo(L*.5,L*.3,0,0);ctx.fill();ctx.stroke();ctx.restore();
+  if(f.hi){const lx=sx+Math.cos(f.a)*p.w*.2;ctx.strokeStyle=c.dk?'#fbbf24':'#d97706';ctx.lineWidth=1.6;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(lx,f.y+Math.sin(f.a)*p.w*.1,Math.max(14,p.w*.13),0,7);ctx.stroke();ctx.setLineDash([])}});
+ label(g.tall&&p.w>300?'Water goes up from the roots':'Roots',sx+(g.tall?0:0),p.y+p.h-12,'c',c,9.5);
+ if(p.w>200)label('Sugar travels to the whole plant',sx,sy-(p.h*.2),'c',c,9.5);
+}
+function pDraw(c,view){P.forEach(p=>{if(p.view!==view)return;if(p.k==='bub')return;const[x,y]=pos(p),a=Math.min(1,p.s/20)*(p.s>p.path.len-12&&p.hold<=0&&(p.k==='o2'||p.k==='co2out')?Math.max(0,(p.path.len-p.s)/12):1);
+ const wx=Math.sin(p.t*4+p.ph)*1.2,r=p.r;ctx.globalAlpha=a;
+ if(p.k==='co2'||p.k==='co2out'){ctx.fillStyle=c.co2;ctx.strokeStyle=c.co2o;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+wx,y,r,0,7);ctx.fill();ctx.stroke();if(r>4){ctx.fillStyle='#fff';ctx.font='700 '+(r*1.1)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('CO₂',x+wx,y+.5);}}
+ else if(p.k==='h2o'){ctx.fillStyle='#0284c7';ctx.strokeStyle='#bae6fd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+wx,y-r*1.35);ctx.quadraticCurveTo(x+wx+r*1.1,y+r*.1,x+wx,y+r);ctx.quadraticCurveTo(x+wx-r*1.1,y+r*.1,x+wx,y-r*1.35);ctx.fill();ctx.stroke()}
+ else if(p.k==='sug'){ctx.fillStyle='#fbbf24';ctx.strokeStyle='#b45309';ctx.lineWidth=1.3;ctx.beginPath();for(let k=0;k<6;k++){const an=k*1.047+.5;ctx.lineTo(x+wx+Math.cos(an)*r,y+Math.sin(an)*r)}ctx.closePath();ctx.fill();ctx.stroke()}
+ else{ctx.fillStyle='rgba(186,230,253,.85)';ctx.strokeStyle='#ffffff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x+wx,y,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+wx-r*.3,y-r*.3,r*.28,0,7);ctx.fill()}
+ ctx.globalAlpha=1})}
+function drawPond(c,tm){const i=inputs(),m=cur,l=Math.min(1,i.L/100),bx=Wd*.4,bw=Wd*.52,top=Ht*.22,bh=Ht*.66,wtop=top+bh*.12;
+ const lampx=Wd*.15,lampy=Ht*.5;
+ pond.top=wtop;pond.tx=bx+bw*.5;pond.ty=top+bh*.5;
+ // beams
+ if(l>.02){const g=ctx.createLinearGradient(lampx,0,bx,0);g.addColorStop(0,'rgba(245,158,11,'+(.55*l)+')');g.addColorStop(1,'rgba(245,158,11,'+(.12*l)+')');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(lampx+14,lampy-10);ctx.lineTo(bx,top+bh*.1);ctx.lineTo(bx,top+bh*.9);ctx.lineTo(lampx+14,lampy+10);ctx.fill()}
+ // lamp
+ const lr=Math.max(10,Math.min(Wd,Ht)*.06);ctx.fillStyle='#64748b';ctx.fillRect(lampx-4,lampy+lr,8,Ht*.88-lampy-lr);ctx.fillRect(lampx-lr,Ht*.88-4,lr*2,6);
+ const lg=ctx.createRadialGradient(lampx,lampy,2,lampx,lampy,lr*2.2);lg.addColorStop(0,'rgba(245,158,11,'+(.1+.6*l)+')');lg.addColorStop(1,'rgba(245,158,11,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lampx,lampy,lr*2.2,0,7);ctx.fill();
+ ctx.fillStyle=l>.05?'#fbbf24':(c.dk?'#475569':'#cbd5e1');ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lampx,lampy,lr,0,7);ctx.fill();ctx.stroke();
+ ctx.font='700 11px system-ui';ctx.fillStyle=c.ink;ctx.textAlign='center';ctx.fillText('Lamp '+Math.round(i.L)+'%',lampx,lampy-lr-8);
+ // beaker
+ ctx.fillStyle=c.dk?'rgba(2,132,199,.35)':'rgba(2,132,199,.22)';ctx.fillRect(bx,wtop,bw,top+bh-wtop);
+ ctx.strokeStyle=c.dk?'#cbd5e1':'#64748b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx,top);ctx.lineTo(bx,top+bh);ctx.lineTo(bx+bw,top+bh);ctx.lineTo(bx+bw,top);ctx.stroke();
+ ctx.strokeStyle='#0284c7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,wtop);ctx.lineTo(bx+bw,wtop);ctx.stroke();
+ // pondweed
+ const px=pond.tx,py=top+bh;ctx.strokeStyle='#2f8f3f';ctx.lineWidth=3;ctx.lineCap='round';
+ [[-.14,.5],[-.04,.55],[.07,.45],[.16,.5]].forEach(([dx,hh],k)=>{ctx.beginPath();ctx.moveTo(px+dx*bw*.4,py);const hx=px+dx*bw+Math.sin(tm*.8+k)*4;ctx.quadraticCurveTo(hx,py-bh*hh*.5,px+dx*bw*.55+Math.sin(tm*.8+k)*5,py-bh*hh);ctx.stroke();
+  for(let j=1;j<5;j++){const yy=py-bh*hh*j/5;ctx.fillStyle='#3aa84c';ctx.beginPath();ctx.ellipse(px+dx*bw*.5*(j/5)+(j%2?10:-10),yy,9,3,j%2?.5:-.5,0,7);ctx.fill()}});
+ ctx.strokeStyle='#2f8f3f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(pond.tx,pond.ty);ctx.stroke();
+ for(let j=0;j<4;j++){ctx.fillStyle='#3aa84c';ctx.beginPath();ctx.ellipse(px+(j%2?10:-10),py-(py-pond.ty)*(j+1)/5,9,3,j%2?.5:-.5,0,7);ctx.fill()}
+ // bubbles
+ P.forEach(p=>{if(p.k!=='bub')return;ctx.fillStyle='rgba(186,230,253,.85)';ctx.strokeStyle='#ffffff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.stroke()});
+ ctx.fillStyle=c.pill;rr(bx,top-34,bw,28,8);ctx.fill();ctx.fillStyle=c.ink;ctx.font='800 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Bubbles per minute: '+reading(),bx+bw/2,top-20);
+ if(Wd>300){label('Oxygen bubbles',bx+bw-4,wtop+14,'r',c)}
+ ctx.textBaseline='alphabetic'}
+function arrowF(x0,y0,x1,y1,w,col,tm,dots){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-ux*w*2,y1-uy*w*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-ux*w*3.2-uy*w*1.8,y1-uy*w*3.2+ux*w*1.8);ctx.lineTo(x1-ux*w*3.2+uy*w*1.8,y1-uy*w*3.2-ux*w*1.8);ctx.fill();
+ ctx.fillStyle='#fff';for(let k=0;k<dots;k++){const t=((tm*.4+k/dots)%1)*(L-w*3);ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x0+ux*t,y0+uy*t,Math.max(1.6,w*.32),0,7);ctx.fill()}ctx.globalAlpha=1}
+function drawFood(c,tm){const m=cur,R=m.rate,s=Math.min(Wd/520,Ht/300,1.2),gy=Ht*.74;
+ ctx.fillStyle=c.dk?'#1f4a2c':'#8ed17a';ctx.fillRect(0,gy,Wd,Ht-gy);
+ sun(Wd*.1,Ht*.2,Math.max(10,22*s),Math.max(.3,Math.min(1,inputs().L/100)),c,tm);
+ const px=Wd*.2,rx=Wd*.52,fx=Wd*.83;
+ // plant
+ ctx.strokeStyle='#3f8f33';ctx.lineWidth=5*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,gy);ctx.lineTo(px,gy-62*s);ctx.stroke();
+ ctx.fillStyle='#3aa84c';ctx.strokeStyle='#1f6b2d';ctx.lineWidth=1.5;[[-1,28],[1,40],[-1,52]].forEach(([d,h])=>{ctx.beginPath();ctx.ellipse(px+d*17*s,gy-h*s,18*s,8*s,d*-.5,0,7);ctx.fill();ctx.stroke()});
+ // rabbit
+ ctx.fillStyle='#d6c7b3';ctx.strokeStyle='#8a7560';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(rx,gy-18*s,28*s,18*s,0,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(rx+22*s,gy-32*s,12*s,0,7);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.ellipse(rx+19*s,gy-54*s,4*s,13*s,-.15,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(rx+27*s,gy-54*s,4*s,13*s,.15,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(rx-28*s,gy-20*s,6*s,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#0f1f33';ctx.beginPath();ctx.arc(rx+26*s,gy-34*s,1.8*s,0,7);ctx.fill();
+ // fox
+ ctx.fillStyle='#ea7a1c';ctx.strokeStyle='#8a3d06';ctx.beginPath();ctx.ellipse(fx,gy-20*s,34*s,17*s,0,0,7);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(fx-34*s,gy-22*s);ctx.quadraticCurveTo(fx-62*s,gy-40*s,fx-56*s,gy-8*s);ctx.quadraticCurveTo(fx-48*s,gy-20*s,fx-34*s,gy-14*s);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fx-56*s,gy-12*s,5*s,0,7);ctx.fill();
+ ctx.fillStyle='#ea7a1c';ctx.beginPath();ctx.arc(fx+30*s,gy-34*s,13*s,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(fx+22*s,gy-44*s);ctx.lineTo(fx+24*s,gy-62*s);ctx.lineTo(fx+33*s,gy-46*s);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(fx+34*s,gy-44*s);ctx.lineTo(fx+40*s,gy-60*s);ctx.lineTo(fx+42*s,gy-40*s);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#0f1f33';ctx.beginPath();ctx.arc(fx+34*s,gy-36*s,1.8*s,0,7);ctx.fill();
+ // arrows (energy gets smaller at each step)
+ const k=.25+.75*R,col='#f59e0b';
+ arrowF(Wd*.14,Ht*.3,px-8*s,gy-70*s,Math.max(2,8*s*k),col,tm,4);
+ arrowF(px+34*s,gy-34*s,rx-34*s,gy-34*s,Math.max(2,6*s*k),'#d97706',tm,3);
+ arrowF(rx+36*s,gy-14*s+0,fx-44*s,gy-14*s,Math.max(1.6,3.4*s*k),'#b45309',tm,2);
+ const ty=Ht*.82+(Ht-Ht*.82)*.2;ctx.textAlign='center';
+ label('Sun',Wd*.1,Ht*.07+4,'c',c);label('Plant',px,Ht*.9,'c',c,11);label('Rabbit',rx,Ht*.9,'c',c,11);label('Fox',fx,Ht*.9,'c',c,11);
+ if(Wd>360){label('Light energy',Wd*.2,Ht*.36,'l',c,10);label('Food energy',(px+rx)/2,gy-52*s,'c',c,10);label('Less energy',(rx+fx)/2,gy-66*s,'c',c,10)}
+}
+function draw(tm){const c=pal(),sc=scene();const g=ctx.createLinearGradient(0,0,0,Ht);g.addColorStop(0,c.bg0);g.addColorStop(1,c.bg1);ctx.fillStyle=g;ctx.fillRect(0,0,Wd,Ht);
+ if(sc==='food'){drawFood(c,tm);return}
+ if(sc==='pond'){drawPond(c,tm);return}
+ // divider
+ if(G.tall){ctx.fillStyle='rgba(120,140,160,.25)';ctx.fillRect(8,G.pb.y-1,Wd-16,2)}else{ctx.fillStyle='rgba(120,140,160,.25)';ctx.fillRect(G.pb.x-2,8,2,Ht-16)}
+ drawPlant(c,tm);drawLeaf(c,tm);pDraw(c,0);pDraw(c,1)}
+/* ---------- UI ---------- */
+const lim={'Light':'#fde68a','Water':'#bae6fd','Carbon dioxide':'#cbd5e1','Temperature':'#fecaca','Nothing':'#bbf7d0'};
+function wlab(v){return v<25?'Dry':v<60?'Moist':'Wet'}function clab(v){return v<33?'Low':v<66?'Medium':'High'}
+function statusText(){const i=inputs(),m=cur;
+ if(scene()==='food'){return m.rate<.08?'The plant is making very little sugar now, so there is almost no energy to pass to the rabbit and the fox.':'The plant catches the Sun’s energy and stores it as sugar. The rabbit eats the plant, and the fox eats the rabbit. Some energy is lost at each step, so plants are the base of every food chain.'}
+ if(S.mode==='experiments'){const e=S.exp,n=S.pts[e].length;
+  const base=e===0?'The lamp is at '+Math.round(i.L)+'%. More light means more bubbles, until something else runs short.':e===1?(S.xv[1]<=3?'The lamp is on, so the plant makes oxygen bubbles.':'The lamp is off, so the plant cannot make sugar and the bubbles stop.'):(i.W<20?'The soil is very dry, so the plant makes almost no sugar and its stomata close.':'Water is one of the plant’s ingredients. Less water means less sugar.');
+  if(n>=4)return base+' Your graph shows '+(e===0?'the bubbles rising and then levelling off.':e===1?'the bubbles falling to zero.':'sugar going down as the soil gets drier.');return base}
+ if(!S.day)return 'It is night. With no light the leaf cannot make sugar. It still uses a little oxygen to breathe, and its stomata are almost shut.';
+ if(m.rate<.03&&i.L<2)return 'There is no light, so no sugar can be made. Light is the energy for the whole job.';
+ if(m.lim==='Light')return 'Light is the scarcest input, so it sets the speed. Turn the light up to make more sugar.';
+ if(m.lim==='Water')return i.W<20?'The plant is very short of water. It cannot make sugar, and the stomata close to save water.':'Water is running short, so sugar-making slows down. Add more water.';
+ if(m.lim==='Carbon dioxide')return m.open<.6?'The stomata are closing, so less carbon dioxide gets in. Sugar-making slows down.':'Not enough carbon dioxide is coming in through the stomata. Turn it up to make more sugar.';
+ if(m.lim==='Temperature')return i.T<25?'It is cold, so the enzymes work slowly and sugar-making slows down. Warm it up to about 25 to 30 degrees.':'It is too hot. The enzymes slow down and the stomata close to save water.';
+ return 'Light, water and carbon dioxide are all plentiful, so the plant makes sugar at top speed. Oxygen bubbles leave through the stomata.'}
+function ui(){const m=cur,i=inputs();$('st').textContent=statusText();
+ $('sbar').style.width=Math.round(m.rate*100)+'%';$('o2t').textContent=S.o2.toFixed(1)+' mL';
+ const lb=$('lim');lb.textContent=S.day?m.lim:(m.lim==='Nothing'?'Light':m.lim);lb.style.background=lim[S.day?m.lim:'Light'];if(!S.day)lb.textContent='Light (night)';
+ $('vL').textContent=Math.round(S.L)+'%';$('vW').textContent=wlab(S.W);$('vC').textContent=clab(S.C);$('vT').textContent=S.T+' °C';
+ $('sbar').parentNode.setAttribute('title',Math.round(S.sugar)+' mg of sugar made so far');
+ if(S.mode==='experiments'){$('yv').textContent=reading();$('xv').textContent=S.xv[S.exp]+(S.exp===1?' min':'')}}
+function setMode(mo){S.mode=mo;$('mEx').setAttribute('aria-pressed',String(mo==='explore'));$('mXp').setAttribute('aria-pressed',String(mo!=='explore'));
+ $('gExp').classList.toggle('hid',mo!=='explore');$('gXp').classList.toggle('hid',mo==='explore');$('mCard').classList.toggle('hid',mo!=='explore');P.length=0;acc={};if(mo==='experiments')setExp(S.exp);grDraw();ui()}
+function setExp(e){S.exp=e;const x=EX[e],s=$('sX');document.querySelectorAll('#gXp .seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===e)));
+ s.min=x.min;s.max=x.max;s.step=x.step;s.value=S.xv[e];$('xl').textContent=x.lbl;$('yl').textContent=x.yl;$('xd').textContent=x.d;s.setAttribute('aria-label',x.lbl);P.length=0;acc={};grDraw();ui()}
+$('mEx').onclick=()=>setMode('explore');$('mXp').onclick=()=>setMode('experiments');
+document.querySelectorAll('#gXp .seg button').forEach(b=>b.onclick=()=>setExp(+b.dataset.e));
+$('sX').oninput=e=>{S.xv[S.exp]=+e.target.value;cur=model(inputs());ui()};
+$('sL').oninput=e=>{S.L=+e.target.value};$('sW').oninput=e=>{S.W=+e.target.value};$('sC').oninput=e=>{S.C=+e.target.value};$('sT').oninput=e=>{S.T=+e.target.value};
+function setDay(d){S.day=d;$('bDay').setAttribute('aria-pressed',String(d));$('bNight').setAttribute('aria-pressed',String(!d));P.length=0;acc={}}
+$('bDay').onclick=()=>setDay(true);$('bNight').onclick=()=>setDay(false);
+$('bFood').onclick=()=>{S.food=!S.food;$('bFood').setAttribute('aria-pressed',String(S.food));$('bFood').textContent=S.food?'Back to leaf':'Food chain';P.length=0;ui()};
+$('bReset').onclick=()=>{S.L=60;S.W=70;S.C=70;S.T=25;S.sugar=0;S.o2=0;S.food=false;$('bFood').setAttribute('aria-pressed','false');$('bFood').textContent='Food chain';['L','W','C','T'].forEach(k=>$('s'+k).value=S[k]);setDay(true);ui()};
+$('bLog').onclick=()=>{const e=S.exp,a=S.pts[e],x=S.xv[e],y=reading(),f=a.find(p=>p.x===x);if(f)f.y=y;else a.push({x,y});grDraw();ui()};
+$('bClr').onclick=()=>{S.pts[S.exp]=[];grDraw();ui()};
+/* graph */
+const gc=$('gr'),gx=gc.getContext('2d');
+function grDraw(){if(S.mode!=='experiments')return;const r=gc.getBoundingClientRect(),d=devicePixelRatio||1;if(r.width<10)return;gc.width=r.width*d;gc.height=r.height*d;gx.setTransform(d,0,0,d,0,0);
+ const w=r.width,h=r.height,dk=document.documentElement.classList.contains('dark'),ink=dk?'#e8eef8':'#0f1f33',mu=dk?'#a6b4c8':'#4b5d73',e=S.exp,ex=EX[e],L=34,Rr=8,T=8,B=26;
+ gx.clearRect(0,0,w,h);gx.strokeStyle=dk?'#2c3d58':'#d6dfeb';gx.fillStyle=mu;gx.font='600 10px system-ui';gx.lineWidth=1;
+ const px=v=>L+(w-L-Rr)*v/ex.xmax,py=v=>h-B-(h-B-T)*v/ex.ymax;
+ for(let k=0;k<=4;k++){const yv=ex.ymax*k/4;gx.beginPath();gx.moveTo(L,py(yv));gx.lineTo(w-Rr,py(yv));gx.stroke();gx.textAlign='right';gx.fillText(Math.round(yv),L-4,py(yv)+3)}
+ for(let k=0;k<=4;k++){const xv=ex.xmax*k/4;gx.textAlign='center';gx.fillText(Math.round(xv*10)/10,px(xv),h-B+11)}
+ gx.fillStyle=ink;gx.textAlign='center';gx.fillText(ex.lbl.replace(/ \(.*/,'')+(e===1?' (min)':''),L+(w-L-Rr)/2,h-3);
+ gx.save();gx.translate(9,T+(h-B-T)/2);gx.rotate(-Math.PI/2);gx.fillText(e===2?'Sugar (%)':'Bubbles/min',0,0);gx.restore();
+ const a=[...S.pts[e]].sort((p,q)=>p.x-q.x);gx.strokeStyle=dk?'#fbbf24':'#d97706';gx.lineWidth=2;gx.beginPath();a.forEach((p,k)=>k?gx.lineTo(px(p.x),py(p.y)):gx.moveTo(px(p.x),py(p.y)));gx.stroke();
+ a.forEach(p=>{gx.fillStyle='#fbbf24';gx.strokeStyle='#b45309';gx.beginPath();gx.arc(px(p.x),py(p.y),4,0,7);gx.fill();gx.stroke()});
+ if(!a.length){gx.fillStyle=mu;gx.textAlign='center';gx.font='600 11px system-ui';gx.fillText('Move the slider, then press Log data point',L+(w-L-Rr)/2,h/2-6)}}
+addEventListener('resize',grDraw);
+/* ---------- loop ---------- */
+let last=performance.now(),fr=0,bacc=0,tm=0;
+function loop(t){requestAnimationFrame(loop);if(document.hidden){last=t;return}
+ const dt=Math.min(.05,(t-last)/1000);last=t;tm+=dt;cur=model(inputs());
+ if(S.mode==='explore'){S.sugar+=cur.rate*0.8*dt;S.o2+=cur.rate*0.6*dt}
+ if(scene()==='pond'){bacc+=reading()/60*dt;let n=0;while(bacc>=1&&n++<3){bacc--;bubble()}if(bacc>3)bacc=0}
+ emit(dt);stepP(dt);draw(tm);if(++fr%6===0)ui()}
+size();setMode('explore');cur=model(inputs());ui();requestAnimationFrame(loop);
+window.__lab={S,model,inputs,reading,setDay,setMode,setExp,get cur(){return cur},get n(){return P.length}};
+})();
+</script>
+</body>
+</html>

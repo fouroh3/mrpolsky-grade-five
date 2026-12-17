@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tide lab: Bay of Fundy and Halifax</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f1e8d2;--panel:#fffaf0;--ink:#2a1d0c;--muted:#6a5835;--line:#c9b78d;--accent:#b4531a;--chip:#f3e7c9;color-scheme:light}
+html.dark{--bg:#0f161d;--panel:#2a2417;--ink:#f1e3bf;--muted:#c4af84;--line:#6a5733;--accent:#fb923c;--chip:#3a311f;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}
+.stage{min-height:0;border-radius:16px;overflow:hidden;border:2px solid #8a6a36;background:#0b1730;position:relative}
+.stage svg{display:block;width:100%;height:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:6px;border-left:6px solid var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.ctl label{font-weight:700;font-size:13px}.ctl output{font:800 14px Manrope,sans-serif;min-width:5.2em;text-align:right}
+input[type=range]{width:100%;height:36px;accent-color:var(--accent);margin:0}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btns button{min-height:34px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-weight:700;font-size:13px}
+.btns button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.play{min-height:36px;min-width:84px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;padding:4px 14px}
+.read{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--chip);border-radius:10px;padding:3px 10px;font-size:12px;color:var(--muted);flex:1;min-width:120px}
+.stat b{display:block;font:800 17px Manrope,sans-serif;color:var(--ink)}
+.why{font-size:13.5px;min-height:3.9em}
+.note{font-size:11px;color:var(--muted)}
+@media (min-width:860px){.app{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr)}.panel{align-content:start;overflow:auto}}
+@media (max-width:859px){.why{font-size:12.5px;min-height:3.6em}.note{display:none}.app{gap:6px;padding:6px}.panel{padding:6px 10px;gap:4px}.stat b{font-size:14px}.stat{min-width:90px;padding:2px 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage"><svg id="svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="ttl"><title id="ttl">Two harbours drawn to the same scale. The Bay of Fundy tide rises up to about 14 metres on a big tide; Halifax rises about 2.</title></svg></div>
+  <div class="panel">
+    <div class="read" aria-live="polite">
+      <div class="stat"><b id="rF">0.0 m</b>Fundy water level</div>
+      <div class="stat"><b id="rH">0.0 m</b>Halifax water level</div>
+    </div>
+    <div class="ctl"><label for="clock">Clock</label><input id="clock" type="range" min="0" max="2484" value="0" step="1" aria-valuetext="0 hours"><output id="tl">0 h 00</output></div>
+    <div class="row">
+      <button class="play" id="play" type="button" aria-pressed="false">▶ Play</button>
+      <div class="btns" role="group" aria-label="Moon phase"><button id="bSpring" type="button" aria-pressed="true">New or full moon</button><button id="bNeap" type="button" aria-pressed="false">Half moon</button></div>
+    </div>
+    <div class="btns" role="group" aria-label="Why questions"><button data-w="0" aria-pressed="true" type="button">Why so big?</button><button data-w="1" aria-pressed="false" type="button">The moon</button><button data-w="2" aria-pressed="false" type="button">How much water?</button></div>
+    <p class="why" id="why" aria-live="polite"></p>
+    <p class="note">Drawn model, not a photo. Both harbours use one tide equation and one scale. Fundy: about 14.5 m on a big tide (mean spring range, Minas Basin; the record is about 16 m). Halifax: about 2.1 m on a big tide, 1.3 m on an ordinary one (from Canadian Hydrographic Service tide tables). The half-moon Fundy tide is drawn at about 60 percent of the big one; that size is an estimate.</p>
+  </div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
+var PERIOD=12.42,SEA=410,PX=21; /* 1 m = 21 px, seabed at y=410 */
+var spring=true,playing=false,t=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(n,a,p){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);(p||svg).appendChild(x);return x}
+function range(place){if(place==='F')return spring?14.5:8.7;return spring?2.1:1.3}
+function level(place,h){var r=range(place);return r/2*(1-Math.cos(2*Math.PI*h/PERIOD))}
+function syncTheme(){var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){}document.documentElement.classList.toggle('dark',d);sky()}
+var defs=el('defs',{});
+function grad(id,stops,x2,y2){var g=el('linearGradient',{id:id,x1:0,y1:0,x2:x2||0,y2:y2||1},defs);stops.forEach(function(s){el('stop',{offset:s[0],'stop-color':s[1]},g)});return g}
+grad('sky',[[0,'#8ec5ee'],[1,'#f6e3b4']]);
+grad('skyN',[[0,'#08142b'],[1,'#2b3f66']]);
+grad('sea',[[0,'#2a8fb0'],[1,'#0b4a6b']]);
+grad('mud',[[0,'#8b6a48'],[1,'#4f3b28']]);
+grad('red',[[0,'#c9683c'],[1,'#8a3d22']],1,0);
+grad('rock',[[0,'#9aa3ab'],[1,'#5d666f']],1,0);
+var skyRects=[];
+function pane(ox,place,name,sub,cliff){
+  var g=el('g',{transform:'translate('+ox+',0)'});
+  var s=el('rect',{x:0,y:0,width:390,height:SEA,fill:'url(#sky)'},g);skyRects.push(s);
+  el('circle',{cx:350,cy:44,r:16,fill:'#fff6d2',opacity:.85},g);
+  /* far hills */
+  el('path',{d:'M0 250 Q60 190 130 230 T260 215 T390 240 V'+SEA+' H0Z',fill:place==='F'?'#6b8f5a':'#7d9a8c',opacity:.55},g);
+  /* cliff on the left */
+  var cw=place==='F'?92:62,ch=place==='F'?300:96;
+  el('path',{d:'M0 '+(SEA-ch)+' L'+(cw-18)+' '+(SEA-ch+8)+' L'+cw+' '+(SEA-ch+40)+' L'+(cw+10)+' '+SEA+' H0Z',fill:'url(#'+cliff+')'},g);
+  if(place==='F'){for(var i=0;i<7;i++)el('path',{d:'M0 '+(SEA-ch+40+i*38)+' q'+(cw/2)+' 8 '+(cw+4)+' 0',stroke:'#6e2f19',opacity:.35,fill:'none','stroke-width':2},g);
+    el('path',{d:'M0 '+(SEA-ch)+' h'+(cw-16)+' v-10 q-30 -22 -60 -4 q-20 -16 -40 6Z',fill:'#3f7a3a'},g)}
+  /* seabed */
+  el('path',{d:'M'+(cw+4)+' '+SEA+' L390 '+SEA+' V640 H0 V'+SEA+'Z',fill:'url(#mud)'},g);
+  el('path',{d:'M'+(cw+4)+' '+(SEA)+' h390',stroke:'#3a2a1a',opacity:.4,'stroke-width':3},g);
+  /* water group, clipped */
+  var cid='clip'+place;var cp=el('clipPath',{id:cid},defs);el('rect',{x:cw+2,y:0,width:390-cw,height:SEA},cp);
+  var wg=el('g',{'clip-path':'url(#'+cid+')'},g);
+  var water=el('rect',{x:cw,y:SEA,width:400,height:SEA,fill:'url(#sea)',opacity:.93},wg);
+  var surf=el('path',{d:'',fill:'none',stroke:'#d8f3ff','stroke-width':3,opacity:.8},wg);
+  /* wharf with pilings */
+  var wx=cw+8;
+  var post=el('g',{},g);
+  [wx,wx+44].forEach(function(x){el('rect',{x:x-5,y:SEA-(place==='F'?280:70),width:10,height:(place==='F'?280:70),fill:'#4a3320',stroke:'#2a1d0c'},post)});
+  el('rect',{x:wx-14,y:SEA-(place==='F'?286:76),width:72,height:9,fill:'#6b4a2a',stroke:'#2a1d0c'},post);
+  /* ladder on piling at Fundy */
+  if(place==='F')for(var k=0;k<14;k++)el('rect',{x:wx+4,y:SEA-14-k*19,width:36,height:3,fill:'#3a2812'},post);
+  /* boat */
+  var boat=el('g',{},g);
+  el('path',{d:'M-34 0 L34 0 L26 14 L-26 14Z',fill:'#b3261e',stroke:'#2a1d0c'},boat);
+  el('rect',{x:-8,y:-14,width:18,height:14,fill:'#f4efe2',stroke:'#2a1d0c'},boat);
+  el('rect',{x:-1,y:-34,width:2,height:20,fill:'#2a1d0c'},boat);
+  el('path',{d:'M1 -34 L16 -26 L1 -20Z',fill:'#f6c945'},boat);
+  var rope=el('path',{d:'',stroke:'#2a1d0c','stroke-width':2,fill:'none'},g);
+  var bx=cw+110;
+  /* tide pole */
+  var pole=el('g',{},g),px=292;
+  el('rect',{x:px-7,y:SEA-16*PX-4,width:14,height:16*PX+4,fill:'#f7efd9',stroke:'#2a1d0c'},pole);
+  for(var m=0;m<=16;m+=2){var y=SEA-m*PX;el('rect',{x:px-7,y:y-2,width:14,height:4,fill:m%4?'#b3261e':'#102345'},pole);
+    var tx=el('text',{x:px-12,y:y+5,'text-anchor':'end','font-size':14,'font-weight':800,fill:'#ffffff',stroke:'#0b1730','stroke-width':4,'paint-order':'stroke'},pole);tx.textContent=m+' m'}
+  var mark=el('g',{},g);
+  var chip=el('rect',{rx:8,height:26,width:72,fill:'#fffaf0',stroke:'#2a1d0c'},mark);
+  var ctext=el('text',{'font-size':16,'font-weight':800,fill:'#2a1d0c','text-anchor':'middle'},mark);
+  var tag=el('g',{},g);
+  el('rect',{x:10,y:10,width:250,height:sub?56:36,rx:10,fill:'#102345',opacity:.82},tag);
+  var n1=el('text',{x:22,y:34,'font-size':20,'font-weight':800,fill:'#fff'},tag);n1.textContent=name;
+  if(sub){var n2=el('text',{x:22,y:56,'font-size':14,fill:'#cfe0ff'},tag);n2.textContent=sub}
+  return {water:water,surf:surf,boat:boat,rope:rope,bx:bx,wx:wx,chip:chip,ctext:ctext,mark:mark,cw:cw,place:place,px:px};
+}
+var F=pane(0,'F','Bay of Fundy','Burntcoat Head, Nova Scotia','red');
+var H=pane(410,'H','Halifax Harbour','Nova Scotia (open Atlantic coast)','rock');
+function place(p,h){
+  var lv=level(p.place,h),y=SEA-lv*PX;
+  p.water.setAttribute('y',y);
+  var d='M'+p.cw+' '+y;for(var x=p.cw;x<=400;x+=20)d+=' q10 '+(Math.sin(x/20+h*3)*3)+' 20 0';
+  p.surf.setAttribute('d',d);
+  var by=Math.min(y,SEA-2)-10;
+  p.boat.setAttribute('transform','translate('+p.bx+','+(Math.max(by,0))+')');
+  var bb=p.bx-34,top=p.place==='F'?SEA-280:SEA-70;
+  p.rope.setAttribute('d','M'+(p.wx+44)+' '+(top+4)+' Q'+(p.wx+60)+' '+((top+by)/2+10)+' '+(p.bx-26)+' '+(by+4));
+  var cy=Math.max(y,24);
+  p.chip.setAttribute('x',p.px+12);p.chip.setAttribute('y',cy-13);
+  p.ctext.setAttribute('x',p.px+48);p.ctext.setAttribute('y',cy+5);
+  p.ctext.textContent=lv.toFixed(1)+' m';
+  return lv;
+}
+/* curve */
+var cg=el('g',{});
+el('rect',{x:10,y:470,width:780,height:160,rx:10,fill:'#0f2142',opacity:.9},cg);
+var cpF=el('path',{fill:'none',stroke:'#f59e42','stroke-width':3.5},cg),cpH=el('path',{fill:'none',stroke:'#7dd3fc','stroke-width':3.5},cg);
+var cur=el('line',{y1:510,y2:620,stroke:'#fff','stroke-width':2,'stroke-dasharray':'4 3'},cg);
+var dF=el('circle',{r:6,fill:'#f59e42',stroke:'#fff','stroke-width':2},cg),dH=el('circle',{r:6,fill:'#7dd3fc',stroke:'#fff','stroke-width':2},cg);
+var lt=el('text',{x:24,y:494,'font-size':15,'font-weight':800,fill:'#fff'},cg);lt.textContent='One day of tides: two highs, two lows';
+var l1=el('text',{x:560,y:494,'font-size':15,'font-weight':800,fill:'#f59e42'},cg);l1.textContent='Fundy';
+var l2=el('text',{x:660,y:494,'font-size':15,'font-weight':800,fill:'#7dd3fc'},cg);l2.textContent='Halifax';
+var TMAX=24.84;
+function cx(h){return 30+h/TMAX*740}
+function cy(v){return 618-v/16*92}
+function drawCurves(){
+  var a='',b='';for(var i=0;i<=120;i++){var h=i/120*TMAX;a+=(i?'L':'M')+cx(h)+' '+cy(level('F',h))+' ';b+=(i?'L':'M')+cx(h)+' '+cy(level('H',h))+' '}
+  cpF.setAttribute('d',a);cpH.setAttribute('d',b)}
+function update(){
+  var h=t/100,a=place(F,h),b=place(H,h);
+  cur.setAttribute('x1',cx(h));cur.setAttribute('x2',cx(h));
+  dF.setAttribute('cx',cx(h));dF.setAttribute('cy',cy(a));dH.setAttribute('cx',cx(h));dH.setAttribute('cy',cy(b));
+  document.getElementById('rF').textContent=a.toFixed(1)+' m';document.getElementById('rH').textContent=b.toFixed(1)+' m';
+  var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0}
+  document.getElementById('tl').textContent=hh+' h '+(mm<10?'0':'')+mm;
+  var c=document.getElementById('clock');c.value=t;c.setAttribute('aria-valuetext',hh+' hours '+mm+' minutes. Fundy '+a.toFixed(1)+' metres, Halifax '+b.toFixed(1)+' metres');
+}
+function sky(){var n=document.documentElement.classList.contains('dark');skyRects.forEach(function(r){r.setAttribute('fill',n?'url(#skyN)':'url(#sky)')})}
+var WHY=[
+ 'The Bay of Fundy is shaped like a funnel and it rocks like water in a bathtub. The bay takes about 13 hours to slosh from one end and back, and the ocean pushes it every 12 hours 25 minutes. Pushing at almost the right moment, again and again, makes the swing huge. This is called resonance.',
+ 'The moon\\u2019s pull makes two bulges in the ocean, so most coasts get two high tides a day. Tides are biggest at new moon and full moon, and smallest at half moon. About a week passes between the biggest and the smallest.',
+ 'On one rising tide about 160 billion tonnes of water pour into the Bay of Fundy. That is more than four times the flow of all the rivers on Earth over the same six hours. Halifax sits on the open coast, so it gets nothing like that squeeze.'
+];
+var whyI=0;function showWhy(i){whyI=i;document.getElementById('why').textContent=WHY[i].replace(/\\u2019/g,'’');document.querySelectorAll('[data-w]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===i))})}
+document.querySelectorAll('[data-w]').forEach(function(b){b.addEventListener('click',function(){showWhy(+b.dataset.w)})});
+document.getElementById('clock').addEventListener('input',function(e){t=+e.target.value;update()});
+function setMoon(s){spring=s;document.getElementById('bSpring').setAttribute('aria-pressed',String(s));document.getElementById('bNeap').setAttribute('aria-pressed',String(!s));drawCurves();update()}
+document.getElementById('bSpring').onclick=function(){setMoon(true)};document.getElementById('bNeap').onclick=function(){setMoon(false)};
+var pb=document.getElementById('play'),last=0;
+function tick(ts){if(!playing)return;if(last){t+=(ts-last)/1000*70;if(t>2484)t-=2484;update()}last=ts;requestAnimationFrame(tick)}
+pb.onclick=function(){playing=!playing;pb.setAttribute('aria-pressed',String(playing));pb.textContent=playing?'❚❚ Pause':'▶ Play';last=0;if(playing)requestAnimationFrame(tick)};
+try{new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+showWhy(0);drawCurves();syncTheme();update();
+if(/[?&]t=/.test(location.search)){t=+location.search.match(/t=(\d+)/)[1];update()}
+})();
+</script>
+</body>
+</html>

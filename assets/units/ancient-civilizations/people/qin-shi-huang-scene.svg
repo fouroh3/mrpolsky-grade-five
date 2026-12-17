@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3350"/><stop offset=".45" stop-color="#9a5a62"/><stop offset=".8" stop-color="#e99a62"/><stop offset="1" stop-color="#f6c98a"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff3d0"/><stop offset=".3" stop-color="#ffd9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0834f"/><stop offset="1" stop-color="#7d5832"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1018" stop-opacity="0"/><stop offset="1" stop-color="#1c1018" stop-opacity=".45"/></linearGradient>
+<g id="sol">
+<rect x="-10" y="-34" width="8" height="34" fill="#9a5640"/><rect x="2" y="-34" width="8" height="34" fill="#a8604a"/>
+<rect x="-12" y="-6" width="11" height="6" fill="#7a432f"/><rect x="1" y="-6" width="11" height="6" fill="#7a432f"/>
+<path d="M-17 -30 L-15 -80 Q0 -87 15 -80 L17 -30 Z" fill="#b8694e"/>
+<path d="M-16 -30 L16 -30 M-16.5 -40 L16.5 -40 M-16 -50 L16 -50 M-15.5 -60 L15.5 -60 M-15 -70 L15 -70" stroke="#8a4a36" stroke-width="2"/>
+<path d="M-15 -78 Q-26 -62 -22 -38" fill="none" stroke="#a8604a" stroke-width="9" stroke-linecap="round"/>
+<path d="M15 -78 Q30 -66 24 -52" fill="none" stroke="#b8694e" stroke-width="9" stroke-linecap="round"/>
+<circle cx="23" cy="-50" r="5" fill="#c98166"/>
+<rect x="-5" y="-92" width="10" height="9" fill="#a8604a"/>
+<ellipse cx="0" cy="-100" rx="9" ry="11" fill="#c98166"/>
+<path d="M-9 -102 Q-8 -113 0 -113 Q8 -113 9 -102 Q5 -107 0 -107 Q-5 -107 -9 -102Z" fill="#6e3d2c"/>
+<circle cx="3" cy="-116" r="5" fill="#6e3d2c"/>
+</g>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<g fill="#fff" opacity=".9"><circle cx="60" cy="40" r="1.4"/><circle cx="200" cy="70" r="1.2"/><circle cx="330" cy="30" r="1.5"/><circle cx="520" cy="50" r="1.3"/><circle cx="700" cy="36" r="1.5"/><circle cx="760" cy="90" r="1.1"/><circle cx="130" cy="110" r="1"/></g>
+<circle cx="560" cy="250" r="190" fill="url(#sun)"/>
+<circle cx="560" cy="262" r="42" fill="#fff0c8"/>
+<!-- far mountains -->
+<path d="M0 260 L70 190 L130 240 L210 160 L300 245 L380 200 L470 262 L560 215 L650 255 L720 195 L800 250 V300 H0Z" fill="#7a5463" opacity=".75"/>
+<path d="M0 285 L90 235 L170 275 L260 220 L360 280 L450 250 L560 290 L650 245 L740 285 L800 262 V330 H0Z" fill="#5d4256"/>
+<!-- great wall on ridge -->
+<g fill="#3c2c3a">
+<path d="M-10 276 L90 238 L170 274 L260 224 L330 262" fill="none" stroke="#3c2c3a" stroke-width="7"/>
+<path d="M-10 270 L90 232 L170 268 L260 218 L330 256" fill="none" stroke="#3c2c3a" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="82" y="214" width="16" height="26"/><rect x="79" y="210" width="22" height="6"/>
+<rect x="312" y="228" width="16" height="30"/><rect x="309" y="224" width="22" height="6"/>
+</g>
+<g transform="translate(70 0)">
+<!-- tomb mound -->
+<path d="M430 340 Q540 215 650 340Z" fill="#4a5a3e"/>
+<path d="M440 340 Q540 250 640 340Z" fill="#5c6c45" opacity=".8"/>
+<!-- terracotta pit and army -->
+<rect x="360" y="332" width="460" height="130" fill="url(#earth)"/>
+<rect x="360" y="330" width="460" height="6" fill="#c59b66"/>
+<!-- back rank -->
+<g transform="translate(0 0)">
+<use href="#sol" transform="translate(405 355) scale(.55)"/><use href="#sol" transform="translate(445 355) scale(.55)"/><use href="#sol" transform="translate(485 355) scale(.55)"/><use href="#sol" transform="translate(525 355) scale(.55)"/><use href="#sol" transform="translate(565 355) scale(.55)"/><use href="#sol" transform="translate(605 355) scale(.55)"/><use href="#sol" transform="translate(645 355) scale(.55)"/><use href="#sol" transform="translate(685 355) scale(.55)"/><use href="#sol" transform="translate(725 355) scale(.55)"/><use href="#sol" transform="translate(765 355) scale(.55)"/>
+</g>
+<rect x="360" y="352" width="460" height="10" fill="#8b6339"/>
+<g>
+<use href="#sol" transform="translate(425 385) scale(.8)"/><use href="#sol" transform="translate(485 385) scale(.8)"/><use href="#sol" transform="translate(545 385) scale(.8)"/><use href="#sol" transform="translate(605 385) scale(.8)"/><use href="#sol" transform="translate(665 385) scale(.8)"/><use href="#sol" transform="translate(725 385) scale(.8)"/><use href="#sol" transform="translate(785 385) scale(.8)"/>
+</g>
+<rect x="360" y="384" width="460" height="12" fill="#8b6339"/>
+<g>
+<use href="#sol" transform="translate(455 428) scale(1.05)"/><use href="#sol" transform="translate(535 428) scale(1.05)"/><use href="#sol" transform="translate(615 428) scale(1.05)"/><use href="#sol" transform="translate(695 428) scale(1.05)"/><use href="#sol" transform="translate(775 428) scale(1.05)"/>
+</g>
+<rect x="360" y="428" width="460" height="30" fill="#7d5832"/>
+<rect x="360" y="326" width="460" height="130" fill="url(#shade)" opacity=".3"/>
+</g>
+<!-- terrace where the emperor stands -->
+<path d="M0 400 H500 L550 450 H0Z" fill="#d9c9a8"/>
+<path d="M0 400 H500 L510 408 H0Z" fill="#efe2c4"/>
+<path d="M0 414 H520 M0 428 H532" stroke="#b8a583" stroke-width="2"/>
+<rect x="0" y="436" width="550" height="14" fill="#8a7a62" opacity=".45"/>
+<!-- EMPEROR -->
+<g transform="translate(95 0)">
+<ellipse cx="225" cy="404" rx="90" ry="9" fill="#1c1018" opacity=".3"/>
+<!-- robe -->
+<path d="M165 404 Q170 300 188 270 L262 270 Q280 300 285 404Z" fill="#20181f"/>
+<path d="M165 404 Q168 360 174 330 L196 330 L192 404Z" fill="#2e232c"/>
+<path d="M165 392 H285 V404 H165Z" fill="#8a1c26"/>
+<path d="M165 404 H285" stroke="#d9a53b" stroke-width="3"/>
+<!-- collar V -->
+<path d="M204 270 L225 316 L246 270 L238 268 L225 296 L212 268Z" fill="#8a1c26"/>
+<path d="M206 270 L225 312 L244 270" fill="none" stroke="#d9a53b" stroke-width="2"/>
+<!-- belt and jade -->
+<rect x="190" y="338" width="70" height="10" fill="#8a1c26"/><rect x="190" y="338" width="70" height="3" fill="#d9a53b"/>
+<ellipse cx="236" cy="362" rx="5" ry="8" fill="#7fb59b"/><path d="M236 348v6" stroke="#d9a53b" stroke-width="2"/>
+<!-- left wide sleeve and holding scroll -->
+<path d="M188 276 Q150 300 150 350 Q168 358 188 336 Q196 312 204 290Z" fill="#2a2029"/>
+<path d="M150 350 Q168 358 188 336" fill="none" stroke="#8a1c26" stroke-width="5"/>
+<path d="M262 276 Q300 300 296 346 Q280 354 260 334 Q250 310 246 290Z" fill="#2a2029"/>
+<path d="M296 346 Q280 354 260 334" fill="none" stroke="#8a1c26" stroke-width="5"/>
+<!-- bamboo slips -->
+<g transform="rotate(-8 225 342)">
+<rect x="196" y="330" width="58" height="26" fill="#d9bf7a"/>
+<g stroke="#a88c44" stroke-width="1.5"><path d="M204 330v26M212 330v26M220 330v26M228 330v26M236 330v26M244 330v26"/></g>
+<path d="M196 337H254M196 349H254" stroke="#7a5a30" stroke-width="2"/>
+</g>
+<circle cx="180" cy="351" r="7" fill="#c89468"/><circle cx="268" cy="349" r="7" fill="#c89468"/>
+<!-- neck head -->
+<rect x="218" y="248" width="14" height="24" fill="#c08a60"/>
+<ellipse cx="225" cy="232" rx="17" ry="21" fill="#c89468"/>
+<path d="M210 226 Q212 214 225 214 Q238 214 240 226" fill="none" stroke="#2a1c18" stroke-width="2"/>
+<circle cx="219" cy="233" r="1.6" fill="#2a1c18"/><circle cx="231" cy="233" r="1.6" fill="#2a1c18"/>
+<path d="M219 245 Q225 249 231 245" fill="none" stroke="#2a1c18" stroke-width="1.6"/>
+<!-- thin beard -->
+<path d="M219 247 Q225 262 231 247 Q225 254 219 247Z" fill="#2a1c18"/>
+<!-- mian crown -->
+<rect x="186" y="196" width="78" height="8" fill="#1a1318"/>
+<rect x="186" y="196" width="78" height="2" fill="#d9a53b"/>
+<rect x="206" y="204" width="38" height="8" fill="#2a1f27"/>
+<g stroke="#e8e0cf" stroke-width="1.6"><path d="M190 204v26M196 204v22M254 204v22M260 204v26"/></g>
+<g fill="#7fb59b"><circle cx="190" cy="230" r="2.4"/><circle cx="196" cy="226" r="2.4"/><circle cx="254" cy="226" r="2.4"/><circle cx="260" cy="230" r="2.4"/></g>
+</g>
+<!-- foreground earth edge and shade -->
+<rect y="395" width="800" height="55" fill="url(#shade)" opacity=".5"/>
+</svg>

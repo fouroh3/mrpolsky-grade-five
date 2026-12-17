@@ -1,0 +1,105 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Pig War</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.steps{display:flex;gap:4px}.steps button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:12.5px;padding:2px}
+.steps button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}html.dark .steps button[aria-selected=true]{color:#0d192b}
+.pane{min-height:0;overflow-y:auto}
+.big{font:800 19px/1.2 Manrope,sans-serif;margin:0 0 4px}
+.meter{height:18px;border-radius:99px;background:var(--off);overflow:hidden;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#b45309,#be123c);transition:width .5s}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.mini div{padding:6px 8px;border-radius:10px;background:var(--soft);font-size:13px}.mini b{display:block;font:800 18px Manrope,sans-serif}
+/*theme:start*/
+:root{--paper:#fbf6e8;--bg:#e9dfc4;--ink:#2a2118;--muted:#6b5a41;--line:#cdb98c;--soft:#f1e7c8;--blue:#7a1f1f;--gold:#8a5a12;--edge:#8a6d3b}
+html.dark{--paper:#2a2418;--bg:#1b1710;--ink:#f1e6c8;--muted:#cdbb96;--line:#5a4b2e;--soft:#3a301c;--blue:#f0a8a0;--edge:#a58a58}
+body{background:var(--bg) repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 5px)}
+.panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line)}
+.tabs button,.steps button,.btn{border-radius:4px}
+
+:root{--paper:#f7efd9;--bg:#cfd9d6;--blue:#1c4f7a}html.dark{--bg:#102029}
+body{background:var(--bg)}
+.top{background:linear-gradient(#143a5c,#1c4f7a);color:#fff;border-radius:6px;padding:8px 12px;border-bottom:4px solid #b7791f}
+.top::before{content:"⚓";font-size:26px;margin-right:8px}.top{justify-content:flex-start}.top h1{margin-right:auto}
+h1{font:900 clamp(20px,3.4vw,28px)/1.05 "Playfair Display",Georgia,serif;color:#fff}.hint{color:#cfe0ee}
+.steps button{font-family:"Special Elite",monospace;font-weight:400}.steps button[aria-selected=true]{background:#143a5c;border-color:#143a5c;color:#fff}
+.big{font:900 22px/1.15 "Playfair Display",Georgia,serif}.pane .lab,.pane p{font-family:Georgia,serif}.big::before{content:"Ship’s log · ";font:400 12px "Special Elite",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block}
+.meter{border:2px solid var(--ink);border-radius:4px;height:16px}.meter i{border-radius:0}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
+<div class="top"><h1>The Pig War, 1859</h1><p class="hint">Step through. Watch the danger meter. Make the call.</p></div>
+<div class="steps" id="steps" role="tablist"></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var S=[
+{y:'1846',d:10,h:'A border with a gap',b:'Britain and the US agreed the border would follow the 49th parallel, then go “through the middle of the channel” to the Pacific. But there were two channels. The islands in between (the San Juans) belonged to nobody for sure.'},
+{y:'June 1859',d:30,h:'A pig in a potato patch',b:'An American farmer, Lyman Cutlar, found a big black pig eating his potatoes. He shot it. The pig belonged to the Hudson’s Bay Company, a British company. Cutlar offered $10. The owner wanted $100. The British threatened to arrest him.'},
+{y:'July 1859',d:55,h:'Soldiers arrive',b:'Settlers asked the US Army for help. General Harney sent Captain George Pickett (later a famous Confederate general) with dozens of soldiers. British Columbia’s governor sent warships. Both sides said, “This island is ours.”'},
+{y:'August 1859',d:90,h:'The standoff',dec:1,b:'By August about 460 Americans with cannons faced five British warships carrying more than 2,000 sailors and marines. Each side was ready to fire. The British admiral, Robert Baynes, was ordered to land and fight.'},
+{y:'Oct 1859',d:35,h:'Both sides blink',b:'The US President sent an old general, Winfield Scott, to talk. Both sides agreed to share the island: 100 soldiers each, a British camp in the north and an American camp in the south. Nobody fired a shot at a person.'},
+{y:'1859 to 1872',d:15,h:'Twelve years of sharing',b:'British and American soldiers lived on the same island for 12 years. They visited each other for parties and sports days on holidays like July 4 and the Queen’s birthday.'},
+{y:'1872',d:0,h:'A German emperor decides',b:'Britain and the US asked Kaiser Wilhelm I of Germany to decide. A team of experts picked the channel (Haro Strait) that gave all the San Juan Islands to the US. The British soldiers left. The pig was the only casualty of the Pig War.'}];
+var st=0,answered=false;
+$('steps').innerHTML=S.map(function(s,i){return '<button role="tab" data-i="'+i+'" aria-label="'+s.y+'">'+(i+1)+'</button>'}).join('');
+function draw(){var s=S[st];
+ var h='<span class="note">'+s.y+'</span><div class="big">'+s.h+'</div><div class="meter"><i style="width:'+s.d+'%"></i></div><div class="lab"><span>Calm</span><span>Danger of war</span></div><p>'+s.b+'</p>';
+ if(st===3)h+='<div class="mini"><div><b>~460</b>American soldiers</div><div><b>2,000+</b>British sailors and marines</div></div>';
+ if(s.dec){h+='<p><b>You are Admiral Baynes. What do you do?</b></p><div class="ch"><button data-a="0">Land troops and fight</button><button data-a="1">Wait and ask for talks</button></div><p class="out" role="status"></p>'}
+ else h+='<div class="row" style="margin-top:6px">'+(st>0?'<button class="btn" id="pv">← Back</button>':'')+(st<S.length-1?'<button class="btn pri" id="nx">Next →</button>':'')+'</div>';
+ if(st===S.length-1)h+='<p class="note">Today the islands are in Washington State. The Coast Salish peoples, including the Lummi and Songhees, lived there long before either country argued over it. They were not asked.</p>';
+ $('pane').innerHTML=h;
+ document.querySelectorAll('#steps button').forEach(function(b,i){b.setAttribute('aria-selected',i===st)});
+ var nx=$('nx');if(nx)nx.onclick=function(){st++;draw()};var pv=$('pv');if(pv)pv.onclick=function(){st--;draw()};
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var ok=b.dataset.a==='1';b.classList.add(ok?'good':'bad');
+  $('pane').querySelector('.out').innerHTML=ok?'<b>That is what Baynes did.</b> He said he would not “involve two great nations in a war over a squabble about a pig.” He refused to attack.<div class="row" style="margin-top:6px"><button class="btn pri" id="nx2">Next →</button></div>':'<b>Not this time.</b> Baynes refused the order to land. One man’s choice to wait may have stopped a war.<div class="row" style="margin-top:6px"><button class="btn pri" id="nx2">Next →</button></div>';
+  $('nx2').onclick=function(){st++;draw()}}})}
+$('steps').onclick=function(e){var b=e.target.closest('button');if(!b)return;st=+b.dataset.i;draw()};
+var q=location.search.match(/step=(\d+)/);if(q)st=Math.min(S.length-1,+q[1]);draw();
+})();
+</script></body></html>

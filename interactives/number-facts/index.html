@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mind-Blowing Number Facts | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#102345;--muted:#536481;--paper:#fff;--bg:#f4f7fc;--line:#dbe4f0;--blue:#1464ed;--good:#0b7a50;--bad:#a23d2f;--card1:#0b1a2e;--card2:#1d3f6e;
+  color-scheme:light;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.dark{--ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--blue:#6aa5ff;--good:#68e0ac;--bad:#ffada2;--card1:#07111f;--card2:#173459;color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f4a72d;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font:800 17px/1.2 Manrope,Arial,sans-serif;margin:0}
+.score{font-size:12.5px;font-weight:800;color:var(--muted)}
+.card{border-radius:16px;padding:20px 22px;color:#fff;background:radial-gradient(circle at 85% 20%,#3b82f655,transparent 55%),linear-gradient(135deg,var(--card1),var(--card2));min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.card .emoji{position:absolute;right:16px;top:10px;font-size:44px;opacity:.9}
+.card .topic{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9cc4ff;padding-right:56px}
+.card .fact{font:700 clamp(17px,3.6vw,22px)/1.35 Manrope,Arial,sans-serif;margin:0;padding-right:40px}
+.card .fact b{color:#ffd27a}
+.card .src{font-size:11.5px;color:#b7c8e0;margin:0}
+.ask{font-size:15px;font-weight:700;margin:2px 0 0}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:150px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;font:800 20px Manrope,Arial,sans-serif;letter-spacing:.02em}
+.opts{display:grid;gap:7px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 12px;text-align:left;font-size:14.5px;font-weight:600;min-height:44px}
+.opt:hover{border-color:var(--blue)}.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}.opt.wrong{border-color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+.btn.primary{background:#1464ed;border-color:#1464ed;color:#fff}
+.msg{font-size:14px;min-height:21px;margin:0;line-height:1.5}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.forms{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px}
+.forms dt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.forms dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:520px){body{padding:10px 8px}.forms{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Mind-Blowing Number Facts</h1><span class="score" id="score" aria-live="polite"></span></div>
+<div class="card" aria-live="polite"><span class="emoji" id="emoji" aria-hidden="true"></span><span class="topic" id="topic"></span><p class="fact" id="fact"></p><p class="src" id="src"></p></div>
+<p class="ask" id="ask"></p>
+<form id="typeForm" autocomplete="off"><label for="ans" class="sr" hidden>Your answer</label><input id="ans" inputmode="decimal" aria-label="Type the number in standard form"><button class="btn primary">Check</button></form>
+<div class="opts" id="opts" role="group" aria-label="Choose the word form"></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<dl class="forms" id="forms" hidden></dl>
+<div><button class="btn" type="button" id="next">Next fact →</button></div>
+<script>
+'use strict';
+(() => {
+const $ = s => document.querySelector(s);
+try { const pd = parent.document.documentElement; const sync = () => document.documentElement.classList.toggle('dark', pd.classList.contains('dark'));
+  sync(); new MutationObserver(sync).observe(pd, {attributes: true, attributeFilter: ['class']}); } catch (e) {}
+/* Real facts. Numbers are kept as text so they are shown exactly. */
+const FACTS = [
+  {n: '384400', topic: 'Space', e: '🌙', pre: 'On average, the Moon is about', post: 'kilometres from Earth.', src: 'NASA (average distance)'},
+  {n: '31536000', topic: 'Time', e: '⏱️', pre: 'There are', post: 'seconds in a 365-day year.', src: '60 × 60 × 24 × 365'},
+  {n: '553.33', topic: 'Canada', e: '🗼', pre: 'The CN Tower in Toronto is', post: 'metres tall.', src: 'CN Tower'},
+  {n: '8848.86', topic: 'Earth', e: '🏔️', pre: 'Mount Everest is', post: 'metres high, measured in 2020.', src: 'China–Nepal survey, 2020'},
+  {n: '2857', topic: 'Hockey', e: '🏒', pre: 'Wayne Gretzky scored', post: 'points in the NHL regular season.', src: 'NHL records'},
+  {n: '9.58', topic: 'Sport', e: '🏃', pre: 'Usain Bolt ran 100 metres in', post: 'seconds, the world record set in 2009.', src: 'World Athletics'},
+  {n: '4262635', topic: 'Alberta', e: '🍁', pre: "Alberta's population in the 2021 census was", post: 'people.', src: 'Statistics Canada, 2021 Census'},
+  {n: '1306784', topic: 'Calgary', e: '🏙️', pre: "Calgary's population in the 2021 census was", post: 'people.', src: 'Statistics Canada, 2021 Census'},
+  {n: '299792.458', topic: 'Science', e: '💡', pre: 'Light travels', post: 'kilometres in one second.', src: 'The speed of light, exactly'},
+  {n: '6.27', topic: 'Money', e: '🪙', pre: 'A Canadian loonie has a mass of', post: 'grams.', src: 'Royal Canadian Mint'},
+  {n: '1.75', topic: 'Money', e: '🪙', pre: 'A Canadian dime has a mass of', post: 'grams.', src: 'Royal Canadian Mint'},
+  {n: '40075', topic: 'Earth', e: '🌍', pre: 'The distance around Earth at the equator is about', post: 'kilometres.', src: 'Earth’s equatorial circumference'},
+  {n: '32292', topic: 'Basketball', e: '🏀', pre: 'Michael Jordan scored', post: 'points in his NBA regular-season career.', src: 'NBA records'},
+  {n: '7821', topic: 'Canada', e: '🛣️', pre: 'The main Trans-Canada Highway route is about', post: 'kilometres long.', src: 'Trans-Canada Highway'}];
+const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const u1000 = n => { const h = Math.floor(n / 100), r = n % 100, o = []; if (h) o.push(ONES[h] + ' hundred'); if (r) o.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : '')); return o.join(' '); };
+const whole = n => { if (!n) return 'zero'; const m = Math.floor(n / 1e6), t = Math.floor(n / 1e3) % 1e3, o = n % 1e3, out = []; if (m) out.push(u1000(m) + ' million'); if (t) out.push(u1000(t) + ' thousand'); if (o) out.push(u1000(o)); return out.join(' '); };
+function words(s) { const [w, f = ''] = s.split('.'); let out = whole(+w); if (f) { const k = +f; out += ' and ' + whole(k) + ' ' + ['', 'tenth', 'hundredth', 'thousandth'][f.length] + (k === 1 ? '' : 's'); } return out; }
+const std = s => { const [w, f = ''] = s.split('.'); return w.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (f ? '.' + f : ''); };
+function expanded(s) {
+  const [w, f = ''] = s.split('.'), t = [];
+  [...w].forEach((c, i) => { if (c !== '0') t.push(std(c + '0'.repeat(w.length - 1 - i))); });
+  [...f].forEach((c, i) => { if (c !== '0') t.push('0.' + '0'.repeat(i) + c); });
+  return t.join(' + ');
+}
+function swapDigits(s) { // a near-miss: two different neighbouring digits swapped, keeping the decimal point
+  const a = [...s]; const idx = a.map((c, i) => i).filter(i => /\d/.test(a[i]) && /\d/.test(a[i + 1] ?? '') && a[i] !== a[i + 1] && !(i === 0 && a[1] === '0'));
+  if (!idx.length) return null; const i = idx[Math.floor(Math.random() * idx.length)]; [a[i], a[i + 1]] = [a[i + 1], a[i]]; return a.join('');
+}
+function dropZero(s) { const [w, f] = s.split('.'); if (f) return null; const z = w.lastIndexOf('0'); if (z <= 0) return null; return w.slice(0, z) + w.slice(z + 1); }
+let deck = [], cur = null, mode = 0, right = 0, tries = 0;
+function next() {
+  if (!deck.length) deck = FACTS.map((f, i) => i).sort(() => Math.random() - .5);
+  cur = FACTS[deck.pop()]; mode = (mode + 1) % 2; // alternate: word form → type digits, digits → pick word form
+  $('#emoji').textContent = cur.e; $('#topic').textContent = cur.topic; $('#src').textContent = 'Source: ' + cur.src;
+  $('#forms').hidden = true; msg('');
+  if (mode === 0) {
+    $('#fact').innerHTML = `${cur.pre} <b>${words(cur.n)}</b> ${cur.post}`;
+    $('#ask').textContent = 'Write the number in standard form (digits).';
+    $('#typeForm').hidden = false; $('#opts').hidden = true; $('#ans').value = ''; $('#ans').disabled = false;
+  } else {
+    $('#fact').innerHTML = `${cur.pre} <b>${std(cur.n)}</b> ${cur.post}`;
+    $('#ask').textContent = 'Which is the word form of this number?';
+    $('#typeForm').hidden = true; $('#opts').hidden = false;
+    const wrongs = new Set(); const tries = [swapDigits(cur.n), dropZero(cur.n), swapDigits(cur.n), cur.n.includes('.') ? cur.n.replace('.', '') : cur.n + '0'];
+    for (const t of tries) if (t && t !== cur.n && wrongs.size < 2) wrongs.add(t);
+    const opts = [cur.n, ...wrongs].sort(() => Math.random() - .5);
+    $('#opts').innerHTML = opts.map(o => `<button type="button" class="opt" data-v="${o}">${words(o).replace(/^./, c => c.toUpperCase())}</button>`).join('');
+  }
+}
+function reveal(ok) {
+  tries++; if (ok) right++;
+  $('#score').textContent = `${right} of ${tries} right`;
+  $('#forms').innerHTML = `<dt>Standard</dt><dd>${std(cur.n)}</dd><dt>Expanded</dt><dd>${expanded(cur.n)}</dd><dt>Words</dt><dd>${words(cur.n)}</dd>`;
+  $('#forms').hidden = false;
+}
+$('#typeForm').addEventListener('submit', e => {
+  e.preventDefault(); if ($('#ans').disabled) return;
+  const v = $('#ans').value.replace(/[\s, ]/g, '');
+  if (!v) return msg('Type the number first.', 'bad');
+  const ok = v === cur.n || (v.includes('.') && cur.n.includes('.') && v.replace(/0+$/, '') === cur.n);
+  if (ok) { msg('Yes! Every digit is in the right place.', 'good'); $('#ans').disabled = true; reveal(true); }
+  else { msg(`Not quite. You wrote ${std(v)}. Read the words one group at a time: millions, then thousands, then ones${cur.n.includes('.') ? ', then the decimal part after "and"' : ''}.`, 'bad'); reveal(false); $('#ans').disabled = true; }
+});
+$('#opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || $('#opts').dataset.done === '1') return;
+  [...$('#opts').children].forEach(x => { x.disabled = true; if (x.dataset.v === cur.n) x.classList.add('right'); });
+  const ok = b.dataset.v === cur.n; if (!ok) b.classList.add('wrong');
+  msg(ok ? 'Yes! That matches every digit.' : `Not this one. That says ${std(b.dataset.v)}. Compare the numbers digit by digit.`, ok ? 'good' : 'bad'); reveal(ok);
+});
+function msg(t, c) { const m = $('#msg'); m.textContent = t; m.className = 'msg ' + (c || ''); }
+$('#next').addEventListener('click', next);
+next();
+})();
+</script>
+<script>
+/* Grow or shrink the frame on the lesson page to fit this model exactly (same site only). */
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) { /* opened on its own */ } })();
+</script>
+</body>
+</html>

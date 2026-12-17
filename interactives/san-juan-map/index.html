@@ -1,0 +1,139 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chart of the San Juan Islands</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&family=Caveat:wght@600&display=swap">
+<style>:root{--ink:#2b2114;--muted:#6b5a41;--paper:#f6ecd4;--line:#cdb98c;--sea:#cfe3e8;--sea2:#b9d5de;--land:#ecdcb2;--edge:#8a6d3b;--red:#b3261e;--blue:#1c4f9c;--gold:#b7791f;--card:#fffaf0;color-scheme:light}
+html.dark{--ink:#f2e6c9;--muted:#cdbb96;--paper:#1b2430;--line:#44505f;--sea:#12303f;--sea2:#0e2733;--land:#4b4129;--edge:#a58a58;--card:#222d3a;--red:#ff8a80;--blue:#8db4f5;--gold:#f3c26b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{padding:8px;display:grid;gap:8px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,sans-serif;margin:0;letter-spacing:.01em}
+.hint{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{flex:1 1 120px;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:700;font-size:13px;padding:2px 6px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chart{border:3px double var(--edge);border-radius:6px;background:var(--sea);overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.sea{fill:var(--sea)}.cont{fill:none;stroke:var(--sea2);stroke-width:1.2}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:1.3;stroke-linejoin:round}
+.hatch{fill:url(#hat);opacity:.22}
+.lbl{font:700 11px "DM Sans",sans-serif;fill:var(--muted)}
+.water{font:600 italic 15px Georgia,serif;fill:#4d7c8a;letter-spacing:.12em}html.dark .water{fill:#7fb2c2}
+.place{font:700 12px "DM Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.nation{font:800 15px Manrope,sans-serif;letter-spacing:.2em;fill:var(--edge);opacity:.8}
+.par{stroke:var(--red);stroke-width:2;stroke-dasharray:9 5;fill:none}
+.claimUS{stroke:#2b5fb5;stroke-width:4;fill:none;stroke-linecap:round}.claimGB{stroke:var(--red);stroke-width:4;fill:none;stroke-linecap:round}
+html.dark .claimUS{stroke:#8db4f5}
+.isl{fill:var(--land);stroke:var(--edge);stroke-width:1.3}
+.isl.q{fill:#f3d27a;stroke:var(--gold);stroke-width:2.2}.isl.us{fill:#c9d8f2}.isl.q.pulse{animation:pu 1.6s infinite}
+html.dark .isl.us{fill:#37507c}
+@keyframes pu{50%{fill:#ffe9a8}}@media(prefers-reduced-motion:reduce){.isl.q.pulse{animation:none}}
+.hot{cursor:pointer}.hot circle.ring{fill:#fff;stroke:var(--ink);stroke-width:2}.hot:hover circle.ring,.hot:focus circle.ring,.hot.on circle.ring{fill:var(--gold);stroke:var(--ink)}
+.hot text{font:800 12px Manrope,sans-serif;fill:var(--ink);pointer-events:none}
+.hot .tag{font:700 11.5px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px;fill:var(--ink)}
+.info{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:7.5em}
+.info h2{font:800 17px/1.2 Manrope,sans-serif;margin:0 0 3px}.info p{margin:0 0 4px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid var(--edge);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}.legend i{display:inline-block;width:22px;height:0;border-top:4px solid;vertical-align:middle;margin-right:5px}
+.q{margin-top:6px}.q button{min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;margin:3px 4px 0 0}
+.q button.ok{border-color:#0f766e;background:#d4efe8;color:#0b3d38}.q button.no{border-color:var(--red)}
+.found{font-size:12.5px;color:var(--muted)}
+.rose{opacity:.85}
+</style></head><body><div class="app">
+<div class="top"><h1>Chart of the San Juan Islands</h1><p class="hint">Tap the numbered dots. Switch maps to follow the story.</p></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="chart"><svg id="m" viewBox="0 0 832 585" role="img" aria-label="Map of the Strait of Georgia, Haro Strait, Rosario Strait and the San Juan Islands between Vancouver Island and Washington"></svg></div>
+<div class="legend" id="leg"></div>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+function sync(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}document.documentElement.classList.toggle('dark',d)}
+sync();try{if(parent!==window)new MutationObserver(sync).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var W0=-125,LAT0=49.3,S=450,C=Math.cos(48.6*Math.PI/180);
+function P(lo,la){return [((lo-W0)*C*S).toFixed(1),((LAT0-la)*S).toFixed(1)]}
+function path(pts,close){var a=pts.map(function(q){return P(q[0],q[1]).map(Number)});if(!close||a.length<4)return 'M'+a.map(function(q){return q.join(',')}).join('L');
+ var n=a.length,mid=function(i,j){return [(a[i%n][0]+a[j%n][0])/2,(a[i%n][1]+a[j%n][1])/2]},m0=mid(0,1),d='M'+m0.join(',');
+ for(var i=1;i<=n;i++){var m=mid(i,i+1);d+='Q'+a[i%n].join(',')+' '+m.join(',')}return d+'Z'}
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('m');
+function el(t,a,h){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;svg.appendChild(e);return e}
+var I={ // land
+ van:[[-125,48.95],[-124.75,48.57],[-123.7,48.35],[-123.55,48.31],[-123.37,48.4],[-123.3,48.43],[-123.27,48.5],[-123.4,48.65],[-123.45,48.75],[-123.62,48.74],[-123.7,48.9],[-123.95,49.15],[-124.4,49.5],[-125,49.3]],
+ oly:[[-125,47.9],[-124.73,48.38],[-124.4,48.3],[-123.45,48.12],[-122.95,48.13],[-122.78,48.12],[-122.75,47.9]],
+ main:[[-122.2,47.9],[-122.55,47.9],[-122.6,48.15],[-122.63,48.38],[-122.5,48.4],[-122.45,48.5],[-122.5,48.7],[-122.55,48.78],[-122.7,48.95],[-122.8,49.0],[-122.95,49.02],[-123.05,49.0],[-123.2,49.1],[-123.2,49.2],[-123.4,49.3],[-122.2,49.3]],
+ sj:[[-123.17,48.6],[-123.1,48.62],[-123.0,48.58],[-122.97,48.53],[-122.99,48.46],[-123.05,48.44],[-123.13,48.46],[-123.17,48.52],[-123.15,48.56]],
+ orcas:[[-122.95,48.62],[-122.88,48.7],[-122.75,48.7],[-122.65,48.62],[-122.78,48.59],[-122.9,48.57]],
+ lopez:[[-122.95,48.52],[-122.88,48.56],[-122.82,48.5],[-122.85,48.4],[-122.92,48.42]],
+ shaw:[[-122.97,48.6],[-122.93,48.62],[-122.9,48.58],[-122.94,48.56]],
+ stuart:[[-123.22,48.66],[-123.17,48.69],[-123.12,48.67],[-123.17,48.64]],
+ wald:[[-123.0,48.7],[-122.95,48.72],[-122.93,48.69],[-122.98,48.68]],
+ sal:[[-123.58,48.9],[-123.45,48.88],[-123.38,48.76],[-123.5,48.75],[-123.56,48.82]],
+ may:[[-123.35,48.88],[-123.25,48.88],[-123.27,48.82],[-123.34,48.82]],
+ gal:[[-123.5,49.0],[-123.4,49.1],[-123.35,49.05],[-123.45,48.97]],
+ pen:[[-123.28,48.8],[-123.2,48.82],[-123.2,48.74],[-123.28,48.73]],
+ sat:[[-123.2,48.85],[-123.1,48.83],[-123.15,48.77],[-123.2,48.78]]
+};
+var defs=el('defs',{},'<pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H0V6" stroke="#8a6d3b" stroke-width="1"/></pattern><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b3261e"/></marker>');
+el('rect',{width:832,height:585,class:'sea'});
+for(var r=1;r<=3;r++){el('path',{class:'cont',d:'M0 '+(80+r*28)+'C200 '+(110+r*20)+' 300 '+(40+r*30)+' 832 '+(60+r*25)})}
+var g=el('g',{});
+['van','oly','main'].forEach(function(k){el('path',{class:'land',d:path(I[k],1)});el('path',{class:'hatch',d:path(I[k],1)})});
+var isl={};
+['sj','orcas','lopez','shaw','stuart','wald'].forEach(function(k){isl[k]=el('path',{class:'isl',d:path(I[k],1)})});
+['sal','may','gal','pen','sat'].forEach(function(k){el('path',{class:'isl',d:path(I[k],1)})});
+// 49th parallel
+var y49=P(0,49)[1];var parL=el('path',{class:'par',d:'M'+P(-125,49)[0]+','+y49+'H832'});
+// claim lines
+var haro=[[-123.2,49.0],[-123.32,48.85],[-123.32,48.64],[-123.24,48.42],[-123.22,48.3],[-124.2,48.3],[-124.74,48.47]];
+var ros=[[-122.85,49.0],[-122.77,48.7],[-122.74,48.52],[-122.78,48.42],[-122.95,48.3],[-124.2,48.3],[-124.74,48.47]];
+var cHaro=el('path',{class:'claimUS',d:path(haro.slice(0,5))});var cRos=el('path',{class:'claimGB',d:path(ros.slice(0,5))});
+var cNow=el('path',{class:'claimUS',d:path(haro.slice(0,5)),'stroke-dasharray':'1 9'});
+// labels
+function T(txt,lo,la,cls,extra){var p=P(lo,la);var t=el('text',{x:p[0],y:p[1],class:cls,'text-anchor':'middle'});t.textContent=txt;if(extra)for(var k in extra)t.setAttribute(k,extra[k]);return t}
+T('VANCOUVER ISLAND',-124.55,49.1,'nation',{transform:'rotate(-32 '+P(-124.55,49.1).join(' ')+')'});
+T('WASHINGTON',-122.4,48.2,'nation');T('BRITISH COLUMBIA',-122.5,49.18,'nation',{style:'font-size:13px'});
+T('Strait of Georgia',-123.75,49.28,'water');T('Haro Strait',-123.33,48.62,'water',{transform:'rotate(-82 '+P(-123.33,48.62).join(' ')+')'});
+T('Rosario Strait',-122.74,48.3,'water',{style:'font-size:13px'});
+T('Strait of Juan de Fuca',-124.0,48.22,'water');
+T('49th parallel',-124.5,48.985,'lbl',{style:'fill:#b3261e'});
+T('SAN JUAN',-123.07,48.51,'lbl',{style:'font-size:9px;fill:#8a6d3b',opacity:.0});
+// compass + scale
+var cp=P(-124.8,48.2);el('g',{class:'rose',transform:'translate('+cp[0]+' '+cp[1]+')'},'<circle r="30" fill="none" stroke="#8a6d3b" stroke-width="1.2"/><path d="M0-34L7 0L0 34L-7 0Z" fill="#8a6d3b" opacity=".35"/><path d="M-34 0L0 6L34 0L0-6Z" fill="#8a6d3b" opacity=".2"/><path d="M0-34L7 0L-7 0Z" fill="#b3261e"/><text y="-38" text-anchor="middle" font-size="13" font-weight="800" fill="#8a6d3b" font-family="Manrope">N</text>');
+var sb=P(-124.95,47.99);el('g',{transform:'translate('+(+sb[0]+10)+' '+(+sb[1]-10)+')'},'<rect width="81" height="5" fill="#8a6d3b"/><rect x="0" y="0" width="40" height="5" fill="#f6ecd4" stroke="#8a6d3b"/><text y="-4" font-size="11" font-weight="700" fill="#6b5a41" font-family="DM Sans">0 – 20 km</text>');
+// hotspots
+var H=[
+ {id:'victoria',n:1,lo:-123.37,la:48.45,t:'Victoria, Vancouver Island',c:'British',b:'Home of Governor James Douglas and the Hudson’s Bay Company’s main post on the coast. The warships were based nearby at Esquimalt. From here to the pig farm is about 40 km across the water.',st:[1,2,3]},
+ {id:'english',n:2,lo:-123.15,la:48.595,t:'English Camp, San Juan Island',c:'British',b:'British Royal Marines set up here in 1860, on the north end of the island in sheltered Garrison Bay. The camp’s small garden and blockhouse can still be seen.',st:[2,3]},
+ {id:'american',n:3,lo:-123.085,la:48.452,t:'American Camp, San Juan Island',c:'American',b:'Captain George Pickett and his soldiers landed near here in July 1859. The camp sat on open prairie at the south end, right beside the Hudson’s Bay Company’s sheep farm and the potato patches.',st:[2,3]},
+ {id:'cutlar',n:4,lo:-122.985,la:48.505,t:'Lyman Cutlar’s potato patch',c:'The spark',b:'On June 15, 1859, the farmer Lyman Cutlar shot a pig here. The pig belonged to the Hudson’s Bay Company. Imagine: the biggest standoff in the region started in a garden about as big as a school yard.',st:[2,3]},
+ {id:'haro',n:5,lo:-123.36,la:48.75,t:'Haro Strait',c:'Deep and wide',b:'The deeper channel west of the islands. The United States said the border should run down the middle of it. That would put all the San Juan Islands on the American side.',st:[1,2,3]},
+ {id:'rosario',n:6,lo:-122.73,la:48.64,t:'Rosario Strait',c:'Narrower',b:'The channel east of the islands. Britain said the border should run down the middle of this one. That would put the islands on the British side. Same words in the treaty, two different maps.',st:[1,2]},
+ {id:'bell',n:7,lo:-122.48,la:48.75,t:'Bellingham Bay settlements',c:'American',b:'Where American settlers lived on the mainland shore. They had started farming on San Juan Island too, which is why Britain’s company and American farmers ended up as neighbours.',st:[1,2,3]}
+];
+var hs={};H.forEach(function(h){var p=P(h.lo,h.la);var g=el('g',{class:'hot',tabindex:0,role:'button','aria-label':h.t,transform:'translate('+p[0]+' '+p[1]+')'},'<circle r="30" fill="transparent"/><circle class="ring" r="14"/><text text-anchor="middle" y="4">'+h.n+'</text>');
+ g.addEventListener('click',function(){pick(h)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(h)}});hs[h.id]=g});
+// ships
+var ships=el('g',{},'');
+function ship(lo,la,flag){var p=P(lo,la);ships.innerHTML+='<g transform="translate('+p[0]+' '+p[1]+') scale(1.1)"><path d="M-12 0H12L8 7H-8Z" fill="#4a3a22"/><path d="M0 0V-18" stroke="#4a3a22" stroke-width="1.6"/><path d="M0-17L11-12L0-7Z" fill="'+flag+'"/><path d="M-1-4L-9-1L-1 0Z" fill="#fff" opacity=".8"/></g>'}
+[[-123.35,48.82],[-123.3,48.7],[-123.33,48.56],[-123.28,48.42],[-123.35,48.34]].forEach(function(q){ship(q[0],q[1],'#b3261e')});
+var TABS=[
+{k:'a',n:'1 · The gap in 1846',leg:[['par','49th parallel border (the agreed part)']],b:'<h2>Stop. Where does the border go next?</h2><p>The 1846 treaty said: follow the <b>49th parallel</b>, then “the middle of the channel” out to the ocean. But look: there are <b>two</b> channels, <b>Haro</b> and <b>Rosario</b>. Tap the yellow islands. Who owns them?</p>'},
+{k:'b',n:'2 · Two claims',leg:[['claimUS','United States: Haro Strait'],['claimGB','Britain: Rosario Strait']],b:'<h2>Same treaty, two maps</h2><p>The <b style="color:var(--blue)">blue line</b> is the US idea: down Haro. The <b style="color:var(--red)">red line</b> is Britain’s: down Rosario. The islands in between belonged to <b>nobody for sure</b>. Tap the dots to see who lived where.</p>'},
+{k:'c',n:'3 · Summer 1859',leg:[['par','49th parallel'],['claimGB','British warships']],b:'<h2>The standoff, 1859</h2><p>Soldiers landed at <b>American Camp</b> in the south. British warships gathered in <b>Haro Strait</b>. English Camp came later, in 1860. Find all the dots and see how close everyone was, only a few kilometres.</p>'},
+{k:'d',n:'4 · The answer, 1872',leg:[['claimUS','Border today (Haro Strait)']],b:'<h2>A neutral judge decides</h2><p>Both countries asked <b>Kaiser Wilhelm I of Germany</b> to decide. In 1872 he chose Haro Strait. The San Juan Islands became <b>American</b>. Vancouver Island and the Gulf Islands stayed <b>Canadian</b>. The pig was the only casualty of the war itself.</p>'}
+];
+var cur=0,tabs=document.getElementById('tabs'),info=document.getElementById('info'),leg=document.getElementById('leg'),seen={};
+TABS.forEach(function(t,i){var b=document.createElement('button');b.role='tab';b.textContent=t.n;b.onclick=function(){show(i)};tabs.appendChild(b)});
+function colour(s){var m=s==='q';['sj','orcas','lopez','shaw','stuart','wald'].forEach(function(k){isl[k].setAttribute('class','isl'+(s==='q'?' q pulse':s==='us'?' us':''))})}
+function show(i){cur=i;var t=TABS[i];Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i)});
+ parL.style.display=(i===3)?'none':'';cHaro.style.display=i===1?'':'none';cRos.style.display=i===1?'':'none';cNow.style.display='none';ships.style.display=i===2?'':'none';
+ if(i===3){cHaro.style.display='';cHaro.setAttribute('stroke-dasharray','');parL.style.display=''}else cHaro.setAttribute('stroke-dasharray','');
+ colour(i===0||i===1||i===2?'q':'us');
+ for(var k in hs){var h=H.filter(function(x){return x.id===k})[0];hs[k].style.display=h.st.indexOf(i+1)>-1?'':'none';hs[k].classList.remove('on')}
+ leg.innerHTML=t.leg.map(function(x){var c=x[0]==='par'?'var(--red)':x[0]==='claimUS'?'var(--blue)':'var(--red)';return '<span><i style="border-color:'+c+';'+(x[0]==='par'?'border-top-style:dashed;':'')+'"></i>'+x[1]+'</span>'}).join('')+(i<3?'<span><i style="border-color:var(--gold);background:#f3d27a;height:8px"></i>Islands: who owns them?</span>':'<span><i style="border-color:#8da5d0;background:#c9d8f2;height:8px"></i>San Juan Islands: United States</span>');
+ info.innerHTML=t.b+'<p class="found">Tap numbered dots for places.</p>'+(i===0?quiz():'')}
+function quiz(){return '<div class="q"><b>Quick guess:</b> If the border ran down <u>Rosario</u> Strait, whose islands would they be? <br><button data-a="gb">Britain’s</button><button data-a="us">America’s</button><span id="qr" class="found"></span></div>'}
+info.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;var ok=a==='gb';e.target.className=ok?'ok':'no';document.getElementById('qr').textContent=ok?' Yes! The islands would sit west of the line, on the British side. That is why Britain liked Rosario.':' Look again: the line would be east of the islands, so they would be on the Vancouver Island side.'});
+function pick(h){for(var k in hs)hs[k].classList.remove('on');hs[h.id].classList.add('on');seen[h.id]=1;var n=Object.keys(seen).length;
+ info.innerHTML='<h2>'+h.n+'. '+h.t+'</h2><p><span class="chip">'+h.c+'</span></p><p>'+h.b+'</p><p class="found">'+n+' of '+H.length+' places found. Switch maps above to keep going.</p>'}
+show(0);
+})();
+</script></body></html>

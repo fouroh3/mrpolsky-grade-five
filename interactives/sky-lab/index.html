@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stars and Constellations Sky Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,300px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#03060f}
+canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;max-width:calc(100% - 20px)}
+.hud span{background:rgba(8,14,32,.72);color:#e8f0ff;border:1px solid rgba(140,175,255,.25);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sl{display:flex;flex-direction:column;gap:0}
+label.row{white-space:nowrap;display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:6px}
+label.row small{font-weight:600;color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:2px}
+.btns button,.seg button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 6px;font-size:14px}
+.btns button:disabled{opacity:.45;cursor:default}
+.seg{display:grid;gap:6px;margin-top:6px;align-items:center}
+.seg.look{grid-template-columns:auto repeat(4,1fr)}
+.seg.mis{grid-template-columns:repeat(3,1fr)}
+.seg .lab{font-weight:700;font-size:14px;padding-right:4px}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#061428!important}
+#play{background:var(--accent-soft)}
+.status{font-weight:800;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+select{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 8px;margin-top:4px}
+.note{font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}
+ .sls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ input[type=range]{margin:0 0 2px}
+ .btns{grid-template-columns:repeat(4,1fr);gap:5px}.btns button,.seg button{font-size:12.5px;padding:0 2px;white-space:nowrap}
+ .seg{margin-top:5px;gap:5px}
+ .status{font-size:14px}p{font-size:13px;margin-top:2px;line-height:1.3}
+ .hud span{font-size:12px;padding:1px 7px}
+}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+<style id="g5-theme">
+/* topic theme: observatory */
+:root{--bg:#0a1130;--panel:#131c44;--ink:#eaf0ff;--muted:#aebbe0;--line:#2d3b75;--accent:#ffd36b;--accent-soft:#2a2f5e;--chip:#1b2658;--good:#6ee7a0;--bad:#ff8a8a}
+html.dark{--bg:#060a1f;--panel:#0e1538;--ink:#eaf0ff;--muted:#a3b0d8;--line:#27346a;--accent:#ffd36b;--accent-soft:#232853;--chip:#161f4d;--good:#6ee7a0;--bad:#ff8a8a}
+html,body{background-color:var(--bg);background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent);background-size:180px 180px}
+.card,.side>.card,.panel{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,211,107,.18),0 0 18px rgba(80,110,255,.12)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"SKY LOG";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#ffd36b;color:#0a1130;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="All-sky star chart for Calgary. Use the pick list or tap a star to learn about it."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hTime">10:00 pm</span><span id="hDate">Sep 15</span><span id="hPol" class="hide-sm"></span><span id="hFace" class="hide-sm"></span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">Stars over Calgary</p><p id="sub">The whole sky turns around Polaris because Earth spins. Polaris is almost exactly above Earth's North Pole, so it hardly moves.</p></div>
+    <div class="card">
+      <div class="sls">
+        <div class="sl"><label class="row" for="tm"><span>Time<span class="hide-sm"> of night</span></span> <small id="tmT">10:00 pm</small></label>
+        <input id="tm" type="range" min="0" max="720" step="5" value="240"></div>
+        <div class="sl"><label class="row" for="dt">Date <small id="dtT">Sep 15</small></label>
+        <input id="dt" type="range" min="1" max="365" step="1" value="258"></div>
+      </div>
+      <div class="btns">
+        <button type="button" id="play">Play</button>
+        <button type="button" id="lines" aria-pressed="true">Lines on</button>
+        <button type="button" id="names" aria-pressed="true">Names on</button>
+        <button type="button" id="hint" aria-pressed="false" disabled>Hint</button>
+      </div>
+      <div class="seg look" role="group" aria-label="Look toward"><span class="lab">Look toward</span>
+        <button type="button" data-a="0" aria-pressed="true" aria-label="North">N</button><button type="button" data-a="90" aria-pressed="false" aria-label="East">E</button><button type="button" data-a="180" aria-pressed="false" aria-label="South">S</button><button type="button" data-a="270" aria-pressed="false" aria-label="West">W</button></div>
+      <div class="seg mis" role="group" aria-label="Mission"><button type="button" data-m="explore" aria-pressed="true">Explore</button><button type="button" data-m="polaris" aria-pressed="false">Find Polaris</button><button type="button" data-m="never" aria-pressed="false">Never sets</button></div>
+    </div>
+    <div class="card hide-sm">
+      <label class="row" for="pick" style="font-size:13px">Pick a star or constellation</label>
+      <select id="pick"><option value="">Choose one</option></select>
+      <p class="note" style="margin-top:8px">This is a planet-free sky. Planets wander from night to night, so they are left off this chart. Only stars are shown.</p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (all-sky planisphere for Calgary, latitude 51.05 N, longitude 114 W)
+ - Stars use real J2000 catalogue RA (hours) and Dec (degrees). No precession is applied (the error is a fraction of a degree).
+ - Time: the slider is clock time (MDT, UTC-6, from about Mar 11 to Nov 4; otherwise MST, UTC-7), so UT = clock + 6 or 7 hours.
+ - Greenwich sidereal time at 0h UT of the evening's date: GMST(h) = 6.6 + 0.0657*dayOfYear + 1.0027*UT(h).
+   Local sidereal time LST = GMST - 7.6 h (114 W = 7.6 h west). Equivalent to using local mean time with no longitude term.
+ - Hour angle H = LST - RA. sin(alt) = sin(lat) sin(dec) + cos(lat) cos(dec) cos(H).
+   az (from North, through East) = atan2(-cos(dec) sin(H), sin(dec) cos(lat) - cos(dec) cos(H) sin(lat)).
+ - Chart: azimuthal projection, zenith at the centre, horizon at the rim, radius = (90 - alt)/90 * R. The chosen "look toward" direction is at the bottom (facing it, looking up, East is then on the right).
+ - Circumpolar (never sets) when dec > 90 - lat = 38.95 degrees. Lowest altitude of a circumpolar star = dec - (90 - lat).
+ - Milky Way: the galactic plane (b = 0) converted to RA/Dec with the standard J2000 galactic rotation matrix, brightest toward l = 0 (Sagittarius).
+ - Sun altitude (simple, no equation of time) dims the stars and brightens the sky at dusk. Date shift: GMST grows 0.0657 h (about 4 min) per day, about 30 degrees per month. */
+const D2R=Math.PI/180,LAT=51.05,SL=Math.sin(LAT*D2R),CL=Math.cos(LAT*D2R),CIRC=90-LAT;
+const W='#ffffff',Y='#fff0c8',O='#ffb070',B='#b9d1ff',R_='#ff9a6a';
+// id, name, RA h, Dec deg, magnitude, colour, fact
+const SR=[
+['polaris','Polaris',2.53,89.26,2.0,Y,"Polaris is the North Star. It is almost exactly above Earth's North Pole, so it hardly moves. Here it sits about 51 degrees up, the same as our latitude."],
+['dubhe','Dubhe',11.06,61.75,1.8,O,"Dubhe is a Pointer star. It is the top outer corner of the Big Dipper's bowl."],
+['merak','Merak',11.03,56.38,2.37,W,"Merak is a Pointer star. Start at Merak, go through Dubhe, and keep going about five gaps to find Polaris."],
+['phecda','Phecda',11.9,53.69,2.4,W,"Phecda is the bottom corner of the Big Dipper's bowl."],
+['megrez','Megrez',12.26,57.03,3.3,W,"Megrez is the faintest star in the Big Dipper. It joins the bowl to the handle."],
+['alioth','Alioth',12.9,55.96,1.77,B,"Alioth is the brightest star in the Big Dipper. It is the first star of the handle."],
+['mizar','Mizar',13.4,54.93,2.27,B,"Mizar has a tiny neighbour called Alcor. Long ago people used the pair as an eye test."],
+['alkaid','Alkaid',13.79,49.31,1.86,B,"Alkaid is the tip of the Big Dipper's handle."],
+['kochab','Kochab',14.85,74.16,2.08,O,"Kochab is an orange star in the bowl of the Little Dipper. Long ago it was closer to the pole than Polaris."],
+['pherkad','Pherkad',15.35,71.83,3.0,W,"Pherkad and Kochab are called the Guardians of the Pole because they circle around Polaris."],
+['yildun','Yildun',17.54,86.59,4.35,W,"Yildun is a faint star in the Little Dipper's handle."],
+['epsumi','Epsilon UMi',16.77,82.04,4.2,W,"A faint star in the Little Dipper's handle."],
+['zetumi','Zeta UMi',15.74,77.79,4.3,W,"A faint star where the Little Dipper's handle meets its bowl."],
+['etaumi','Eta UMi',16.29,75.76,5.0,W,"A faint star in the Little Dipper's bowl."],
+['caph','Caph',0.15,59.15,2.27,Y,"Caph is one end of the big W of Cassiopeia."],
+['schedar','Schedar',0.68,56.54,2.24,O,"Schedar is the brightest star in Cassiopeia. It is a bit orange."],
+['gamcas','Gamma Cas',0.95,60.72,2.47,B,"Gamma Cassiopeiae is the middle point of the W. It spins very fast."],
+['ruchbah','Ruchbah',1.43,60.24,2.68,W,"Ruchbah is the fourth star of the W of Cassiopeia."],
+['segin','Segin',1.91,63.67,3.35,B,"Segin is the end of the W, opposite Caph."],
+['betel','Betelgeuse',5.92,7.41,0.5,O,"Betelgeuse is a red-orange supergiant, Orion's shoulder. It is so big that it would swallow the planets out past Mars."],
+['bella','Bellatrix',5.42,6.35,1.64,B,"Bellatrix is Orion's other shoulder. Its name means Female Warrior."],
+['mintaka','Mintaka',5.53,-0.3,2.2,B,"Mintaka is the right end of Orion's belt. It sits almost on the celestial equator."],
+['alnilam','Alnilam',5.6,-1.2,1.69,B,"Alnilam is the middle star of Orion's belt."],
+['alnitak','Alnitak',5.68,-1.94,1.77,B,"Alnitak is the left end of Orion's belt."],
+['saiph','Saiph',5.8,-9.67,2.09,B,"Saiph is Orion's knee, opposite Rigel."],
+['rigel','Rigel',5.24,-8.2,0.13,B,"Rigel is a hot blue-white star, Orion's foot. It is much brighter than our Sun."],
+['meissa','Meissa',5.59,9.93,3.4,B,"Meissa marks Orion's head."],
+['sirius','Sirius',6.75,-16.72,-1.46,'#d8e6ff',"Sirius is the brightest star in the night sky. It is only about 9 light-years away."],
+['capella','Capella',5.28,46.0,0.08,Y,"Capella is a bright golden star. It never sets in Calgary."],
+['vega','Vega',18.62,38.78,0.03,B,"Vega is a blue-white star and a corner of the Summer Triangle."],
+['deneb','Deneb',20.69,45.28,1.25,'#e4eeff',"Deneb is the tail of the Swan and a corner of the Summer Triangle. It never sets in Calgary."],
+['altair','Altair',19.85,8.87,0.76,W,"Altair spins so fast that it is a little squashed. It is a corner of the Summer Triangle."],
+['arcturus','Arcturus',14.26,19.18,-0.05,O,"Arcturus is an orange giant. Follow the curve of the Big Dipper's handle to find it."],
+['regulus','Regulus',10.14,11.97,1.35,B,"Regulus is the heart of Leo the Lion."],
+['denebola','Denebola',11.82,14.57,2.14,W,"Denebola is the tail of Leo the Lion."],
+['sadr','Sadr',20.37,40.26,2.2,Y,"Sadr is the centre of the Northern Cross, in the chest of the Swan."],
+['albireo','Albireo',19.51,27.96,3.1,Y,"Albireo is a double star. In a telescope one star looks gold and the other blue."],
+['delcyg','Delta Cyg',19.75,45.13,2.9,B,"Delta Cygni is a wing tip of the Swan."],
+['gienah','Gienah',20.77,33.97,2.48,'#ffd9a0',"Gienah is the other wing tip of the Swan."],
+['aldeb','Aldebaran',4.6,16.51,0.85,R_,"Aldebaran is the orange eye of Taurus the Bull."],
+['procyon','Procyon',7.66,5.22,0.34,Y,"Procyon is a bright star in Canis Minor, the Little Dog."],
+['pollux','Pollux',7.76,28.03,1.14,O,"Pollux is one of the Twins in Gemini."],
+['castor','Castor',7.58,31.89,1.58,W,"Castor is the other Twin in Gemini. It is really six stars together."],
+['spica','Spica',13.42,-11.16,0.97,B,"Spica is a blue-white star in Virgo. It is low in the south from Calgary."],
+['antares','Antares',16.49,-26.43,1.06,R_,"Antares is a red supergiant, the heart of Scorpius. It is very low from Calgary."],
+['fomal','Fomalhaut',22.96,-29.62,1.16,W,"Fomalhaut is a lonely bright star low in the autumn south."],
+['markab','Markab',23.08,15.21,2.49,W,"Markab is a corner of the Great Square of Pegasus."],
+['scheat','Scheat',23.06,28.08,2.42,R_,"Scheat is a red giant at a corner of the Great Square."],
+['alpher','Alpheratz',0.14,29.09,2.06,B,"Alpheratz is a corner of the Great Square. It also starts the chain of Andromeda."],
+['algenib','Algenib',0.22,15.18,2.83,B,"Algenib is a corner of the Great Square of Pegasus."]
+];
+const ST=[],SB={};
+SR.forEach(r=>{const s={id:r[0],name:r[1],ra:r[2],dec:r[3],mag:r[4],col:r[5],fact:r[6],con:null,ph:Math.random()*6.28,sp:1.5+Math.random()*2.5,x:0,y:0,alt:-90,az:0,vis:false};ST.push(s);SB[s.id]=s});
+const CO=[
+{id:'bigd',name:'Big Dipper',s:['dubhe','merak','phecda','megrez','alioth','mizar','alkaid'],l:[['dubhe','merak'],['merak','phecda'],['phecda','megrez'],['megrez','dubhe'],['megrez','alioth'],['alioth','mizar'],['mizar','alkaid']],fact:"The Big Dipper is part of Ursa Major, the Great Bear. The two stars at the end of its bowl, Dubhe and Merak, point to Polaris."},
+{id:'lild',name:'Little Dipper',s:['polaris','yildun','epsumi','zetumi','etaumi','pherkad','kochab'],l:[['polaris','yildun'],['yildun','epsumi'],['epsumi','zetumi'],['zetumi','etaumi'],['etaumi','pherkad'],['pherkad','kochab'],['kochab','zetumi']],fact:"The Little Dipper has Polaris at the end of its handle. Most of its stars are faint, so you need a dark sky."},
+{id:'cas',name:'Cassiopeia',s:['caph','schedar','gamcas','ruchbah','segin'],l:[['caph','schedar'],['schedar','gamcas'],['gamcas','ruchbah'],['ruchbah','segin']],fact:"Cassiopeia looks like a big W or M. It is across Polaris from the Big Dipper, so when one is high the other is low."},
+{id:'orion',name:'Orion',s:['betel','bella','meissa','mintaka','alnilam','alnitak','saiph','rigel'],l:[['bella','meissa'],['meissa','betel'],['betel','alnitak'],['bella','mintaka'],['mintaka','alnilam'],['alnilam','alnitak'],['alnitak','saiph'],['mintaka','rigel']],fact:"Orion the Hunter has three stars in a row for his belt. Look for him on winter evenings. Betelgeuse is orange and Rigel is blue-white."},
+{id:'cyg',name:'Cygnus',s:['deneb','sadr','albireo','delcyg','gienah'],l:[['deneb','sadr'],['sadr','albireo'],['delcyg','sadr'],['sadr','gienah']],fact:"Cygnus is the Swan. It flies along the Milky Way. Its bright stars also make the Northern Cross."},
+{id:'peg',name:'Pegasus Square',s:['markab','scheat','alpher','algenib'],l:[['markab','scheat'],['scheat','alpher'],['alpher','algenib'],['algenib','markab']],fact:"The Great Square of Pegasus is a big box of four stars. It rides high in the sky on autumn evenings."}
+];
+const CB={};CO.forEach(c=>{CB[c.id]=c;c.st=c.s.map(i=>SB[i]);c.st.forEach(s=>{if(!s.con)s.con=c});c.never=c.st.every(s=>s.dec>CIRC);c.minDec=Math.min(...c.st.map(s=>s.dec));c.lines=c.l.map(p=>[SB[p[0]],SB[p[1]]])});
+// seeded random background stars and Milky Way dust
+let seed=51;function rnd(){seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const BG=[];for(let i=0;i<190;i++){const dec=Math.asin(rnd()*2-1)/D2R;BG.push({ra:rnd()*24,dec,mag:3.7+1.9*Math.pow(rnd(),.6),ph:rnd()*6.28,sp:1+rnd()*3,x:0,y:0,vis:false,col:rnd()<.2?'#ffe3bd':rnd()<.35?'#cfe0ff':'#ffffff'})}
+function gal2eq(l,b){const x=Math.cos(b)*Math.cos(l),y=Math.cos(b)*Math.sin(l),z=Math.sin(b);
+ const X=-0.0548755604*x+0.4941094279*y-0.8676661490*z,Y2=-0.8734370902*x-0.4448296300*y-0.1980763734*z,Z=-0.4838350155*x+0.7469822445*y+0.4559837762*z;
+ return{ra:((Math.atan2(Y2,X)/D2R/15)%24+24)%24,dec:Math.asin(Z)/D2R}}
+const MWB=[];for(let i=0;i<84;i++){const l=i*360/84;const e=gal2eq(l*D2R,0);e.w=.35+.65*Math.exp(-Math.pow(((l+180)%360-180)/65,2));MWB.push(e)}
+const MWD=[];for(let i=0;i<900;i++){const l=rnd()*360;const wl=.3+.7*Math.exp(-Math.pow(((l+180)%360-180)/70,2));if(rnd()>wl)continue;const b=(rnd()+rnd()+rnd()-1.5)*9;const e=gal2eq(l*D2R,b*D2R);e.a=.1+.3*wl*rnd();e.warm=Math.abs(((l+180)%360)-180)<45&&rnd()<.5;MWD.push(e)}
+// state
+let tmin=240,doy=258,playing=false,linesOn=true,namesOn=true,mission='explore',hintOn=false,sel=null,found=false,last='',lookT=0,lookCur=0;
+const reduce=matchMedia('(prefers-color-scheme: no-preference)')&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MD=[31,28,31,30,31,30,31,31,30,31,30,31];
+function dateStr(d){let m=0;while(m<11&&d>MD[m]){d-=MD[m];m++}return MN[m]+' '+d}
+function clockStr(m){const c=Math.floor(18+m/60)%24,mm=Math.round(m%60);const h12=c%12===0?12:c%12;return h12+':'+(mm<10?'0':'')+mm+(c>=12?' pm':' am')}
+function mod(a,n){return((a%n)+n)%n}
+let LST=0,night=1,sunAlt=-30;
+function calc(){const off=(doy>=70&&doy<307)?6:7,clock=18+tmin/60;
+ LST=mod(6.6+0.0657*doy+1.0027*(clock+off)-7.6,24);
+ const solar=clock+off-7.6,ds=-23.44*Math.cos(2*Math.PI*(doy+10)/365)*D2R,hs=(solar-12)*15*D2R;
+ sunAlt=Math.asin(SL*Math.sin(ds)+CL*Math.cos(ds)*Math.cos(hs))/D2R;night=Math.max(0,Math.min(1,(-sunAlt-3)/15))}
+let ALT=0,AZ=0;
+function altaz(ra,dec){const H=(LST-ra)*15*D2R,d=dec*D2R,sd=Math.sin(d),cd=Math.cos(d),cH=Math.cos(H);
+ const sa=SL*sd+CL*cd*cH;ALT=Math.asin(Math.max(-1,Math.min(1,sa)))/D2R;AZ=mod(Math.atan2(-cd*Math.sin(H),sd*CL-cd*cH*SL)/D2R,360)}
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0,CX=0,CY=0,RR=100,K=1;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0);CX=Wd/2;CY=Ht/2;RR=Math.max(40,Math.min(Wd,Ht)/2-6);K=Math.max(.7,Math.min(1.3,RR/260))}
+addEventListener('resize',size);try{new ResizeObserver(size).observe($('stage'))}catch(e){}
+function proj(alt,az){const a=(az-lookCur+180)*D2R,r=(90-alt)/90*RR;return[CX-r*Math.sin(a),CY-r*Math.cos(a)]}
+function mix(a,b,t){return'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'}
+function hexRGB(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+const rgbC={};function rgba(h,a){const c=rgbC[h]||(rgbC[h]=hexRGB(h));return'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
+function starR(m){return(0.7+3.4*Math.pow(10,-0.12*(m+1.5)))*K}
+function vis(m){return Math.min(1,night+(1-night)*Math.max(0,(1.6-m)/4))}
+let tNow=0,meteor=null,nextMeteor=6;
+function twk(s,t,alt){if(reduce)return 1;const amp=.1+.22*Math.max(0,(35-alt)/35);return 1+amp*Math.sin(t*s.sp*3+s.ph)*Math.sin(t*1.3*s.sp+s.ph*2)}
+function lbl(txt,x,y,col,al,align){ctx.textAlign=align||'left';ctx.lineWidth=3;ctx.strokeStyle='rgba(3,6,16,.85)';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.globalAlpha=al;ctx.fillText(txt,x,y);ctx.globalAlpha=1}
+function draw(t){
+ ctx.setTransform(Math.min(2,devicePixelRatio||1),0,0,Math.min(2,devicePixelRatio||1),0,0);
+ const bgo=ctx.createRadialGradient(CX,CY,RR*.6,CX,CY,Math.hypot(Wd,Ht)/2);bgo.addColorStop(0,'#071024');bgo.addColorStop(1,'#010206');ctx.fillStyle=bgo;ctx.fillRect(0,0,Wd,Ht);
+ // sky disc
+ const g=ctx.createRadialGradient(CX,CY,0,CX,CY,RR);
+ g.addColorStop(0,mix([4,8,24],[34,64,120],1-night));g.addColorStop(.6,mix([8,18,46],[70,110,170],1-night));g.addColorStop(.9,mix([18,36,80],[235,160,110],1-night));g.addColorStop(1,mix([40,62,112],[250,190,130],1-night));
+ ctx.save();ctx.beginPath();ctx.arc(CX,CY,RR,0,7);ctx.clip();ctx.fillStyle=g;ctx.fillRect(CX-RR,CY-RR,2*RR,2*RR);
+ // Milky Way glow
+ ctx.globalCompositeOperation='lighter';const nn=night*night;
+ if(nn>.02){for(let i=0;i<MWB.length;i++){const e=MWB[i];altaz(e.ra,e.dec);if(ALT<-8)continue;const p=proj(Math.max(ALT,-8),AZ),rad=RR*.2;const gr=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],rad);const a=(.03+.075*e.w)*nn*(ALT<0?.4:1);gr.addColorStop(0,'rgba(190,210,255,'+a.toFixed(3)+')');gr.addColorStop(.5,'rgba(150,175,235,'+(a*.4).toFixed(3)+')');gr.addColorStop(1,'rgba(120,150,220,0)');ctx.fillStyle=gr;ctx.fillRect(p[0]-rad,p[1]-rad,2*rad,2*rad)}
+  for(let i=0;i<MWD.length;i++){const e=MWD[i];altaz(e.ra,e.dec);if(ALT<0)continue;const p=proj(ALT,AZ);ctx.fillStyle=e.warm?'rgba(255,230,200,'+(e.a*nn).toFixed(3)+')':'rgba(200,218,255,'+(e.a*nn).toFixed(3)+')';ctx.fillRect(p[0],p[1],1.1*K,1.1*K)}}
+ // horizon airglow
+ const hg=ctx.createRadialGradient(CX,CY,RR*.78,CX,CY,RR);hg.addColorStop(0,'rgba(255,160,100,0)');hg.addColorStop(1,'rgba(255,170,110,'+(.1+.18*(1-night)).toFixed(3)+')');ctx.fillStyle=hg;ctx.fillRect(CX-RR,CY-RR,2*RR,2*RR);
+ ctx.globalCompositeOperation='source-over';
+ // altitude rings
+ ctx.strokeStyle='rgba(150,185,255,.14)';ctx.lineWidth=1;ctx.setLineDash([3,5]);[30,60].forEach(a=>{ctx.beginPath();ctx.arc(CX,CY,(90-a)/90*RR,0,7);ctx.stroke()});ctx.setLineDash([]);
+ ctx.font='600 '+(10*Math.max(.9,K))+'px system-ui,sans-serif';
+ if(RR>90){ctx.fillStyle='rgba(170,200,255,.45)';ctx.textAlign='left';ctx.fillText('60°',CX+4,CY-RR/3+11*K*0+0-2);ctx.fillText('30°',CX+4,CY-2*RR/3-2)}
+ ctx.strokeStyle='rgba(180,210,255,.35)';ctx.beginPath();ctx.moveTo(CX-4,CY);ctx.lineTo(CX+4,CY);ctx.moveTo(CX,CY-4);ctx.lineTo(CX,CY+4);ctx.stroke();
+ // never-sets circle
+ const nev=mission==='never';
+ if(nev){ctx.beginPath();for(let i=0;i<=96;i++){altaz(i*.25,CIRC);const p=proj(ALT,AZ);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.closePath();ctx.fillStyle='rgba(90,200,255,.09)';ctx.fill();ctx.strokeStyle='rgba(110,230,255,.9)';ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.lineDashOffset=-t*14;ctx.shadowColor='rgba(80,220,255,.8)';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([]);ctx.lineDashOffset=0}
+ // positions
+ for(const s of ST){altaz(s.ra,s.dec);s.alt=ALT;s.az=AZ;s.vis=ALT>-1;const p=proj(ALT,AZ);s.x=p[0];s.y=p[1]}
+ // background stars
+ for(const b of BG){altaz(b.ra,b.dec);b.vis=ALT>0;if(!b.vis)continue;const p=proj(ALT,AZ);b.x=p[0];b.y=p[1];const ex=Math.min(1,.4+ALT/12);const v=vis(b.mag)*ex*twk(b,t,ALT);const r=starR(b.mag);ctx.fillStyle=rgba(b.col,Math.min(1,v*(nev?.6:.85)));ctx.beginPath();ctx.arc(b.x,b.y,r*.7,0,7);ctx.fill()}
+ // constellation lines
+ const hc=sel?(sel.t==='c'?CB[sel.id]:SB[sel.id].con):null;
+ CO.forEach(c=>{const strong=(nev&&c.never)||c===hc&&(sel.t==='c');const soft=c===hc;if(!linesOn&&!strong)return;
+  ctx.lineWidth=strong?2.4*Math.max(.8,K):1.3*Math.max(.8,K);ctx.strokeStyle=strong?(nev&&c.never?'rgba(120,235,255,.95)':'rgba(255,220,130,.95)'):soft?'rgba(255,226,150,.75)':'rgba(140,180,255,.42)';
+  if(strong){ctx.shadowColor=nev&&c.never?'rgba(80,220,255,.9)':'rgba(255,200,90,.9)';ctx.shadowBlur=7}
+  ctx.beginPath();c.lines.forEach(l=>{if(l[0].alt>-2&&l[1].alt>-2){ctx.moveTo(l[0].x,l[0].y);ctx.lineTo(l[1].x,l[1].y)}});ctx.stroke();ctx.shadowBlur=0});
+ // named stars
+ ctx.globalCompositeOperation='lighter';
+ for(const s of ST){if(!s.vis||s.alt<0)continue;const ex=Math.min(1,.35+s.alt/14);let v=vis(s.mag)*ex;if(nev&&s.dec<=CIRC)v*=.5;const tw=twk(s,t,s.alt);const r=starR(s.mag)*(.92+.08*tw);
+  if(s.mag<3.2){const gr=r*(s.mag<1?7:5);const gg=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,gr);gg.addColorStop(0,rgba(s.col,.55*v*tw));gg.addColorStop(1,rgba(s.col,0));ctx.fillStyle=gg;ctx.fillRect(s.x-gr,s.y-gr,2*gr,2*gr)}
+  if(s.mag<.7&&v>.3){ctx.strokeStyle=rgba(s.col,.5*v);ctx.lineWidth=1;const L=r*3.6;ctx.beginPath();ctx.moveTo(s.x-L,s.y);ctx.lineTo(s.x+L,s.y);ctx.moveTo(s.x,s.y-L);ctx.lineTo(s.x,s.y+L);ctx.stroke()}
+  ctx.fillStyle=rgba(s.col,Math.min(1,v*tw));ctx.beginPath();ctx.arc(s.x,s.y,r,0,7);ctx.fill();ctx.fillStyle=rgba('#ffffff',Math.min(1,v*.9));ctx.beginPath();ctx.arc(s.x,s.y,r*.55,0,7);ctx.fill()}
+ ctx.globalCompositeOperation='source-over';
+ // hint for Find Polaris
+ if(mission==='polaris'&&hintOn){const m=SB.merak,d=SB.dubhe,p=SB.polaris;const gap=Math.hypot(d.x-m.x,d.y-m.y),dx=p.x-d.x,dy=p.y-d.y,dl=Math.hypot(dx,dy)||1;
+  ctx.strokeStyle='rgba(255,215,110,.95)';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(d.x,d.y);ctx.stroke();
+  ctx.setLineDash([2,6]);ctx.lineCap='round';ctx.lineWidth=2.4;ctx.lineDashOffset=-t*10;ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.lineCap='butt';
+  ctx.font='700 '+Math.round(10*Math.max(.95,K))+'px system-ui,sans-serif';
+  for(let i=1;i<=5;i++){const f=i*gap;if(f>dl+gap*.3)break;const x=d.x+dx/dl*f,y=d.y+dy/dl*f;ctx.fillStyle='rgba(255,215,110,.9)';ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();if(RR>80)lbl(String(i),x+5,y-4,'#ffe7a8',.95)}
+  const pr=10*K+3*Math.sin(t*4);ctx.strokeStyle='rgba(255,215,110,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.x,p.y,pr+4,0,7);ctx.stroke()}
+ // selection ring
+ if(sel&&sel.t==='s'){const s=SB[sel.id];if(s.vis){ctx.strokeStyle='#ffd36b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,starR(s.mag)+7+1.5*Math.sin(t*5),0,7);ctx.stroke()}}
+ // names
+ ctx.font='600 '+Math.round(11.5*Math.max(.95,Math.min(1.15,K)))+'px system-ui,sans-serif';
+ const thr=RR>200?2.5:RR>120?1.8:.9;
+ for(const s of ST){if(!s.vis||s.alt<2)continue;const isSel=sel&&sel.t==='s'&&sel.id===s.id,force=(mission==='polaris'&&(s.id==='polaris'&&found||hintOn&&(s.id==='dubhe'||s.id==='merak')));
+  if((namesOn&&s.mag<=thr&&(!nev||s.dec>CIRC||s.mag<.9))||isSel||force){const r=starR(s.mag);lbl(s.name,s.x+r+5,s.y+4,isSel?'#ffe7a8':'#dbe7ff',isSel?1:.82*Math.max(vis(s.mag),.4))}}
+ if(namesOn||nev){ctx.font='700 '+Math.round(10.5*Math.max(.95,Math.min(1.15,K)))+'px system-ui,sans-serif';if('letterSpacing' in ctx)ctx.letterSpacing='1.2px';
+  CO.forEach(c=>{if(nev&&!c.never&&!namesOn)return;const v=c.st.filter(s=>s.alt>3);if(v.length<Math.ceil(c.st.length*.6))return;let x=0,my=0;v.forEach(s=>{x+=s.x;my=Math.max(my,s.y)});x/=v.length;const emph=nev&&c.never;lbl(c.name.toUpperCase(),x,my+18,emph?'#8ff0ff':'#9fc0ff',emph?1:.7,'center')});
+  if('letterSpacing' in ctx)ctx.letterSpacing='0px'}
+ // meteor
+ if(!reduce&&night>.5){if(!meteor&&t>nextMeteor){const a=rnd()*6.28,rr=RR*(.2+.55*rnd());meteor={t0:t,x:CX+Math.cos(a)*rr,y:CY+Math.sin(a)*rr,dx:(rnd()<.5?-1:1)*(120+80*rnd()),dy:50+60*rnd()}}
+  if(meteor){const u=(t-meteor.t0)/.7;if(u>1){meteor=null;nextMeteor=t+8+rnd()*10}else{const x=meteor.x+meteor.dx*u,y=meteor.y+meteor.dy*u,tx=x-meteor.dx*.18,ty=y-meteor.dy*.18;const lg=ctx.createLinearGradient(tx,ty,x,y);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(255,255,255,'+(.9*(1-u)).toFixed(2)+')');ctx.strokeStyle=lg;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke()}}}
+ ctx.restore();
+ // horizon ring, ticks, compass
+ ctx.save();ctx.shadowColor='rgba(120,170,255,.9)';ctx.shadowBlur=14;ctx.strokeStyle='rgba(150,190,255,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,RR,0,7);ctx.stroke();ctx.restore();
+ ctx.strokeStyle='rgba(190,215,255,.5)';ctx.lineWidth=1;
+ for(let a=0;a<360;a+=10){const th=(a-lookCur+180)*D2R,sn=Math.sin(th),cs=Math.cos(th),len=a%90===0?0:a%30===0?7:4;if(!len)continue;ctx.beginPath();ctx.moveTo(CX-(RR)*sn,CY-(RR)*cs);ctx.lineTo(CX-(RR-len)*sn,CY-(RR-len)*cs);ctx.stroke()}
+ const fs=Math.round(Math.max(12,Math.min(18,RR/10)));
+ [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([n,a])=>{const card=n.length===1;if(!card&&RR<110)return;const th=(a-lookCur+180)*D2R,r=RR-(card?fs*.95:fs*.8);const x=CX-r*Math.sin(th),y=CY-r*Math.cos(th);
+  ctx.font=(card?'800 ':'600 ')+(card?fs:Math.round(fs*.72))+'px system-ui,sans-serif';ctx.textBaseline='middle';lbl(n,x,y,n==='N'?'#ff8f7d':card?'#eaf2ff':'#9fb6dc',1,'center');ctx.textBaseline='alphabetic'});
+}
+// ---- text helpers
+function dirName(az){return['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(az/45)%8]}
+function posText(s){if(s.alt<=0)return'It is below the horizon right now, so you cannot see it. Move the Time or Date slider to find it.';const h=s.alt<20?'low':s.alt<55?'partway up':'high up';return'Right now it is '+h+' in the '+dirName(s.az)+' ('+Math.round(Math.round(s.alt/5)*5)+' degrees up).'}
+function conSets(c){if(c.never){const m=Math.round(c.minDec-CIRC);return c.name+' never sets in Calgary. Its lowest star always stays at least '+Math.max(1,m)+' degrees above the horizon.'}return c.name+' does set. Some of its stars dip below the horizon at some time in the night.'}
+function status(){let a,b,good=false;const fa=SB.polaris;
+ if(mission==='polaris'){
+  if(found){a='You found Polaris!';b='It is due north and about '+Math.round(fa.alt)+' degrees up, the same as our latitude. It barely moves while the other stars circle it.';good=true}
+  else if(sel&&sel.t==='s'&&sel.id!=='polaris'){a='That is '+SB[sel.id].name;b='Not Polaris. Start at Merak, go through Dubhe, and go about five gaps farther.'}
+  else if(hintOn){a='Follow the dotted line';b='Start at Merak, go through Dubhe, then count five gaps along the dotted line. Tap the star at the end.'}
+  else{a='Mission: find Polaris';b='Find the Big Dipper. Its two Pointer stars, Merak and Dubhe, point to Polaris. Tap Polaris, or press Hint.'}}
+ else if(sel){if(sel.t==='s'){const s=SB[sel.id];a=s.name;b=s.fact+' '+posText(s);if(mission==='never'){b+=' '+(s.dec>CIRC?'It never sets here.':'It does set here.')}}else{const c=CB[sel.id];a=c.name;b=c.fact+' '+(mission==='never'?conSets(c):'')}}
+ else if(mission==='never'){a='Which constellation never sets here?';b='Stars inside the dashed circle never go below the horizon in Calgary. Calgary is 51 degrees north, so stars closer than 51 degrees to Polaris (sky-latitude above 90 - 51 = 39) never set. Tap one to check, then press Play.'}
+ else if(night<.35&&last!=='time'){a='The Sun is still up';b='The sky is too bright to see most stars. Slide the time later into the night or pick a longer winter night.'}
+ else if(last==='time'||last==='play'){a=playing?'The sky is turning':'Stars move as the night goes on';b=playing?'Earth spins once a day, so the stars seem to circle us. They rise in the east and set in the west, but Polaris stays put.':'Earth spins, so the stars rise in the east, climb, and set in the west. Polaris hardly moves.'}
+ else if(last==='date'){a='The sky changes with the seasons';b='Stars rise about 4 minutes earlier each day. That adds up to about 30 degrees each month, so each season has its own stars.'}
+ else if(last==='lines'){a=linesOn?'Lines on':'Lines off';b=linesOn?'Lines join stars into pictures called constellations. The lines are not really there.':'Without the lines, the stars are harder to group. People invented constellations to remember the sky.'}
+ else if(last==='names'){a=namesOn?'Names on':'Names off';b='Many star names are very old. Tap any star or line to learn a fact about it.'}
+ else if(last==='look'){const d=['north','east','south','west'][lookT/90];a='Looking '+d;b='Face '+d+' and hold the chart over your head. The '+d+' edge of the sky is at the bottom of the chart.'}
+ else{a='Stars over Calgary';b="The whole sky turns around Polaris because Earth spins. Polaris is almost exactly above Earth's North Pole, so it hardly moves."}
+ return[a,b,good]}
+let shown='';function ui(){const [a,b,good]=status();const key=a+'|'+b;if(key!==shown){shown=key;$('st').textContent=a;$('sub').textContent=b;$('st').className='status'+(good?' good':'')}
+ $('hTime').textContent=clockStr(tmin);$('hDate').textContent=dateStr(doy);const p=SB.polaris;$('hPol').textContent='Polaris: '+Math.round(p.alt)+'° up, '+(Math.abs(p.az-360*Math.round(p.az/360))<4?'due north':dirName(p.az));
+ const d=['North','East','South','West'][Math.round(lookCur/90)%4];$('hFace').textContent='Face '+d+', hold the chart over your head';
+ $('tmT').textContent=clockStr(tmin);$('dtT').textContent=dateStr(doy)}
+// ---- picking
+let proxy=0;
+function pick(x,y){let best=null,bd=1e9;for(const s of ST){if(!s.vis||s.alt<0)continue;const d=Math.hypot(s.x-x,s.y-y),h=Math.max(15,starR(s.mag)*1.6+9);if(d<h&&d<bd){bd=d;best=s}}
+ if(best){sel={t:'s',id:best.id};if(mission==='polaris'&&best.id==='polaris')found=true;return}
+ let bc=null,cd=11;CO.forEach(c=>c.lines.forEach(l=>{if(l[0].alt<0||l[1].alt<0)return;const ax=l[0].x,ay=l[0].y,bx=l[1].x,by=l[1].y,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1;let u=((x-ax)*dx+(y-ay)*dy)/L;u=Math.max(0,Math.min(1,u));const d=Math.hypot(ax+u*dx-x,ay+u*dy-y);if(d<cd){cd=d;bc=c}}));
+ sel=bc?{t:'c',id:bc.id}:null}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);$('pick').value=sel?(sel.t==='s'?'s:':'c:')+sel.id:'';ui()});
+// ---- controls
+const pk=$('pick');const og1=document.createElement('optgroup');og1.label='Constellations';CO.forEach(c=>{const o=document.createElement('option');o.value='c:'+c.id;o.textContent=c.name;og1.appendChild(o)});pk.appendChild(og1);
+const og2=document.createElement('optgroup');og2.label='Bright stars';ST.filter(s=>s.mag<=2.5).sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>{const o=document.createElement('option');o.value='s:'+s.id;o.textContent=s.name;og2.appendChild(o)});pk.appendChild(og2);
+pk.onchange=()=>{const v=pk.value;if(!v){sel=null}else{sel={t:v[0],id:v.slice(2)};if(mission==='polaris'&&v==='s:polaris')found=true}ui()};
+$('tm').oninput=e=>{tmin=+e.target.value;last='time';calc();ui()};
+$('dt').oninput=e=>{doy=+e.target.value;last='date';calc();ui()};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';last='play';ui()};
+$('lines').onclick=e=>{linesOn=!linesOn;e.target.setAttribute('aria-pressed',String(linesOn));e.target.textContent=linesOn?'Lines on':'Lines off';last='lines';ui()};
+$('names').onclick=e=>{namesOn=!namesOn;e.target.setAttribute('aria-pressed',String(namesOn));e.target.textContent=namesOn?'Names on':'Names off';last='names';ui()};
+$('hint').onclick=e=>{hintOn=!hintOn;e.target.setAttribute('aria-pressed',String(hintOn));ui()};
+document.querySelectorAll('.look button').forEach(b=>b.onclick=()=>{lookT=+b.dataset.a;last='look';document.querySelectorAll('.look button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));ui()});
+document.querySelectorAll('.mis button').forEach(b=>b.onclick=()=>{mission=b.dataset.m;found=false;hintOn=false;sel=null;pk.value='';$('hint').setAttribute('aria-pressed','false');$('hint').disabled=mission!=='polaris';document.querySelectorAll('.mis button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));last='';ui()});
+// ---- loop
+let lt=performance.now(),fr=0,t0=lt;
+function loop(now){requestAnimationFrame(loop);if(document.hidden){lt=now;return}
+ const dt=Math.min(.05,(now-lt)/1000);lt=now;tNow=(now-t0)/1000;
+ if(playing){tmin+=48*dt;if(tmin>=720)tmin-=720;$('tm').value=Math.round(tmin/5)*5;calc()}
+ const d=mod(lookT-lookCur+540,360)-180;if(Math.abs(d)<.05)lookCur=lookT;else lookCur=mod(lookCur+d*Math.min(1,dt*9),360);
+ draw(tNow);if(++fr%6===0||fr<3)ui()}
+document.addEventListener('visibilitychange',()=>{lt=performance.now()});
+// test hook
+window.__sky={set:(o)=>{if(o.tmin!=null)tmin=o.tmin;if(o.doy!=null)doy=o.doy;calc();draw(tNow);ui()},get:(id)=>{const s=SB[id];return{alt:s.alt,az:s.az,x:s.x,y:s.y}},LST:()=>LST,sunAlt:()=>sunAlt};
+size();calc();draw(0);ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

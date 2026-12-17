@@ -1,0 +1,79 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Powers of Ten Shift</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.mono{font:800 22px/1.25 "DM Sans",monospace;font-variant-numeric:tabular-nums;white-space:pre}
+
+.pc{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;text-align:center;margin:8px 0}.pc div{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);min-height:44px;display:grid;place-items:center;font:800 20px "DM Sans"}.pc small{font:700 9.5px "DM Sans";color:var(--muted);align-self:end}.pc .pt{border:0;background:none;width:10px;margin:0 -2px;font-size:28px}.pc .h{border:0;background:none;min-height:0;font:700 10px "DM Sans";color:var(--muted)}
+.pcw{display:grid;grid-template-columns:repeat(4,1fr) 12px repeat(5,1fr);gap:3px;margin:8px 0}.pcw div{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);min-height:42px;display:grid;place-items:center;font:800 19px "DM Sans"}.pcw .h{border:0;background:none;min-height:0;font:700 9px "DM Sans";color:var(--muted)}.pcw .d{border:0;background:none;font-size:30px;line-height:1}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Slide the digits</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Predict</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,H=['10 000','1000','100','10','','1/10','1/100','1/1000','1/10 000'],n=Math.round(3.45*1e4),Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function render(n){var s=String(n);while(s.length<8)s='0'+s;s=s.slice(-8);// 8 digits: 4 whole + 4 decimal
+ var lbl=['1000','100','10','1','1/10','1/100','1/1000','1/10000'],lead=true,h='<div class="pcw" style="grid-template-columns:repeat(4,1fr) 12px repeat(4,1fr)">';
+ lbl.forEach(function(l,i){if(i===4)h+='<div class="h"></div>';h+='<div class="h">'+l+'</div>'});
+ for(var i=0;i<8;i++){if(i===4)h+='<div class="d">.</div>';var show=!(lead&&s[i]==='0'&&i<3)||false;if(s[i]!=='0')lead=false;h+='<div>'+(lead&&i<3?'<span style="opacity:.25">0</span>':s[i])+'</div>'}
+ return h+'</div>'}
+function val(n){var v=n/1e4;return String(+v.toFixed(4))}
+function explore(){$('pane').innerHTML='<p style="margin:0">The decimal point stays. The digits slide.</p><div class="q" id="num">'+val(n)+'</div><div id="pc">'+render(n)+'</div><div class="row">'+[['× 10',1],['× 100',2],['× 1000',3],['÷ 10',-1],['÷ 100',-2],['÷ 1000',-3]].map(function(o){return '<button class="btn" data-s="'+o[1]+'">'+o[0]+'</button>'}).join('')+'<button class="btn" id="nw">New number</button></div><p class="note" id="nt">Multiplying by 10 slides every digit one place left. Dividing by 10 slides every digit one place right.</p>';
+ $('pane').querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var s=+b.dataset.s,m=Math.pow(10,Math.abs(s));var nn=s>0?n*m:n/m;if(nn!==Math.floor(nn)||nn>=1e8){$('nt').textContent=nn>=1e8?'That number is too big for this chart.':'The digits would slide past the last place on this chart. Try a different number.';return}$('nt').textContent=val(n)+(s>0?' × ':' ÷ ')+m+' = '+val(nn)+'. Every digit slid '+Math.abs(s)+' place'+(Math.abs(s)>1?'s':'')+(s>0?' left':' right')+'.';n=nn;$('num').textContent=val(n);$('pc').innerHTML=render(n)}});
+ $('nw').onclick=function(){n=rnd(1,999)*[1,10,100][rnd(0,2)]*[1,10][rnd(0,1)];n=Math.min(n*10,99999999);explore()}}
+function predict(){var base=[3.45,0.7,12.5,0.056,8.2,0.4][rnd(0,5)],s=[1,2,3,-1,-2][rnd(0,4)],m=Math.pow(10,Math.abs(s)),ans=s>0?base*m:base/m;ans=+ans.toFixed(6);
+ var wrong=[+(s>0?base/m:base*m).toFixed(6),+(ans*10).toFixed(6)],opts=[ans].concat(wrong).filter(function(v,i,a){return a.indexOf(v)===i});while(opts.length<3)opts.push(+(ans/10).toFixed(6)+opts.length);opts.sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<div class="q">'+base+(s>0?' × ':' ÷ ')+m+' = ?</div><div class="ch" id="ch">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.textContent===ans;b.classList.add(ok?'good':'bad');$('f').innerHTML=ok?'<b>Yes!</b> '+(s>0?'× ':'÷ ')+m+' slides the digits '+Math.abs(s)+' place'+(Math.abs(s)>1?'s':'')+(s>0?' to the left (bigger).':' to the right (smaller).'):'Think about which way the digits slide. Multiplying makes a number bigger.';if(ok)$('nx').hidden=false}});$('nx').onclick=predict}
+function go(m){$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?explore():predict()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};explore();
+})();
+</script></body></html>

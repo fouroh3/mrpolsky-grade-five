@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Weather vs Climate Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--warm:#b45309;--stage:#f4f8fd}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--warm:#fbbf24;--stage:#0f1a2e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--stage)}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.where{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 6px}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.reads div{background:var(--chip);border-radius:10px;padding:5px 4px;text-align:center;min-width:0}
+.reads b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.reads small{display:block;font-size:11.5px;line-height:1.2;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:700;color:var(--accent);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 0}
+input[type=range]:disabled{opacity:.45}
+.seg{display:grid;gap:6px}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.cities{grid-template-columns:repeat(3,1fr)}
+.toggles{grid-template-columns:repeat(2,1fr);margin-bottom:6px}
+.seg button,.row2 button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 2px;font-size:13.5px;position:relative}
+.seg button[aria-pressed=true],.row2 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true],html.dark .row2 button[aria-pressed=true]{color:#061428}
+.seg button.key::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#f59e0b;border:1.5px solid var(--panel)}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 button{flex:1;font-size:14px}
+.row2 button:disabled{opacity:.45;cursor:default}
+.zname{font-weight:800;font-size:16px;margin:0;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.facts div{background:var(--chip);border-radius:10px;padding:5px 3px;text-align:center}
+.facts b{display:block;font-size:14px;white-space:nowrap}.facts small{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.15}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:6px;min-width:0}.card{padding:6px 10px}.hide-sm{display:none}input[type=range]{margin:0}.where{display:none}.cities{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px}.toggles{grid-template-columns:repeat(4,1fr)}.seg button,.row2 button{font-size:12.5px;min-height:38px}.cities button{font-size:10.5px;letter-spacing:-.5px;padding:0}.status{font-size:14px}p{font-size:13px;margin-top:2px}.reads{margin-bottom:4px}.reads b{font-size:14px}.reads small{font-size:11px}.row2{margin-top:4px}.toggles{margin-bottom:2px}.facts{margin-top:5px}.facts b{font-size:13px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+<style id="g5-theme">
+/* topic theme: atlas */
+:root{--bg:#ecdfc2;--panel:#f8f0dc;--ink:#3a2812;--muted:#6a5436;--line:#c8b383;--accent:#a8442b;--accent-soft:#f0dcc0;--chip:#f1e5c8}
+html.dark{--bg:#1b150c;--panel:#2a2013;--ink:#f3e6c9;--muted:#c9b48b;--line:#4f3f24;--accent:#e58a63;--accent-soft:#3a2a17;--chip:#33271a}
+html,body{background-color:var(--bg);background-image:radial-gradient(rgba(120,80,30,.08) 1px,transparent 1.5px);background-size:14px 14px}
+.card,.side>.card,.panel{border-radius:4px;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"CLIMATE ATLAS";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#a8442b;color:#fff7e6;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Chart or cross-section for the chosen city. Panel 1 compares yearly weather with the climate average. Panel 2 shows what shapes climate. Panel 3 compares climates."></canvas>
+  </div>
+  <div class="side">
+    <div class="card">
+      <div class="seg tabs" role="group" aria-label="Choose a panel">
+        <button type="button" data-tab="0" aria-pressed="true" aria-label="Panel 1: Weather or climate?">1 Weather</button>
+        <button type="button" data-tab="1" aria-pressed="false" aria-label="Panel 2: What shapes climate?">2 Shapes</button>
+        <button type="button" data-tab="2" aria-pressed="false" aria-label="Panel 3: Climate zone">3 Zone</button>
+      </div>
+      <p class="where" id="where">Weather or climate?</p>
+      <div class="seg cities" role="group" aria-label="Choose a place" id="cities"></div>
+    </div>
+    <div class="card" aria-live="polite"><p class="status" id="st"></p><p id="sub" class="hide-sm"></p></div>
+    <div class="card" id="p1">
+      <div class="reads"><div><b id="rN">1</b><small>Years</small></div><div><b id="rJ">0</b><small>Jan average</small></div><div><b id="rL">0</b><small>Jul average</small></div></div>
+      <label class="row" for="yrs">Years of data <small id="yrsT">1</small></label>
+      <input id="yrs" type="range" min="1" max="30" value="1">
+      <div class="row2"><button type="button" id="play">Add years</button><button type="button" id="daily" aria-pressed="false">Day by day</button></div>
+    </div>
+    <div class="card" id="p2" hidden>
+      <div class="seg toggles" role="group" aria-label="Things that shape climate">
+        <button type="button" data-f="lat" aria-pressed="false">Latitude</button>
+        <button type="button" data-f="height" aria-pressed="false">Height</button>
+        <button type="button" data-f="ocean" aria-pressed="false">Ocean</button>
+        <button type="button" data-f="mtn" aria-pressed="false">Mountains</button>
+      </div>
+      <label class="row" for="wind">Wind speed <small id="windT">40 km/h</small></label>
+      <input id="wind" type="range" min="0" max="80" value="40">
+    </div>
+    <div class="card" id="p3" hidden>
+      <p class="zname" id="zn"></p><p id="zd" style="color:var(--ink)"></p>
+      <div class="facts"><div><b id="fC">0</b><small>Coldest month</small></div><div><b id="fW">0</b><small>Warmest month</small></div><div><b id="fP">0</b><small>Rain + snow a year</small></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL
+   Climate = the average of weather over 30 or more years. Weather = what the air does on one day or in one year.
+   Monthly mean temperature and precipitation are the Environment and Climate Change Canada 1991-2020 climate normals (airport stations; review/data/ec-normals-1991-2020.json), precipitation rounded to whole mm.
+   Weather noise: each year's month = typical T + sd(m)*(0.4*zYear + 0.92*zMonth), z ~ N(0,1) from a seeded generator
+   (mulberry32), so the same city always gives the same years. sd is 3 C in winter and 1.5 C in summer
+   (sd = 2.25 + 0.75*cos(2*pi*(t-0.04)), t = fraction of year), scaled by a place factor (the ocean calms it: Vancouver 0.6).
+   The average of n years has an error of about sd/sqrt(n), so the average line steadies as n grows (law of large numbers).
+   Daily highs: typical high = smooth monthly mean (cyclic Catmull-Rom) + a daytime lift (3 to 6 C),
+   plus an AR(1) noise (phi 0.7, sd = 2*sd(m)) so warm and cold spells last a few days like real weather.
+   Height: air cools about 6.5 C per km upward (environmental lapse rate).
+   Latitude: the Sun is lower at high latitude, so sunlight spreads over more ground (see Seasons Lab).
+   Ocean: water has a high heat capacity, so coastal places have a smaller winter-summer swing.
+   Mountains: air forced up cools 9.8 C/km (dry) until a cloud forms (about 1 km), then 5 C/km (wet, as vapour condenses and releases heat).
+   Rain falls on the windward side. Air coming down the lee side warms at 9.8 C/km (dry), so at the same height it ends up warmer and
+   drier than on the windward side (Chinook). Warming used here = 7.5 C * f, where f = min(1, wind/60 km/h): more wind pushes more air over. */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CITIES=[
+{id:'Calgary',T:[-7.6,-5.9,-2.2,4.5,9.9,13.7,16.9,16.2,11.5,4.9,-1.7,-6.3],P:[10,12,18,30,61,113,66,54,37,17,16,12],lat:51.0,elev:1045,sc:1.15,off:6,seed:11,col:'#b45309',key:['height','mtn'],mx:.68,
+ zone:'Cold and dry grassland',zd:'Winters are cold but sunny, with warm Chinook winds now and then. Summers are warm. It is fairly dry because the Rocky Mountains catch the rain.',
+ why:'Calgary is high up, about 1045 m, so it is cooler. The Rockies dry the air and send warm Chinook winds.'},
+{id:'Edmonton',T:[-12.3,-10.4,-5.3,3.5,10.1,14.1,16.2,15.1,10.3,3.4,-5.2,-11.0],P:[22,12,17,30,47,75,87,53,35,22,20,15],lat:53.5,elev:645,sc:1.0,off:5,seed:23,col:'#7c3aed',key:['lat','mtn'],mx:.8,
+ zone:'Cold forest and parkland',zd:'Winters are long and cold. Summers are warm with very long days. Most rain falls in summer. Trees and farms grow here.',
+ why:'Edmonton is farther north (53.5 N), so the Sun is lower and winters are colder. It is east of the mountains, so it is fairly dry.'},
+{id:'Vancouver',T:[4.1,4.7,6.7,9.4,13.0,15.8,18.2,18.2,15.2,10.3,6.4,3.9],P:[174,91,106,86,59,51,34,36,52,124,175,172],lat:49.3,elev:5,sc:.6,off:3.5,seed:37,col:'#0284c7',key:['ocean','mtn'],mx:.2,
+ zone:'Mild and rainy coast',zd:'Winters are mild and wet, with rain more than snow. Summers are cool and dry. The ocean keeps the air gentle all year.',
+ why:'Vancouver is next to the ocean. Water warms and cools slowly, so winters are mild and summers are cool. Mountains make it rainy.'},
+{id:'Winnipeg',T:[-16.3,-14.1,-6.1,3.8,11.1,17.1,19.5,18.7,13.3,5.1,-4.4,-12.7],P:[18,13,26,32,70,74,77,74,53,38,25,19],lat:49.9,elev:239,sc:1.0,off:5,seed:41,col:'#dc2626',key:['ocean'],mx:.93,
+ zone:'Very cold winters, warm summers',zd:'It is far from any ocean, so winters are very cold and summers are warm and sunny. Most rain falls in summer. The land is flat prairie.',
+ why:'Winnipeg is far from any ocean. Nothing softens the swing, so winters are very cold and summers are warm.'},
+{id:'Iqaluit',T:[-26.0,-27.0,-22.4,-13.5,-3.2,3.9,8.1,7.5,2.9,-3.2,-11.1,-18.9],P:[16,14,21,23,21,49,40,62,51,30,18,16],lat:63.7,elev:10,sc:.8,off:3,seed:53,col:'#0f766e',key:['lat'],mx:null,
+ zone:'Arctic tundra',zd:'It is cold all year, and the ground stays frozen. Summers are short and cool. There are no tall trees, only low plants.',
+ why:'Iqaluit is at 64 N, near the top of the world. The Sun stays low, so it is cold all year.'}];
+const NC=CITIES.length,CALGARY=CITIES[0];
+CITIES.forEach(c=>{c.swing=Math.max(...c.T)-Math.min(...c.T);c.ptot=c.P.reduce((a,b)=>a+b,0);c.mean=c.T.reduce((a,b)=>a+b,0)/12});
+const FNAMES={lat:'Latitude',height:'Height',ocean:'Ocean',mtn:'Mountains'};
+// ---------- seeded noise ----------
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(u===0)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function sdAt(t){return 2.25+.75*Math.cos(2*Math.PI*(t-.04))}
+CITIES.forEach(c=>{const r=mulberry32(c.seed*1000+7);c.Y=[];for(let y=0;y<30;y++){const zy=gauss(r),row=[];for(let m=0;m<12;m++){const zm=gauss(r);row.push(c.T[m]+sdAt((m+.5)/12)*c.sc*(.4*zy+.92*zm))}c.Y.push(row)}
+ let lo=1e9,hi=-1e9;c.Y.forEach(r=>r.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));c.lo=lo;c.hi=hi});
+// cyclic Catmull-Rom through 12 monthly values. p = position in months, month i is centred at i+.5
+function cr(a,p){p=((p-.5)%12+12)%12;const i=Math.floor(p),u=p-i,g=k=>a[((i+k)%12+12)%12],p0=g(-1),p1=g(0),p2=g(1),p3=g(2);return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u)}
+function makeDaily(c,seed){const r=mulberry32(c.seed*7919+seed*104729),out=[],phi=.7;let e=0;for(let k=0;k<60;k++)e=phi*e+Math.sqrt(1-phi*phi)*gauss(r);
+ for(let d=0;d<365;d++){const t=(d+.5)/365,sd=2*sdAt(t)*c.sc;e=phi*e+Math.sqrt(1-phi*phi)*gauss(r);out.push({typ:cr(c.T,t*12)+c.off,v:cr(c.T,t*12)+c.off+sd*e})}return out}
+// ---------- state ----------
+let tab=0,ci=0,years=1,daily=false,dseed=1,dayData=null,hoverDay=null,wind=40,playing=false,playT=0,msgOverride=null,Wd=0,Ht=0;
+const F={lat:false,height:false,ocean:false,mtn:false};
+const born=new Array(30).fill(0);let avgCur=CALGARY.T.map(()=>0),avgInit=false,lastNow=performance.now();
+const city=()=>CITIES[ci];
+function fmt(v,d=1){return(v<0?'−':'')+Math.abs(v).toFixed(d)}
+function setFactorsFor(c){Object.keys(F).forEach(k=>F[k]=c.key.includes(k))}
+// ---------- canvas ----------
+const cv=$('c'),ctx=cv.getContext('2d');
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);
+function pal(){const dk=document.documentElement.classList.contains('dark');return dk?{dk,bg:'#0f1a2e',ink:'#e8eef8',muted:'#a6b4c8',grid:'rgba(232,238,248,.13)',zero:'rgba(232,238,248,.4)',weather:'#fbbf24',avg:'#f87171',rain:'#38bdf8',box:'rgba(15,26,46,.86)',sky0:'#0d1a30',sky1:'#1c3354',rock:'#6b6258',rock2:'#4d463f',snow:'#e5eef8',grass:'#4d8a3c',water:'rgba(56,160,230,.75)',cloud:'rgba(230,238,250,.85)'}:
+ {dk,bg:'#f4f8fd',ink:'#0f1f33',muted:'#4b5d73',grid:'rgba(15,31,51,.11)',zero:'rgba(15,31,51,.45)',weather:'#d97706',avg:'#dc2626',rain:'#0284c7',box:'rgba(255,255,255,.88)',sky0:'#bcdcf7',sky1:'#eef6fd',rock:'#8c7f6e',rock2:'#6f6456',snow:'#ffffff',grass:'#6aa84f',water:'rgba(2,132,199,.7)',cloud:'rgba(255,255,255,.95)'}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function pill(x,y,w,h,P){rr(x,y,w,h,6);ctx.fillStyle=P.box;ctx.fill()}
+function niceStep(range){return range>60?20:10}
+function dashedLegend(x,y,P){}
+// ===== tab 0: weather or climate chart =====
+function drawWeather(P){
+ const c=city(),small=Wd<340||Ht<230,fs=small?10:11.5,mini=Wd<340;
+ // legend
+ const items=daily?[['dot',P.weather,'A day’s high'],['dash',P.ink,'Typical high, rounded']]:[['dot',P.weather,'Each year’s weather'],['line',P.avg,years===1?'This one year':'Average of '+years],['dash',P.ink,'Typical values, rounded']];
+ ctx.font=`600 ${fs}px system-ui`;ctx.textBaseline='middle';
+ let lx=8,ly=11;const rows=[];let cur=[],cw=0;const maxW=Wd-16;
+ items.forEach(it=>{const w=ctx.measureText(it[2]).width+26;if(cw+w>maxW&&cur.length){rows.push(cur);cur=[];cw=0}cur.push([it,w]);cw+=w+6});rows.push(cur);
+ const lh=fs+5,titleH=(!small)?18:0,topY=6+titleH;
+ if(!small){ctx.font=`800 ${13}px system-ui`;ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(c.id+': '+(daily?'one year, day by day':'month by month'),8,13)}
+ rows.forEach((row,ri)=>{let x=8;const y=topY+ri*lh+lh/2;ctx.font=`600 ${fs}px system-ui`;row.forEach(([it,w])=>{
+  if(it[0]==='dot'){ctx.fillStyle=it[1];ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(x+5,y,3.2,0,7);ctx.fill();ctx.globalAlpha=1}
+  else{ctx.strokeStyle=it[1];ctx.lineWidth=it[0]==='line'?3:1.5;ctx.setLineDash(it[0]==='dash'?[4,3]:[]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+11,y);ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(it[2],x+15,y);x+=w+6})});
+ const legB=topY+rows.length*lh+2;
+ const L=mini?30:36,R=8,pw=Wd-L-R,botLab=14,avail=Ht-legB-botLab-6,pH=Math.max(30,avail*.27),gap=small?6:10,tH=avail-pH-gap,T0=legB+4;
+ // temperature range
+ let lo,hi;if(daily){let a=1e9,b=-1e9;dayData.forEach(d=>{a=Math.min(a,d.v);b=Math.max(b,d.v)});lo=a;hi=b}else{lo=c.lo;hi=c.hi}
+ const st=(hi-lo)>60?20:10;lo=Math.floor((lo-1)/st)*st;hi=Math.ceil((hi+1)/st)*st;
+ const yT=v=>T0+(hi-v)/(hi-lo)*(tH-4),xM=m=>L+m/12*pw,xD=d=>L+(d+.5)/365*pw;
+ ctx.textAlign='right';ctx.font=`600 ${fs-1}px system-ui`;
+ for(let v=lo;v<=hi;v+=st){const y=yT(v);ctx.strokeStyle=v===0?P.zero:P.grid;ctx.lineWidth=v===0?1.4:1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillStyle=P.muted;ctx.fillText(fmt(v,0)+'°',L-4,y)}
+ // month ticks
+ for(let m=0;m<12;m++){const x0=xM(m);ctx.strokeStyle=P.grid;ctx.beginPath();ctx.moveTo(x0,T0);ctx.lineTo(x0,T0+tH-4);ctx.stroke()}
+ ctx.save();ctx.beginPath();ctx.rect(L-1,T0-3,pw+2,tH+2);ctx.clip();
+ const spline=(arr,w,col,dash,alpha)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=alpha||1;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let k=0;k<=120;k++){const p=.5+11*k/120,x=xM(p),y=yT(cr(arr,p));k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1};
+ if(!daily){
+  const now=performance.now();
+  for(let y=0;y<years;y++){const age=(now-born[y])/1000,pop=age<.6?1+1.6*(1-age/.6):1,newest=y===years-1;for(let m=0;m<12;m++){ctx.fillStyle=P.weather;ctx.globalAlpha=newest?.85:(years>12?.22:.3);ctx.beginPath();ctx.arc(xM(m+.5),yT(c.Y[y][m]),(newest?3.4:2.6)*pop,0,7);ctx.fill()}}
+  ctx.globalAlpha=1;
+  spline(c.T,1.6,P.ink,[5,4],.9);
+  spline(avgCur,3.4,P.avg,null,1);
+ }else{
+  spline(c.T.map((v,i)=>v+c.off*0+0),0,'transparent');
+  // typical high line (smooth) drawn from the 365 daily typical values
+  ctx.strokeStyle=P.ink;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.beginPath();dayData.forEach((d,i)=>{const x=xD(i),y=yT(d.typ);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=P.weather;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.beginPath();dayData.forEach((d,i)=>{const x=xD(i),y=yT(d.v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ }
+ ctx.restore();
+ if(daily){let mi=0,ma=0;dayData.forEach((d,i)=>{if(d.v<dayData[mi].v)mi=i;if(d.v>dayData[ma].v)ma=i});
+  const mark=(i,txt)=>{const x=xD(i),y=yT(dayData[i].v);ctx.fillStyle=P.weather;ctx.beginPath();ctx.arc(x,y,3.6,0,7);ctx.fill();ctx.strokeStyle=P.bg;ctx.lineWidth=1.5;ctx.stroke();if(!small){ctx.font=`700 ${fs-.5}px system-ui`;ctx.textAlign=x>L+pw*.7?'right':'left';ctx.fillStyle=P.ink;ctx.fillText(txt,x+(x>L+pw*.7?-6:6),y+(txt[0]==='C'?-1:1))}};
+  mark(mi,'Coldest day '+fmt(dayData[mi].v,0)+'°');mark(ma,'Warmest day '+fmt(dayData[ma].v,0)+'°');
+  if(hoverDay!==null){const i=hoverDay,d=dayData[i],x=xD(i),y=yT(d.v);ctx.strokeStyle=P.ink;ctx.lineWidth=1;ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(x,T0);ctx.lineTo(x,T0+tH-4);ctx.stroke();ctx.globalAlpha=1;
+   ctx.fillStyle=P.weather;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();
+   const dm=dateOf(i),txt1=dm+': '+fmt(d.v,0)+'°',txt2='typical '+fmt(d.typ,0)+'° (off by '+fmt(Math.abs(d.v-d.typ),0)+')';ctx.font=`700 ${fs}px system-ui`;const w=Math.max(ctx.measureText(txt1).width,ctx.measureText(txt2).width)+12;let bx=x+8;if(bx+w>L+pw)bx=x-w-8;const by=Math.max(T0+2,Math.min(y-14,T0+tH-40));pill(bx,by,w,34,P);ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(txt1,bx+6,by+10);ctx.font=`600 ${fs-.5}px system-ui`;ctx.fillStyle=P.muted;ctx.fillText(txt2,bx+6,by+25)}}
+ // month labels
+ ctx.font=`600 ${fs-1}px system-ui`;ctx.fillStyle=P.muted;ctx.textAlign='center';const wide=pw/12>26;
+ for(let m=0;m<12;m++)ctx.fillText(wide?MON[m]:MON[m][0],xM(m+.5),Ht-9);
+ // precipitation
+ const pT=T0+tH+gap,pB=Ht-botLab-2,pmax=Math.max(...c.P)>100?Math.ceil(Math.max(...c.P)/50)*50:Math.ceil(Math.max(...c.P)/20)*20;
+ ctx.textAlign='right';ctx.font=`600 ${fs-1}px system-ui`;ctx.fillStyle=P.rain;ctx.fillText('mm',L-4,pT+5);
+ ctx.fillStyle=P.muted;ctx.fillText(pmax,L-4,pT+(small?15:16));
+ ctx.strokeStyle=P.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,pB);ctx.lineTo(L+pw,pB);ctx.stroke();
+ const bw=pw/12*.62;
+ for(let m=0;m<12;m++){const h=c.P[m]/pmax*(pB-pT),x=xM(m+.5)-bw/2;ctx.fillStyle=P.rain;ctx.globalAlpha=.85;ctx.fillRect(x,pB-h,bw,h);ctx.globalAlpha=1;
+  if(Wd>420&&pB-pT>34){ctx.font=`700 ${fs-2}px system-ui`;ctx.textAlign='center';const inside=h>13;ctx.fillStyle=inside?'#fff':P.ink;ctx.fillText(c.P[m],xM(m+.5),inside?pB-h+7:pB-h-6)}}
+ ctx.font=`600 ${fs-1}px system-ui`;ctx.textAlign='right';ctx.fillStyle=P.muted;if(!small||Wd>360)ctx.fillText('Rain + snow, typical',L+pw,pT+5);
+}
+function dateOf(i){const cum=[0,31,59,90,120,151,181,212,243,273,304,334];let m=11;for(let k=1;k<12;k++)if(i<cum[k]){m=k-1;break}return MON[m]+' '+(i-cum[m]+1)}
+// ===== tab 1: what shapes climate (cross-section) =====
+const TPTS=[[0,0],[.17,0],[.21,.03],[.27,.5],[.33,1.4],[.4,2.4],[.45,3.0],[.5,2.5],[.56,1.55],[.62,1.12],[.68,1.045],[.8,.645],[.93,.24],[1,.2]];
+function terr(x){if(x<=0)return 0;for(let i=1;i<TPTS.length;i++){if(x<=TPTS[i][0]){const a=TPTS[i-1],b=TPTS[i],u=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(1-Math.cos(Math.PI*u))/2}}return .2}
+const lapseW=z=>z<1?10-9.8*z:.2-5*(z-1);
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function tcol(T){const t=Math.max(0,Math.min(1,(T+12)/34));const stops=[[37,99,235],[250,250,252],[220,38,38]];let a,b,u;if(t<.5){a=stops[0];b=stops[1];u=t*2}else{a=stops[1];b=stops[2];u=(t-.5)*2}return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`}
+const parcels=[];for(let l=0;l<4;l++)for(let k=0;k<4;k++)parcels.push({lane:l,x:.02+k*.25+l*.05});
+const drops=[];{const r=mulberry32(99);for(let i=0;i<46;i++)drops.push({x:.25+r()*.2,ph:r(),sp:.6+r()*.5})}
+function drawShapes(P,dt){
+ const small=Wd<340||Ht<230,fs=small?10:11.5,W=Wd,H=Ht,f=Math.min(1,wind/60),c=city();
+ const yS=H*.84,k=H*.2,X=x=>x*W,Y=z=>yS-z*k;
+ const sk=ctx.createLinearGradient(0,0,0,yS);sk.addColorStop(0,P.sky0);sk.addColorStop(1,P.sky1);ctx.fillStyle=sk;ctx.fillRect(0,0,W,H);
+ // terrain
+ const N=90,pts=[];for(let i=0;i<=N;i++){const x=i/N;let h=terr(x);if(x>.3&&x<.56)h+=.06*Math.sin(x*70)*(x<.45?1:.7);pts.push([X(x),Y(h)])}
+ const tg=ctx.createLinearGradient(0,Y(3),0,yS);tg.addColorStop(0,P.rock);tg.addColorStop(1,P.rock2);
+ ctx.beginPath();ctx.moveTo(0,H);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=tg;ctx.fill();
+ ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);for(let i=N;i>=0;i--){ctx.lineTo(i/N*W,Y(2.35+(i%2?.12:-.05)+.1*Math.sin(i*1.7)))}ctx.closePath();ctx.clip();ctx.beginPath();ctx.moveTo(0,H);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=P.snow;ctx.fill();ctx.restore();
+ ctx.strokeStyle=P.grass;ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>{if(p[0]>=X(.6)){ctx.lineTo(p[0],p[1])}else ctx.moveTo(p[0],p[1])});ctx.stroke();
+ // ocean
+ const ow=X(.19);ctx.fillStyle=P.water;ctx.beginPath();ctx.moveTo(0,yS);for(let x=0;x<=ow;x+=4)ctx.lineTo(x,yS+Math.sin(x*.12+performance.now()/500)*1.6);ctx.lineTo(ow,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ ctx.font=`700 ${fs}px system-ui`;ctx.textAlign='left';ctx.textBaseline='middle';
+ if(!small){ctx.fillStyle='#fff';ctx.fillText('Pacific Ocean',6,yS+(H-yS)*.5)}
+ // clouds + rain
+ if(F.mtn){
+  const cf=.25+.75*f;ctx.fillStyle=P.cloud;ctx.globalAlpha=cf;[[.36,2.9,.1],[.42,3.25,.11],[.31,2.6,.08],[.47,3.15,.08]].forEach(([cx,cz,r])=>{ctx.beginPath();ctx.ellipse(X(cx),Y(cz),X(r),k*.3,0,0,7);ctx.fill()});ctx.globalAlpha=1;
+  const nd=Math.round(drops.length*f);ctx.strokeStyle=P.rain;ctx.lineWidth=1.6;
+  for(let i=0;i<nd;i++){const d=drops[i];d.ph=(d.ph+dt*d.sp*(.5+f*.6))%1;const x=d.x,top=Y(Math.max(terr(x)+.7,2.2)),bot=Y(terr(x)),y=top+(bot-top)*d.ph;ctx.beginPath();ctx.moveTo(X(x),y);ctx.lineTo(X(x)-1.2,y+6);ctx.stroke()}
+  // wind particles
+  const spd=wind/40*.1;parcels.forEach(p=>{p.x+=spd*dt;if(p.x>1.02)p.x-=1.04;const x=Math.max(0,p.x),z=terr(x)+.45+p.lane*.5;let T=lapseW(Math.min(z,3.4));if(x>.45)T+=7.5*f*Math.max(0,Math.min(1,(3.4-z)/2.3))*sm(.45,.58,x);
+   ctx.fillStyle=tcol(T);ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(X(x),Y(z),small?3.4:4.2,0,7);ctx.fill();ctx.stroke()});
+  // chinook arrows
+  if(f>.05){ctx.strokeStyle='#dc2626';ctx.fillStyle='#dc2626';ctx.lineWidth=2.4;ctx.globalAlpha=.35+.65*f;[[.53,.62],[.58,.68]].forEach(([a,b])=>{const x0=X(a),y0=Y(terr(a)+.5),x1=X(b),y1=Y(terr(b)+.35),an=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.beginPath();ctx.moveTo(x1+Math.cos(an)*5,y1+Math.sin(an)*5);ctx.lineTo(x1-Math.cos(an-.5)*6,y1-Math.sin(an-.5)*6);ctx.lineTo(x1-Math.cos(an+.5)*6,y1-Math.sin(an+.5)*6);ctx.fill()});ctx.globalAlpha=1}
+  // labels
+  const lab=(txt,x,y,al)=>{ctx.font=`700 ${fs}px system-ui`;const w=ctx.measureText(txt).width+10;const bx=al==='r'?x-w:al==='c'?x-w/2:x;pill(bx,y-8,w,16,P);ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(txt,bx+5,y)};
+  lab('Wind →',X(.02),H*.07,'l');
+  const gy=(yS+H)/2;lab(small?'Wet side':'West side: wet',X(.33),gy,'c');
+  lab(small?'Dry side':'East side: dry',X(.8),gy,'c');
+  if(f>.05)lab(small?'Chinook +'+(7.5*f).toFixed(0)+'°':'Chinook: warm wind, +'+(7.5*f).toFixed(0)+'°',X(.6),Y(2.3),'c');
+  else lab('Calm: no wind over the mountain',X(.5),Y(3.55),'c');
+ }
+ // height ruler
+ if(F.height){const rx=small?X(.07):X(.05),tx=rx+4;ctx.strokeStyle=P.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rx,Y(0));ctx.lineTo(rx,Y(3));ctx.stroke();
+  ctx.font=`700 ${fs-.5}px system-ui`;ctx.textAlign='left';
+  for(let z=0;z<=3;z++){ctx.beginPath();ctx.moveTo(rx-4,Y(z));ctx.lineTo(rx+4,Y(z));ctx.stroke();const t=15-6.5*z,txt=z+' km: '+fmt(t,1)+'°';const w=ctx.measureText(txt).width+8;pill(tx+2,Y(z)-8,w,15,P);ctx.fillStyle=P.ink;ctx.fillText(txt,tx+6,Y(z)-.5)}
+  const ez=c.elev/1000;ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(rx,Y(ez));ctx.lineTo(c.mx?X(c.mx):rx+30,Y(ez));ctx.stroke();ctx.setLineDash([]);
+  if(ez>.1){const txt=fmt(-6.5*ez,1)+'° for '+c.elev+' m';ctx.font=`800 ${fs}px system-ui`;const w=ctx.measureText(txt).width+8,bx=small?X(.12):X(.2);pill(bx,Y(ez)-18,w,15,P);ctx.fillStyle=P.dk?'#fbbf24':'#b45309';ctx.fillText(txt,bx+4,Y(ez)-10)}}
+ // city pins
+ CITIES.forEach((cc,i)=>{if(cc.mx===null)return;const x=X(cc.mx),y=Y(cc.elev/1000)-2,sel=i===ci;
+  ctx.fillStyle=sel?'#f59e0b':P.muted;ctx.strokeStyle=P.bg;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(sel?6:4),y-(sel?12:8));ctx.lineTo(x+(sel?6:4),y-(sel?12:8));ctx.closePath();ctx.fill();ctx.stroke();
+  if(sel||!small){ctx.font=`${sel?800:600} ${fs-(sel?0:1)}px system-ui`;ctx.textAlign='center';ctx.fillStyle=sel?P.ink:P.muted;const ty=cc.mx<.25?y-20:y-18;ctx.fillText(cc.id,Math.max(X(.045)+ctx.measureText(cc.id).width/2,Math.min(W-ctx.measureText(cc.id).width/2-3,x)),ty-(sel?0:0))}});
+ if(c.mx===null){const txt=c.id+' is far to the north-east, off this map';ctx.font=`800 ${fs}px system-ui`;const w=ctx.measureText(txt).width+10;pill(W-w-6,H-30,w,18,P);ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(txt,W-w-1,H-21)}
+ // info stack top-right
+ let iy=6;const iw=Math.min(small?150:190,W*.52),ix=W-iw-6;
+ if(F.lat){const h=small?32:36;pill(ix,iy,iw,h,P);ctx.font=`700 ${fs-1}px system-ui`;ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText('Distance from equator: '+c.lat.toFixed(0)+'° N',ix+5,iy+9);
+  const bx=ix+6,bw=iw-12,by=iy+h-10;const g=ctx.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#f59e0b');g.addColorStop(1,'#2563eb');ctx.fillStyle=g;rr(bx,by,bw,5,2.5);ctx.fill();
+  const mx=bx+bw*c.lat/90;ctx.fillStyle=P.ink;ctx.beginPath();ctx.arc(mx,by+2.5,5,0,7);ctx.fill();ctx.strokeStyle=P.bg;ctx.lineWidth=1.5;ctx.stroke();iy+=h+4}
+ if(F.ocean){const rows=[ci,3].filter((v,i,a)=>a.indexOf(v)===i);if(!rows.includes(2))rows.unshift(2);const uniq=[];[2,ci,3].forEach(v=>{if(uniq.indexOf(v)<0)uniq.push(v)});
+  const h=14+uniq.length*13;pill(ix,iy,iw,h,P);ctx.font=`700 ${fs-1}px system-ui`;ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText('Summer minus winter (°C)',ix+5,iy+8);
+  uniq.forEach((v,j)=>{const cc=CITIES[v],y=iy+14+j*13,lw=small?58:68,bw=Math.max(2,(iw-lw-30)*cc.swing/40);ctx.font=`${v===ci?800:600} ${fs-1}px system-ui`;ctx.fillStyle=P.ink;ctx.textAlign='left';ctx.fillText(cc.id,ix+5,y+5);ctx.fillStyle=v===2?'#0284c7':'#dc2626';ctx.globalAlpha=v===ci?1:.6;ctx.fillRect(ix+lw,y,bw,9);ctx.globalAlpha=1;ctx.fillStyle=P.ink;ctx.fillText(cc.swing.toFixed(0),ix+lw+bw+4,y+5)})}
+}
+// ===== tab 2: climate zone comparison =====
+function drawZone(P){
+ const small=Wd<340||Ht<230,fs=small?10:11.5,mini=Wd<340,c=city();
+ let x=8,y=12;ctx.font=`700 ${fs}px system-ui`;ctx.textBaseline='middle';ctx.textAlign='left';
+ CITIES.forEach((cc,i)=>{const w=ctx.measureText(cc.id).width+20;if(x+w>Wd-6){x=8;y+=fs+6}ctx.strokeStyle=cc.col;ctx.lineWidth=i===ci?4:2;ctx.globalAlpha=i===ci?1:.8;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+12,y);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=P.ink;ctx.font=`${i===ci?800:600} ${fs}px system-ui`;ctx.fillText(cc.id,x+16,y);x+=w+6});
+ const legB=y+fs/2+6,L=mini?30:36,R=8,pw=Wd-L-R,botLab=14,avail=Ht-legB-botLab-6,pH=Math.max(30,avail*.3),gap=small?6:10,tH=avail-pH-gap,T0=legB+2;
+ const lo=-30,hi=20,yT=v=>T0+(hi-v)/(hi-lo)*(tH-4),xM=m=>L+m/12*pw;
+ ctx.textAlign='right';ctx.font=`600 ${fs-1}px system-ui`;
+ for(let v=lo;v<=hi;v+=10){const yy=yT(v);ctx.strokeStyle=v===0?P.zero:P.grid;ctx.lineWidth=v===0?1.4:1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(L+pw,yy);ctx.stroke();ctx.fillStyle=P.muted;ctx.fillText(fmt(v,0)+'°',L-4,yy)}
+ const order=CITIES.map((_,i)=>i).sort((a,b)=>(a===ci)-(b===ci));
+ order.forEach(i=>{const cc=CITIES[i],sel=i===ci;ctx.strokeStyle=cc.col;ctx.lineWidth=sel?4:2;ctx.globalAlpha=sel?1:.55;ctx.lineJoin='round';ctx.beginPath();for(let k=0;k<=120;k++){const p=.5+11*k/120;k?ctx.lineTo(xM(p),yT(cr(cc.T,p))):ctx.moveTo(xM(p),yT(cr(cc.T,p)))}ctx.stroke();ctx.globalAlpha=1});
+ ctx.font=`600 ${fs-1}px system-ui`;ctx.fillStyle=P.muted;ctx.textAlign='center';const wide=pw/12>26;for(let m=0;m<12;m++)ctx.fillText(wide?MON[m]:MON[m][0],xM(m+.5),Ht-9);
+ // yearly precipitation bars
+ const pT=T0+tH+gap,pB=Ht-botLab-2,rowH=(pB-pT)/NC,mx=1500;
+ ctx.textAlign='left';ctx.font=`600 ${fs-1.5}px system-ui`;
+ CITIES.forEach((cc,i)=>{const yy=pT+i*rowH,w=(pw-6)*cc.ptot/mx,sel=i===ci;ctx.fillStyle=P.rain;ctx.globalAlpha=sel?.95:.45;ctx.fillRect(L,yy+rowH*.15,w,rowH*.7);ctx.globalAlpha=1;
+  if(rowH>=8){ctx.fillStyle=sel?P.ink:P.muted;ctx.font=`${sel?800:600} ${Math.min(fs-1.5,rowH*.9)}px system-ui`;ctx.fillText(cc.ptot+' mm'+(rowH>10?' '+cc.id:''),L+w+4,yy+rowH/2)}});
+ ctx.textAlign='right';ctx.font=`600 ${fs-1}px system-ui`;ctx.fillStyle=P.rain;ctx.fillText('Rain + snow in a year',L-2+pw,pT-4);
+}
+// ---------- main draw ----------
+function draw(dt){const P=pal();ctx.fillStyle=P.bg;ctx.fillRect(0,0,Wd,Ht);ctx.textBaseline='middle';if(tab===0)drawWeather(P);else if(tab===1)drawShapes(P,dt);else drawZone(P)}
+// ---------- UI ----------
+const cache={};function setT(id,t){if(cache[id]!==t){cache[id]=t;$(id).textContent=t}}
+const TITLES=['Panel 1: Weather or climate?','Panel 2: What shapes climate?','Panel 3: Climate zone'];
+function avgOf(c,n,m){let s=0;for(let y=0;y<n;y++)s+=c.Y[y][m];return s/n}
+const FHELP={lat:'Latitude: far from the equator the Sun is low, so sunlight spreads out and the air is colder.',height:'Height: the air gets about 6.5°C colder for every 1 km you go up.',ocean:'Ocean: water warms and cools slowly, so places near it have a smaller swing between winter and summer.',mtn:'Mountains: air rises on the wet west side and rains out. It sinks on the east side as dry, warm Chinook wind.'};
+function ui(){
+ const c=city();
+ let a,b,good=false;
+ if(tab===0){
+  if(daily){a='Each day is different. The zigzag line is weather.';b=`Today's high can be very far from the typical high. The dashed line is the climate: the pattern we expect.`}
+  else{const jr=c.Y.slice(0,years).map(r=>r[0]),j0=Math.min(...jr),j1=Math.max(...jr);
+   if(years===1){a='One year is only weather. It bounces around.';b='The red line is just this one year. Slide to add more years.'}
+   else if(years<10){a=years+' years of weather. The average is still wobbly.';b=`In January, single years ranged from ${fmt(j0,0)}° to ${fmt(j1,0)}°.`}
+   else if(years<30){a=years+' years: the average line is getting steadier.';b=`The dots spread wide, yet the average barely moves. January years ranged ${fmt(j0,0)}° to ${fmt(j1,0)}°.`}
+   else{a='30 years averaged together is climate.';b='The red line now sits close to the typical values (dashed). That is why scientists use 30 years or more.';good=true}}
+ }else if(tab===1){a=msgOverride||c.why;b=msgOverride?'':'Dots on a button mean this place is shaped by that factor. Try turning each one on or off.';
+  if(msgOverride){b=c.key.length?`For ${c.id}, the main ${c.key.length>1?'ideas are':'idea is'}: ${c.key.map(k=>FNAMES[k].toLowerCase()).join(' and ')}.`:''}}
+ else{a=c.id+': '+c.zone.toLowerCase();b=`Winters average ${fmt(Math.min(...c.T),1)}° at the coldest and summers ${fmt(Math.max(...c.T),1)}° at the warmest.`}
+ $('st').className='status'+(good?' good':'');setT('st',a);setT('sub',b);setT('where',TITLES[tab]);
+ // panel 1 reads
+ setT('rN',String(years));setT('rJ',fmt(avgOf(c,years,0),1)+'°');setT('rL',fmt(avgOf(c,years,6),1)+'°');setT('yrsT',String(years));
+ if(+$('yrs').value!==years)$('yrs').value=years;
+ // zone card
+ setT('zn',c.zone);setT('zd',c.zd);setT('fC',fmt(Math.min(...c.T),1)+'°');setT('fW',fmt(Math.max(...c.T),1)+'°');setT('fP',c.ptot+' mm');
+ setT('windT',wind+' km/h')}
+function syncButtons(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tab===tab)));
+ document.querySelectorAll('.cities button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ci)));
+ document.querySelectorAll('.toggles button').forEach(b=>{const k=b.dataset.f;b.setAttribute('aria-pressed',String(F[k]));const kk=city().key.includes(k);b.classList.toggle('key',kk);b.setAttribute('aria-label',FNAMES[k]+(kk?' (matters here)':''))});
+ $('p1').hidden=tab!==0;$('p2').hidden=tab!==1;$('p3').hidden=tab!==2;
+ $('daily').setAttribute('aria-pressed',String(daily));$('yrs').disabled=daily;$('play').disabled=daily;$('play').textContent=playing?'Pause':'Add years';
+ $('wind').disabled=!F.mtn}
+function newCity(i){ci=i;msgOverride=null;setFactorsFor(city());dayData=makeDaily(city(),dseed);const now=performance.now();for(let y=0;y<30;y++)born[y]=now+y*12;hoverDay=null;syncButtons()}
+// build city buttons
+CITIES.forEach((cc,i)=>{const b=document.createElement('button');b.type='button';b.textContent=cc.id;b.setAttribute('aria-pressed',String(i===ci));b.onclick=()=>newCity(i);$('cities').appendChild(b)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;playing=false;hoverDay=null;syncButtons()});
+$('yrs').oninput=e=>{playing=false;const n=+e.target.value;if(n>years){const now=performance.now();for(let y=years;y<n;y++)born[y]=now+(y-years)*30}years=n;syncButtons()};
+$('play').onclick=()=>{if(playing){playing=false}else{if(years>=30){years=1}playing=true;playT=0}syncButtons()};
+$('daily').onclick=()=>{daily=!daily;playing=false;if(daily){dseed++;dayData=makeDaily(city(),dseed)}syncButtons()};
+document.querySelectorAll('.toggles button').forEach(b=>b.onclick=()=>{const k=b.dataset.f;F[k]=!F[k];msgOverride=FHELP[k]+(city().key.includes(k)?' This matters in '+city().id+'.':' This is not the main reason for '+city().id+'.');syncButtons()});
+$('wind').oninput=e=>{wind=+e.target.value;if(!F.mtn)return;const f=Math.min(1,wind/60);msgOverride=wind===0?'No wind, so no air is pushed over the mountain. No rain on one side and no Chinook on the other.':`More wind pushes more air over the mountain. The west side gets more rain and the east side warms about ${(7.5*f).toFixed(0)}°C.`};
+function dayAt(ev){const r=cv.getBoundingClientRect(),L=Wd<340?30:36,pw=Wd-L-8,x=ev.clientX-r.left;return Math.max(0,Math.min(364,Math.floor((x-L)/pw*365)))}
+cv.addEventListener('pointermove',ev=>{if(tab===0&&daily)hoverDay=dayAt(ev)});cv.addEventListener('pointerdown',ev=>{if(tab===0&&daily)hoverDay=dayAt(ev)});cv.addEventListener('pointerleave',()=>{hoverDay=null});
+// ---------- loop ----------
+function loop(t){const dt=Math.min(.05,(t-lastNow)/1000);lastNow=t;
+ if(!document.hidden){
+  if(playing){playT+=dt;if(playT>=.28){playT=0;if(years<30){const now=performance.now();born[years]=now;years++}else{playing=false;syncButtons()}}}
+  const c=city();for(let m=0;m<12;m++){const tg=avgOf(c,years,m);if(!avgInit)avgCur[m]=tg;else avgCur[m]+=(tg-avgCur[m])*Math.min(1,dt*9)}avgInit=true;
+  draw(dt);ui()}
+ requestAnimationFrame(loop)}
+window.climateLab={get:()=>({tab,city:city().id,years,daily,F:{...F},wind,avg:avgCur.slice()}),set:o=>{if('tab' in o)tab=o.tab;if('city' in o)newCity(o.city);if('years' in o)years=o.years;if('daily' in o)daily=o.daily;if('wind' in o)wind=o.wind;syncButtons()},data:CITIES,cr};
+setFactorsFor(city());dayData=makeDaily(city(),dseed);syncButtons();size();ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
