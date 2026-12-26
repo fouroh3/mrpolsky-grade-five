@@ -2543,3 +2543,14 @@ nav.hp-who a:nth-child(n){margin:0}
 .breadcrumb{flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.4}
 .breadcrumb a,.breadcrumb span{white-space:normal}
 .breadcrumb>span{opacity:.7}
+
+/* Regions "Start here": no empty gap beside the map card. From 900px up the outline runs across in three columns,
+   then the map and quick facts sit side by side in one card underneath, so nothing is left hanging. */
+@media(min-width:900px){
+  .big-picture:has(>.bp-top){grid-template-columns:minmax(0,1fr)}
+  .big-picture:has(>.bp-top)>.bp-main .bp-rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5)}
+  .big-picture:has(>.bp-top)>.bp-main .bp-question{margin-bottom:1.4rem}
+  .big-picture:has(>.bp-top)>.bp-aside:has(.snapshot-map){display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:var(--sp-5);align-items:center;margin-top:1.4rem}
+  .big-picture:has(>.bp-top) .bp-aside:has(.snapshot-map) .snapshot-map{margin:0;max-width:none}
+  .big-picture:has(>.bp-top) .bp-aside:has(.snapshot-map) .glance-facts{margin:0}
+}
