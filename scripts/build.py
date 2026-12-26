@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras
 import backbone
 import research
+import assessment
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -537,6 +538,7 @@ def build_region_lesson(unit, i, l):
                        f'<p>{e(l["explore_prompt"])} Tap any region to visit it.</p>{region_map(frm, l["region"])}</section>'),
         ('examples', 'examples', region_look_closer(l)),
         ('practice', 'practice', quiz_section(l['check'], 'practice', 'Quick check', 'Did it click?', 'Choose an answer. You will see why it is right or what to rethink.')),
+        ('fresh', 'fresh', assessment.retrieval_section(e, sys.modules[__name__], frm, unit, l)),
         ('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
                                        f'<div class="context-callout"><strong>Did you know?</strong><p>{e(l["connections"]["real_world"])}</p></div>'
                                        f'<div class="context-callout think-callout"><strong>Think about it</strong><p>{e(l["connections"]["think"])}</p></div></section>'),
@@ -555,7 +557,7 @@ def build_region_lesson(unit, i, l):
             f'{companion(frm, secs, [("All regions", unit["path"]), ("Regions map", unit["path"] + "#explore"), ("Mixed review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     page(frm, l.get('seo_title', l['title']), f'{l["intro"]} Grade 5 Social Studies lesson with a map, video and quiz.', body, active=unit['subject'],
-         crumbs=[(c[0], c[1]) for c in crumbs], kind='LearningResource', teaches=l['teaches'])
+         crumbs=[(c[0], c[1]) for c in crumbs], kind='LearningResource', teaches=l['teaches'], scripts=assessment.SCRIPTS, styles=assessment.STYLES)
 
 def region_compare(unit, L):
     """Hub section: the six regions side by side, from Environment Canada 1991-2020 normals (one city each) plus each lesson's lead story."""
@@ -587,7 +589,7 @@ def build_regions_hub(unit):
     frm = unit['path']
     L = lambda p: link(frm, p)
     crumbs = [(subj['title'], subj['path']), (unit['title'], unit['path'])]
-    secs = [('regions', 'Lessons'), ('compare', 'Compare'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'For grown-ups')]
+    secs = [('regions', 'Lessons'), ('compare', 'Compare'), ('goals', 'Learning goals')] + ([('words', 'Word wall')] if extras.word_wall(unit, L) else []) + [('video', 'Video'), ('review', 'Mixed review'), ('checkpoint', 'Checkpoint'), ('challenge', 'Challenge'), ('activities', 'Activities & extra help'), ('helping', 'For grown-ups')]
     goals = ''.join(f'<li>{e(g)}</li>' for g in unit['goals'])
     ch = unit['challenge']
     body = (f'<div class="unit-system unit-hub" style="--unit-accent:{unit.get('accent', '#2563c5')}"><div class="reference-unit">{unit_rail(frm, subj, unit["id"])}<div class="reference-unit-main">'
@@ -596,6 +598,7 @@ def build_regions_hub(unit):
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"], kicker="Video")}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
+            + assessment.hub_card(sys.modules[__name__], frm, unit)
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
             f'{ad(frm, "reading-break")}{research.bar(sys.modules[__name__], frm, unit["id"])}{activities_section(frm, unit["activities"])}'
@@ -603,7 +606,8 @@ def build_regions_hub(unit):
             f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>'
             f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
+    page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage',
+         scripts=assessment.SCRIPTS, styles=assessment.STYLES)
 
 UNIT_HOOKS = {
  'place-value': 'Big numbers and tiny decimals', 'whole-number-operations': 'Add, multiply and divide with confidence',
@@ -1072,6 +1076,7 @@ def main():
         build_region_lesson(reg, i, l)
     import unit_pages
     unit_pages.build(sys.modules[__name__])
+    assessment.build(sys.modules[__name__])
     research.build(sys.modules[__name__])
     build_404()
     build_offline_and_sw()
