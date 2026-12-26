@@ -1,0 +1,86 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pattern lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.fig{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:6px 0}.fig figure{margin:0;text-align:center}.fig figcaption{font-weight:800;font-size:13px;color:var(--muted)}
+table.tb{border-collapse:collapse;margin:6px auto;font-weight:800}table.tb td,table.tb th{border:2px solid var(--line);padding:4px 14px;text-align:center;min-width:44px}table.tb th{background:var(--soft)}
+.gr{width:100%;max-width:420px;display:block;margin:0 auto}.gr text{font:700 11px "DM Sans",sans-serif;fill:var(--muted)}</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Pattern lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Next figure</button><button class="btn" id="m2" aria-pressed="false">Find the rule</button><button class="btn" id="m3" aria-pressed="false">Graph it</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,P;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+var SD=[[3,2],[4,3],[5,4],[4,2],[5,2],[6,3],[7,2],[5,3],[6,4],[7,5],[3,3],[9,4]];
+function mk(){var p=pick(SD);P={s:p[0],d:p[1],c:p[0]-p[1]};P.t=function(n){return P.s+P.d*(n-1)};P.rule=(P.c?P.d+' × n + '+P.c:P.d+' × n')}
+function fig(n){var d=P.d,c=P.c,u=13,g=2,w=(c?u+g+6:0)+n*(u+g)+4,h=Math.max(d,c)*(u+g)+4,o='';
+ for(var i=0;i<c;i++)o+='<rect x="2" y="'+(h-2-(i+1)*(u+g)+g)+'" width="'+u+'" height="'+u+'" rx="3" fill="#f59e0b"/>';
+ for(var k=0;k<n;k++)for(var j=0;j<d;j++)o+='<rect x="'+(2+(c?u+g+6:0)+k*(u+g))+'" y="'+(h-2-(j+1)*(u+g)+g)+'" width="'+u+'" height="'+u+'" rx="3" fill="#0d9488"/>';
+ return '<figure><svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Figure '+n+' has '+P.t(n)+' squares">'+o+'</svg><figcaption>Figure '+n+'</figcaption></figure>'}
+function tbl(n,hide){var a='<tr><th>Figure n</th>',b='<tr><th>Squares</th>';for(var i=1;i<=n;i++){a+='<td>'+i+'</td>';b+='<td>'+(i===hide?'?':P.t(i))+'</td>'}return '<table class="tb">'+a+'</tr>'+b+'</tr></table>'}
+function ask(q,ans,why){$('pane').insertAdjacentHTML('beforeend','<p class="q">'+q+'</p><div class="row"><input class="in" id="a" inputmode="numeric" aria-label="Your answer"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New pattern</button></div><p class="fb2" id="f" role="status"></p>');
+ $('nx').onclick=function(){set(mode)};function go(){var v=$('a').value.trim();if(v==='')return;$('f').innerHTML=(+v===ans)?'<b>Yes!</b> '+why:'Not quite. '+P.hint}
+ $('ck').onclick=go;$('a').onkeydown=function(e){if(e.key==='Enter')go()}}
+function nxt(){mk();var n=pick([6,7,8,9,10]);P.hint='Each figure adds '+P.d+' squares. Figure 1 has '+P.s+'. Figure '+n+' adds '+P.d+' squares '+(n-1)+' times.';
+ $('pane').innerHTML='<p style="margin:0">This is an <b>arithmetic sequence</b>: each figure grows by the same amount.</p><div class="fig">'+fig(1)+fig(2)+fig(3)+'</div>'+tbl(3);
+ ask('How many squares will Figure '+n+' have?',P.t(n),P.s+' + '+P.d+' × '+(n-1)+' = '+P.t(n)+'. The rule is '+P.rule+'.')}
+function rule(){mk();var T=[P.rule],d=P.d,c=P.c;[ (d+1)+' × n + '+c, d+' × n + '+(c+1), (c||2)+' × n + '+d, 'n + '+d, d+' + n', d+' × n − 1' ].forEach(function(x){if(x!==P.rule&&T.indexOf(x)<0)T.push(x)});
+ T=[T[0]].concat(T.slice(1,4)).sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<p style="margin:0">A <b>rule</b> tells you any term from its position n.</p><div class="fig">'+fig(1)+fig(2)+fig(3)+'</div>'+tbl(4)+'<p class="q">Which rule gives the number of squares in Figure n?</p><div class="opt" id="o">'+T.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New pattern</button></div>';
+ $('nx').onclick=rule;$('pane').querySelectorAll('#o button').forEach(function(b){b.onclick=function(){if(b.textContent===P.rule){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> n = 1 gives '+P.rule.replace(/n/g,'1').replace('× 1','× 1')+' = '+P.s+'. It works for every figure.'}else{b.classList.add('miss');var t=b.textContent,v=(function(){try{return Function('n','return '+t.replace(/×/g,'*').replace(/−/g,'-'))(2)}catch(e){return '?'}})();$('f').innerHTML='Not quite. Test n = 2 in that rule: it gives '+v+', but Figure 2 has '+P.t(2)+'.'}}})}
+function gph(){mk();var miss=rnd(4,6),mx=P.t(6)+P.d,W=420,H=236,L=36,B=38,sx=(W-L-10)/7,sy=(H-B-12)/mx,pts='',ln='',gl='';
+ for(var y=0;y<=mx;y+=Math.max(1,Math.ceil(mx/6))){gl+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+(H-B-y*sy)+'" y2="'+(H-B-y*sy)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(H-B-y*sy+4)+'" text-anchor="end">'+y+'</text>'}
+ for(var n=0;n<=7;n++)gl+='<line y1="8" y2="'+(H-B)+'" x1="'+(L+n*sx)+'" x2="'+(L+n*sx)+'" stroke="var(--line)"/>'+(n?'<text x="'+(L+n*sx)+'" y="'+(H-B+16)+'" text-anchor="middle">'+n+'</text>':'');
+ for(var k=1;k<=6;k++){var x=L+k*sx,y=H-B-P.t(k)*sy;if(k!==miss)pts+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>';else pts+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="4 3"/><text x="'+x+'" y="'+(y-12)+'" text-anchor="middle" style="fill:#be123c;font-size:15px">?</text>'}
+ P.hint='The points rise by the same amount each step. Count how much each step goes up, then use the points beside the missing one.';
+ $('pane').innerHTML='<p style="margin:0">Arithmetic sequences make points on a <b>straight line</b>. One point is hiding.</p><svg class="gr" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Graph of figure number against number of squares, with one missing point at figure '+miss+'">'+gl+'<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-8)+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="2"/><line x1="'+L+'" y1="8" x2="'+L+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="2"/>'+pts+'<text x="'+(W/2)+'" y="'+(H-2)+'" text-anchor="middle">Figure n</text></svg>';
+ ask('What is the missing term at n = '+miss+'?',P.t(miss),'Terms go up by '+P.d+' each time, so Figure '+miss+' has '+P.t(miss)+'. The rule is '+P.rule+'.')}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)nxt();else if(m===2)rule();else gph()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});nxt();
+})();
+</script></body></html>

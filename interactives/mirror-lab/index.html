@@ -1,0 +1,110 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mirror lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.stage{width:100%;max-width:240px;display:block;margin:2px auto}.stage text{font:700 11px "DM Sans",sans-serif;fill:var(--muted)}
+.cell{cursor:pointer}.cell:focus-visible rect{stroke:#0f172a;stroke-width:3}
+@media(min-width:760px){#pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;align-content:start}#pane>.stage{grid-column:1;grid-row:1/span 7;max-width:330px;margin:0 auto}#pane>:not(.stage){grid-column:2}#pane .q{font-size:20px}}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Mirror lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Fold it</button><button class="btn" id="m2" aria-pressed="false">Mirror it</button><button class="btn" id="m3" aria-pressed="false">Turn it</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,P;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuf(a){return a.sort(function(){return Math.random()-.5})}
+function reg(n,r){var p=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;p.push([Math.round(r*Math.cos(a)*10)/10,Math.round(r*Math.sin(a)*10)/10])}return p}
+function ang(n){var a=[];for(var k=0;k<n;k++)a.push(-90+k*180/n);return a}
+var SH=[
+ {n:'square',p:[[-55,-55],[55,-55],[55,55],[-55,55]],a:[0,90,45,135],o:4,c:'#2563eb'},
+ {n:'rectangle',p:[[-70,-42],[70,-42],[70,42],[-70,42]],a:[0,90],o:2,c:'#0d9488'},
+ {n:'equilateral triangle',p:reg(3,72),a:ang(3),o:3,c:'#db2777'},
+ {n:'isosceles triangle',p:[[0,-70],[50,55],[-50,55]],a:[90],o:1,c:'#ea580c'},
+ {n:'scalene triangle',p:[[-65,50],[70,50],[-20,-62]],a:[],o:1,c:'#7c3aed'},
+ {n:'regular pentagon',p:reg(5,72),a:ang(5),o:5,c:'#16a34a'},
+ {n:'regular hexagon',p:reg(6,72),a:ang(6),o:6,c:'#0891b2'},
+ {n:'rhombus',p:[[0,-70],[48,0],[0,70],[-48,0]],a:[90,0],o:2,c:'#c026d3'},
+ {n:'kite',p:[[0,-70],[44,-14],[0,70],[-44,-14]],a:[90],o:1,c:'#f59e0b'},
+ {n:'parallelogram',p:[[-42,-40],[80,-40],[42,40],[-80,40]],a:[],o:2,c:'#e11d48'},
+ {n:'pinwheel',blades:3,a:[],o:3,c:'#2563eb'},
+ {n:'pinwheel',blades:4,a:[],o:4,c:'#16a34a'}];
+function shapeSvg(s,rot,lines){var o='<g transform="translate(120 105) rotate('+(rot||0)+')">';
+ if(s.blades){for(var k=0;k<s.blades;k++)o+='<path d="M0 0 L0 -72 L46 -46z" fill="'+s.c+'" fill-opacity="'+(k?0.85:1)+'" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" transform="rotate('+(k*360/s.blades)+')"/>';o+='<circle cx="0" cy="-60" r="6" fill="#facc15" stroke="#1f2937" stroke-width="2"/>'}
+ else{o+='<polygon points="'+s.p.map(function(q){return q.join(',')}).join(' ')+'" fill="'+s.c+'" fill-opacity=".85" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/><circle cx="'+s.p[0][0]*0.8+'" cy="'+s.p[0][1]*0.8+'" r="6" fill="#facc15" stroke="#1f2937" stroke-width="2"/>'}
+ o+='</g>';
+ if(lines)s.a.forEach(function(a){var r=a*Math.PI/180,dx=Math.cos(r)*92,dy=Math.sin(r)*92;o+='<line x1="'+(120-dx)+'" y1="'+(105-dy)+'" x2="'+(120+dx)+'" y2="'+(105+dy)+'" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>'});
+ return '<svg class="stage" id="sv" viewBox="0 0 240 210" role="img" aria-label="A '+s.n+(s.blades?' with '+s.blades+' blades':'')+'">'+o+'</svg>'}
+function numChoices(r){var s=[r];[0,1,2,3,4,5,6,8].forEach(function(x){if(s.length<4&&x!==r&&Math.abs(x-r)<=3&&Math.random()<.8)s.push(x)});while(s.length<4){var x=rnd(0,6);if(s.indexOf(x)<0)s.push(x)}return shuf(s)}
+function lines(){var s=pick(SH);P=s;var r=s.a.length;
+ $('pane').innerHTML=shapeSvg(s,0,false)+'<p class="q" style="margin:0">How many <b>lines of symmetry</b> does this '+s.n+(s.blades?' ('+s.blades+' blades)':'')+' have?</p><div class="opt" id="o">'+numChoices(r).map(function(x){return '<button>'+x+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New shape</button></div>';
+ $('nx').onclick=lines;document.querySelectorAll('#o button').forEach(function(b){b.onclick=function(){var v=+b.textContent;document.getElementById('sv').outerHTML=shapeSvg(s,0,true);
+  if(v===r){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> '+(r?'The dashed lines are the '+r+' line'+(r>1?'s':'')+' of symmetry. Fold on any one and the halves match.':'None! You cannot fold it so the halves match'+(s.blades?'. A pinwheel turns into itself, but a fold would not match.':'.'))}
+  else{b.classList.add('miss');$('f').innerHTML='Not quite. Picture folding the shape along a line. The two halves must match exactly. The dashed lines show the answer.'}}})}
+var N=6,C=34;
+function cellsSvg(L,R,bad){var o='<svg class="stage" id="sv" viewBox="0 0 '+(N*C+8)+' '+(N*C+8)+'" role="group" aria-label="Mirror grid: copy the left pattern on the right side">';
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){var left=c<N/2,on=left?L[r][c]:R[r][c-N/2],k=bad&&!left&&bad[r+','+(c-N/2)];
+  o+='<g class="'+(left?'':'cell')+'" '+(left?'':'data-r="'+r+'" data-c="'+(c-N/2)+'" tabindex="0" role="button" aria-label="Right side row '+(r+1)+' column '+(c-N/2+4)+', '+(on?'filled':'empty')+'"')+'><rect x="'+(4+c*C)+'" y="'+(4+r*C)+'" width="'+C+'" height="'+C+'" fill="'+(on?(left?'#7c3aed':'#ec4899'):'#fff')+'" fill-opacity="'+(on?1:.85)+'" stroke="'+(k?'#dc2626':'#94a3b8')+'" stroke-width="'+(k?3.5:1)+'"/></g>'}
+ o+='<line x1="'+(4+N/2*C)+'" y1="0" x2="'+(4+N/2*C)+'" y2="'+(N*C+8)+'" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/></svg>';return o}
+function mirror(){var L=[],R=[];for(var r=0;r<N;r++){L.push([]);R.push([false,false,false]);for(var c=0;c<N/2;c++)L[r].push(Math.random()<.4)}
+ var n=0;L.forEach(function(r){r.forEach(function(x){if(x)n++})});if(n<5)return mirror();
+ P={L:L,R:R};draw()}
+function draw(bad){$('pane').innerHTML=cellsSvg(P.L,P.R,bad)+'<p class="q" style="margin:0">Complete the mirror image. The red line is the line of symmetry.</p><p class="note">Tap squares on the right to fill them so each matches its partner on the left.</p><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New pattern</button></div>';
+ $('nx').onclick=mirror;document.querySelectorAll('.cell').forEach(function(g){var f=function(){var r=+g.dataset.r,c=+g.dataset.c;P.R[r][c]=!P.R[r][c];var p=document.querySelector('#f');draw();};g.onclick=f;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('ck').onclick=function(){var bad={},n=0;for(var r=0;r<N;r++)for(var c=0;c<N/2;c++){if(P.R[r][2-c]!==P.L[r][c]){bad[r+','+(2-c)]=1;n++}}
+  if(!n){$('f').innerHTML='<b>Yes!</b> Every square is the same distance from the red line as its partner. That is a reflection.'}else{draw(bad);$('f').innerHTML='Not quite. '+n+' square'+(n>1?'s':'')+' do not match. A square 1 step from the line on the left goes 1 step from the line on the right.'}}}
+function turn(){var s=pick(SH);P=s;
+ $('pane').innerHTML=shapeSvg(s,0,false)+'<p class="q" style="margin:0">Spin it a full turn. How many times does the '+s.n+(s.blades?' ('+s.blades+' blades)':'')+' look exactly the same? This is its <b>order of rotation</b>.</p><div class="opt" id="o">'+numChoices(s.o).filter(function(x){return x>0}).concat([]).slice(0,4).map(function(x){return '<button>'+x+'</button>'}).join('')+'</div><div class="row"><button class="btn" id="sp">Spin it</button><button class="btn pri" id="nx">New shape</button></div><p class="fb2" id="f" role="status"></p>';
+ $('nx').onclick=turn;var tm;$('sp').onclick=function(){clearInterval(tm);var k=0,st=360/s.o;tm=setInterval(function(){k++;var sv=document.getElementById('sv');sv.outerHTML=shapeSvg(s,k*st,false);$('f').innerHTML='Position '+k+' of '+s.o+': it fits the outline again.';if(k>=s.o)clearInterval(tm)},700)};
+ document.querySelectorAll('#o button').forEach(function(b){b.onclick=function(){var v=+b.textContent;if(v===s.o){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> The '+s.n+' fits '+s.o+' time'+(s.o>1?'s':'')+' in one turn, every '+(360/s.o)+' degrees.'+(s.o===1?' Order 1 means it only matches after a full turn, so it has no rotational symmetry.':'')}else{b.classList.add('miss');$('f').innerHTML='Not quite. Press Spin it and count how many turns it takes to line up. The yellow dot helps you track it.'}}})}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)lines();else if(m===2)mirror();else turn()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});lines();
+})();
+</script></body></html>

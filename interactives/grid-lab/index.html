@@ -1,0 +1,93 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Grid lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.map{width:100%;max-width:236px;display:block;margin:2px auto}.map text{font:700 11px "DM Sans",sans-serif;fill:#5b4326}.map .hot{cursor:pointer}.map .hot:focus-visible{outline:none}.map .hot:hover circle.h,.map .hot:focus circle.h{fill:rgba(180,83,9,.35)}
+.map .ax{font-size:12px}
+@media(min-width:760px){#pane{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;align-content:start}#pane>.map{grid-column:1;grid-row:1/span 6;max-width:430px;margin:0}#pane>:not(.map){grid-column:2}#pane .q{font-size:20px}}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Grid lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Find treasure</button><button class="btn" id="m2" aria-pressed="false">Name the point</button><button class="btn" id="m3" aria-pressed="false">Build a shape</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,P,X0=30,Y0=270,ST=24;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuf(a){return a.sort(function(){return Math.random()-.5})}
+function px(x){return X0+x*ST}function py(y){return Y0-y*ST}
+function base(extra,hot){var o='<svg class="map" viewBox="0 0 300 300" role="img" aria-label="Coordinate grid, first quadrant, 0 to 10 on both axes">';
+ for(var i=0;i<=10;i++){o+='<line x1="'+px(i)+'" y1="'+py(0)+'" x2="'+px(i)+'" y2="'+py(10)+'" stroke="#c9a56b" stroke-width="'+(i?1:2.5)+'"'+(i?' stroke-dasharray="3 3"':'')+'/><line x1="'+px(0)+'" y1="'+py(i)+'" x2="'+px(10)+'" y2="'+py(i)+'" stroke="#c9a56b" stroke-width="'+(i?1:2.5)+'"'+(i?' stroke-dasharray="3 3"':'')+'/>';
+  o+='<text x="'+px(i)+'" y="'+(Y0+15)+'" text-anchor="middle">'+i+'</text>'+(i?'<text x="'+(X0-8)+'" y="'+(py(i)+4)+'" text-anchor="end">'+i+'</text>':'')}
+ o+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(10)+'" y2="'+py(0)+'" stroke="#7c4a1d" stroke-width="3"/><line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(0)+'" y2="'+py(10)+'" stroke="#7c4a1d" stroke-width="3"/><text class="ax" x="'+px(10)+'" y="'+(Y0+28)+'" text-anchor="end">x (across)</text><text class="ax" x="'+(X0-22)+'" y="12" text-anchor="start">y (up)</text>'+(extra||'');
+ if(hot)for(var x=0;x<=10;x++)for(var y=0;y<=10;y++)o+='<g class="hot" data-x="'+x+'" data-y="'+y+'" tabindex="0" role="button" aria-label="Point '+x+', '+y+'"><circle class="h" cx="'+px(x)+'" cy="'+py(y)+'" r="10" fill="transparent"/><circle cx="'+px(x)+'" cy="'+py(y)+'" r="2.5" fill="#7c4a1d"/></g>';
+ return o+'</svg>'}
+function dot(x,y,c,r){return '<circle cx="'+px(x)+'" cy="'+py(y)+'" r="'+(r||7)+'" fill="'+c+'" stroke="#3b1d06" stroke-width="2"/>'}
+function xmark(x,y,c){var a=px(x),b=py(y);return '<path d="M'+(a-8)+' '+(b-8)+'L'+(a+8)+' '+(b+8)+'M'+(a+8)+' '+(b-8)+'L'+(a-8)+' '+(b+8)+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>'}
+var tip='Start at 0. Go <b>across</b> first (x), then <b>up</b> (y). Run before you jump!';
+function bindHot(fn){document.querySelectorAll('.hot').forEach(function(g){var f=function(){fn(+g.dataset.x,+g.dataset.y)};g.onclick=f;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function find(){var x=rnd(1,10),y=rnd(1,10);while(x===y)y=rnd(1,10);P={x:x,y:y,done:false};
+ $('pane').innerHTML='<p class="q" style="margin:0">Tap the treasure at ('+x+', '+y+'). <span class="note">(across, then up)</span></p>'+base('',true)+'<p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New treasure</button></div>';
+ $('nx').onclick=find;bindHot(function(a,b){if(P.done)return;var s=document.querySelector('.map');
+  if(a===P.x&&b===P.y){P.done=true;s.insertAdjacentHTML('beforeend',xmark(a,b,'#dc2626'));$('f').innerHTML='<b>Yes!</b> ('+a+', '+b+') is '+a+' across and '+b+' up. X marks the spot.'}
+  else{s.insertAdjacentHTML('beforeend',dot(a,b,'#94a3b8',5));$('f').innerHTML='Not quite. You tapped ('+a+', '+b+'). '+(a===P.y&&b===P.x?'You swapped the numbers! ':'')+tip}})}
+function name(){var x=rnd(1,9),y=rnd(1,9);while(x===y)y=rnd(1,9);P={x:x,y:y};var right='('+x+', '+y+')',opts=[right,'('+y+', '+x+')','('+x+', '+(y+1)+')','('+(x+1)+', '+y+')'];
+ $('pane').innerHTML=''+base(dot(x,y,'#dc2626',8),false)+'<p class="q">What is the ordered pair for the red point?</p><div class="opt" id="o">'+shuf(opts).map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New point</button></div>';
+ $('nx').onclick=name;document.querySelectorAll('#o button').forEach(function(b){b.onclick=function(){if(b.textContent===right){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> '+right+': '+x+' across, '+y+' up.'}else{b.classList.add('miss');$('f').innerHTML='Not quite. '+(b.textContent==='('+y+', '+x+')'?'Those numbers are swapped. ':'')+tip}}})}
+function shape(){var a=rnd(1,4),c=a+rnd(2,5),b=rnd(1,4),d=b+rnd(2,5),V=[[a,b],[c,b],[c,d],[a,d]],h=rnd(0,3);P={v:V[h],done:false};
+ var ex='',nm=['A','B','C','D'];V.forEach(function(p,i){if(i!==h)ex+=dot(p[0],p[1],'#2563eb',7)});
+ var shown=V.filter(function(p,i){return i!==h}).map(function(p){return '('+p[0]+', '+p[1]+')'}).join(', ');
+ $('pane').innerHTML='<p class="q" style="margin:0">Three vertices of a rectangle: '+shown+'. Tap the fourth vertex.</p>'+base(ex,true)+'<p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New shape</button></div>';
+ $('nx').onclick=shape;bindHot(function(x,y){if(P.done)return;var s=document.querySelector('.map');
+  if(x===P.v[0]&&y===P.v[1]){P.done=true;var pts=V.map(function(p){return px(p[0])+','+py(p[1])}).join(' ');s.insertAdjacentHTML('beforeend','<polygon points="'+pts+'" fill="rgba(37,99,235,.2)" stroke="#2563eb" stroke-width="3"/>'+dot(x,y,'#16a34a',8));
+   $('f').innerHTML='<b>Yes!</b> The vertices are '+V.map(function(p){return '('+p[0]+', '+p[1]+')'}).join(', ')+'. Opposite corners share an x or a y.'}
+  else{s.insertAdjacentHTML('beforeend',dot(x,y,'#94a3b8',5));$('f').innerHTML='Not quite. In a rectangle with sides along the grid, the missing corner has the same x as one corner and the same y as another.'}})}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)find();else if(m===2)name();else shape()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});find();
+})();
+</script></body></html>

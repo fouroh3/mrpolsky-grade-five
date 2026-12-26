@@ -1,0 +1,98 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Shop and Change</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.lcd{background:#cfe8c0;color:#1b2a14;border-radius:12px;padding:14px 16px;font:700 clamp(26px,6vw,40px)/1.2 "Share Tech Mono","Courier New",monospace;letter-spacing:2px;text-align:center;box-shadow:inset 0 3px 8px rgba(0,0,0,.3);min-height:70px;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;align-items:center}
+.lcd .tk{display:inline-block}.lcd button.tk{font:inherit;color:inherit;background:rgba(27,42,20,.1);border:2px dashed rgba(27,42,20,.5);border-radius:10px;padding:0 10px;cursor:pointer;min-width:48px;min-height:48px}
+.lcd button.tk:hover{background:rgba(27,42,20,.25)}.lcd .par{color:#7c2d12}.lcd .now{outline:3px solid #7c2d12;outline-offset:2px;border-radius:8px}
+.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}.steps li{background:var(--soft);border-radius:10px;padding:6px 12px;font:700 17px "Share Tech Mono","Courier New",monospace}
+.bedmas{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.bedmas span{border-radius:999px;padding:4px 12px;font-weight:800;background:var(--soft);font-size:14px}.bedmas span.on{background:#ffd54f;color:#3b2a00}
+.fb2{min-height:44px;margin:8px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.calc{border-radius:16px;padding:12px;background:#2b2f36;color:#e6ebf2}.calc h3{margin:0 0 6px;font:800 15px Manrope,sans-serif}.calc .scr{background:#cfe8c0;color:#1b2a14;border-radius:8px;padding:10px;font:700 28px "Share Tech Mono",monospace;text-align:right;min-height:52px}
+.calc p{margin:8px 0 0;font-size:14px;color:#c4cddb}.calc.ok{box-shadow:0 0 0 3px #4ade80}
+.pair{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.pair button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 18px "Share Tech Mono",monospace;padding:4px 14px;cursor:pointer}
+.pair button.hit{background:#dcfce7;border-color:#16a34a}.pair button.miss{background:#ffe4e6;border-color:#be123c}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Order lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Solve it</button><button class="btn" id="m2" aria-pressed="false">Add brackets</button><button class="btn" id="m3" aria-pressed="false">Two calculators</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,E,steps,P,solved;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function gen(){var a=rnd(2,9),b=rnd(2,9),c=rnd(2,6),d=rnd(1,9),t,k=rnd(2,5);
+ var f=[function(){return [a,'+',b,'×',c]},function(){return [b+c+a,'−',b,'×',c].slice(0,5)},function(){return ['(',a,'+',b,')','×',c]},function(){return [a,'+',b,'×',c,'−',Math.min(d,a+b*c-1)]},
+  function(){return [a,'×','(',b,'+',c,')','−',Math.min(d,a*(b+c)-1)]},function(){return [a+b+c,'−','(',b,'+',c,')','+',d]},function(){return [a,'+',b*k,'÷',k]},function(){return ['(',a+b,'−',b,')','×',c,'+',d]},function(){return [a*c,'÷',c,'+',b,'×',d]}];
+ return pick(f)()}
+function nextIdx(t){var l=0,r=t.length;var o=t.indexOf('(');if(o>-1){var cl=t.indexOf(')');l=t.lastIndexOf('(',cl)+1;r=cl}
+ for(var i=l;i<r;i++)if(t[i]==='×'||t[i]==='÷')return i;for(i=l;i<r;i++)if(t[i]==='+'||t[i]==='−')return i;return -1}
+function calc(a,o,b){return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b}
+function tidy(t){var ch=true;while(ch){ch=false;for(var i=0;i<t.length-2;i++)if(t[i]==='('&&typeof t[i+1]==='number'&&t[i+2]===')'){t.splice(i,3,t[i+1]);ch=true;break}}return t}
+function valueOf(t){t=t.slice();while(t.length>1){var i=nextIdx(t);if(i<0){tidy(t);if(t.length>1&&typeof t[0]!=='number')return NaN;continue}var v=calc(t[i-1],t[i],t[i+1]);t.splice(i-1,3,v);tidy(t)}return t[0]}
+function html(t,now){return t.map(function(x,i){if(typeof x==='number')return '<span class="tk">'+x+'</span>';if(x==='('||x===')')return '<span class="tk par">'+x+'</span>';return '<button class="tk'+(i===now?' now':'')+'" data-i="'+i+'" aria-label="Do '+x+'">'+x+'</button>'}).join('')}
+function solve(){E=gen();steps=[E.slice()];solved=false;drawS()}
+function drawS(){var t=steps[steps.length-1],done=t.length===1;
+ var order=done?'':'<div class="bedmas" aria-label="Order of operations"><span class="'+(t.indexOf('(')>-1?'on':'')+'">Brackets</span><span class="'+((function(){var i=nextIdx(t);return i>-1&&(t[i]==='×'||t[i]==='÷')})()?'on':'')+'">× ÷ left to right</span><span class="'+((function(){var i=nextIdx(t);return i>-1&&(t[i]==='+'||t[i]==='−')})()?'on':'')+'">+ − left to right</span></div>';
+ $('pane').innerHTML='<p style="margin:0">Tap the operation you should do <b>first</b>. The lab does the arithmetic and rewrites the expression.</p>'+order+'<div class="lcd" id="lcd">'+(done?'<span class="tk">'+t[0]+'</span>':html(t))+'</div>'+
+  '<ol class="steps">'+steps.slice(0,-1).map(function(s,i){return '<li>'+s.join(' ')+' &nbsp;→ '+steps[i+1].join(' ')+'</li>'}).join('')+'</ol><p class="fb2" id="f" role="status">'+(done?'<b>Yes!</b> The answer is '+t[0]+'. Brackets first, then × ÷, then + −.':'')+'</p><div class="row"><button class="btn pri" id="nx">'+(done?'Next problem':'New problem')+'</button></div>';
+ $('nx').onclick=solve;
+ if(done)return;
+ $('pane').querySelectorAll('button.tk').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,c=nextIdx(t);
+  if(i===c){var n=t.slice();n.splice(i-1,3,calc(n[i-1],n[i],n[i+1]));tidy(n);steps.push(n);drawS()}
+  else{var why=t.indexOf('(')>-1?'Look inside the brackets first.':(t[c]==='×'||t[c]==='÷')?'Multiplication and division come before addition and subtraction.':'Work left to right.';$('f').innerHTML='Not quite. '+why;b.classList.add('bad')}}})}
+var PZ=[[['2','+','3','×','4'],20],[['10','−','4','÷','2'],3],[['5','+','3','×','2','+','1'],17],[['12','÷','2','+','4'],2],[['3','+','4','×','2','−','1'],11]];
+function brk(){P=pick(PZ);P.sel=null;drawB()}
+function ev(tok,l,r){var t=[];for(var i=0;i<tok.length;i++){if(i===l)t.push('(');t.push(isNaN(+tok[i])?tok[i]:+tok[i]);if(i===r)t.push(')')}return valueOf(t)}
+function drawB(){var tok=P[0],opts=[];for(var l=0;l<tok.length;l+=2)for(var r=l+2;r<tok.length;r+=2){if(l===0&&r===tok.length-1)continue;opts.push([l,r])}
+ $('pane').innerHTML='<p style="margin:0">Add <b>one pair of brackets</b> to make the sentence true.</p><div class="lcd"><span class="tk">'+tok.join(' ')+' = '+P[1]+'</span></div><p style="margin:8px 0 2px">Pick where the brackets go:</p><div class="pair">'+opts.map(function(o,i){var s=tok.map(function(x,j){return (j===o[0]?'(':'')+x+(j===o[1]?')':'')}).join(' ');return '<button data-i="'+i+'">'+s+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn" id="nx">Another puzzle</button></div>';
+ $('nx').onclick=brk;
+ $('pane').querySelectorAll('.pair button').forEach(function(b){b.onclick=function(){var o=opts[+b.dataset.i],v=ev(tok,o[0],o[1]);b.classList.add(v===P[1]?'hit':'miss');
+  $('f').innerHTML=v===P[1]?'<b>Yes!</b> '+b.textContent+' = '+v+'. The brackets changed which part is done first.':'Not quite. That makes '+v+', not '+P[1]+'. Try another place.'}})}
+function two(){var t=gen().filter(function(x){return x!=='('&&x!==')'});var e=(function(){var f=[[rnd(2,9),'+',rnd(2,9),'×',rnd(2,6)],[rnd(10,20),'−',rnd(2,5),'×',rnd(2,4)],[rnd(2,9),'+',rnd(2,9),'×',rnd(2,6),'+',rnd(1,9)]];return pick(f)})();
+ var simple=e[0];for(var i=1;i<e.length;i+=2)simple=calc(simple,e[i],e[i+1]);var right=valueOf(e);
+ $('pane').innerHTML='<p style="margin:0">Same buttons, different answers! Press <b>Show</b> to see what each calculator says.</p><div class="lcd"><span class="tk">'+e.join(' ')+'</span></div><div class="row" style="margin-top:10px"><button class="btn pri" id="sh">Show</button><button class="btn" id="nx">New expression</button></div><div class="two" id="tw"></div><p class="fb2" id="f" role="status"></p>';
+ $('nx').onclick=two;
+ $('sh').onclick=function(){$('tw').innerHTML='<div class="calc"><h3>Simple calculator</h3><div class="scr">'+simple+'</div><p>Does each step in the order you press the keys.</p></div><div class="calc ok"><h3>Scientific calculator</h3><div class="scr">'+right+'</div><p>Follows the order of operations: × ÷ before + −.</p></div>';
+  $('f').innerHTML=simple===right?'These match this time, because the order did not change the answer. Try a new expression.':'<b>Yes!</b> They differ ('+simple+' and '+right+'). Mathematicians agreed on one order so everyone gets the same answer.'}}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)solve();else if(m===2)brk();else two()}
+$('m1').onclick=function(){set(1)};$('m2').onclick=function(){set(2)};$('m3').onclick=function(){set(3)};
+solve();
+})();
+</script></body></html>

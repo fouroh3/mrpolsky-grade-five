@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visit a region</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#102345;--muted:#52627d;--line:#dbe4f0;--accent:#1464ed;--chip:#eef3fb;--sky1:#86c2ea;--sky2:#eaf6fd;--sun:#ffd868;color-scheme:light}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--chip:#18243a;--sky1:#0c1e3a;--sky2:#2b4a72;--sun:#d9c27a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:8px;padding:8px}
+.stage{min-height:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(to bottom,var(--sky1) 0,var(--sky1) 50%,var(--gnd,#5a3f25) 50%)}
+svg{display:block;width:100%;height:100%}
+.hs{cursor:pointer}
+.hs .dot{fill:#fff;stroke:var(--c,#1464ed);stroke-width:4;transition:transform .15s}
+.hs text{font:800 16px Manrope,system-ui,sans-serif;fill:#102345;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs .ring{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.hs[aria-pressed=true] .dot{fill:var(--c,#1464ed);transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+.hs[aria-pressed=true] text{fill:#fff}
+.hs[aria-pressed=true] .ring{opacity:.9}
+.hs:hover .dot{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
+.hs:focus-visible .ring{opacity:1;stroke:#ffd84d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-weight:600;font-size:13px}
+.chips button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#102345;border:2px solid var(--c);font:800 12px Manrope,sans-serif}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.chips button[aria-pressed=true] b{border-color:#fff}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;border-left:6px solid var(--c)}
+.card h2{margin:0 0 2px;font:800 17px/1.2 Manrope,sans-serif}
+.card p{margin:0;color:var(--ink);font-size:14.5px}
+.toggle{align-self:center;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:12.5px;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--chip);padding:7px 12px;font-weight:700;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#061428}
+.note{font-size:11.5px;color:var(--muted);margin:0;grid-column:1/-1}
+@media (min-width:760px){.app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr);gap:10px}.side{display:grid;grid-template-rows:auto auto;gap:8px;min-height:0;align-content:start}.card{grid-template-columns:1fr}.toggle{align-self:start}}
+@media (max-width:759px) and (min-height:521px){.app{grid-template-rows:auto auto auto;align-content:start}.stage{aspect-ratio:7/5;min-height:0}}
+@media (max-width:759px){.side{display:contents}.stage{min-height:34vh}.card{grid-template-columns:1fr;padding:8px 12px}.card h2{font-size:15.5px}.card p{font-size:13.5px}.toggle{flex-direction:row;align-items:center;gap:8px}}
+@media (max-width:520px){.chips{gap:5px}.chips button span{display:none}.chips button{padding:3px;min-height:36px}.chips button b{width:28px;height:28px;font-size:13px}.note{display:none}.app{gap:6px;padding:6px}}
+@media (max-height:520px) and (max-width:759px){.chips button span{display:none}.chips button{padding:4px 5px}}
+@media (max-height:520px) and (min-width:560px) and (max-width:759px){.app{grid-template-columns:minmax(0,1fr) 250px!important;grid-template-rows:minmax(0,1fr)!important}.side{display:grid!important;align-content:start;gap:6px;min-height:0;overflow:auto}.stage{min-height:0}.card{grid-template-columns:1fr}.chips button span{display:none}}
+/* scene animation */
+.cloud{animation:drift 14s linear infinite}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(170px)}}
+.rain line{animation:fall 1s linear infinite}
+@keyframes fall{from{transform:translate(0,-6px);opacity:.1}50%{opacity:.8}to{transform:translate(-4px,12px);opacity:0}}
+.beam{animation:beam 4s ease-in-out infinite}
+@keyframes beam{50%{opacity:.25}}
+.pump{transform-origin:0 0;animation:pump 3s ease-in-out infinite}
+@keyframes pump{50%{transform:rotate(-14deg)}}
+.fogband{animation:fog 12s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.cloud,.rain line,.beam,.pump,.fogband{animation:none}}
+.tideg,.sea-level{transition:transform .9s ease}
+@media (prefers-reduced-motion:reduce){.tideg,.sea-level{transition:none}}
+.winter-only,.summer-only{transition:opacity .5s}
+.is-winter .summer-only{opacity:0}.is-summer .winter-only{opacity:0}
+.is-winter .active-layer{transform:scaleY(.3)}
+.active-layer{transform-box:fill-box;transform-origin:top;transition:transform .6s}
+
+
+
+
+
+
+/*THEME*/
+.stage{position:relative}
+.atmos{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.atmos *{pointer-events:none}
+.atmos svg{height:auto}
+.atmos .cl{position:absolute;border-radius:50%;filter:blur(14px);background:rgba(255,255,255,.55);animation:drift 70s linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.6deg)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@keyframes shimmer{0%,100%{transform:translateX(-4%) skewX(-6deg);opacity:.35}50%{transform:translateX(5%) skewX(5deg);opacity:.6}}
+@keyframes fogmove{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+@keyframes gull{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+.badge{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 7px;border-radius:999px;font:800 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;pointer-events:none;max-width:70%}
+.badge svg{width:18px;height:18px;flex:none}
+.card::before{display:block;grid-column:1/-1;font:800 10.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+html.dark .card::before{color:#f3d9a0!important;opacity:.95}
+html.dark body[data-theme=arctic] .card::before{color:#8fe3f2!important}
+@media (max-width:520px){.badge{font-size:9.5px;padding:4px 8px 4px 5px}.badge svg{width:15px;height:15px}}
+@media (prefers-reduced-motion:reduce){.atmos *,.atmos{animation:none!important}}
+
+/* ---- Cordillera: a park trail sign ---- */
+body[data-theme=cordillera]{--panel:#f5ecd6;--ink:#2a1e10;--muted:#6a5a43;--line:#b99a69;--chip:#e8d7b1;background:#173126}
+html.dark body[data-theme=cordillera]{--panel:#2a2216;--ink:#f3e7cc;--muted:#c9b895;--line:#6b5535;--chip:#3a2f1e;background:#0d1a13}
+body[data-theme=cordillera] .stage{position:relative;border:5px solid #6b4a2b;box-shadow:inset 0 0 0 2px #d2a86655,0 4px 14px #0005}
+body[data-theme=cordillera] .card{border:3px double #6b4a2b;border-left:8px solid var(--accent,#c2410c);background:var(--panel);box-shadow:inset 0 0 0 1px #fff4;font-family:Manrope,sans-serif}
+body[data-theme=cordillera] .card::before{content:"Trail guide · Rocky Mountain parks";color:#7a5a2c}
+body[data-theme=cordillera] .btns button,body[data-theme=cordillera] .chips button,body[data-theme=cordillera] .seg{border-color:#8a6a3a}
+body[data-theme=cordillera] .badge{background:#2a1e10e6;color:#f3e1b8;border:2px solid #b8924f}
+/* ---- Interior Plains: a prairie almanac ---- */
+body[data-theme=plains]{--panel:#fcf4dc;--ink:#3a2a10;--muted:#7a6338;--line:#d7bd7a;--chip:#f1e1ae;background:#e9cd83}
+html.dark body[data-theme=plains]{--panel:#2d2514;--ink:#f6e8c2;--muted:#cdb98a;--line:#6f5a2c;--chip:#3b3018;background:#17120a}
+body[data-theme=plains] .stage{border:4px solid #b07a1e;border-radius:14px;box-shadow:0 0 0 3px #fcf4dc,0 0 0 5px #b07a1e,0 6px 14px #0004}
+body[data-theme=plains] .card{background:var(--panel);border:2px solid #b07a1e;border-left:8px solid #b53a1d;border-radius:6px;font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body[data-theme=plains] .card h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:800;letter-spacing:-.01em}
+body[data-theme=plains] .card::before{content:"The Prairie almanac";color:#b53a1d;font-family:Georgia,serif;letter-spacing:.2em}
+body[data-theme=plains] .badge{background:#b53a1d;color:#fff4d6;border:2px solid #f1d58a;border-radius:6px}
+/* ---- Canadian Shield: a geologist's field notebook ---- */
+body[data-theme=shield]{--panel:#fffdf1;--ink:#26231b;--muted:#6a6454;--line:#cfc8b2;--chip:#efeadb;background:repeating-linear-gradient(0deg,#0000 0 19px,#8d93803a 19px 20px),repeating-linear-gradient(90deg,#0000 0 19px,#8d93803a 19px 20px),#d9d6c7}
+html.dark body[data-theme=shield]{--panel:#23221d;--ink:#efeadb;--muted:#bdb6a0;--line:#4a473b;--chip:#302e26;background:repeating-linear-gradient(0deg,#0000 0 19px,#ffffff10 19px 20px),repeating-linear-gradient(90deg,#0000 0 19px,#ffffff10 19px 20px),#161510}
+body[data-theme=shield] .stage{border:3px solid #3a382f;border-radius:4px;box-shadow:5px 5px 0 #3a382f55}
+body[data-theme=shield] .card{background:var(--panel);border:2px solid #3a382f;border-left:10px solid #b3243a;border-radius:3px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;background-image:repeating-linear-gradient(#0000 0 21px,#7a8aa033 21px 22px)}
+body[data-theme=shield] .card h2,body[data-theme=shield] .stat b,body[data-theme=shield] .ctl output{font-family:ui-monospace,Menlo,Consolas,monospace}
+body[data-theme=shield] .card::before{content:"Field note № 4 · Survey party";color:#b3243a}
+body[data-theme=shield] .badge{background:#fffdf1;color:#b3243a;border:2px solid #b3243a;border-radius:3px;transform:rotate(-2deg);letter-spacing:.14em}
+/* ---- Great Lakes: a harbour master's chart ---- */
+body[data-theme=greatlakes]{--panel:#eaf3f5;--ink:#0d2b46;--muted:#496a80;--line:#9fbccb;--chip:#d6e7ee;background:repeating-linear-gradient(0deg,#0000 0 31px,#ffffff14 31px 32px),repeating-linear-gradient(90deg,#0000 0 31px,#ffffff14 31px 32px),#0d2b46}
+html.dark body[data-theme=greatlakes]{--panel:#10263b;--ink:#e3f0f6;--muted:#9bbacb;--line:#2c4a63;--chip:#183450;background:repeating-linear-gradient(0deg,#0000 0 31px,#ffffff10 31px 32px),repeating-linear-gradient(90deg,#0000 0 31px,#ffffff10 31px 32px),#07182a}
+body[data-theme=greatlakes] .stage{border:4px solid #b08d3c;border-radius:10px;box-shadow:0 0 0 2px #0d2b46,0 0 0 4px #b08d3c88,0 6px 16px #0006}
+body[data-theme=greatlakes] .card{background:var(--panel);border:2px solid #b08d3c;border-left:8px solid var(--accent,#127a43);border-radius:8px}
+body[data-theme=greatlakes] .card::before{content:"Harbour master’s log · St. Lawrence Seaway";color:#8a6a1f}
+body[data-theme=greatlakes] .badge{background:#0d2b46e6;color:#f1d58a;border:2px solid #b08d3c}
+/* ---- Atlantic: a ship's log ---- */
+body[data-theme=atlantic]{--panel:#f4e6c3;--ink:#2d2312;--muted:#715d38;--line:#c9ae75;--chip:#ead6a4;background:#24323e}
+html.dark body[data-theme=atlantic]{--panel:#2a2417;--ink:#f1e3bf;--muted:#c4af84;--line:#6a5733;--chip:#3a311f;background:#0f161d}
+body[data-theme=atlantic] .stage{border:7px solid #a98853;border-image:repeating-linear-gradient(45deg,#c9a56a 0 6px,#8a6a38 6px 12px) 7;box-shadow:0 6px 16px #0006}
+body[data-theme=atlantic] .card{background:var(--panel);border:2px dashed #8a6a38;border-left:8px solid var(--accent,#6d28d9);border-radius:8px;font-family:Georgia,"Iowan Old Style",serif}
+body[data-theme=atlantic] .card h2{font-family:Georgia,"Iowan Old Style",serif}
+body[data-theme=atlantic] .card::before{content:"Ship’s log · Atlantic coast";color:#7a5a24;font-family:Georgia,serif;letter-spacing:.18em}
+body[data-theme=atlantic] .badge{background:#f4e6c3;color:#5a3d12;border:2px solid #8a6a38;font-family:Georgia,serif;transform:rotate(-1.5deg)}
+/* ---- Arctic: an Arctic station log under the aurora ---- */
+body[data-theme=arctic]{--panel:#0f2a3a;--ink:#eaf7fb;--muted:#a9cddb;--line:#2f6a80;--chip:#16425a;background:radial-gradient(120% 90% at 50% 0,#17405a,#07131d 70%)}
+html.dark body[data-theme=arctic]{--panel:#0b1f2c;--chip:#123448}
+body[data-theme=arctic] .stage{border:2px solid #8fe3f2;border-radius:16px;box-shadow:0 0 18px #6fd6e855,inset 0 0 40px #bff4ff22}
+body[data-theme=arctic] .card{background:#0f2a3acc;backdrop-filter:blur(6px);border:1px solid #8fe3f288;border-left:8px solid var(--accent,#0e7490);border-radius:12px;color:var(--ink)}
+body[data-theme=arctic] .card p,body[data-theme=arctic] .card h2,body[data-theme=arctic] .stat b,body[data-theme=arctic] .ctl label,body[data-theme=arctic] .ctl output{color:var(--ink)}
+body[data-theme=arctic] .stat,body[data-theme=arctic] .btns button,body[data-theme=arctic] .chips button{color:var(--ink);border-color:#2f6a80}
+body[data-theme=arctic] .note{color:var(--muted)}
+body[data-theme=arctic] .card::before{content:"Station log · Arctic weather watch";color:#8fe3f2}
+body[data-theme=arctic] .badge{background:#07131de6;color:#bff4ff;border:2px solid #8fe3f2}
+/*END THEME*/
+</style>
+</head>
+<body>
+<div class="app" id="app" style="--c:#1464ed">
+  <div class="stage"><svg id="svg" viewBox="0 -90 800 530" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A drawn scene. Tap the numbered spots to learn about the place."></svg></div>
+  <div class="side">
+    <div class="chips" id="chips" role="group" aria-label="Places to visit in this scene"></div>
+    <div class="card" id="card" aria-live="polite"><div><h2 id="t"></h2><p id="b"></p></div><div class="toggle" id="tg" hidden><span id="tgl"></span><div class="seg" id="seg" role="group"></div></div><p class="note">A drawn scene, not a photo. It shows typical things in this region, not one real spot.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):localStorage.getItem('polsky-theme')==='dark'}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const f=n=>Math.round(n*10)/10;
+/* drawing helpers (800 x 440 scene; ground line at y=310) */
+const tree=(x,y,s=1,c='#2f6b3a')=>`<path d="M${x} ${f(y-34*s)}l${f(-9*s)} ${f(18*s)}h${f(5*s)}l${f(-8*s)} ${f(16*s)}h${f(6*s)}l${f(-9*s)} ${f(18*s)}h${f(30*s)}l${f(-9*s)} ${f(-18*s)}h${f(6*s)}l${f(-8*s)} ${f(-16*s)}h${f(5*s)}z" fill="${c}"/>`;
+const mtn=(x,py,bl,br,c1,c2,snow=0,base=310)=>{let s=`<path d="M${bl} ${base}L${x} ${py}L${x} ${base}z" fill="${c1}"/><path d="M${x} ${py}L${br} ${base}L${x} ${base}z" fill="${c2}"/>`;
+  if(snow){const lx=x-(x-bl)*snow,ly=py+(base-py)*snow,rx=x+(br-x)*snow,ry=py+(base-py)*snow,w=(rx-lx)/4;
+    s+=`<path d="M${x} ${py}L${f(lx)} ${f(ly)}L${f(lx+w*.8)} ${f(ly-12)}L${f(lx+w*1.6)} ${f(ly+6)}L${x} ${f(ly-8)}L${f(rx-w*1.6)} ${f(ry+6)}L${f(rx-w*.8)} ${f(ry-12)}L${f(rx)} ${f(ry)}z" fill="#f7fbff"/>`}return s};
+const cloud=(x,y,s=1,o=.95)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff"/><ellipse cx="-16" cy="-8" rx="18" ry="13" fill="#fff"/><ellipse cx="12" cy="-12" rx="22" ry="16" fill="#fff"/></g>`;
+const sunEl=(x,y)=>`<circle cx="${x}" cy="${y}" r="26" fill="var(--sun)" opacity=".9"/><circle cx="${x}" cy="${y}" r="40" fill="var(--sun)" opacity=".18"/>`;
+const slab=(layers,y0=310)=>{let y=y0,s='';layers.forEach(([h,c])=>{s+=`<rect x="0" y="${y}" width="800" height="${h}" fill="${c}"/>`;y+=h});return s};
+const dots=(n,x0,x1,y0,y1,c,r=2)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${f(x0+rnd()*(x1-x0))}" cy="${f(y0+rnd()*(y1-y0))}" r="${f(r*(.6+rnd()*.8))}" fill="${c}"/>`;return s};
+const skyBG=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs><rect x="0" y="-90" width="800" height="410" fill="url(#sk)"/>`;
+
+const SCENES={
+cordillera:{color:'#c2410c',gnd:'#5a3f25',aria:'A drawn cross-section of the Cordillera. On the left is the Pacific Ocean with a fishing boat. Next come the Coast Mountains with rainforest, a waterfall and a salmon river where a bear fishes. In the middle is a dry valley with orchards, vineyards and a lake. On the right are the tall Rocky Mountains with tilted rock layers, mountain goats, bighorn sheep and a glacier. A copper mine tunnel runs underground.',
+ toggle:{label:'Ocean air',opts:['Show wet air','Hide']},
+ draw(){seed=3;let s=skyBG+sunEl(716,44);
+  s+=`<defs>
+   <linearGradient id="cdSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fcf"/><stop offset="1" stop-color="#1b4a80"/></linearGradient>
+   <linearGradient id="cdLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68d0c6"/><stop offset="1" stop-color="#2a8fa0"/></linearGradient>
+   <linearGradient id="cdRk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d0d6dc"/><stop offset=".55" stop-color="#9ba7b3"/><stop offset="1" stop-color="#76838f"/></linearGradient>
+   <linearGradient id="cdCoast" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f8c5a"/><stop offset="1" stop-color="#355a3b"/></linearGradient>
+   <linearGradient id="cdIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#a9d8ee"/></linearGradient>
+   <clipPath id="cdRkClip"><path id="cdRkP" d="M500 310L520 262L548 232L566 246L592 196L612 128L632 156L650 150L676 96L705 52L728 100L748 92L770 126L800 112V310Z"/></clipPath>
+   <clipPath id="cdSoil"><rect x="0" y="310" width="800" height="130"/></clipPath>
+  </defs>`;
+  /* far haze ranges */
+  s+=`<path d="M330 310L372 262L402 276L452 226L488 250L520 206L560 232L600 170L650 210L700 150L760 196L800 168V310Z" fill="#a9bdd0" opacity=".55"/>`;
+  s+=`<path d="M420 310L470 270L505 280L548 238L580 262L640 196L700 238L760 200L800 224V310Z" fill="#8ea6bc" opacity=".6"/>`;
+  /* ---- Rocky Mountains: tall, sharp, with tilted rock layers ---- */
+  s+=`<path d="M500 310L520 262L548 232L566 246L592 196L612 128L632 156L650 150L676 96L705 52L728 100L748 92L770 126L800 112V310Z" fill="url(#cdRk)"/>`;
+  s+=`<g clip-path="url(#cdRkClip)">`;
+  /* dark faces on the shaded side of each peak */
+  s+=`<path d="M612 128L632 156L650 150L676 96L690 310L600 310Z" fill="#5c6975" opacity=".42"/><path d="M705 52L728 100L748 92L770 126L800 112V310L722 310Z" fill="#55616d" opacity=".5"/><path d="M548 232L566 246L592 196L604 310L536 310Z" fill="#5c6975" opacity=".4"/>`;
+  /* tilted sedimentary layers (strata) */
+  for(let i=0;i<15;i++){const y=104+i*14;s+=`<path d="M500 ${y+60}L800 ${y-40}" stroke="#4b5864" stroke-width="${i%3===0?1.8:1}" opacity="${i%3===0?.34:.18}"/>`}
+  s+=`</g>`;
+  /* snow caps and icefield with a glacier tongue */
+  s+=`<path d="M705 52L690 88L700 84L708 100L718 86L730 102L722 88L728 100Z" fill="#fff"/><path d="M612 128L600 154L610 148L616 162L626 146L634 158Z" fill="#fff"/><path d="M676 96L664 124L674 118L682 132L692 116L700 128Z" fill="#fff"/><path d="M592 196L584 214L592 208L600 220Z" fill="#fff"/>`;
+  s+=`<path d="M650 150L640 176L658 188L690 174L698 154L682 146Z" fill="url(#cdIce)"/>`;
+  s+=`<path d="M660 186L652 214L664 246L684 254L694 224L690 184Z" fill="url(#cdIce)" stroke="#8fc0d8" stroke-width="1.5"/><path d="M664 200l12 3M662 218l16 3M668 236l12 2" stroke="#7aaac4" stroke-width="1.5"/>`;
+  s+=`<path d="M670 254Q676 262 680 254" fill="#52a8d8" opacity=".9"/>`;
+  /* trees at the foot of the Rockies */
+  for(let x=506;x<800;x+=15){s+=tree(x+(rnd()*6),296+rnd()*6,.5+rnd()*.35,rnd()>.4?'#355d3c':'#2b4d33')}
+  /* mountain goats high on a ledge, bighorn sheep on the slope */
+  const goat=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-6" rx="8" ry="4.6" fill="#fbfbf6" stroke="#cfd4d6" stroke-width=".6"/><rect x="-6" y="-3" width="2" height="7" fill="#f2f3ee"/><rect x="4" y="-3" width="2" height="7" fill="#f2f3ee"/><circle cx="-9" cy="-9" r="3" fill="#fbfbf6"/><path d="M-10-12l-1-4M-8-12l0-4" stroke="#222" stroke-width="1.4"/></g>`;
+  const sheep=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-6" rx="9" ry="5" fill="#9a7a58"/><rect x="-6" y="-3" width="2.2" height="8" fill="#7e6144"/><rect x="4" y="-3" width="2.2" height="8" fill="#7e6144"/><circle cx="-10" cy="-9" r="3.2" fill="#8c6c4a"/><path d="M-12-10q-6-2-5 4q3 2 4-1" fill="none" stroke="#d6c8a2" stroke-width="2"/><ellipse cx="10" cy="-6" rx="2" ry="3" fill="#e8dcc2"/></g>`;
+  s+=goat(716,150,1.1)+goat(738,158,.9)+sheep(598,300,1.2)+sheep(614,301,1)+sheep(634,303,1.1);
+  /* ---- Dry valley (rain shadow): tan hills, orchards, vineyard, lake ---- */
+  s+=`<path d="M336 310Q356 268 392 272Q424 252 462 270Q490 266 516 310Z" fill="#c9a964"/>`;
+  s+=`<path d="M356 310Q392 284 430 290Q468 282 508 310Z" fill="#b8944f"/>`;
+  /* vineyard rows on the hillside */
+  for(let i=0;i<6;i++){s+=`<path d="M${436+i*9} 308Q${442+i*9} 296 ${456+i*7} 284" stroke="#6f8f3a" stroke-width="2.6" fill="none" stroke-dasharray="3 1.5" opacity=".9"/>`}
+  /* orchard trees: green crowns with red and pink fruit */
+  for(let r=0;r<3;r++)for(let c=0;c<7;c++){const x=372+c*9+r*3,y=296+r*5-(c>4?(c-4)*2:0);s+=`<circle cx="${x}" cy="${y}" r="4.4" fill="#4f9a45"/><circle cx="${x-1}" cy="${y-1}" r="1.3" fill="#d9342b"/><circle cx="${x+1.6}" cy="${y+1}" r="1.1" fill="#f06a8c"/>`}
+  /* sagebrush and a lone ponderosa pine */
+  s+=[[352,305],[470,306],[492,307],[510,305]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="-2" rx="6" ry="3.5" fill="#8c9a62"/><ellipse cx="-3" cy="-4" rx="3" ry="2" fill="#a2ae75"/></g>`).join('');
+  s+=`<path d="M497 306v-18" stroke="#7a4f2a" stroke-width="3"/><path d="M497 290l-9-4M497 294l9-4M497 298l-8-3" stroke="#7a4f2a" stroke-width="1.6"/><circle cx="497" cy="282" r="9" fill="#58803f"/><circle cx="489" cy="288" r="6" fill="#58803f"/><circle cx="505" cy="289" r="6" fill="#4b7336"/>`;
+  /* ---- Coast Mountains: dark green, a waterfall, snowy top ---- */
+  s+=`<path d="M108 310L150 238L186 190L222 142L255 108L286 150L318 196L352 254L392 310Z" fill="url(#cdCoast)"/>`;
+  s+=`<path d="M255 108L286 150L318 196L352 254L392 310L300 310Z" fill="#243f2c" opacity=".35"/>`;
+  s+=`<path d="M255 108L238 134L246 130L254 146L262 128L272 142L284 148Z" fill="#fff"/><path d="M222 142L210 158L220 154L226 166Z" fill="#fff" opacity=".9"/>`;
+  s+=`<path d="M230 168Q224 200 232 226L226 262L238 268" fill="none" stroke="#e9f6ff" stroke-width="4" stroke-linecap="round" opacity=".95"/><ellipse cx="234" cy="272" rx="14" ry="5" fill="#e9f6ff" opacity=".7"/>`;
+  /* big temperate rainforest trees (cedars and Douglas-fir) */
+  for(let i=0;i<26;i++){const x=122+i*9.6+(i%3)*3,hh=(i%4===0)?1.5:(i%3===0?1.25:1.0);const slope=Math.max(0,(x-108)*1.35);s+=tree(x,Math.min(298,296-Math.max(0,150-slope*(x<255?1:.2))*0+ (x<255?(i%5)*4:(i%5)*2)),hh,i%2?'#1f5237':'#2a6a44')}
+  for(let i=0;i<9;i++){s+=tree(168+i*24,276-(i%3)*10,.8+(i%3)*.1,'#2d6b46')}
+  /* ---- ground slab, with layers ---- */
+  s+=slab([[22,'#8c6c45'],[44,'#70512f'],[64,'#5a3f25']]);
+  s+=dots(40,0,800,316,440,'#00000022',2.2)+dots(28,0,800,318,440,'#ffffff18',1.6);
+  /* ---- Pacific: waves, boat ---- */
+  s+=`<rect x="0" y="300" width="125" height="140" fill="url(#cdSea)"/><path d="M0 300q10-6 20 0t20 0t20 0t20 0t20 0t25 0" stroke="#bfe5ff" stroke-width="2.5" fill="none"/>`;
+  s+=`<path d="M0 322q12-5 24 0t24 0t24 0t24 0t29 0" stroke="#8cc4ee" stroke-width="2" fill="none" opacity=".6"/>`;
+  s+=`<g transform="translate(32 290)"><path d="M0 4L10 16H48L58 4z" fill="#d84a3a"/><rect x="-1" y="0" width="60" height="5" fill="#f5f2ea"/><rect x="30" y="-14" width="16" height="14" fill="#f5f2ea"/><rect x="33" y="-11" width="5" height="5" fill="#6aaee0"/><path d="M12 0v-22M12-22l12 4" stroke="#444" stroke-width="2.2"/></g>`;
+  s+=`<g transform="translate(96 322)" fill="#14263a"><path d="M0 0q4-14 14-12q-6 4-4 12z"/></g><path d="M86 322q10 3 28 0" stroke="#bfe5ff" stroke-width="2" fill="none" opacity=".8"/>`;
+  /* ---- river with salmon and a bear ---- */
+  s+=`<path d="M122 312Q250 303 336 312T400 312" stroke="#3b8ed0" stroke-width="7" fill="none"/>`;
+  [[146,314],[188,310],[236,312],[286,311]].forEach(([x,y],i)=>s+=`<g transform="translate(${x} ${y}) rotate(${i%2?-24:-8})"><ellipse rx="11" ry="4.2" fill="#ef6a4a"/><path d="M10 0l8-4.5v9z" fill="#ef6a4a"/><circle cx="-6" cy="-1" r="1.1" fill="#222"/></g>`);
+  s+=`<g transform="translate(316 306)"><ellipse cx="0" cy="-12" rx="17" ry="10" fill="#5a3a22"/><rect x="-14" y="-6" width="6" height="12" rx="2" fill="#4a2e1a"/><rect x="8" y="-6" width="6" height="12" rx="2" fill="#4a2e1a"/><circle cx="-19" cy="-17" r="8" fill="#5a3a22"/><circle cx="-23" cy="-23" r="3" fill="#5a3a22"/><circle cx="-15" cy="-24" r="3" fill="#5a3a22"/><ellipse cx="-25" cy="-15" rx="3.5" ry="2.6" fill="#a98a66"/><ellipse cx="-30" cy="-6" rx="9" ry="3.4" transform="rotate(-18 -30 -6)" fill="#ef6a4a"/></g>`;
+  /* ---- the lake (Okanagan style) ---- */
+  s+=`<path d="M344 310Q352 330 392 332Q430 330 442 310Z" fill="url(#cdLake)"/><path d="M352 312q10-4 20 0t20 0t20 0t18 0" stroke="#e6fbf8" stroke-width="1.8" fill="none" opacity=".8"/>`;
+  /* ---- underground: a copper mine ---- */
+  s+=`<g clip-path="url(#cdSoil)"><path d="M470 312V372" stroke="#2d2418" stroke-width="12"/><path d="M470 372H610" stroke="#2d2418" stroke-width="22" stroke-linecap="round"/><path d="M470 372H610" stroke="#1a140c" stroke-width="16" stroke-linecap="round"/></g>`;
+  s+=`<path d="M464 312h12l-3 -26h-6z" fill="#454f5a"/><path d="M470 286l-22 24M470 286l22 24M470 286v-12" stroke="#454f5a" stroke-width="3"/><circle cx="470" cy="270" r="6" fill="#6b7886" stroke="#454f5a" stroke-width="2"/>`;
+  for(const x of [494,528,562,596])s+=`<path d="M${x} 362v20M${x-8} 362h16" stroke="#8c6a3c" stroke-width="3.5"/>`;
+  s+=`<g fill="#2fb59a" stroke="#1d7a66" stroke-width="1"><circle cx="520" cy="352" r="6"/><circle cx="532" cy="346" r="4"/><circle cx="508" cy="404" r="6"/><circle cx="560" cy="344" r="5"/><circle cx="588" cy="352" r="4"/><circle cx="600" cy="404" r="5"/></g><g fill="#d9843c"><circle cx="522" cy="354" r="2"/><circle cx="510" cy="406" r="2"/><circle cx="562" cy="346" r="2"/><circle cx="602" cy="406" r="2"/></g>`;
+  s+=`<g transform="translate(540 372)"><path d="M-14-4h28l-4 13h-20z" fill="#7a5a3a"/><circle cx="-8" cy="-8" r="4" fill="#d9843c"/><circle cx="-1" cy="-9" r="4" fill="#2fb59a"/><circle cx="7" cy="-7" r="4" fill="#d9843c"/><circle cx="-8" cy="12" r="3.5" fill="#222"/><circle cx="8" cy="12" r="3.5" fill="#222"/></g><circle cx="598" cy="366" r="12" fill="#ffd45a" opacity=".3"/><circle cx="598" cy="366" r="4" fill="#ffd45a"/>`;
+  /* ---- wet Pacific air: clouds and rain ---- */
+  s+=`<g class="wet" id="wet"><g class="cloud">${cloud(40,190,1)}${cloud(-20,120,.8,.8)}${cloud(120,158,.7,.85)}</g><g class="rain" stroke="#bfe0ff" stroke-width="2.2">${[...Array(18)].map((_,i)=>`<line x1="${146+i*9}" y1="${178+(i%4)*10}" x2="${142+i*9}" y2="${192+(i%4)*10}" style="animation-delay:${(i%5)*.2}s"/>`).join('')}</g></g>`;
+  return s},
+ spots:[{x:78,y:250,t:'Wet air from the Pacific',b:'Winds push ocean air toward the land. It is full of water vapour. When it hits the mountains, it has to rise.'},
+  {x:255,y:166,t:'Coast Mountains: the rain catchers',b:'Rising air cools, and cool air cannot hold as much water. Clouds form, and rain or snow falls on the ocean side, feeding waterfalls and rivers.'},
+  {x:186,y:262,t:'Temperate rainforest',b:'The coast is mild and very wet, so giant trees like Douglas-fir and western red cedar grow here. Some cedars are over 1,000 years old.'},
+  {x:312,y:278,t:'Salmon rivers and bears',b:'Salmon hatch in rivers, swim to the ocean, then return to the stream where they were born to lay eggs. Bears, eagles and people all depend on them.'},
+  {x:405,y:268,t:'The rain shadow: orchards and lake',b:'By the time the air crosses the mountains, it has lost most of its water. Valleys like the Okanagan are dry and sunny. Farmers use lake and river water to grow apples, cherries and grapes.'},
+  {x:596,y:206,t:'The Rocky Mountains',b:'These mountains are tall, sharp and snowy. Their rock is stacked in layers that were pushed up and tilted. Mountain goats and bighorn sheep live here. Banff and Jasper national parks protect parts of them.'},
+  {x:668,y:212,t:'Glacier and icefield',b:'High snow packs into ice and creeps downhill as a glacier. Meltwater from the Columbia Icefield flows toward three oceans: the Pacific, the Arctic and the Atlantic.'},
+  {x:540,y:388,t:'Copper mine',b:'Mountains are full of metals. Mines in British Columbia dig out copper, which carries electricity in wires, and other minerals. Miners work in tunnels held up by wooden and steel supports.'}],
+ init(svg,st){const w=svg.querySelector('#wet');st.apply=i=>{w.style.display=i===0?'':'none'};st.apply(0)}},
+
+plains:{color:'#b88207',gnd:'#8d8a85',aria:'A drawn Prairie scene with a grain elevator and a freight train, a farmhouse and red barn, wheat and canola fields, an oil pumpjack, cattle and bison, a thunderstorm far away, a chinook arch in the sky and badlands with dinosaur bones. Underground are oil and a layer of potash. A season button switches between summer and winter.',
+ toggle:{label:'Season',opts:['Summer','Winter']},
+ draw(){seed=11;let s=skyBG+sunEl(94,64);
+  s+=`<defs>
+   <linearGradient id="plBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a56a"/><stop offset=".5" stop-color="#b3743f"/><stop offset="1" stop-color="#8f5a31"/></linearGradient>
+   <linearGradient id="plStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".55" stop-color="#9aa6b6"/><stop offset="1" stop-color="#4b566a"/></linearGradient>
+   <linearGradient id="plWheat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c84a"/><stop offset="1" stop-color="#b98d22"/></linearGradient>
+   <clipPath id="plSoil"><rect x="0" y="310" width="800" height="130"/></clipPath>
+  </defs>`;
+  /* distant storm: anvil cloud with rain curtain and lightning */
+  s+=`<g class="summer-only" opacity=".95"><ellipse cx="290" cy="100" rx="100" ry="18" fill="url(#plStorm)"/><ellipse cx="270" cy="86" rx="64" ry="24" fill="#cfd6df"/><ellipse cx="316" cy="82" rx="46" ry="22" fill="#e6eaf0"/><ellipse cx="292" cy="112" rx="78" ry="14" fill="#4b566a"/></g>`;
+  s+=`<g class="summer-only"><g stroke="#7e8da3" stroke-width="2.4" opacity=".55">${[...Array(16)].map((_,i)=>`<line x1="${232+i*8}" y1="118" x2="${226+i*8}" y2="${176+(i%3)*8}"/>`).join('')}</g>`;
+  s+=`<path d="M300 120l-8 22h8l-10 28" fill="none" stroke="#fff3a3" stroke-width="2.6" stroke-linejoin="round"/></g>`;
+  s+=`<g class="winter-only"><ellipse cx="290" cy="104" rx="96" ry="16" fill="#aab6c6"/><ellipse cx="270" cy="92" rx="60" ry="20" fill="#d9e0e9"/><ellipse cx="318" cy="90" rx="42" ry="17" fill="#e8edf3"/><g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8">${[...Array(14)].map((_,i)=>`<path d="M${236+i*9} ${118+(i%3)*14}l-10 ${40+(i%4)*8}"/>`).join('')}</g><path d="M200 262q60-14 140-6M230 276q70-12 150-4" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/></g>`;
+  s+=cloud(150,40,1,.9)+cloud(520,38,.8,.85)+cloud(430,64,.55,.8);
+  /* chinook arch: a white wall of cloud with blue clear sky beneath */
+  s+=`<path d="M470 150Q610 34 750 150" stroke="#fff" stroke-width="24" fill="none" opacity=".92" stroke-linecap="round"/><path d="M492 150Q610 62 728 150" fill="var(--sky1)" opacity=".75"/>`;
+  s+=`<path d="M470 112Q610 4 750 112" stroke="#fff" stroke-width="9" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  /* distant horizon, flat fields in a quilt of colours */
+  s+=`<path d="M0 286Q120 270 240 284T500 280T800 286V316H0z" fill="#8fb0c0" opacity=".6"/>`;
+  /* flat quilt of fields that shrink toward the horizon */
+  {const xt=x=>400+(x-400)*.5,Y0=266,Y1=310;
+   const patch=(xb0,xb1,c,rows)=>{let o=`<path d="M${xt(xb0)} ${Y0}L${xt(xb1)} ${Y0}L${xb1} ${Y1}L${xb0} ${Y1}z" fill="${c}"/>`;for(let r=1;r<rows;r++){const a=xb0+(xb1-xb0)*r/rows;o+=`<path d="M${f(xt(a))} ${Y0}L${f(a)} ${Y1}" stroke="#000" stroke-opacity=".10" stroke-width="1.4"/>`}return o};
+   s+=`<rect x="0" y="${Y0-2}" width="800" height="${Y1-Y0+2}" fill="#7fae4e"/>`;
+   s+=`<g class="summer-only">`+patch(-200,60,'#86b856',8)+patch(60,250,'#e0b640',8)+patch(250,420,'#f6d21e',7)+patch(420,600,'#6fa844',7)+patch(600,760,'#d9ae38',6)+patch(760,1000,'#8fbf5a',6)+`</g>`;
+   s+=`<path d="M0 ${Y0}H800" stroke="#cfe0cf" stroke-width="3" opacity=".5"/>`}
+  s+=`<g class="winter-only"><path d="M0 264H800V312H0z" fill="#f2f6fb"/><path d="M0 284Q140 276 300 285T800 282V312H0z" fill="#fff"/><path d="M-100 310L260 266M0 310L330 266M140 310L370 266M300 310L420 266M460 310L470 266M620 310L520 266M780 310L560 266" stroke="#d3deea" stroke-width="2" opacity=".8"/></g>`;
+  /* a shelterbelt: a row of trees planted to block wind */
+  for(let i=0;i<8;i++)s+=`<circle cx="${562+i*11}" cy="${266-(i%2)*3}" r="${7+(i%3)}" fill="${i%2?'#3a6b34':'#2f5a2e'}"/>`;
+  /* ---- grain elevator, railway and freight train ---- */
+  s+=`<g transform="translate(92 0)"><rect x="0" y="176" width="36" height="132" fill="#f0eadb"/><rect x="0" y="176" width="12" height="132" fill="#000" opacity=".07"/><path d="M-5 176L18 148L41 176z" fill="#a8443a"/><rect x="36" y="224" width="28" height="84" fill="#d9d2bd"/><path d="M36 224L50 208L64 224z" fill="#a8443a"/><rect x="10" y="236" width="16" height="72" fill="#7a5a3a"/><rect x="12" y="196" width="12" height="18" fill="#6b5a45"/><path d="M18 148v-14" stroke="#555" stroke-width="3"/><rect x="22" y="148" width="40" height="3" fill="#6b5a45" opacity="0"/><path d="M5 192h26M5 204h26" stroke="#d6cfb7" stroke-width="2"/><text x="18" y="238" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#a8443a" text-anchor="middle" transform="rotate(-90 18 238)" opacity="0"></text></g>`;
+  s+=`<rect x="0" y="306" width="330" height="4" fill="#4a3f36"/><path d="M0 310h330" stroke="#2c2620" stroke-width="2"/>`;
+  s+=`<g class="summer-only">`+[0,1,2].map(i=>`<g transform="translate(${160+i*52} 286)"><rect width="46" height="18" rx="2" fill="${i%2?'#8a8a86':'#a8443a'}"/><path d="M0 4h46" stroke="#0003" stroke-width="1.5"/><circle cx="9" cy="20" r="3.5" fill="#222"/><circle cx="37" cy="20" r="3.5" fill="#222"/></g>`).join('')+`</g>`;
+  /* ---- farm: house and red barn with a silo ---- */
+  s+=`<g transform="translate(436 0)"><rect x="0" y="262" width="52" height="46" fill="#b9382d"/><path d="M-4 262L26 240L56 262z" fill="#8a2a20"/><rect x="21" y="282" width="12" height="26" fill="#f3ead6"/><path d="M0 262L52 308M52 262L0 308" stroke="#f3ead6" stroke-width="1.6" opacity=".7"/><rect x="58" y="248" width="16" height="60" fill="#c8cfd4"/><path d="M58 248Q66 238 74 248z" fill="#9aa5ad"/><rect x="84" y="284" width="30" height="24" fill="#f0e4c8"/><path d="M80 284L99 270L118 284z" fill="#6b4c36"/><rect x="95" y="292" width="8" height="8" fill="#9ccfe8"/></g>`;
+  /* ---- pumpjack ---- */
+  s+=`<rect x="318" y="290" width="40" height="10" fill="#444"/><path d="M328 290l12-48 12 48z" fill="#666"/><g transform="translate(340 242)"><g class="pump"><path d="M-34 0h56" stroke="#e8e0cf" stroke-width="9" stroke-linecap="round"/><path d="M-34 0l-6 14 10 2z" fill="#e8e0cf"/><path d="M22 0v30" stroke="#555" stroke-width="3"/></g></g>`;
+  /* ---- cattle and bison ---- */
+  const cow=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-12" rx="17" ry="9" fill="#6b3f26"/><rect x="-13" y="-6" width="4" height="12" fill="#4f2d1b"/><rect x="9" y="-6" width="4" height="12" fill="#4f2d1b"/><circle cx="-19" cy="-16" r="6" fill="#6b3f26"/><path d="M-22-22l-3-4M-17-22l1-5" stroke="#e8dcc2" stroke-width="2"/></g>`;
+  const bison=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22-10Q-20-30 -2-30Q14-30 20-14L20-4H-14Z" fill="#4a2f1d"/><path d="M-26-8Q-30-6-28 2L-20 4L-16-6z" fill="#6a4a30"/><circle cx="-23" cy="-8" r="2" fill="#222"/><path d="M-27-14q-6-4-4-9" stroke="#e8dcc2" stroke-width="2.4" fill="none"/><rect x="-12" y="-6" width="4" height="12" fill="#3b2415"/><rect x="10" y="-6" width="4" height="12" fill="#3b2415"/></g>`;
+  s+=cow(590,308,.8)+cow(616,305,.7)+bison(650,308,.9)+bison(688,306,.75)+bison(716,308,.65);
+  /* ---- badlands with a dinosaur in the layers ---- */
+  s+=`<path d="M690 310V262Q702 244 722 252Q740 232 764 248Q780 236 800 254V310z" fill="url(#plBad)"/><path d="M690 296H800M696 284H800M710 272H790" stroke="#fff2d8" stroke-width="2" opacity=".28"/>`;
+  s+=`<g transform="translate(746 296)" stroke="#f4ecd8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".95"><path d="M-14 0q4-8 14-8t14 4q4-2 8 2"/><path d="M-8-6l-2 8M-2-8l-1 9M4-8l1 8"/></g>`;
+  /* ---- ground slab with layers ---- */
+  s+=slab([[24,'#4a3320'],[40,'#7a5a39'],[66,'#8d8a85']]);
+  s+=dots(40,0,800,312,440,'#00000022',2)+dots(26,0,800,314,440,'#ffffff16',1.6);
+  /* ---- underground: oil pool, potash layer, ancient seashell fossils ---- */
+  s+=`<rect x="0" y="388" width="800" height="22" fill="#e3b8a6"/><rect x="0" y="388" width="800" height="22" fill="url(#plWheat)" opacity="0"/>`;
+  s+=dots(36,0,800,390,408,'#fff5f0',2.6)+dots(20,0,800,392,408,'#c98c76',1.8);
+  s+=`<path d="M340 310V396" stroke="#262626" stroke-width="4"/>`;
+  s+=`<path d="M290 396Q340 370 400 396Q420 408 396 414Q340 422 292 412Q276 406 290 396z" fill="#17171b"/><path d="M300 398Q340 384 384 398" stroke="#4a4a56" stroke-width="2" fill="none" opacity=".7"/>`;
+  s+=`<g fill="#e8dcc2" opacity=".9"><path d="M120 360q6-10 16-4q-2 10-16 4zM140 346q4-8 12-3q-2 8-12 3zM560 352q6-10 16-4q-2 10-16 4z"/></g><path d="M126 360l5-2M146 346l4-2M566 352l5-2" stroke="#8a7a5a" stroke-width="1.2"/>`;
+  s+=`<g transform="translate(640 372)" fill="#f4efe0"><rect x="-22" y="-3" width="44" height="6" rx="3"/><circle cx="-22" cy="-4" r="5"/><circle cx="-22" cy="4" r="5"/><circle cx="22" cy="-4" r="5"/><circle cx="22" cy="4" r="5"/></g>`;
+  /* ---- winter overlay: snow on the land, frosty sky ---- */
+  s+=`<g class="winter-only" id="plWin" opacity="0"><rect x="0" y="-90" width="800" height="400" fill="#dbe6f1" opacity=".38"/><path d="M87 176L110 148L133 176z" fill="#fff" opacity=".85"/><path d="M432 262L462 240L492 262z" fill="#fff" opacity=".85"/><path d="M516 284L535 270L554 284z" fill="#fff" opacity=".85"/><path d="M690 258Q710 246 730 254Q748 236 770 250Q786 242 800 256V262H690z" fill="#fff" opacity=".9"/><g fill="#fff" opacity=".9">${[...Array(36)].map((_,i)=>`<circle cx="${(i*47)%800}" cy="${-40+((i*61)%330)}" r="${1.6+(i%3)*.7}"/>`).join('')}</g></g>`;
+  return s},
+ spots:[{x:116,y:204,t:'Grain elevator and train',b:'Farmers store grain here before it ships out by train. Old wooden elevators were once the tallest buildings on the Prairies, and you could see them from far away across the flat land.'},
+  {x:296,y:284,t:'Wheat and canola fields',b:'Flat land and rich dark soil make huge farms. In July, canola flowers turn whole fields bright yellow. Wheat turns golden before harvest.'},
+  {x:370,y:252,t:'Oil pumpjack',b:'A pumpjack lifts oil from deep underground. Alberta has huge oil and natural gas deposits.'},
+  {x:350,y:402,t:'Potash and ancient sea floor',b:'Long ago a shallow sea covered the Prairies. It left salty layers deep underground. Saskatchewan mines potash from them, and farmers spread it on fields as fertilizer. The same rocks hold oil and shell fossils.'},
+  {x:598,y:276,t:'Cattle and bison',b:'Dry grassland is good for grazing. Alberta raises more beef cattle than any other province. Huge herds of bison once roamed the Prairies, and small herds live in parks like Grasslands National Park today.'},
+  {x:290,y:150,t:'Prairie storms',b:'In summer, hot air rises fast over the flat land and builds tall thunderstorms. They bring heavy rain, but also hail that can flatten crops in minutes. In winter, the same open land gets blizzards: wind sweeps snow across the fields so hard you can barely see.'},
+  {x:610,y:98,t:'Chinook arch',b:'A chinook is a warm, dry wind from the mountains. People call it a snow eater, because it can melt snow in hours. Press Winter to see it over a snowy Prairie.'},
+  {x:742,y:262,t:'Badlands and dinosaur bones',b:'Wind and water carved this dry land into hills and gullies. Near Drumheller, the layers hold dinosaur fossils.'}],
+ init(svg,st){const w=svg.querySelector('#plWin');st.apply=i=>{svg.classList.toggle('is-winter',i===1);svg.classList.toggle('is-summer',i===0);if(w)w.setAttribute('opacity',i===1?'1':'0')};st.apply(0)}},
+
+shield:{color:'#be123c',gnd:'#7a7068',aria:'A Canadian Shield scene with bare ancient rock, glacier scratches, lakes, boreal forest, a mine headframe and a hydroelectric dam.',
+ draw(){seed=5;let s=skyBG+sunEl(640,70)+cloud(180,80,1,.9);
+  s+=`<path d="M0 300Q60 262 130 290T250 282T380 296T520 280T650 294T800 286V312H0z" fill="#9a9087"/>`;
+  s+=`<path d="M0 312Q120 296 220 308T360 306T520 300T800 304V316H0z" fill="#8a8077"/>`;
+  s+=`<path d="M360 306Q410 292 470 306" fill="#5aa3d8"/><ellipse cx="415" cy="306" rx="46" ry="6" fill="#5aa3d8"/>`;
+  for(let x=10;x<175;x+=14)s+=tree(x,304-rnd()*6,.9+rnd()*.6,rnd()>.4?'#2b5f3a':'#214d31');
+  s+=`<g transform="translate(300 292)"><path d="M0 14L90 6V26L0 30z" fill="#a89c91"/>${[...Array(7)].map((_,i)=>`<path d="M${8+i*11} ${15-i*.9}l6 8M${6+i*11} ${20-i*.9}l6 8" stroke="#5e554d" stroke-width="1.6"/>`).join('')}<path d="M72 -6l22 6-22 6" stroke="#fff" stroke-width="3" fill="none"/></g>`;
+  s+=`<g transform="translate(520 205)"><path d="M0 105L14 10L28 105" fill="none" stroke="#3a3f47" stroke-width="5"/><path d="M-4 105L14 18M32 105L14 18" stroke="#3a3f47" stroke-width="4"/><circle cx="14" cy="8" r="10" fill="#e0b640" stroke="#3a3f47" stroke-width="3"/><path d="M14 8V2M14 8h6" stroke="#3a3f47" stroke-width="2"/><rect x="26" y="70" width="40" height="36" fill="#777c85"/></g>`;
+  s+=`<rect x="610" y="262" width="26" height="46" fill="#aeb4bc"/><path d="M636 262l54 46v0h-54z" fill="#93a1ad"/><path d="M690 308V270l32 38z" fill="#5aa3d8"/><rect x="610" y="262" width="12" height="46" fill="#c4c9d0"/><path d="M700 250v60M720 240v70" stroke="#666" stroke-width="2" opacity="0"/><g stroke="#2b3138" stroke-width="2" fill="none"><path d="M730 200v108M730 215l-24 18M730 215l24 18"/><path d="M706 233Q640 220 640 262" stroke-dasharray="3 3"/></g><path d="M640 308q10-12 22 0M660 308q10-12 22 0" stroke="#fff" stroke-width="3" fill="none"/>`;
+  s+=slab([[26,'#807a72'],[44,'#a69a8e'],[64,'#7a7068']])+`<path d="M0 360Q200 340 400 372T800 350" stroke="#c9a7a0" stroke-width="10" fill="none" opacity=".6"/><path d="M0 395Q220 380 420 410T800 392" stroke="#b9b1a8" stroke-width="8" fill="none" opacity=".6"/>`;
+  s+=`<path d="M534 312V400M534 400H600M534 372H480" stroke="#3a3f47" stroke-width="7"/>`+dots(14,440,620,368,404,'#f2c54a',3.4);
+  return s},
+ spots:[{x:150,y:285,t:'Boreal forest',b:'Spruce, pine and tamarack grow in thin soil. Moose, wolves and black bears live here. First Nations like the Cree and Anishinaabe have lived across the Shield for thousands of years.'},
+  {x:215,y:262,t:'Ancient bare rock',b:'Some Shield rock is more than 2.5 billion years old, among the oldest on Earth. Glaciers stripped the soil off and left the rock bare.'},
+  {x:340,y:268,t:'Glacier scratches',b:'Moving ice dragged stones across the rock and left long scratches called striations. They show which way the ice flowed.'},
+  {x:415,y:290,t:'Countless lakes',b:'Glaciers scooped out hollows in the hard rock. When the ice melted, water filled them.'},
+  {x:534,y:235,t:'Mine headframe',b:'This tower holds the cables that lift miners and rock from deep underground. Nickel, copper, gold and more come from the Shield.'},
+  {x:660,y:240,t:'Hydroelectric dam',b:'Rivers drop over hard rock. A dam uses that falling water to spin turbines and make electricity (hydroelectricity).'}]},
+
+greatlakes:{color:'#15803d',gnd:'#6f6a62',aria:'A Great Lakes scene with a factory, a freighter on the lake, ship locks, Niagara Falls, orchards and a city skyline.',
+ draw(){seed=9;let s=skyBG+sunEl(250,62)+cloud(520,70,1,.9);
+  s+=`<g fill="#7c8ea3" opacity=".9"><rect x="690" y="130" width="22" height="180"/><rect x="716" y="170" width="30" height="140"/><rect x="750" y="200" width="30" height="110"/><rect x="668" y="230" width="22" height="80"/><path d="M700 130l-3-70h3l-3 70" /><rect x="697" y="64" width="6" height="68"/></g><ellipse cx="700" cy="150" rx="12" ry="6" fill="#aab6c6"/><g fill="#fff" opacity=".5">${[...Array(10)].map((_,i)=>`<rect x="${694+(i%2)*10}" y="${150+i*14}" width="4" height="5"/>`).join('')}</g>`;
+  s+=`<rect x="0" y="296" width="800" height="14" fill="#7fae5a"/>`;
+  s+=`<path d="M0 296H330V310H0z" fill="#2b79b8"/><path d="M0 302q16-6 33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0" stroke="#8cc8f0" stroke-width="2" fill="none"/>`;
+  s+=`<g transform="translate(150 290)"><path d="M0 0h100l14-12H-10z" fill="#c9332b"/><rect x="-10" y="-12" width="124" height="6" fill="#222"/><rect x="82" y="-30" width="26" height="18" fill="#f4f0e6"/><rect x="86" y="-36" width="18" height="6" fill="#d8d2c0"/><path d="M-10 -6v8" stroke="#fff"/></g>`;
+  s+=`<g><rect x="360" y="278" width="60" height="32" fill="#3f8ec9"/><rect x="420" y="262" width="52" height="48" fill="#2f7ab8" opacity=".95"/><rect x="472" y="246" width="40" height="64" fill="#2b6ea8"/><path d="M360 278v-10h60M420 262v-8h52M472 246v-8h40" stroke="#9aa7b4" stroke-width="5" fill="none"/><g transform="translate(436 252)"><path d="M0 0h30l5-8H-5z" fill="#c9332b"/><rect x="18" y="-16" width="10" height="9" fill="#f4f0e6"/></g></g>`;
+  s+=`<path d="M530 310V248H585V310z" fill="#8a8e96"/><path d="M585 248V310H620V300H612V248z" fill="#6c7078"/><g stroke="#fff" stroke-width="5" opacity=".95">${[...Array(6)].map((_,i)=>`<path d="M${548+i*6} 252v56"/>`).join('')}</g><ellipse cx="560" cy="310" rx="30" ry="8" fill="#e8f3fb" opacity=".8"/>`;
+  for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=630+i*30+(r*14),y=296+r*10;s+=`<circle cx="${x}" cy="${y}" r="10" fill="#4d8a3a"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#e0524a"/><circle cx="${x+4}" cy="${y+2}" r="3" fill="#e0524a"/>`}
+  s+=`<g fill="#6b6f77"><rect x="30" y="226" width="90" height="70"/><rect x="44" y="190" width="14" height="40"/><rect x="82" y="200" width="14" height="30"/></g><g fill="#c9ced6" opacity=".8" class="fogband"><ellipse cx="52" cy="178" rx="22" ry="10"/><ellipse cx="72" cy="162" rx="26" ry="11"/><ellipse cx="92" cy="186" rx="20" ry="9"/></g><g fill="#fff" opacity=".7">${[...Array(9)].map((_,i)=>`<rect x="${36+(i%3)*28}" y="${236+Math.floor(i/3)*18}" width="14" height="9"/>`).join('')}</g>`;
+  s+=slab([[22,'#6f5233'],[44,'#8a8780'],[64,'#6f6a62']]);
+  return s},
+ spots:[{x:60,y:215,t:'Factories',b:'Cars, steel and food products are made here, close to the people, the farms and the shipping routes.'},
+  {x:205,y:268,t:'Lake freighter',b:'Long ships called lakers carry grain, iron ore and other goods across the Great Lakes.'},
+  {x:440,y:238,t:'Locks lift ships',b:'Ships cannot climb hills. A lock is a chamber that fills or empties with water to lift or lower a ship. The Welland Canal locks lift ships about 100 metres.'},
+  {x:565,y:228,t:'Niagara Falls',b:'Water drops over the Niagara Escarpment, a long ridge of hard rock. Ships go around the falls through the Welland Canal.'},
+  {x:700,y:282,t:'Orchards and vineyards',b:'Warm summers and rich soil near the lakes grow peaches, apples and grapes.'},
+  {x:730,y:110,t:'Big cities',b:'About half of all Canadians live in this small region, in cities like Toronto, Ottawa and Montréal.'}]},
+
+atlantic:{color:'#6d28d9',gnd:'#6b6962',aria:'A drawn Atlantic coast cross-section: rounded old mountains with spruce forest, red cliffs with potato fields, a lighthouse, a fishing wharf with lobster traps, a boat, cod swimming over the Grand Banks, fog where cold and warm currents meet, and a tide post.',
+ toggle:{label:'The tide at the wharf',opts:['Low tide','High tide']},
+ draw(){seed=13;let s=skyBG+sunEl(110,60)+cloud(380,40,.9,.9)+cloud(600,10,.7,.7);
+  /* old rounded Appalachian hills, three layers */
+  s+=`<path d="M0 310V196Q50 120 120 168Q170 118 232 176Q280 150 316 214V310z" fill="#7aa378"/>`;
+  s+=`<path d="M0 310V236Q70 168 150 220Q215 178 290 240V310z" fill="#4f7f4b"/>`;
+  /* spruce forest on the hills */
+  for(let i=0;i<13;i++){s+=tree(20+i*20+(i%3)*4,262+(i%4)*6,.75+(i%3)*.12,i%2?'#245c35':'#2f6b3a')}
+  /* PEI: red cliff, red soil, potato rows */
+  s+=`<path d="M296 310V262Q330 248 372 256L420 250Q432 262 438 310z" fill="#b8563a"/><path d="M296 262Q340 240 420 246V262Q360 252 296 272z" fill="#7b9c4a"/>`;
+  s+=`<path d="M300 258Q356 244 418 250" stroke="#9b4228" stroke-width="2" fill="none"/>`;
+  s+=[...Array(10)].map((_,i)=>`<path d="M${302+i*12} 262q4-8 8-3" stroke="#5f8a34" stroke-width="3" fill="none"/>`).join('');
+  s+=`<path d="M300 276h130M304 290h128" stroke="#8a3d24" stroke-width="2" opacity=".5"/>`;
+  /* lighthouse on the headland */
+  s+=`<path d="M420 310Q432 258 462 252Q500 250 520 310z" fill="#8a3d2a"/><g transform="translate(448 196)"><path d="M0 56L7 0H23L30 56z" fill="#f5f2ea"/><path d="M4 14H26L25 24H5zM2 36H28L27 46H3z" fill="#d8392f"/><rect x="5" y="-9" width="20" height="9" fill="#333"/><path d="M15-16l-7 7h14z" fill="#d8392f"/><g class="beam"><path d="M25-5L140-30V20z" fill="#fff6c8" opacity=".55"/></g></g>`;
+  s+=slab([[22,'#7b4a35'],[44,'#8a8780'],[64,'#6b6962']]);
+  /* sea, back layer (never moves) and sea floor with the Grand Banks plateau */
+  s+=`<path d="M508 300H800V440H508z" fill="#1f5686"/>`;
+  s+=`<path d="M508 410Q560 420 600 408Q680 384 740 390Q780 392 800 388V440H508z" fill="#c9b27a"/><path d="M600 408Q680 384 740 390Q780 392 800 388" stroke="#8c7440" stroke-width="2" fill="none"/>`;
+  /* cod school and a lobster on the bottom */
+  s+=[[640,360],[666,372],[688,352],[704,368],[724,356],[652,346],[740,374]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0q9-8 18 0q-9 8-18 0zM18 0l8-6v12z" fill="#e6b972" stroke="#5b4220" stroke-width="1"/><circle cx="4" cy="-1" r="1.5" fill="#222"/></g>`).join('');
+  s+=`<g transform="translate(548 400)"><ellipse cx="12" cy="0" rx="14" ry="6" fill="#c8331f"/><path d="M-4 -2l-10-8M-4 2l-10 8M26 -3l8 -6M26 3l8 6" stroke="#c8331f" stroke-width="3" fill="none"/><circle cx="-14" cy="-10" r="4" fill="#c8331f"/></g>`;
+  /* moving sea: tide at the wharf */
+  s+=`<g class="sea-level" id="sea" style="transform:translateY(0)"><path d="M508 300H800V470H508z" fill="#2b6ea8" opacity=".9"/><path d="M508 300q14-6 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#8cc8f0" stroke-width="3" fill="none"/>`;
+  s+=`<g transform="translate(640 284)"><path d="M0 8L12 28H84L98 8z" fill="#d84a3a"/><rect x="-2" y="2" width="102" height="6" fill="#f5f2ea"/><rect x="58" y="-20" width="26" height="24" fill="#f5f2ea"/><rect x="62" y="-16" width="8" height="8" fill="#6aaee0"/><path d="M20-4v-24M20-28l14 4" stroke="#444" stroke-width="3"/></g></g>`;
+  s+=`<text x="612" y="432" fill="#fff" stroke="#0b2a4a" stroke-width="3" paint-order="stroke" font-family="Manrope,sans-serif" font-weight="800" font-size="12" opacity=".85">Grand Banks: shallow sea floor</text>`;
+  /* fishing wharf with traps (on pilings, drawn over the sea) */
+  s+=`<g><rect x="520" y="296" width="100" height="8" fill="#8c6a3c"/>${[528,552,578,604].map(x=>`<rect x="${x}" y="296" width="7" height="${x>560?100:70}" fill="#6b4c26"/>`).join('')}<g fill="#caa15a" stroke="#6b4c26" stroke-width="2"><rect x="528" y="268" width="30" height="28" rx="3"/><rect x="560" y="276" width="26" height="20" rx="3"/><rect x="540" y="242" width="28" height="26" rx="3"/></g><path d="M532 272h22M532 282h22M544 248h20M544 258h20" stroke="#6b4c26" stroke-width="1.5"/><rect x="592" y="274" width="14" height="22" fill="#d84a3a"/></g>`;
+  /* fog band where cold meets warm */
+  s+=`<g fill="#fff" opacity=".6" class="fogband"><ellipse cx="690" cy="205" rx="95" ry="18"/><ellipse cx="760" cy="238" rx="80" ry="15"/><ellipse cx="640" cy="246" rx="70" ry="13"/></g>`;
+  /* tide post */
+  s+=`<g id="post"><rect x="776" y="190" width="10" height="250" fill="#8c6a3c"/>${[...Array(9)].map((_,i)=>`<path d="M776 ${206+i*24}h-12" stroke="#f5f2ea" stroke-width="3"/>`).join('')}</g>`;
+  return s},
+ spots:[{x:150,y:170,t:'Rounded Appalachians',b:'These mountains are hundreds of millions of years old. Wind, rain and ice have worn them down into rounded hills covered with spruce and fir forest.'},
+  {x:362,y:232,t:'Red soil of Prince Edward Island',b:'Iron in the soil rusts to red, so the cliffs and fields are red. Prince Edward Island is famous for growing potatoes.'},
+  {x:463,y:178,t:'Lighthouse',b:'Lighthouses warn ships about rocks and shallow water. Fog and storms are common on this coast, so a bright light and a foghorn matter.'},
+  {x:560,y:232,t:'Fishing wharf',b:'Fishers stack wooden and wire lobster traps on the wharf. They put bait inside, sink the traps to the sea floor and haul them up by boat. Lobster is one of the most valuable seafoods Canada sells.'},
+  {x:722,y:394,t:'Cod and the Grand Banks',b:'The Grand Banks are a huge underwater shelf off Newfoundland where the sea is shallow. For hundreds of years it was one of the richest fishing places on Earth. In 1992 Canada stopped the cod fishery because too few fish were left.'},
+  {x:700,y:208,t:'Fog where cold meets warm',b:'Cold water from the Labrador Current meets warm air over the Gulf Stream near the Grand Banks. The air cools, water vapour condenses, and thick fog forms. This is one of the foggiest places in the world.'},
+  {x:781,y:300,t:'Bay of Fundy tides',b:'The Bay of Fundy has the highest tides in the world: the water can rise more than 14 metres. Use the tide buttons to see the wharf water rise and fall, then open the Tide lab below to see it for yourself.'}],
+ init(svg,st){const sea=svg.querySelector('#sea');st.apply=i=>{sea.style.transform=i===0?'translateY(34px)':'translateY(-46px)'};st.apply(0)}},
+
+arctic:{color:'#0284c7',gnd:'#a9c9dd',aria:'An Arctic scene with caribou, tundra, an inuksuk, houses on stilts, sea ice and frozen ground underneath.',
+ toggle:{label:'Season',opts:['Summer','Winter']},
+ draw(){seed=17;let s=skyBG+`<circle cx="660" cy="86" r="24" fill="var(--sun)" opacity=".9"/><circle cx="660" cy="86" r="40" fill="var(--sun)" opacity=".16"/>`+cloud(260,70,1,.85);
+  s+=`<path d="M0 300Q200 290 400 298T520 296V312H0z" fill="#b9b49a"/><g class="summer-only"><path d="M0 300Q200 290 400 298T520 296V312H0z" fill="#9aa06a"/>${dots(40,0,510,298,308,'#d36f8d',2.2)}${dots(30,0,510,298,310,'#e8d56a',2)}</g><g class="winter-only"><path d="M0 298Q200 288 400 296T520 294V312H0z" fill="#f4f8fc"/></g>`;
+  s+=`<path d="M520 312V298H800V312z" fill="#cfe3f0"/><path d="M520 300H800V312H520z" fill="#3b86b8"/>`;
+  s+=[[560,306,50],[640,308,70],[720,306,56]].map(([x,y,w])=>`<path d="M${x} ${y}q${w/2} -12 ${w} 0l-4 6h-${w-8}z" fill="#fbfeff"/>`).join('');
+  s+=`<g class="summer-only"><ellipse cx="600" cy="306" rx="30" ry="4" fill="#3b86b8"/></g><ellipse cx="672" cy="307" rx="9" ry="3" fill="#1d3a4f"/><circle cx="672" cy="304" r="5" fill="#2a3b4a"/>`;
+  s+=`<g transform="translate(210 250)" fill="#8a8680"><rect x="-12" y="46" width="24" height="12" rx="2"/><rect x="-14" y="36" width="28" height="10" rx="2" fill="#9b968f"/><rect x="-6" y="24" width="12" height="12" rx="2"/><rect x="-26" y="36" width="12" height="22" rx="2"/><rect x="14" y="36" width="12" height="22" rx="2"/><rect x="-7" y="12" width="14" height="12" rx="2" fill="#9b968f"/><rect x="-5" y="2" width="10" height="10" rx="3"/></g>`;
+  const house=(x,c)=>`<g transform="translate(${x} 266)"><path d="M-3 44v-8M33 44v-8" stroke="#6b5a45" stroke-width="4"/><rect x="-6" y="14" width="42" height="24" fill="${c}"/><path d="M-9 14l27-14 27 14z" fill="#e8e3da"/><rect x="6" y="22" width="9" height="9" fill="#bfe0f2"/></g>`;
+  s+=house(380,'#d8584a')+house(440,'#3f8ec9')+house(490,'#e6b93d');
+  const car=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#6a5a49"><ellipse cx="0" cy="-8" rx="13" ry="7"/><rect x="-10" y="-3" width="3" height="11"/><rect x="7" y="-3" width="3" height="11"/><circle cx="-15" cy="-13" r="4.5"/><path d="M-17-17l-4-9l-4 2M-17-17l4-9l5 1" stroke="#4a3d30" stroke-width="2" fill="none"/></g>`;
+  s+=car(70,305,1.1)+car(110,308,1)+car(150,304,.9);
+  s+=`<g class="winter-only"><path d="M0 298Q200 288 400 296" stroke="#fff" stroke-width="8" fill="none" opacity=".9"/></g>`;
+  s+=`<rect x="0" y="312" width="800" height="128" fill="#d9e6ef"/><g class="active-layer" id="al"><rect x="0" y="312" width="800" height="42" fill="#7a5a3a"/>${dots(30,0,800,316,350,'#5a4128',3)}</g><rect x="0" y="354" width="800" height="86" fill="#a9c9dd"/><g stroke="#e9f6ff" stroke-width="3" opacity=".9">${[...Array(7)].map((_,i)=>`<path d="M${40+i*115} ${368+(i%3)*14}q30 -8 70 4"/>`).join('')}</g><text x="14" y="338" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#f5e9d8">Active layer</text><text x="14" y="384" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#16405c">Permafrost</text>`;
+  return s},
+ spots:[{x:110,y:262,t:'Caribou',b:'Caribou travel across the tundra in big herds, looking for food. Many northern communities have hunted them for thousands of years.'},
+  {x:300,y:285,t:'Tundra',b:'Low plants like moss, lichen and tiny flowers grow here. It is too cold and windy for trees.'},
+  {x:215,y:238,t:'Inuksuk',b:'Inuit build inuksuit (stone markers) to guide travellers, mark good hunting places and share messages.'},
+  {x:440,y:250,t:'Houses on stilts',b:'Buildings sit on raised posts so heat from inside does not thaw the frozen ground. Many communities can only be reached by plane, or by ship in summer.'},
+  {x:640,y:285,t:'Sea ice',b:'Ice covers the ocean much of the year. Seals live in and under it, and hunters have travelled on it for thousands of years.'},
+  {x:420,y:385,t:'Permafrost',b:'Below the surface, the ground stays frozen all year. Only the top layer, the active layer, thaws in summer. Try the season buttons.'}],
+ init(svg,st){st.apply=i=>{svg.classList.toggle('is-winter',i===1);svg.classList.toggle('is-summer',i===0)};st.apply(0)}}
+};
+
+const key=(new URLSearchParams(location.search).get('r')||'cordillera');
+const sc=SCENES[key]||SCENES.cordillera;
+const app=$('app'),svg=$('svg'),chips=$('chips');
+app.style.setProperty('--c',sc.color);document.documentElement.style.setProperty('--gnd',sc.gnd||'#5a3f25');
+svg.setAttribute('aria-label',sc.aria);
+svg.innerHTML=sc.draw()+sc.spots.map((p,i)=>`<g class="hs" role="button" tabindex="0" aria-pressed="false" aria-label="${i+1}: ${p.t}" data-i="${i}" transform="translate(${p.x} ${p.y})" style="--c:${sc.color}"><circle r="34" fill="transparent"/><circle class="ring" r="28"/><circle class="dot" r="19"/><text>${i+1}</text></g>`).join('');
+const st={apply:()=>{}};
+if(sc.init)sc.init(svg,st);
+chips.innerHTML=sc.spots.map((p,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><b>${i+1}</b><span>${p.t}</span></button>`).join('');
+let cur=-1;
+function pick(i,focus){cur=i;const p=sc.spots[i];$('t').textContent=p.t;$('b').textContent=p.b;
+  svg.querySelectorAll('.hs').forEach(g=>g.setAttribute('aria-pressed',String(+g.dataset.i===i)));
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))}
+svg.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+if(sc.toggle){$('tg').hidden=false;$('tgl').textContent=sc.toggle.label;const seg=$('seg');seg.setAttribute('aria-label',sc.toggle.label);
+  seg.innerHTML=sc.toggle.opts.map((o,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===0}">${o}</button>`).join('');
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));st.apply(+b.dataset.k)})}
+pick(0);
+})();
+
+
+
+
+
+
+/*THEME-JS*/
+(function(){
+var key=(new URLSearchParams(location.search).get('r')||'cordillera');
+document.body.setAttribute('data-theme',key);
+var stage=document.querySelector('.stage');if(!stage)return;
+var ic={cordillera:'<svg viewBox="0 0 24 24"><path d="M2 20l7-12 4 7 3-4 6 9z" fill="currentColor"/></svg>',plains:'<svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9zm0 9v9M8 8c3 1 4 3 4 6-3-1-4-3-4-6zm8 0c-3 1-4 3-4 6 3-1 4-3 4-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',shield:'<svg viewBox="0 0 24 24"><path d="M12 2l9 7-3 12H6L3 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',greatlakes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8-3 8-3-8z" fill="currentColor"/></svg>',atlantic:'<svg viewBox="0 0 24 24"><path d="M12 3v14M7 7h10M4 15c1 4 4 6 8 6s7-2 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',arctic:'<svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M4 17L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+var name={cordillera:'Rocky Mountain parks',plains:'Prairie almanac',shield:'Survey party',greatlakes:'Harbour log',atlantic:"Ship's log",arctic:'Arctic station'};
+function cloud(x,y,w,h,d,dl,a){return '<i class="cl" style="left:'+x+'%;top:'+y+'%;width:'+w+'px;height:'+h+'px;animation-duration:'+d+'s;animation-delay:'+dl+'s;opacity:'+(a||1)+'"></i>'}
+function pines(){var s='';for(var i=0;i<26;i++){var x=i*40+(i%3)*7,h=34+((i*37)%30);s+='<path d="M'+x+' 60l'+(-11)+' 0 8-'+(h*.45)+'-6 0 9-'+(h*.4)+'-6 0 8-'+(h*.4)+' 7 '+(h*.4)+'-6 0 9 '+(h*.4)+'-6 0 8 '+(h*.45)+'z" fill="#0c2417"/>'}return '<svg viewBox="0 0 1040 60" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:5%;opacity:.9">'+s+'</svg>'}
+function wheat(){var s='';for(var i=0;i<46;i++){var x=i*24+(i%4)*5,h=44+((i*29)%26);s+='<g style="transform-origin:'+x+'px 70px;animation:sway '+(3+(i%5)*.6)+'s ease-in-out '+(i%7)*.3+'s infinite"><path d="M'+x+' 70V'+(70-h)+'" stroke="#a87a1c" stroke-width="2.4"/><path d="M'+x+' '+(66-h)+'c-5 2-6 8-5 12 4-1 6-5 5-12zm0 0c5 2 6 8 5 12-4-1-6-5-5-12zm0 8c-5 2-6 8-5 12 4-1 6-5 5-12zm0 0c5 2 6 8 5 12-4-1-6-5-5-12z" fill="#e0a92a"/></g>'}return '<svg viewBox="0 0 1104 70" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:11%">'+s+'</svg>'}
+function gulls(n){var s='';for(var i=0;i<n;i++)s+='<svg viewBox="0 0 30 12" style="position:absolute;left:0;top:'+(8+i*9)+'%;width:26px;animation:gull '+(38+i*13)+'s linear '+(-i*14)+'s infinite"><path d="M1 8c5-7 9-7 14-1 5-6 9-6 14 1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';return s}
+function fog(op){return '<div style="position:absolute;left:-15%;right:-15%;bottom:34%;height:22%;background:radial-gradient(60% 100% at 50% 60%,rgba(235,240,243,'+op+'),#0000);filter:blur(10px);animation:fogmove 26s ease-in-out infinite alternate"></div><div style="position:absolute;left:-15%;right:-15%;bottom:24%;height:16%;background:radial-gradient(70% 100% at 40% 70%,rgba(235,240,243,'+(op*.7)+'),#0000);filter:blur(12px);animation:fogmove 34s ease-in-out infinite alternate-reverse"></div>'}
+function rose(){return '<svg viewBox="0 0 100 100" style="position:absolute;right:10px;top:8px;width:78px;opacity:.9"><circle cx="50" cy="50" r="44" fill="#fff3" stroke="#f1d58a" stroke-width="1.6"/><path d="M50 6l8 44-8 44-8-44z" fill="#f1d58a" opacity=".9"/><path d="M6 50l44-8 44 8-44 8z" fill="#f1d58acc"/><circle cx="50" cy="50" r="5" fill="#0d2b46" stroke="#f1d58a" stroke-width="2"/><text x="50" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#0d2b46" font-family="Manrope,sans-serif">N</text></svg>'}
+function crop(){return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M3 3h6M3 3v6M97 3h-6M97 3v6M3 97h6M3 97v-6M97 97h-6M97 97v-6" stroke="#b3243a" stroke-width=".6" fill="none" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 40 60" style="position:absolute;right:12px;top:10px;width:30px"><path d="M20 4l9 22H11z" fill="#b3243a"/><path d="M20 26v30" stroke="#26231b" stroke-width="3"/><text x="20" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#26231b" font-family="Manrope,sans-serif" transform="translate(0,6)">N</text></svg><div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:radial-gradient(circle at 20% 30%,#fff2 0 1px,#0000 2px) 0 0/22px 18px,radial-gradient(circle at 70% 60%,#0003 0 1px,#0000 2px) 0 0/17px 15px;opacity:.55"></div>'}
+function aurora(){var bands=[['#3dffb4',8,14,58,0],['#58b4ff',14,10,46,-4],['#b07bff',4,9,38,-8]],s='';bands.forEach(function(b){s+='<div style="position:absolute;left:'+b[1]+'%;top:'+b[2]+'%;width:'+b[3]+'%;height:38%;background:linear-gradient(180deg,#0000,'+b[0]+'88 45%,#0000);filter:blur(16px);mix-blend-mode:screen;animation:shimmer '+(9+b[4]*-.8)+'s ease-in-out '+b[4]+'s infinite"></div>'});for(var i=0;i<26;i++){s+='<i style="position:absolute;left:'+((i*37)%100)+'%;top:'+((i*53)%48)+'%;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle '+(2+(i%5))+'s ease-in-out '+(i%4)+'s infinite"></i>'}s+='<div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 40%,#0000 55%,#cdf6ff44 100%)"></div>';return s}
+var isPlace=!!document.getElementById('chips');
+var layers={cordillera:cloud(0,10,200,60,80,-10,.5)+cloud(0,26,150,44,110,-60,.4)+(isPlace?'':pines()),
+plains:cloud(0,8,190,52,90,-20,.7)+cloud(0,22,130,38,120,-70,.6)+(isPlace?'':wheat()),
+shield:crop(),
+greatlakes:rose()+gulls(3)+cloud(0,14,170,46,100,-30,.5),
+atlantic:fog(.42)+gulls(2),
+arctic:aurora()};
+var a=document.createElement('div');a.className='atmos';a.setAttribute('aria-hidden','true');a.innerHTML=layers[key]||'';stage.appendChild(a);
+var b=document.createElement('div');b.className='badge';b.setAttribute('aria-hidden','true');b.innerHTML=(ic[key]||'')+'<span>'+(name[key]||'')+'</span>';stage.appendChild(b);
+})();
+/*END THEME-JS*/
+</script>
+</body>
+</html>

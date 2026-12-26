@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ancient World Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--teal-soft:#e6f5f3;--gold:#b45309;--gold-soft:#fdf2e3;--pink:#be185d;
+  --sea:#cfe4f4;--sea-2:#bcd8ee;--land:#efe2c4;--land-edge:#c8ae7c;--lake:#cfe4f4;
+  --river:#1d6fc4;--river-q:#6ea4d6;--fertile:#4f9d33;--coast:#0aa0c8;
+  --grid:rgba(16,35,69,.13);--grid-label:#3f4f6b;--axis:#c2410c;
+  --halo:#fffaf0;--offmap:#e9eef6;--offmap-2:#dfe6f0;
+  --geo-sea:#2b6a9e;--geo-land:#8a6a35;
+  --shadow:0 8px 28px rgba(16,35,69,.16);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--blue:#7fb0ff;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;
+  --teal:#5eead4;--teal-soft:#123c3c;--gold:#fbbf24;--gold-soft:#3b2d12;--pink:#f472b6;
+  --sea:#123150;--sea-2:#0f2a46;--land:#5e4d34;--land-edge:#8f7a52;--lake:#123150;
+  --river:#62b0ff;--river-q:#3f78ad;--fertile:#7fd35a;--coast:#38d0f5;
+  --grid:rgba(237,244,255,.13);--grid-label:#c9d5e8;--axis:#fb923c;
+  --halo:#0d192b;--offmap:#0b1626;--offmap-2:#101e33;
+  --geo-sea:#9cc7ef;--geo-land:#e0c48f;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:7px 10px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:center;gap:8px;font:800 16px/1.1 Manrope,"DM Sans",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{flex:none}
+.brand small{display:block;font:600 11.5px/1.2 "DM Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.modes{display:flex;gap:3px;padding:3px;background:var(--soft);border-radius:12px;margin-left:auto;flex:none}
+.modes button{border:0;background:transparent;border-radius:9px;min-height:38px;padding:0 13px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.modes button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(16,35,69,.14)}
+.modes .s{display:none}
+.presets{display:flex;gap:6px;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.presets::-webkit-scrollbar{display:none}
+.presets .lbl{font-size:12.5px;color:var(--muted);font-weight:600;align-self:center;white-space:nowrap;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:34px;padding:0 13px;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+
+/* main */
+.main{flex:1;min-height:0;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--offmap);display:flex;flex-direction:column}
+.mapwrap{position:relative;flex:1;min-height:0;overflow:hidden}
+.tbar{position:absolute;right:10px;bottom:10px;z-index:3}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#map.zoomed{touch-action:none}
+#map.dragging{cursor:grabbing}
+body.m-coords #map{cursor:crosshair}
+#map:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.panel{flex:none;max-height:47%;overflow:auto;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px 12px;scrollbar-width:thin}
+.panel.exp{max-height:70%}
+@media (min-width:940px){
+  .main{flex-direction:row}
+  .panel{width:340px;max-height:none;border-top:0;border-left:1px solid var(--line);padding:16px 16px}
+}
+
+/* map styling */
+.sea{fill:var(--sea)}
+.land{fill:var(--land);stroke:var(--land-edge);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lakes{fill:var(--lake);stroke:var(--land-edge);stroke-width:.5px;vector-effect:non-scaling-stroke}
+.veil{fill:var(--offmap);opacity:.55}
+.land.ctx{stroke-width:.6px}
+.frame{fill:none;stroke:var(--land-edge);stroke-width:1px;vector-effect:non-scaling-stroke;opacity:.7}
+.gridline{stroke:var(--grid);stroke-width:1px;vector-effect:non-scaling-stroke;fill:none}
+.axisline{stroke:var(--axis);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-dasharray:7 5;fill:none;opacity:.85}
+body:not(.m-coords) .axisline{stroke-width:1.2px;opacity:.45}
+body:not(.m-coords) .gridlabels{display:none}
+.gridlabels text{font:700 11px "DM Sans",system-ui,sans-serif;fill:var(--grid-label);paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round}
+.gridlabels text.ax{fill:var(--axis)}
+.river{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.river.major{stroke:var(--river);stroke-width:2.4px}
+.river.minor{stroke:var(--river-q);stroke-width:1.4px}
+body.m-africa .river.major{stroke-width:1.6px;opacity:.6}
+body.m-africa .river.af{stroke:var(--river);stroke-width:3.4px;opacity:1}
+body.m-coords .river{opacity:.55}
+.fertile{fill:none;stroke:var(--fertile);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+body.l-fertile:not(.m-coords) .fertile{opacity:.6}
+.coastglow{fill:none;stroke:var(--coast);stroke-width:5;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+body.l-coast:not(.m-coords) .coastglow{opacity:.75}
+text{pointer-events:none}
+.lab{font:600 12.5px "DM Sans",system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}
+.lab.geo-sea{font-style:italic;font-weight:500;fill:var(--geo-sea);letter-spacing:.04em;font-size:12px}
+.lab.geo-land{font-weight:700;fill:var(--geo-land);letter-spacing:.14em;font-size:10.5px;text-transform:uppercase}
+.lab.riv{font-style:italic;font-weight:700;fill:var(--river);font-size:12px}
+.lab.riv.q{fill:var(--river-q);font-weight:600}
+html.dark .lab.riv.q{fill:#8bb8e2}
+body.m-coords .labs-geo,body.m-coords .labs-riv{opacity:.55}
+.hide{display:none}
+
+/* markers */
+.mk{cursor:pointer;outline:none}
+.mk .hit{fill:transparent}
+.mk .dot{fill:var(--teal);stroke:var(--halo);stroke-width:2.5px}
+.mk .core{fill:var(--halo)}
+.mk.later .dot{fill:var(--gold)}
+.mk .ring{fill:none;stroke:var(--teal);stroke-width:2px;opacity:0}
+.mk.later .ring{stroke:var(--gold)}
+.mk .name{font:700 13px "DM Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.mk .focus{fill:none;stroke:var(--blue);stroke-width:3px;opacity:0}
+.mk:focus-visible .focus{opacity:1}
+.mk:hover .dot{stroke-width:3.5px}
+.mk.sel .ring{opacity:1;animation:pulse 1.8s ease-out infinite}
+.mk.sel .dot{stroke:var(--ink)}
+.mk.hl .ring{opacity:.95;stroke-dasharray:4 3}
+.mk.dim{opacity:.38}
+.mk.dim:focus-visible,.mk.dim.sel{opacity:1}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.mk .ring{transform-box:fill-box;transform-origin:center}
+
+/* coords extras */
+.cross line{stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke;opacity:.55}
+.cross circle{fill:none;stroke:var(--ink);stroke-width:2px}
+.guess path{stroke:var(--blue);stroke-width:3.5px;stroke-linecap:round;fill:none}
+.guess circle{fill:var(--halo);stroke:var(--blue);stroke-width:2px}
+.truth .dot{fill:var(--pink);stroke:var(--halo);stroke-width:2.5px}
+.truth .ring{fill:none;stroke:var(--pink);stroke-width:2px;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.truth text,.guess text,.ghost text,.gw text{font:700 12.5px "DM Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.offline{stroke:var(--pink);stroke-width:2px;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.trueline{stroke:var(--pink);stroke-width:1.6px;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;opacity:.85}
+.ghost circle{fill:none;stroke:var(--muted);stroke-width:2.5px;stroke-dasharray:3 3}
+.gw circle{fill:var(--axis);stroke:var(--halo);stroke-width:2px}
+
+/* overlays on stage */
+.ov{position:absolute;z-index:2}
+.zoomctl{display:flex;flex-direction:column;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.zoomctl button{width:40px;height:40px;border:0;background:transparent;display:grid;place-items:center}
+.zoomctl button+button{border-top:1px solid var(--line)}
+.zoomctl button:hover{background:var(--soft)}
+.zoomctl svg{width:18px;height:18px}
+.credit{right:60px;bottom:6px;font-size:10.5px;color:var(--muted);background:color-mix(in srgb,var(--paper) 78%,transparent);padding:1px 6px;border-radius:6px}
+.psel{display:none}
+.psel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23536481' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;min-height:40px;padding:0 30px 0 12px;border-radius:12px;font-weight:700;font-size:13.5px;max-width:190px;width:100%}
+.readout{left:50%;transform:translateX(-50%);bottom:8px;white-space:nowrap;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:5px 10px;box-shadow:var(--shadow);font-size:12px;line-height:1.25;color:var(--muted);display:none;text-align:left}
+.readout b{display:block;font:800 15px/1.2 Manrope,"DM Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body.m-coords .readout{display:block}
+@media (max-width:699px){
+  .presets{display:none}
+  .tbar{position:static;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .psel{display:block;flex:1;min-width:0}
+  .zoomctl{flex-direction:row;box-shadow:none;border-radius:10px}
+  .zoomctl button+button{border-top:0;border-left:1px solid var(--line)}
+  .readout{padding:4px 9px}.readout .cap{display:none}.readout b{font-size:14px}
+  .credit{right:6px;bottom:4px}
+  body.m-coords .credit{display:none}
+}
+.hint{left:50%;top:8px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.hint.on{opacity:.92}
+.loading{inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+
+/* panel content */
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.panel p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tg{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:38px;padding:0 12px 0 9px;font-size:13.5px;font-weight:600}
+.tg .sw{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none;position:relative}
+.tg[aria-pressed="true"]{border-color:currentColor}
+.tg[aria-pressed="true"] .sw{background:currentColor}
+.tg.f{color:var(--fertile)}.tg.c{color:var(--coast)}.tg.l{color:var(--gold)}
+.tg span.t{color:var(--ink)}
+html.dark .tg.f{color:#7fd35a}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--teal);margin-right:5px;vertical-align:-1px;border:2px solid var(--halo);box-shadow:0 0 0 1px var(--teal)}
+.legend i.g{background:var(--gold);border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:0 0 0 1px var(--gold)}
+.legend i.r{width:18px;height:3px;border-radius:2px;background:var(--river);border:0;box-shadow:none;vertical-align:3px}
+.challenge{background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:8px}
+.challenge b{display:block;font-size:14px;margin-bottom:2px}
+.ch-q{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}.ch-q>span{flex:1 1 180px}.ch-q .sh{display:none}
+.challenge p{font-size:13.5px;margin:6px 0 0}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+html.dark .btn.pri{color:#06201d}
+.btn.sm{min-height:40px;padding:0 11px;font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.card .hd{display:flex;align-items:flex-start;gap:8px}
+.card .hd .ic{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;flex:none;margin-top:1px}
+.card.later .hd .ic{background:var(--gold-soft);color:var(--gold)}
+.card .hd h2{margin:0}
+.card .dates{font-size:13px;color:var(--muted);font-weight:600}
+.card .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.water{display:flex;gap:8px;align-items:flex-start;margin:8px 0 6px;font-size:13.5px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.water svg{flex:none;margin-top:2px;color:var(--river)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.why li{display:flex;gap:8px;font-size:13.5px;line-height:1.35}
+.why li svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--teal)}
+.card.later .why li svg{color:var(--gold)}
+.why-h{font:800 12px/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 6px}
+.coord{margin-top:8px;font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.coord b{font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+.subtabs{display:flex;gap:4px;padding:3px;background:var(--soft);border-radius:11px;margin-bottom:8px}
+.subtabs button{flex:1;border:0;background:transparent;border-radius:8px;min-height:36px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.subtabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(16,35,69,.14)}
+.key{font-size:12.5px;line-height:1.35;color:var(--muted);border-left:3px solid var(--axis);padding:1px 0 1px 8px;margin-bottom:8px}
+.key b{color:var(--ink)}
+.bigrow{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:2px 0 4px}
+.bigrow .fb{flex:1 1 200px;margin:0}
+.task .q{font-size:13.5px;color:var(--muted)}
+.task .big{font:800 19px/1.2 Manrope,"DM Sans",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+.task .big span{color:var(--pink)}
+.fb{font-size:13.5px;margin:4px 0 8px}
+.fb b{display:block;font-size:14.5px}
+.fb .tip{display:block;color:var(--muted);margin-top:3px}
+.fb .fact b{display:inline;font-size:inherit;color:var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}
+.choices button{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:44px;padding:4px 6px;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;line-height:1.2}
+.choices button:hover:not(:disabled){border-color:var(--teal)}
+.choices button.ok{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+.choices button.no{border-color:var(--pink);border-style:dashed}
+.choices button:disabled{cursor:default}
+.score{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.elev{margin-top:8px;font-size:13px;background:var(--gold-soft);border-radius:12px;padding:9px 11px}
+.elev p{margin:0 0 5px}
+.linkbtn{border:0;background:none;padding:0 2px;min-height:32px;font-weight:700;font-size:13px;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.afl{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.afl button{min-height:36px;font-size:13px;padding:0 11px}
+.afl button.later{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+
+@media (max-width:560px){
+  .brand{display:none}
+  .modes{margin-left:0;flex:1}
+  .modes button{flex:1;padding:0 6px;font-size:13.5px}
+  .modes .l{display:none}.modes .s{display:inline}
+  .top{padding:6px 8px}
+  .panel{padding:8px 10px 10px}
+  .panel h2{font-size:15.5px}
+  .why li,.water,.challenge p{font-size:13px}
+  .card .hd .ic{display:none}
+  .intro{display:none}
+  .ch-q .sh{display:inline}.ch-q .lg{display:none}
+  .panel:has(.challenge.rev) .lnote{display:none}
+  .bigrow .fb{flex-basis:150px}
+  .kbd,.fb .fact{display:none}
+  .key{font-size:12px;margin-bottom:6px}
+  .subtabs{margin-bottom:6px}
+  .subtabs button{min-height:34px;font-size:13px}
+  .task .big{font-size:17px}
+  .toggles{gap:5px;margin:6px 0}
+  .tg{font-size:13px;padding:0 10px 0 8px}
+  .legend{display:none}
+  .challenge{padding:8px 10px}
+  .challenge b{display:inline;margin-right:4px}
+  .challenge,.challenge p{font-size:13px}
+}
+@media (max-height:520px) and (min-width:940px){.panel{padding:10px 14px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+.explore-list{margin-top:14px}
+.el-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}.el-head b{font-family:Manrope,sans-serif;font-size:14px}.el-count{color:var(--muted);font-size:12px}
+.el-bar{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 4px;overflow:hidden}.el-bar i{display:block;height:100%;background:var(--teal,#0f766e);border-radius:3px;transition:width .5s}
+.explore-list .afl button{display:inline-flex;align-items:center;gap:6px}
+.explore-list .afl button.seen{background:var(--soft);font-weight:700}
+.gd{width:9px;height:9px;border-radius:50%;flex:none;background:#8a98ae}.gd.river{background:#4c9a2a}.gd.coast{background:#1b8fb8}.gd.desert{background:#c98a1b}.gd.other{background:#b45309}
+@media (max-width:939px){.explore-list{display:none}}
+</style>
+<link id="topic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
+<style id="topic-skin">
+/* Explorer's field journal: canvas-green cover, stitched edge, brass */
+:root{--bg:#e9e2cd;--paper:#fffaf0;--line:#cdbf96;--ink:#23200f;--muted:#60583a;--brass:#c9a24a}
+html.dark{--bg:#10170f;--paper:#1a2417;--line:#3d4a2c;--soft:#243322}
+.top{background:linear-gradient(#35502f,#273d24);color:#f5ecc8;border-bottom:3px solid var(--brass);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:0;border-bottom:2px dashed rgba(245,236,200,.7);transform:translateY(-6px)}
+.brand{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;color:#fff3c9}
+.brand small{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:0;color:#d9e6b8}
+.modes{background:rgba(0,0,0,.22)}
+.modes button{background:rgba(255,255,255,.07);border-color:rgba(245,236,200,.45);color:#f5ecc8}
+.modes [aria-selected="true"]{background:var(--brass);color:#25200c;border-color:#fff1bf}
+.presets{background:#f2ead2;border-bottom:1px dashed #bda96b}
+html.dark .presets{background:#1c2619}
+</style>
+</head>
+<body class="m-rivers">
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--teal)"/><path d="M5 15c3-1 4 1 7 0s4-3 9-2M7 9c2 1 4-1 6 0s3 2 6 1" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/></svg>
+      <div>Ancient World Explorer<small>A map of where early civilizations grew</small></div>
+    </div>
+    <div class="modes" role="tablist" aria-label="Choose a map activity">
+      <button role="tab" id="tab-rivers" data-mode="rivers" aria-controls="panel"><span class="l">Rivers &amp; coasts</span><span class="s">Rivers</span></button>
+      <button role="tab" id="tab-coords" data-mode="coords" aria-controls="panel"><span class="l">Latitude &amp; longitude</span><span class="s">Lat &amp; long</span></button>
+      <button role="tab" id="tab-africa" data-mode="africa" aria-controls="panel"><span class="l">African kingdoms</span><span class="s">Africa</span></button>
+    </div>
+  </header>
+  <nav class="presets" aria-label="Zoom to a region" id="presets"><span class="lbl">Zoom to:</span></nav>
+  <div class="main">
+    <section class="stage" aria-label="Map of the ancient world">
+     <div class="tbar">
+      <div class="psel"><label class="sr" for="presetSel">Zoom to a region</label><select id="presetSel"></select></div>
+      <div class="zoomctl" role="group" aria-label="Zoom">
+        <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <button id="zout" aria-label="Zoom out"><svg viewBox="0 0 18 18"><path d="M3 9h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <button id="zreset" aria-label="Show the whole map"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4"/></svg></button>
+      </div>
+     </div>
+     <div class="mapwrap" id="stage">
+      <svg id="map" tabindex="0" role="application" aria-roledescription="map" aria-label="Map. Drag or use arrow keys to move around. Plus and minus keys zoom."></svg>
+      <div class="ov loading" id="loading">Loading the map…</div>
+      <div class="ov readout" id="readout" aria-hidden="true"><span class="cap">Pointer</span><b id="roVal">Point at the map</b></div>
+      <div class="ov hint" id="hint" role="status"></div>
+      <div class="ov credit">Map data: Natural Earth</div>
+     </div>
+    </section>
+    <aside class="panel" id="panel" role="tabpanel" aria-labelledby="tab-rivers"></aside>
+  </div>
+</div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- theme ---------- */
+const root=document.documentElement;
+let parentHtml=null;
+try{ if(window.parent && window.parent!==window){ parentHtml=window.parent.document.documentElement; } }catch(e){ parentHtml=null; }
+const mql=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function applyTheme(){
+  let dark;
+  if(parentHtml){ try{ dark=parentHtml.classList.contains('dark'); }catch(e){ dark=mql&&mql.matches; } }
+  else dark=!!(mql&&mql.matches);
+  root.classList.toggle('dark',!!dark);
+}
+applyTheme();
+if(parentHtml){ try{ new MutationObserver(applyTheme).observe(parentHtml,{attributes:true,attributeFilter:['class']}); }catch(e){} }
+else if(mql){ try{ mql.addEventListener('change',applyTheme); }catch(e){} }
+
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- geometry ---------- */
+const LON0=-20,LAT1=55,SC=8,MW=1160,MH=480;
+const X=lon=>(lon-LON0)*SC, Y=lat=>(LAT1-lat)*SC;
+const LON=x=>x/SC+LON0, LAT=y=>LAT1-y/SC;
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)if(attrs[k]!=null)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fLat(v){const r=Math.round(v);return r===0?'0°':Math.abs(r)+'° '+(r>0?'N':'S');}
+function fLon(v){const r=Math.round(v);return r===0?'0°':Math.abs(r)+'° '+(r>0?'E':'W');}
+function fLat1(v){return Math.abs(v).toFixed(1)+'° '+(v>=0?'N':'S');}
+function fLon1(v){return Math.abs(v).toFixed(1)+'° '+(v>=0?'E':'W');}
+
+/* ---------- icons ---------- */
+const IC={
+ water:'<svg viewBox="0 0 18 18"><path d="M9 2.2C9 2.2 3.8 8 3.8 11.2a5.2 5.2 0 0 0 10.4 0C14.2 8 9 2.2 9 2.2z" fill="currentColor" opacity=".9"/></svg>',
+ soil:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 16V9"/><path d="M9 9C9 5.8 7 3.8 3.6 3.8 3.6 7.1 5.7 9 9 9zM9 10.5c0-3 1.9-5 5.4-5 0 3.2-2.1 5-5.4 5z" fill="currentColor" fill-opacity=".25"/><path d="M3 16h12"/></svg>',
+ climate:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3.4" fill="currentColor" fill-opacity=".3"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/></svg>',
+ protect:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 1.8l6 2.2v4.3c0 3.8-2.6 6.6-6 7.9-3.4-1.3-6-4.1-6-7.9V4z" fill="currentColor" fill-opacity=".2"/></svg>',
+ trade:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11.5h14l-2.4 3.7H4.4z" fill="currentColor" fill-opacity=".25"/><path d="M9 2v9.5M9 3l5 7H9"/></svg>',
+ road:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="4" cy="14" r="2"/><circle cx="14" cy="4" r="2"/><path d="M5.6 12.6C9 9.5 6 7 9.5 5.5l2.6-1"/></svg>',
+ idea:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 1.8l2.1 4.5 4.9.6-3.6 3.4.9 4.9L9 12.8l-4.3 2.4.9-4.9L2 6.9l4.9-.6z" fill="currentColor" fill-opacity=".22"/></svg>',
+ pin:'<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 16.5s5.2-5 5.2-9A5.2 5.2 0 0 0 3.8 7.5c0 4 5.2 9 5.2 9z"/><circle cx="9" cy="7.4" r="1.9"/></svg>',
+ wave:'<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.5 7c2-1.6 3.5-1.6 5 0s3 1.6 5 0 3-1.6 5 0M1.5 12c2-1.6 3.5-1.6 5 0s3 1.6 5 0 3-1.6 5 0"/></svg>',
+ close:'<svg viewBox="0 0 18 18" width="16" height="16"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ prev:'<svg viewBox="0 0 18 18" width="14" height="14"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ next:'<svg viewBox="0 0 18 18" width="14" height="14"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- content ---------- */
+const CIVS=[
+ {id:'meso',name:'Mesopotamia',label:'Mesopotamia',sub:'Sumer, later Babylon',dates:'Cities from about 3500 BCE',later:false,group:'river',city:'Babylon',lat:32.54,lon:44.42,
+  water:'Tigris and Euphrates rivers',
+  why:[['water','Two rivers brought water to a hot, dry land. "Mesopotamia" means "land between the rivers."'],
+       ['soil','Floods left fertile mud called silt. Farmers dug canals to water their fields (irrigation).'],
+       ['trade','Boats on the rivers carried grain and goods between cities.']]},
+ {id:'egypt',name:'Ancient Egypt',label:'Egypt',dates:'About 3100 BCE to 30 BCE',later:false,group:'river',city:'Giza',lat:29.98,lon:31.13,
+  water:'Nile River',
+  why:[['soil','Every year the Nile flooded and left rich black soil for farming.'],
+       ['protect','Deserts on both sides made Egypt hard to attack.'],
+       ['trade','Boats floated north with the current and sailed south with the wind.']]},
+ {id:'indus',name:'Indus Valley',label:'Indus Valley',sub:'Harappan civilization',dates:'Big cities about 2600 to 1900 BCE',later:false,group:'river',city:'Mohenjo-daro',lat:27.33,lon:68.14,
+  water:'Indus River',
+  why:[['water','Melting snow from high mountains kept the river full.'],
+       ['soil','River floods spread fertile soil over wide, flat plains.'],
+       ['trade','Traders went by river and sea. Indus seals have been found far away in Mesopotamia.']]},
+ {id:'china',name:'Ancient China',label:'Shang China',sub:'Shang dynasty',dates:'Shang dynasty about 1600 to 1046 BCE',later:false,group:'river',city:'Anyang',lat:36.12,lon:114.32,
+  water:'Yellow River (Huang He)',
+  why:[['soil','Soft yellow soil called loess was easy to farm.'],
+       ['water','The river gave water, but its terrible floods earned it the name "China’s Sorrow."'],
+       ['protect','Mountains, deserts and the ocean kept China far from other early civilizations.']]},
+ {id:'greece',name:'Ancient Greece',label:'Greece',dates:'City-states about 800 to 146 BCE',later:false,group:'coast',city:'Athens',lat:37.97,lon:23.73,
+  water:'Mediterranean Sea coast',
+  why:[['protect','Mountains split the land, so Greeks lived in separate city-states.'],
+       ['trade','There was little flat farmland, so Greeks turned to the sea to fish and trade.'],
+       ['climate','A mild climate: warm, dry summers and cool, rainy winters.']]},
+ {id:'rome',name:'Ancient Rome',label:'Rome',dates:'About 753 BCE (legend) to 476 CE',later:false,group:'coast',city:'Rome',lat:41.89,lon:12.49,
+  water:'Tiber River, close to the Mediterranean Sea',
+  why:[['protect','Built on seven hills that were easier to defend.'],
+       ['water','The Tiber River gave fresh water and a boat route to the sea.'],
+       ['trade','Italy sits in the middle of the Mediterranean, perfect for trade and travel.']]},
+ {id:'phoen',name:'Phoenicians',label:'Phoenicia',dates:'Strongest about 1200 to 330 BCE',later:false,group:'coast',city:'Tyre',lat:33.27,lon:35.20,
+  water:'Mediterranean Sea coast',
+  why:[['trade','A narrow strip of land between mountains and sea, so they became sailors and traders.'],
+       ['soil','Tall cedar trees in the nearby mountains gave wood for strong ships.'],
+       ['idea','Their alphabet (about 1050 BCE) spread by sea. It led to the one we use for English.']]},
+ {id:'persia',name:'Persian Empire',label:'Persia',sub:'Achaemenid Empire',dates:'About 550 to 330 BCE',later:false,group:'other',city:'Persepolis',lat:29.93,lon:52.89,
+  water:'Mountain streams, plus the Persian Gulf for sea trade',
+  why:[['water','Persians dug underground channels called qanats to bring water from the mountains.'],
+       ['road','The Royal Road, about 2,500 km long, linked the huge empire.'],
+       ['soil','The empire ruled rich river valleys, like Mesopotamia and Egypt.']]},
+ {id:'petra',name:'Nabataeans of Petra',label:'Petra',sub:'An Arab kingdom',dates:'About 300s BCE to 106 CE',later:false,group:'desert',city:'Petra',lat:30.33,lon:35.44,
+  water:'Desert! Rare rainwater caught with dams and stored in tanks',
+  why:[['trade','Camel caravans carrying incense and spices passed through, and the Nabataeans grew rich.'],
+       ['protect','Hidden in a rocky canyon, Petra was hard for enemies to reach.'],
+       ['water','Clever dams, channels and tanks saved every drop of rain.']]},
+ {id:'kush',name:'Kingdom of Kush',label:'Kush',sub:'Nubia',dates:'About 2500 BCE to 350 CE',later:false,group:'river',city:'Meroe',lat:16.94,lon:33.75,
+  water:'Nile River',
+  why:[['water','The Nile gave water and farmland in a dry land.'],
+       ['idea','Iron ore and wood nearby made Meroe a great iron-working centre.'],
+       ['trade','It sat on the river road between Egypt and lands farther south.']]},
+ {id:'axum',name:'Kingdom of Axum',label:'Axum',dates:'About 100 to 940 CE',later:false,group:'coast',city:'Aksum',lat:14.13,lon:38.72,
+  water:'Rainy highlands, with ports on the Red Sea coast',
+  why:[['climate','High, cooler land with summer rains for farming.'],
+       ['trade','Ships on the Red Sea carried ivory and gold to faraway lands.'],
+       ['idea','Axum grew so rich from trade that it made its own coins.']]},
+ {id:'ghana',name:'Ghana Empire',label:'Ghana Empire',sub:'Wagadu',dates:'About 300s or 700s to 1200 CE',later:true,group:'other',city:'Koumbi Saleh',lat:15.77,lon:-7.97,
+  water:'Dry grassland between the Senegal and Niger rivers',
+  why:[['trade','It sat between gold fields to the south and salt from the Sahara to the north.'],
+       ['idea','Kings grew rich by taxing the gold and salt trade.']],
+  note:'Not the same place as the modern country of Ghana. Historians still debate when it began.'},
+ {id:'mali',name:'Mali Empire',label:'Mali',dates:'About 1235 to 1600 CE',later:true,group:'river',city:'Timbuktu',lat:16.77,lon:-3.01,
+  water:'Niger River',
+  why:[['water','The Niger gave water, fish, farmland and a road for boats.'],
+       ['trade','Cities like Timbuktu were stops for camel caravans crossing the Sahara.'],
+       ['idea','Timbuktu became a centre of learning. Mansa Musa travelled to Mecca in 1324 with huge amounts of gold.']]},
+ {id:'songhai',name:'Songhai Empire',label:'Songhai',dates:'About 1460s to 1591 CE',later:true,group:'river',city:'Gao',lat:16.27,lon:-0.04,
+  water:'Niger River',
+  why:[['water','Built along the Niger River, used for farming, fishing and boats.'],
+       ['trade','It controlled busy trade cities like Gao and Timbuktu.']],
+  note:'It ended after a Moroccan army won the Battle of Tondibi in 1591.'},
+ {id:'ife',name:'Ife',label:'Ife',sub:'A Yoruba city',dates:'Flourished about 1000 to 1400s CE',later:true,group:'other',city:'Ile-Ife',lat:7.47,lon:4.56,
+  water:'Rainy forest land with rivers',
+  why:[['climate','Plenty of rain for growing crops in the forest lands.'],
+       ['idea','Artists made famous lifelike heads of brass and terracotta (baked clay).']]},
+ {id:'benin',name:'Kingdom of Benin',label:'Benin',dates:'About 1180s to 1897 CE',later:true,group:'other',city:'Benin City',lat:6.34,lon:5.63,
+  water:'Rainy forest land near the coast',
+  why:[['protect','Huge walls and earthworks protected Benin City.'],
+       ['idea','Famous for the Benin Bronzes. Benin was closely linked to Ife.']],
+  note:'Not the modern country of Benin. It was in today’s Nigeria.'}
+];
+const BYID={};CIVS.forEach(c=>BYID[c.id]=c);
+const RIVER_CIVS=['meso','egypt','indus','china'];
+const COAST_CIVS=['greece','rome','phoen'];
+const AFRICA_CIVS=['egypt','kush','axum','petra','ghana','mali','songhai','ife','benin'];
+
+const PLACES=[
+ {name:'Giza',lat:29.98,lon:31.13,fact:'Home of the Great Pyramid, built about 2560 BCE beside the Nile.'},
+ {name:'Babylon',lat:32.54,lon:44.42,fact:'King Hammurabi’s city, on the Euphrates River in Mesopotamia.'},
+ {name:'Mohenjo-daro',lat:27.33,lon:68.14,fact:'A planned Indus Valley city with grid streets and covered drains.'},
+ {name:'Athens',lat:37.97,lon:23.73,fact:'The Greek city-state where democracy began, about 508 BCE.'},
+ {name:'Rome',lat:41.89,lon:12.49,fact:'Built on hills beside the Tiber River. It ruled a huge empire.'},
+ {name:'Chang’an',lat:34.26,lon:108.94,fact:'Today called Xi’an. An ancient Chinese capital at the east end of the Silk Road.'},
+ {name:'Persepolis',lat:29.93,lon:52.89,fact:'A grand capital of the Persian Empire.'},
+ {name:'Meroe',lat:16.94,lon:33.75,fact:'Capital of Kush on the Nile, famous for iron-working and pyramids.'},
+ {name:'Timbuktu',lat:16.77,lon:-3.01,fact:'A Mali trading city and centre of learning near the Niger River.'},
+ {name:'Petra',lat:30.33,lon:35.44,fact:'A desert city carved into rock. The Nabataeans grew rich from caravan trade.'}
+];
+
+const PRESETS=[
+ {id:'whole',name:'Whole map',b:[-20,125,-5,55]},
+ {id:'med',name:'Mediterranean',b:[-8,38,29,47]},
+ {id:'mideast',name:'Middle East & Egypt',b:[24,60,13,42]},
+ {id:'india',name:'India',b:[60,92,6,37]},
+ {id:'china',name:'China',b:[95,125,20,45]},
+ {id:'africa',name:'Africa',b:[-20,60,-5,38]}
+];
+
+const GEO=[
+ ['Mediterranean Sea',34.3,18.5,'sea',3],['Red Sea',20.5,38.6,'sea',4],['Persian Gulf',26.6,51.6,'sea',5],
+ ['Arabian Sea',15,63,'sea',3],['Bay of Bengal',15,88.5,'sea',4],['Black Sea',43.4,34.2,'sea',5],
+ ['Caspian Sea',42.3,50.6,'sea',5],['Atlantic Ocean',38,-14,'sea',3],['Indian Ocean',2,72,'sea',3],
+ ['Pacific Ocean',27,123,'sea',4],
+ ['Sahara Desert',23,7,'land',3],['Arabian Desert',22,46,'land',4],['Himalaya Mountains',30.6,81.5,'land',4],['Gobi Desert',43,104,'land',4]
+];
+const RIVERS=[
+ ['Nile','major',[24.3,32.9,'r']],['Tigris','major',[36.3,43.1,'r']],['Euphrates','major',[35.3,40.1,'l']],['Shatt al-Arab','major',null],['Indus','major',[31.2,70.9,'l']],['Yellow River','major',[40.6,110,'r']],
+ ['Yangtze','minor',[30.3,112.2,'r']],['Ganges','minor',[25.3,83,'r']],['Tiber','minor',null],['Niger','minor',[13.4,-6.3,'l']]
+];
+const FERTILE=['Nile','Tigris','Euphrates','Shatt al-Arab','Indus','Yellow River'];
+
+/* ---------- state ---------- */
+const params=new URLSearchParams(location.search);
+const S={mode:['rivers','coords','africa'].includes(params.get('mode'))?params.get('mode'):'rivers',
+  sel:null, focus:null, layers:{fertile:false,coast:false,later:false}, reveal:false,
+  ctab:'find', elev:false,
+  find:{order:[],i:0,guess:null,shown:false,score:0,done:0},
+  read:{order:[],i:0,choices:[],picked:null,score:0,done:0},
+  cross:{lat:30,lon:40}, preset:'whole'};
+const focusParam=params.get('focus');
+if(focusParam && BYID[focusParam]) S.sel=focusParam;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+S.find.order=shuffle(PLACES.map((_,i)=>i));
+S.read.order=shuffle(PLACES.map((_,i)=>i));
+
+/* ---------- DOM refs ---------- */
+const svg=$('#map'),stage=$('#stage'),panel=$('#panel'),live=$('#live');
+let G={}, markers={}, labelItems=[], gridLabelEls=[];
+let view={cx:MW/2,cy:MH/2,w:MW}, SW=1, SH=1;
+function ar(){return SH/SW;}
+function upp(){return view.w/SW;}
+function maxW(){return Math.max(MW, MH/ar())*1.02;}
+function norm(v){
+  const w=Math.min(Math.max(v.w,56),maxW()), h=w*ar();
+  let cx=v.cx, cy=v.cy;
+  cx = w>=MW ? MW/2 : Math.min(Math.max(cx,w/2),MW-w/2);
+  cy = h>=MH ? MH/2 : Math.min(Math.max(cy,h/2),MH-h/2);
+  return {cx,cy,w};
+}
+function fitBox(b){
+  const [l0,l1,a0,a1]=b, rx=X(l0), rw=X(l1)-rx, ry=Y(a1), rh=Y(a0)-ry;
+  const w=Math.max(rw, rh/ar())*1.04;
+  return norm({cx:rx+rw/2, cy:ry+rh/2, w});
+}
+
+/* ---------- build map ---------- */
+function build(data){
+  const A=data.ancient;
+  svg.innerHTML='';
+  const defs=el('defs',null,svg);
+  const f=el('filter',{id:'blur',filterUnits:'userSpaceOnUse',x:-60,y:-60,width:MW+120,height:MH+120},defs);
+  el('feGaussianBlur',{stdDeviation:3.2},f);
+  const pat=el('pattern',{id:'hatch',width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+  el('rect',{width:10,height:10,style:'fill:var(--offmap)'},pat);
+  el('line',{x1:0,y1:0,x2:0,y2:10,style:'stroke:var(--offmap-2);stroke-width:4'},pat);
+  const cpN=el('clipPath',{id:'nileclip'},defs); el('rect',{x:0,y:0,width:MW,height:Y(13.5)},cpN);
+  const cpM=el('clipPath',{id:'medclip'},defs);
+  const medPoly=[[-6,30],[37.2,30],[37.2,40],[27.2,40.8],[27.2,46.5],[-6,46.5]].map(p=>X(p[0])+','+Y(p[1])).join(' ');
+  el('polygon',{points:medPoly},cpM);
+
+  const cpB=el('clipPath',{id:'bbox'},defs); el('rect',{x:0,y:0,width:MW,height:MH},cpB);
+  el('rect',{class:'sea',x:-4000,y:-4000,width:MW+8000,height:MH+8000},svg);
+  if(data.world&&data.world.land){ el('path',{d:data.world.land,class:'land ctx',transform:'translate(-1280 -280) scale(2.6666667)'},svg); }
+  el('path',{class:'veil','fill-rule':'evenodd',d:`M-4000 -4000H${MW+4000}V${MH+4000}H-4000ZM0 0V${MH}H${MW}V0Z`},svg);
+  el('rect',{class:'sea',x:0,y:0,width:MW,height:MH},svg);
+  G.coast=el('g',{filter:'url(#blur)','clip-path':'url(#medclip)'},svg);
+  el('path',{d:A.land,class:'coastglow'},G.coast);
+  const gl=el('g',{'clip-path':'url(#bbox)'},svg);
+  el('path',{d:A.land,class:'land'},gl);
+  if(A.lakes) el('path',{d:A.lakes,class:'lakes'},gl);
+  G.fert=el('g',{filter:'url(#blur)'},svg);
+  FERTILE.forEach(n=>{ if(A.rivers[n]) el('path',{d:A.rivers[n],class:'fertile','clip-path':n==='Nile'?'url(#nileclip)':null},G.fert); });
+  // grid
+  G.grid=el('g',null,svg);
+  for(let la=0;la<=50;la+=10){ el('path',{d:`M0 ${Y(la)}H${MW}`,class:la===0?'axisline':'gridline'},G.grid); }
+  for(let lo=-20;lo<=120;lo+=10){ el('path',{d:`M${X(lo)} 0V${MH}`,class:lo===0?'axisline':'gridline'},G.grid); }
+  el('rect',{class:'frame',x:0,y:0,width:MW,height:MH},svg);
+  // rivers
+  G.riv=el('g',null,svg);
+  const riverEls={};
+  RIVERS.forEach(([n,k])=>{ if(!A.rivers[n])return; const p=el('path',{d:A.rivers[n],class:'river '+k+(n==='Nile'||n==='Niger'?' af':'')},G.riv); riverEls[n]=p; });
+  // grid labels (screen-size, repositioned each view)
+  G.gl=el('g',{class:'gridlabels'},svg);
+  gridLabelEls=[];
+  for(let la=0;la<=50;la+=10){ const g=el('g',null,G.gl); const t=el('text',{x:4,y:-4,class:la===0?'ax':''},g); t.textContent=la===0?'0° Equator':la+'° N'; gridLabelEls.push({g,kind:'lat',v:la}); }
+  for(let lo=-20;lo<=120;lo+=10){ const g=el('g',null,G.gl); const t=el('text',{x:4,y:13,class:lo===0?'ax':''},g); t.textContent=lo===0?'0°':(Math.abs(lo)+'° '+(lo<0?'W':'E')); gridLabelEls.push({g,kind:'lon',v:lo}); }
+  G.pm=el('g',{class:'gridlabels'},svg); { const t=el('text',{class:'ax',x:0,y:-6,'text-anchor':'middle'},G.pm); t.textContent='Prime meridian 0°'; }
+  // labels: geo + rivers
+  G.geo=el('g',{class:'labs-geo'},svg); G.rl=el('g',{class:'labs-riv'},svg);
+  labelItems=[];
+  GEO.forEach(([n,la,lo,k,pr])=>{ const g=el('g',null,G.geo); const t=el('text',{class:'lab geo-'+k,'text-anchor':'middle',y:4},g); t.textContent=n; labelItems.push({g,t,x:X(lo),y:Y(la),kind:'geo',pr:10+pr,w:0}); });
+  RIVERS.forEach(([n,k,lp])=>{ if(!riverEls[n]||!lp)return; const g=el('g',null,G.rl); const t=el('text',{class:'lab riv'+(k==='minor'?' q':''),'text-anchor':lp[2]==='r'?'start':'end',x:lp[2]==='r'?6:-6,y:4},g); t.textContent=n; labelItems.push({g,t,x:X(lp[1]),y:Y(lp[0]),kind:'riv',side:lp[2],river:n,minor:k==='minor',pr:k==='minor'?7:5,w:0}); });
+  // extras for coords
+  G.ex=el('g',null,svg);
+  G.gw=el('g',{class:'gw'},svg);
+  { const c=el('circle',{r:5},G.gw); const t=el('text',{x:9,y:4.5},G.gw); t.textContent='Greenwich, England'; G.gwt=t; }
+  // markers
+  G.mk=el('g',null,svg);
+  markers={};
+  CIVS.forEach(c=>{
+    const g=el('g',{class:'mk'+(c.later?' later':''),tabindex:0,role:'button','data-id':c.id,'aria-label':`${c.name}. ${c.dates}. Find out why it started here.`},G.mk);
+    el('circle',{class:'hit',r:17},g);
+    el('circle',{class:'ring',r:13},g);
+    el('circle',{class:'focus',r:15},g);
+    if(c.later){ el('rect',{class:'dot',x:-7,y:-7,width:14,height:14,rx:2,transform:'rotate(45)'},g); el('circle',{class:'core',r:2.6},g); }
+    else { el('circle',{class:'dot',r:7.5},g); el('circle',{class:'core',r:2.6},g); }
+    const lg=el('g',null,g); const t=el('text',{class:'name',x:13,y:4.5},lg); t.textContent=c.label;
+    g.addEventListener('click',e=>{ e.stopPropagation(); if(suppressClick){suppressClick=false;return;} select(c.id,true); });
+    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(c.id,false); } });
+    g.addEventListener('focus',()=>{ S.focus=c.id; layoutLabels(); });
+    g.addEventListener('blur',()=>{ if(S.focus===c.id){S.focus=null; layoutLabels();} });
+    markers[c.id]={g,t,c,x:X(c.lon),y:Y(c.lat),w:0};
+  });
+  G.cross=el('g',{class:'cross'},svg);
+  G.cx1=el('line',null,G.cross); G.cx2=el('line',null,G.cross); G.cc=el('circle',{r:6},G.cross);
+  G.cross.style.display='none';
+  measure();
+  $('#loading').remove();
+}
+function tw(t,per,old){ let v=0; const d=t.style.display; t.style.display=''; try{ v=t.getComputedTextLength(); }catch(e){} t.style.display=d; return v>1?v:(old>1?old:t.textContent.length*per); }
+function measure(){
+  labelItems.forEach(it=>{ it.w=tw(it.t,7.2,it.w); });
+  Object.values(markers).forEach(m=>{ m.w=tw(m.t,7.8,m.w); });
+}
+
+/* ---------- view ---------- */
+function measureStage(){ const r=stage.getBoundingClientRect(); SW=Math.max(1,r.width); SH=Math.max(1,r.height); }
+function applyView(){
+  if(!G.mk) return;
+  const w=view.w, h=w*ar(), x=view.cx-w/2, y=view.cy-h/2, s=upp();
+  svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
+  svg.classList.toggle('zoomed', w < maxW()*0.97);
+  const T=(px,py)=>`translate(${px} ${py}) scale(${s})`;
+  for(const id in markers){ const m=markers[id]; m.g.setAttribute('transform',T(m.x,m.y)); }
+  labelItems.forEach(it=>it.g.setAttribute('transform',T(it.x,it.y)));
+  const gx=Math.max(x,0), gy=Math.max(y,0);
+  const pp10=80/s, step=pp10>=46?10:pp10>=22?20:40, lstep=pp10>=18?10:20;
+  gridLabelEls.forEach(o=>{
+    if(o.kind==='lat'){ o.g.setAttribute('transform',T(gx,Y(o.v))); o.g.style.display=(o.v%lstep===0)?'':'none'; }
+    else { o.g.setAttribute('transform',T(X(o.v),gy)); o.g.style.display=(o.v%step===0)?'':'none'; }
+  });
+  G.gwt.style.display=((Y(51.48)-gy)/s>20)?'':'none';
+  G.pm.style.display=pp10>=40?'':'none';
+  { const vy0=Math.max(y,0), vy1=Math.min(y+h,MH); G.pm.setAttribute('transform',`translate(${X(0)} ${(vy0+vy1)/2}) scale(${s}) rotate(-90)`); }
+  G.gw.setAttribute('transform',T(X(0),Y(51.48)));
+  G.ex.querySelectorAll('[data-lat]').forEach(n=>n.setAttribute('transform',T(X(+n.dataset.lon),Y(+n.dataset.lat))));
+  drawCross();
+  layoutLabels();
+}
+let anim=null;
+function animateTo(target){
+  target=norm(target);
+  if(anim) cancelAnimationFrame(anim);
+  if(reduced){ view=target; applyView(); return; }
+  const from={...view}, t0=performance.now(), D=520;
+  const lw0=Math.log(from.w), lw1=Math.log(target.w);
+  const step=now=>{ let k=Math.min(1,(now-t0)/D); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    view={cx:from.cx+(target.cx-from.cx)*k, cy:from.cy+(target.cy-from.cy)*k, w:Math.exp(lw0+(lw1-lw0)*k)};
+    applyView(); if(k<1) anim=requestAnimationFrame(step); else anim=null; };
+  anim=requestAnimationFrame(step);
+}
+function goPreset(id,instant){
+  const p=PRESETS.find(p=>p.id===id); if(!p) return;
+  S.preset=id; syncPresetUI();
+  let t=fitBox(p.b);
+  if(id==='whole' && S.mode==='coords' && SW<600){ const w=Math.min(t.w, Math.max(MH/ar(), MW*0.82)); t=norm({cx:X(52.5),cy:MH/2,w}); }
+  if(instant){ view=t; applyView(); } else animateTo(t);
+}
+function syncPresetUI(){
+  document.querySelectorAll('#presets .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.preset?'true':'false'));
+  const sel=$('#presetSel'); sel.value=S.preset||'';
+}
+function zoomBy(f,sx,sy){
+  if(sx==null){sx=SW/2;sy=SH/2;}
+  const s=upp(), px=view.cx-view.w/2+sx*s, py=view.cy-view.w*ar()/2+sy*s;
+  const nw=Math.min(Math.max(view.w*f,56),maxW()), ns=nw/SW;
+  const nx=px-sx*ns, ny=py-sy*ns;
+  S.preset=null; syncPresetUI();
+  return norm({cx:nx+nw/2, cy:ny+nw*ar()/2, w:nw});
+}
+
+/* ---------- labels with collision ---------- */
+function visibleMarker(id){
+  const c=BYID[id];
+  if(S.mode==='coords') return false;
+  if(c.later && !(S.layers.later||S.mode==='africa')) return false;
+  return true;
+}
+function layoutLabels(){
+  if(!G.mk) return;
+  const s=upp(), x0=view.cx-view.w/2, y0=view.cy-view.w*ar()/2;
+  const scr=(x,y)=>[(x-x0)/s,(y-y0)/s];
+  const placed=[];
+  const hit=(r)=>placed.some(p=>r[0]<p[0]+p[2]&&r[0]+r[2]>p[0]&&r[1]<p[1]+p[3]&&r[1]+r[3]>p[1]);
+  const inside=(r)=>r[0]>=2&&r[1]>=2&&r[0]+r[2]<=SW-2&&r[1]+r[3]<=SH-2;
+  const sr=stage.getBoundingClientRect();
+  document.querySelectorAll('.zoomctl,.readout,.credit').forEach(o=>{ const r=o.getBoundingClientRect(); if(r.width&&r.height) placed.push([r.left-sr.left-4,r.top-sr.top-4,r.width+8,r.height+8]); });
+  if(S.mode==='coords'){ placed.push([0,0,SW,18]); placed.push([0,0,48,SH]); }
+  const vis=[];
+  for(const id in markers){
+    const m=markers[id], v=visibleMarker(id);
+    m.g.classList.toggle('hide',!v);
+    if(!v) continue;
+    const [sx,sy]=scr(m.x,m.y); m.sx=sx; m.sy=sy;
+    placed.push([sx-8,sy-8,16,16]);
+    vis.push(m);
+  }
+  const prio=m=> (m.c.id===S.sel?0:m.c.id===S.focus?1:2);
+  vis.sort((a,b)=>prio(a)-prio(b));
+  const narrow=SW<480;
+  vis.forEach(m=>{
+    const W=m.w+6, H=18;
+    const R=[m.sx+11,m.sy-9,W,H], L=[m.sx-11-W,m.sy-9,W,H], U=[m.sx-W/2,m.sy-29,W,H], D=[m.sx-W/2,m.sy+11,W,H];
+    const t=m.t; let ok=false;
+    const force=prio(m)<2;
+    const POS={r:[13,4.5,'start'],l:[-13,4.5,'end'],u:[0,-15,'middle'],d:[0,25,'middle']};
+    const setPos=k=>{const q=POS[k];t.setAttribute('x',q[0]);t.setAttribute('y',q[1]);t.setAttribute('text-anchor',q[2]);};
+    for(const [r,side] of [[R,'r'],[L,'l'],[U,'u'],[D,'d']]){
+      if(inside(r) && (force||!hit(r))){ placed.push(r); ok=true; setPos(side); break; }
+    }
+    if(!ok && force){ placed.push(R); setPos('r'); ok=true; }
+    t.style.display=ok?'':'none';
+  });
+  const showRiv=true;
+  const items=labelItems.slice().sort((a,b)=>a.pr-b.pr);
+  items.forEach(it=>{
+    let show=false;
+    if((it.kind==='riv'&&showRiv)||it.kind==='geo'){
+      const [sx,sy]=scr(it.x,it.y);
+      const r=it.kind==='riv'?(it.side==='r'?[sx+4,sy-9,it.w+4,17]:[sx-it.w-8,sy-9,it.w+4,17]):[sx-it.w/2-3,sy-9,it.w+6,17];
+      if(narrow && it.kind==='geo' && it.pr>13) show=false;
+      else if(inside(r)&&!hit(r)){ placed.push(r); show=true; }
+    }
+    it.g.style.display=show?'':'none';
+  });
+}
+
+/* ---------- marker state ---------- */
+function refreshMarkers(){
+  const hlSet=new Set(); let any=false;
+  if(S.mode==='rivers'){
+    if(S.layers.fertile){RIVER_CIVS.forEach(i=>hlSet.add(i)); any=true;}
+    if(S.layers.coast){COAST_CIVS.forEach(i=>hlSet.add(i)); any=true;}
+  }
+  for(const id in markers){
+    const g=markers[id].g;
+    g.classList.toggle('sel',S.sel===id);
+    g.classList.toggle('hl',hlSet.has(id));
+    let dim=false;
+    if(S.mode==='rivers'&&any) dim=!hlSet.has(id);
+    if(S.mode==='africa') dim=!AFRICA_CIVS.includes(id);
+    g.classList.toggle('dim',dim);
+    g.setAttribute('aria-pressed',S.sel===id?'true':'false');
+  }
+  document.body.classList.toggle('l-fertile',S.layers.fertile);
+  document.body.classList.toggle('l-coast',S.layers.coast);
+  layoutLabels();
+}
+function ensureVisible(id){
+  const m=markers[id]; if(!m) return;
+  const s=upp(), x0=view.cx-view.w/2, y0=view.cy-view.w*ar()/2;
+  const sx=(m.x-x0)/s, sy=(m.y-y0)/s;
+  if(sx<30||sy<30||sx>SW-120||sy>SH-40){ S.preset=null; syncPresetUI(); animateTo({cx:m.x,cy:m.y,w:view.w}); }
+}
+function select(id,fromPointer){
+  if(S.mode==='coords') return;
+  S.sel=id; S.elev=false;
+  const c=BYID[id];
+  if(c.later && S.mode==='rivers' && !S.layers.later){ S.layers.later=true; }
+  refreshMarkers(); renderPanel();
+  ensureVisible(id);
+  live.textContent=`${c.name}. ${c.dates}.`;
+  if(!fromPointer){ const b=panel.querySelector('.card .x'); if(b) b.focus({preventScroll:true}); }
+}
+function navList(){ return S.mode==='africa'?AFRICA_CIVS:CIVS.filter(c=>visibleMarker(c.id)).map(c=>c.id); }
+
+/* ---------- panel ---------- */
+function cardHTML(c){
+  const list=navList(), i=list.indexOf(c.id);
+  return `<div class="card${c.later?' later':''}">
+   <div class="hd"><div class="ic" aria-hidden="true">${IC.pin}</div>
+     <div><h2 id="cardTitle">${esc(c.name)}</h2><div class="dates">${esc(c.dates)}${c.sub?' · '+esc(c.sub):''}</div></div>
+     <button class="x" data-act="close" aria-label="Close and go back">${IC.close}</button></div>
+   <div class="water">${IC.wave}<div><b>Water:</b> ${esc(c.water)}</div></div>
+   <div class="why-h">Why here?</div>
+   <ul class="why">${c.why.map(([k,t])=>`<li>${IC[k]||IC.idea}<span>${esc(t)}</span></li>`).join('')}</ul>
+   ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+   <div class="coord"><span>${esc(c.city)}: <b>${fLat1(c.lat)}, ${fLon1(c.lon)}</b></span>
+     <span class="row"><button class="btn sm" data-act="prev" aria-label="Previous place">${IC.prev}</button><button class="btn sm" data-act="zoomto">Zoom in</button><button class="btn sm" data-act="next" aria-label="Next place">${IC.next}</button></span></div>
+  </div>`;
+}
+const SEEN=new Set();
+function renderPanel(){
+  if(S.sel&&BYID[S.sel])SEEN.add(S.sel);
+  panel.setAttribute('aria-labelledby','tab-'+S.mode);
+  let h='';
+  if(S.mode!=='coords' && S.sel && visibleMarker(S.sel)){ h=cardHTML(BYID[S.sel]); }
+  else if(S.mode==='rivers'){
+    h=`<h2>Why did civilizations start here?</h2>
+     <p class="small muted intro">Tap a dot to find out. Turn on a layer to compare.</p>
+     <div class="toggles" role="group" aria-label="Map layers">
+      <button class="tg f" data-act="layer" data-l="fertile" aria-pressed="${S.layers.fertile}"><span class="sw"></span><span class="t">River valleys</span></button>
+      <button class="tg c" data-act="layer" data-l="coast" aria-pressed="${S.layers.coast}"><span class="sw"></span><span class="t">Coast &amp; sea</span></button>
+      <button class="tg l" data-act="layer" data-l="later" aria-pressed="${S.layers.later}"><span class="sw"></span><span class="t">Later African empires</span></button>
+     </div>
+     ${S.layers.fertile?'<p class="small lnote"><b style="color:var(--fertile)">Green glow</b> = fertile land (soil good for farming) in the four great river valleys.</p>':''}
+     ${S.layers.coast?'<p class="small lnote"><b style="color:var(--coast)">Blue glow</b> = the Mediterranean coast, where people traded by ship.</p>':''}
+     <div class="legend"><span><i></i>Ancient (about 3000 BCE to 500 CE)</span>${S.layers.later?'<span><i class="g"></i>Later (after 500 CE)</span>':''}<span><i class="r"></i>Great rivers</span></div>
+     <div class="explore-list"><div class="el-head"><b>Places to explore</b><span class="el-count">${[...SEEN].filter(id=>!BYID[id].later).length} of ${CIVS.filter(c=>!c.later).length} visited</span></div>
+      <div class="el-bar"><i style="width:${Math.round([...SEEN].filter(id=>!BYID[id].later).length/CIVS.filter(c=>!c.later).length*100)}%"></i></div>
+      <div class="afl">${CIVS.filter(c=>!c.later).map(c=>`<button class="btn${SEEN.has(c.id)?' seen':''}" data-act="open" data-id="${c.id}"><span class="gd ${c.group}"></span>${esc(c.label)}${SEEN.has(c.id)?' ✓':''}</button>`).join('')}</div></div>
+     <div class="challenge${S.reveal?' rev':''}"><div class="ch-q"><span><b>Challenge</b>Most early civilizations grew beside a river or a coast. Can you find one that did not?</span>${S.reveal?'':'<button class="btn sm" data-act="reveal"><span class="lg">Show the answer</span><span class="sh">Answer</span></button>'}</div>
+       ${S.reveal?`<div class="ch-q" style="margin-top:6px"><span><b style="display:inline">Answer:</b> every place here had a river or the sea nearby. <b style="display:inline">Petra</b> comes closest to breaking the rule. It was a desert city that saved rare rainwater and grew rich from camel caravans.</span><button class="btn sm" data-act="open" data-id="petra">Show Petra</button></div>`
+       :''}
+     </div>`;
+  } else if(S.mode==='africa'){
+    h=`<h2>Kingdoms of Africa</h2>
+     <p class="small">The <b>Nile</b> and the <b>Niger</b> rivers gave water, farmland and roads for boats. Kingdoms also grew rich from trade across the Sahara Desert and the Red Sea.</p>
+     <div class="legend"><span><i></i>Ancient (before 500 CE)</span><span><i class="g"></i>Later (after 500 CE)</span></div>
+     <div class="afl" role="group" aria-label="Open a kingdom">${AFRICA_CIVS.map(id=>`<button class="btn${BYID[id].later?' later':''}" data-act="open" data-id="${id}">${esc(BYID[id].label)}</button>`).join('')}</div>`;
+  } else {
+    h=coordsHTML();
+  }
+  panel.innerHTML=h;
+  fitPanel();
+}
+function fitPanel(){
+  panel.classList.remove('exp');
+  if(window.innerWidth<940 && panel.scrollHeight>panel.clientHeight) panel.classList.add('exp');
+}
+function coordsHTML(){
+  const tabs=`<div class="subtabs" role="tablist" aria-label="Practice">
+    <button role="tab" data-act="ctab" data-t="find" aria-selected="${S.ctab==='find'}">Find the place</button>
+    <button role="tab" data-act="ctab" data-t="read" aria-selected="${S.ctab==='read'}">Read the coordinates</button></div>`;
+  const key=`<div class="key"><b>Latitude</b> = how far north or south of the equator. <b>Longitude</b> = how far east or west of the prime meridian. <button class="linkbtn" data-act="elev" aria-expanded="${S.elev}">What about elevation?</button></div>`;
+  const elev=S.elev?`<div class="elev" role="note"><p><b>Elevation</b> means how high the land is above sea level. It is measured in metres.</p><p>Latitude and longitude tell you <i>where</i> a place is. Elevation tells you <i>how high</i> it is. This flat map does not show it.</p><p style="margin:0">River valleys like the Nile, Tigris-Euphrates, Indus and Yellow River are low and flat, which made farming and building easier. <button class="linkbtn" data-act="elev">Close</button></p></div>`:'';
+  let task='';
+  if(S.ctab==='find'){
+    const F=S.find, p=PLACES[F.order[F.i]];
+    const btns=F.guess?`<button class="btn pri" data-act="fnext">Next place</button><button class="btn" data-act="ftry">Try again</button>`:F.shown?`<button class="btn pri" data-act="fnext">Next place</button>`:`<button class="btn" data-act="fshow">Show me</button>`;
+    task=`<div class="task"><div class="row"><span class="q">Where is <b>${esc(p.name)}</b>?</span><span class="score">Score ${F.score} of ${F.done}</span></div>
+      <div class="bigrow"><div class="big">${fLat(p.lat)}, <span>${fLon(p.lon)}</span></div><div class="row">${btns}</div></div>`;
+    if(F.guess){
+      const r=findResult(p,F.guess);
+      task+=`<div class="fb"><b>${esc(r.head)}</b>${esc(r.detail)}<span class="tip">${esc(r.tip)}</span><span class="tip fact"><b>${esc(p.name)}:</b> ${esc(p.fact)}</span></div>`;
+    } else if(F.shown){
+      task+=`<div class="fb"><b>Here it is: the pink dot.</b><span class="tip">${esc(p.fact)}</span></div>`;
+    } else {
+      task+=`<p class="small muted" style="margin:0">Tap the map where you think it is.<span class="kbd"> Keyboard: arrow keys on the map, then Enter.</span></p>`;
+    }
+    task+='</div>';
+  } else {
+    const R=S.read, p=PLACES[R.order[R.i]];
+    if(!R.choices.length) R.choices=makeChoices(p);
+    task=`<div class="task"><div class="row"><span class="q">What are the coordinates of the <b style="color:var(--pink)">pink dot</b>?</span><span class="score">Score ${R.score} of ${R.done}</span></div>
+     <div class="choices" role="group" aria-label="Choices">${R.choices.map((c,i)=>{
+       let cls='', dis=R.picked!=null?' disabled':'';
+       if(R.picked!=null){ if(c.ok) cls='ok'; else if(i===R.picked) cls='no'; }
+       return `<button data-act="pick" data-i="${i}" class="${cls}"${dis}>${fLat(c.lat)},<br>${fLon(c.lon)}</button>`; }).join('')}</div>`;
+    if(R.picked!=null){
+      const c=R.choices[R.picked], good=c.ok;
+      task+=`<div class="bigrow"><div class="fb"><b>${good?'Correct! It is '+esc(p.name)+'.':'Not quite. It is '+esc(p.name)+'.'}</b>${good?esc(p.fact):esc(readTip(p,c))}</div>
+        <button class="btn pri" data-act="rnext">Next place</button></div>`;
+    }
+    task+='</div>';
+  }
+  return tabs+key+(S.elev?elev:task);
+}
+function findResult(p,g){
+  const dLa=g.lat-p.lat, dLo=g.lon-p.lon, aLa=Math.round(Math.abs(dLa)), aLo=Math.round(Math.abs(dLo));
+  const dist=Math.hypot(dLa,dLo);
+  const head=dist<=2.5?'Right on target!':dist<=6?'Very close!':dist<=12?'Good try. You are in the right area.':'Not quite. Check the numbers again.';
+  const parts=[];
+  if(aLa>=1) parts.push(`${aLa}° too far ${dLa>0?'north':'south'}`);
+  if(aLo>=1) parts.push(`${aLo}° too far ${dLo>0?'east':'west'}`);
+  const detail=parts.length?`Your tap was ${parts.join(' and ')}.`:'Your tap was less than 1° away.';
+  let tip;
+  if(Math.sign(Math.round(g.lon))!==Math.sign(Math.round(p.lon)) && Math.abs(p.lon)>=2 && aLo>3) tip='Check east or west: places east of the prime meridian are to its right, west is to its left.';
+  else if(aLa>aLo && aLa>=3) tip=`Latitude goes up and down: north or south. Count up from the equator (0°) to ${fLat(p.lat)}.`;
+  else if(aLo>=3) tip=`Longitude goes left and right: east or west. Count from the prime meridian (0°) to ${fLon(p.lon)}.`;
+  else tip='Great map reading! You used both latitude and longitude.';
+  return {head,detail,tip};
+}
+function makeChoices(p){
+  const la=Math.round(p.lat), lo=Math.round(p.lon);
+  const okIn=(a,o)=>a>=-4&&a<=54&&o>=-19&&o<=124;
+  const cands=[];
+  if(Math.abs(la-lo)>=6 && okIn(lo,la)) cands.push({lat:lo,lon:la,kind:'swap'});
+  if(Math.abs(lo)>=2 && okIn(la,-lo)) cands.push({lat:la,lon:-lo,kind:'ew'});
+  const d1=12+Math.floor(Math.random()*8), d2=10+Math.floor(Math.random()*6);
+  cands.push({lat:la,lon:okIn(la,lo+d1*2)?lo+d1*2:lo-d1*2,kind:'lon'});
+  cands.push({lat:okIn(la+d2,lo)?la+d2:la-d2,lon:lo,kind:'lat'});
+  const pickd=[]; const seen=new Set([la+','+lo]);
+  for(const c of shuffle(cands)){ const k=c.lat+','+c.lon; if(seen.has(k))continue; seen.add(k); pickd.push(c); if(pickd.length===2)break; }
+  return shuffle([{lat:la,lon:lo,ok:true},...pickd]);
+}
+function readTip(p,c){
+  const la=Math.round(p.lat), lo=Math.round(p.lon);
+  const right=`The right answer is ${fLat(la)}, ${fLon(lo)}.`;
+  if(c.lat===lo&&c.lon===la) return right+' Tip: latitude (north or south) comes first, then longitude (east or west).';
+  if(c.lat===la&&c.lon===-lo) return right+' Tip: check east or west. East of the prime meridian is to the right on this map.';
+  if(c.lon===lo) return right+' Tip: latitude lines go across. Count them up from the equator.';
+  return right+' Tip: longitude lines go up and down. Count them from the prime meridian.';
+}
+
+/* ---------- coords extras on map ---------- */
+function drawExtras(){
+  G.ex.innerHTML='';
+  if(S.mode!=='coords') { G.gw.style.display='none'; return; }
+  G.gw.style.display='';
+  if(S.ctab==='find'){
+    const F=S.find, p=PLACES[F.order[F.i]];
+    if(F.guess||F.shown){
+      if(F.guess) el('line',{class:'offline',x1:X(F.guess.lon),y1:Y(F.guess.lat),x2:X(p.lon),y2:Y(p.lat)},G.ex);
+      truthMarker(p,true);
+      if(F.guess){ const g=el('g',{class:'guess','data-lat':F.guess.lat,'data-lon':F.guess.lon},G.ex); el('circle',{r:9},g); el('path',{d:'M-5 -5L5 5M5 -5L-5 5'},g); const t=el('text',{x:-12,y:-10,'text-anchor':'end'},g); t.textContent='Your tap'; }
+    }
+  } else {
+    const R=S.read, p=PLACES[R.order[R.i]];
+    if(R.picked!=null){
+      el('line',{class:'trueline',x1:0,y1:Y(p.lat),x2:MW,y2:Y(p.lat)},G.ex);
+      el('line',{class:'trueline',x1:X(p.lon),y1:0,x2:X(p.lon),y2:MH},G.ex);
+      const c=R.choices[R.picked];
+      if(!c.ok){ const g=el('g',{class:'ghost','data-lat':c.lat,'data-lon':c.lon},G.ex); el('circle',{r:9},g); const t=el('text',{x:13,y:4},g); t.textContent='Your pick'; }
+    }
+    truthMarker(p,R.picked!=null);
+  }
+  applyView();
+}
+function truthMarker(p,named){
+  const g=el('g',{class:'truth','data-lat':p.lat,'data-lon':p.lon},G.ex);
+  el('circle',{class:'ring',r:12},g); el('circle',{class:'dot',r:7.5},g);
+  if(named){ const t=el('text',{x:13,y:4.5},g); t.textContent=p.name; }
+}
+function drawCross(){
+  if(!G.cross) return;
+  if(S.mode!=='coords'||!S.crossOn){ G.cross.style.display='none'; return; }
+  G.cross.style.display='';
+  const x=X(S.cross.lon), y=Y(S.cross.lat), s=upp();
+  const x0=view.cx-view.w/2, y0=view.cy-view.w*ar()/2;
+  G.cx1.setAttribute('x1',Math.max(0,x0)); G.cx1.setAttribute('x2',Math.min(MW,x0+view.w)); G.cx1.setAttribute('y1',y); G.cx1.setAttribute('y2',y);
+  G.cx2.setAttribute('y1',Math.max(0,y0)); G.cx2.setAttribute('y2',Math.min(MH,y0+view.w*ar())); G.cx2.setAttribute('x1',x); G.cx2.setAttribute('x2',x);
+  G.cc.setAttribute('cx',x); G.cc.setAttribute('cy',y); G.cc.setAttribute('r',6*s); G.cc.style.strokeWidth=(2*s)+'px';
+}
+function setCross(lat,lon){
+  S.cross={lat:Math.max(-5,Math.min(55,lat)),lon:Math.max(-20,Math.min(125,lon))}; S.crossOn=true;
+  $('#roVal').textContent=fLat(S.cross.lat)+', '+fLon(S.cross.lon);
+  drawCross();
+}
+function guessAt(lat,lon){
+  if(S.mode!=='coords'||S.ctab!=='find') return;
+  const F=S.find; if(F.guess||F.shown) return;
+  F.guess={lat,lon}; F.done++;
+  const p=PLACES[F.order[F.i]];
+  if(Math.hypot(lat-p.lat,lon-p.lon)<=6) F.score++;
+  renderPanel(); drawExtras();
+  const r=findResult(p,F.guess); live.textContent=r.head+' '+r.detail+' '+r.tip;
+}
+
+/* ---------- pointer interaction ---------- */
+const ptrs=new Map(); let drag=null, pinch=null, suppressClick=false;
+function toMap(cx,cy){ const r=svg.getBoundingClientRect(); const s=upp(); return {x:view.cx-view.w/2+(cx-r.left)*s, y:view.cy-view.w*ar()/2+(cy-r.top)*s, sx:cx-r.left, sy:cy-r.top}; }
+svg.addEventListener('pointerdown',e=>{
+  if(e.button!==0&&e.pointerType==='mouse') return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){ drag={x0:e.clientX,y0:e.clientY,v:{...view},moved:false,id:e.pointerId}; }
+  else if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()];
+    pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1, v:{...view}, m:toMap((a.x+b.x)/2,(a.y+b.y)/2)};
+    if(drag) drag.moved=true;
+    try{ for(const id of ptrs.keys()) svg.setPointerCapture(id); }catch(_){}
+  }
+});
+svg.addEventListener('pointermove',e=>{
+  if(S.mode==='coords' && (e.pointerType==='mouse'||ptrs.has(e.pointerId)) && !pinch){ const m=toMap(e.clientX,e.clientY); setCross(LAT(m.y),LON(m.x)); }
+  if(!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch && ptrs.size>=2){
+    const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+    const nw=Math.min(Math.max(pinch.v.w*pinch.d0/d,56),maxW()), ns=nw/SW;
+    const r=svg.getBoundingClientRect(); const mx=(a.x+b.x)/2-r.left, my=(a.y+b.y)/2-r.top;
+    const nx=pinch.m.x-mx*ns, ny=pinch.m.y-my*ns;
+    view=norm({cx:nx+nw/2,cy:ny+nw*ar()/2,w:nw}); S.preset=null; syncPresetUI(); applyView(); return;
+  }
+  if(drag && e.pointerId===drag.id){
+    const dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
+    if(!drag.moved && Math.hypot(dx,dy)>6){ drag.moved=true; svg.classList.add('dragging'); try{svg.setPointerCapture(e.pointerId);}catch(_){} }
+    if(drag.moved){ const s=upp(); view=norm({cx:drag.v.cx-dx*s, cy:drag.v.cy-dy*s, w:drag.v.w}); if(S.preset){S.preset=null;syncPresetUI();} applyView(); }
+  }
+});
+function endPtr(e){
+  if(!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if(ptrs.size<2) pinch=null;
+  if(ptrs.size===0){
+    if(drag&&drag.moved){ suppressClick=true; setTimeout(()=>suppressClick=false,50); }
+    drag=null; svg.classList.remove('dragging');
+  }
+}
+svg.addEventListener('pointerup',endPtr); svg.addEventListener('pointercancel',endPtr);
+svg.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'&&S.mode==='coords'&&!(S.find.guess)){ /* keep crosshair where it was */ } });
+svg.addEventListener('click',e=>{
+  if(suppressClick){ suppressClick=false; return; }
+  if(S.mode==='coords'){ const m=toMap(e.clientX,e.clientY); const la=LAT(m.y), lo=LON(m.x); if(m.x<0||m.x>MW||m.y<0||m.y>MH) return; setCross(la,lo); guessAt(la,lo); }
+});
+let hintT=null;
+function hint(msg){ const h=$('#hint'); h.textContent=msg; h.classList.add('on'); clearTimeout(hintT); hintT=setTimeout(()=>h.classList.remove('on'),1800); }
+svg.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey){ e.preventDefault(); const r=svg.getBoundingClientRect(); view=zoomBy(Math.exp(e.deltaY*0.01),e.clientX-r.left,e.clientY-r.top); applyView(); }
+  else hint('Hold Ctrl and scroll to zoom, or use + and −');
+},{passive:false});
+svg.addEventListener('keydown',e=>{
+  if(e.target!==svg) return;
+  const k=e.key;
+  if(k==='+'||k==='='){ e.preventDefault(); animateTo(zoomBy(1/1.5)); return; }
+  if(k==='-'||k==='_'){ e.preventDefault(); animateTo(zoomBy(1.5)); return; }
+  const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+  if(S.mode==='coords'){
+    if(dirs[k]){ e.preventDefault(); const st=e.shiftKey?5:1; const c=S.crossOn?S.cross:{lat:Math.round(LAT(view.cy)),lon:Math.round(LON(view.cx))};
+      setCross(Math.round(c.lat)+dirs[k][1]*st, Math.round(c.lon)+dirs[k][0]*st);
+      live.textContent=fLat(S.cross.lat)+', '+fLon(S.cross.lon); return; }
+    if(k==='Enter'||k===' '){ e.preventDefault(); if(!S.crossOn) setCross(Math.round(LAT(view.cy)),Math.round(LON(view.cx))); guessAt(S.cross.lat,S.cross.lon); return; }
+  } else if(dirs[k]){
+    e.preventDefault(); const s=view.w*0.15; S.preset=null; syncPresetUI();
+    animateTo({cx:view.cx+dirs[k][0]*s, cy:view.cy-dirs[k][1]*s, w:view.w});
+  }
+});
+svg.addEventListener('focus',()=>{ if(S.mode==='coords'&&!S.crossOn){ setCross(Math.round(LAT(view.cy)),Math.round(LON(view.cx))); } });
+
+function selScreen(){ if(!S.sel||!markers[S.sel]||S.mode==='coords') return [null,null]; const m=markers[S.sel], s=upp(); const sx=(m.x-(view.cx-view.w/2))/s, sy=(m.y-(view.cy-view.w*ar()/2))/s; return (sx>0&&sy>0&&sx<SW&&sy<SH)?[sx,sy]:[null,null]; }
+$('#zin').addEventListener('click',()=>{ const [a,b]=selScreen(); animateTo(zoomBy(1/1.6,a,b)); });
+$('#zout').addEventListener('click',()=>{ const [a,b]=selScreen(); animateTo(zoomBy(1.6,a,b)); });
+$('#zreset').addEventListener('click',()=>goPreset('whole'));
+
+/* presets UI */
+const pr=$('#presets'), ps=$('#presetSel');
+
+PRESETS.forEach(p=>{ const b=document.createElement('button'); b.className='chip'; b.dataset.p=p.id; b.textContent=p.name; b.setAttribute('aria-pressed','false'); b.addEventListener('click',()=>goPreset(p.id)); pr.appendChild(b);
+  const o=document.createElement('option'); o.value=p.id; o.textContent=p.name; ps.appendChild(o); });
+{ const o=document.createElement('option'); o.value=''; o.textContent='Custom view'; o.disabled=true; o.hidden=true; ps.appendChild(o); }
+ps.addEventListener('change',()=>{ if(ps.value) goPreset(ps.value); });
+
+/* mode tabs */
+const tabs=[...document.querySelectorAll('.modes [role=tab]')];
+function setMode(m,instant){
+  S.mode=m; S.sel=(m==='coords')?null:S.sel;
+  if(m==='africa' && S.sel && !AFRICA_CIVS.includes(S.sel)) S.sel=null;
+  if(m==='rivers' && S.sel && BYID[S.sel].later && !S.layers.later) S.sel=null;
+  document.body.classList.remove('m-rivers','m-coords','m-africa'); document.body.classList.add('m-'+m);
+  tabs.forEach(t=>{ const on=t.dataset.mode===m; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; });
+  svg.setAttribute('aria-label', m==='coords'?'Map with latitude and longitude lines. Use arrow keys to move the crosshair one degree (Shift for 5). Press Enter to choose that spot. Plus and minus zoom.':'Map. Use arrow keys to move around. Plus and minus keys zoom. Press Tab to reach the dots.');
+  try{ const u=new URL(location.href); u.searchParams.set('mode',m); history.replaceState(null,'',u); }catch(_){}
+  refreshMarkers(); renderPanel(); drawExtras();
+  if(m==='africa') goPreset('africa',instant); else if(!instant || !S.sel) goPreset('whole',instant);
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>setMode(t.dataset.mode));
+  t.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight')j=(i+1)%tabs.length; if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length; if(j!=null){e.preventDefault();tabs[j].focus();setMode(tabs[j].dataset.mode);} });
+});
+
+/* panel actions */
+panel.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.dataset.act;
+  if(a==='layer'){ const l=b.dataset.l; S.layers[l]=!S.layers[l]; if(l==='later'&&!S.layers.later&&S.sel&&BYID[S.sel].later) S.sel=null; refreshMarkers(); renderPanel(); focusAct('layer','[data-l="'+l+'"]');
+    if(l==='later'&&S.layers.later) live.textContent='Later African empires shown as gold diamonds.'; }
+  else if(a==='reveal'){ S.reveal=true; renderPanel(); focusAct('open'); }
+  else if(a==='open'){ select(b.dataset.id,false); }
+  else if(a==='close'){ const id=S.sel; S.sel=null; refreshMarkers(); renderPanel(); if(markers[id]) markers[id].g.focus({preventScroll:true}); }
+  else if(a==='prev'||a==='next'){ const L=navList(); let i=L.indexOf(S.sel); i=(i+(a==='next'?1:-1)+L.length)%L.length; select(L[i],true); focusAct(a); }
+  else if(a==='zoomto'){ const m=markers[S.sel]; S.preset=null; syncPresetUI(); animateTo({cx:m.x,cy:m.y,w:Math.min(view.w, 18*SC*Math.max(1,SW/SH))}); }
+  else if(a==='ctab'){ S.ctab=b.dataset.t; renderPanel(); drawExtras(); focusAct('ctab','[data-t="'+S.ctab+'"]'); }
+  else if(a==='elev'){ S.elev=!S.elev; renderPanel(); focusAct('elev'); }
+  else if(a==='fshow'){ S.find.shown=true; S.find.done++; renderPanel(); drawExtras(); const p=PLACES[S.find.order[S.find.i]]; live.textContent=p.name+' is shown with a pink dot.'; focusAct('fnext'); }
+  else if(a==='fnext'){ const F=S.find; F.i=(F.i+1)%PLACES.length; if(F.i===0) F.order=shuffle(F.order); F.guess=null; F.shown=false; renderPanel(); drawExtras(); live.textContent='Find '+PLACES[F.order[F.i]].name; svg.focus({preventScroll:true}); }
+  else if(a==='ftry'){ const F=S.find; F.guess=null; renderPanel(); drawExtras(); svg.focus({preventScroll:true}); }
+  else if(a==='pick'){ const R=S.read; if(R.picked!=null) return; R.picked=+b.dataset.i; R.done++; if(R.choices[R.picked].ok) R.score++; renderPanel(); drawExtras(); const fb=panel.querySelector('.fb'); if(fb) live.textContent=fb.textContent; focusAct('rnext'); }
+  else if(a==='rnext'){ const R=S.read; R.i=(R.i+1)%PLACES.length; if(R.i===0) R.order=shuffle(R.order); R.picked=null; R.choices=[]; renderPanel(); drawExtras(); focusAct('pick'); live.textContent='New place. Pick its coordinates.'; }
+});
+panel.addEventListener('keydown',e=>{
+  if(e.target.closest('.subtabs')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); S.ctab=S.ctab==='find'?'read':'find'; renderPanel(); drawExtras(); focusAct('ctab','[data-t="'+S.ctab+'"]'); }
+});
+function focusAct(a,extra){ const b=panel.querySelector('[data-act="'+a+'"]'+(extra||'')); if(b) b.focus({preventScroll:true}); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sel){ const id=S.sel; S.sel=null; refreshMarkers(); renderPanel(); if(markers[id]) markers[id].g.focus({preventScroll:true}); } });
+
+/* ---------- resize ---------- */
+function onResize(){
+  const oldW=SW; measureStage();
+  if(S.preset){ goPreset(S.preset,true); return; }
+  else { view=norm({cx:view.cx,cy:view.cy,w:view.w*SW/oldW}); }
+  applyView();
+  if(S.sel && markers[S.sel] && !anim){ const m=markers[S.sel], s=upp(), sx=(m.x-(view.cx-view.w/2))/s, sy=(m.y-(view.cy-view.w*ar()/2))/s; if(sx<20||sy<20||sx>SW-60||sy>SH-20){ view=norm({cx:m.x,cy:m.y,w:view.w}); applyView(); } }
+}
+measureStage();
+try{ new ResizeObserver(()=>onResize()).observe(stage); }catch(_){ window.addEventListener('resize',onResize); }
+window.addEventListener('resize',fitPanel);
+
+/* ---------- load ---------- */
+fetch('../../assets/units/ancient-civilizations/map-data.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(data=>{
+  build(data);
+  measureStage();
+  setMode(S.mode,true);
+  if(focusParam && BYID[focusParam] && S.mode!=='coords'){ if(BYID[focusParam].later&&S.mode==='rivers') S.layers.later=true; S.sel=focusParam; refreshMarkers(); renderPanel(); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ measure(); layoutLabels(); });
+}).catch(err=>{ const l=$('#loading'); if(l) l.textContent='Sorry, the map could not load. Please refresh the page.'; console.warn(err); });
+renderPanel();
+})();
+</script>
+</body>
+</html>

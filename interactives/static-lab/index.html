@@ -1,0 +1,111 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Static electricity lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#dfe7f3;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--violet:#6d4bd8;--sky1:#bfe3fb;--sky2:#eaf6ff;--grass:#7fb36b;--grass2:#6aa25a;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--violet:#b9a6ff;--sky1:#10294a;--sky2:#1b3a63;--grass:#3b6a3f;--grass2:#33603a;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 420px at 90% -10%,color-mix(in srgb,var(--blue) 11%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 18px;max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:16px;background:linear-gradient(100deg,#1464ed,#6d4bd8);color:#fff;box-shadow:0 8px 22px -14px rgba(20,60,160,.7);flex:none}
+html.dark .top{background:linear-gradient(100deg,#1c3f7d,#3a2f80)}
+h1{font:800 clamp(20px,2.8vw,26px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0;color:#fff}
+.hint{margin:0;color:#eef3ff;font-size:15px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px -16px rgba(16,35,69,.5);min-height:0}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:6px}
+.stage svg{width:100%;height:100%;display:block}
+.side{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn[aria-pressed=true]{color:#0d192b}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:15px;color:var(--muted);margin:0}
+.fb{padding:12px 14px;border-radius:12px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper));font-size:16px}
+.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.lbl{font:800 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.app{padding:8px;gap:8px}.top{padding:8px 12px}.hint{font-size:13px}.main{grid-template-columns:1fr;grid-template-rows:minmax(150px,.9fr) minmax(0,1.1fr)}.side{padding:10px 12px}}
+.stage{background:var(--sky2)}
+.tabs{display:flex;gap:8px;flex:none}.tabs .btn{flex:1;font-size:15px}
+.meterbar{height:16px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.meterbar i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#6d4bd8);transition:width .3s}
+.big{font:800 17px Manrope,sans-serif;margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);font-weight:700}.keys b{font-size:16px}
+.neg{color:#2563eb}.pos{color:#dc2626}
+html.dark .neg{color:#93c5fd}html.dark .pos{color:#fca5a5}
+</style><style id="g5-theme">
+/* topic theme: control */
+:root{--bg:#1d2331;--panel:#272f43;--ink:#f1f3f8;--muted:#b4bdd0;--line:#46506b;--accent:#ffb020;--accent-soft:#3a3623;--chip:#323b52;--good:#4ade80;--bad:#fb7185}
+html.dark{--bg:#12161f;--panel:#1c2232;--ink:#f1f3f8;--muted:#a9b3c7;--line:#38415a;--accent:#ffb020;--accent-soft:#33301f;--chip:#262d42;--good:#4ade80;--bad:#fb7185;--paper:var(--panel);--soft:var(--accent-soft)}
+:root{--paper:var(--panel);--soft:var(--accent-soft)}
+.top,html.dark .top{background:#ffb020;color:#1d2331;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.top *{color:inherit}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(255,176,32,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,176,32,.06) 1px,transparent 1px);background-size:24px 24px}
+.card,.side>.card,.panel{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 3px 0 #ffb020;background-image:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.stage{position:relative}
+.stage::after{content:"STATIC LAB";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#ffb020;color:#1d2331;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head><body><div class="app"><div class="top"><h1>Static electricity lab</h1><p class="hint">Rub it, then see what the charges do.</p></div>
+<div class="tabs"><button class="btn" data-x="1" aria-pressed="true">1. Balloon and wall</button><button class="btn" data-x="2" aria-pressed="false">2. Push or pull?</button><button class="btn" data-x="3" aria-pressed="false">3. Paper jumpers</button></div>
+<div class="main"><div class="card stage"><svg id="sv" viewBox="0 0 560 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Static electricity scene"></svg></div>
+<div class="card side" id="side"></div></div></div>
+
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)};
+
+var NS='http://www.w3.org/2000/svg',sv=$('sv'),X=1,c=0,cA=0,cB=0,anim=null,state={};
+function mk(t,a,p,tx){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);if(tx!==undefined)e.textContent=tx;return e}
+function minus(x,y,s,p){mk('circle',{cx:x,cy:y,r:s||8,fill:'#2563eb',stroke:'#fff','stroke-width':1.5},p);mk('rect',{x:x-(s||8)*.5,y:y-1.2,width:(s||8),height:2.4,fill:'#fff'},p)}
+function plus(x,y,s,p){mk('circle',{cx:x,cy:y,r:s||8,fill:'#dc2626',stroke:'#fff','stroke-width':1.5},p);mk('rect',{x:x-(s||8)*.5,y:y-1.2,width:(s||8),height:2.4,fill:'#fff'},p);mk('rect',{x:x-1.2,y:y-(s||8)*.5,width:2.4,height:(s||8),fill:'#fff'},p)}
+function balloon(x,y,col,p,n,sgn){var g=mk('g',{},p);mk('line',{x1:x,y1:y+62,x2:x,y2:y+120,stroke:'#94a3b8','stroke-width':2},g);mk('ellipse',{cx:x,cy:y,rx:46,ry:58,fill:col,stroke:'rgba(0,0,0,.18)','stroke-width':2},g);mk('ellipse',{cx:x-16,cy:y-24,rx:10,ry:16,fill:'#fff','fill-opacity':.35},g);mk('path',{d:'M'+(x-6)+' '+(y+57)+'l6 10l6-10z',fill:col},g);
+ var pts=[[-22,-10],[8,-30],[22,0],[-8,14],[14,28],[-26,22],[2,0],[26,-22],[-16,-34],[30,18]];for(var i=0;i<n;i++)(sgn>0?plus:minus)(x+pts[i][0],y+pts[i][1],7,g);return g}
+function setX(v){X=v;c=0;cA=0;cB=0;state={};document.querySelectorAll('.tabs .btn').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.x===v)});scene();}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null}}
+function bar(v){return '<div class="meterbar" aria-hidden="true"><i style="width:'+Math.min(100,v*10)+'%"></i></div>'}
+function sweater(x,y){var g=mk('g',{});mk('rect',{x:x,y:y,width:110,height:150,rx:22,fill:'#f59e0b'});mk('rect',{x:x,y:y+30,width:110,height:14,fill:'#d97706'});mk('rect',{x:x,y:y+70,width:110,height:14,fill:'#d97706'});mk('text',{x:x+55,y:y+138,'text-anchor':'middle','font-weight':800,'font-size':13,fill:'#fff'},g,'Wool sweater');return g}
+function scene(){stop();sv.innerHTML='';if(X===1)s1();else if(X===2)s2();else s3()}
+/* ---- 1 balloon and wall ---- */
+function s1(){var st=state;st.pos=st.pos||'sweater';st.fell=st.fell||0;
+ mk('rect',{x:0,y:0,width:560,height:400,fill:'var(--sky2)'});mk('rect',{x:360,y:0,width:200,height:340,fill:'#e2e8f0'});mk('rect',{x:0,y:340,width:560,height:60,fill:'#94a3b8'});mk('text',{x:460,y:30,'text-anchor':'middle','font-weight':800,'font-size':14,fill:'#475569'},sv,'Wall');
+ var sw=sweater(40,190),left=c>0?Math.min(c,6):0;for(var i=0;i<left;i++)plus(60+(i%3)*30,230+Math.floor(i/3)*28,7);
+ var bx=st.pos==='sweater'?190:(st.pos==='wall'?345:300),by=st.pos==='floor'?285:200;
+ if(st.pos==='wall'||st.pos==='sweater'||st.pos==='floor'){
+  for(var k=0;k<5;k++){var ay=70+k*52,ax=392+((k%2)*18),sh=(c>=4&&st.pos==='wall')?-6:0;mk('circle',{cx:ax+sh*0,cy:ay,r:13,fill:'#fff',stroke:'#cbd5e1','stroke-width':2});plus(ax,ay,7);if(c>=4&&st.pos==='wall'){minus(ax+24,ay,6)}else minus(ax+9,ay,6)}}
+ var g=mk('g',{});if(st.pos==='floor')g=mk('g',{transform:'rotate(-70 '+bx+' '+by+')'},sv);
+ balloon(bx,by,'#ef4444',g,Math.min(c,10),-1);
+ var i2=state.pos==='sweater'?'You pull it ':'';
+ $('side').innerHTML='<p class="big">Charge on the balloon</p>'+bar(c)+'<div class="keys"><span><b class="neg">−</b> negative charge (electron)</span><span><b class="pos">+</b> positive charge</span></div><div class="row"><button class="btn pri" id="rub">Rub the balloon on the sweater</button><button class="btn" id="go">Put it on the wall</button><button class="btn" id="rs">Start again</button></div><div class="fb'+(st.msg&&st.bad?' no':'')+'" id="msg" role="status">'+(st.msg||'Rub the balloon on the wool sweater a few times. Watch the charges, then put it on the wall.')+'</div>';
+ $('rub').onclick=function(){st.pos='sweater';st.fell=0;if(c<10){c+=2}st.bad=0;st.msg=c<=2?'Rubbing pulls electrons off the sweater onto the balloon. The balloon gains extra negative charges, and the sweater is left with extra positive charges.':c<8?'More rubbing, more charge. The balloon keeps collecting electrons.':'Lots of charge now. Try the wall!';scene()};
+ $('go').onclick=function(){st.pos=c>=4?'wall':'floor';st.bad=c<4;st.msg=c>=4?'It sticks! The balloon’s negative charges push the wall’s electrons away a tiny bit, so the wall’s surface is positive near the balloon. Opposites attract, and the pull is bigger than the balloon’s weight.':'It slides down. There is not enough charge for the pull to beat the weight. Rub more and try again.';scene()};
+ $('rs').onclick=function(){c=0;state={};scene()}}
+/* ---- 2 push or pull ---- */
+function s2(){var st=state;mk('rect',{x:0,y:0,width:560,height:400,fill:'var(--sky2)'});mk('rect',{x:80,y:20,width:400,height:10,rx:5,fill:'#64748b'});
+ var a=cA>0,b=cB>0,dx=0;if(a&&b)dx=-1;else if(a!==b)dx=0.6;
+ var ax=210+(dx<0?-50:dx>0?22:0),bx=350+(dx<0?50:dx>0?-22:0);
+ mk('line',{x1:210,y1:30,x2:ax,y2:170,stroke:'#64748b','stroke-width':2.5});mk('line',{x1:350,y1:30,x2:bx,y2:170,stroke:'#64748b','stroke-width':2.5});
+ balloon(ax,230,'#ef4444',sv,Math.min(cA,6),-1).setAttribute('transform','translate(0,-60)');balloon(bx,230,'#3b82f6',sv,Math.min(cB,6),-1).setAttribute('transform','translate(0,-60)');
+ if(dx<0){mk('text',{x:280,y:240,'text-anchor':'middle','font-weight':800,'font-size':20,fill:'#dc2626'},sv,'← push apart →')}
+ if(dx>0){mk('text',{x:280,y:240,'text-anchor':'middle','font-weight':800,'font-size':20,fill:'#16a34a'},sv,'→ pull together ←')}
+ mk('text',{x:ax,y:340,'text-anchor':'middle','font-weight':800,'font-size':14,fill:'var(--ink)'},sv,'Balloon A');mk('text',{x:bx,y:340,'text-anchor':'middle','font-weight':800,'font-size':14,fill:'var(--ink)'},sv,'Balloon B');
+ var m=!a&&!b?'Both balloons are neutral, so they hang straight down. Rub one or both on the sweater.':a&&b?'Both have extra negative charge. Like charges repel, so the balloons push apart.':'Only one is charged. The charged balloon pulls the neutral one, because its charges shift a little. They lean together.';
+ $('side').innerHTML='<p class="big">Charge: A '+cA+' · B '+cB+'</p><div class="row"><button class="btn pri" id="ra">Rub balloon A</button><button class="btn pri" id="rb">Rub balloon B</button><button class="btn" id="rs">Start again</button></div><div class="fb" role="status">'+m+'</div><p class="note">Rule to remember: <b>like charges repel, opposite charges attract</b>. Neutral objects can be pulled too.</p>';
+ $('ra').onclick=function(){cA=Math.min(6,cA+2);scene()};$('rb').onclick=function(){cB=Math.min(6,cB+2);scene()};$('rs').onclick=function(){cA=cB=0;scene()}}
+/* ---- 3 paper jumpers ---- */
+function s3(){var st=state;mk('rect',{x:0,y:0,width:560,height:400,fill:'var(--sky2)'});mk('rect',{x:60,y:310,width:440,height:16,rx:6,fill:'#92400e'});
+ var up=c>=4,y=up?[176,196,182,200,186,194]:[296,296,296,296,296,296];
+ for(var i=0;i<6;i++){var px=220+i*30,py=y[i]+(up?Math.sin(i*2)*8:0);mk('rect',{x:px,y:py,width:20,height:14,rx:2,fill:i%2?'#fde68a':'#fff',stroke:'#cbd5e1',transform:up?'rotate('+((i*37)%50-25)+' '+(px+10)+' '+(py+7)+')':''});}
+ var cy=up?140:100;mk('g',{transform:'translate(260 '+cy+')'});var cg=mk('g',{transform:'translate(220 '+cy+')'});mk('rect',{x:0,y:0,width:140,height:26,rx:6,fill:'#0f766e'},cg);for(var t=0;t<14;t++)mk('rect',{x:6+t*9.5,y:20,width:3,height:12,fill:'#0f766e'},cg);
+ for(var k=0;k<Math.min(5,Math.floor(c/2));k++)minus(20+k*26,10,7,cg);
+ mk('text',{x:290,y:cy-10,'text-anchor':'middle','font-weight':800,'font-size':14,fill:'var(--ink)'},sv,'Plastic comb');
+ var m=c===0?'Paper bits are neutral. Rub the comb on the sweater first (or on dry hair).':up?'The charged comb pulls the neutral paper bits up! Their charges shift, so the side nearest the comb is the opposite charge.':'The comb has a little charge. Keep rubbing: you need enough charge to beat the weight of the paper.';
+ $('side').innerHTML='<p class="big">Charge on the comb</p>'+bar(c)+'<div class="row"><button class="btn pri" id="rub">Rub the comb on the sweater</button><button class="btn" id="rs">Start again</button></div><div class="fb" role="status">'+m+'</div><p class="note">Try it at home with a plastic comb and tiny paper bits. It works best on a dry day.</p>';
+ $('rub').onclick=function(){c=Math.min(10,c+2);scene()};$('rs').onclick=function(){c=0;scene()}}
+document.querySelectorAll('.tabs .btn').forEach(function(b){b.onclick=function(){setX(+b.dataset.x)}});
+setX(+((location.search.match(/[?&]x=(\d)/)||[])[1])||1);
+
+})();</script></body></html>

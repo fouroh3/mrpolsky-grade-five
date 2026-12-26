@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ec3dc"/><stop offset="0.6" stop-color="#f6e0b8"/><stop offset="1" stop-color="#f9cf94"/></linearGradient>
+<linearGradient id="zig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0ad72"/><stop offset="1" stop-color="#b9764a"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d9aa8"/><stop offset="1" stop-color="#245f78"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dcab"/><stop offset="1" stop-color="#e2bd82"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="110" cy="70" r="30" fill="#fff3c4" opacity="0.9"/>
+<path d="M0 300 Q200 270 400 296 T800 290 V362 H0Z" fill="#d7b48a" opacity="0.7"/>
+<!-- city wall far -->
+<g fill="#c99a74"><rect x="0" y="312" width="300" height="48"/>
+<rect x="0" y="304" width="14" height="8"/><rect x="30" y="304" width="14" height="8"/><rect x="60" y="304" width="14" height="8"/><rect x="90" y="304" width="14" height="8"/><rect x="120" y="304" width="14" height="8"/><rect x="150" y="304" width="14" height="8"/><rect x="180" y="304" width="14" height="8"/><rect x="210" y="304" width="14" height="8"/><rect x="240" y="304" width="14" height="8"/><rect x="270" y="304" width="14" height="8"/>
+<rect x="0" y="286" width="34" height="30"/><rect x="28" y="296" width="34" height="20" fill="#b98a66"/></g>
+<g fill="#a87a58"><rect x="8" y="296" width="8" height="14"/></g>
+<!-- ground -->
+<rect x="0" y="360" width="800" height="40" fill="#e0b987"/>
+<rect x="0" y="360" width="800" height="5" fill="#c4935e"/>
+<!-- ZIGGURAT -->
+<ellipse cx="610" cy="362" rx="190" ry="8" fill="#6a4228" opacity="0.35"/>
+<rect x="430" y="290" width="350" height="70" fill="url(#zig)"/>
+<rect x="480" y="236" width="250" height="56" fill="url(#zig)"/>
+<rect x="535" y="192" width="140" height="46" fill="url(#zig)"/>
+<rect x="430" y="290" width="350" height="7" fill="#f2cd96"/>
+<rect x="480" y="236" width="250" height="6" fill="#f2cd96"/>
+<rect x="535" y="192" width="140" height="6" fill="#f2cd96"/>
+<!-- brick courses -->
+<g stroke="#8a5535" stroke-width="1.2" opacity="0.45">
+<path d="M430 310 H780 M430 328 H780 M430 345 H780"/><path d="M480 254 H730 M480 272 H730"/><path d="M535 210 H675 M535 224 H675"/>
+</g>
+<!-- buttress lines -->
+<g stroke="#7b4730" stroke-width="3" opacity="0.5">
+<path d="M455 297 V360 M490 297 V360 M520 297 V360 M690 297 V360 M720 297 V360 M755 297 V360"/>
+<path d="M500 242 V290 M530 242 V290 M680 242 V290 M710 242 V290"/><path d="M552 198 V236 M576 198 V236 M634 198 V236 M658 198 V236"/>
+</g>
+<!-- stairs: two side stairs up to gate and one central -->
+<g>
+<polygon points="440,360 462,360 584,296 584,306" fill="#f4d9a4"/>
+<polygon points="780,360 758,360 636,296 636,306" fill="#f4d9a4"/>
+<g stroke="#c28b57" stroke-width="1.6"><path d="M452 354 L452 346 M466 346 L466 338 M480 340 L480 332 M494 334 L494 326 M508 327 L508 319 M522 320 L522 312 M536 314 L536 306 M550 308 L550 300 M564 302 L564 294"/>
+<path d="M768 354 L768 346 M754 346 L754 338 M740 340 L740 332 M726 334 L726 326 M712 327 L712 319 M698 320 L698 312 M684 314 L684 306 M670 308 L670 300 M656 302 L656 294"/></g>
+<polygon points="578,292 642,292 616,192 600,192 584,192" fill="#f4d9a4" opacity="0"/>
+<polygon points="576,292 640,292 622,192 594,192" fill="#f4d9a4"/>
+<g stroke="#c28b57" stroke-width="1.8"><path d="M578 284 H638 M580 274 H636 M582 264 H634 M584 254 H632 M586 244 H630 M588 234 H628 M589 224 H627 M591 214 H625 M592 204 H624"/></g>
+<rect x="598" y="274" width="20" height="18" fill="#4a2a22"/><path d="M598 274 Q608 262 618 274Z" fill="#4a2a22"/>
+</g>
+<!-- shrine -->
+<rect x="568" y="146" width="80" height="48" fill="#e0ad72"/>
+<rect x="568" y="146" width="80" height="5" fill="#f2cd96"/>
+<rect x="560" y="136" width="96" height="12" fill="#2f48c0"/>
+<rect x="560" y="136" width="96" height="4" fill="#5a73e8"/>
+<rect x="596" y="160" width="24" height="34" fill="#3b2420"/>
+<path d="M596 160 Q608 148 620 160Z" fill="#3b2420"/>
+<g fill="#e3b04b"><path d="M608 118 a8 8 0 1 0 5 14 a6 6 0 1 1 -5 -14z"/></g>
+<!-- GIPAR cutaway -->
+<g>
+<rect x="64" y="262" width="236" height="98" fill="#a8744c"/>
+<rect x="64" y="256" width="236" height="10" fill="#c28b5e"/>
+<g fill="#c28b5e"><rect x="64" y="248" width="16" height="8"/><rect x="94" y="248" width="16" height="8"/><rect x="124" y="248" width="16" height="8"/><rect x="154" y="248" width="16" height="8"/><rect x="184" y="248" width="16" height="8"/><rect x="214" y="248" width="16" height="8"/><rect x="244" y="248" width="16" height="8"/><rect x="274" y="248" width="26" height="8"/></g>
+<rect x="78" y="272" width="208" height="88" fill="url(#inner)"/>
+<rect x="78" y="272" width="208" height="8" fill="#8a5a3a"/>
+<g stroke="#8a5a3a" stroke-width="5"><path d="M130 280 V360 M232 280 V360"/></g>
+<rect x="78" y="350" width="208" height="10" fill="#c4935e"/>
+<!-- niche with lamp -->
+<rect x="96" y="294" width="22" height="30" rx="2" fill="#7a4d38"/>
+<circle cx="107" cy="312" r="9" fill="#ffd36a" opacity="0.35"/><path d="M103 316 q4 -12 8 0z" fill="#ffd36a"/>
+<!-- table with tablets -->
+<rect x="145" y="326" width="56" height="5" fill="#6b4a2a"/><rect x="149" y="331" width="5" height="19" fill="#6b4a2a"/><rect x="192" y="331" width="5" height="19" fill="#6b4a2a"/>
+<rect x="152" y="320" width="16" height="6" rx="2" fill="#c89458"/><rect x="172" y="320" width="16" height="6" rx="2" fill="#b8844a"/><rect x="176" y="314" width="14" height="6" rx="2" fill="#cf9d62"/>
+<!-- priestess small -->
+<path d="M226 296 Q240 292 254 296 L262 350 Q240 354 218 350Z" fill="#f3e6cc"/>
+<path d="M219 336 Q240 342 261 336 L262 350 Q240 354 218 350Z" fill="#d6c196"/>
+<path d="M228 297 L238 295 L257 336 L248 338Z" fill="#3730a3"/>
+<ellipse cx="240" cy="286" rx="7" ry="8" fill="#b98a62"/>
+<path d="M232 285 Q233 275 240 275 Q247 275 248 285 L250 296 L230 296 Z" fill="#241520" opacity="0.0"/>
+<ellipse cx="240" cy="278" rx="10" ry="3" fill="#e9dcc0"/><path d="M232 277 Q234 269 240 269 Q246 269 248 277Z" fill="#f3e6cc"/>
+<!-- jars -->
+<path d="M270 350 Q262 348 262 338 Q262 330 268 326 H276 Q282 330 282 338 Q282 348 274 350Z" fill="#a85a3a"/>
+<!-- door outside right? -->
+<rect x="64" y="262" width="14" height="98" fill="#8e5d3c"/>
+<rect x="286" y="262" width="14" height="98" fill="#8e5d3c"/>
+</g>
+<!-- SCRIBE SCHOOL cutaway -->
+<g>
+<rect x="318" y="298" width="104" height="62" fill="#a8744c"/>
+<rect x="318" y="292" width="104" height="8" fill="#c28b5e"/>
+<rect x="328" y="304" width="84" height="56" fill="url(#inner)"/>
+<rect x="328" y="304" width="84" height="6" fill="#8a5a3a"/>
+<rect x="328" y="350" width="84" height="10" fill="#c4935e"/>
+<!-- brick benches -->
+<rect x="334" y="338" width="30" height="12" fill="#c28b5e"/><rect x="376" y="338" width="30" height="12" fill="#c28b5e"/>
+<!-- students -->
+<g><ellipse cx="349" cy="320" rx="5" ry="6" fill="#b98a62"/><path d="M349 314 q-6 0 -6 6 l0 -2 q2 -8 12 -4z" fill="#241520"/><path d="M341 326 H358 V338 H341Z" fill="#e9dcc0"/><rect x="354" y="328" width="9" height="7" rx="1" fill="#c89458"/></g>
+<g><ellipse cx="391" cy="320" rx="5" ry="6" fill="#a8764f"/><path d="M386 316 q5 -6 11 0z" fill="#241520"/><path d="M383 326 H400 V338 H383Z" fill="#d6c196"/><rect x="396" y="328" width="9" height="7" rx="1" fill="#b8844a"/></g>
+<!-- teacher with reed hint -->
+<rect x="318" y="298" width="10" height="62" fill="#8e5d3c"/><rect x="412" y="298" width="10" height="62" fill="#8e5d3c"/>
+</g>
+<!-- tablet pile beside school -->
+<g><rect x="428" y="344" width="22" height="7" rx="2" fill="#c89458"/><rect x="430" y="337" width="18" height="7" rx="2" fill="#b8844a"/><rect x="432" y="330" width="14" height="7" rx="2" fill="#cf9d62"/></g>
+<!-- palms -->
+<g>
+<path d="M300 362 Q304 320 312 288 L316 288 Q310 322 308 362Z" fill="#6a4a2a"/>
+<path d="M314 290 Q290 270 266 282 Q292 276 314 288Z M314 290 Q338 268 362 280 Q338 276 316 288Z M314 288 Q304 262 286 254 Q310 264 316 286Z M314 288 Q326 262 346 256 Q322 266 316 286Z M314 288 Q314 264 312 250 Q320 266 316 286Z" fill="#3d7a42"/>
+<path d="M30 362 Q34 330 42 304 L46 304 Q40 332 38 362Z" fill="#6a4a2a"/>
+<path d="M44 306 Q20 288 0 300 Q22 294 44 304Z M44 306 Q68 286 92 298 Q68 294 46 304Z M44 304 Q34 280 18 272 Q40 282 46 302Z M44 304 Q56 280 74 274 Q52 284 46 302Z" fill="#3d7a42"/>
+</g>
+<!-- river bank & river -->
+<path d="M0 392 Q100 386 200 392 T400 390 T600 392 T800 388 V450 H0Z" fill="url(#river)"/>
+<path d="M0 392 Q100 386 200 392 T400 390 T600 392 T800 388" fill="none" stroke="#fbe9c4" stroke-width="3" opacity="0.8"/>
+<g stroke="#bfe4e6" stroke-width="2" stroke-linecap="round" opacity="0.7"><path d="M40 418 H90 M160 432 H230 M420 424 H490 M560 414 H620 M650 436 H740 M110 440 H160"/></g>
+<!-- reeds -->
+<g stroke="#5d7f35" stroke-width="3" stroke-linecap="round"><path d="M745 392 L742 366 M752 391 L758 360 M760 392 L766 370 M768 390 L770 372"/><path d="M12 392 L8 368 M20 392 L24 362 M28 391 L34 372"/></g>
+<!-- boat -->
+<g>
+<path d="M270 410 Q300 428 360 428 Q400 424 412 402 Q400 414 350 416 Q300 416 270 410Z" fill="#6b4226"/>
+<path d="M262 400 Q270 412 285 416 L398 416 Q408 410 414 396 Q380 408 330 408 Q290 408 262 400Z" fill="#8a5a36"/>
+<g><rect x="292" y="394" width="16" height="14" rx="3" fill="#d6c196"/><rect x="312" y="397" width="18" height="12" rx="3" fill="#c4935e"/><rect x="334" y="399" width="14" height="10" rx="3" fill="#d6c196"/></g>
+<!-- boatman -->
+<path d="M368 372 H384 L386 408 H366Z" fill="#e9dcc0"/><circle cx="376" cy="364" r="7" fill="#a8764f"/><path d="M369 362 q7 -9 14 0z" fill="#241520"/>
+<path d="M392 368 L420 426" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

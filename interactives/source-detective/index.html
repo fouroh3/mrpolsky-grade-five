@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Source Detective: can you trust it?</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#1d4ed8;--accent-soft:#dbeafe;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b45309;--bad-soft:#fef3c7;--paper:#fffdf5}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#60a5fa;--accent-soft:#12284a;--ok:#4ade80;--ok-soft:#12301f;--bad:#fbbf24;--bad-soft:#3a2a0a;--paper:#17263d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:16px;margin:0 auto 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px;background:var(--soft)}
+.main{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 13px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#06142e}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.fb{border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);min-height:40px}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+input[type=text],textarea,select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px;font-size:15px}
+textarea{resize:vertical;line-height:1.45}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6;overflow:auto}
+.paper h3{margin:8px 0 2px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}.paper h3:first-child{margin-top:0}.paper p{margin:0 0 4px}
+.checks{display:grid;gap:4px;font-size:13.5px}.checks div{display:flex;gap:7px;align-items:flex-start}
+.checks i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block;margin-top:1px;font-style:normal;font-size:11px;line-height:14px;text-align:center}
+.checks .on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--soft);padding:5px 11px;font-size:13px;font-weight:600;min-height:34px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.main{grid-template-columns:1fr}}
+.file{display:grid;gap:5px}.clue{border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px;background:var(--soft)}.clue b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.clue.hid{cursor:pointer;color:var(--muted)}.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.picks .btn.right{background:var(--ok-soft);border-color:var(--ok)}.picks .btn.wrong{background:var(--bad-soft);border-color:var(--bad)}.q2{font-weight:700;font-size:16px}@media (max-width:420px){.picks{grid-template-columns:1fr}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#e9d7a6;--card:#f7ecc9;--ink:#2b2112;--muted:#6c5a36;--line:#cdb77c;--soft:#f1e4b8;--accent:#991b1b;--paper:#f7ecc9;--band:linear-gradient(100deg,#3b2a14,#5a4020);--band2:#b91c1c;--thfont:ui-monospace,"Courier New",Menlo,monospace;--thhead:ui-monospace,"Courier New",monospace}
+html.dark,.dark{--page:#1d1709;--card:#2a2110;--ink:#f2e6c3;--muted:#c9b98b;--line:#5c4a24;--soft:#231b0b;--accent:#fca5a5;--paper:#2a2110}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2240%22 cy=%2230%22 r=%2218%22/%3E%3Cpath d=%22M53 43 l22 20%22/%3E%3Cpath d=%22M110 22 h80 M110 34 h60 M110 46 h72%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.top h1{text-transform:uppercase;letter-spacing:.08em}.top::before{content:"CASE FILE";position:absolute;right:150px;top:6px;border:2px solid #fca5a5;color:#fca5a5;font:800 11px/1 ui-monospace,monospace;letter-spacing:.14em;padding:3px 6px;transform:rotate(4deg);opacity:.85}@media(max-width:560px){.top::before{display:none}}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app"><div class="top"><h1>Source Detective</h1><span class="pill" id="score">0 correct</span><button class="btn" id="again" type="button">Start over</button></div>
+<div class="main" style="grid-template-columns:1fr"><div class="box"><h2 id="cnt">Source 1 of 6</h2><div class="q2">Research question: Why do monarch butterflies fly south for the winter?</div><div class="file" id="file"></div>
+<div class="picks" role="group" aria-label="Your decision"><button class="btn" data-a="use" type="button">Use it</button><button class="btn" data-a="check" type="button">Double-check it</button><button class="btn" data-a="skip" type="button">Skip it</button></div>
+<div class="row"><button class="btn primary" id="next" type="button" hidden>Next source</button></div></div></div>
+<div class="fb" id="fb" role="status" aria-live="polite">Tap each clue to open the file. Then decide: use it, double-check it, or skip it.</div></div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const $=(s,r=document)=>r.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=[
+["A science page from a national park website","Written by a named park biologist","Updated this year","Lists the research it comes from","Agrees with other trusted sources","use","A named expert, recent, with evidence and agreement. Great source."],
+["A blog called ButterflyBuzz","No author name","No date","No sources, and it sells butterfly gear","Different from other sources","skip","No author, no date, no evidence, and it wants to sell you something. Skip it."],
+["A video by a kid who loves butterflies","Made by a Grade 6 student","Two years ago","Says “I read it somewhere” but names no sources","Mostly matches, with a few strange claims","check","It might be right, but there is no proof. Use it only to find ideas, then double-check facts in better sources."],
+["A children’s encyclopedia article","Author named, checked by editors","Updated recently","Includes a list of sources","Agrees with other trusted sources","use","Named author, editors and sources. A solid choice."],
+["A social media post with lots of capital letters and exclamation marks","Anonymous account","Posted yesterday","No evidence at all","Different from every other source","skip","Anonymous, no evidence and it disagrees with everyone else. Skip it."],
+["An interview with a local butterfly researcher","A person who studies monarchs for a living","Last month","Answers from their own observations and data","Agrees with other trusted sources","use","A person with direct knowledge is a strong primary source. Remember to ask permission and say where you got it."]];
+let i=0,ok=0,done=false;const fb=$('#fb'),nx=$('#next');const labs=['Who made it?','When?','Evidence','Do other sources agree?'];
+function show(){done=false;const s=S[i];$('#cnt').textContent='Source '+(i+1)+' of '+S.length;$('#file').innerHTML='<div class="clue"><b>The source</b>'+esc(s[0])+'</div>'+labs.map((l,k)=>`<div class="clue hid" tabindex="0" role="button" data-k="${k}"><b>${l}</b><span>Tap to reveal</span></div>`).join('');
+ document.querySelectorAll('.clue.hid').forEach(c=>{const open=()=>{c.classList.remove('hid');c.querySelector('span').textContent=s[1+(+c.dataset.k)]};c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()}});
+ nx.hidden=true;document.querySelectorAll('[data-a]').forEach(b=>{b.className='btn';b.disabled=false});fb.className='fb';fb.textContent='Open the clues, then decide.'}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(done)return;const s=S[i];if(document.querySelectorAll('.clue.hid').length){fb.className='fb bad';fb.textContent='A good detective checks every clue first. Tap the grey boxes.';return}
+ done=true;const good=b.dataset.a===s[5];if(good)ok++;b.classList.add(good?'right':'wrong');if(!good)document.querySelector('[data-a="'+s[5]+'"]').classList.add('right');document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+ fb.className='fb '+(good?'ok':'bad');fb.textContent=(good?'Yes! ':'The best choice was “'+({use:'Use it',check:'Double-check it',skip:'Skip it'})[s[5]]+'”. ')+s[6];$('#score').textContent=ok+' correct';nx.hidden=false;nx.textContent=i<S.length-1?'Next source':'See my score'});
+nx.onclick=()=>{if(i<S.length-1){i++;show()}else{$('#cnt').textContent='Finished';$('#file').innerHTML='<div class="clue"><b>Your score</b>'+ok+' out of '+S.length+'</div>';nx.hidden=true;document.querySelectorAll('[data-a]').forEach(b=>b.disabled=true);fb.className='fb '+(ok>=5?'ok':'');fb.textContent=ok>=5?'Great detective work! Ask: who made it, when, what is the evidence, and do others agree?':'Keep practising. Check four things: who made it, when, evidence, and whether other sources agree.'}};
+$('#again').onclick=()=>{i=0;ok=0;$('#score').textContent='0 correct';show()};show();
+</script>
+</body>
+</html>

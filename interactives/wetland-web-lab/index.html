@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pond Food Web | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,select{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34vw,310px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row{white-space:nowrap;display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:6px}
+label.row small{font-weight:600;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.btns button,.seg button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 6px;font-size:14px}
+.btns button:disabled{opacity:.45;cursor:default}
+.seg{display:grid;gap:6px}
+.seg.modes{grid-template-columns:repeat(4,1fr)}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#061428!important}
+.go{background:var(--accent-soft)!important}
+.evs{grid-template-columns:repeat(3,1fr)}
+.evs button{line-height:1.15;font-size:13px}
+.status{font-weight:800;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+.status.bad{color:var(--bad)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.mp{margin-top:8px}
+.mp[hidden]{display:none}
+.wrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end;margin-top:6px}.wrow button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 12px;font-size:14px}.wrow input{margin:0}.wsl{min-width:0}
+.pl{font-weight:700;font-size:13px;display:block;margin-top:8px}
+select{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 8px;margin-top:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;min-height:34px;font-size:13px;font-weight:700}
+.chain span.chip{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.chain span.chip.top{background:var(--good);color:#fff;border-color:var(--good)}
+html.dark .chain span.chip.top{color:#052e16}
+.chain span.ar{color:var(--muted)}
+.chain .empty{font-weight:600;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12.5px;font-weight:700;margin:0;color:var(--ink)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.leg i.ln{border-radius:2px;height:4px;vertical-align:2px;width:16px}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.fact{font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);border-radius:6px;padding:0 6px;margin-left:4px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:8px}.card{padding:7px 11px}.hide-sm{display:none}
+ .btns{gap:5px;margin-top:5px}.btns button,.seg button{font-size:12.5px;padding:0 2px}
+ .seg{gap:5px}
+ .status{font-size:14px}p{font-size:12.5px;margin-top:2px;line-height:1.3}
+ .mp{margin-top:6px}
+ input[type=range]{margin:0 0 2px}
+ .evs button{font-size:12px}
+ .fact{font-size:12px}
+}
+@media (max-width:559px){.hide-xs{display:none}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+<style id="g5-theme">
+/* topic theme: field */
+:root{--bg:#e9f0dc;--panel:#fcfaf0;--ink:#1d3320;--muted:#4a5f45;--line:#aabf93;--accent:#2f7d3b;--accent-soft:#dcebcb;--chip:#eef3e2}
+html.dark{--bg:#0f1a10;--panel:#172616;--ink:#e6f1dc;--muted:#a9bf9d;--line:#2f4a2c;--accent:#7fd18a;--accent-soft:#21381f;--chip:#1d2f1b}
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(47,125,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,125,59,.07) 1px,transparent 1px);background-size:26px 26px}
+.card,.side>.card,.panel{border-radius:10px 22px 10px 22px;box-shadow:inset 0 3px 0 var(--accent),0 1px 0 rgba(0,0,0,.04)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:Georgia,"Times New Roman",serif}
+.stage{position:relative}
+.stage::after{content:"FOOD WEB CHART";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 Georgia,"Times New Roman",serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#2f7d3b;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" tabindex="0" role="img" aria-label="Food web of an Alberta prairie pond. Tap an organism to learn about it, or use the pick list."></canvas>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">Pond food web</p><p id="sub">Arrows point from food to eater. Tap any living thing.</p><p class="fact" id="fact"></p></div>
+    <div class="card">
+      <div class="seg modes" role="group" aria-label="Mode">
+        <button type="button" data-mode="explore" aria-pressed="true">Explore</button>
+        <button type="button" data-mode="build" aria-pressed="false">Build</button>
+        <button type="button" data-mode="whatif" aria-pressed="false">What if?</button>
+        <button type="button" data-mode="energy" aria-pressed="false">Energy</button>
+      </div>
+      <div class="mp" id="p-explore">
+        <div class="btns"><button type="button" id="follow" class="go">Follow the energy</button><button type="button" id="names" aria-pressed="true">Names on</button></div>
+        <label class="hide-sm pl" for="pick">Pick a living thing</label>
+        <select id="pick" class="hide-sm"><option value="">Choose one</option></select>
+      </div>
+      <div class="mp" id="p-build" hidden>
+        <div class="chain" id="chain" aria-live="polite"></div>
+        <div class="btns"><button type="button" id="hintB" class="go">Show me one</button><button type="button" id="resetB">Reset</button></div>
+      </div>
+      <div class="mp" id="p-whatif" hidden>
+        <div class="seg evs" role="group" aria-label="Events">
+          <button type="button" data-ev="minnow" aria-pressed="false">Remove the minnows</button>
+          <button type="button" data-ev="drought" aria-pressed="false">Drought dries the pond</button>
+          <button type="button" data-ev="fert" aria-pressed="false">Fertilizer runs in</button>
+          <button type="button" data-ev="pike" aria-pressed="false">Add a new predator</button>
+          <button type="button" data-ev="dragon" aria-pressed="false">Remove dragonfly nymphs</button>
+          <button type="button" data-ev="cattail" aria-pressed="false">Loss of cattails</button>
+        </div>
+        <div class="wrow"><button type="button" id="play" class="go" disabled>Play</button><div class="wsl"><label class="row" for="step" style="font-size:13px">Time <small id="stepT">Step 0 of 6</small></label><input id="step" type="range" min="0" max="6" step="1" value="0" disabled></div><button type="button" id="resetW">Reset</button></div>
+      </div>
+      <div class="mp" id="p-energy" hidden>
+        <label class="row" for="en">Producer energy <small id="enT">10 000 units</small></label>
+        <input id="en" type="range" min="1000" max="20000" step="500" value="10000">
+        <div class="btns"><button type="button" id="lost" aria-pressed="true">Show lost energy</button><button type="button" id="enReset">Back to 10 000</button></div>
+      </div>
+    </div>
+    <div class="card hide-xs hide-sm" style="padding-top:8px;padding-bottom:8px">
+      <p class="leg" style="margin:0"><span><i style="background:#16a34a"></i>Producer</span><span><i style="background:#f59e0b"></i>Herbivore</span><span><i style="background:#dc2626"></i>Carnivore</span><span><i style="background:linear-gradient(90deg,#f59e0b 50%,#dc2626 50%)"></i>Omnivore</span><span><i style="background:#8b5a2b"></i>Decomposer</span></p>
+      <p class="leg" style="margin-top:4px"><span><i class="ln" style="background:#2563eb"></i>What it eats</span><span><i class="ln" style="background:#c026d3"></i>What eats it</span></p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL
+ Data: an Alberta prairie pond food web. Each organism lists the organisms it eats (arrows point from food to eater).
+ Energy: producers get energy from the Sun. Every other living thing gets energy by eating. Decomposers (bacteria and fungi) get
+ energy from dead material that comes from every organism.
+ WHAT IF? is a simple, qualitative discrete model, not real pond data. Every population P is a number from 5 to 100 (50 = balanced start).
+ Each step, for every organism:
+   f = mean(population of its foods) / 50     (food supply; 1 for producers, which use Sun and water)
+   q = sum(population of its predators) / (50 x number of predators it normally has)   (hunting pressure; 1 if it has no predators)
+   h = habitat factor set by the event (1 = normal; below 1 = harder living conditions, above 1 = better)
+   P_new = P + P x ( 0.3 (f - 1) + 0.3 (h - 1) - 0.2 (q - 1) ),  then bounded between 5 and 100.
+ So: growth from food minus loss to predators. f and q are limited to 0 to 2. A removed organism stays at 0.
+ At the start (all 50, nothing changed) f = 1, h = 1, q = 1 so nothing moves. The model runs for 6 steps.
+ ENERGY PYRAMID: rule of thumb that about 10% of the energy at one level passes to the next level. Level n = producer energy x 0.1^n.
+ Values are labelled "about" because the real amount changes from pond to pond (often 5% to 20%). */
+const dpr=()=>Math.min(2,devicePixelRatio||1);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// ---------- DATA ----------
+// id, name, short label, role, level (1 producer .. 4 top), eats, fun fact
+const RAW=[
+['cattail','Cattail','Cattail','producer',1,['sun'],"A cattail's brown spike is full of tiny fluffy seeds that float away on the wind."],
+['pond','Pondweed','Pondweed','producer',1,['sun'],"Pondweed grows under the water. Its leaves give small animals a place to hide."],
+['algae','Algae (phytoplankton)','Algae','producer',1,['sun'],"A drop of pond water can hold many algae. You need a microscope to see them."],
+['snail','Pond snail','Snail','herbivore',2,['algae','pond'],"A snail scrapes algae off plants with a rough tongue called a radula."],
+['tadpole','Tadpole (wood frog)','Tadpole','herbivore',2,['algae','pond'],"A wood frog tadpole grows into a frog that can freeze solid in winter and thaw out in spring."],
+['mayfly','Mayfly nymph','Mayfly','herbivore',2,['algae'],"Adult mayflies live only a day or two. They do not even eat."],
+['mosq','Mosquito (larva in water)','Mosquito','herbivore',2,['algae'],"Mosquito larvae hang under the water surface and breathe through a tiny tube."],
+['zoop','Zooplankton (water flea)','Water flea','herbivore',2,['algae'],"Water fleas are tiny crustaceans, cousins of crabs and shrimp. Most are only a few millimetres long."],
+['frog','Chorus frog (adult)','Chorus frog','carnivore',3,['mosq','mayfly'],"A male chorus frog sounds like a finger running along the teeth of a comb. A whole pond can sing at once."],
+['dragon','Dragonfly nymph','Dragonfly nymph','carnivore',3,['mosq','mayfly','tadpole','zoop'],"A dragonfly nymph shoots out a hinged jaw to grab food. It can live under water for a year or more."],
+['beetle','Diving beetle','Diving beetle','carnivore',3,['mosq','tadpole','mayfly'],"A diving beetle carries a bubble of air under its wing covers so it can breathe under water."],
+['minnow','Fathead minnow','Minnow','omnivore',3,['algae','zoop','mosq','mayfly'],"Fathead minnows are common in Alberta prairie ponds. They can live where other fish cannot."],
+['muskrat','Muskrat','Muskrat','herbivore',4,['cattail','pond'],"Muskrats build lodges from cattails and mud. The lodge has a door under the water."],
+['mallard','Mallard','Mallard','omnivore',4,['pond','snail','mayfly','mosq','dragon'],"A mallard tips tail up to reach plants and small animals under the water."],
+['mink','Mink','Mink','carnivore',4,['muskrat','frog','minnow'],"Mink are strong swimmers. Their thick fur keeps them warm and dry."],
+['heron','Great blue heron','Heron','carnivore',4,['minnow','frog','tadpole','dragon','beetle'],"A great blue heron stands very still, then strikes fast with its long neck."],
+['pike','Northern pike (new)','Pike','carnivore',4,['minnow','tadpole','frog','dragon'],"Northern pike wait in the weeds, then dash out to catch a meal."]
+];
+const NARROW={dragon:'Dragonfly',beetle:'Beetle',frog:'Frog',pond:'Pondweed',zoop:'Water flea'};
+const SUNFACT="The Sun gives the energy for the whole pond. Producers catch some of its light.";
+const DECFACT="Bacteria and fungi break dead things into nutrients. Algae and plants use those nutrients again.";
+const N={},LIST=[];
+N.sun={id:'sun',name:'The Sun',short:'Sun',role:'sun',level:0,eats:[],fact:SUNFACT,x:0,y:0,tx:0,ty:0,r:14,alpha:1,pop:50};
+RAW.forEach(a=>{const o={id:a[0],name:a[1],short:a[2],role:a[3],level:a[4],eats:a[5],fact:a[6],x:0,y:0,tx:0,ty:0,r:14,alpha:a[0]==='pike'?0:1,pop:50};N[o.id]=o;LIST.push(o)});
+N.dec={id:'dec',name:'Decomposers (bacteria and fungi)',short:'Decomposers',role:'decomposer',level:5,eats:[],fact:DECFACT,x:0,y:0,tx:0,ty:0,r:12,alpha:1,pop:50};
+const COLS=[[],['cattail','pond','algae'],['snail','tadpole','mayfly','mosq','zoop'],['frog','dragon','beetle','minnow'],['muskrat','mallard','mink','heron','pike']];
+const EDGES=[];LIST.forEach(o=>o.eats.forEach(f=>EDGES.push({a:f,b:o.id})));
+const eatenBy=id=>EDGES.filter(e=>e.a===id).map(e=>e.b);
+const eatsOf=id=>N[id].eats;
+const isTop=id=>N[id]&&N[id].level===4&&id!=='pike'||id==='pike';
+const ROLE={producer:'producer',herbivore:'herbivore',carnivore:'carnivore',omnivore:'omnivore',decomposer:'decomposer',sun:'energy source'};
+const ROLETXT={producer:'makes its own food from sunlight',herbivore:'eats plants or algae',carnivore:'eats other animals',omnivore:'eats plants and animals',decomposer:'breaks down dead plants and animals',sun:'the energy source'};
+const names=(ids,live)=>{const a=ids.filter(i=>!live||N[i].id!=='pike'||pikeOn()).map(i=>N[i].short.toLowerCase().replace(/^./,c=>c));return a};
+function listNames(ids){const a=ids.map(i=>N[i].short);if(!a.length)return 'nothing in this web';if(a.length===1)return a[0];return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function lc(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+// ---------- STATE ----------
+let mode='explore',sel=null,showNames=true,anim=null,flashId=null,flashT=0,hintId=null,hintT=0;
+let chain=[],chainDone=false,hintN=0;
+let ev=null,hist=null,step=0,playingW=false,playT=0;
+let EN=10000,showLost=true;
+const dark=()=>document.documentElement.classList.contains('dark');
+const pikeOn=()=>mode==='whatif'&&ev==='pike';
+// ---------- CANVAS ----------
+const cv=$('c'),ctx=cv.getContext('2d');let W=0,H=0,L={};
+function size(){const r=cv.getBoundingClientRect(),d=dpr();W=r.width;H=r.height;cv.width=Math.max(1,W*d);cv.height=Math.max(1,H*d);doLayout(true)}
+function doLayout(snap){
+ const colW=W/5,fs=clamp(colW*0.155,10,14.5),hdr=fs+9,band=clamp(H*0.1,26,44);
+ const topY=hdr+4,botY=H-band-20,area=Math.max(60,botY-topY);
+ const r=clamp(Math.min(colW*0.19,(area-5*fs-26)/10),10,30);
+ L={colW,fs,hdr,band,topY,botY,area,r};
+ for(let c=1;c<=4;c++){const ids=COLS[c].filter(i=>i!=='pike'||pikeOn()),n=ids.length;
+  ids.forEach((id,i)=>{const o=N[id];o.tx=(c+.5)*colW;o.ty=n>1?topY+r+2+i*(area-2*r-fs-8)/(n-1):topY+area/2;o.r=r;if(snap){o.x=o.tx;o.y=o.ty}});
+  if(c===4&&!pikeOn()){const o=N.pike;o.tx=(c+.5)*colW;o.ty=botY;if(snap){o.x=o.tx;o.y=o.ty}}}
+ const s=N.sun;s.r=Math.min(r*1.25,colW*.3);s.tx=colW*.5;s.ty=topY+area/2;if(snap){s.x=s.tx;s.y=s.ty}
+ const d=N.dec;d.r=Math.min(r*.85,band/2-2);d.tx=Math.max(d.r+16,W*.07);d.ty=H-band/2-2;if(snap){d.x=d.tx;d.y=d.ty}
+}
+addEventListener('resize',size);try{new ResizeObserver(size).observe($('stage'))}catch(e){}
+// ---------- COLOURS ----------
+function P(){return dark()?{bg0:'#10283a',bg1:'#0a1824',ink:'#e6f1f6',mut:'#9db6c2',halo:'rgba(8,20,30,.88)',edge:'rgba(170,205,225,.5)',col:'rgba(255,255,255,.04)',pro:'#22c55e',her:'#f59e0b',car:'#ef4444',dec:'#b7814a',eat:'#60a5fa',eby:'#e879f9',good:'#4ade80',bad:'#f87171',up:'#38bdf8',dn:'#fb923c'}
+ :{bg0:'#eaf6f8',bg1:'#c9e6ec',ink:'#10303a',mut:'#3d5c67',halo:'rgba(255,255,255,.9)',edge:'rgba(35,70,90,.5)',col:'rgba(0,60,90,.045)',pro:'#16a34a',her:'#f59e0b',car:'#dc2626',dec:'#8b5a2b',eat:'#2563eb',eby:'#c026d3',good:'#15803d',bad:'#b91c1c',up:'#0284c7',dn:'#ea580c'}}
+function roleCol(o,p){return o.role==='producer'?p.pro:o.role==='herbivore'?p.her:o.role==='decomposer'?p.dec:o.role==='sun'?'#f59e0b':p.car}
+// ---------- GLYPHS ----------
+function glyph(id,x,y,r,alpha){
+ const u=r*.56;ctx.save();ctx.translate(x,y);ctx.scale(u,u);ctx.globalAlpha=alpha;
+ ctx.lineWidth=.17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#fff';ctx.fillStyle='#fff';
+ ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=2/u*1.2;
+ const el=(cx,cy,rx,ry,rot,f)=>{ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,rot||0,0,7);f===false?ctx.stroke():ctx.fill()};
+ const ln=(...p)=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
+ const cu=(a,b,c,d,e,f)=>{ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo(c,d,e,f);ctx.stroke()};
+ switch(id){
+ case 'algae':el(-.45,.3,.32,.32);el(.4,.3,.3,.3);el(0,-.35,.36,.36);break;
+ case 'pond':ln(0,.95,0,-.6);el(-.4,.35,.4,.16,-.5);el(.4,-.05,.4,.16,.5);el(-.35,-.4,.32,.14,-.5);el(.3,-.65,.3,.13,.5);break;
+ case 'cattail':ln(0,1,0,-.2);el(0,-.5,.2,.5);ln(0,.95,-.6,.2);ln(0,.95,.6,.25);break;
+ case 'zoop':el(0,.15,.45,.55);el(.15,-.05,.12,.12);ln(-.3,-.3,-.8,-.85);ln(.3,-.3,.8,-.85);ln(-.4,.1,-.8,.2);break;
+ case 'mosq':el(0,.2,.2,.5);el(-.55,-.05,.5,.17,-.5);el(.55,-.05,.5,.17,.5);ln(0,-.3,0,-.95);ln(-.15,.6,-.5,.95);ln(.15,.6,.5,.95);break;
+ case 'mayfly':el(-.15,.1,.15,.55);el(.35,-.25,.55,.22,-.6);cu(-.15,.6,-.35,.9,-.6,1);cu(-.15,.6,.05,.9,.3,1);break;
+ case 'snail':ctx.beginPath();ctx.arc(.1,-.1,.55,0,7);ctx.stroke();ctx.beginPath();ctx.arc(.1,-.1,.25,0,7);ctx.stroke();ln(-.9,.75,.85,.75);ln(-.85,.75,-.85,.3);ln(-.85,.3,-1,.1);break;
+ case 'tadpole':el(-.4,0,.45,.4);cu(.05,0,.6,-.45,1,.35);el(-.55,-.1,.08,.08);break;
+ case 'dragon':el(0,0,.28,.75);ln(-.25,-.3,-.8,-.55);ln(.25,-.3,.8,-.55);ln(-.25,0,-.85,.1);ln(.25,0,.85,.1);ln(-.2,.35,-.7,.75);ln(.2,.35,.7,.75);break;
+ case 'beetle':el(0,.05,.55,.75,0,false);ln(0,-.7,0,.8);ln(-.5,-.2,-.95,-.4);ln(.5,-.2,.95,-.4);ln(-.5,.3,-.95,.6);ln(.5,.3,.95,.6);break;
+ case 'minnow':el(-.15,0,.65,.38);ctx.beginPath();ctx.moveTo(.4,0);ctx.lineTo(.98,-.42);ctx.lineTo(.98,.42);ctx.closePath();ctx.fill();break;
+ case 'frog':el(0,.25,.7,.5);el(-.38,-.35,.22,.22);el(.38,-.35,.22,.22);break;
+ case 'mallard':el(-.15,.38,.72,.4);el(.5,-.28,.3,.3);ctx.beginPath();ctx.moveTo(.78,-.36);ctx.lineTo(1.1,-.2);ctx.lineTo(.78,-.1);ctx.closePath();ctx.fill();break;
+ case 'muskrat':el(-.1,.1,.62,.42);el(.58,.0,.3,.26);cu(-.7,.15,-1,.65,-.55,.9);break;
+ case 'heron':el(-.2,.4,.5,.28);cu(.1,.25,.75,-.15,.2,-.55);cu(.2,-.55,-.1,-.85,.15,-1);ln(.15,-1,.9,-.85);ln(-.2,.65,-.2,1);ln(0,.65,.05,1);break;
+ case 'mink':el(-.05,.1,.75,.28);el(.8,-.02,.22,.2);cu(-.78,.12,-1.1,-.1,-1.0,-.4);ln(-.4,.3,-.4,.7);ln(.4,.3,.4,.7);break;
+ case 'pike':el(-.1,0,.8,.28);ctx.beginPath();ctx.moveTo(.6,0);ctx.lineTo(1.05,-.4);ctx.lineTo(1.05,.4);ctx.closePath();ctx.fill();ln(-.2,-.28,.1,-.55);break;
+ case 'dec':ctx.beginPath();ctx.ellipse(0,-.1,.85,.6,0,Math.PI,0);ctx.fill();ctx.fillRect(-.22,-.1,.44,.85);break;
+ }
+ ctx.restore();
+}
+// ---------- DRAW HELPERS ----------
+function disc(o,p,rr){
+ ctx.beginPath();ctx.arc(o.x,o.y,rr,0,7);
+ if(o.role==='omnivore'){ctx.save();ctx.clip();ctx.fillStyle=p.her;ctx.fillRect(o.x-rr,o.y-rr,2*rr,2*rr);ctx.fillStyle=p.car;ctx.beginPath();ctx.moveTo(o.x+rr,o.y-rr);ctx.lineTo(o.x+rr,o.y+rr);ctx.lineTo(o.x-rr,o.y+rr);ctx.closePath();ctx.fill();ctx.restore()}
+ else{ctx.fillStyle=roleCol(o,p);ctx.fill()}
+ ctx.lineWidth=1.5;ctx.strokeStyle=dark()?'rgba(255,255,255,.55)':'rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(o.x,o.y,rr,0,7);ctx.stroke();
+}
+function label(txt,x,y,fs,col,halo,a,align){ctx.font='700 '+fs+'px system-ui,sans-serif';ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle=halo;ctx.globalAlpha=a;ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y);ctx.globalAlpha=1}
+function geom(e){const a=N[e.a],b=N[e.b];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+ const sx=a.x+ux*(a.r+3),sy=a.y+uy*(a.r+3),ex=b.x-ux*(b.r+5),ey=b.y-uy*(b.r+5);
+ const k=d*.07,cx=(sx+ex)/2-uy*k,cy=(sy+ey)/2+ux*k;return{sx,sy,ex,ey,cx,cy}}
+function qpt(g,u){const v=1-u;return[v*v*g.sx+2*v*u*g.cx+u*u*g.ex,v*v*g.sy+2*v*u*g.cy+u*u*g.ey]}
+function arrow(g,col,w,a,dash){
+ ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';if(dash)ctx.setLineDash(dash);
+ ctx.beginPath();ctx.moveTo(g.sx,g.sy);ctx.quadraticCurveTo(g.cx,g.cy,g.ex,g.ey);ctx.stroke();ctx.setLineDash([]);
+ const an=Math.atan2(g.ey-g.cy,g.ex-g.cx),hs=Math.max(5,3+w*1.6);
+ ctx.beginPath();ctx.moveTo(g.ex+Math.cos(an)*2,g.ey+Math.sin(an)*2);ctx.lineTo(g.ex-Math.cos(an-.45)*hs,g.ey-Math.sin(an-.45)*hs);ctx.lineTo(g.ex-Math.cos(an+.45)*hs,g.ey-Math.sin(an+.45)*hs);ctx.closePath();ctx.fill();ctx.restore()}
+function sunDraw(o,t,a){
+ ctx.save();ctx.globalAlpha=a;const rr=o.r;
+ const g=ctx.createRadialGradient(o.x,o.y,rr*.5,o.x,o.y,rr*2.1);g.addColorStop(0,'rgba(245,158,11,.5)');g.addColorStop(1,'rgba(245,158,11,0)');ctx.fillStyle=g;ctx.fillRect(o.x-rr*2.2,o.y-rr*2.2,rr*4.4,rr*4.4);
+ ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.2;ctx.lineCap='round';
+ for(let i=0;i<10;i++){const an=i*Math.PI/5+t*.2;ctx.beginPath();ctx.moveTo(o.x+Math.cos(an)*rr*1.2,o.y+Math.sin(an)*rr*1.2);ctx.lineTo(o.x+Math.cos(an)*rr*1.55,o.y+Math.sin(an)*rr*1.55);ctx.stroke()}
+ ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(o.x,o.y,rr,0,7);ctx.fill();ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+// ---------- RELATIONS FOR HIGHLIGHT ----------
+function relation(id){ // returns map id -> 'eat' | 'eby'
+ const m={};if(!id)return m;
+ if(id==='dec'){LIST.forEach(o=>{m[o.id]='eat'});m.sun=null;return m}
+ EDGES.forEach(e=>{if(e.b===id)m[e.a]='eat';if(e.a===id)m[e.b]='eby'});return m}
+// ---------- DRAW ----------
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){
+ const p=P(),d=dpr();ctx.setTransform(d,0,0,d,0,0);
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,p.bg0);bg.addColorStop(1,p.bg1);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // ease positions
+ for(const k in N){const o=N[k];o.x+=(o.tx-o.x)*.2;o.y+=(o.ty-o.y)*.2}
+ const pk=N.pike;pk.alpha+=((pikeOn()?1:0)-pk.alpha)*.15;
+ if(mode==='energy'){drawEnergy(t,p);return}
+ // pond ripples
+ ctx.strokeStyle=dark()?'rgba(160,210,230,.06)':'rgba(0,90,120,.06)';ctx.lineWidth=1.2;
+ for(let i=0;i<5;i++){const y=L.topY+(i+.5)*L.area/5;ctx.beginPath();for(let x=0;x<=W;x+=12){const yy=y+Math.sin(x*.03+t*.6+i*1.7)*2.5;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke()}
+ // columns and titles
+ const heads=W<440?['Sun','Plants','Level 1','Level 2','Top']:['Sun','Producers','Primary','Secondary','Top animals'];
+ const subs=['energy','make food','eat producers','eat consumers','big eaters'];
+ for(let c=0;c<5;c++){if(c%2===0){ctx.fillStyle=p.col;ctx.fillRect(c*L.colW,0,L.colW,H-L.band-4)}
+  label(heads[c],(c+.5)*L.colW,L.fs+2,L.fs,p.mut,p.halo,1)}
+ // decomposer band
+ const bx=8,by=H-L.band-2,bw=W-16,bh=L.band;
+ ctx.fillStyle=dark()?'rgba(139,90,43,.55)':'rgba(139,90,43,.28)';roundRect(bx,by,bw,bh,10);ctx.fill();
+ const rel=relation(sel);
+ const decSel=sel==='dec'||(anim&&false);
+ // dead-material arrows (down) and nutrient arrow (up)
+ const dcol=decSel?p.eat:(dark()?'rgba(200,150,90,.8)':'rgba(120,75,30,.7)');
+ for(let c=1;c<=4;c++){const x=(c+.5)*L.colW-(c===1?L.colW*.2:0),y0=L.botY+3,y1=by-2;ctx.save();ctx.strokeStyle=dcol;ctx.fillStyle=dcol;ctx.lineWidth=decSel?2.6:1.5;ctx.setLineDash([3,4]);ctx.lineDashOffset=-t*8;ctx.globalAlpha=mode==='whatif'?.55:1;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1-4);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4,y1-6);ctx.lineTo(x+4,y1-6);ctx.closePath();ctx.fill();ctx.restore()}
+ {const x=1.5*L.colW+L.colW*.28,y0=by-2,y1=L.botY+2;const col=decSel?p.eby:dcol;ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=decSel?2.6:1.5;ctx.setLineDash([3,4]);ctx.lineDashOffset=t*8;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1+5);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4,y1+6);ctx.lineTo(x+4,y1+6);ctx.closePath();ctx.fill();ctx.restore()}
+ // sun
+ sunDraw(N.sun,t,1);
+ // ----- arrows -----
+ const wi=mode==='whatif'&&hist;
+ const pop=id=>wi?(hist[step][id]==null?0:hist[step][id]):50;
+ const ch=mode==='build'?chain:[];
+ const chEdge=new Set();for(let i=1;i<ch.length;i++)chEdge.add(ch[i-1]+'>'+ch[i]);
+ const all=[];LIST.forEach(o=>o.eats.forEach(f=>all.push({a:f,b:o.id})));
+ const lit=new Set(),aniEdge={};
+ let aniIdx=-1,aniU=0;
+ if(anim){const e=t-anim.t0,idx=Math.floor(e/anim.dur);aniIdx=idx;aniU=e/anim.dur-idx;for(let i=1;i<anim.ch.length;i++)if(i-1<idx)lit.add(anim.ch[i-1]+'>'+anim.ch[i])}
+ all.forEach(e=>{
+  const A=N[e.a],B=N[e.b];if(A.alpha<.05||B.alpha<.05)return;const g=geom(e),key=e.a+'>'+e.b;
+  let col=p.edge,w=1.5,a=.33*Math.min(A.alpha,B.alpha),dash=null;
+  if(mode==='explore'){
+   if(sel&&sel!=='dec'){if(e.b===sel){col=p.eat;w=3.2;a=1}else if(e.a===sel){col=p.eby;w=3.2;a=1}else a=.1}
+   else if(sel==='dec')a=.18;
+   if(lit.has(key)){col='#f59e0b';w=3.6;a=1}
+   if(e.a==='sun'&&!(sel&&sel!=='dec')&&!lit.has(key)){col='rgba(245,158,11,.9)';a=.55}
+  }else if(mode==='build'){
+   if(chEdge.has(key)){col=p.good;w=4;a=1}else a=.16;
+   if(e.a==='sun')a=chEdge.has(key)?1:.1;
+  }else if(wi){
+   const fa=pop(e.a),fb=pop(e.b),fl=Math.min(e.a==='sun'?50:fa,fb)/50;
+   w=.8+3.2*fl;a=(.12+.5*fl)*Math.min(A.alpha,B.alpha);if(e.a==='sun'){col='rgba(245,158,11,.9)'}
+   if(fa<=0||fb<=0){dash=[3,4];a=.12}
+  }
+  arrow(g,col,w,a,dash);
+ });
+ // follow-the-energy dot
+ if(anim&&aniIdx>=0&&aniIdx<anim.ch.length-1){const e={a:anim.ch[aniIdx],b:anim.ch[aniIdx+1]},g=geom(e);
+  for(let k=0;k<5;k++){const u=clamp(aniU*1.0-k*.05,0,1),pt=qpt(g,u);const rr=(5.5-k)*clamp(L.r/16,.8,1.5);ctx.globalCompositeOperation='lighter';const gr=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],rr*3);gr.addColorStop(0,'rgba(255,214,90,'+(.9-k*.16)+')');gr.addColorStop(1,'rgba(255,170,40,0)');ctx.fillStyle=gr;ctx.fillRect(pt[0]-rr*3,pt[1]-rr*3,rr*6,rr*6);ctx.globalCompositeOperation='source-over'}}
+ // ----- nodes -----
+ const neighbours=rel;
+ const nodes=[N.sun].concat(LIST).filter(o=>o.alpha>.02);
+ if(sel==='dec'||true){}
+ const fsz=L.fs;
+ nodes.forEach(o=>{
+  if(o.id==='sun'){label(o.short,o.x,o.y+o.r*1.55+fsz,fsz,p.ink,p.halo,1);return}
+  let a=o.alpha,ring=null,rr=o.r;
+  if(mode==='explore'&&sel&&sel!=='dec'){if(o.id===sel){ring=p.ink}else if(neighbours[o.id]==='eat'){ring=p.eat}else if(neighbours[o.id]==='eby'){ring=p.eby}else a*=.45}
+  if(mode==='explore'&&sel==='dec')ring=p.eat;
+  if(mode==='explore'&&anim){const idx=anim.ch.indexOf(o.id);if(idx>=0){const reached=(t-anim.t0)/anim.dur>=idx-.001;if(reached){ring='#f59e0b';rr*=1+.12*Math.max(0,1-((t-anim.t0)/anim.dur-idx)*1.5)}}else a*=.4}
+  if(mode==='build'){const ix=chain.indexOf(o.id);if(ix>=0)ring=p.good;else if(o.id!=='sun')a*=.75;if(flashId===o.id&&t-flashT<.7){ring=p.bad;const sh=Math.sin((t-flashT)*40)*3;o.x+=sh*.0}}
+  const removed=wi&&hist[step][o.id]===0;
+  if(removed)a*=.3;
+  ctx.globalAlpha=a;
+  if(ring){ctx.beginPath();ctx.arc(o.x,o.y,rr+5,0,7);ctx.lineWidth=3;ctx.strokeStyle=ring;ctx.globalAlpha=Math.min(1,a+.2);ctx.stroke();ctx.globalAlpha=a}
+  if(hintId===o.id&&t-hintT<6){const pr=rr+6+3*Math.sin(t*6);ctx.beginPath();ctx.arc(o.x,o.y,pr,0,7);ctx.lineWidth=3;ctx.strokeStyle='#f59e0b';ctx.globalAlpha=1;ctx.stroke();ctx.globalAlpha=a}
+  disc(o,p,rr);glyph(o.id,o.x,o.y,rr,a);
+  ctx.globalAlpha=1;
+  if(removed){ctx.globalAlpha=.9;ctx.strokeStyle=p.bad;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(o.x-rr*.7,o.y-rr*.7);ctx.lineTo(o.x+rr*.7,o.y+rr*.7);ctx.moveTo(o.x+rr*.7,o.y-rr*.7);ctx.lineTo(o.x-rr*.7,o.y+rr*.7);ctx.stroke();ctx.globalAlpha=1}
+  // bar in what-if
+  let txt=W<440&&NARROW[o.id]?NARROW[o.id]:o.short;
+  if(wi&&o.id!=='sun'){const v=hist[step][o.id],bw2=Math.max(5,rr*.38),bh2=rr*2,bx2=o.x+rr+4+(o.x+rr+4+bw2>W-2?-(rr*2+8+bw2):0);
+   ctx.globalAlpha=Math.max(a,.5);ctx.fillStyle=dark()?'rgba(255,255,255,.18)':'rgba(0,40,60,.15)';ctx.fillRect(bx2,o.y-rr,bw2,bh2);
+   const hh=bh2*(v/100);ctx.fillStyle=v>52?p.up:v<48?p.dn:p.mut;ctx.fillRect(bx2,o.y+rr-hh,bw2,hh);
+   ctx.fillStyle=p.ink;ctx.fillRect(bx2-1.5,o.y+rr-bh2*.5-.75,bw2+3,1.5);ctx.globalAlpha=1;
+   if(W>=440)txt+=v>52?' ▲':v<48?' ▼':''}
+  let show=showNames||(mode==='explore'&&sel&&(o.id===sel||neighbours[o.id]))||(mode==='build'&&chain.includes(o.id));
+  if(show)label(txt,o.x,o.y+rr+fsz+1,fsz,p.ink,p.halo,Math.max(a,.55));
+  if(mode==='build'){const ix=chain.indexOf(o.id);if(ix>=0){const br=Math.max(7,fsz*.62);ctx.fillStyle=p.good;ctx.beginPath();ctx.arc(o.x-rr*.8,o.y-rr*.8,br,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 '+Math.round(br*1.25)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(ix+1),o.x-rr*.8,o.y-rr*.8+.5);ctx.textBaseline='alphabetic'}}
+ });
+ // sun badge numbering in build
+ if(mode==='build'&&chain[0]==='sun'){const o=N.sun,br=Math.max(7,fsz*.62);ctx.fillStyle=p.good;ctx.beginPath();ctx.arc(o.x-o.r*.8,o.y-o.r*.8,br,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 '+Math.round(br*1.25)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1',o.x-o.r*.8,o.y-o.r*.8+.5);ctx.textBaseline='alphabetic'}
+ if(sel==='sun'||(mode==='build'&&chain[0]==='sun')){ctx.beginPath();ctx.arc(N.sun.x,N.sun.y,N.sun.r+8,0,7);ctx.lineWidth=3;ctx.strokeStyle=mode==='build'?p.good:p.ink;ctx.stroke()}
+ if(hintId==='sun'&&t-hintT<6){ctx.beginPath();ctx.arc(N.sun.x,N.sun.y,N.sun.r+9+3*Math.sin(t*6),0,7);ctx.lineWidth=3;ctx.strokeStyle='#f59e0b';ctx.stroke()}
+ // decomposer node + text
+ {const o=N.dec;let a=1;if(mode==='explore'&&sel&&sel!=='dec')a=.6;disc(o,p,o.r);glyph('dec',o.x,o.y,o.r,1);
+  if(sel==='dec'){ctx.beginPath();ctx.arc(o.x,o.y,o.r+4,0,7);ctx.lineWidth=3;ctx.strokeStyle=p.ink;ctx.stroke()}
+  if(flashId==='dec'&&t-flashT<.7){ctx.beginPath();ctx.arc(o.x,o.y,o.r+4,0,7);ctx.lineWidth=3;ctx.strokeStyle=p.bad;ctx.stroke()}
+  const fs=Math.max(10,Math.min(fsz,L.band*.36));
+  const txt=W<440?'Decomposers: bacteria, fungi':'Decomposers: bacteria and fungi get dead material from everyone';
+  label(txt,o.x+o.r+8,o.y+fs*.35,fs,p.ink,dark()?'rgba(40,24,8,.8)':'rgba(255,255,255,.7)',a,'left');
+  if(wi){const v=hist[step].dec,bx2=W-18-Math.max(40,W*.1),bw2=Math.max(40,W*.1);ctx.fillStyle=dark()?'rgba(255,255,255,.18)':'rgba(0,40,60,.15)';ctx.fillRect(bx2,o.y-3,bw2,6);ctx.fillStyle=v>52?p.up:v<48?p.dn:p.mut;ctx.fillRect(bx2,o.y-3,bw2*v/100,6);ctx.fillStyle=p.ink;ctx.fillRect(bx2+bw2*.5-.75,o.y-6,1.5,12)}}
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+// ---------- ENERGY PYRAMID ----------
+const fmt=v=>{const s=v>=10?String(Math.round(v)):(Math.round(v*10)/10).toString();return s.replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+function tierVals(){return [EN,EN*.1,EN*.01,EN*.001]}
+function drawEnergy(t,p){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,p.bg0);g.addColorStop(1,p.bg1);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const narrow=W<440,pw=W*(narrow?.62:.6),cx=pw/2+4,pad=10,gap=Math.max(10,H*.04),tH=(H-pad*2-gap*3)/4,bw=pw-8;
+ const names=[['Producers','Algae, plants'],['Primary consumers','Water fleas, snails'],['Secondary consumers','Minnows, frogs'],['Top consumers','Heron, mink']];
+ const cols=[p.pro,p.her,p.car,dark()?'#b91c1c':'#991b1b'],vals=tierVals();
+ const topY=pad,totH=H-pad*2;const wAt=y=>bw*(.3+.7*(y-topY)/totH);
+ for(let i=0;i<4;i++){const ti=3-i,y0=topY+i*(tH+gap),y1=y0+tH,w0=wAt(y0),w1=wAt(y1);
+  // tier i from top (i=0 is top consumer)
+  ctx.fillStyle=cols[ti];ctx.beginPath();ctx.moveTo(cx-w0/2,y0);ctx.lineTo(cx+w0/2,y0);ctx.lineTo(cx+w1/2,y1);ctx.lineTo(cx-w1/2,y1);ctx.closePath();ctx.fill();
+  const txtc=ti===1?'#3b2300':'#fff';
+  const fsn=clamp(tH*.2,10,15),fsv=clamp(tH*.3,13,24);
+  ctx.fillStyle=txtc;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='800 '+fsv+'px system-ui,sans-serif';ctx.fillText('about '+fmt(vals[ti]),cx,y0+tH*.4);
+  ctx.font='700 '+fsn+'px system-ui,sans-serif';
+  const nm=narrow?names[ti][0].replace(' consumers',''):names[ti][0];ctx.fillText(nm,cx,y0+tH*.72);
+  if(tH>62&&!narrow){ctx.globalAlpha=.9;ctx.font='600 '+Math.max(10,fsn-2)+'px system-ui,sans-serif';ctx.fillText(names[ti][1],cx,y0+tH*.9);ctx.globalAlpha=1}
+  ctx.textBaseline='alphabetic';
+  // 10% badge between this tier and the one above (i>0 means gap above)
+  if(i>0){const yb=y0-gap/2,bwid=narrow?40:50;ctx.fillStyle=p.ink;roundRect(cx-bwid/2,yb-8,bwid,16,8);ctx.fill();ctx.fillStyle=dark()?'#0b1220':'#fff';ctx.font='800 11px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('↑ 10%',cx,yb+.5);ctx.textBaseline='alphabetic'}
+  // heat arrows on the right
+  if(showLost){const ex=cx+(w0+w1)/4+4,ey=y0+tH*.5,rx=W-8;
+   ctx.save();ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.lineCap='round';
+   for(let k=0;k<2;k++){ctx.beginPath();const yy=ey-6+k*12;for(let s=0;s<=1.001;s+=.05){const xx=ex+s*(pw+8-ex+ (narrow?10:20)),y2=yy-s*(tH*.18)+Math.sin(s*14-t*5+k)*2.2;s?ctx.lineTo(xx,y2):ctx.moveTo(xx,y2)}ctx.stroke()}
+   ctx.restore();
+   const tx=pw+(narrow?14:26),fs2=clamp(tH*.15,10,13.5);ctx.textAlign='left';ctx.fillStyle=p.ink;ctx.font='700 '+fs2+'px system-ui,sans-serif';
+   const lost=ti===3?null:vals[ti]*.9;
+   const lines=ti===3?['Uses its energy','to live too']:['about '+fmt(lost),narrow?'used or lost':'used for living',narrow?'as heat':'or lost as heat'];
+   const lh=fs2*1.2,y3=ey+ (-lines.length*lh/2)+fs2*.9+ (tH*.08);
+   lines.forEach((ln,j)=>{const xs=tx;ctx.lineWidth=3;ctx.strokeStyle=p.halo;ctx.strokeText(ln,xs,y3+j*lh);ctx.fillStyle=j===0&&ti!==3?(dark()?'#fca5a5':'#b91c1c'):p.ink;ctx.fillText(ln,xs,y3+j*lh)})}
+ }
+}
+// ---------- EXPLORE ----------
+function setStatus(main,sub,fact,cls){const s=$('st');s.textContent=main;s.className='status'+(cls?' '+cls:'');$('sub').textContent=sub||'';$('fact').textContent=fact||'';$('fact').classList.toggle('hide-sm',mode==='whatif')}
+function roleTitle(o){return o.role==='sun'?'Energy source':o.role.charAt(0).toUpperCase()+o.role.slice(1)}
+function explainSel(id){
+ const o=N[id];anim=null;sel=id;
+ if(id==='sun'){setStatus('The Sun: energy source','The Sun does not eat. Its light is eaten by nobody, but producers use it to make food. Arrows go to algae, pondweed and cattail.',SUNFACT);return}
+ if(id==='dec'){setStatus('Decomposers: bacteria and fungi','Eat: dead plants and animals from every living thing. Eaten by: tiny pond animals sometimes, but not shown here.',DECFACT);return}
+ const e=eatsOf(id).filter(x=>x!=='pike'||pikeOn()||id==='pike');
+ const by=eatenBy(id).filter(x=>x!=='pike'||pikeOn());
+ const eatTxt=o.role==='producer'?'Makes its own food from sunlight, water and nutrients.':'Eats: '+listNames(e)+'.';
+ setStatus(o.name+', '+ROLE[o.role],eatTxt+' Eaten by: '+listNames(by)+'.',o.fact);
+}
+function pick(id){if(mode==='explore'){explainSel(id);$('pick').value=id}else if(mode==='build'){tapBuild(id)}else if(mode==='whatif'){tapWhat(id)}}
+// ---------- FOLLOW THE ENERGY ----------
+const CHAINS=[['sun','algae','zoop','minnow','heron'],['sun','pond','snail','mallard'],['sun','cattail','muskrat','mink'],['sun','algae','mayfly','frog','mink']];
+const STEPTXT={
+ sun_algae:'Algae use light from the Sun to make food.',sun_pond:'Pondweed uses light from the Sun to make food.',sun_cattail:'Cattails use light from the Sun to make food.'};
+let chainIdx=0,lastStepShown=-1;
+function startFollow(){
+ sel=null;const ch=CHAINS[chainIdx%CHAINS.length];chainIdx++;
+ anim={ch,t0:performance.now()/1000,dur:reduce?.6:1.4};lastStepShown=-1;$('pick').value='';
+}
+function updateFollow(t){
+ if(!anim)return;const e=(t-anim.t0)/anim.dur,idx=Math.floor(e),n=anim.ch.length-1;
+ if(idx!==lastStepShown&&idx<=n){lastStepShown=idx;
+  if(idx<n){const a=anim.ch[idx],b=anim.ch[idx+1];const k=a+'_'+b;
+   const msg=STEPTXT[k]||('The '+lc(N[b].short)+' eats the '+lc(N[a].short)+'. Energy moves up one level.');
+   setStatus('Following the energy...',msg,'')}
+  else{setStatus('Energy flows to the top',anim.ch.map(i=>N[i].short).join(', ')+'. Each step passes on only a small part of the energy.','')}}
+}
+// ---------- BUILD ----------
+function chainNames(){return chain.map(i=>N[i].short)}
+function renderChain(){
+ const c=$('chain');c.textContent='';
+ if(!chain.length){const s=document.createElement('span');s.className='empty';s.textContent='Tap the Sun or a producer to start.';c.appendChild(s);return}
+ chain.forEach((id,i)=>{if(i){const a=document.createElement('span');a.className='ar';a.textContent='→';c.appendChild(a)}const s=document.createElement('span');s.className='chip'+(chainDone&&i===chain.length-1?' top':'');s.textContent=N[id].short;c.appendChild(s)});
+}
+function reasonWrong(last,id){
+ const a=N[last],b=N[id];
+ if(id==='dec')return 'Decomposers work on dead things. Build your chain with living things that eat each other.';
+ if(id==='sun')return 'The Sun is always the start of the chain. Press Reset to start again.';
+ if(last==='sun'&&b.role!=='producer')return 'The '+lc(b.short)+' cannot use sunlight. Only producers use the Sun\u2019s energy directly. Tap a producer next.';
+ if(chain.includes(id))return b.short+' is already in your chain. A chain does not go in a circle.';
+ if(b.role==='producer'){return b.short+' is a producer. Producers make their own food from the Sun. They do not eat animals or other plants.'}
+ if(a.eats.includes(id))return 'That arrow is backwards. The '+lc(a.short)+' eats the '+lc(b.short)+', so the '+lc(b.short)+' comes first.';
+ if(b.eats.includes('sun')===false&&b.eats.length){return 'The '+lc(b.short)+' does not eat the '+lc(a.short)+'. It eats: '+listNames(b.eats.filter(x=>x!=='pike'||pikeOn()))+'.'}
+ return 'No arrow joins them.';
+}
+function tapBuild(id){
+ hintId=null;
+ if(id==='pike')return;
+ const last=chain[chain.length-1];
+ if(!chain.length){
+  if(id==='sun'||N[id].role==='producer'){chain.push(id);chainDone=false;
+   setStatus(id==='sun'?'Good start. The Sun is the source of energy.':'Good start. '+N[id].short+' is a producer.','Now tap something that eats it.','')}
+  else{flash(id);setStatus('Not yet. A chain starts with the Sun or a producer.',id==='dec'?'Decomposers work on dead things.':N[id].short+' is a '+ROLE[N[id].role]+'. Start with the Sun or a green producer.','','bad')}
+  renderChain();return}
+ const ok=N[id].eats.includes(last)&&!chain.includes(id)&&id!=='dec';
+ if(ok){chain.push(id);
+  const lvl=N[id].level;
+  if(lvl===4){chainDone=true;
+   const more=eatenBy(id).filter(x=>x!=='pike'||pikeOn()).length;
+   setStatus('Chain complete! Energy flows from '+(chain[0]==='sun'?'the Sun':N[chain[0]].short.toLowerCase())+' to the '+lc(N[id].short)+'.',chainNames().join(' → ')+'.'+(more?' You can keep going: '+listNames(eatenBy(id))+' eats the '+lc(N[id].short)+'.':''),'','good')}
+  else{chainDone=false;setStatus('Yes! '+(last==='sun'?N[id].short+(id==='algae'?' use':' uses')+' the Sun’s energy.':'The '+lc(N[id].short)+' eats the '+lc(N[last].short)+'.'),'Keep going. Add something that eats the '+lc(N[id].short)+'.','','good')}
+ }else{flash(id);setStatus('Not a link. '+reasonWrong(last,id),'Your chain so far: '+chainNames().join(' → ')+'.','','bad')}
+ renderChain();
+}
+function flash(id){flashId=id;flashT=performance.now()/1000}
+function allPaths(from){const out=[];function go(path){const last=path[path.length-1];const nx=EDGES.filter(e=>e.a===last&&e.b!=='pike').map(e=>e.b);if(N[last].level===4&&path.length>1){out.push(path.slice());}
+ if(path.length>7)return;nx.forEach(n=>{if(!path.includes(n))go(path.concat(n))})}
+ go([from]);return out}
+function hint(){
+ const last=chain[chain.length-1];
+ if(chainDone&&!eatenBy(last).length){setStatus('Your chain is already complete.','Press Reset to build a different one.','');return}
+ if(!chain.length){hintId='sun';hintT=performance.now()/1000;setStatus('Hint: start with the Sun.','It is the energy source for the whole pond.','');return}
+ const start=last;
+ let paths=allPaths(start).filter(p=>p.length>1);
+ if(!paths.length){setStatus('Your chain is complete.','Press Reset to build another.','');return}
+ paths.sort((a,b)=>a.length-b.length);
+ const pth=paths[hintN++%paths.length];const nx=pth[1];
+ hintId=nx;hintT=performance.now()/1000;
+ setStatus('Hint: try the '+lc(N[nx].short)+'.','The '+lc(N[nx].short)+' eats the '+lc(N[last].short)+'. Look for the glowing ring.','');
+}
+function resetBuild(){chain=[];chainDone=false;hintId=null;flashId=null;setStatus('Build a food chain','Tap the Sun or a producer first. Then tap something that eats it. Keep going until you reach a top animal.','');renderChain()}
+// ---------- WHAT IF ----------
+const EVS={
+ minnow:{label:'Remove the minnows',story:'All the minnows are gone from the pond.',remove:['minnow'],h:{},why:[
+  'Water fleas, mosquito larvae and mayflies have fewer hunters, so they grow.',
+  'Heron and mink lose a food, so they have less to eat. Their numbers fall.']},
+ drought:{label:'Drought dries the pond',story:'A hot, dry summer shrinks the pond.',remove:[],h:{algae:.55,pond:.6,cattail:.7,zoop:.7,mosq:.65,mayfly:.65,snail:.7,tadpole:.6,dragon:.75,beetle:.75,minnow:.7,frog:.85,mallard:.85,muskrat:.8,heron:.9,mink:.9,dec:.9},why:[
+  'Algae and plants need water, so they shrink first.',
+  'Less plant food means fewer plant eaters, and then fewer hunters and big animals.']},
+ fert:{label:'Fertilizer runs in',story:'Fertilizer from a farm field washes into the pond.',remove:[],h:{algae:1.9,pond:.65,mayfly:.35,minnow:.55,dragon:.65,tadpole:.8,dec:1.25},simple:true,why:[
+  'Extra nutrients make a thick green bloom of algae. The bloom blocks light, so pondweed struggles.',
+  'When the algae die, decomposers use up oxygen. Fish and mayflies have trouble breathing. This is a simplified idea.']},
+ pike:{label:'Add a new predator',story:'A new hunter, the northern pike, is added to the pond.',remove:[],h:{},add:'pike',why:[
+  'Pike eat minnows, tadpoles, frogs and nymphs, so those numbers drop.',
+  'With fewer minnows, other animals can grow, but herons and mink may lose food.']},
+ dragon:{label:'Remove the dragonfly nymphs',story:'All the dragonfly nymphs are gone.',remove:['dragon'],h:{},why:[
+  'Mosquito larvae, mayflies and tadpoles have fewer hunters, so they grow.',
+  'More of them eat more algae. Mallards and herons lose one food.']},
+ cattail:{label:'Loss of cattails',story:'The cattails along the shore are cleared away.',remove:['cattail'],h:{muskrat:.7,dragon:.85,frog:.85,mallard:.9,mayfly:.9},why:[
+  'Muskrats lose their main food and the plants they use to build lodges.',
+  'Mink lose a food too. Without cattails, insects and frogs lose shelter.']}
+};
+function simulate(key){
+ const E=EVS[key],ids=LIST.map(o=>o.id).concat(['dec']);
+ const cur={};ids.forEach(i=>cur[i]=50);cur.pike=E.add==='pike'?15:0;
+ (E.remove||[]).forEach(i=>cur[i]=0);
+ const h=Object.assign({},E.h),act=ids.filter(i=>i!=='pike'||E.add==='pike');
+ const H0=[Object.assign({},cur)];
+ const baseCount={};act.forEach(i=>{baseCount[i]=EDGES.filter(e=>e.a===i&&e.b!=='pike').length});
+ const living=['dec'];
+ for(let s=1;s<=6;s++){
+  const prev=H0[s-1],nx={};
+  act.forEach(i=>{
+   if((E.remove||[]).includes(i)){nx[i]=0;return}
+   const o=i==='dec'?null:N[i];
+   let f=1;
+   if(i==='dec'){const oth=act.filter(x=>x!=='dec');f=oth.reduce((a,x)=>a+prev[x],0)/oth.length/50}
+   else{const foods=o.eats.filter(x=>x!=='sun');if(foods.length)f=foods.reduce((a,x)=>a+prev[x],0)/foods.length/50}
+   let q=1;
+   if(i!=='dec'){const preds=EDGES.filter(e=>e.a===i&&(e.b!=='pike'||E.add==='pike')).map(e=>e.b);const baseN=EDGES.filter(e=>e.a===i&&e.b!=='pike').length;
+    if(baseN>0)q=preds.reduce((a,x)=>a+prev[x],0)/(50*baseN)}
+   f=clamp(f,0,2);q=clamp(q,0,2);const hh=h[i]==null?1:h[i];
+   nx[i]=clamp(prev[i]+prev[i]*(.3*(f-1)+.3*(hh-1)-.2*(q-1)),5,100)});
+  nx.pike=act.includes('pike')?nx.pike:0;
+  H0.push(nx)}
+ return H0}
+function whatStatus(){
+ if(!ev){setStatus('What if?','Pick an event. Watch the arrows and bars change over 6 steps. Bars start at the middle line.','');return}
+ const E=EVS[ev];
+ const base=hist[0],cur=hist[step];
+ let main;
+ if(step===0)main=E.story;else if(step<=2)main=E.why[0];else main=E.why[1];
+ let rise=null,fall=null;
+ Object.keys(cur).forEach(i=>{if(i==='pike'&&ev!=='pike')return;if(i==='pike')return;const d=cur[i]-base[i];if(base[i]===0&&cur[i]===0)return;if(d>0&&(!rise||d>rise.d))rise={i,d};if(d<0&&cur[i]>0&&(!fall||d<fall.d))fall={i,d}});
+ (E.remove||[]).forEach(i=>{});
+ const rn=x=>N[x].short;
+ let sub='';
+ if(step>0){sub=(rise&&rise.d>=3?'Biggest rise: '+rn(rise.i)+'. ':'')+(fall&&fall.d<=-3?'Biggest fall: '+rn(fall.i)+'. ':'')}
+ else sub='Press Play or slide the time bar to see what happens next.';
+ if(step===0&&E.remove&&E.remove.length)sub='The '+lc(N[E.remove[0]].short)+(E.remove.length>1?'s':'')+' stay at zero. Press Play.';
+ setStatus(main,sub,E.simple?'Simplified idea: real ponds are more complicated.':(step>0?'A simple model. Real ponds are more complicated.':''));
+}
+function tapWhat(id){
+ if(!hist||id==='sun'){return}
+ if(id==='pike'&&ev!=='pike')return;
+ const v=hist[step][id],s0=hist[0][id];const o=N[id];
+ const ds=Math.round(v)-Math.round(s0);
+ setStatus(o.short+': '+(v===0?'gone':Math.round(v)+' out of 100'),(v===0?'It was removed.':ds===0?'It is at its starting size.':'It started at '+Math.round(s0)+'. It is '+(ds>0?'up ':'down ')+Math.abs(ds)+'.'),'');
+}
+function setEvent(key){
+ ev=key;hist=simulate(key);step=0;playingW=false;$('play').textContent='Play';$('play').disabled=false;$('step').disabled=false;$('step').value=0;
+ document.querySelectorAll('[data-ev]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ev===key?'true':'false'));
+ stepUI();doLayout(false);whatStatus();
+}
+function stepUI(){$('stepT').textContent='Step '+step+' of 6';$('step').value=step}
+function resetWhat(){ev=null;hist=null;step=0;playingW=false;$('play').textContent='Play';$('play').disabled=true;$('step').disabled=true;$('step').value=0;$('stepT').textContent='Step 0 of 6';
+ document.querySelectorAll('[data-ev]').forEach(b=>b.setAttribute('aria-pressed','false'));doLayout(false);whatStatus()}
+// ---------- ENERGY STATUS ----------
+function energyStatus(){
+ const v=tierVals();
+ setStatus('Producers capture about '+fmt(v[0])+' units',
+  'Each level passes on only about 10%. So primary consumers get about '+fmt(v[1])+', secondary about '+fmt(v[2])+', and top animals about '+fmt(v[3])+'.',
+  'Most energy is used for living and lost as heat. That is why a pond has many algae but only a few herons. (About 10% is a rule of thumb.)');
+ $('enT').textContent=fmt(EN)+' units';
+}
+// ---------- MODE ----------
+function setMode(m){
+ mode=m;anim=null;hintId=null;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false'));
+ ['explore','build','whatif','energy'].forEach(k=>{$('p-'+k).hidden=k!==m});
+ if(m==='explore'){sel=null;$('pick').value='';setStatus('Explore the pond food web','Arrows point from food to eater. Tap any living thing to see what it eats and what eats it.','')}
+ else if(m==='build'){resetBuild()}
+ else if(m==='whatif'){sel=null;if(!ev)resetWhat();else whatStatus()}
+ else{sel=null;energyStatus()}
+ doLayout(false);
+}
+// ---------- INPUT ----------
+function hit(x,y){let best=null,bd=1e9;
+ const nodes=[N.sun].concat(LIST).filter(o=>o.alpha>.5);
+ nodes.forEach(o=>{const d=Math.hypot(x-o.x,y-o.y),rad=Math.max(o.r+6,22);if(d<=rad&&d<bd){bd=d;best=o.id}});
+ if(!best){const by=H-L.band-2;if(y>=by&&y<=H&&x>=8&&x<=W-8)best='dec'}
+ return best}
+cv.addEventListener('pointerup',e=>{if(mode==='energy')return;const r=cv.getBoundingClientRect(),id=hit(e.clientX-r.left,e.clientY-r.top);if(id)pick(id);else if(mode==='explore'){sel=null;anim=null;$('pick').value='';setStatus('Explore the pond food web','Arrows point from food to eater. Tap any living thing to see what it eats and what eats it.','')}});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('follow').addEventListener('click',startFollow);
+$('names').addEventListener('click',e=>{showNames=!showNames;e.currentTarget.setAttribute('aria-pressed',showNames);e.currentTarget.textContent=showNames?'Names on':'Names off'});
+$('pick').addEventListener('change',e=>{if(e.target.value)explainSel(e.target.value)});
+$('hintB').addEventListener('click',hint);$('resetB').addEventListener('click',resetBuild);
+document.querySelectorAll('[data-ev]').forEach(b=>b.addEventListener('click',()=>setEvent(b.dataset.ev)));
+$('step').addEventListener('input',e=>{step=+e.target.value;playingW=false;$('play').textContent='Play';stepUI();whatStatus()});
+$('play').addEventListener('click',()=>{if(!hist)return;if(step>=6){step=0}playingW=!playingW;$('play').textContent=playingW?'Pause':'Play';playT=performance.now();stepUI();whatStatus()});
+$('resetW').addEventListener('click',resetWhat);
+$('en').addEventListener('input',e=>{EN=+e.target.value;energyStatus()});
+$('lost').addEventListener('click',e=>{showLost=!showLost;e.currentTarget.setAttribute('aria-pressed',showLost)});
+$('enReset').addEventListener('click',()=>{EN=10000;$('en').value=10000;energyStatus()});
+// pick list
+(()=>{const s=$('pick');[N.sun].concat(LIST.filter(o=>o.id!=='pike'),[N.dec]).forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.name;s.appendChild(op)})})();
+// keyboard: arrow keys cycle through organisms on the canvas in Explore
+cv.addEventListener('keydown',e=>{if(mode!=='explore')return;const ids=['sun'].concat(LIST.filter(o=>o.id!=='pike').map(o=>o.id),['dec']);let i=ids.indexOf(sel);
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){i=(i+1)%ids.length}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){i=(i-1+ids.length)%ids.length}else return;e.preventDefault();explainSel(ids[i]);$('pick').value=ids[i]});
+// ---------- LOOP ----------
+let raf=0;
+function frame(){
+ raf=0;if(document.hidden)return;
+ const t=performance.now()/1000;
+ if(playingW&&hist){if(performance.now()-playT>(reduce?500:900)){playT=performance.now();if(step<6){step++;stepUI();whatStatus()}if(step>=6){playingW=false;$('play').textContent='Replay'}}}
+ updateFollow(t);
+ try{draw(t)}catch(err){console.error(err)}
+ raf=requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(frame)});
+window.__lab={N,EDGES,simulate,EVS,get state(){return{mode,sel,chain,chainDone,step,ev}},tapBuild,setMode,setEvent,explainSel,startFollow,hit,pick};
+size();setMode('explore');raf=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

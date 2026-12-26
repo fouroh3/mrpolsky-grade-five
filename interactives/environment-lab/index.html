@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>People and Places Change Each Other</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;
+  --teal:#0f766e;--teal-soft:#e3f4f1;--gold:#b45309;--gold-soft:#fbf1df;--good:#15803d;--bad:#b91c1c;--good-soft:#e5f5ea;--bad-soft:#fdecec;--warn:#c2410c;
+  --sky1:#8ec9ec;--sky2:#fbe9c8;--sun:#ffd36a;--sunhalo:rgba(255,220,130,.35);--cloud:rgba(255,255,255,.85);
+  --far:#b7c9d6;--far2:#9fb6c7;--mid:#a9c58a;--mid2:#93b574;
+  --grass:#7fae4c;--grass2:#5f8f35;--earth:#c9a173;--earth2:#b48a5c;--earthline:rgba(110,70,30,.18);--cut:#8a6440;--cut2:#6f4e31;
+  --stone:#e2d3b3;--stone2:#b8a37c;--stone3:#8f7b57;--chan:#9b8762;
+  --water:#2f86c4;--water2:#58b2e6;--foam:rgba(255,255,255,.85);--river:#5aa6d6;
+  --roof:#c0583a;--roof2:#9c4228;--wall:#f2e4c8;--wall2:#dcc7a0;--door:#5b3a22;--win:#6c5a44;--glow:#ffcf5a;
+  --tree:#4f7d2d;--tree2:#3c6522;--trunk:#7a5233;
+  --sand:#ead39f;--sand2:#d9bb7c;--vol:#8c7b6b;--vol2:#6f6052;--ash:#9a948c;--ash2:#7d776f;--lava:#e2572b;--smoke:#cfc8bf;
+  --brick:#c98a5a;--brick2:#a96b3f;--field:#88b04b;--dry:#c9b07a;--loess:#e3c98c;--loess2:#d2b06c;
+  --concrete:#b9bec5;--concrete2:#8e959e;--tower:#9fb3c8;--tower2:#7f96ae;
+  --skin:#a56a42;--robe1:#f4ecdc;--robe2:#2f8088;--robe3:#c55a2f;--robe4:#6d5db3;
+  --shadow:0 1px 2px rgba(16,35,69,.06),0 6px 18px rgba(16,35,69,.07);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--soft:#223957;--blue:#7fb0ff;
+  --teal:#5eead4;--teal-soft:#123c3c;--gold:#f6b65a;--gold-soft:#3a2d17;--good:#6ee7a0;--bad:#fca5a5;--good-soft:#123a2a;--bad-soft:#3d1d24;--warn:#fdba74;
+  --sky1:#13254a;--sky2:#5a4766;--sun:#f3c27a;--sunhalo:rgba(243,194,122,.18);--cloud:rgba(180,170,210,.22);
+  --far:#2c3a5c;--far2:#334468;--mid:#3c5741;--mid2:#344c39;
+  --grass:#4d7333;--grass2:#3c5d28;--earth:#6e5539;--earth2:#5e4730;--earthline:rgba(0,0,0,.2);--cut:#47331f;--cut2:#3a2918;
+  --stone:#b7a684;--stone2:#8c7b5a;--stone3:#6e5f44;--chan:#7d6c4c;
+  --water:#3d9ad6;--water2:#6cc4f2;--foam:rgba(255,255,255,.7);--river:#3a7fae;
+  --roof:#9c4a32;--roof2:#7a3523;--wall:#cdbd9d;--wall2:#ad9c7b;--door:#2e1d10;--win:#3b3025;--glow:#ffd36a;
+  --tree:#3b6024;--tree2:#2d4b1b;--trunk:#5a3d26;
+  --sand:#8a7550;--sand2:#76633f;--vol:#5f5348;--vol2:#4b4139;--ash:#6f6a63;--ash2:#5a554f;--lava:#f06a3a;--smoke:#8d867e;
+  --brick:#9a6a45;--brick2:#7f5434;--field:#5c7f35;--dry:#86724c;--loess:#94805a;--loess2:#7e6b48;
+  --concrete:#8a929c;--concrete2:#6b737d;--tower:#4f6680;--tower2:#3f536b;
+  --skin:#94603c;--robe1:#d9cfba;--robe2:#2b7078;--robe3:#ad5130;--robe4:#5f54a0;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:7px 12px 6px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+h1{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-weight:800;font-size:16px;margin:0;line-height:1.15;letter-spacing:-.01em}
+.kicker{font-size:11.5px;color:var(--teal);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1 1 100%;background:var(--soft);border-radius:12px;padding:3px}
+.tab{white-space:nowrap;min-height:40px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 6px}
+.tab .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:11.5px;font-weight:700;color:var(--ink);flex:none}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tab[aria-selected="true"] .n{background:var(--teal);color:var(--paper)}
+@media (min-width:640px){.tabs{flex:0 1 400px}}
+
+.step{flex:1;min-height:0;display:none;grid-template-rows:minmax(110px,1fr) auto}
+.step.active{display:grid}
+.scene{min-height:0;position:relative;overflow:hidden;background:var(--sky2);touch-action:none}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{background:var(--paper);border-top:1px solid var(--line);padding:9px 12px 10px;overflow:auto;max-height:70vh;display:flex;flex-direction:column;gap:7px}
+@media (min-width:700px) and (min-aspect-ratio:3/2), (min-width:1000px){
+  .step{grid-template-rows:1fr;grid-template-columns:1fr minmax(320px,370px)}
+  .panel{border-top:0;border-left:1px solid var(--line);max-height:none;padding:14px 16px;gap:10px}
+  h1{font-size:19px}
+}
+.phead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phead h2{font-family:Manrope,"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:800;margin:0;flex:1 1 auto;line-height:1.2}
+.btn{min-height:40px;min-width:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--muted);padding:6px 8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lead{margin:0;color:var(--muted)}
+.lead b{color:var(--ink)}
+.def{border-bottom:1px dotted var(--muted)}
+.fb{margin:0;padding:8px 10px;border-radius:10px;background:var(--soft);min-height:40px;font-size:13.5px;transition:background .3s}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.warm{background:var(--gold-soft)}
+.mseg{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--soft);padding:2px;border-radius:10px}
+.mseg button{min-height:36px;border:0;background:transparent;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted);padding:2px 10px;white-space:nowrap}
+.mseg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.view{display:none;flex-direction:column;gap:7px;min-height:0}
+.view.active{display:flex}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* aqueduct panel */
+.segs{display:grid;grid-template-columns:auto repeat(6,1fr);gap:4px;align-items:center}
+.segs .sl{font-size:12px;font-weight:600;color:var(--muted);padding-right:2px}
+.sg{height:26px;border-radius:7px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);border:1.5px solid transparent;transition:all .25s}
+.sg.ok{background:var(--good-soft);color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.sg.up{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.sg.steep{background:var(--gold-soft);color:var(--warn);border-color:var(--warn)}
+.sg.dry{opacity:.55}
+.ctrl{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ctrl .dot{font-weight:700;font-size:13px;min-width:64px;text-align:center}
+.ctrl .sp,.phead .sp{flex:1}
+.tip{margin:0;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.tip b{color:var(--teal)}
+.show-xs{display:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.facts{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.facts li::marker{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);margin:0}
+.tag{font-size:11.5px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:1px 7px;border-radius:999px;white-space:nowrap}
+
+/* adapt panel */
+.cards{display:flex;gap:4px;align-items:center}
+.cardbtn{min-width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;font-size:13px;padding:0 8px;color:var(--muted)}
+.cardbtn[aria-current="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+.cardbtn.done{color:var(--teal)}
+.cards .sp{flex:1}
+.where{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{min-height:44px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;cursor:pointer;padding:5px 8px;font-weight:700;font-size:13px;line-height:1.2;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.opt .k{font-size:11px;font-weight:700;display:none}
+.revealed .opt .k{display:block}
+.opt .sym{display:none;font-weight:800}
+.revealed .opt.yes .sym{color:var(--good)}.revealed .opt.some .sym{color:var(--gold)}.revealed .opt.no .sym{color:var(--bad)}
+.opt.yes .k{color:var(--good)}.opt.some .k{color:var(--gold)}.opt.no .k{color:var(--bad)}
+.revealed .opt.yes{border-left:5px solid var(--good)}
+.revealed .opt.some{border-left:5px solid var(--gold)}
+.revealed .opt.no{border-left:5px solid var(--bad)}
+.result{margin:0;padding:8px 10px;border-radius:10px;border-left:4px solid var(--teal);background:var(--teal-soft);font-size:13.5px}
+.result b{color:var(--teal)}
+.optnote{margin:0;font-size:13px;padding:6px 10px;border-radius:10px;background:var(--soft);min-height:34px}
+.arow{display:flex;gap:6px;flex-wrap:wrap}
+.arow .sp{flex:1}
+.bigidea{margin:0;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid var(--line)}
+.bigidea b{color:var(--teal)}
+
+.show-short{display:none}
+@media (max-width:699px){
+  .panel{padding:8px 12px 9px;gap:6px}
+  .hide-stack{display:none}
+  .phead h2{font-size:15px}
+  .lead,.fb,.result{font-size:13px}
+  .view{gap:6px}
+}
+@media (max-height:700px) and (max-width:699px){.hide-short{display:none}.show-short{display:inline}.revealed .opt .k{display:none}.revealed .opt .sym{display:inline}.revealed #adAsk{display:none}.optnote.sum{display:none}}
+@media (max-width:420px){.show-xs{display:inline}.kicker{display:none}.tab .lbl-long{display:none}.opt{font-size:12.5px}.hide-xs{display:none}}
+@media (min-width:421px){.tab .lbl-short{display:none}}
+@media (min-width:560px) and (max-width:999px) and (max-aspect-ratio:3/2){
+  .panel.two .view.active{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;align-content:start}
+  .panel.two .colA,.panel.two .colB{display:flex;flex-direction:column;gap:7px;min-width:0}
+}
+.colA,.colB{display:contents}
+
+/* svg art */
+svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;fill:var(--ink)}
+.lbl{font-size:14px}
+@media (max-width:559px){svg .lbl{display:none}}
+.handle{cursor:ns-resize}
+.handle .hit{fill:transparent}
+.handle .ring{fill:var(--paper);stroke:var(--blue);stroke-width:3;transition:r .15s}
+.handle text.num{font-size:12px;font-weight:800;fill:var(--blue);stroke:none;pointer-events:none}
+.handle .sel{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 4;opacity:0}
+.handle.on .sel{opacity:1;animation:spin 6s linear infinite}
+.handle.on .ring{stroke-width:4}
+.handle:focus{outline:none}
+.handle:focus-visible .sel{opacity:1;stroke-width:3;stroke-dasharray:none}
+.guide{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:3 5;opacity:.5}
+@keyframes spin{to{stroke-dashoffset:-48}}
+.stripes{fill:none;stroke:var(--foam);stroke-width:1.6;stroke-dasharray:4 10;stroke-linecap:round;animation:flow .7s linear infinite}
+.rush{fill:none;stroke:var(--foam);stroke-width:2.2;stroke-dasharray:6 6;stroke-linecap:round;animation:flow .25s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.fall{fill:none;stroke:var(--water2);stroke-width:2.4;stroke-dasharray:5 5;stroke-linecap:round;animation:fall .35s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-10}}
+.cloud{animation:drift 60s linear infinite alternate}
+.cloud.c2{animation-duration:80s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+.jet{fill:none;stroke:var(--water2);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 4;animation:flow .5s linear infinite;opacity:0;transition:opacity .5s}
+.city .lit{transition:fill .6s}
+.city.on .lit{fill:var(--glow)}
+.city.on .jet{opacity:1}
+.city .steam{opacity:0;transition:opacity .8s}
+.city.on .steam{opacity:1}
+.steam circle{fill:var(--cloud);animation:puff 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.steam circle:nth-child(2){animation-delay:1s}.steam circle:nth-child(3){animation-delay:2s}
+@keyframes puff{0%{opacity:0;transform:translateY(4px) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-22px) scale(1.6)}}
+.pipe{stroke:var(--line);stroke-width:2;fill:none;transition:stroke .6s}
+.city.on .pipe{stroke:var(--water2);stroke-dasharray:4 3;animation:flow .6s linear infinite}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.plume circle{animation:plume 5s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes plume{0%{transform:translateY(0) scale(.7);opacity:.95}100%{transform:translateY(-60px) scale(1.25);opacity:.75}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px)}}
+.walk{animation:walk 9s linear infinite}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(70px)}}
+.rain line{stroke:var(--water2);stroke-width:1.5;opacity:.6;animation:rain .8s linear infinite}
+@keyframes rain{from{transform:translate(0,-20px)}to{transform:translate(-6px,20px)}}
+.after{opacity:0;transition:opacity .8s}
+.before{transition:opacity .8s}
+.revealed-scene .after{opacity:1}
+.revealed-scene .before{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><span class="kicker">When nature changes everything</span><h1>People and Places Change Each Other</h1></div>
+  <div class="tabs" role="tablist" aria-label="Activities">
+    <button class="tab" role="tab" id="tab-aqueduct" aria-controls="step-aqueduct" data-step="aqueduct"><span class="n">1</span><span class="lbl-long">Build an aqueduct</span><span class="lbl-short">Aqueduct</span></button>
+    <button class="tab" role="tab" id="tab-adapt" aria-controls="step-adapt" data-step="adapt"><span class="n">2</span><span class="lbl-long">Adapt or move?</span><span class="lbl-short">Adapt or move?</span></button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="-60" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/>
+    </linearGradient>
+    <linearGradient id="gEarth" x1="0" y1="100" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--earth)"/><stop offset="1" style="stop-color:var(--earth2)"/>
+    </linearGradient>
+    <radialGradient id="gSun"><stop offset="0" style="stop-color:var(--sun)"/><stop offset=".45" style="stop-color:var(--sun)"/><stop offset=".5" style="stop-color:var(--sunhalo)"/><stop offset="1" style="stop-color:var(--sunhalo);stop-opacity:0"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- ============ AQUEDUCT ============ -->
+<section class="step" id="step-aqueduct" role="tabpanel" aria-labelledby="tab-aqueduct">
+  <div class="scene" id="aqScene">
+    <svg class="art" id="aqArt" data-core="10 62 822 300" role="group" aria-label="Side view of hills between a spring on the left and a Roman city on the right. A water channel runs between them. Five blue dots set the channel's height."></svg>
+  </div>
+  <div class="panel two">
+    <div class="phead"><h2 class="hide-stack">Build a Roman aqueduct</h2>
+      <div class="mseg" role="group" aria-label="View"><button aria-pressed="true" data-aqv="build">Build</button><button aria-pressed="false" data-aqv="learn"><span class="hide-xs">How it works</span><span class="show-xs">Learn</span></button></div>
+      <span class="sp"></span><button class="btn" id="aqSolve"><span class="hide-xs">Show a working design</span><span class="show-xs">Show me</span></button><button class="btn ghost" id="aqReset">Reset</button>
+    </div>
+    <div class="view active" id="aqv-build">
+      <div class="colA">
+      <p class="lead"><span class="hide-short">An <b>aqueduct</b> (AK-wuh-duct) is a channel that carries water. </span>Bring water from the <b>spring</b> to the <b>city</b>. Drag the blue dots up or down<span class="hide-xs">, or use the arrow keys</span>. Water only flows <b>downhill</b>!</p>
+      <div class="segs" aria-hidden="true"><span class="sl">Parts</span><span class="sg" data-s="0">1</span><span class="sg" data-s="1">2</span><span class="sg" data-s="2">3</span><span class="sg" data-s="3">4</span><span class="sg" data-s="4">5</span><span class="sg" data-s="5">6</span></div>
+      </div>
+      <div class="colB">
+      <p class="fb" id="aqFb" aria-live="polite"></p>
+      <div class="ctrl">
+        <button class="btn" id="dotPrev" aria-label="Select the dot to the left">&#9664;</button>
+        <span class="dot" id="dotName">Dot 1</span>
+        <button class="btn" id="dotNext" aria-label="Select the dot to the right">&#9654;</button>
+        <button class="btn" id="dotUp" aria-label="Raise the selected dot">&#9650;<span class="hide-xs"> Raise</span></button>
+        <button class="btn" id="dotDown" aria-label="Lower the selected dot">&#9660;<span class="hide-xs"> Lower</span></button>
+      </div>
+      <p class="tip hide-short" id="aqTip"></p>
+      </div>
+    </div>
+    <div class="view" id="aqv-learn">
+      <div class="colA">
+      <ul class="facts">
+        <li><b>Gravity</b> pulls water downhill. No pumps! So the channel must slope down the whole way.</li>
+        <li>Roman builders made the slope <b>very gentle</b>, often less than 1 metre of drop for every kilometre. Too steep, and fast water wears away the channel. Uphill or flat, and the water stops.</li>
+        <li>To cross a valley, they built a <b>bridge of arches</b>. To get through a hill, they dug a <b>tunnel</b>, working down through deep holes called shafts.</li>
+      </ul>
+      </div>
+      <div class="colB">
+      <ul class="facts">
+        <li>Rome's first aqueduct, the <b>Aqua Appia</b>, was built in <b>312 BCE</b>. It ran mostly underground. In time, Rome had <b>11 major aqueducts</b>.</li>
+        <li>In the city, water went into a tank, then out through pipes to <b>fountains, baths and homes</b>.</li>
+        <li>The <b>Pont du Gard</b> in France is a Roman aqueduct bridge with three rows of arches. It still stands today.</li>
+      </ul>
+      <p class="note">In this model the hills and slopes are drawn much steeper than in real life, so you can see them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADAPT ============ -->
+<section class="step" id="step-adapt" role="tabpanel" aria-labelledby="tab-adapt">
+  <div class="scene" id="adScene">
+    <svg class="art" id="adArt" data-core="0 40 800 330" data-up="0.8" role="img" aria-label=""></svg>
+  </div>
+  <div class="panel" id="adPanel">
+    <div class="cards" role="group" aria-label="Choose a story" id="cards"></div>
+    <div>
+      <div class="where" id="adWhere"></div>
+      <div class="phead"><h2 id="adTitle"></h2></div>
+    </div>
+    <p class="lead" id="adText"></p>
+    <p class="result" id="adResult" hidden></p>
+    <div class="sublbl note" id="adAsk">What would you do? Pick one or more.</div>
+    <div class="opts" id="adOpts"></div>
+    <p class="optnote" id="adNote" aria-live="polite" hidden></p>
+    <div class="arow"><button class="btn primary" id="adReveal">See what really happened</button><button class="btn" id="adTry" hidden>Try building one &rarr;</button><span class="sp"></span><button class="btn" id="adNext">Next &rarr;</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+
+/* ---------- theme ---------- */
+(function(){
+  var root=document.documentElement,mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,parentHtml=null;
+  try{ if(window.parent&&window.parent!==window){ parentHtml=window.parent.document.documentElement; } }catch(e){parentHtml=null}
+  function apply(){
+    var d=false;
+    if(parentHtml){ try{ d=parentHtml.classList.contains("dark"); }catch(e){ d=!!(mq&&mq.matches); } }
+    else d=!!(mq&&mq.matches);
+    root.classList.toggle("dark",d);
+  }
+  apply();
+  if(parentHtml){ try{ new MutationObserver(apply).observe(parentHtml,{attributes:true,attributeFilter:["class"]}); }catch(e){} }
+  else if(mq){ if(mq.addEventListener) mq.addEventListener("change",apply); else if(mq.addListener) mq.addListener(apply); }
+})();
+
+/* ---------- fit svg viewBox to its box (keep the core area visible, fill the rest) ---------- */
+function fit(svg){
+  var box=svg.parentNode.getBoundingClientRect(); if(!box.width||!box.height) return;
+  var c=svg.dataset.core.split(" ").map(Number),x=c[0],y=c[1],w=c[2],h=c[3];
+  var ar=box.width/box.height,car=w/h;
+  if(ar>car){var nw=h*ar;x-= (nw-w)/2;w=nw;}
+  else {var nh=w/ar,extra=nh-h;y-=extra*(+svg.dataset.up||0.62);h=nh;}
+  svg.setAttribute("viewBox",[x,y,w,h].map(function(v){return Math.round(v*10)/10}).join(" "));
+}
+function fitAll(){$$("svg.art").forEach(fit);}
+window.addEventListener("resize",fitAll);
+try{new ResizeObserver(fitAll).observe(document.body);}catch(e){}
+
+/* ---------- small drawing helpers ---------- */
+function r1(v){return Math.round(v*10)/10}
+function skyRect(){return '<rect x="-2000" y="-2000" width="4800" height="4400" fill="url(#gSky)"/>'}
+function sunAt(x,y,s){s=s||1;return '<circle cx="'+x+'" cy="'+y+'" r="'+(46*s)+'" fill="url(#gSun)"/>'}
+function cloud(x,y,s,c2){return '<g class="cloud'+(c2?' c2':'')+'"><g transform="translate('+x+' '+y+') scale('+s+')" fill="var(--cloud)"><ellipse cx="0" cy="0" rx="34" ry="11"/><ellipse cx="-12" cy="-7" rx="15" ry="11"/><ellipse cx="10" cy="-10" rx="17" ry="13"/></g></g>'}
+function cypress(x,y,h){h=h||34;return '<g><rect x="'+(x-1.2)+'" y="'+(y-5)+'" width="2.4" height="6" fill="var(--trunk)"/><path d="M'+x+' '+(y-h)+'C'+(x+7)+' '+(y-h*.6)+' '+(x+6)+' '+(y-6)+' '+x+' '+(y-3)+'C'+(x-6)+' '+(y-6)+' '+(x-7)+' '+(y-h*.6)+' '+x+' '+(y-h)+'Z" fill="var(--tree2)"/></g>'}
+function pine(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-1.5 0L-1 -18L1 -18L1.5 0Z" fill="var(--trunk)"/><path d="M-3 -17L-8 -22M3 -17L8 -21" stroke="var(--trunk)" stroke-width="1.5"/><ellipse cx="0" cy="-24" rx="17" ry="6.5" fill="var(--tree)"/><ellipse cx="-3" cy="-26" rx="11" ry="4" fill="var(--tree2)" opacity=".45"/></g>'}
+function bush(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="var(--tree)"><circle cx="-5" cy="-4" r="5"/><circle cx="3" cy="-6" r="6"/><circle cx="8" cy="-3" r="4" fill="var(--tree2)"/></g>'}
+function palm(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0Q-2 -14 1 -28" stroke="var(--trunk)" stroke-width="2.6" fill="none"/><g fill="var(--tree)"><path d="M1 -28Q-10 -32 -16 -24Q-8 -29 1 -27Z"/><path d="M1 -28Q12 -33 18 -24Q9 -29 1 -27Z"/><path d="M1 -28Q-4 -38 -12 -38Q-3 -34 1 -27Z"/><path d="M1 -28Q6 -39 14 -37Q5 -34 1 -27Z"/></g></g>'}
+function person(x,y,c,s,load){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-4 0L-3 -11Q0 -13 3 -11L4 0Z" fill="'+(c||"var(--robe2)")+'"/><circle cx="0" cy="-14" r="3" fill="var(--skin)"/>'+(load?'<rect x="-4" y="-22" width="8" height="5" rx="2" fill="var(--sand2)"/>':'')+'</g>'}
+function house(x,y,w,h,opt){opt=opt||{};var s='<g>';
+  s+='<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="'+(opt.wall||"var(--wall)")+'" stroke="'+(opt.edge||"var(--wall2)")+'" stroke-width="1"/>';
+  if(opt.flat){s+='<rect x="'+(x-1)+'" y="'+(y-h-2.5)+'" width="'+(w+2)+'" height="3" fill="'+(opt.edge||"var(--wall2)")+'"/>';}
+  else {s+='<path d="M'+(x-3)+' '+(y-h)+'L'+(x+w/2)+' '+(y-h-(opt.rh||w*.32))+'L'+(x+w+3)+' '+(y-h)+'Z" fill="'+(opt.roof||"var(--roof)")+'"/>';}
+  if(opt.door!==false) s+='<rect x="'+(x+w/2-2.5)+'" y="'+(y-7)+'" width="5" height="7" fill="var(--door)"/>';
+  if(h>14&&w>12){var wy=y-h+4;for(var wx=x+3;wx<x+w-5;wx+=7){s+='<rect class="lit" x="'+wx+'" y="'+wy+'" width="3.5" height="4" fill="'+(opt.win||"var(--win)")+'"/>';}}
+  return s+'</g>';}
+function temple(x,y,w,h){var s='<g><rect x="'+(x-2)+'" y="'+(y-4)+'" width="'+(w+4)+'" height="4" fill="var(--stone2)"/>';
+  var n=Math.max(3,Math.round(w/7));for(var i=0;i<n;i++){var cx=x+2+i*(w-4)/(n-1);s+='<rect x="'+(cx-1.4)+'" y="'+(y-h)+'" width="2.8" height="'+(h-4)+'" fill="var(--wall)"/>';}
+  s+='<rect x="'+(x-2)+'" y="'+(y-h-3)+'" width="'+(w+4)+'" height="3" fill="var(--wall2)"/><path d="M'+(x-3)+' '+(y-h-3)+'L'+(x+w/2)+' '+(y-h-3-w*.22)+'L'+(x+w+3)+' '+(y-h-3)+'Z" fill="var(--wall2)"/></g>';return s;}
+
+/* =========================================================
+   AQUEDUCT
+   ========================================================= */
+var KEY=[[-1400,96],[-400,98],[-150,90],[0,104],[40,112],[80,140],[140,190],[200,268],[250,330],[275,336],[300,330],[360,268],[430,196],[490,150],[530,142],[570,160],[630,226],[690,281],[800,289],[2200,292]];
+var KT=(function(){var t=[];for(var i=0;i<KEY.length;i++){var a=KEY[Math.max(0,i-1)],b=KEY[Math.min(KEY.length-1,i+1)];t.push(i===0||i===KEY.length-1?0:(b[1]-a[1])/(b[0]-a[0]));}return t;})();
+function ground(x){
+  if(x<=KEY[0][0])return KEY[0][1];if(x>=KEY[KEY.length-1][0])return KEY[KEY.length-1][1];
+  var i=0;while(KEY[i+1][0]<x)i++;
+  var x0=KEY[i][0],x1=KEY[i+1][0],y0=KEY[i][1],y1=KEY[i+1][1],dx=x1-x0,t=(x-x0)/dx,t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*y0+(t3-2*t2+t)*dx*KT[i]+(-2*t3+3*t2)*y1+(t3-t2)*dx*KT[i+1];
+}
+var CX=[60,170,280,390,500,610,730],Y0=128,YN=262,YMIN=96,YMAX=352,STEEP=0.42;
+function snap(v){return Math.max(YMIN,Math.min(YMAX,Math.round(v/2)*2));}
+function initYs(){var a=[Y0];for(var i=1;i<6;i++)a.push(snap(ground(CX[i])+2));a.push(YN);return a;}
+function solveYs(){var a=[];for(var i=0;i<7;i++)a.push(i===0?Y0:i===6?YN:snap(Y0+(YN-Y0)*(CX[i]-CX[0])/(CX[6]-CX[0])));return a;}
+var ys=initYs(),sel=1;
+function chY(x){if(x<=CX[0])return ys[0];if(x>=CX[6])return ys[6];var i=0;while(CX[i+1]<x)i++;return ys[i]+(ys[i+1]-ys[i])*(x-CX[i])/(CX[i+1]-CX[i]);}
+function segStatus(i){var dy=ys[i+1]-ys[i],dx=CX[i+1]-CX[i];return dy<=0?"up":dy/dx>STEEP?"steep":"ok";}
+function stopIndex(){for(var i=0;i<6;i++)if(segStatus(i)==="up")return i;return 6;}
+
+var aq=$("#aqArt"),G={};
+function terrainPath(){var d="M-2000 2000L-2000 "+r1(ground(-2000));for(var x=-1400;x<=2200;x+=(x<-20||x>820?40:4))d+="L"+x+" "+r1(ground(x));return d+"L2200 2000Z";}
+function strata(off){var d="";for(var x=-1400;x<=2200;x+=(x<-20||x>820?40:8)){var y=ground(x)+off+Math.sin(x/37+off)*2.5;d+=(d?"L":"M")+x+" "+r1(y);}return d;}
+function farHills(){return '<path d="M-2000 400L-2000 170L-1200 150L-700 120L-450 96L-300 70L-200 82L-60 58L60 76L180 64L300 92L420 80L540 104L660 86L760 110L880 96L1000 120L1200 104L1600 130L2200 120L2800 400Z" fill="var(--far)"/>'+
+  '<path d="M-2000 400L-2000 200L-900 180L-500 150L-260 126L-100 112L80 132L220 156L340 148L480 164L620 150L760 172L900 160L1100 178L1500 170L2800 190L2800 400Z" fill="var(--far2)" opacity=".75"/>'+
+  '<path d="M-2000 400L-2000 230L-600 210L-200 186L40 200L220 214L420 200L620 222L820 214L1100 230L2800 236L2800 400Z" fill="var(--mid)"/>';}
+function buildStatic(){
+  var s=skyRect()+sunAt(610,92,1.05)+cloud(170,82,1.1)+cloud(470,62,.8,1)+cloud(900,90,1)+cloud(-260,70,.9,1)+farHills();
+  s+='<g id="gBridge"></g>';
+  s+='<path d="'+terrainPath()+'" fill="url(#gEarth)"/>';
+  s+='<g fill="none" stroke="var(--earthline)" stroke-width="1.2"><path d="'+strata(26)+'"/><path d="'+strata(60)+'"/><path d="'+strata(104)+'"/></g>';
+  // grass band
+  var top="";for(var x=-1400;x<=2200;x+=(x<-20||x>820?40:4))top+=(top?"L":"M")+x+" "+r1(ground(x));
+  s+='<path d="'+top+'" fill="none" stroke="var(--grass)" stroke-width="7" stroke-linejoin="round"/><path d="'+top+'" fill="none" stroke="var(--grass2)" stroke-width="2" transform="translate(0 3)" opacity=".5"/>';
+  // valley river (cross-section)
+  s+='<path d="M258 335.5Q275 343 292 335.5Q275 337 258 335.5Z" fill="var(--river)"/><path d="M252 334.6Q275 339 298 334.6" stroke="var(--river)" stroke-width="2.5" fill="none"/>';
+  // trees
+  var trees=[[-300,"p",1],[-120,"c",30],[-40,"p",.9],[100,"c",32],[118,"c",26],[150,"b",1],[210,"p",.8],[330,"c",28],[350,"b",.9],[405,"p",.9],[455,"c",34],[470,"c",28],[560,"p",1],[600,"b",1],[650,"c",30],[665,"c",24],[1050,"p",1],[1120,"c",30],[1300,"p",.9],[-600,"c",30],[-800,"p",1]];
+  trees.forEach(function(t){var y=ground(t[0])+1;s+=t[1]==="p"?pine(t[0],y,t[2]):t[1]==="c"?cypress(t[0],y,t[2]):bush(t[0],y,t[2]);});
+  // sheep & farmhouse on valley side
+  s+=house(372,ground(372)+2,18,11,{flat:false,rh:6});
+  s+='<g fill="var(--wall)"><ellipse cx="318" cy="'+r1(ground(318)-3)+'" rx="5" ry="3.2"/><ellipse cx="331" cy="'+r1(ground(331)-3)+'" rx="5" ry="3.2"/></g>';
+  s+='<g id="gTunnel"></g>';
+  // spring house
+  s+='<g><path d="M14 '+r1(ground(14))+'Q10 100 30 104L44 112Q50 120 46 126Z" fill="var(--stone2)" opacity=".6"/>'+
+     '<rect x="34" y="114" width="26" height="16" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/><path d="M32 114L47 104L62 114Z" fill="var(--roof)"/>'+
+     '<path d="M38 130V120Q47 112 56 120V130Z" fill="var(--cut2)"/><path d="M40 129Q47 124 54 129" stroke="var(--water2)" stroke-width="3" fill="none"/>'+
+     '<path class="stripes" d="M24 106Q30 112 36 124" style="stroke:var(--water2);stroke-width:2.5"/>'+
+     '<text class="lbl" x="46" y="96" text-anchor="middle">Spring</text></g>';
+  s+='<g id="gChan"></g><g id="gWater"></g><g id="gMarks"></g>';
+  s+=cityArt();
+  s+='<g id="gHandles"></g>';
+  aq.innerHTML=s;
+  ["gBridge","gTunnel","gChan","gWater","gMarks","gHandles"].forEach(function(id){G[id]=document.getElementById(id);});
+  G.city=$("#city",aq);
+}
+function cityArt(){
+  var gy=function(x){return r1(ground(x))};
+  var s='<g class="city" id="city">';
+  // pipes underground to buildings
+  s+='<path class="pipe" d="M736 '+(gy(736)+3)+'L736 '+(gy(736)+6)+'L768 '+(gy(768)+6)+'M736 '+(gy(736)+6)+'L800 '+(gy(800)+6)+'L860 '+(gy(860)+6)+'L920 '+(gy(920)+6)+'"/>';
+  // city wall
+  s+='<rect x="694" y="'+(gy(694)-26)+'" width="10" height="27" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/><path d="M694 '+(gy(694)-26)+'h2v-3h2v3h2v-3h2v3h2" stroke="var(--stone3)" fill="none"/>';
+  // houses behind
+  s+=house(708,gy(708)+1,16,16,{});
+  // castellum (water tank)
+  s+='<rect x="720" y="'+(YN-2)+'" width="22" height="'+(gy(731)-YN+3)+'" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/><path d="M718 '+(YN-2)+'h26" stroke="var(--stone3)" stroke-width="2.5"/><path d="M725 '+(YN+10)+'a6 6 0 0 1 12 0v'+(gy(731)-YN-9)+'h-12z" fill="var(--cut2)"/>';
+  s+='<rect class="lit" x="723" y="'+(YN+1)+'" width="16" height="4" fill="var(--line)"/>';
+  // fountain
+  var fy=gy(756);s+='<g><rect x="750" y="'+(fy-5)+'" width="14" height="5" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/><rect x="756" y="'+(fy-12)+'" width="2" height="7" fill="var(--stone3)"/><rect class="lit" x="751" y="'+(fy-4)+'" width="12" height="2" fill="var(--line)"/>'+
+     '<path class="jet" d="M757 '+(fy-12)+'q-5 -6 -7 6"/><path class="jet" d="M757 '+(fy-12)+'q5 -6 7 6"/><path class="jet" d="M757 '+(fy-12)+'v-6"/></g>';
+  // baths with dome
+  var by=gy(790);s+='<g><rect x="772" y="'+(by-20)+'" width="40" height="20" fill="var(--wall)" stroke="var(--wall2)"/><path d="M780 '+(by-20)+'a12 12 0 0 1 24 0z" fill="var(--stone2)"/>'+
+     '<rect class="lit" x="776" y="'+(by-14)+'" width="4" height="6" fill="var(--win)"/><rect class="lit" x="804" y="'+(by-14)+'" width="4" height="6" fill="var(--win)"/><path d="M787 '+by+'v-9a5 5 0 0 1 10 0v9z" fill="var(--door)"/>'+
+     '<g class="steam"><circle cx="788" cy="'+(by-34)+'" r="4"/><circle cx="794" cy="'+(by-36)+'" r="5"/><circle cx="800" cy="'+(by-33)+'" r="4"/></g></g>';
+  s+=house(818,gy(818)+1,22,18,{});
+  s+=temple(848,gy(848)+1,30,22);
+  s+=house(886,gy(886)+1,20,15,{});s+=house(910,gy(910)+1,26,22,{});s+=house(944,gy(944)+1,18,14,{});s+=cypress(966,gy(966)+1,30);s+=house(976,gy(976)+1,24,18,{});
+  s+='<text class="lbl" x="770" y="'+(gy(770)-46)+'" text-anchor="middle">City</text>';
+  return s+'</g>';
+}
+function arcade(xa,xb){
+  var len=xb-xa;if(len<4)return "";var n=Math.max(1,Math.round(len/24)),w=len/n,out="";
+  for(var b=0;b<n;b++){
+    var x0=xa+b*w,x1=x0+w,tl=chY(x0)+3,tr=chY(x1)+3,deep=Math.max(ground(x0),ground(x1))+12,vb=Math.min(ground(x0),ground(x1),ground((x0+x1)/2));
+    var d="M"+r1(x0)+" "+r1(tl)+"L"+r1(x1)+" "+r1(tr)+"L"+r1(x1)+" "+r1(deep)+"L"+r1(x0)+" "+r1(deep)+"Z";
+    var T=Math.max(tl,tr),h=vb-T;
+    if(h>18){
+      var tiers=h>170?3:h>84?2:1,th=h/tiers,cx=(x0+x1)/2;
+      for(var k=0;k<tiers;k++){
+        var yt=T+k*th+(k===0?5:4),yb=k===tiers-1?deep:T+(k+1)*th;
+        var subs=(tiers===3&&k===0)?2:1;
+        for(var u=0;u<subs;u++){
+          var sw=w/subs,scx=x0+sw*(u+.5),r=Math.min(sw*.34,(yb-yt)/2.2);if(r<2.5)continue;
+          var ys2=yt+r;d+="M"+r1(scx-r)+" "+r1(yb)+"L"+r1(scx-r)+" "+r1(ys2)+"A"+r1(r)+" "+r1(r)+" 0 0 1 "+r1(scx+r)+" "+r1(ys2)+"L"+r1(scx+r)+" "+r1(yb)+"Z";
+        }
+      }
+    }
+    out+='<path d="'+d+'" fill="var(--stone)" fill-rule="evenodd" stroke="var(--stone2)" stroke-width=".8"/>';
+  }
+  return out;
+}
+function runs(){ // classify along the channel
+  var list=[],cur=null;
+  for(var x=CX[0];x<=CX[6];x+=2){
+    var g=ground(x)-chY(x),t=g>4?"above":g<-8?"tunnel":"ground";
+    if(!cur||cur.t!==t){if(cur)list.push(cur);cur={t:t,a:x,b:x,max:g,min:g};}
+    else{cur.b=x;cur.max=Math.max(cur.max,g);cur.min=Math.min(cur.min,g);}
+  }
+  list.push(cur);return list;
+}
+function polyD(pts){return pts.map(function(p,i){return (i?"L":"M")+r1(p[0])+" "+r1(p[1])}).join("");}
+var nBridges=0,nTunnels=0;
+function drawChannel(){
+  var rs=runs(),br="",tu="",lab="";nBridges=0;nTunnels=0;
+  rs.forEach(function(r){
+    if(r.t==="above"){br+=arcade(r.a,r.b+2);if(r.max>18)nBridges++;
+      if(r.max>60&&r.b-r.a>80){var mx=(r.a+r.b)/2;lab+='<text class="lbl" x="'+r1(mx)+'" y="'+r1(chY(mx)-14)+'" text-anchor="middle" style="font-size:12px">bridge</text>';}}
+    else if(r.t==="tunnel"){
+      var pts=[];for(var x=r.a-6;x<=r.b+6;x+=4)pts.push([x,chY(x)]);
+      tu+='<path d="'+polyD(pts)+'" stroke="var(--stone3)" stroke-width="17" stroke-linecap="round" fill="none"/><path d="'+polyD(pts)+'" stroke="var(--cut2)" stroke-width="13" stroke-linecap="round" fill="none"/>';
+      var L=r.b-r.a,ns=Math.floor(L/52);
+      for(var k=1;k<=ns;k++){var sx=r.a+L*k/(ns+1),gy=ground(sx),cy=chY(sx);
+        tu+='<path d="M'+r1(sx-2.5)+' '+r1(gy)+'L'+r1(sx-2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(cy-5)+'L'+r1(sx+2.5)+' '+r1(gy)+'Z" fill="var(--cut2)" stroke="var(--stone3)" stroke-width="1.2"/><path d="M'+r1(sx-8)+' '+r1(gy+1.5)+'L'+r1(sx-6)+' '+r1(gy-4)+'L'+r1(sx+6)+' '+r1(gy-4)+'L'+r1(sx+8)+' '+r1(gy+1.5)+'Z" fill="var(--stone)" stroke="var(--stone3)" stroke-width="1"/>';}
+      if(L>70){var mx2=(r.a+r.b)/2;lab+='<text class="lbl" x="'+r1(mx2)+'" y="'+r1(chY(mx2)+24)+'" text-anchor="middle" style="font-size:12px">tunnel</text>';}
+      if(L>10)nTunnels++;
+    } else {
+      var p2=[];for(var x2=r.a;x2<=r.b+2;x2+=4)p2.push([x2,chY(x2)]);
+      if(p2.length>1)br+='<path d="'+polyD(p2)+'" stroke="var(--stone2)" stroke-width="9" fill="none"/>';
+    }
+  });
+  G.gBridge.innerHTML=br;G.gTunnel.innerHTML=tu;
+  var pts=CX.map(function(x,i){return [x,ys[i]]});
+  G.gChan.innerHTML='<path d="'+polyD(pts)+'" stroke="var(--chan)" stroke-width="7.5" fill="none" stroke-linejoin="round"/><path d="'+polyD(pts.map(function(p){return [p[0],p[1]-3.6]}))+'" stroke="var(--stone3)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>';
+  // problem marks
+  var m="";
+  for(var i=0;i<6;i++){var st=segStatus(i);if(st==="ok")continue;
+    var c=st==="up"?"var(--bad)":"var(--warn)",mx=(CX[i]+CX[i+1])/2,my=(ys[i]+ys[i+1])/2;
+    m+='<path d="M'+CX[i]+' '+(ys[i]+6)+'L'+CX[i+1]+' '+(ys[i+1]+6)+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="6 4" fill="none" class="pulse"/>';
+    m+='<g transform="translate('+r1(mx)+' '+r1(my-20)+')"><circle r="9" fill="'+c+'"/><text y="4.5" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">'+(st==="up"?"&#8593;":"!")+'</text></g>';
+  }
+  G.gMarks.innerHTML=lab+m;
+  drawHandles();
+}
+function drawHandles(){
+  var h="";
+  if(sel>0)h+='<line class="guide" x1="'+CX[sel]+'" x2="'+CX[sel]+'" y1="'+YMIN+'" y2="'+YMAX+'"/>';
+  for(var i=1;i<6;i++){
+    var gap=Math.round(ground(CX[i])-ys[i]),where=gap>18?"on a bridge":gap<-8?"in a tunnel":"near the ground";
+    h+='<g class="handle'+(i===sel?' on':'')+'" data-i="'+i+'" tabindex="'+(i===sel?0:-1)+'" role="slider" aria-label="Dot '+i+' channel height" aria-valuemin="0" aria-valuemax="'+(YMAX-YMIN)+'" aria-valuenow="'+(YMAX-ys[i])+'" aria-valuetext="Dot '+i+', '+where+'" transform="translate('+CX[i]+' '+ys[i]+')">'+
+      '<circle class="hit" r="30"/><circle class="sel" r="15"/><circle class="ring" r="9.5"/><text class="num" y="4.2" text-anchor="middle">'+i+'</text></g>';
+  }
+  G.gHandles.innerHTML=h;
+  $$(".handle",aq).forEach(function(el){
+    el.addEventListener("keydown",onHandleKey);
+    el.addEventListener("focus",function(){var i=+el.dataset.i;if(i!==sel){sel=i;refreshSel();}});
+  });
+}
+function refreshSel(){
+  $$(".handle",aq).forEach(function(el){var on=+el.dataset.i===sel;el.classList.toggle("on",on);el.setAttribute("tabindex",on?0:-1);});
+  var g=$(".guide",aq);if(g){g.setAttribute("x1",CX[sel]);g.setAttribute("x2",CX[sel]);}
+  $("#dotName").textContent="Dot "+sel;
+}
+
+/* water front: s in [0,6] along the control polyline */
+var front=0,target=0,last=0,raf=0,poolT=0,arrived=false;
+function pointAt(s){var i=Math.min(5,Math.floor(s)),t=s-i;return [CX[i]+(CX[i+1]-CX[i])*t,ys[i]+(ys[i+1]-ys[i])*t];}
+function drawWater(){
+  var pts=[[CX[0]-6,ys[0]]],i;
+  for(i=0;i<=Math.floor(front)&&i<7;i++)pts.push([CX[i],ys[i]]);
+  if(front<6)pts.push(pointAt(front));
+  var lifted=pts.map(function(p){return [p[0],p[1]-1.2]}),d=polyD(lifted),s="";
+  s+='<path d="'+d+'" stroke="var(--water)" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<path d="'+d+'" stroke="var(--water2)" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<path class="stripes" d="'+d+'"/>';
+  for(i=0;i<6;i++){if(segStatus(i)!=="steep"||front<=i)continue;var e=Math.min(front,i+1),a=pointAt(i),b=e>=6?[CX[6],ys[6]]:pointAt(e);
+    s+='<path class="rush" d="M'+r1(a[0])+' '+r1(a[1]-1.5)+'L'+r1(b[0])+' '+r1(b[1]-1.5)+'"/>';
+    var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+='<g fill="var(--foam)"><circle cx="'+r1(mx-6)+'" cy="'+r1(my-6)+'" r="1.6"/><circle cx="'+r1(mx+4)+'" cy="'+r1(my-8)+'" r="1.3"/><circle cx="'+r1(mx+10)+'" cy="'+r1(my-3)+'" r="1.1"/></g>';}
+  // pool / spill at the stop point
+  var si=stopIndex();
+  if(si<6&&front>=si-0.001&&poolT>0){
+    var px=CX[si],py=ys[si],k=Math.min(1,poolT),gap=ground(px)-py;
+    if(gap>6){ // spilling off a bridge
+      s+='<path class="fall" d="M'+(px-3)+' '+(py+2)+'Q'+(px-8)+' '+r1((py+ground(px))/2)+' '+(px-10)+' '+r1(ground(px-10)-1)+'" opacity="'+k+'"/>';
+      s+='<path class="fall" d="M'+(px+3)+' '+(py+2)+'Q'+(px+7)+' '+r1((py+ground(px))/2)+' '+(px+9)+' '+r1(ground(px+9)-1)+'" opacity="'+k+'"/>';
+      s+='<ellipse cx="'+px+'" cy="'+r1(ground(px)-1)+'" rx="'+r1(18*k)+'" ry="'+r1(3*k)+'" fill="var(--water2)" opacity=".8"/>';
+    }
+    s+='<ellipse cx="'+px+'" cy="'+(py-3)+'" rx="'+r1(5+11*k)+'" ry="'+r1(2+3*k)+'" fill="var(--water2)" stroke="var(--water)" stroke-width="1"/>';
+  }
+  G.gWater.innerHTML=s;
+}
+function tick(t){
+  raf=0;var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+  var more=false;
+  if(front<target){var i=Math.min(5,Math.floor(front)),sp=segStatus(i)==="steep"?4.2:2.2;front=Math.min(target,front+sp*dt);more=true;}
+  var si=stopIndex();
+  if(si<6&&front>=target-0.0001&&poolT<1){poolT=Math.min(1,poolT+dt*1.6);more=true;}
+  drawWater();
+  if(front>=6&&!arrived){arrived=true;G.city.classList.add("on");updateFb(true);}
+  if(more)raf=requestAnimationFrame(tick);else last=0;
+}
+function kick(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+function recompute(){
+  target=stopIndex();
+  if(front>target){front=target;}
+  if(target<6||front<6){if(arrived){arrived=false;G.city.classList.remove("on");}}
+  if(stopIndex()<6&&front<target)poolT=0;
+  if(reduce){front=target;poolT=1;if(front>=6&&!arrived){arrived=true;G.city.classList.add("on");}}
+  drawChannel();drawWater();updateSegs();updateFb(false);kick();
+}
+function updateSegs(){
+  var si=stopIndex();
+  $$(".sg").forEach(function(el,i){var st=segStatus(i);el.className="sg "+st+(i>si?" dry":"");
+    el.textContent=st==="up"?"↑":st==="steep"?"!":"✓";el.title="Part "+(i+1)+": "+(st==="up"?"uphill or flat":st==="steep"?"too steep":"gentle downhill");});
+}
+var lastMsg="";
+function updateFb(arrivedNow){
+  var fb=$("#aqFb"),si=stopIndex(),steep=[],msg,cls;
+  for(var i=0;i<6;i++)if(segStatus(i)==="steep")steep.push(i+1);
+  if(si<6){
+    cls="bad";
+    msg=si===0?"<b>Stuck at the spring.</b> Part 1 goes uphill or is flat, and water can't flow uphill by itself. Lower dot 1."
+      :"<b>Stuck at dot "+si+".</b> Part "+(si+1)+" goes uphill or is flat. Water can't flow uphill by itself, so it pools and spills. "+(si<5?"Raise dot "+si+" or lower dot "+(si+1)+".":"Raise dot "+si+".");
+  } else if(steep.length){
+    cls="warm";
+    msg=(arrived?"Water reaches the city, but ":"Water is flowing, but ")+"part"+(steep.length>1?"s ":" ")+steep.join(", ")+(steep.length>1?" are":" is")+" <b>too steep</b>. Rushing water would wear away the channel. Make "+(steep.length>1?"them":"it")+" gentler.";
+  } else if(arrived){
+    cls="good";
+    var parts=[];if(nBridges)parts.push(nBridges+" bridge"+(nBridges>1?"s":"")+" of arches");if(nTunnels)parts.push(nTunnels+" tunnel"+(nTunnels>1?"s":""));
+    msg="<b>Water reaches the city!</b> Every part slopes gently downhill. Fountains, baths and homes have fresh water."+(parts.length?" You used "+parts.join(" and ")+".":"");
+  } else {cls="";msg="Water is flowing gently downhill...";}
+  if(msg!==lastMsg||arrivedNow){fb.innerHTML=msg;fb.className="fb "+cls;lastMsg=msg;
+    var tip=si<6?"<b>Gravity</b> is the pull that makes water run downhill. Roman aqueducts had no pumps, so every part had to slope down."
+      :steep.length?"Roman builders kept the slope <b>very gentle</b>, often less than 1 metre of drop for every kilometre. Slow water doesn't wear away the stone."
+      :arrived?"Rome's first aqueduct, the <b>Aqua Appia</b>, was built in <b>312 BCE</b>. In time, Rome had <b>11 major aqueducts</b> bringing water to fountains, baths and homes."
+      :"Where the channel is high above a valley, it needs a <b>bridge of arches</b>. Where it is inside a hill, workers dig a <b>tunnel</b>.";
+    $("#aqTip").innerHTML=tip;}
+}
+function setY(i,v){if(i<1||i>5)return;var n=snap(v);if(n===ys[i])return;ys[i]=n;recompute();}
+function onHandleKey(e){
+  var k=e.key,i=sel;
+  if(k==="ArrowUp"){e.preventDefault();setY(i,ys[i]-(e.shiftKey?10:4));}
+  else if(k==="ArrowDown"){e.preventDefault();setY(i,ys[i]+(e.shiftKey?10:4));}
+  else if(k==="PageUp"){e.preventDefault();setY(i,ys[i]-20);}
+  else if(k==="PageDown"){e.preventDefault();setY(i,ys[i]+20);}
+  else if(k==="ArrowLeft"||k==="ArrowRight"){e.preventDefault();selectDot(sel+(k==="ArrowLeft"?-1:1),true);return;}
+  else return;
+  focusSel();
+}
+function focusSel(){var el=$('.handle[data-i="'+sel+'"]',aq);if(el)el.focus({preventScroll:true});}
+function selectDot(i,focus){sel=Math.max(1,Math.min(5,i));refreshSel();if(focus)focusSel();}
+function svgPt(e){var p=aq.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=aq.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+var dragging=false;
+aq.addEventListener("pointerdown",function(e){
+  var p=svgPt(e);if(p.x<CX[0]+20||p.x>CX[6]-10)return;
+  var best=1,bd=1e9;for(var i=1;i<6;i++){var d=Math.abs(CX[i]-p.x);if(d<bd){bd=d;best=i;}}
+  if(bd>60)return;
+  e.preventDefault();sel=best;refreshSel();dragging=true;try{aq.setPointerCapture(e.pointerId);}catch(er){}
+  // grabbing the dot itself doesn't jump; tapping elsewhere in the column moves it there
+  if(Math.abs(p.y-ys[sel])>14)setY(sel,p.y);
+});
+aq.addEventListener("pointermove",function(e){if(!dragging)return;var p=svgPt(e);setY(sel,p.y);});
+function endDrag(e){if(!dragging)return;dragging=false;try{aq.releasePointerCapture(e.pointerId);}catch(er){}focusSel();}
+aq.addEventListener("pointerup",endDrag);aq.addEventListener("pointercancel",endDrag);
+$("#dotPrev").addEventListener("click",function(){selectDot(sel-1);});
+$("#dotNext").addEventListener("click",function(){selectDot(sel+1);});
+$("#dotUp").addEventListener("click",function(){setY(sel,ys[sel]-6);});
+$("#dotDown").addEventListener("click",function(){setY(sel,ys[sel]+6);});
+$("#aqReset").addEventListener("click",function(){ys=initYs();front=0;poolT=0;arrived=false;G.city.classList.remove("on");sel=1;recompute();refreshSel();});
+$("#aqSolve").addEventListener("click",function(){ys=solveYs();recompute();});
+$$("[data-aqv]").forEach(function(b){b.addEventListener("click",function(){
+  $$("[data-aqv]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  $$("#step-aqueduct .view").forEach(function(v){v.classList.toggle("active",v.id==="aqv-"+b.dataset.aqv)});
+});});
+buildStatic();recompute();refreshSel();
+
+/* =========================================================
+   ADAPT OR MOVE
+   ========================================================= */
+var CASES=[
+ {id:"vesuvius",where:"Pompeii, Roman Empire · 79 CE",title:"The volcano wakes up",
+  text:"The mountain above your town shakes and rumbles. Then hot ash and stones rain from the sky! Vesuvius is a <b>volcano</b>: a mountain that can blast out ash, gas and melted rock.",
+  scene:"A town at the foot of a smoking volcano, beside the sea.",
+  opts:[
+   {t:"Move away, fast",k:"yes",n:"Many people fled by road and by boat. Leaving quickly saved lives."},
+   {t:"Stay home and wait",k:"no",n:"The ash and hot gas were too dangerous. Many people who stayed did not survive."},
+   {t:"Build a wall",k:"no",n:"No wall can stop ash and hot gas falling from the sky."},
+   {t:"Dig out and rebuild",k:"no",n:"The town was buried too deep. It was not rebuilt. People started over somewhere else."}],
+  result:"Many people escaped, but <b>Pompeii</b> and the nearby town of <b>Herculaneum</b> were buried under deep ash and rock. Survivors moved to other towns and started new lives. <span class='hide-short'>A Roman named Pliny the Younger watched from across the bay and later wrote letters about it. </span>The buried towns stayed hidden for centuries until digging began in the 1700s.",
+  idea:"A natural disaster made people <b>move</b>."},
+ {id:"nile",where:"Ancient Egypt · a bad year",title:"The Nile flood is too low",
+  text:"Every summer the Nile floods and leaves rich black soil on the fields. This year the flood is <b>too low</b>. Less land gets water, so less food will grow.",
+  scene:"The Nile river running low between fields and desert. Stone steps with marks measure the water.",
+  opts:[
+   {t:"Store grain in granaries",k:"yes",n:"Egyptians saved grain from good years in big storehouses called granaries, to eat in bad years."},
+   {t:"Measure the river with a nilometer",k:"yes",n:"A nilometer is a set of steps or a pillar with marks. Officials read the flood height to guess the harvest and set taxes."},
+   {t:"Dig canals and basins",k:"yes",n:"Canals and basins (ponds with earth walls) spread and held the flood water, so more fields got wet."},
+   {t:"Move into the desert",k:"no",n:"The desert has almost no water. Egyptians stayed by the Nile, the river that kept them alive."}],
+  result:"Egyptians lived <b>with</b> the river. They measured the flood, stored grain and dug canals to spread the water. These plans helped in a bad year. But when the flood was low many years in a row, people could still go hungry.",
+  idea:"People <b>adapted</b> to nature's changes."},
+ {id:"yellow",where:"Yellow River, ancient China",title:"“China's Sorrow” floods the villages",
+  text:"The Yellow River carries lots of fine yellow soil called <b>loess</b> (LESS). The soil settles on the river bottom, so the river creeps higher and floods villages and farms.",
+  scene:"The Yellow River overflowing onto farms and village houses.",
+  opts:[
+   {t:"Build dikes",k:"yes",n:"Dikes are long, tall walls of packed earth along a river. Chinese people built many of them."},
+   {t:"Dig channels to lead water away",k:"yes",n:"Old stories say Yu the Great tamed floods by digging channels to lead the water to the sea."},
+   {t:"Move to higher ground",k:"some",n:"Some villages did move up, away from the river. But the river valley had the best farmland."},
+   {t:"Store grain for after the flood",k:"some",n:"Stored grain helps people eat after a flood, but it does not stop the water."}],
+  result:"People built dikes higher and higher and dug channels. This held back many floods. But soil kept piling up in the river bed, so in some places the river now flows <b>higher than the land around it</b>. When a dike broke, the flood was terrible. Sometimes the river even changed its path.",
+  idea:"People <b>changed the land</b>, and the land kept changing them."},
+ {id:"indus",where:"Indus Valley · about 1900 BCE",title:"The rivers move away",
+  text:"Over many years, some rivers in the Indus Valley change their paths, and the weather may be getting drier. Farms near the big cities get less water.",
+  scene:"A brick city with grid streets beside a dried-up riverbed with cracked ground.",
+  opts:[
+   {t:"Move to new places",k:"yes",n:"Many people seem to have moved to smaller villages, some farther east."},
+   {t:"Store more grain",k:"some",n:"Stored food helps for a while, but not if dry years go on and on."},
+   {t:"Dig more wells",k:"some",n:"Cities like Mohenjo-daro already had many brick wells. Wells give drinking water, but big fields need much more."},
+   {t:"Build an aqueduct",k:"no",n:"An aqueduct needs a steady spring or river. Here the water itself was moving away."}],
+  result:"After about 1900 BCE, big cities like <b>Mohenjo-daro</b> and <b>Harappa</b> slowly emptied. Many people moved to smaller villages. <b>Historians are still debating why.</b> Rivers moving, a drier climate and less trade may all have played a part.",
+  idea:"Changes in nature may have helped make people <b>move</b>."},
+ {id:"rome",where:"Rome · about 312 BCE",title:"A growing city is thirsty",
+  text:"Rome is growing fast. The Tiber River, wells and springs in the city are not enough. There are clean springs in the hills, but they are far away.",
+  scene:"Hills with a spring on the left and the city of Rome on the right.",
+  opts:[
+   {t:"Build an aqueduct",k:"yes",n:"In 312 BCE Romans built the Aqua Appia, their first aqueduct. It ran mostly underground."},
+   {t:"Dig more wells",k:"some",n:"Romans did use wells and rainwater tanks, but a big city needed much more."},
+   {t:"Use more river water",k:"some",n:"Romans did use the Tiber, but a crowded city needed cleaner water."},
+   {t:"Move the city",k:"no",n:"Rome was the heart of their world. Romans changed the land instead."}],
+  result:"Romans brought the water to the city. Over time Rome built <b>11 major aqueducts</b>. Using gravity, tunnels through hills and arches across valleys, they carried water from far-away springs to fountains, baths and homes.",
+  idea:"People <b>changed the environment</b> to meet their needs.",try:true},
+ {id:"today",where:"Alberta, Canada · 2013",title:"Today: Alberta's big flood",
+  text:"In 2013, heavy rain in the mountains caused huge floods in southern Alberta. Rivers in Calgary and many towns rose over their banks, and many people had to leave their homes for a while. Afterwards, Calgary built <b>flood barriers</b> (strong walls) along its rivers.",
+  ask:"Is a flood barrier more like...",
+  scene:"A modern city beside a river, with a flood barrier wall holding back high water.",
+  opts:[
+   {t:"A Chinese dike",k:"yes",n:"Yes! Both are walls along a river that keep flood water away from homes."},
+   {t:"A Roman aqueduct",k:"no",n:"Not quite. An aqueduct carries water to people. A barrier keeps water away."}],
+  result:"Just like people long ago, Albertans <b>adapted</b>: they changed the land to protect themselves from a river. Ancient or modern, nature changes people, and people change nature.",
+  idea:"Then and now: people adapt, move, or change the land."}
+];
+var ci=0,state=CASES.map(function(){return {picked:{},revealed:false,last:-1};});
+var ad=$("#adArt");
+
+function adScene(c){
+  var s=skyRect();
+  if(c.id==="vesuvius"){
+    s+=sunAt(680,86,.9)+cloud(580,66,.8,1)+cloud(-100,80,1)+cloud(900,70,.9);
+    s+='<g class="after"><rect x="-2000" y="-2000" width="4800" height="4400" fill="var(--ash2)" opacity=".45"/></g>';
+    s+='<rect x="600" y="303" width="2200" height="2000" fill="var(--river)"/><path d="M730 318h50M800 330h60M880 314h40M760 346h70M920 340h50" stroke="var(--foam)" stroke-width="1.5" opacity=".6"/>';
+    var vol="M-60 302Q120 250 250 132L276 118L318 120L340 132Q440 250 560 300Z";
+    s+='<clipPath id="clipV"><path d="'+vol+'"/></clipPath>';
+    s+='<path d="'+vol+'" fill="var(--vol)"/>';
+    s+='<g clip-path="url(#clipV)"><rect x="-100" y="214" width="700" height="100" fill="var(--grass2)" opacity=".7"/><path d="M-100 214Q60 206 250 222T600 214" stroke="var(--grass)" stroke-width="3" fill="none" opacity=".6"/><rect x="-100" y="150" width="700" height="64" fill="var(--vol2)" opacity=".25"/></g>';
+    s+='<path d="M276 118L318 120L312 127L282 127Z" fill="var(--lava)"/>';
+    s+='<path d="M-2000 2000L-2000 300L660 300Q690 302 720 330L720 2000Z" fill="var(--sand2)"/><path d="M-2000 300L660 300" stroke="var(--grass)" stroke-width="3"/>';
+    s+=cypress(40,301,26)+pine(120,301,.9)+cypress(150,301,30)+pine(-60,301,1);
+    var pl='<g class="plume">';for(var i=0;i<10;i++){pl+='<circle cx="'+(297+(((i*37)%22)-11))+'" cy="'+(104-i*8)+'" r="'+(10+i*2.6)+'" fill="var(--smoke)" style="animation-delay:-'+(i*.5)+'s"/>';}
+    pl+='</g><g fill="var(--smoke)"><ellipse cx="300" cy="10" rx="110" ry="24"/><ellipse cx="250" cy="0" rx="60" ry="20" opacity=".9"/><ellipse cx="350" cy="4" rx="64" ry="18" opacity=".9"/></g><ellipse cx="300" cy="16" rx="90" ry="10" fill="var(--ash)" opacity=".5"/>';s+=pl;
+    s+='<g class="after" fill="var(--ash)"><ellipse cx="420" cy="20" rx="160" ry="26" opacity=".8"/><ellipse cx="520" cy="40" rx="120" ry="20" opacity=".6"/></g>';
+    var town='<rect x="452" y="296" width="156" height="5" fill="var(--stone2)"/>'+house(456,297,18,14,{})+house(478,297,22,18,{})+temple(506,297,26,20)+house(538,297,20,15,{})+house(562,297,16,12,{})+house(582,297,22,17,{});
+    s+='<g class="before">'+town+'<text class="lbl" x="530" y="258" text-anchor="middle">Pompeii</text></g>';
+    s+='<g class="after"><path d="M432 302Q470 270 530 268Q600 266 640 302Z" fill="var(--ash)"/><path d="M446 302Q520 282 628 302" stroke="var(--ash2)" stroke-width="2" fill="none"/><text class="lbl" x="534" y="254" text-anchor="middle">Pompeii buried</text></g>';
+    s+='<g class="before"><g class="walk">'+person(614,300,"var(--robe3)",1,1)+person(628,300,"var(--robe2)",.85)+'</g></g>';
+    s+='<g class="bob"><path d="M748 312h44l-6 8h-32z" fill="var(--trunk)"/><path d="M770 312v-22l14 18z" fill="var(--wall)"/>'+person(760,313,"var(--robe4)",.7)+person(778,313,"var(--robe3)",.7)+'</g>';
+    s+='<text class="lbl" x="300" y="182" text-anchor="middle">Vesuvius</text>';
+  }
+  else if(c.id==="nile"){
+    s+=sunAt(150,80,1.1)+cloud(520,70,.7,1);
+    // pyramids far
+    s+='<path d="M60 238L100 196L140 238Z" fill="var(--sand2)"/><path d="M120 238L150 206L180 238Z" fill="var(--sand2)" opacity=".85"/>';
+    s+='<path d="M-2000 2000L-2000 238L240 238Q300 246 330 262L360 300Q400 322 440 300L470 262Q500 246 560 240L2800 240L2800 2000Z" fill="var(--sand)"/>';
+    // fields near river
+    s+='<path d="M200 239Q280 242 320 256L326 262L200 262Z" fill="var(--field)" class="before"/><path d="M478 262L484 256Q520 242 600 241L600 262Z" fill="var(--field)" class="before"/>';
+    s+='<path d="M200 239Q280 242 320 256L326 262L200 262Z" fill="var(--dry)" class="after"/><path d="M478 262L484 256Q520 242 600 241L600 262Z" fill="var(--field)" class="after"/>';
+    s+='<path d="M150 241L250 240" stroke="var(--dry)" stroke-width="3"/><path d="M560 242L650 242" stroke="var(--dry)" stroke-width="3"/>';
+    // river low
+    s+='<path d="M352 296Q400 324 448 296Z" fill="var(--river)"/>';
+    s+='<path d="M296 262L504 262" stroke="var(--water2)" stroke-width="2" stroke-dasharray="6 5"/><text class="lbl" x="400" y="256" text-anchor="middle" style="font-size:12px">usual flood level</text>';
+    // nilometer steps
+    var st="";for(var k=0;k<7;k++){st+='<rect x="'+(330+k*5)+'" y="'+(258+k*6)+'" width="'+(40-k*5)+'" height="6" fill="var(--stone)" stroke="var(--stone3)" stroke-width=".6"/>';}
+    st+='<rect x="324" y="232" width="4" height="70" fill="var(--stone2)"/>';for(var m2=0;m2<7;m2++)st+='<path d="M320 '+(240+m2*9)+'h12" stroke="var(--stone3)" stroke-width="1.4"/>';
+    s+=st+'<text class="lbl" x="300" y="222" text-anchor="middle">nilometer</text>';
+    s+=palm(212,239,1)+palm(232,240,.85)+palm(540,242,1)+palm(570,241,.8);
+    s+=person(296,238,"var(--robe1)",1)+person(618,241,"var(--robe1)",.9,1);
+    s+='<text class="lbl" x="400" y="318" text-anchor="middle">Nile</text>';
+    // after: granaries + canals
+    s+='<g class="after"><path d="M640 241a12 16 0 0 1 24 0z" fill="var(--wall)" stroke="var(--wall2)"/><path d="M668 241a12 16 0 0 1 24 0z" fill="var(--wall)" stroke="var(--wall2)"/><path d="M696 241a12 16 0 0 1 24 0z" fill="var(--wall)" stroke="var(--wall2)"/><rect x="636" y="241" width="88" height="5" fill="var(--wall2)"/>'+
+       '<text class="lbl" x="680" y="210" text-anchor="middle">granaries</text>'+
+       '<path d="M484 262Q520 266 560 262L600 258" stroke="var(--water2)" stroke-width="3" fill="none"/><text class="lbl" x="560" y="282" text-anchor="middle" style="font-size:12px">canal</text></g>';
+  }
+  else if(c.id==="yellow"){
+    s+=sunAt(620,90,.9)+cloud(200,74,.9);
+    s+='<path d="M-2000 400L-2000 200L-200 196L0 178L80 190L160 166L260 186L380 170L500 192L620 172L760 188L900 176L2800 190L2800 400Z" fill="var(--loess2)" opacity=".7"/>';
+    s+='<g stroke="var(--loess)" stroke-width="2" opacity=".7"><path d="M20 190h50M150 176h40M380 180h50M600 182h60"/></g>';
+    s+='<rect x="-2000" y="262" width="4800" height="2000" fill="var(--loess)"/>';
+    s+='<rect x="-2000" y="262" width="4800" height="4" fill="var(--field)"/>';
+    // before: flood across the plain
+    var vill=house(120,262,22,14,{rh:5,roof:"var(--stone3)"})+house(150,262,18,12,{rh:5,roof:"var(--stone3)"})+house(560,262,22,14,{rh:5,roof:"var(--stone3)"})+house(590,262,24,15,{rh:5,roof:"var(--stone3)"})+house(630,262,18,12,{rh:5,roof:"var(--stone3)"});
+    s+='<g class="before">'+vill+'<path d="M-2000 252Q100 248 300 250Q400 246 500 250Q700 248 2800 252L2800 266L-2000 266Z" fill="var(--river)" opacity=".8"/><path d="M60 258h40M220 255h50M460 256h60M680 257h40" stroke="var(--foam)" stroke-width="1.5"/>'+
+       '<path d="M300 266Q400 280 500 266Z" fill="var(--river)"/>'+person(110,250,"var(--robe2)",1)+person(640,250,"var(--robe3)",1)+'</g>';
+    // after: dikes, raised river
+    s+='<g class="after">'+vill+'<path d="M250 262L292 224L312 224L330 262Z" fill="var(--loess2)" stroke="var(--brick2)" stroke-width="1"/><path d="M470 262L488 224L508 224L550 262Z" fill="var(--loess2)" stroke="var(--brick2)" stroke-width="1"/>'+
+       '<path d="M312 226L488 226L488 262Q400 270 312 262Z" fill="var(--river)"/><path d="M312 262Q400 258 488 262L488 270L312 270Z" fill="var(--loess2)"/><path d="M340 232h40M420 234h40" stroke="var(--foam)" stroke-width="1.5"/>'+
+       '<text class="lbl" x="296" y="214" text-anchor="middle">dike</text><text class="lbl" x="504" y="214" text-anchor="middle">dike</text>'+
+       '<path d="M312 266h176" stroke="var(--brick2)" stroke-width="1" stroke-dasharray="3 3"/>'+
+       person(230,262,"var(--robe2)",1,1)+person(212,262,"var(--robe4)",1,1)+person(574,262,"var(--robe3)",1,1)+'</g>';
+    s+='<text class="lbl" x="400" y="300" text-anchor="middle">Yellow River</text>';
+  }
+  else if(c.id==="indus"){
+    s+=sunAt(640,84,1.2);
+    s+='<rect x="-2000" y="262" width="4800" height="2000" fill="var(--dry)"/>';
+    s+='<g stroke="var(--sand2)" stroke-width="1.2" fill="none"><path d="M60 276l14 6l-6 10M120 290l10 -6l14 8M560 280l-10 8l12 6M640 296l14 -6M200 300l12 6l-4 10"/></g>';
+    // old riverbed
+    s+='<path d="M-2000 266Q100 262 200 270Q300 276 400 268Q500 262 520 270" stroke="var(--sand2)" stroke-width="10" fill="none" opacity=".6"/><path d="M-2000 266Q100 262 200 270Q300 276 400 268Q500 262 520 270" stroke="var(--river)" stroke-width="2" stroke-dasharray="5 6" fill="none"/>';
+    s+='<text class="lbl" x="120" y="300" text-anchor="middle">old river path</text>';
+    // citadel + grid city
+    s+='<path d="M80 262L96 236L186 236L200 262Z" fill="var(--brick2)"/><rect x="104" y="222" width="70" height="14" fill="var(--brick)" stroke="var(--brick2)"/>';
+    var city="";for(var hx=220;hx<500;hx+=26){var hh=12+((hx*7)%9);city+=house(hx,262,20,hh,{flat:true,wall:"var(--brick)",edge:"var(--brick2)",door:false});}
+    s+='<g class="before">'+city+'</g><g class="after" style="opacity:.55">'+city+'</g>';
+    s+='<path d="M215 262h290" stroke="var(--brick2)" stroke-width="2"/>';
+    s+='<text class="lbl" x="350" y="216" text-anchor="middle">Mohenjo-daro</text>';
+    s+='<g class="before">'+bush(540,262,.8)+'<path d="M560 262v-8M566 262v-6M572 262v-9M578 262v-5" stroke="var(--dry)" stroke-width="1.5"/></g>';
+    // after: people moving east to villages
+    s+='<g class="after"><g class="walk">'+person(520,262,"var(--robe1)",1,1)+person(536,262,"var(--robe3)",.85)+person(550,262,"var(--robe2)",1,1)+'</g>'+
+       '<path d="M660 262Q760 250 900 260" stroke="var(--river)" stroke-width="5" fill="none"/>'+
+       '<rect x="640" y="258" width="240" height="4" fill="var(--field)"/>'+house(690,258,16,10,{flat:true,wall:"var(--brick)",edge:"var(--brick2)"})+house(716,258,14,9,{flat:true,wall:"var(--brick)",edge:"var(--brick2)"})+bush(745,258,.9)+
+       '<text class="lbl" x="730" y="230" text-anchor="middle">small villages</text></g>';
+  }
+  else if(c.id==="rome"){
+    s+=sunAt(560,86,1)+cloud(300,70,.9)+cloud(-120,90,1,1);
+    s+='<path d="M-2000 400L-2000 140L-200 120L0 108L80 128L160 150L220 190L260 236L2800 240L2800 400Z" fill="var(--mid2)"/>';
+    s+='<path d="M-2000 400L-2000 170L-100 160L40 150Q120 170 200 230L260 262L2800 262L2800 400Z" fill="var(--grass2)"/>';
+    s+='<rect x="-2000" y="262" width="4800" height="2000" fill="var(--grass)"/>';
+    s+=pine(150,190,1)+cypress(110,166,30)+cypress(124,170,24)+pine(220,236,.9);
+    s+='<g><rect x="40" y="138" width="22" height="14" fill="var(--stone)" stroke="var(--stone3)"/><path d="M38 138l13 -9l13 9z" fill="var(--roof)"/><text class="lbl" x="52" y="122" text-anchor="middle">spring</text></g>';
+    // Rome
+    s+=house(520,262,22,18,{})+temple(548,262,34,26)+'<path d="M594 238a20 20 0 0 1 40 0z" fill="var(--stone2)"/><rect x="590" y="238" width="48" height="24" fill="var(--wall)" stroke="var(--wall2)"/>'+house(644,262,24,22,{})+house(674,262,20,14,{})+house(700,262,26,20,{})+cypress(732,262,30)+house(744,262,22,16,{});
+    s+='<text class="lbl" x="630" y="206" text-anchor="middle">Rome</text>';
+    s+='<path d="M600 262Q640 280 700 300T820 330" stroke="var(--river)" stroke-width="7" fill="none"/><text class="lbl" x="760" y="300">Tiber</text>';
+    s+='<g class="before">'+person(500,262,"var(--robe1)",1,1)+person(486,262,"var(--robe3)",1)+'<path d="M478 262a8 4 0 0 1 16 0z" fill="var(--stone3)"/><text class="lbl" x="486" y="236" text-anchor="middle" style="font-size:12px">well</text></g>';
+    // aqueduct
+    var aqd="",x0=62,y0=150,x1=510,y1=212,n=16;
+    for(var a=0;a<n;a++){var xa=x0+(x1-x0)*a/n,xb=x0+(x1-x0)*(a+1)/n,yy=y0+(y1-y0)*(a+.5)/n,gr=a<5?Math.min(262,150+ (a*30)):262;
+      if(xa<180)continue;
+      var w=xb-xa,r=w*.32;aqd+='<path d="M'+r1(xa)+' '+r1(yy)+'h'+r1(w)+'V262H'+r1(xa)+'Z M'+r1(xa+w/2-r)+' 262V'+r1(yy+8+r)+'a'+r1(r)+' '+r1(r)+' 0 0 1 '+r1(2*r)+' 0V262Z" fill="var(--stone)" fill-rule="evenodd" stroke="var(--stone2)" stroke-width=".8"/>';}
+    s+='<g class="after">'+aqd+'<path d="M62 150L180 '+r1(y0+(y1-y0)*(180-x0)/(x1-x0))+'" stroke="var(--cut2)" stroke-width="5" stroke-dasharray="4 3"/><path d="M62 149L510 211" stroke="var(--chan)" stroke-width="5"/><path class="stripes" d="M62 148L510 210" style="stroke:var(--water2);stroke-width:2.5"/>'+
+       '<rect x="506" y="208" width="8" height="54" fill="var(--stone)" stroke="var(--stone3)"/><text class="lbl" x="330" y="160" text-anchor="middle">aqueduct</text>'+
+       '<rect x="478" y="256" width="16" height="6" fill="var(--stone)"/><path class="stripes" d="M486 256q-6 -8 -8 4M486 256q6 -8 8 4" style="stroke:var(--water2);stroke-width:2"/></g>';
+  }
+  else { // today
+    s+='<g opacity=".9">'+cloud(200,60,1.3)+cloud(520,50,1.5,1)+cloud(-150,70,1.2)+cloud(860,60,1.2,1)+'</g>';
+    s+='<g class="rain">';for(var q=0;q<40;q++){var rx=-200+q*31%1300,ry=80+(q*53)%120;s+='<line x1="'+rx+'" y1="'+ry+'" x2="'+(rx-4)+'" y2="'+(ry+12)+'" style="animation-delay:-'+((q*.13)%.8).toFixed(2)+'s"/>';}s+='</g>';
+    s+='<path d="M-2000 400L-2000 170L-300 160L-140 110L-60 140L20 96L120 150L200 118L300 160L420 128L520 166L2800 170L2800 400Z" fill="var(--far2)"/><path d="M-140 110L-118 122L-98 118L-60 140M20 96L46 112L60 108M200 118L222 130" stroke="var(--paper)" stroke-width="3" fill="none" opacity=".8"/>';
+    s+='<rect x="-2000" y="250" width="4800" height="2000" fill="var(--grass)"/>';
+    // towers
+    var tw=[[480,70,26],[512,96,22],[540,60,30],[576,110,24],[606,84,26],[640,130,28],[674,74,22],[700,94,24],[730,60,26]];
+    tw.forEach(function(t){s+='<rect x="'+t[0]+'" y="'+(250-t[1])+'" width="'+t[2]+'" height="'+t[1]+'" fill="var(--tower)" stroke="var(--tower2)"/>';for(var wy=250-t[1]+6;wy<244;wy+=9)s+='<path d="M'+(t[0]+4)+' '+wy+'h'+(t[2]-8)+'" stroke="var(--tower2)" stroke-width="2" stroke-dasharray="3 2"/>';});
+    s+='<path d="M640 120v-30M640 92h4" stroke="var(--tower2)" stroke-width="2"/>';
+    s+=house(380,250,20,12,{})+house(410,250,18,11,{})+house(440,250,20,13,{})+bush(370,250,1)+bush(468,250,.9);
+    s+='<text class="lbl" x="600" y="104" text-anchor="middle">Calgary</text>';
+    // river and barrier
+    s+='<rect x="-2000" y="262" width="4800" height="2000" fill="var(--earth2)"/>';
+    s+='<path d="M-2000 262L2800 262" stroke="var(--grass)" stroke-width="4"/>';
+    s+='<path d="M-2000 258L330 258L330 300L-2000 300Z" fill="var(--river)"/><path d="M-200 268h40M0 274h50M150 266h40M240 280h40" stroke="var(--foam)" stroke-width="1.5"/>';
+    s+='<rect x="330" y="228" width="12" height="36" fill="var(--concrete)" stroke="var(--concrete2)"/><text class="lbl" x="336" y="216" text-anchor="middle">flood barrier</text>';
+    s+='<path d="M-2000 240Q-100 236 200 240T330 240L330 262L-2000 262Z" fill="var(--river)" opacity=".75"/>';
+    s+='<text class="lbl" x="120" y="300" text-anchor="middle">Bow River</text>';
+  }
+  return s;
+}
+
+function renderCards(){
+  var h="";CASES.forEach(function(c,i){h+='<button class="cardbtn'+(state[i].revealed?' done':'')+'" data-c="'+i+'" aria-current="'+(i===ci)+'" aria-label="'+(i<5?"Story "+(i+1)+": ":"")+c.title.replace(/[“”]/g,"")+'">'+(i<5?(i+1):"Today")+'</button>';});
+  h+='<span class="sp"></span>';
+  $("#cards").innerHTML=h;
+  $$(".cardbtn").forEach(function(b){b.addEventListener("click",function(){showCase(+b.dataset.c);});});
+}
+function showCase(i,focusFirst){
+  ci=Math.max(0,Math.min(CASES.length-1,i));var c=CASES[ci],st=state[ci];
+  renderCards();
+  $("#adWhere").textContent=c.where;$("#adTitle").innerHTML=c.title;$("#adText").innerHTML=c.text;
+  ad.innerHTML=adScene(c);ad.setAttribute("aria-label",c.scene);
+  ad.classList.toggle("revealed-scene",st.revealed);
+  $("#adAsk").textContent=c.ask||"What would you do? Pick one or more.";
+  var oh="";c.opts.forEach(function(o,j){oh+='<button class="opt '+o.k+'" data-o="'+j+'" aria-pressed="'+(!!st.picked[j])+'"><span><span class="sym" aria-hidden="true">'+(o.k==="yes"?"\u2713 ":o.k==="some"?"~ ":"\u2717 ")+'</span>'+o.t+'</span><span class="k">'+(o.k==="yes"?"✓ Real people did this":o.k==="some"?"~ Helps a little":"✗ Wouldn't work here")+'</span></button>';});
+  if(c.id==="today"){oh=oh.replace("✓ Real people did this","✓ Best match").replace("✗ Wouldn't work here","✗ Not quite");}
+  $("#adOpts").innerHTML=oh;
+  $$(".opt").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.o);});});
+  $("#adNext").textContent=ci<CASES.length-1?"Next →":"Start again";
+  applyReveal();
+  if(focusFirst){var f=$(".cardbtn[aria-current=true]");if(f)f.focus();}
+}
+function pick(j){
+  var st=state[ci],c=CASES[ci];
+  st.picked[j]=!st.picked[j];st.last=j;
+  var b=$('.opt[data-o="'+j+'"]');b.setAttribute("aria-pressed",!!st.picked[j]);
+  var note=$("#adNote");
+  note.classList.remove("sum");
+  if(st.revealed){note.hidden=false;note.innerHTML="<b>"+c.opts[j].t+":</b> "+c.opts[j].n;}
+  else{var n=Object.keys(st.picked).filter(function(k){return st.picked[k]}).length;note.hidden=false;note.classList.add("sum");note.textContent=n?"You picked "+n+". Pick more if you like, then see what really happened.":"Pick one or more choices.";}
+}
+function applyReveal(){
+  var st=state[ci],c=CASES[ci],note=$("#adNote");
+  $("#adPanel").classList.toggle("revealed",st.revealed);
+  ad.classList.toggle("revealed-scene",st.revealed);
+  $("#adResult").hidden=!st.revealed;$("#adText").hidden=st.revealed;
+  $("#adReveal").hidden=st.revealed;
+  $("#adTry").hidden=!(st.revealed&&c.try);
+  if(st.revealed){
+    $("#adResult").innerHTML=c.result+' <span class="hide-short"><br><b>Big idea:</b> '+c.idea+'</span>';
+    var picked=Object.keys(st.picked).filter(function(k){return st.picked[k]}).map(Number);
+    var good=picked.filter(function(j){return c.opts[j].k==="yes"}).length;
+    note.hidden=false;note.classList.add("sum");
+    if(!picked.length)note.innerHTML="Tap any choice to see why it would or wouldn't help.";
+    else note.innerHTML="You picked "+picked.length+(good?", and "+good+" "+(good===1?"matches":"match")+" what real people did.":". None match what real people did, but that's how we learn!")+" Tap a choice to see why.";
+    $("#adAsk").textContent="Tap a choice to learn more:";
+  } else {note.hidden=true;$("#adAsk").textContent=c.ask||"What would you do? Pick one or more.";}
+}
+$("#adReveal").addEventListener("click",function(){state[ci].revealed=true;applyReveal();renderCards();var r=$("#adResult");r.setAttribute("tabindex","-1");r.focus({preventScroll:true});});
+$("#adNext").addEventListener("click",function(){if(ci<CASES.length-1)showCase(ci+1,true);else{state=CASES.map(function(){return {picked:{},revealed:false,last:-1};});showCase(0,true);}});
+$("#adTry").addEventListener("click",function(){show("aqueduct",true);});
+$("#adResult").setAttribute("aria-live","polite");
+
+/* ---------- tabs ---------- */
+var steps=["aqueduct","adapt"],tabs=$$(".tab");
+function show(step,focus){
+  if(steps.indexOf(step)<0)step="aqueduct";
+  tabs.forEach(function(t){var on=t.dataset.step===step;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+  steps.forEach(function(s){$("#step-"+s).classList.toggle("active",s===step);});
+  try{var u=new URL(location.href);u.searchParams.set("mode",step);history.replaceState(null,"",u);}catch(e){}
+  fitAll();
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click",function(){show(t.dataset.step)});
+  t.addEventListener("keydown",function(e){var k=e.key,j=null;
+    if(k==="ArrowRight"||k==="ArrowLeft")j=1-i;else if(k==="Home")j=0;else if(k==="End")j=1;
+    if(j!==null){e.preventDefault();show(steps[j],true);}});
+});
+
+var q=null;try{q=new URLSearchParams(location.search).get("mode");}catch(e){}
+showCase(0);
+show(q||"aqueduct");
+})();
+</script>
+</body>
+</html>

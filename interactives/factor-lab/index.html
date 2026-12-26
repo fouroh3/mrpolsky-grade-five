@@ -1,0 +1,92 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Shop and Change</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+.arrays{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}.arr{background:var(--soft);border-radius:14px;padding:10px 12px;text-align:center}
+.arr b{display:block;font:800 15px Manrope,sans-serif;margin-top:6px}.arr svg{display:block;margin:auto;max-width:130px;height:auto}
+.dot{fill:var(--blue)}.dot.t{fill:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{min-width:46px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 18px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--blue);color:var(--blue)}
+.chip.hit{background:#dcfce7;border-color:#16a34a;color:#166534}.chip.miss{background:#ffe4e6;border-color:#be123c;color:#9f1239}
+html.dark .chip.hit{background:#14532d;color:#bbf7d0}html.dark .chip.miss{background:#4c0519;color:#fecdd3}
+.big{font:800 clamp(40px,9vw,64px)/1 Manrope,sans-serif;text-align:center;margin:6px 0}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.test{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper)}.test.y{border-color:#16a34a;background:rgba(22,163,74,.09)}
+.test h3{margin:0 0 4px;font:800 16px Manrope,sans-serif}.test p{margin:0;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;background:var(--soft)}.tag.p{background:#dcfce7;color:#166534}html.dark .tag.p{background:#14532d;color:#bbf7d0}
+.fb2{min-height:44px;margin:8px 0}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Factor lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Divisible?</button><button class="btn" id="m3" aria-pressed="false">Find factors</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,N=12,Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function factors(n){var f=[];for(var i=1;i<=n;i++)if(n%i===0)f.push(i);return f}
+function dsum(n){return String(n).split('').reduce(function(a,c){return a+ +c},0)}
+function arr(r,c){var s=Math.min(14,Math.floor(120/Math.max(r,c))),w=c*s,h=r*s,g='';for(var i=0;i<r;i++)for(var j=0;j<c;j++)g+='<circle class="dot'+((i+j)%2?' t':'')+'" cx="'+(j*s+s/2)+'" cy="'+(i*s+s/2)+'" r="'+(s*.36)+'"/>';return '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+r+' rows of '+c+'">'+g+'</svg>'}
+function explore(){var f=factors(N),pairs=[];for(var i=0;i<f.length;i++){if(f[i]*f[i]>N)break;pairs.push([f[i],N/f[i]])}
+ var kind=N===1?'1 is neither prime nor composite':(f.length===2?'<span class="tag p">prime</span> only two factors: 1 and itself':'<span class="tag">composite</span> '+f.length+' factors');
+ var tests=[[2,'last digit is 0, 2, 4, 6 or 8',N%2===0,'Last digit: '+(N%10)],[3,'digits add up to a multiple of 3',N%3===0,'Digit sum: '+dsum(N)],[5,'last digit is 0 or 5',N%5===0,'Last digit: '+(N%10)]];
+ $('pane').innerHTML='<p style="margin:0">Slide to pick a number. See which tests it passes and every way to make a rectangle of dots.</p><div class="big" id="bn">'+N+'</div><input type="range" id="sl" min="1" max="100" value="'+N+'" aria-label="Number">'+
+ '<div class="tests">'+tests.map(function(t){return '<div class="test'+(t[2]?' y':'')+'"><h3>'+(t[2]?'✓':'✗')+' Divisible by '+t[0]+'</h3><p>'+t[3]+'</p><p>Rule: '+t[1]+'</p></div>'}).join('')+'</div>'+
+ '<p><b>Factors of '+N+':</b> '+f.join(', ')+'</p><p>'+kind+'</p><div class="arrays">'+pairs.map(function(p){return '<div class="arr">'+arr(p[0],p[1])+'<b>'+p[0]+' × '+p[1]+' = '+N+'</b></div>'}).join('')+'</div>';
+ $('sl').oninput=function(){N=+this.value;explore();$('sl').focus()}}
+function divq(){var n=rnd(12,999);Q={n:n,sel:{}};var ok=false;draw()}
+function draw(){var n=Q.n;$('pane').innerHTML='<p style="margin:0">Which of these divide the number with nothing left over? Tap all that do, then check.</p><div class="big">'+n+'</div><div class="chips" role="group" aria-label="Choices">'+[2,3,5].map(function(d){return '<button class="chip" data-d="'+d+'" aria-pressed="'+!!Q.sel[d]+'">÷ '+d+'</button>'}).join('')+'</div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next number</button></div><p class="fb2" id="f" role="status"></p>';
+ $('pane').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){Q.sel[b.dataset.d]=!Q.sel[b.dataset.d];b.setAttribute('aria-pressed',!!Q.sel[b.dataset.d])}});
+ $('nx').onclick=divq;
+ $('ck').onclick=function(){var wrong=[],right=true;[2,3,5].forEach(function(d){var want=n%d===0,got=!!Q.sel[d];if(want!==got){right=false;wrong.push(d)}});
+  $('pane').querySelectorAll('.chip').forEach(function(b){var d=+b.dataset.d,want=n%d===0;b.classList.remove('hit','miss');b.classList.add((!!Q.sel[d])===want?'hit':'miss')});
+  var hints={2:'Look at the last digit: '+(n%10)+'.',3:'Add the digits: '+String(n).split('').join(' + ')+' = '+dsum(n)+'.',5:'Look at the last digit: '+(n%10)+'.'};
+  $('f').innerHTML=right?'<b>Yes!</b> '+(factors(n).filter(function(x){return x===2||x===3||x===5}).length?'It is divisible by '+[2,3,5].filter(function(d){return n%d===0}).join(', ')+'.':'None of 2, 3 or 5 divide '+n+'.'):'Not quite. Check '+wrong.map(function(d){return '÷ '+d+': '+hints[d]}).join(' ')}}
+function fq(){var cands=[12,16,18,20,24,28,30,36,40,45,48];var n=cands[rnd(0,cands.length-1)];Q={n:n,sel:{}};fdraw()}
+function fdraw(){var n=Q.n,b='';for(var i=1;i<=n;i++)b+='<button class="chip" data-d="'+i+'" aria-pressed="'+!!Q.sel[i]+'" style="min-width:42px;min-height:42px;font-size:16px">'+i+'</button>';
+ $('pane').innerHTML='<p style="margin:0">Find <b>every</b> factor of this number. Tap the numbers that divide it exactly.</p><div class="big">'+n+'</div><div class="chips">'+b+'</div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New number</button></div><p class="fb2" id="f" role="status"></p><div class="arrays" id="ar"></div>';
+ $('pane').querySelectorAll('.chip').forEach(function(c){c.onclick=function(){Q.sel[c.dataset.d]=!Q.sel[c.dataset.d];c.setAttribute('aria-pressed',!!Q.sel[c.dataset.d])}});
+ $('nx').onclick=fq;
+ $('ck').onclick=function(){var f=factors(n),miss=[],extra=[];for(var i=1;i<=n;i++){var is=n%i===0,got=!!Q.sel[i];if(is&&!got)miss.push(i);if(!is&&got)extra.push(i)}
+  $('pane').querySelectorAll('.chip').forEach(function(c){var d=+c.dataset.d,is=n%d===0,got=!!Q.sel[d];c.classList.remove('hit','miss');if(got)c.classList.add(is?'hit':'miss')});
+  if(!miss.length&&!extra.length){$('f').innerHTML='<b>Yes!</b> '+n+' has '+f.length+' factors: '+f.join(', ')+'. They come in pairs.';var p=[];for(var i=0;i<f.length&&f[i]*f[i]<=n;i++)p.push([f[i],n/f[i]]);$('ar').innerHTML=p.map(function(x){return '<div class="arr">'+arr(x[0],x[1])+'<b>'+x[0]+' × '+x[1]+'</b></div>'}).join('')}
+  else $('f').innerHTML='Not quite. '+(extra.length?extra.join(', ')+' '+(extra.length>1?'do not':'does not')+' divide '+n+' evenly. ':'')+(miss.length?'You are missing '+miss.length+' factor'+(miss.length>1?'s':'')+'. Try pairs: what times what makes '+n+'?':'')}}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)explore();else if(m===2)divq();else fq()}
+$('m1').onclick=function(){set(1)};$('m2').onclick=function(){set(2)};$('m3').onclick=function(){set(3)};
+explore();
+})();
+</script></body></html>

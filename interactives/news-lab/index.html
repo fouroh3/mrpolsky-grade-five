@@ -1,0 +1,196 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>News lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.top{flex:0 0 auto}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:12px}
+.stage{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;padding-right:2px}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto}.stage>*{flex-shrink:0}
+.modes{display:flex;gap:6px}.modes .btn{flex:1;text-align:center;min-height:42px}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:8px;border-radius:99px;background:var(--line)}.dots i.ok{background:var(--teal)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--blue)}
+.post{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 12%,transparent);animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}.who b{display:block;line-height:1.1}.who small{color:var(--muted)}
+.say{font:800 clamp(20px,3.2vw,28px)/1.3 Manrope,sans-serif;margin:0}
+.say mark{background:none;color:inherit;border-radius:6px;padding:0 3px}
+.say mark.o{background:color-mix(in srgb,#f59e0b 38%,transparent);border-bottom:3px solid #b45309}
+.say mark.f{background:color-mix(in srgb,#14b8a6 30%,transparent);border-bottom:3px solid #0f766e}
+.say.shown mark.o:after{content:" opinion";font:700 11px "DM Sans";color:#b45309;vertical-align:super;letter-spacing:.04em}
+html.dark .say.shown mark.o:after{color:#fbbf24}
+.say.shown mark.f:after{content:" fact";font:700 11px "DM Sans";color:#0f766e;vertical-align:super;letter-spacing:.04em}
+html.dark .say.shown mark.f:after{color:#5eead4}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three .btn{min-height:64px;text-align:center;font-size:17px;display:grid;gap:0;align-content:center;line-height:1.1}.three .btn small{font-weight:500;color:var(--muted);font-size:12px}
+.three .btn.f{border-color:#0f766e}.three .btn.o{border-color:#b45309}.three .btn.b{border-color:#7c3aed}
+.three .btn kbd{font:700 11px "DM Sans";opacity:.6}
+.how{margin-top:6px;font-size:14px}.how b{color:var(--blue)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--soft);border-radius:14px;padding:10px 12px}.stat b{display:block;font:800 26px/1 Manrope,sans-serif}.stat span{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:3px 10px;border-radius:99px;background:color-mix(in srgb,#f59e0b 25%,var(--paper));border:1.5px solid #b45309;font-weight:700;font-size:13px}
+.tip{font-size:13.5px;color:var(--muted)}
+.end h2{font-size:24px}.rank{font:800 clamp(24px,5vw,34px)/1.1 Manrope,sans-serif;color:var(--gold)}
+.phone{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.bar{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--soft);font-size:12.5px;color:var(--muted)}.bar i{flex:1;background:var(--paper);border-radius:99px;padding:3px 10px;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{padding:12px 14px}.art .pic{height:78px;border-radius:10px;margin-bottom:8px;display:grid;place-items:center;font-size:30px}
+.art h2{font:800 clamp(18px,2.6vw,23px)/1.2 Manrope,sans-serif;margin:0 0 4px}.art p{margin:4px 0 0;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.tools .btn{min-height:46px;text-align:left}
+.tools .btn.seen{border-color:var(--blue);background:var(--soft)}
+.found{display:grid;gap:6px}.flag{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;animation:pop .3s ease}
+.flag i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.flag.g i{background:var(--teal)}.flag.a i{background:#b45309}.flag.r i{background:var(--red)}
+html.dark .flag.g i,html.dark .flag.a i,html.dark .flag.r i{color:#0d192b}
+.flag small{display:block;color:var(--muted);font-weight:700}
+.verd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.verd .btn{text-align:center;min-height:56px;line-height:1.15}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto;display:block}.stage,.side{overflow:visible}.side{margin-top:10px;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 200px}.hint{display:none}.three .btn{font-size:15px;min-height:58px}.tools{grid-template-columns:1fr 1fr}}
+
+/*THEME*/
+
+body{background:repeating-linear-gradient(90deg,transparent 0 139px,rgba(60,45,20,.07) 139px 140px),#e8e0cb;color:#2a2216}
+html.dark body{background:repeating-linear-gradient(90deg,transparent 0 139px,rgba(255,255,255,.05) 139px 140px),#1d1a13}
+.app{padding:10px;gap:10px}
+.bn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;border-top:5px double #2a2216;border-bottom:2px solid #2a2216;padding:6px 4px;text-align:center}
+html.dark .bn{border-color:#d9cba5}
+.bn h1{font:700 clamp(22px,4vw,34px)/1 Georgia,"Times New Roman",serif;letter-spacing:.07em;text-transform:uppercase;color:#2a2216}
+html.dark .bn h1{color:#efe6cc}
+.bn .ear{font:700 11px/1.3 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#6b5f45;text-align:left}.bn .ear.r{text-align:right}
+html.dark .bn .ear{color:#b8aa86}
+.bn .hint{grid-column:1/-1;color:#6b5f45;font:italic 13.5px Georgia,serif;border-top:1px solid rgba(60,45,20,.35);padding-top:4px}
+html.dark .bn .hint{color:#b8aa86;border-color:rgba(255,255,255,.18)}
+.modes .btn{border-radius:4px;border:2px solid #2a2216;background:transparent;color:#2a2216;font:700 14px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+html.dark .modes .btn{border-color:#d9cba5;color:#efe6cc}
+.modes .btn[aria-pressed=true]{background:#2a2216;color:#f6efdb}
+html.dark .modes .btn[aria-pressed=true]{background:#efe6cc;color:#1d1a13}
+.dots i{border-radius:2px;background:rgba(60,45,20,.25)}html.dark .dots i{background:rgba(255,255,255,.18)}
+.dots i.cur{background:#b91c1c}
+.post,.stat,.panel,.phone,.flag,.fb{--ink:#2a2216;--muted:#6b5f45;--paper:#fffdf4;--line:#d9cba5;--soft:#f3ead0;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#2a2216}
+
+.post{position:relative;border:1px solid #cdbf9a;border-left:9px solid #b91c1c;border-radius:3px;box-shadow:5px 5px 0 rgba(0,0,0,.16);padding:22px 20px 16px}
+.post::before{content:"Incoming post · copy desk";position:absolute;top:6px;left:14px;font:800 10.5px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:#b91c1c}
+.say{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#2a2216}
+.say mark.o{background:none;border-bottom:0;text-decoration:underline wavy #dc2626 3px;text-underline-offset:5px;color:inherit}
+.say mark.f{background:linear-gradient(transparent 52%,rgba(74,222,128,.6) 52%);border-bottom:0}
+.three .btn{border-width:3px;border-style:double;border-radius:6px;font:800 17px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.2deg);background:#fffdf4}
+.three .btn:nth-child(2){transform:rotate(.9deg)}
+.three .btn.f{border-color:#166534;color:#166534;background:#f0fdf4}
+.three .btn.o{border-color:#9a3412;color:#9a3412;background:#fff7ed}
+.three .btn.b{border-color:#6b21a8;color:#6b21a8;background:#faf5ff}
+.three .btn small{color:inherit;opacity:.8;font:600 11.5px "DM Sans";letter-spacing:0;text-transform:none}
+.three{--paper:#fffdf4;--teal:#16a34a}
+.three .btn:disabled{opacity:.9}.three .btn:disabled:not([style]){opacity:.5}
+.three .btn:hover:not(:disabled){transform:rotate(0) scale(1.03)}
+.stat{border:1px solid #cdbf9a;border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.13)}.stat b{font-family:Georgia,serif}
+.panel{border:1px solid #cdbf9a;border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.13)}
+.panel h2,.panel b:first-child{font-family:Georgia,serif}
+.chips span{background:#fde68a;border-color:#b45309;border-radius:3px;color:#5a3a05;font-family:Georgia,serif}
+.phone{border:7px solid #20242c;border-radius:30px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.phone .bar{background:#eef1f6;color:#586175}.phone .bar i{background:#fff}
+.verd .btn{border-width:2px;font-family:Georgia,serif;letter-spacing:.04em}
+.flag{border-radius:3px}
+.end h2,.rank{font-family:Georgia,serif}
+.btn.pri{background:#2a2216;border-color:#2a2216;color:#f6efdb;font-family:Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+html.dark .btn.pri{background:#efe6cc;border-color:#efe6cc;color:#1d1a13}
+.panel .btn.pri,.post .btn.pri,.stat .btn.pri{background:#2a2216;color:#f6efdb;border-color:#2a2216}
+@media(max-width:760px){.bn{grid-template-columns:1fr}.bn .ear{display:none}.bn .hint{display:none}}
+
+/*ENDTHEME*/
+</style></head><body><div class="app">
+<div class="top bn"><span class="ear">Vol. 5 · No. 17<br>The fact desk</span><h1 id="ttl">The Daily Check</h1><span class="ear r">Check it first<br>Share it second</span><p class="hint" id="hint"></p></div>
+<div class="modes" role="tablist" aria-label="Choose a game"><button class="btn" role="tab" id="m-fact" aria-pressed="true">Fact or opinion?</button><button class="btn" role="tab" id="m-src" aria-pressed="false">Check the source</button></div>
+<div class="wrap" id="wrap"></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var AV=['#1464ed','#0f766e','#be123c','#7c3aed','#b45309','#0369a1'];
+/* statements: segments [text, type] type: o opinion clue, f fact clue, null plain */
+var S=[
+{p:[['Alberta is a province of Canada.','f']],a:'f',who:['Maya','@maya_maps'],c:'Look at a map or atlas.',e:'You can check it on any map. That makes it a fact.'},
+{p:[['Hockey is the ',0],['best','o'],[' sport.',0]],a:'o',who:['Liam','@liam_on_ice'],c:'You cannot check it: people like different sports.',e:'“Best” is what someone thinks. Others may like soccer or swimming more.'},
+{p:[['The Rocky Mountains are in western Canada.','f']],a:'f',who:['Priya','@priya_hikes'],c:'Find the Rockies on a map.',e:'A map shows where they are. You can check.'},
+{p:[['Winter in Alberta is ',0],['too cold','o'],['.',0]],a:'o',who:['Sam','@sam_snowpants'],c:'“Too cold” depends on the person. A measured temperature is checkable.',e:'“Too cold” is a feeling. “It was -30°C” would be a fact.'},
+{p:[['Calgary is ',0],['the best city','o'],[', and it has ',0],['more than a million people','f'],['.',0]],a:'b',who:['Noah','@noah_nows'],c:'Check the population in Statistics Canada. You cannot check “best”.',e:'Both! The population can be checked. “The best” is an opinion.'},
+{p:[['Canada has ten provinces and three territories.','f']],a:'f',who:['Ava','@ava_atlas'],c:'Count them on a map.',e:'You can count them. That is a fact.'},
+{p:[['Everyone ',0],['should','o'],[' ride a bike to school.',0]],a:'o',who:['Ben','@ben_bikes'],c:'“Should” tells what someone wants.',e:'“Should” signals an opinion. Others may disagree.'},
+{p:[['Edmonton is the capital of Alberta','f'],[', and it is ',0],['the most beautiful capital','o'],['.',0]],a:'b',who:['Zoe','@zoe_zooms'],c:'Look up capitals. “Most beautiful” is a feeling.',e:'Both. The capital can be checked. “Most beautiful” is an opinion.'},
+{p:[['The new library is ',0],['boring','o'],['.',0]],a:'o',who:['Eli','@eli_reads'],c:'You cannot measure “boring”.',e:'“Boring” is a feeling. Someone else might find it exciting.'},
+{p:[['The weather office measured -5°C in Calgary last night.','f']],a:'f',who:['Mia','@mia_weather'],c:'Look on the weather office website.',e:'It is a measured number from a named source, so you can check it.'},
+{p:[['Cats make ',0],['better','o'],[' pets than dogs.',0]],a:'o',who:['Jack','@jack_and_jax'],c:'People choose differently, so you cannot check it.',e:'“Better” is an opinion. People choose differently.'},
+{p:[['The Terry Fox Run began in 1981','f'],[', and it is ',0],['the most inspiring event in Canada','o'],['.',0]],a:'b',who:['Nora','@nora_runs'],c:'Check the year in a history source. “Most inspiring” is a feeling.',e:'Both. The year can be checked. “Most inspiring” is an opinion.'},
+{p:[['There are twelve months in a year.','f']],a:'f',who:['Omar','@omar_counts'],c:'Count them on a calendar.',e:'You can count them. A fact.'},
+{p:[['Pineapple pizza is ',0],['disgusting','o'],['.',0]],a:'o',who:['Lily','@lily_eats'],c:'Taste is personal, so no one can check it.',e:'“Disgusting” is a strong opinion. Many people love it.'}];
+var T=[
+{site:'newsbuzz999.example',h:'Wolf spotted near school!',by:'NewsBuzz999',date:'No date shown',ic:'🐺',hue:210,body:'“A huge wolf was seen by the playground. Share before it is too late!!!”',
+ clues:[['Who wrote it?','No real name, no contact','r'],['Evidence?','No quotes, no sources','r'],['Others?','No news site reports it','r'],['When and why?','No date. Written to get shares','r']],v:2,e:'No author, no date, no evidence, and nobody else reports it. Do not trust it. Look for the story on a trusted news site.'},
+{site:'cbc.ca/kidsnews',h:'City council approves a new bike path',by:'A named reporter',date:'Today',ic:'🚲',hue:150,body:'“Council voted 7 to 2 on Tuesday. The mayor said the path will open next summer.”',
+ clues:[['Who wrote it?','A named reporter at a news company','g'],['Evidence?','Quotes from the mayor and the vote count','g'],['Others?','Local news sites report the same vote','g'],['When and why?','Published today, to inform readers','g']],v:0,e:'Named reporter, quotes, other sources agree and it is current. This is a trustworthy kind of source.'},
+{site:'supergreenjuice.example',h:'Amazing! This juice cures everything!',by:'The juice company',date:'Last week',ic:'🧃',hue:30,body:'“Thousands of happy customers say it works. Buy two and get one free!”',
+ clues:[['Who wrote it?','The company that sells the juice','a'],['Evidence?','“Customers say so”. No study','r'],['Others?','Doctors’ groups do not say this','r'],['When and why?','To sell you something','r']],v:2,e:'The writer wants you to buy it and gives no real evidence. A claim that it “cures everything” is a red flag.'},
+{site:'oakridge-school.example/science',h:'New study finds kids need more sleep',by:'Ms. Chen, science teacher',date:'This year',ic:'😴',hue:260,body:'“A hospital study found that kids aged 9 to 12 do better at school with 9 to 11 hours of sleep.”',
+ clues:[['Who wrote it?','A named science teacher','g'],['Evidence?','Links to a hospital study','g'],['Others?','Not checked yet. Look for the study itself','a'],['When and why?','This year, to teach','g']],v:1,e:'Good signs, but you have not checked the study yourself. “Check more” is the smart choice.'},
+{site:'chat-forward.example',h:'Shark swims on a flooded highway!',by:'Forwarded by a friend',date:'Unclear',ic:'🦈',hue:195,body:'“OMG look at this photo from today!! Send to 10 friends.”',
+ clues:[['Who wrote it?','A friend forwarded it. No original author','r'],['Evidence?','A photo with no credit or place','r'],['Others?','No news site reports it','r'],['When and why?','Pushes you to share fast','a']],v:2,e:'Photos can be edited or old. With no source and a push to share, do not trust it, and do not share it.'}];
+var mode=/mode=source/.test(location.search)?'src':'fact';
+var R={deck:[],i:0,sc:0,streak:0,best:0,res:[],clues:{}};
+function setMode(m){mode=m;$('m-fact').setAttribute('aria-pressed',m==='fact');$('m-src').setAttribute('aria-pressed',m==='src');m==='fact'?startFact():startSrc()}
+$('m-fact').onclick=function(){setMode('fact')};$('m-src').onclick=function(){setMode('src')};
+function dots(n,cur){var h='<div class="dots" aria-hidden="true">';for(var k=0;k<n;k++)h+='<i class="'+(R.res[k]===1?'ok':R.res[k]===0?'no':k===cur?'cur':'')+'"></i>';return h+'</div>'}
+function startFact(){R={deck:shuffle(S).slice(0,10),i:0,sc:0,streak:0,best:0,res:[],seen:{}};$('hint').textContent='Fact, opinion, or both? Tap or press F, O or B.';drawFact()}
+function seg(q,rev){return q.p.map(function(s){return s[1]&&rev?'<mark class="'+s[1]+'">'+esc(s[0])+'</mark>':esc(s[0])}).join('')}
+function side(){return '<div class="side"><div class="score"><div class="stat"><b>'+R.sc+'</b><span>correct</span></div><div class="stat"><b>🔥 '+R.streak+'</b><span>streak</span></div></div><div class="panel"><b>Opinion clue words found</b><p class="tip" style="margin:4px 0 6px">Words that give an opinion away.</p><div class="chips">'+(Object.keys(R.seen).length?Object.keys(R.seen).map(function(w){return '<span>'+esc(w)+'</span>'}).join(''):'<span style="opacity:.5">none yet</span>')+'</div></div><div class="panel tip">A <b>fact</b> can be checked. An <b>opinion</b> is what someone thinks. A sentence can have <b>both</b>.</div></div>'}
+function drawFact(){
+ if(R.i>=R.deck.length){var r=R.sc>=9?'Master Detective':R.sc>=7?'Truth Hunter':R.sc>=5?'Fact Finder':'Rookie Reporter';
+  $('wrap').innerHTML='<div class="stage end"><div class="panel"><div class="rank">'+r+'</div><h2>'+R.sc+' of '+R.deck.length+' correct. Best streak: '+R.best+'</h2><p>Opinion clue words you spotted:</p><div class="chips">'+(Object.keys(R.seen).map(function(w){return '<span>'+esc(w)+'</span>'}).join('')||'<span>none this time</span>')+'</div><p class="tip" style="margin-top:10px">Tip: words like <b>best, worst, too, should, boring</b> usually point to an opinion. Numbers, dates and names point to facts.</p><div class="row" style="margin-top:10px"><button class="btn pri" id="re">Play again</button><button class="btn" id="go">Try the source detective →</button></div></div></div>'+side();
+  $('re').onclick=startFact;$('go').onclick=function(){setMode('src')};return}
+ var q=R.deck[R.i],a=q.who;
+ $('wrap').innerHTML='<div class="stage">'+dots(R.deck.length,R.i)+'<div class="post"><div class="who"><span class="av" style="background:'+AV[R.i%AV.length]+'">'+a[0][0]+'</span><div><b>'+a[0]+'</b><small>'+a[1]+'</small></div></div><p class="say" id="say">'+seg(q,false)+'</p></div>'
+ +'<div class="three" id="three"><button class="btn f" data-a="f">Fact<small>can be checked <kbd>F</kbd></small></button><button class="btn o" data-a="o">Opinion<small>what someone thinks <kbd>O</kbd></small></button><button class="btn b" data-a="b">Both<small>a mix <kbd>B</kbd></small></button></div><div id="fb" role="status" aria-live="polite"></div></div>'+side();
+ function pick(k){if(R.locked)return;R.locked=1;var ok=k===q.a;R.res[R.i]=ok?1:0;if(ok){R.sc++;R.streak++;R.best=Math.max(R.best,R.streak)}else R.streak=0;
+  q.p.forEach(function(s){if(s[1]==='o')R.seen[s[0].toLowerCase()]=1});
+  $('say').innerHTML=seg(q,true);$('say').classList.add('shown');
+  document.querySelectorAll('#three .btn').forEach(function(b){b.disabled=true;if(b.dataset.a===q.a)b.style.background='color-mix(in srgb,var(--teal) 18%,var(--paper))'});
+  $('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><b>'+(ok?['Yes!','Nice!','Right!'][R.i%3]:'Not quite.')+'</b> '+esc(q.e)+'<div class="how"><b>How to check:</b> '+esc(q.c)+'</div></div><button class="btn pri" id="nx" style="margin-top:8px">'+(R.i+1>=R.deck.length?'See my result':'Next')+' →</button>';
+  var s=document.querySelector('.side');if(s){var tmp=document.createElement('div');tmp.innerHTML=side();s.innerHTML=tmp.firstChild.innerHTML}
+  $('nx').onclick=function(){R.i++;R.locked=0;drawFact()};$('nx').focus()}
+ document.querySelectorAll('#three .btn').forEach(function(b){b.onclick=function(){pick(b.dataset.a)}});
+ R.locked=0;window.onkeydown=function(e){if(mode!=='fact'||R.locked)return;var k=e.key.toLowerCase();if(k==='f'||k==='o'||k==='b')pick(k)}}
+/* source detective */
+function startSrc(){R={deck:shuffle(T),i:0,sc:0,pts:0,res:[],clues:{},v:null};window.onkeydown=null;$('hint').textContent='Inspect the clues, then decide: trust it, check more, or don’t trust it.';drawSrc()}
+function sideSrc(){return '<div class="side"><div class="score"><div class="stat"><b>'+R.sc+'</b><span>verdicts right</span></div><div class="stat"><b>🔎 '+R.pts+'</b><span>clues inspected</span></div></div><div class="panel tip"><b>Four questions</b><br>Who made it? What is the evidence? What do others say? When and why was it made?</div><div class="panel tip">Green ✓ = good sign. Amber ! = be careful. Red ✕ = warning.</div></div>'}
+function drawSrc(){
+ if(R.i>=R.deck.length){$('wrap').innerHTML='<div class="stage end"><div class="panel"><div class="rank">'+(R.sc>=5?'Master Detective':R.sc>=4?'Truth Hunter':R.sc>=3?'Fact Finder':'Rookie Reporter')+'</div><h2>'+R.sc+' of '+R.deck.length+' verdicts right</h2><p>You inspected '+R.pts+' clues. Detectives who look at all four clues before deciding are right far more often.</p><div class="row"><button class="btn pri" id="re">Play again</button><button class="btn" id="go">Back to fact or opinion</button></div></div></div>'+sideSrc();$('re').onclick=startSrc;$('go').onclick=function(){setMode('fact')};return}
+ var t=R.deck[R.i],seen=R.clues[R.i]=R.clues[R.i]||{},n=Object.keys(seen).length,done=R.v!==null;
+ var fl={g:'✓',a:'!',r:'✕'},tx={g:'Good sign',a:'Be careful',r:'Warning'};
+ $('wrap').innerHTML='<div class="stage">'+dots(R.deck.length,R.i)+'<div class="phone"><div class="bar"><span aria-hidden="true">🔒</span><i>'+esc(t.site)+'</i></div><div class="art"><div class="pic" style="background:linear-gradient(135deg,hsl('+t.hue+',60%,45%),hsl('+(t.hue+40)+',60%,30%))" aria-hidden="true">'+t.ic+'</div><h2>'+esc(t.h)+'</h2><small style="color:var(--muted)">'+esc(t.by)+' · '+esc(t.date)+'</small><p>'+esc(t.body)+'</p></div></div>'
+ +'<div class="panel"><b>Inspect the story</b><div class="tools" style="margin-top:6px">'+t.clues.map(function(c,k){return '<button class="btn'+(seen[k]?' seen':'')+'" data-k="'+k+'">'+(seen[k]?'✔ ':'')+esc(c[0])+'</button>'}).join('')+'</div></div>'
+ +'<div class="found">'+t.clues.map(function(c,k){return seen[k]?'<div class="flag '+c[2]+'"><i aria-hidden="true">'+fl[c[2]]+'</i><div><small>'+esc(c[0])+' · '+tx[c[2]]+'</small>'+esc(c[1])+'</div></div>':''}).join('')+'</div>'
+ +'<div class="panel"><b>'+(done?'Verdict':'Your verdict')+'</b><div class="verd" style="margin-top:6px"><button class="btn" data-v="0" '+(done||n<2?'disabled':'')+'>Trust it</button><button class="btn" data-v="1" '+(done||n<2?'disabled':'')+'>Check more</button><button class="btn" data-v="2" '+(done||n<2?'disabled':'')+'>Don’t trust it</button></div>'+(n<2&&!done?'<p class="tip" style="margin:6px 0 0">Inspect at least two clues to unlock your verdict.</p>':'')+'<div id="vf" role="status" aria-live="polite">'+(done?'<div class="fb'+(R.v===t.v?'':' no')+'"><b>'+(R.v===t.v?'Great call!':'Think again.')+'</b> '+esc(t.e)+(R.v!==t.v?' <b>Best verdict: '+['Trust it','Check more','Don’t trust it'][t.v]+'.</b>':'')+'</div><button class="btn pri" id="nx" style="margin-top:8px">'+(R.i+1>=R.deck.length?'See my result':'Next story')+' →</button>':'')+'</div></div></div>'+sideSrc();
+ document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(!seen[k]){seen[k]=1;R.pts++}drawSrc()}});
+ document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){R.v=+b.dataset.v;if(R.v===t.v){R.sc++;R.res[R.i]=1}else R.res[R.i]=0;drawSrc()}});
+ if($('nx'))$('nx').onclick=function(){R.i++;R.v=null;drawSrc()}}
+setMode(mode);
+})();</script></body></html>

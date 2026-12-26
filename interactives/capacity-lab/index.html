@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Capacity Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+.sl{display:grid;grid-template-columns:62px 1fr 40px;gap:6px;align-items:center;font-size:14px;margin:1px 0}.sl input{width:100%}.in{width:110px;min-height:42px;font:800 19px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Fill the tank</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Fill</button><button class="btn" id="m2" aria-pressed="false">Convert</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,l=10,w=10,h=10,lv=5,Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function fmt(x){return String(+x.toFixed(3))}
+function tank(){var sc=Math.min(150/h,150/l*0.9),W=l*sc,H=h*sc,ox=(240-W)/2,oy=168-H,fh=lv/h*H;
+ return '<svg class="fig" viewBox="0 0 240 196" style="max-height:32vh" role="img" aria-label="A tank filled to '+lv+' centimetres"><rect x="'+ox+'" y="'+(oy+H-fh)+'" width="'+W+'" height="'+fh+'" fill="#1464ed" fill-opacity=".55"/><rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="none" stroke="#0f172a" stroke-width="3"/><text x="'+(ox+W/2)+'" y="'+(oy+H+13)+'" font-size="9" text-anchor="middle" font-weight="700">'+l+' cm</text><text x="'+(ox+W+4)+'" y="'+(oy+H/2)+'" font-size="9" font-weight="700">'+h+' cm</text></svg>'}
+function sl(id,lab,v,mn,mx){return '<div class="sl"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="'+mn+'" max="'+mx+'" value="'+v+'"><b id="v'+id+'">'+v+'</b></div>'}
+function fill(){$('pane').innerHTML='<div id="tk"></div>'+sl('sl','Length',l,5,20)+sl('sw','Width',w,5,20)+sl('sh','Height',h,5,20)+sl('sv','Water',lv,0,h)+'<p id="rs" style="margin:6px 0"></p><p class="note">1 cm³ of space holds 1 mL of water. 1000 mL is 1 L.</p>';upd();
+ ['sl','sw','sh','sv'].forEach(function(id){$(id).oninput=function(){l=+$('sl').value;w=+$('sw').value;h=+$('sh').value;$('sv').max=h;lv=Math.min(+$('sv').value,h);if(id!=='sv'&&+$('sv').value>h)lv=h;upd()}})}
+function upd(){$('tk').innerHTML=tank();$('vsl').textContent=l;$('vsw').textContent=w;$('vsh').textContent=h;$('vsv').textContent=lv;var v=l*w*lv,cap=l*w*h;
+ $('rs').innerHTML='Water: '+l+' × '+w+' × '+lv+' = <b>'+v+' cm³</b> = <b>'+v+' mL</b> = <b>'+fmt(v/1000)+' L</b>.<br>Full tank (capacity): '+l+' × '+w+' × '+h+' = <b>'+cap+' mL</b> = <b>'+fmt(cap/1000)+' L</b>.'}
+function conv(){var up=Math.random()<.5,L=[0.5,1.5,2,2.5,3,0.25,4,0.75][rnd(0,7)],ml=[250,500,750,1200,1500,2000,3500,4000][rnd(0,7)];
+ Q=up?{q:'Convert '+fmt(L)+' L to mL.',a:L*1000,u:'mL',hint:'Multiply by 1000: 1 L = 1000 mL.'}:{q:'Convert '+ml+' mL to L.',a:ml/1000,u:'L',hint:'Divide by 1000: 1000 mL = 1 L.'};
+ $('pane').innerHTML='<div class="q">'+Q.q+'</div><div class="row"><input class="in" id="a" inputmode="decimal" aria-label="answer"> '+Q.u+'<button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div><p id="f" role="status"></p>';
+ $('ck').onclick=function(){var g=parseFloat($('a').value);$('f').innerHTML=Math.abs(g-Q.a)<1e-9?'<b>Yes!</b> '+Q.q.replace('Convert ','').replace(' to ',' = ').replace('.','')+' → '+fmt(Q.a)+' '+Q.u+'.':(isNaN(g)?'Type a number.':Q.hint+' Estimate: a litre is about a big bottle of water; a mL is a few drops.')};$('nx').onclick=conv}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?fill():conv()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};fill();
+
+})();
+</script></body></html>

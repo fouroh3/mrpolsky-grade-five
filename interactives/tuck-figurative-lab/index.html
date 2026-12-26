@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuck Everlasting: Figurative language lab</title>
+<style>
+:root{
+  --ink:#2a1d2e;--muted:#6b5a6b;--line:#e6d9c9;--soft:#f6efe3;--card:#fffdf8;--page:#fbf6ee;
+  --accent:#1f7a55;--accent-ink:#fff;--accent-soft:#dff2e8;--gold:#9a5b0a;--gold-soft:#fdf0d2;
+  --green:#15803d;--green-soft:#e3f5e9;--bad:#b3261e;--bad-soft:#fcebe8;
+  --c1:#1f7a55;--c2:#c2492f;--c3:#2563c5;--c4:#b7791f;--c5:#7c4dbd;--c6:#0d8f86;
+  --shadow:0 1px 2px rgba(42,29,46,.06),0 4px 14px rgba(42,29,46,.08);color-scheme:light;
+}
+html.dark{
+  --ink:#f3ebe0;--muted:#bfb1bb;--line:#40314a;--soft:#241a2e;--card:#2a1f35;--page:#1a1224;
+  --accent:#5fd1a0;--accent-ink:#10231a;--accent-soft:#17382b;--gold:#f6c25a;--gold-soft:#3a2e14;
+  --green:#4ade80;--green-soft:#123421;--bad:#ff8a80;--bad-soft:#401a19;
+  --c1:#5fd1a0;--c2:#ff8f73;--c3:#7db0ff;--c4:#f6c25a;--c5:#c4a2f5;--c6:#4fd8cf;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.app{height:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800}
+.btn.alt{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:14px;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tag{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.fb{min-height:46px;padding:8px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-weight:800}
+.meter{height:9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--gold);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spoil{font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:4px 9px;margin:0}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{height:auto}.app{height:auto;min-height:100%}}
+
+.sent{font-size:20px;line-height:1.4;font-weight:700;padding:14px;min-height:76px}
+.sent .cl{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold);border-radius:4px;padding:0 2px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.types .opt{justify-content:center;text-align:center;min-height:52px}
+.shows{display:flex;flex-direction:column;gap:6px}
+@media (max-width:520px){.types{grid-template-columns:1fr}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f4ead2;--card:#fffaf0;--ink:#2b2a1f;--muted:#665f45;--line:#d8c9a2;--soft:#f7efd9;--accent:#0f766e;--paper:#fffaf0;--band:linear-gradient(100deg,#14532d,#0f766e);--band2:#d4a937;--thfont:Georgia,"Iowan Old Style",serif;--thhead:Georgia,"Iowan Old Style",serif}
+html.dark,.dark{--page:#0f1b18;--card:#17302a;--ink:#f1ead2;--muted:#bfc6ab;--line:#2f5a4d;--soft:#12241f;--accent:#5eead4;--paper:#17302a}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22260%22 viewBox=%220 0 420 260%22%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2212%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2226%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2240%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2254%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2268%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2282%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%2296%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Ccircle cx=%2260%22 cy=%22210%22 r=%22110%22 fill=%22none%22 stroke=%22rgba(15,118,110,.2)%22 stroke-width=%222%22/%3E%3Cpath d=%22M340 260 q20 -50 40 -90%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M346 260 q14 -60 40 -98%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M352 260 q8 -70 40 -106%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M358 260 q2 -80 40 -114%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M364 260 q-4 -90 40 -122%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M370 260 q-10 -100 40 -130%22 fill=%22none%22 stroke=%22rgba(22,101,52,.28)%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M150 120 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M200 170 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M250 90 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3Cpath d=%22M120 200 q8 14 0 22 q-8 -8 0 -22z%22 fill=%22rgba(13,148,136,.28)%22/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:420px 260px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 60 q10 -40 50 -44 q-2 36 -50 44z M30 60 l36 -34%22/%3E%3Cpath d=%22M150 14 q10 18 0 28 q-10 -10 0 -28z M190 30 q8 14 0 22 q-8 -8 0 -22z%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.card,.opt,.panel{border:3px double var(--line)!important;border-radius:4px!important}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="t"><span class="kick">Tuck Everlasting · figurative language</span><h1>Figurative language lab</h1><p class="sub">Sort each comparison, then say what picture it makes.</p></div><button class="ghost" id="reset" type="button">Play again</button></div>
+
+<div class="row"><div class="meter grow" aria-hidden="true"><i id="bar" style="width:0%"></i></div><b id="count" style="font-size:12.5px">1 of 8</b></div>
+<div class="main">
+ <div class="card sent" id="sent"></div>
+ <p class="lab" id="step">What kind of comparison is it?</p>
+ <div class="types" id="types" role="group" aria-label="Choose the type"></div>
+ <div class="shows" id="shows" role="group" aria-label="What does it help you picture?" hidden></div>
+ <div class="fb" id="fb" role="status" aria-live="polite">Simile uses like or as. Metaphor says one thing is another. Personification gives a thing a human action.</div>
+ <div class="row"><button class="btn" id="next" type="button" hidden>Next sentence</button></div>
+</div>
+
+<div id="live" class="vh" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(tag,attrs,kids){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') n.textContent=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setFb(node,html,cls){node.className='fb'+(cls?' '+cls:'');node.innerHTML=html;}
+
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t;},30);}}
+
+var T=['Simile','Metaphor','Personification'];
+var D=[
+ {s:'The classroom was a beehive.',cl:'was a beehive',t:1,sh:['It was busy and buzzing with activity.','It was sticky and sweet.','It was empty and silent.'],why:'No like or as. The classroom IS a beehive, so it is a metaphor. Bees are always busy.'},
+ {s:'The old fence crossed its arms and stared at us.',cl:'crossed its arms and stared',t:2,sh:['It felt unwelcoming, like a guard.','It was falling down.','It was very tall.'],why:'A fence cannot cross arms or stare. Those are human actions, so it is personification.'},
+ {s:'Her hands were as cold as ice.',cl:'as cold as ice',t:0,sh:['They were freezing.','They were wet.','They were small.'],why:'The clue words are as… as. That makes it a simile.'},
+ {s:'The moon was a lantern hung in the sky.',cl:'was a lantern',t:1,sh:['It lit up the dark night.','It was heavy and hot.','It was far away and small.'],why:'It says the moon IS a lantern, with no like or as. A metaphor.'},
+ {s:'The wind whispered secrets through the grass.',cl:'whispered secrets',t:2,sh:['It was soft, quiet and a little mysterious.','It was strong and loud.','It was cold and wet.'],why:'Wind cannot whisper secrets. Whispering is a human action, so it is personification.'},
+ {s:'He ran like a cheetah chasing breakfast.',cl:'like a cheetah',t:0,sh:['He ran very fast.','He ran slowly.','He was hungry for lunch.'],why:'Like is the clue word, so it is a simile.'},
+ {s:'The hot road was a frying pan.',cl:'was a frying pan',t:1,sh:['It was scorching hot.','It was greasy.','It was crowded.'],why:'It says the road IS a frying pan, so it is a metaphor. Frying pans are hot.'},
+ {s:'The clock stared at us while the test went on.',cl:'stared at us',t:2,sh:['Time felt slow and tense.','The test was easy.','The clock was broken.'],why:'Clocks cannot stare. Giving it a human action is personification.'}
+];
+var order,i,score;
+function start(){order=shuffle(D);i=0;score=0;load();}
+function load(){
+  var d=order[i];$('#count').textContent=(i+1)+' of 8';$('#bar').style.width=(i/8*100)+'%';
+  $('#sent').textContent='“'+d.s+'”';
+  $('#step').textContent='What kind of comparison is it?';
+  var ty=$('#types');ty.hidden=false;ty.innerHTML='';
+  T.forEach(function(n,k){
+    var b=el('button',{type:'button',class:'opt',text:n});
+    b.addEventListener('click',function(){
+      var right=k===d.t;$$('#types .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(right?'ok':'no');if(!right)$$('#types .opt')[d.t].classList.add('ok');
+      var h=esc(d.s).replace(esc(d.cl),'<span class="cl">'+esc(d.cl)+'</span>');
+      $('#sent').innerHTML='“'+h+'”';
+      setFb($('#fb'),'<b>'+(right?'Yes, a '+T[d.t].toLowerCase()+'.':'It is a '+T[d.t].toLowerCase()+'.')+'</b> '+esc(d.why),right?'ok':'no');say(right?'Correct.':'Not quite.');
+      d.got=right;
+      setTimeout(function(){showWhat(d);},50);
+    });
+    ty.appendChild(b);
+  });
+  $('#shows').hidden=true;$('#next').hidden=true;
+  setFb($('#fb'),'Simile uses like or as. Metaphor says one thing is another. Personification gives a thing a human action.');
+}
+function showWhat(d){
+  $('#step').textContent='What does it help you picture?';
+  var sh=$('#shows');sh.hidden=false;sh.innerHTML='';
+  var opts=shuffle([0,1,2]);
+  opts.forEach(function(k){
+    var b=el('button',{type:'button',class:'opt',text:d.sh[k]});
+    b.addEventListener('click',function(){
+      $$('#shows .opt').forEach(function(x){x.disabled=true;});
+      var right=k===0;b.classList.add(right?'ok':'no');
+      if(!right)$$('#shows .opt').forEach(function(x,n){if(opts[n]===0)x.classList.add('ok');});
+      if(right&&d.got)score++;
+      setFb($('#fb'),'<b>'+(right?'Yes!':'Look again.')+'</b> '+esc(d.sh[0])+' A comparison is chosen to make a feeling or picture clear.',right?'ok':'no');
+      var nx=$('#next');nx.hidden=false;nx.textContent=i<7?'Next sentence':'See my score';nx.focus();
+    });
+    sh.appendChild(b);
+  });
+}
+$('#next').addEventListener('click',function(){
+  if(i<7){i++;load();return;}
+  $('#bar').style.width='100%';$('#count').textContent='Done';
+  var best=Math.max(store.get('tuck-fig-best',0),score);store.set('tuck-fig-best',best);
+  $('#sent').innerHTML='<div style="text-align:center"><div style="font-size:34px;font-weight:800">'+score+' of 8</div><div style="font-size:14px;font-weight:600">sentences where you named the type and what it shows. Best: '+best+'.</div></div>';
+  $('#types').hidden=true;$('#shows').hidden=true;$('#next').hidden=true;$('#step').textContent='Lab complete';
+  setFb($('#fb'),'Look for the clue words: like or as for similes, is or was for metaphors, and a human action for personification. Play again for a new order.','ok');
+});
+$('#reset').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>
