@@ -192,7 +192,8 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     full_title = f'{title} | Mr. Polsky'
     publish = publish or LAUNCH
     canonical = BASE + ('' if path == 'index.html' else path)
-    robots = '' if PROD and publish else '<meta name="robots" content="noindex,nofollow">'
+    robots = ('<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">'
+              if PROD and publish else '<meta name="robots" content="noindex,nofollow">')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': BASE + '#website', 'url': BASE, 'name': 'Mr. Polsky', 'alternateName': 'Mr. Polsky Grade 5', 'inLanguage': 'en-CA'},
         {'@type': kind, '@id': canonical + '#page', 'url': canonical, 'name': title, 'description': description, 'inLanguage': 'en-CA',
@@ -203,7 +204,13 @@ def page(path, title, description, body, active='', crumbs=(), publish=True, kin
     social, pin = social_meta(path, title)
     if social_img(path):
         ld['@graph'][1]['image'] = BASE + 'assets/social/' + social_img(path)
-    ld['@graph'][0]['publisher'] = {'@type': 'Person', 'name': 'Mr. Polsky'}
+    # One named, verifiable author: the About page documents the teacher's school and degrees, so search and AI systems can tie lessons to a real teacher.
+    teacher = {'@type': 'Person', '@id': BASE + 'about.html#teacher', 'name': 'Mr. Polsky', 'url': BASE + 'about.html',
+               'jobTitle': 'Grade 5 teacher', 'worksFor': {'@type': 'School', 'name': 'Lakeshore School', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Calgary', 'addressRegion': 'AB', 'addressCountry': 'CA'}},
+               'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'University of British Columbia'}, {'@type': 'CollegeOrUniversity', 'name': 'University of Calgary'}]}
+    ld['@graph'][0]['publisher'] = {'@id': teacher['@id']}
+    ld['@graph'][1]['author'] = {'@id': teacher['@id']}
+    ld['@graph'].append(teacher)
     ld['@graph'][1].update({'isAccessibleForFree': True, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'}})
     if kind == 'LearningResource':
         ld['@graph'][1].update({'learningResourceType': 'lesson', 'interactivityType': 'mixed', 'typicalAgeRange': '10-11'})
