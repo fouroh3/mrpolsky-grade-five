@@ -2554,3 +2554,8 @@ nav.hp-who a:nth-child(n){margin:0}
   .big-picture:has(>.bp-top) .bp-aside:has(.snapshot-map) .snapshot-map{margin:0;max-width:none}
   .big-picture:has(>.bp-top) .bp-aside:has(.snapshot-map) .glance-facts{margin:0}
 }
+
+/* Header: between 1181px and 1320px the full header row (logo, menu, search, social, theme) was 7px wider than the window, so the page scrolled sideways. Tighter gaps in that range. */
+@media(min-width:1181px) and (max-width:1320px){
+ .site-header .nav-inner{gap:28px!important}
+}
