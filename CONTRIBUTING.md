@@ -108,7 +108,7 @@ The header search (all pages) reads `search-index.json` and `search-text.json`, 
 
 ## Search titles and descriptions
 
-A page's search title and description normally come from its unit JSON. When a generated one is too long (Google cuts titles near 60 characters and descriptions near 160) or too short, add a hand-written one to `content/seo-overrides.json` (`titles` has no " | Mr. Polsky" suffix; keys are page paths). Keep the words students already search for at the front. Do not touch Regions of Canada titles without checking Search Console first, because those pages carry the most traffic.
+A page's search title and description normally come from its unit JSON. When a generated one is too long (Google cuts titles near 60 characters and descriptions near 160) or too short, add a hand-written one to `content/seo-overrides.json` (`titles` has no " | Mr. Polsky" suffix; keys are page paths). Titles must say plainly what the page is: no keyword stuffing. Do not touch Regions of Canada titles without checking Search Console first, because those pages carry the most traffic.
 
 ## Optional design reference
 
