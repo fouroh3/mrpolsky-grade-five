@@ -26,6 +26,20 @@ GAMES = [
          classBlurb='Crews take turns choosing a rock, but everyone answers. Together, the class uncovers a dinosaur.',
          classFacts='2 to 6 crews · one big screen · 20 to 25 minutes'),
 ]
+# One game for each subject, built around that subject's own ideas. They do not use the question banks.
+SUBJECT_GAMES = [
+    dict(id='game-bridge-crew', subject='Math', name='Bridge Crew', tag='Solo or class',
+         blurb='Cut fraction and decimal beams to fit the gap exactly. Then see if the train makes it across.'),
+    dict(id='game-wetland-keeper', subject='Science', name='Wetland Keeper', tag='Solo or class',
+         blurb='Look after a prairie marsh. Bring in living things, set the water level and predict what happens next.'),
+    dict(id='game-silk-road-caravan', subject='Social Studies', name='Silk Road Caravan', tag='Solo or class',
+         blurb='Lead camels between China and Rome. Pack goods, plan your water and trade in each town.'),
+    dict(id='game-stop-the-press', subject='Language Arts', name='Stop the Press', tag='Solo or class',
+         blurb='Tomorrow’s front page is full of mistakes. Fix the story and write the headline before the presses roll.'),
+    dict(id='game-party-planner', subject='Life Skills', name='Party Planner', tag='Solo or class',
+         blurb='You have a guest list, a gym and a tight budget. Shop well and send everyone home happy.'),
+]
+HOME = ('game-wetland-keeper', 'game-coast-to-coast', 'game-party-planner', 'game-river-race')
 
 
 def usable(q):
@@ -86,10 +100,11 @@ def collect(b):
 
 
 def home_strip(L, ver):
-    """Three picture links for the home page."""
+    """Four picture links for the home page."""
+    pick = {g["id"]: g for g in GAMES + SUBJECT_GAMES}
     cards = ''.join(f'<a class="game-play" href="{L("games/index.html")}"><img src="{L("assets/games/img/" + g["id"] + ".jpg")}?v={ver("games/img/" + g["id"] + ".jpg")}" width="1200" height="675" alt="" loading="lazy">'
-                    f'<span class="game-body"><strong class="game-name">{e(g["name"])}</strong><span class="game-facts">{e(g["tag"])}</span></span></a>' for g in GAMES)
-    return f'<section class="hp-sec"><h2>Games</h2><div class="games-home">{cards}</div></section>'
+                    f'<span class="game-body"><strong class="game-name">{e(g["name"])}</strong><span class="game-facts">{e(g["tag"])}</span></span></a>' for g in (pick[i] for i in HOME))
+    return f'<section class="hp-sec"><h2>Games</h2><div class="games-home">{cards}</div><p class="games-all"><a href="{L("games/index.html")}">See all {len(pick)} games</a></p></section>'
 
 
 def build(b):
@@ -116,12 +131,19 @@ def build(b):
                 f'<span class="game-body"><strong class="game-name">{e(g["name"])}</strong><span class="game-blurb">{e(g["classBlurb"] if cls and "classBlurb" in g else g["blurb"])}</span><span class="game-facts">{e(g["classFacts"] if cls and "classFacts" in g else g["facts"])}</span><span class="primary">Play</span></span></a></article>')
     solo = ''.join(card(g) for g in GAMES if g['kind'] in ('solo', 'both'))
     cls = ''.join(card(g, True) for g in GAMES if g['kind'] in ('class', 'both'))
-    body = f'''<article class="games-page"><header class="games-head"><h1>Games</h1><p>Choose a subject or unit, then pick a game. The questions come from the lessons.</p>
-<div class="games-pick"><label for="gp-unit">Questions about</label><select id="gp-unit">{opts}</select></div></header>
-<section aria-labelledby="g-solo"><h2 id="g-solo">Play on your own</h2><div class="games-class">{solo}</div></section>
-<section aria-labelledby="g-class"><h2 id="g-class">Play as a class</h2><p class="games-note">One big screen runs the whole game. Students need no devices, accounts or sign-in.</p><div class="games-class">{cls}</div></section></article>
-<script>(function(){{var s=document.getElementById('gp-unit'),q=new URLSearchParams(location.search).get('u');function go(){{document.querySelectorAll('.game-play').forEach(function(a){{var x=new URL(a.href);x.searchParams.set('u',s.value);a.href=x}})}}
+    def subject_card(g):
+        img = f'{L("assets/games/img/" + g["id"] + ".jpg")}?v={ver("games/img/" + g["id"] + ".jpg")}'
+        return (f'<article class="game-card"><a class="game-play game-own" href="{L("interactives/" + g["id"] + "/index.html")}"><img src="{img}" width="1200" height="675" alt="" loading="lazy">'
+                f'<span class="game-body"><span class="game-subject">{e(g["subject"])}</span><strong class="game-name">{e(g["name"])}</strong><span class="game-blurb">{e(g["blurb"])}</span><span class="primary">Play</span></span></a></article>')
+    own = ''.join(subject_card(g) for g in SUBJECT_GAMES)
+    body = f'''<article class="games-page"><header class="games-head"><h1>Games</h1><p>Play on your own when you finish early, or play as a class on the big screen. No accounts or sign-in.</p></header>
+<section aria-labelledby="g-own"><h2 id="g-own">A game for each subject</h2><p class="games-note">Each one works for one player or for 2 to 6 teams. Choose when the game opens.</p><div class="games-own">{own}</div></section>
+<section class="games-review" aria-labelledby="g-rev"><h2 id="g-rev">Review games for any unit</h2><p class="games-note">Choose a subject or unit, then pick a game. The questions come from the lessons.</p>
+<div class="games-pick"><label for="gp-unit">Questions about</label><select id="gp-unit">{opts}</select></div>
+<h3 id="g-solo">Play on your own</h3><div class="games-class">{solo}</div>
+<h3 id="g-class">Play as a class</h3><p class="games-note">One big screen runs the whole game. Students need no devices, accounts or sign-in.</p><div class="games-class">{cls}</div></section></article>
+<script>(function(){{var s=document.getElementById('gp-unit'),q=new URLSearchParams(location.search).get('u');function go(){{document.querySelectorAll('.game-play:not(.game-own)').forEach(function(a){{var x=new URL(a.href);x.searchParams.set('u',s.value);a.href=x}})}}
 if(q){{for(var i=0;i<s.options.length;i++)if(s.options[i].value===q)s.selectedIndex=i}}s.addEventListener('change',go);addEventListener('pageshow',go);go()}})()</script>'''
-    b.page('games/index.html', 'Games', 'Free Grade 5 review games for every subject: solo games for early finishers and team games for the whole class, using questions from the lessons.',
+    b.page('games/index.html', 'Games', 'Free Grade 5 games for Math, Science, Social Studies, Language Arts and Life Skills. Play on your own or in teams as a whole class.',
            body, 'games', crumbs=[('Games', 'games/')], styles=('games.css',))
     print(f'Games: {sum(len(v["q"]) for v in banks.values())} questions in {len(banks)} banks')
