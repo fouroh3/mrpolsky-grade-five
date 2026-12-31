@@ -145,7 +145,7 @@ def footer(frm, active):
         for s in SITE['subjects'] if s['units']]
     nav = ''.join(f'<a href="{L(p)}" class="{"active" if k == active else ""}"{" aria-current=\"page\"" if k == active else ""}>{icon(ic)}<span>{e(t)}</span></a>' for p, ic, t, k in bottom)
     return (f'<footer class="site-footer"><div class="footer-map" aria-label="Site map">{sitemap_cols(frm)}'
-            f'<div class="footer-people"><h3>For students</h3><ul><li><a href="{L("start-here.html")}">How to use this site</a></li><li><a href="{L("math/glossary.html")}">Math glossary</a></li><li><a href="{L("science/glossary.html")}">Science glossary</a></li></ul>'
+            f'<div class="footer-people"><h3>For students</h3><ul><li><a href="{L("start-here.html")}">How to use this site</a></li><li><a href="{L("games/index.html")}">Games</a></li><li><a href="{L("math/glossary.html")}">Math glossary</a></li><li><a href="{L("science/glossary.html")}">Science glossary</a></li></ul>'
             f'<h3>For grown-ups</h3><ul><li><a href="{L("grown-ups.html")}">For parents and teachers</a></li><li><a href="{L("research/index.html")}">Research tools for teachers</a></li></ul></div></div>'
             f'<div class="footer-base"><span class="footer-copy">© MR. POLSKY · Grade 5 · Made for curious minds.</span>'
             f'<nav class="footer-links" aria-label="About and help"><a href="{L("about.html")}">About me</a><a href="{L("privacy.html")}">Privacy &amp; accessibility</a>'
@@ -749,6 +749,7 @@ LABS = [('moon-phases-lab', 'Moon phases', 'Science', 'Spin the Moon around Eart
         ('chance-lab', 'Chance lab', 'Math', 'Flip, spin and roll. How lucky can you get?', 'data-probability')]
 
 def build_home():
+    import games
     frm = 'index.html'
     L = lambda p: link(frm, p)
     h = SITE['home']
@@ -826,6 +827,7 @@ def build_home():
             f'{ad(frm, "home")}'
             f'<section class="continue-card" data-continue hidden aria-live="polite"></section>'
             f'<section class="topic-section"><div class="section-kicker">Four subjects</div><h2>What do you want to explore?</h2><div class="home-subjects">{tiles}</div></section>'
+            f'{games.home_strip(L, asset_version)}'
             f'<section class="hp-sec"><h2>Popular units</h2><div class="hp-units">{punits}</div></section>'
             f'<div class="hp-two"><section class="hp-sec"><h2>Try a lab</h2><ul class="hp-list">{plabs}</ul></section>'
             f'<section class="hp-sec"><h2>Near-misses, mysteries and big ideas</h2><ul class="hp-list" id="hp-stories">{pstories}</ul></section></div>'
@@ -834,7 +836,7 @@ def build_home():
             f'<a href="{L("grown-ups.html#parents")}"><strong>Parents</strong><small>What each unit covers, and a dinner-table question</small></a>'
             f'<a href="{L("research/index.html")}"><strong>Teachers</strong><small>Research tools, printables and class ideas</small></a></nav></section>'
             f'<script type="application/json" id="home-data">{data}</script></div>')
-    page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',))
+    page(frm, h['title'], h['description'], body, active='home', publish=h.get('publish', True), scripts=('home.js',), styles=('games.css',))
 
 FEATURED = {'regions-of-canada', 'ancient-civilizations', 'place-value', 'weather-climate', 'hatchet', 'sun-moon-sky'}
 
@@ -1071,6 +1073,8 @@ def main():
     about_page.build(sys.modules[__name__])
     import legal_pages
     legal_pages.build(sys.modules[__name__])
+    import games
+    games.build(sys.modules[__name__])
     for subj in SITE['subjects']:
         build_subject(subj)
     reg = UNITS['regions-of-canada']

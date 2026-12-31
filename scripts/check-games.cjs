@@ -1,0 +1,27 @@
+/* Games: rules tests plus checks on every built question bank. Run after scripts/build.py. */
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'..'),D=path.join(root,'dist');
+const rules=(g,name)=>{const s=fs.readFileSync(path.join(root,'site/interactives',g,'index.html'),'utf8');const a=s.indexOf('/* ---- '),b=s.indexOf('window.'+name);assert(a>0&&b>a,g+': rules block missing');const from=s.slice(0,b).lastIndexOf('/* ---- ');
+ const w={};new Function('window','G',s.slice(from,s.indexOf(';',b)+1).replace(/^\/\*[\s\S]*?\*\//,''))(w,{shuffle:a=>a.slice()});return w[name]};
+const C=rules('game-coast-to-coast','CoastRules');
+assert.equal(C.points(0,0),100);assert.equal(C.points(5,1),250);assert.equal(C.points(99,9),250);
+for(const n of [3,4]){const x=C.lanes(n,11);assert.equal(x.length,n);assert.equal(x.reduce((a,b)=>a+b),0);x.forEach((v,i)=>{assert.equal(C.nearest(v,x),i);assert.equal(C.nearest(v+5,x),i)})}
+const R=rules('game-river-race','RiverRules');
+assert.deepEqual(R.round([0,0],[true,false],false,10),[1,0]);
+assert.deepEqual(R.round([3,3],[true,false],true,10),[5,2],'white water: +2 / -1');
+assert.deepEqual(R.round([0,3],[true,true],false,10),[2,4],'last canoe gets an extra stroke');
+assert.deepEqual(R.round([0,1],[false,true],true,10),[0,3],'never below the start');
+assert.deepEqual(R.round([9,9],[true,true],true,10),[10,10],'stops at the finish');
+assert.deepEqual([1,2,3,4,5,8].map(R.isWhite),[false,false,false,true,false,true]);
+assert.equal(C.due([{at:5},{at:3}],3),1,'a missed question comes back when it is due');assert.equal(C.due([{at:5}],4),-1);assert.equal(C.due([],9),-1);
+const S=rules('game-badlands-dig','DigRules'),same=a=>a.slice();
+assert.deepEqual(S.pay(3,1,[true,true,false],400),[200,400,0]);assert.deepEqual(S.pay(2,0,[false,true],100),[0,50]);assert(S.opens([false,true])&&!S.opens([false,false]));assert.deepEqual(S.best([3,9,9]),[1,2]);assert(S.DAY>=20,'the day is long enough to open every rock');
+const idx=JSON.parse(fs.readFileSync(path.join(D,'assets/games/index.json')));let total=0;
+const subj=new Set(idx.map(i=>i.subject));for(const s of ['math','social','science','la'])assert(subj.has(s),'no games questions for '+s);
+for(const i of idx){const b=JSON.parse(fs.readFileSync(path.join(D,'assets/games',i.id+'.json')));assert.equal(b.q.length,i.n);total+=i.n;let short=0;
+ for(const [l,q,c,a,x,h] of b.q){const at=i.id+': '+q;assert(l&&q,at);assert(c.length>=3&&c.length<=4,at+' needs 3 or 4 choices');assert(new Set(c.map(s=>s.trim())).size===c.length,at+' repeats a choice');assert(Number.isInteger(a)&&a>=0&&a<c.length,at+' bad answer');assert(!/^Think harder/.test(q),at);assert(h===0||h===1,at);if(q.length<=110&&c.every(s=>s.length<=30))short++}
+ assert(short>=8,i.id+': only '+short+' short questions for Coast to Coast');
+ const bd=S.board(b.q.map(([l,q,o,a,x,h])=>({l,q,o,a,x,h,u:b.title})),same),used=bd.flatMap(c=>c.q.map(q=>q.q+q.o[q.a]));
+ assert(bd.length===5&&bd.every(c=>c.q.length===4),i.id+': too few questions for a Badlands Dig board');assert.equal(new Set(used).size,20,i.id+': a Badlands Dig board repeats a question')}
+const hub=fs.readFileSync(path.join(D,'games/index.html'),'utf8');for(const g of ['game-coast-to-coast','game-river-race','game-badlands-dig']){assert(hub.includes('interactives/'+g+'/index.html'),g);assert(fs.existsSync(path.join(D,'assets/games/img',g+'.jpg')),g+' picture')}
+console.log(`Games OK: rules, ${total} questions in ${idx.length} units, all four subjects`);
