@@ -58,5 +58,42 @@ const PA=rules('game-party-planner','PartyRules');{let seed=9;const rnd=()=>(see
   assert(lo>=.75,p.name+': only '+lo+' can be happy');if(process.env.V)console.log(p.name,lo.toFixed(2),hi.toFixed(2))}
  const o=PA.PARTIES[0];assert.equal(PA.spent(o,{food:[1,0]},{food:[2,0]}),24-6,'returns give half back');const v=PA.PARTIES[2];assert.equal(PA.tally(v,{food:[4,0,0,0],drink:[9],dance:[9],game:[9],craft:[9]}).food,16,'guests who eat no meat need other food');
  for(const p of PA.CLASS){assert.equal(Object.values(p.w).reduce((a,b)=>a+b),p.g);for(const ev of PA.CEV){const r=[];for(let i=0;i<1024;i++){const k={};PA.CATS.forEach((c,j)=>k[c]=Math.floor(i/4**j)%4);for(const y of [false,true]){const t=PA.classTally(p,k,ev,y);if(t.left>=0)r.push([t.score,i])}}r.sort((a,b)=>b[0]-a[0]);const top=r[0][0],n=new Set(r.filter(x=>x[0]>=top-3).map(x=>x[1])).size;assert(top>=p.g*.75&&n>=4,p.name+': needs several good plans');if(process.env.V)console.log(p.name,ev.t,'best',top,'plans within 3:',n)}}}
-const hub=fs.readFileSync(path.join(D,'games/index.html'),'utf8');for(const g of ['game-coast-to-coast','game-river-race','game-badlands-dig','game-bridge-crew','game-wetland-keeper','game-silk-road-caravan','game-stop-the-press','game-party-planner']){assert(hub.includes('interactives/'+g+'/index.html'),g);assert(fs.existsSync(path.join(D,'assets/games/img',g+'.jpg')),g+' picture')}
+/* second set: Blackout, Sky Fleet, Lighthouse Keeper, Rescue Robot, Word Forge, Confederation Table */
+const seeded=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+const GR=rules('game-blackout','GridRules');{const L=GR.LEVELS;assert.equal(L.length,9);
+ L.forEach(l=>{const con=Object.keys(GR.MATS).filter(m=>GR.MATS[m].con&&(l.mats||[]).includes(m)),mat={};l.comps.filter(c=>c.t==='gap').forEach((c,i)=>{assert(con.length,l.n);mat[c.id]=con[i%con.length]});
+  const wires=l.sol.split(' ').concat(l.lock||[]);wires.forEach(w=>{const [a,b]=w.split('-');assert((l.lock||[]).includes(w)||GR.open(l,a,b),l.n+': no wire can go at '+w)});
+  const ok=(src,m)=>{const t=GR.trial(l,{wires,mat:m,src});return t.length===l.tests.length&&t.every(x=>x.ok)};assert(ok(l.pick&&l.pick.ok[0],mat),l.n+': the solution fails');
+  if(l.pick)l.pick.o.filter(o=>!l.pick.ok.includes(o)).forEach(o=>{assert(!ok(o,mat),l.n+' '+o);assert(l.pick.why[o],l.n+' '+o)});
+  if(Object.keys(mat).length){const bad={};Object.keys(mat).forEach(k=>bad[k]='wood');assert(!ok(l.pick&&l.pick.ok[0],bad),l.n+': wood lets current through')}});
+ // series is dimmer than parallel, and a bare loop is a short circuit
+ const src={id:'src',t:'src',a:'01',b:'02'},b=(id,a,c)=>({id,t:'bld',a,b:c});
+ assert.equal(GR.solve({wires:['01-02'],comps:[src]}).short,true);const se=GR.solve({wires:['01-11','12-02'],comps:[src,b('x','11','21'),b('y','21','12')]});assert.equal(GR.glow(se.lit.x),'dim');assert(Math.abs(se.lit.x-se.lit.y)<1e-6);
+ const rnd=seeded(11);for(let h=0;h<3;h++)for(let i=0;i<40;i++){const t=GR.street(h,rnd);assert(t&&t.cuts.length===3,'street '+h);t.cuts.forEach(c=>{const lit=GR.solve({wires:t.wires.filter(w=>w!==c.k),comps:t.comps}).lit;assert.deepEqual([...c.on].sort(),t.ids.filter(k=>GR.glow(lit[k])!=='dark').sort())})}}
+const SK=rules('game-sky-fleet','SkyRules');{assert.equal(SK.JOBS.length,8);
+ for(const j of SK.JOBS){let win=0,all=0;if(j.k==='plane'){for(let w=0;w<3;w++)for(let e=0;e<3;e++)for(let n=0;n<3;n++)for(let f=0;f<(j.fl?3:1);f++){const p={w,e,n,c:j.c,fl:j.fl,f};all++;if(j.fl&&SK.mass(p)>SK.FLOAT[f].h)continue;if(SK.fly(p,j).end==='home')win++}}
+  else for(let w=0;w<3;w++)for(let s=0;s<3;s++){all++;if(SK.sail({w,s,c:j.need[2]},j).end==='home')win++}
+  assert(win>0&&win<all,j.n+': '+win+' of '+all+' designs work')}
+ for(const r of SK.RACES){const b=SK.best(r);assert(b&&b.c>=3,r.n+' best '+JSON.stringify(b))}
+ assert.deepEqual(SK.rank([5,0,7,5,2]),[2,0,3,2,1]);
+ // more weight sits lower, more speed gives more lift, thin air gives less
+ assert(SK.afloat({w:1,s:1,c:8}).draft>SK.afloat({w:1,s:1,c:3}).draft);const p={w:1,e:1,n:1,c:2};assert(Math.abs(SK.forces(p,80,5,1,true).L/SK.forces(p,40,5,1,true).L-4)<1e-9);assert(SK.vlift(p,.8)>SK.vlift(p,1))}
+const LR=rules('game-lighthouse','LightRules');{assert.equal(LR.NIGHTS.length,8);for(const n of LR.NIGHTS)for(const c of n.calls){const a=LR.answer(c);assert(LR.check(c,a).ok,n.n+' '+c.q);
+   if(typeof a==='number'){assert(a>=0&&a<=180);if(a!==90)assert(LR.check(c,180-a).why.includes('other scale'));const said=/(\d+)°/.exec(c.q);if(said)assert.equal(c.left?180-a:a,+said[1],c.q)}
+   else{assert(a[0]>=0&&a[0]<=10&&a[1]>=0&&a[1]<=6,c.q);if(c.t==='put')assert(c.q.includes(LR.pair(a)),c.q)}
+   if(c.t==='tow'){const k=LR.towable(c);assert(k>0&&k<=c.max,c.q);if(c.max>1)assert(k>1,c.q+' is too easy')}}
+ const rnd=seeded(7);for(let k=0;k<8;k++)for(let i=0;i<200;i++){const c=LR.round(k,rnd),a=LR.answer(c);if(typeof a==='number')assert(a>0&&a<180);else assert(a[0]>=0&&a[0]<=10&&a[1]>=0&&a[1]<=6,'round '+k);const given=typeof a==='number'&&c.left?180-a:a;assert.equal(LR.points(c,given),c.dbl?6:3);assert.equal(LR.points(c,null),0)}}
+const RR=rules('game-rescue-robot','RobotRules');{assert.equal(RR.CAVES.length,12);for(const c of RR.CAVES){const m=RR.parse(c);assert(RR.run(m,c.sol).end.ok,c.n);if(c.max)assert(RR.size(c.sol)<=c.max,c.n+' block limit');if(c.bug)assert(!RR.run(m,c.bug).end.ok,c.n+': the bug does nothing')}
+ const rnd=seeded(21);for(let k=0;k<8;k++)for(let i=0;i<25;i++){const o=RR.round(k,rnd);assert(o,'robot round '+k);assert.equal(RR.points(o,o.a),o.dbl?6:3);assert.equal(RR.points(o,''),0);if(o.k==='where')assert.deepEqual(RR.untile(o.a),o.end)}}
+const WF=rules('game-word-forge','ForgeRules');{const all=[...WF.DAYS.flatMap(d=>d.o.map(o=>[d,o])),...Object.values(WF.CLASS).flat().map(o=>[null,o])];assert.equal(WF.DAYS.length,8);
+ for(const [d,o] of all){assert.equal(WF.make(o),o.word,'spelling of '+o.word);assert(!o.q.toLowerCase().includes(o.word),o.word+' is given away');assert(o.mean);if(d){assert(o.parts.every(p=>d.pool.includes(p)),o.word+' parts');
+   if(d.set){assert.equal(o.t.length,o.parts.length-1-o.base);let s=o.parts.slice(0,o.base+1).join('');o.t.forEach((t,k)=>{const c=WF.tools(s,d.set);assert(c.includes(t)&&c.length>1,o.word+' tools');s=WF.weld(s,o.parts[o.base+1+k],t)})}}}
+ assert.equal(new Set(WF.MASTER.words).size,WF.MASTER.words.length)}
+const TR=rules('game-confederation','TableRules');{const every=(d,p=[])=>p.length===d.cl.length?[p]:d.cl[p.length].o.flatMap((_,k)=>every(d,[...p,k]));assert.equal(TR.DEALS.length,8);
+ for(const d of TR.DEALS){d.cl.forEach(c=>{assert.equal(c.o.filter(o=>o.real).length,1,d.name+' '+c.s);c.o.forEach(o=>assert.equal(o.v.length,d.seats.length,d.name+' '+o.t))});d.seats.forEach(k=>assert(TR.SEATS[k]&&d.says[k].length===2,d.name+' '+k));
+  // what really happened has to work, and most deals have to fail
+  assert(TR.vote(d,TR.history(d)).ok,d.name+': the real deal fails');const a=every(d),w=a.filter(p=>TR.vote(d,p).ok).length;assert(w<=a.length*.26,d.name+': '+w+' of '+a.length+' deals work')}
+ const c=TR.CLASS;for(let n=2;n<=6;n++){const d={...c,seats:c.seats.slice(0,n),need:n};assert(every(d).some(p=>TR.vote(d,p).ok),n+' colonies can never all join')}
+ assert.equal(TR.count([0,1,1,2],3),1);assert.equal(TR.count([0,1],3),-1);assert.deepEqual(TR.final([3,-1,1,0]),[7,0,5,0])}
+const hub=fs.readFileSync(path.join(D,'games/index.html'),'utf8');for(const g of ['game-coast-to-coast','game-river-race','game-badlands-dig','game-bridge-crew','game-wetland-keeper','game-silk-road-caravan','game-stop-the-press','game-party-planner','game-blackout','game-sky-fleet','game-lighthouse','game-rescue-robot','game-word-forge','game-confederation']){assert(hub.includes('interactives/'+g+'/index.html'),g);assert(fs.existsSync(path.join(D,'assets/games/img',g+'.jpg')),g+' picture')}
 console.log(`Games OK: rules, ${total} questions in ${idx.length} units, all four subjects`);
