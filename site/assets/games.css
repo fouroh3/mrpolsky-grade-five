@@ -2,7 +2,12 @@
 .games-page{max-width:1240px;margin:0 auto;padding:1rem 0 2.5rem}
 .games-head{background:#17443a;color:#fff3d6;border-radius:22px;padding:clamp(1.1rem,3vw,2rem)}
 .games-head h1{margin:0;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;color:inherit}
-.games-head p{margin:.5rem 0 1rem;color:#dfe9dc;max-width:46ch}
+.games-head p{margin:.5rem 0 0;color:#dfe9dc;max-width:46ch}
+.games-own{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem}.games-own .game-card{grid-column:span 2}.games-own .game-card:nth-child(-n+2){grid-column:span 3}.game-card{display:grid}
+.game-subject{font:700 .92rem/1 "DM Sans",sans-serif;background:#17443a;color:#fff3d6;border-radius:999px;padding:.38rem .75rem}
+.games-review{background:#e7f0ea;border-radius:22px;padding:clamp(1rem,2.4vw,1.8rem);margin-top:2.2rem}.games-page .games-review h2{margin-top:0}.games-page h3{margin:1.5rem 0 .6rem;font-size:1.2rem}
+.games-all{margin:.9rem 0 0;font-weight:700}
+@media(max-width:900px){.games-own .game-card,.games-own .game-card:nth-child(-n+2){grid-column:span 3}.games-own .game-card:last-child{grid-column:span 6}}@media(max-width:620px){.games-own .game-card:nth-child(n){grid-column:span 6}}
 .games-pick{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
 .games-pick label{font-weight:700}
 .games-pick select{flex:1 1 260px;min-width:0;max-width:560px;min-height:50px;border-radius:12px;border:0;padding:0 .9rem;font:inherit;font-weight:700;background:#fffaf0;color:#2e1d12}
@@ -14,5 +19,8 @@
 .game-body{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;padding:1rem 1.2rem 1.2rem}
 .game-name{font:800 1.6rem/1.1 Manrope,sans-serif}.game-facts{font-size:.92rem;opacity:.8}.game-body .primary{margin-top:.4rem}
 .game-play:hover .game-name,.game-play:focus-visible .game-name{text-decoration:underline}
-.games-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem}.games-home .game-body{padding:.7rem 1rem .9rem;gap:.15rem}.games-home .game-name{font-size:1.2rem}
-@media(max-width:560px){.games-home .game-play{display:grid;grid-template-columns:128px 1fr;align-items:center}}
+.games-home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.games-home .game-body{padding:.7rem 1rem .9rem;gap:.15rem}.games-home .game-name{font-size:1.2rem}
+@media(max-width:1000px){.games-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.games-home{grid-template-columns:minmax(0,1fr)}.games-home .game-play{display:grid;grid-template-columns:128px 1fr;align-items:center}}
+.dark .games-review{background:#14302a}
+.games-own .game-play{display:flex;flex-direction:column}.games-own .game-body{flex:1}.games-own .game-body .primary{margin-top:auto}
