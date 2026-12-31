@@ -46,5 +46,10 @@ for(const i of idx){const b=JSON.parse(fs.readFileSync(path.join(D,'assets/games
  assert(short>=8,i.id+': only '+short+' short questions for Coast to Coast');
  const bd=S.board(b.q.map(([l,q,o,a,x,h])=>({l,q,o,a,x,h,u:b.title})),same),used=bd.flatMap(c=>c.q.map(q=>q.q+q.o[q.a]));
  assert(bd.length===5&&bd.every(c=>c.q.length===4),i.id+': too few questions for a Badlands Dig board');assert.equal(new Set(used).size,20,i.id+': a Badlands Dig board repeats a question')}
+const PR=rules('game-stop-the-press','PressRules');{const kinds=new Set();for(const st of PR.STORIES){const p=PR.parse(st);assert.equal(st.heads.length,3,st.id);assert(st.heads[0].length<=34&&st.heads[1].length<=34&&st.heads[2].length>=75,st.id+' headline lengths');
+ assert.equal(p.s.filter(s=>s.x).length,1,st.id+': one sentence to cut');assert(p.n>=7&&p.n<=8,st.id+': '+p.n+' mistakes');const seen=[];
+ p.s.forEach(s=>{assert(s.k.length>2);s.k.forEach(t=>{if(!t.bad){assert(!/[{}|~]/.test(t.x),st.id+' '+t.x);return}seen.push(t.e);kinds.add(t.kind);assert(!s.x,'no mistakes in the sentence that gets cut');assert.equal(new Set([t.bad,t.good,t.alt]).size,3,st.id+' '+t.bad);assert(t.why.length>15)})});
+ assert.deepEqual([...seen],seen.map((_,i)=>i));assert.equal(PR.sales(p.n,p.n,true,true),p.n*100+400);assert(PR.sales(p.n-1,p.n,true,true)<PR.sales(p.n,p.n,true,true))}
+ assert(kinds.size>=12,'kinds of mistakes: '+kinds.size)}
 const hub=fs.readFileSync(path.join(D,'games/index.html'),'utf8');for(const g of ['game-coast-to-coast','game-river-race','game-badlands-dig']){assert(hub.includes('interactives/'+g+'/index.html'),g);assert(fs.existsSync(path.join(D,'assets/games/img',g+'.jpg')),g+' picture')}
 console.log(`Games OK: rules, ${total} questions in ${idx.length} units, all four subjects`);
