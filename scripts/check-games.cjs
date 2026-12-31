@@ -16,6 +16,13 @@ assert.deepEqual([1,2,3,4,5,8].map(R.isWhite),[false,false,false,true,false,true
 assert.equal(C.due([{at:5},{at:3}],3),1,'a missed question comes back when it is due');assert.equal(C.due([{at:5}],4),-1);assert.equal(C.due([],9),-1);
 const S=rules('game-badlands-dig','DigRules'),same=a=>a.slice();
 assert.deepEqual(S.pay(3,1,[true,true,false],400),[200,400,0]);assert.deepEqual(S.pay(2,0,[false,true],100),[0,50]);assert(S.opens([false,true])&&!S.opens([false,false]));assert.deepEqual(S.best([3,9,9]),[1,2]);assert(S.DAY>=20,'the day is long enough to open every rock');
+const B=rules('game-bridge-crew','BridgeRules');{let seed=7,n=0;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ // read a written length back and compare it with the marks, using whole-number arithmetic only
+ const worth=(l,marks,D)=>l.t==='d'?Math.round(+l.v*1000)*D===marks*1000:(l.w*l.d+l.n)*D===marks*l.d;
+ for(const kind of ['frac','dec','mix'])for(let tier=1;tier<=5;tier++)for(let i=0;i<400;i++){const q=B.make(kind,tier,rnd),at=kind+tier+' '+JSON.stringify(q);assert(q,at);n++;
+  assert.equal(q.placed.reduce((a,b)=>a+b,0)+q.k*q.ans,q.total,at);assert(q.ans>0&&q.ans<2*q.D&&q.total<=2*q.D,at);assert(worth(q.lt,q.total,q.D),'gap label '+at);q.placed.forEach((p,j)=>assert(worth(q.lp[j],p,q.D),'beam label '+at));assert(q.D<=20,at);
+  const rd=B.red(q.ans,q.D);assert(worth(rd,q.ans,q.D),at);if(kind==='mix')assert(q.D%4===0&&q.lt.t==='d',at)}
+ assert.deepEqual([0,1,2,9].map(B.gold),[3,2,1,1]);assert.equal(B.plan('both',10).length,10);assert.equal(B.plan('frac',8).length,8);assert(n===6000)}
 const idx=JSON.parse(fs.readFileSync(path.join(D,'assets/games/index.json')));let total=0;
 const subj=new Set(idx.map(i=>i.subject));for(const s of ['math','social','science','la'])assert(subj.has(s),'no games questions for '+s);
 for(const i of idx){const b=JSON.parse(fs.readFileSync(path.join(D,'assets/games',i.id+'.json')));assert.equal(b.q.length,i.n);total+=i.n;let short=0;

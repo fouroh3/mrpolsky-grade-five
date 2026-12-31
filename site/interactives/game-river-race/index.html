@@ -57,7 +57,7 @@ var NAMES=['Loons','Otters','Moose','Foxes','Bears','Herons','Wolves','Beavers']
 var all=[],N=4,names=NAMES.slice(),LEN=10,SEC=30,S=null,poolE=[],poolH=[],timer=null,left=0;
 /* ---- Scene: a river running left to right, start dock to finish camp ---- */
 var cv=$('cv'),R=K.renderer(cv),scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,1,1600);
-if(!R){$('home').innerHTML='<div class="card"><h2>This game needs 3D graphics</h2><p>This device or browser can’t show them. Class Showdown works without them.</p><a class="go two" href="../../games/index.html" target="_top">All games</a></div>';return}
+if(!R){$('home').innerHTML='<div class="card"><h2>This game needs 3D graphics</h2><p>This device or browser can’t show them.</p><a class="go two" href="../../games/index.html" target="_top">All games</a></div>';return}
 scene.fog=new T.Fog(K.C('#f0c9a0'),210,520);scene.add(K.sky('#3a78b8','#f2b98a','#ffe2b0'));
 scene.add(new T.HemisphereLight(K.C('#ffe9cf'),K.C('#3f6b50'),.7));var sun=new T.DirectionalLight(K.C('#ffdba6'),2);sun.position.set(-70,80,50);sun.castShadow=true;sun.shadow.mapSize.set(2048,1536);var sc=sun.shadow.camera;sc.left=-95;sc.right=95;sc.top=70;sc.bottom=-60;sc.far=300;sun.shadow.bias=-.0007;scene.add(sun);
 var X0=-47,X1=49,HALF=21,water=K.water(700,64,'#17596b','#4fa6a4');water.material.uniforms.flow.value.set(3.2,0);scene.add(water);
