@@ -23,6 +23,14 @@ const B=rules('game-bridge-crew','BridgeRules');{let seed=7,n=0;const rnd=()=>(s
   assert.equal(q.placed.reduce((a,b)=>a+b,0)+q.k*q.ans,q.total,at);assert(q.ans>0&&q.ans<2*q.D&&q.total<=2*q.D,at);assert(worth(q.lt,q.total,q.D),'gap label '+at);q.placed.forEach((p,j)=>assert(worth(q.lp[j],p,q.D),'beam label '+at));assert(q.D<=20,at);
   const rd=B.red(q.ans,q.D);assert(worth(rd,q.ans,q.D),at);if(kind==='mix')assert(q.D%4===0&&q.lt.t==='d',at)}
  assert.deepEqual([0,1,2,9].map(B.gold),[3,2,1,1]);assert.equal(B.plan('both',10).length,10);assert.equal(B.plan('frac',8).length,8);assert(n===6000)}
+const W=rules('game-wetland-keeper','MarshRules');{const ids=Object.keys(W.SP);let seed=11,n=0;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ ids.forEach(i=>W.SP[i].e.forEach(f=>assert(W.SP[f],i+' eats unknown '+f)));
+ for(let g=0;g<600;g++){let st={w:3,on:[],strip:false,gold:false},used=[];for(let i=0;i<10;i++){const ev=W.choose(st,i,used,true,rnd);assert(W.EV[ev],'event');
+  for(let k=0;k<2;k++){const a=['up','down','strip','net',...ids].filter(j=>W.job(st,j)),j=a[Math.floor(rnd()*a.length)],r=W.job(st,j);if(!r.left){st={w:r.w,on:r.on,strip:r.strip,gold:r.gold};if(ids.includes(j))assert(st.on.includes(j))}else assert(!r.on.includes(j))}
+  const h=W.happen(st,ev),gone=h.lost.map(l=>l.id);n++;assert.equal(new Set(gone).size,gone.length);assert.deepEqual([...gone,...h.st.on].sort(),[...st.on].sort());
+  // whoever is left really can live here, and nobody was removed who still had food, water and no direct hit
+  h.st.on.forEach(x=>assert(W.stays(h.st,x),x+' should have gone after '+ev));h.lost.filter(l=>l.why==='food').forEach(l=>assert(W.SP[l.id].e.length&&!W.foods(h.st,l.id).length));
+  assert.equal(W.mark(gone,h.lost),3);if(gone.length)assert.equal(W.mark([],h.lost),0);st=h.st;used.push(ev)}}assert(n===6000)}
 const idx=JSON.parse(fs.readFileSync(path.join(D,'assets/games/index.json')));let total=0;
 const subj=new Set(idx.map(i=>i.subject));for(const s of ['math','social','science','la'])assert(subj.has(s),'no games questions for '+s);
 for(const i of idx){const b=JSON.parse(fs.readFileSync(path.join(D,'assets/games',i.id+'.json')));assert.equal(b.q.length,i.n);total+=i.n;let short=0;
