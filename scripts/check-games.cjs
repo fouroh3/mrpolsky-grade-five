@@ -31,6 +31,14 @@ const W=rules('game-wetland-keeper','MarshRules');{const ids=Object.keys(W.SP);l
   // whoever is left really can live here, and nobody was removed who still had food, water and no direct hit
   h.st.on.forEach(x=>assert(W.stays(h.st,x),x+' should have gone after '+ev));h.lost.filter(l=>l.why==='food').forEach(l=>assert(W.SP[l.id].e.length&&!W.foods(h.st,l.id).length));
   assert.equal(W.mark(gone,h.lost),3);if(gone.length)assert.equal(W.mark([],h.lost),0);st=h.st;used.push(ev)}}assert(n===6000)}
+const Q=rules('game-silk-road-caravan','SilkRules');{let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,gi=Object.keys(Q.GOODS);
+ for(let i=0;i<8;i++)for(const a of Q.WEST[i])for(const b of Q.WEST[i+1])assert(Q.road(a,b),'no road '+a+' '+b);
+ Object.values(Q.TOWN).forEach(t=>t.sell.forEach(g=>assert(Q.GOODS[g])));
+ // silk only gains going west, jade, horses and glass only going east (as in the Roads of Trade lesson)
+ for(let c=1;c<=8;c++)assert(Q.price('silk',c)>Q.price('silk',c-1));for(const g of ['jade','horses','glass'])for(let c=0;c<Q.GOODS[g].s;c++)assert(Q.price(g,c)>Q.price(g,c+1));
+ for(let d=1;d<40;d++){const w=Q.water(d);assert(w*4>=d&&(w-1)*4<d);assert.equal(Q.trip({silk:5},w,d,false,false,3).lost.length,0);assert.equal(Q.trip({silk:5},w-1,d,false,false,3).lost.length,2);assert.equal(Q.trip({silk:5},w,d,true,true,3).lost.length,0);assert.equal(Q.trip({},0,d,true,false,3).lost.length,0)}
+ for(let i=0;i<500;i++){const d=Q.deal(rnd,[],i%2===0,[]);assert(d&&d.o.length===3);const g=d.o.map(o=>o.gain).sort((a,b)=>b-a);assert(g[0]>g[1]+1&&g[1]>g[2],'one clear best');assert.equal(Q.TOWN[d.b].c>Q.TOWN[d.a].c,i%2===0);d.o.forEach(o=>assert.equal(o.gain,Q.price(o.g,Q.TOWN[d.b].c)-Q.price(o.g,Q.TOWN[d.a].c)));
+  const best=d.o.findIndex(o=>o.gain===g[0]);assert.equal(Q.earn(d,[best])[0],g[0]);assert(Q.earn(d,[best,best])[0]<g[0])}}
 const idx=JSON.parse(fs.readFileSync(path.join(D,'assets/games/index.json')));let total=0;
 const subj=new Set(idx.map(i=>i.subject));for(const s of ['math','social','science','la'])assert(subj.has(s),'no games questions for '+s);
 for(const i of idx){const b=JSON.parse(fs.readFileSync(path.join(D,'assets/games',i.id+'.json')));assert.equal(b.q.length,i.n);total+=i.n;let short=0;
