@@ -1,0 +1,16 @@
+/* Shared base for the Grade 5 game pages (inside site/interactives/game-*). */
+:root{--ink:#102345;--muted:#536481;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--blue:#1464ed;--ok:#0f9d6e;--no:#d6336c;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--blue:#7fb0ff;--ok:#34d399;--no:#fb7185;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:Manrope,"DM Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-weight:800;text-decoration:none;color:var(--ink)}
+.gc-btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .gc-btn.pri{color:#0d192b}
+.gc-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:520px;margin:20px auto;text-align:center}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gc-tools{display:flex;gap:6px}
+.gc-ic{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(128,140,170,.4);background:rgba(255,255,255,.08);font-size:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

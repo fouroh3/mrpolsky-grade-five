@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Games - rules and question banks
+        run: node scripts/check-games.cjs
       - name: Adaptive practice - engine tests and built-page checks
         run: node scripts/check-adaptive.cjs
       - name: Adaptive practice - independent answer check in Python

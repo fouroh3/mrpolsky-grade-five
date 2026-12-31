@@ -68,7 +68,7 @@ PIG = {
  'examples': [{'title': 'Look closer: why did a small thing grow so big?', 'steps': ['The pig was not the real problem. The real problem was who owned the islands.', 'Both sides already had soldiers nearby, and both thought backing down would look weak.', 'When a small event meets a big, unsolved problem, trouble grows fast. Waiting and talking can cool things down.']}],
  'misconception': {'claim': '“Wars always start because of big reasons.”', 'why': 'Sometimes a small event lights an old fight. The pig was a spark. The border question was the fuel.'},
  'practice': [
-  mc('What was the pig’s owner?', ['The Hudson’s Bay Company', 'The US Army', 'The Mounties'], 0, 'A British company owned the pig.', {1: 'The US Army sent soldiers.', 2: 'The Mounties did not exist yet.'}),
+  mc('Who owned the pig?', ['The Hudson’s Bay Company', 'The US Army', 'The Mounties'], 0, 'A British company owned the pig.', {1: 'The US Army sent soldiers.', 2: 'The Mounties did not exist yet.'}),
   mc('What did the admiral choose?', ['To wait and talk', 'To fire the cannons', 'To sail home right away'], 0, 'Baynes refused to start a war.', {1: 'He did not fire.', 2: 'He stayed and waited.'}),
   mc('How many people were killed in the Pig War?', ['None, except the pig', 'About 100', 'About 10'], 0, 'It was a war without a battle.', {1: 'Nobody was killed.', 2: 'Nobody was killed.'}),
   mc('Which side got the San Juan Islands in 1872?', ['The United States', 'Britain', 'Nobody'], 0, 'The Kaiser’s experts chose the Haro Strait line.', {1: 'The decision went the other way.', 2: 'The islands now belong to the US.'}),
