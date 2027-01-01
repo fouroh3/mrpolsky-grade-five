@@ -1,8 +1,9 @@
 """fur and feathers: thin blades on a body, coloured point by point"""
 from kit2 import *
+FK=1
 def fur(o,n,length,width,col,lie=.75,flow=None,mat=None,seed=1,name='fur',keep=None,curl=.25):
     """col(x,y,z,nx,ny,nz)->hex; flow(x,y,z)->direction the hair lies (game axes)"""
-    r=random.Random(seed);me=o.data;me.calc_loop_triangles();A=np.array([t.area for t in me.loop_triangles]);cs=np.cumsum(A/A.sum());V=[];F=[];C=[];M=o.matrix_world
+    n=int(n*FK);width*=FK**-.5;r=random.Random(seed);me=o.data;me.calc_loop_triangles();A=np.array([t.area for t in me.loop_triangles]);cs=np.cumsum(A/A.sum());V=[];F=[];C=[];M=o.matrix_world
     for k in range(n):
         t=me.loop_triangles[min(len(A)-1,int(np.searchsorted(cs,r.random())))];a,b=r.random(),r.random()
         if a+b>1:a,b=1-a,1-b
