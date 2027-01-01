@@ -22,7 +22,7 @@ p.rep("world.add(terrain());var P=[],x=-34;","world.add(terrain());var TI=[[],[]
 p.rep("deck(P,x,g.x-x,0,W1,1);for(var b=Math.max(2,x+4.5);b<g.x-3;b+=5)bent(P,b);if(g.x>2){bent(P,g.x-.6,1);bent(P,g.x+g.w+.6,1)}","deck(world,x,g.x-x,0,TI);for(var b=Math.max(2,x+4.5);b<g.x-3;b+=5)bent(BE,b);if(g.x>2){bent(BB,g.x-.6);bent(BB,g.x+g.w+.6)}")
 p.cut("P.push([boxG,'#414a66',g.x+g.w/2,-1.5","x=g.x+g.w});","world.add(prof(IP,g.w+2.2,iron,g.x-1.1,-1.42,s*1.55))});bent(PO,g.x-.12);bent(PO,g.x+g.w+.12);for(var n=1;n<4;n++)world.add(slab(.18,.18,3.2,iron,g.x+g.w*n/4,-1.72,0));")
 p.cut("deck(P,x,XE+62-x","gaps.forEach(function(g){var q=g.q;if(q.placed[0])","deck(world,x,XE+62-x,0,TI);for(var b=x+4.5;b<XE-2;b+=5)bent(BE,b);TI.forEach(function(l,i){if(l.length)ST.many('tie'+i,l,world)});ST.many('bent',BE,world);if(BB.length)ST.many('bentB',BB,world);ST.many('post',PO,world);\n ")
-p.cut("var o=new T.Object3D(),t=new T.InstancedMesh(FIR","function put(g,w,x,old){","""var TL=[];for(var i=0;i<9000&&TL.length<760;i++){var X=-120+K.hash(i,1)*(XE+240),Z=K.hash(i,2)>.86?12+K.hash(i,5)*16:-9-Math.pow(K.hash(i,3),1.35)*105,y=land(X,Z);if(y<PIT+1.2||y>34)continue;var sl=Math.abs(land(X+1.5,Z)-y)+Math.abs(land(X,Z+1.5)-y);if(sl>2.6)continue;if(Z>0&&(X<4||X>XE-6))continue;if(X>XE-4&&X<XE+54&&Z>-25)continue;if(X<4&&X>-60&&Z>-14)continue;if(X<-26&&Z>-34)continue;if(K.noise(X*.05,Z*.05)<.33)continue;TL.push({x:X,y:y-.2,z:Z,s:4.6+K.hash(i,6)*5,c:'#f4e9ee'})}OD.forest('fir',TL,{par:world,snow:.68,sway:.005});
+p.cut("var o=new T.Object3D(),t=new T.InstancedMesh(FIR","function put(g,w,x,old){","""var TL=[];for(var i=0;i<9000&&TL.length<760;i++){var X=-120+K.hash(i,1)*(XE+240),Z=K.hash(i,2)>.86?12+K.hash(i,5)*16:-9-Math.pow(K.hash(i,3),1.35)*105,y=land(X,Z);if(y<PIT+1.2||y>34)continue;var sl=Math.abs(land(X+1.5,Z)-y)+Math.abs(land(X,Z+1.5)-y);if(sl>2.6)continue;if(Z>0&&(X<4||X>XE-6))continue;if(X>XE-4&&X<XE+54&&Z>-25)continue;if(X<4&&X>-60&&Z>-14)continue;if(X<-26&&Z>-34)continue;if(K.noise(X*.05,Z*.05)<.33)continue;TL.push({x:X,y:y-.2,z:Z,s:4.6+K.hash(i,6)*5,c:'#f4e9ee',c:'#9dc4a4'})}OD.forest('fir',TL,{par:world,snow:.34,sway:.005});
  function pl(n,x,y,z,ry,s){var g=ST.put(n);g.position.set(x,y,z);g.rotation.y=ry||0;g.scale.setScalar(s||1);world.add(g);return g}
  pl('portal',-25.6,0,0);
  /* gold town at the end */
@@ -51,4 +51,5 @@ p.rep("water.material.uniforms.t.value=time;","ST.tick(dt,RM?0:time);")
 p.rep("sky.position.copy(P0);","")
 p.rep("window.__bridge={","window.__bridge=X3.test;var api={")
 p.rep("skip=false}};\n})();","skip=false}};Object.defineProperties(X3.test,Object.getOwnPropertyDescriptors(api));ST.go([built]);\n})();")
+p.rep('.seg button{min-height:44px}','.seg{flex-wrap:nowrap;gap:4px}.seg button{min-height:44px;min-width:36px;font-size:14px;padding:0 4px}')
 p.save()

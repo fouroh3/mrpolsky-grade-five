@@ -29,9 +29,9 @@ p.cut("(function(){var P=[],C=[],G1=","/* water: a clear front pane","""var LAND
  /* grass, roses and trees */
  var L=[];for(i=0;i<14000&&L.length<4200;i++){var x0=-52+K.hash(i,11)*104,z0=7.6-Math.pow(K.hash(i,12),1.5)*36,y0=ground(x0,z0);if(y0<.3||K.noise(x0*.2+3,z0*.2)<.12)continue;L.push({x:x0,y:y0-.06,z:z0,s:.5+K.hash(i,13)*.75,c:['#b9cc7a','#a8c06a','#cfd08a'][i%3]})}near.push(OD.forest('grass',L,{sway:.03,shadow:false,tilt:.2}));
  var R1=[];for(i=0;i<700&&R1.length<60;i++){x0=-30+K.hash(i,21)*60;z0=-13+K.hash(i,22)*20;y0=ground(x0,z0);if(y0<.7)continue;o=new T.Object3D();o.position.set(x0,y0,z0);o.rotation.y=i;o.scale.setScalar(.9+K.hash(i,23)*.6);R1.push(o)}ST.many('rose',R1,scene);
- var A=[];for(i=0;i<1400&&A.length<230;i++){x0=-130+K.hash(i,31)*260;z0=-23-Math.pow(K.hash(i,32),1.6)*92;if(K.noise(x0*.05+9,z0*.05)<.5||(z0>-90&&x0>-8&&x0<26))continue;A.push({x:x0,y:ground(x0,z0)-.15,z:z0,s:4.6+K.hash(i,33)*3.6,c:['#ffffff','#e9f2c8','#dfeec0'][i%3]})}
- [[-17,-9,1.1],[-20,-6,.9],[-21.5,-11,1.25],[-26,-8,1.2],[19,-9,1.1],[22,-7,.95],[25,-10,1.2],[30,-8,1.3]].forEach(function(q){A.push({x:q[0],y:ground(q[0],q[1])-.1,z:q[1],s:q[2]*6})});near.push(OD.forest('leaf',A,{sway:.006,receive:false}));
- var B=[];for(i=0;i<60;i++){x0=(i%2?1:-1)*(17+K.hash(i,41)*34);z0=-14+K.hash(i,42)*17;B.push({x:x0,y:ground(x0,z0)-.1,z:z0,s:1.1+K.hash(i,43)*1.3})}near.push(OD.forest('shrub',B,{sway:.008,receive:false}));
+ var A=[];for(i=0;i<1400&&A.length<230;i++){x0=-130+K.hash(i,31)*260;z0=-23-Math.pow(K.hash(i,32),1.6)*92;if(K.noise(x0*.05+9,z0*.05)<.5||(z0>-90&&x0>-8&&x0<26))continue;A.push({x:x0,y:ground(x0,z0)-.15,z:z0,s:4.6+K.hash(i,33)*3.6,c:['#aac47a','#9db86a','#b9cb84'][i%3]})}
+ [[-17,-9,1.1],[-20,-6,.9],[-21.5,-11,1.25],[-26,-8,1.2],[19,-9,1.1],[22,-7,.95],[25,-10,1.2],[30,-8,1.3]].forEach(function(q){A.push({x:q[0],y:ground(q[0],q[1])-.1,z:q[1],s:q[2]*6,c:'#a6c074'})});near.push(OD.forest('leaf',A,{sway:.006,receive:false}));
+ var B=[];for(i=0;i<60;i++){x0=(i%2?1:-1)*(17+K.hash(i,41)*34);z0=-14+K.hash(i,42)*17;B.push({x:x0,y:ground(x0,z0)-.1,z:z0,s:1.1+K.hash(i,43)*1.3,c:'#9fb56e'})}near.push(OD.forest('shrub',B,{sway:.008,receive:false}));
  /* grain elevator, bins and fence */
  function pl(n,x,z,ry,s,dy){var e=ST.put(n);e.position.set(x,ground(x,z)+(dy||0),z);e.rotation.y=ry||0;e.scale.setScalar(s||1);scene.add(e);return e}
  pl('elev',11,-88,-.35,.8,-.4);pl('bin',-1.5,-86,0,.85,-.2);pl('bin',-6,-88.5,0,.85,-.2);
@@ -70,7 +70,7 @@ p.cut("m=i%3?new T.Mesh(once('sed'","if(z>7.4)z=7.4;","m=mk(i%3?'sedge':'willow'
 p.rep("var PIC={};(function(){var s=new T.Scene(),c=","var PIC={};function pics(){var s=new T.Scene(),c=")
 p.rep("s.add(new T.HemisphereLight(0xffffff,0x8fa08a,1));","s.environment=scene.environment;s.add(new T.HemisphereLight(0xffffff,0x8fa08a,.1));")
 p.rep("new T.DirectionalLight(0xfff2d6,1.5);l.position.set(3,6,7)","new T.DirectionalLight(0xfff2d6,1.1);l.position.set(3,6,7)")
-p.rep("s.remove(o)})})();","s.remove(o)});size()}")
+p.rep("s.remove(o)})})();","s.remove(o)});size();[].forEach.call(document.querySelectorAll('#cards [data-id]'),function(b){var i=b.querySelector('img');if(i)i.src=PIC[b.dataset.id]})}")
 p.cut("var g=new T.IcosahedronGeometry(.16,0),m=new T.MeshBasicMaterial({color:0xeafcff});","for(var i=0;i<40;i++)","var g=new T.SphereGeometry(.11,12,8),m=new T.MeshStandardMaterial({color:0xdff4f6,roughness:.05,transparent:true,opacity:.75});")
 p.rep("size:.22}));flakes.visible","size:.3,map:GLOW,transparent:true,depthWrite:false}));flakes.visible")
 p.cut("var u=sky.material.uniforms;u.a.value.copy","scene.fog.color.copy","U.snow.value=look.snow;")
@@ -82,4 +82,6 @@ p.rep(" clouds.forEach(function(c,i){c.position.x+=dt*.7;if(c.position.x>170)c.p
 p.rep("sky.position.copy(P0);","ST.tick(dt,RM?0:time);")
 p.rep("window.__marsh={","window.__marsh=X3.test;var api={")
 p.rep("skip=false}};\n})();","skip=false}};Object.defineProperties(X3.test,Object.getOwnPropertyDescriptors(api));ST.go([built.then(pics)]);\n})();")
+p.rep("@media(max-width:560px){#full","@media(min-width:561px) and (max-width:1120px){.c{font:700 11.5px/1.05 'DM Sans';letter-spacing:-.03em}}\n@media(max-width:560px){#full")
+p.rep('.seg button{min-height:44px}','.seg{flex-wrap:nowrap;gap:4px}.seg button{min-height:44px;min-width:36px;font-size:14px;padding:0 4px}')
 p.save()

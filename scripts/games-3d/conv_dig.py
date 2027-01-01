@@ -9,11 +9,14 @@ p.cut("var ST=['#8f4a30'","function hill(x,z)","var TW=8,TD=6.3,W2=20,D2=TD*2;\n
 p.cut("(function(){var P=[],s=3;","/* rocks: one layered block","""var GR=[['sand_03',9,'#c9b499'],['sand_01',6,'#cdb496'],['rock_face_03',9,'#c4b4a2']];GR.forEach(function(t){RL.tex(ST.at+'ground/'+t[0]+'.webp');RL.tex(ST.at+'ground/'+t[0]+'-n.webp',1)});
 function put(n,x,z,ry,s,y,par){var g=ST.put(n);g.position.set(x,y==null?high(x,z):y,z);g.rotation.y=ry||0;g.scale.setScalar(s||1);(par||scene).add(g);return g}
 /* rain has cut gullies into the hills; the ground near the dig is flat */
-function high(x,z){var y=hill(x,z),k=Math.min(1,y/9);if(y<=0)return y+(K.fbm(x*.3,z*.3)-.5)*.1;var g=Math.abs(K.noise(x*.16+y*.02,z*.16)-.5)*2;return y-k*(1-Math.min(1,g*3.2))*2.6+(K.fbm(x*.3,z*.3)-.5)*(.1+k*2.4)}
+/* every hoodoo stands on its own level spot */
+var HOO=[[-30,-24,1.5,0],[-24.5,-29,1,1],[29,-26,1.35,2],[34,-19,.95,1],[-35,-14,.9,0]];
+function high(x,z){var y=high0(x,z);HOO.forEach(function(h){var d=Math.hypot(x-h[0],z-h[1])/h[2];if(d>6)return;if(h[4]==null)h[4]=high0(h[0],h[1]);var k=Math.max(0,Math.min(1,(6-d)/2.8));y+=(h[4]-y)*k*k*(3-2*k)});return y}
+function high0(x,z){var y=hill(x,z),k=Math.min(1,y/9);if(y<=0)return y+(K.fbm(x*.3,z*.3)-.5)*.1;var g=Math.abs(K.noise(x*.16+y*.02,z*.16)-.5)*2;return y-k*(1-Math.min(1,g*3.2))*2.6+(K.fbm(x*.3,z*.3)-.5)*(.1+k*2.4)}
 function pit(x,z){var o=Math.max(Math.abs(x)-W2,Math.abs(z)-D2)+(K.noise(x*.7,z*.7)-.5)*.5,t=Math.max(0,Math.min(1,(o+.05)/.8));t=t*t*(3-2*t);return (-1.02+(K.fbm(x*.5,z*.5)-.5)*.16)*(1-t)+t*(high(x,z)+.05+.16*Math.exp(-Math.pow((o-1.3)/.7,2)))}
 (function(){var mix=function(x,z,y){return [Math.max(0,Math.min(1,1.5-Math.hypot(Math.max(0,Math.abs(x)-W2-4),Math.max(0,Math.abs(z)-D2-4))/5)),0,1]},L={tex:GR,strata:2.3,rock:[.16,.34],bump:1.3,edge:.7,cast:true,mix:mix};
  OD.land(Object.assign({key:'a',w:320,d:236,x:0,z:-44,nx:250,nz:190,h:function(x,z){var i=Math.min(W2+3.2-Math.abs(x),D2+3.2-Math.abs(z));return high(x,z)-(i>0?Math.min(3,i*1.5):0)}},L));OD.land(Object.assign({key:'a',w:W2*2+10,d:D2*2+10,nx:190,nz:130,h:pit},L));
- [[-30,-24,1.5,0],[-24.5,-29,1,1],[29,-26,1.35,2],[34,-19,.95,1],[-35,-14,.9,0]].forEach(function(p,i){var m=99,q=p[2]*2.6;for(var a=0;a<12;a++)m=Math.min(m,high(p[0]+Math.cos(a*.5236)*q,p[1]+Math.sin(a*.5236)*q));put('hoo'+p[3],p[0],p[1],i*2,p[2]*.95,m+.35)});
+ HOO.forEach(function(p,i){put('hoo'+p[3],p[0],p[1],i*2,p[2]*.95,high(p[0],p[1])+.3)});
  var S=[],W=[];for(var i=0;i<420;i++){var x=(K.hash(i,1)-.5)*150,z=-70+K.hash(i,2)*112;if(Math.abs(x)<W2+3&&Math.abs(z)<D2+3)continue;var y=high(x,z),sl=Math.abs(high(x+1,z)-y)+Math.abs(high(x,z+1)-y);if(sl>1.1)continue;var near=Math.abs(x)<30&&Math.abs(z)<19;if(i%4)W.push({x:x,y:y-.06,z:z,s:.6+K.hash(i,3)*.8,c:'#cdb884'});else if(!near)S.push({x:x,y:y-.1,z:z,s:1.1+K.hash(i,3)*1.3,c:'#a9ad84'})}OD.forest('shrub',S,{sway:.01});OD.forest('grass',W,{sway:.02,shadow:false});
  var C=[];for(i=0;i<110;i++){x=(K.hash(i,11)-.5)*84;z=-30+K.hash(i,12)*52;if(Math.abs(x)<W2+1.3&&Math.abs(z)<D2+1.3)continue;var o=new T.Object3D(),q=.25+Math.pow(K.hash(i,13),3)*1.9;o.position.set(x,high(x,z)+q*.1,z);o.rotation.set(i,i*2,i*3);o.scale.setScalar(q);C.push(o)}[0,1,2].forEach(function(k){ST.many('chip'+k,C.filter(function(_,i){return i%3===k}),scene)});
  /* camp */

@@ -220,10 +220,11 @@ function setBags(n){bagN=n}
 /* ---- seats ---- */
 var seats=[];function clearSeats(){seats.forEach(function(s){scene.remove(s.g,s.c,s.w);if(s.p)RL.free(s.p)});seats=[];falling=[]}
 /* people load when their deal needs them */
-function sit(keys,again){clearSeats();var n=keys.length,sp=[0,0,50,92,110,128,140][n]*PI/180;keys.forEach(function(k,i){var a=n===1?0:-sp/2+sp*i/(n-1),x=Math.sin(a)*(RX+1.35),z=-Math.cos(a)*(RZ+1.45)+.15,f=k==='ca'&&S&&/1948|1993/.test(S.year)?'ca'+S.year:k,g=new T.Group(),c=chair(),w=scales(),ry=Math.atan2(0-x,3.4-z);g.scale.setScalar(U);g.position.set(x,PY,z);g.rotation.y=ry;g.userData={yes:0,no:0,up:0};c.position.set(x-Math.sin(ry)*.25,0,z-Math.cos(ry)*.25);c.rotation.y=ry;w.scale.setScalar(n>4?1.02:1.15);w.position.set(Math.sin(a)*(RX-2),TY,-Math.cos(a)*(RZ-1.45)+.1);scene.add(g,c,w);var s={k:k,g:g,c:c,w:w,x:x,z:z,ry:ry,i:i};seats.push(s);
+function sit(keys,again){var was=again?seats.map(function(q){return [q.w.userData.v||0,q.tag]}):[];clearSeats();var n=keys.length,sp=[0,0,50,92,110,128,140][n]*PI/180;keys.forEach(function(k,i){var a=n===1?0:-sp/2+sp*i/(n-1),x=Math.sin(a)*(RX+1.35),z=-Math.cos(a)*(RZ+1.45)+.15,f=k==='ca'&&S&&/1948|1993/.test(S.year)?'ca'+S.year:k,g=new T.Group(),c=chair(),w=scales(),ry=Math.atan2(0-x,3.4-z);g.scale.setScalar(U);g.position.set(x,PY,z);g.rotation.y=ry;g.userData={yes:0,no:0,up:0};c.position.set(x-Math.sin(ry)*.25,0,z-Math.cos(ry)*.25);c.rotation.y=ry;w.scale.setScalar(n>4?1.02:1.15);w.position.set(Math.sin(a)*(RX-2),TY,-Math.cos(a)*(RZ-1.45)+.1);scene.add(g,c,w);var s={k:k,g:g,c:c,w:w,x:x,z:z,ry:ry,i:i};seats.push(s);
  var hit=new T.Mesh(hitG,hitM);hit.position.y=.95;hit.userData.k=k;g.add(hit);
  RL.load(AT+'people/'+f+'.glb').then(function(gl){if(seats.indexOf(s)<0)return;s.p=RL.person(gl,{});if(lite)RL.thin(s.p,.5);g.add(s.p.g);key1.shadow.needsUpdate=true})});
- if(again&&S&&S.p&&S.solo===undefined&&HOME)HOME()}
+ /* a game that was started before the pictures arrived keeps its name tags and its weights */
+ if(again&&S&&S.p&&S.solo===undefined&&HOME)HOME();else was.forEach(function(w,i){if(w[1]&&!i)nameTags();if(w[0]&&seats[i])drop(seats[i].w,w[0],0)})}
 var PY=-.36*U,hitG=new T.CylinderGeometry(.3,.34,1.3,8),hitM=new T.MeshBasicMaterial({visible:false}),HOME=null;
 function seat(k){return seats.filter(function(s){return s.k===k})[0]}
 var headP=function(s,y){var v=V(0,0,0);return function(){if(s.p){s.p.bones.head.getWorldPosition(v);v.y+=y||1.3}else v.set(s.x,6.9,s.z);return v}};
