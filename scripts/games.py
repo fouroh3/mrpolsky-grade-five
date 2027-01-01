@@ -28,12 +28,24 @@ GAMES = [
 ]
 # One game for each subject, built around that subject's own ideas. They do not use the question banks.
 SUBJECT_GAMES = [
+    dict(id='game-lighthouse', subject='Math', name='Lighthouse Keeper', tag='Solo or class',
+         blurb='Ships are lost in a storm. Use angles, ordered pairs, slides and flips to guide them home.'),
     dict(id='game-bridge-crew', subject='Math', name='Bridge Crew', tag='Solo or class',
          blurb='Cut fraction and decimal beams to fit the gap exactly. Then see if the train makes it across.'),
+    dict(id='game-blackout', subject='Science', name='Blackout', tag='Solo or class',
+         blurb='A storm knocked out the power. Wire the town so every building lights up, and watch out for squirrels.'),
+    dict(id='game-sky-fleet', subject='Science', name='Sky Fleet', tag='Solo or class',
+         blurb='Design planes and boats, load the crates and find out if they fly, float or sink.'),
     dict(id='game-wetland-keeper', subject='Science', name='Wetland Keeper', tag='Solo or class',
          blurb='Look after a prairie marsh. Bring in living things, set the water level and predict what happens next.'),
+    dict(id='game-rescue-robot', subject='Coding', name='Rescue Robot', tag='Solo or class',
+         blurb='Write programs with blocks and loops to steer a robot through a cave and bring everyone out.'),
+    dict(id='game-confederation', subject='Social Studies', name='Confederation Table', tag='Solo or class',
+         blurb='Canada was a deal, and almost nobody agreed. Listen, bargain and get everyone to sign.'),
     dict(id='game-silk-road-caravan', subject='Social Studies', name='Silk Road Caravan', tag='Solo or class',
          blurb='Lead camels between China and Rome. Pack goods, plan your water and trade in each town.'),
+    dict(id='game-word-forge', subject='Language Arts', name='Word Forge', tag='Solo or class',
+         blurb='Heat up prefixes, bases and suffixes, then hammer them into the word each customer needs.'),
     dict(id='game-stop-the-press', subject='Language Arts', name='Stop the Press', tag='Solo or class',
          blurb='Tomorrow’s front page is full of mistakes. Fix the story and write the headline before the presses roll.'),
     dict(id='game-party-planner', subject='Life Skills', name='Party Planner', tag='Solo or class',
@@ -137,7 +149,7 @@ def build(b):
                 f'<span class="game-body"><span class="game-subject">{e(g["subject"])}</span><strong class="game-name">{e(g["name"])}</strong><span class="game-blurb">{e(g["blurb"])}</span><span class="primary">Play</span></span></a></article>')
     own = ''.join(subject_card(g) for g in SUBJECT_GAMES)
     body = f'''<article class="games-page"><header class="games-head"><h1>Games</h1><p>Play on your own when you finish early, or play as a class on the big screen. No accounts or sign-in.</p></header>
-<section aria-labelledby="g-own"><h2 id="g-own">A game for each subject</h2><p class="games-note">Each one works for one player or for 2 to 6 teams. Choose when the game opens.</p><div class="games-own">{own}</div></section>
+<section aria-labelledby="g-own"><h2 id="g-own">Games for every subject</h2><p class="games-note">Each one works for one player or for 2 to 6 teams. Choose when the game opens.</p><div class="games-own">{own}</div></section>
 <section class="games-review" aria-labelledby="g-rev"><h2 id="g-rev">Review games for any unit</h2><p class="games-note">Choose a subject or unit, then pick a game. The questions come from the lessons.</p>
 <div class="games-pick"><label for="gp-unit">Questions about</label><select id="gp-unit">{opts}</select></div>
 <h3 id="g-solo">Play on your own</h3><div class="games-class">{solo}</div>
