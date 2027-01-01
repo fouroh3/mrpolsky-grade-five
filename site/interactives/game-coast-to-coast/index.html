@@ -37,7 +37,7 @@ body{background:#8cc4e6;color:var(--navy);touch-action:none;user-select:none;-we
 .start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(16px,4vw,46px);gap:12px;overflow:auto}
 .start[hidden],.end[hidden],.hud[hidden],.hud [hidden],.boost[hidden],.route[hidden]{display:none}
 .start h1{font:800 clamp(58px,12vw,142px)/.82 var(--d);color:var(--cream);text-shadow:0 5px 0 var(--navy);letter-spacing:-.01em}
-.start .sub{font:700 clamp(19px,2.6vw,27px)/1.25 "DM Sans";color:#fff;max-width:24em;text-shadow:0 2px 0 var(--navy),0 0 12px rgba(18,48,74,.7);margin:14px 0 0}
+.start .sub{font:700 clamp(19px,2.6vw,27px)/1.25 "DM Sans";color:#fff;max-width:17em;text-shadow:0 2px 0 var(--navy),0 0 12px rgba(18,48,74,.7);margin:14px 0 0}
 .deck{background:var(--cream);border:4px solid var(--navy);border-radius:16px;padding:14px 16px;width:min(560px,100%);box-shadow:0 8px 0 rgba(18,48,74,.28)}
 .deck p{margin:0 0 8px;font-weight:700}.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .sp button{min-height:58px;border-radius:12px;border:3px solid var(--navy);background:#fff;color:var(--navy);font:800 22px/1 var(--d)}.sp small{display:block;font:500 13px "DM Sans";margin-top:3px}
@@ -111,7 +111,7 @@ function look(r,x,y,d,sl,o){var n=K.noise(x*.06+3,d*.06),u=K.noise(x*.02,d*.02+7
  if(r!==1&&r!==4&&y<1.5){var b=1-sm(.5,1.5,y);o[0]=Math.max(o[0],b);o[3]+=(.8-o[3])*b;o[4]+=(.7-o[4])*b;o[5]+=(.54-o[5])*b}}
 function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 var TREE=[['fir',210],['leaf',150]];
-function mkChunk(k){var par=new T.Group();scene.add(par);var m=OD.land({key:'c',w:CW,d:CH,x:0,z:-CH/2,nx:NX,nz:NZ,h:function(){return 0},vt:true,par:par,tex:[['leafy_grass',8],['withered_grass',7],['snow_02',12],['rock_face_03',17]],rock:[.2,.38],bump:1.15,rough:.93,edge:.5});m.frustumCulled=false;var c={m:m,par:par,g:new T.Group(),t:{},i:-1};
+function mkChunk(k){var par=new T.Group();par.visible=false;scene.add(par);var m=OD.land({key:'c',w:CW,d:CH,x:0,z:-CH/2,nx:NX,nz:NZ,h:function(){return 0},vt:true,par:par,tex:[['leafy_grass',8],['withered_grass',7],['snow_02',12],['rock_face_03',17]],rock:[.2,.38],bump:1.15,rough:.93,edge:.5});m.frustumCulled=false;var c={m:m,par:par,g:new T.Group(),t:{},i:-999};
  TREE.forEach(function(a){var L=[];for(var i=0;i<a[1];i++)L.push({x:0,y:-99,z:0,s:1,c:'#ffffff'});var q=OD.forest(a[0],L,{sway:.006,receive:false,light:a[0]==='fir'?1.9:1.35});q.count=0;c.t[a[0]]=q});scene.add(c.g);return c}
 /* landmarks */
 function LM(n,f,more){var g=new T.Group();g.add(ST.put(n,f));(more||[]).forEach(function(m){var q=ST.put(m[0]);q.position.set(m[1],m[2],m[3]);if(m[4])q.scale.setScalar(m[4]);g.add(q)});return g}
@@ -121,7 +121,7 @@ function house(w,r,k){var n=['b_house','b_cabin','b_bakery'][(k||0)%3];return LM
 function church(){return LM('church')}
 function lighthouse(){var g=LM('tower',null,[['lens',0,7.4,0]]),w=ST.put('b_cabin');w.position.set(3.4,.5,.4);w.scale.setScalar(.8);g.add(w);var s=new T.Sprite(new T.SpriteMaterial({map:GLOW,color:K.C('#ffdf9a'),transparent:true,opacity:.8,depthWrite:false,blending:T.AdditiveBlending}));s.scale.setScalar(4);s.position.y=7.4;g.add(s);return g}
 function boat(c,n){return LM(n||'ship5',function(o){ST.dye(o,{team:c})})}
-function build(c,i){c.i=i;var d0=i*CH,A=c.m.geometry.attributes,p=A.position.array,N=A.normal.array,mx=A.mx.array,vt=A.vt.array,vr=A.vr.array,dz=CH/NZ,H=[],ix,iz,o=[],W=NX+1;c.par.position.z=-d0;
+function build(c,i){c.i=i;c.par.visible=true;var d0=i*CH,A=c.m.geometry.attributes,p=A.position.array,N=A.normal.array,mx=A.mx.array,vt=A.vt.array,vr=A.vr.array,dz=CH/NZ,H=[],ix,iz,o=[],W=NX+1;c.par.position.z=-d0;
  function X(k){var u=k/NX*2-1;return u*(.34+.66*Math.abs(u))*CW/2}
  for(iz=-1;iz<=NZ+1;iz++){var row=new Float32Array(W);for(ix=0;ix<W;ix++)row[ix]=hAt(X(ix),d0+CH-iz*dz);H.push(row)}
  for(iz=0;iz<=NZ;iz++)for(ix=0;ix<W;ix++){var j=(iz*W+ix)*3,x=X(ix),d=d0+CH-iz*dz,y=H[iz+1][ix],i0=Math.max(0,ix-1),i1=Math.min(NX,ix+1),gx=-(H[iz+1][i1]-H[iz+1][i0])/(X(i1)-X(i0)),gz=-(H[iz+2][ix]-H[iz][ix])/(2*dz),l=1/Math.sqrt(gx*gx+gz*gz+1),g=regionAt(d),r=K.noise(x*.09,d*.09)*.7+K.hash(ix,iz+i*50)*.3<g.t?g.r:g.p;
@@ -139,7 +139,7 @@ function build(c,i){c.i=i;var d0=i*CH,A=c.m.geometry.attributes,p=A.position.arr
  if(rr===2&&i%2)put(boat('#c23a2c','ship2'),(s-.5)*12,d0+20,1.2,1,true);
  if(rr===3){if(i%2)put(church(),-22-s*8,d0+26,1.2,1);for(k=0;k<5;k++)put(house(0,0,k+i),-16-K.hash(k,i)*26,d0+8+k*11,1.4+k,2.1);put(boat('#2b62a8',i%2?'ship4':'ship3'),34+s*20,d0+30,1.7,i%2?4.2:2.6,true)}
  if(rr===4){var sx=i%2?1:-1;for(k=34;k<70;k+=3)if(hAt(sx*k,d0+30)>5){put(lighthouse(),sx*(k+3),d0+30,sx>0?2.4:.6,1.75);break}put(boat(['#d8412f','#2f7d5a','#e2a63a'][i%3]),-sx*(12+s*8),d0+44,s*6,2,true);for(k=0;k<6;k++){var hx=-sx*(30+K.hash(k,i)*50),hd=d0+10+k*9;if(hAt(hx,hd)>5)put(house(0,0,k),hx,hd,k*2,2)}var wy=hAt(-sx*26,d0+18);if(wy<-.5){var w=ST.put('wharf');w.position.set(-sx*25,1.6,-d0-18);w.scale.setScalar(1.6);w.rotation.y=sx>0?1.57:-1.57;c.g.add(w)}}}
-function terrain(d){var a=Math.floor((d-50)/CH);for(var k=0;k<NCH;k++){var i=a+k,c=chunks[((i%NCH)+NCH)%NCH];if(c.i!==i)build(c,i)}}
+function terrain(d){var a=Math.floor((d-(mode==='menu'||mode==='done'?300-Math.cos(time*.12+2.5)*230:50))/CH);for(var k=0;k<NCH;k++){var i=a+k,c=chunks[((i%NCH)+NCH)%NCH];if(c.i!==i)build(c,i)}}
 /* ---- The plane: a yellow bush plane on floats ---- */
 function bushPlane(){var g=new T.Group(),b=new T.Group();g.add(b);b.rotation.y=Math.PI/2;b.scale.setScalar(1.75);b.position.y=-.5;var dye=function(o){ST.dye(o,{team:'#f2a90f'})};['fus','nose1','wing1','float1'].forEach(function(n){b.add(ST.put(n,dye))});var ex=2.17,en=ST.put('eng1');en.position.x=ex-.08;b.add(en);var pr=new T.Group();for(var i=0;i<3;i++){var h=new T.Group(),a=ST.put('blade');a.scale.set(1,1.04,1.2);h.add(a);h.rotation.x=i*2.0943;pr.add(h)}var sp=ST.put('spin');sp.scale.setScalar(1.05);pr.add(sp);var disc=new T.Mesh(new T.CircleGeometry(1.04,40),new T.MeshBasicMaterial({color:0x22262e,transparent:true,opacity:.1,side:T.DoubleSide,depthWrite:false}));disc.rotation.y=Math.PI/2;pr.add(disc);pr.position.x=ex+.3;b.add(pr);g.userData.prop={rotation:{set z(v){pr.rotation.x=v}}};return g}
 var plane=bushPlane();scene.add(plane);
