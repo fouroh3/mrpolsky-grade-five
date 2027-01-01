@@ -1,0 +1,5 @@
+/* node pick.cjs out.glb game:a,b game2:c ... : gather named pieces from several baked sets */
+const {NodeIO}=require('@gltf-transform/core'),{ALL_EXTENSIONS}=require('@gltf-transform/extensions'),F=require('@gltf-transform/functions');
+(async()=>{const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),[out,...L]=process.argv.slice(2);let doc=null;
+for(const s of L){const [g,n]=s.split(':'),keep=n&&n.split(','),d=await io.read('/tmp/v/rt/'+g+'/raw-loose.glb');const have=new Set();for(const sc of d.getRoot().listScenes())for(const c of sc.listChildren())if(keep&&!keep.includes(c.getName())){sc.removeChild(c);c.dispose()}else have.add(c.getName());if(keep)keep.forEach(k=>{if(!have.has(k))throw Error(g+' has no '+k)});await d.transform(F.prune({keepAttributes:true}));if(!doc)doc=d;else F.mergeDocuments(doc,d)}
+const r=doc.getRoot(),s0=r.listScenes()[0];r.listScenes().slice(1).forEach(s=>{s.listChildren().forEach(c=>{s.removeChild(c);s0.addChild(c)});s.dispose()});await doc.transform(F.unpartition());await io.write(out,doc);console.log(s0.listChildren().map(c=>c.getName()).join(' '))})()
