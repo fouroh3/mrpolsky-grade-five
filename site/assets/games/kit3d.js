@@ -16,7 +16,7 @@ K.ridge=function(x,y){return Math.pow(1-Math.abs(K.noise(x,y)*2-1),2)*.65+Math.p
 /* Renderer that steps its quality down when frames are slow */
 K.renderer=function(canvas){var r;try{r=new T.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'})}catch(e){return null}
  r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
- var tier=0,slow=0,fc=0;r.g5ratio=function(){return Math.min(window.devicePixelRatio||1,[2,1.5,1,.75][tier])};
+ var tier=0,slow=0,fc=0;r.g5tier=function(){return tier};r.g5ratio=function(){return Math.min(window.devicePixelRatio||1,[2,1.5,1,.75][tier])};
  r.g5frame=function(dt,resize){if(tier>=2&&++fc%10===0)r.shadowMap.needsUpdate=true;slow=dt>.034?slow+dt:Math.max(0,slow-dt*2);if(slow>2.5&&tier<3){tier++;slow=0;if(tier>=2)r.shadowMap.autoUpdate=false;resize()}};return r};
 K.sky=function(top,mid,low){var g=new T.SphereGeometry(900,24,16),m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color(top)},b:{value:new T.Color(mid)},c:{value:new T.Color(low)}},
  vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
