@@ -147,3 +147,79 @@ def bakevc(o,n=64):
     s=bpy.context.scene;s.cycles.samples=n;s.render.bake.target='VERTEX_COLORS';sel(o);bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});s.render.bake.target='IMAGE_TEXTURES'
 def glb(path,obs,webp=80,size=None,vc=True):
     sel(*obs);bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_extras=True,export_image_format='WEBP',export_image_quality=webp,export_vertex_color='ACTIVE' if vc else 'NONE',export_all_vertex_colors=False)
+def plane(w,h,loc,rot,m,uv):
+    o=mesh('pl',[(-w/2,-h/2,0),(w/2,-h/2,0),(w/2,h/2,0),(-w/2,h/2,0)],[(0,1,2,3)],m);o.location=loc;o.rotation_euler=rot;bpy.context.view_layer.update();boxuv(o,uv);return o
+def tube(P,r,m,n=12,name='tube',uv=.5):
+    V=[];F=[];P=[Vector(p) for p in P];a=None
+    for i,p in enumerate(P):
+        t=(P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized();a=(t.orthogonal() if a is None else a-t*a.dot(t)).normalized();c=t.cross(a);rr=r(i/(len(P)-1)) if callable(r) else r
+        for q in range(n):w=q/n*2*math.pi;V.append(p+a*math.cos(w)*rr+c*math.sin(w)*rr)
+    for i in range(len(P)-1):
+        for q in range(n):z=(q+1)%n;F.append((i*n+q,i*n+z,(i+1)*n+z,(i+1)*n+q))
+    F+=[tuple(range(n))[::-1],tuple((len(P)-1)*n+q for q in range(n))];o=mesh(name,V,F,m,True);fixn(o);autosmooth(o,50);boxuv(o,uv);return o
+def fixn(o):
+    sel(o);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
+def prism(P,d,m,uv=.5,bevel=.006,name='prism'):
+    """a flat outline [(x,z)] pushed back along y by d"""
+    n=len(P);V=[(x,-d/2,z) for x,z in P]+[(x,d/2,z) for x,z in P];o=mesh(name,V,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(n)],m);fixn(o)
+    if bevel:bev(o,bevel,2)
+    boxuv(o,uv);return o
+def rough(o,amp,sc,sub=2,keep=.3):
+    """a hand-made surface: bumps from noise"""
+    import mathutils
+    if sub:
+        sel(o);md=o.modifiers.new('s','SUBSURF');md.subdivision_type='SIMPLE';md.levels=sub;bpy.ops.object.modifier_apply(modifier='s')
+    M=o.matrix_world
+    for v in o.data.vertices:
+        w=M@v.co;v.co+=v.normal*(mathutils.noise.noise(w*sc)*.7+mathutils.noise.noise(w*sc*2.7)*.3)*amp
+    o.data.update()
+    if keep<1:
+        sel(o);md=o.modifiers.new('d','DECIMATE');md.ratio=keep;bpy.ops.object.modifier_apply(modifier='d')
+    return o
+def metalsoff():
+    for m in bpy.data.materials:
+        if m.use_nodes and m.node_tree.nodes.get('Principled BSDF'):
+            i=m.node_tree.nodes['Principled BSDF'].inputs['Metallic'];m['mt']=i.default_value
+            for l in list(i.links):m['ml']=l.from_node.name+'|'+l.from_socket.name;m.node_tree.links.remove(l)
+            i.default_value=0
+def metalson():
+    for m in bpy.data.materials:
+        if 'mt' in m:
+            t=m.node_tree;i=t.nodes['Principled BSDF'].inputs['Metallic'];i.default_value=m['mt']
+            if 'ml' in m:a,b=m['ml'].split('|');t.links.new(t.nodes[a].outputs[b],i)
+def bakeset(name,lms,vcs,loose=(),panoat=None,Q=32,pw=512,skip=()):
+    """bake the light and save: lms=[(object,size)], vcs=[objects], loose=[objects that move in the game]"""
+    O='/tmp/v/rt/'+name+'/';os.makedirs(O,exist_ok=True);cycles(Q)
+    for o in loose:o.hide_render=True
+    if panoat:
+        pano(O+'env.hdr',panoat,pw,Q*3)
+    metalsoff()
+    for o,z in lms:lmuv(o,.0025);bakelm(o,O+'lm-'+o.name+'.jpg',z,Q)
+    for o in vcs:bakevc(o,Q*2)
+    metalson()
+    if lms:glb(O+'raw-big.glb',[o for o,z in lms],84,vc=False)
+    if vcs:glb(O+'raw-props.glb',list(vcs),84)
+    if loose:
+        for o in bpy.data.objects:
+            if o.type in('MESH','LIGHT'):o.hide_render=True
+        world('#ffffff',1);metalsoff()
+        for o in loose:
+            o.hide_render=False;at=o.location.copy();bakevc(o,Q*2);o.hide_render=True
+        metalson()
+        glb(O+'raw-loose.glb',list(loose),84)
+def hdrcrop(name,yaw,pitch,fov,out,w=768,h=768,ev=0):
+    """a flat picture looking one way out of an all-round sky, for views through windows"""
+    from PIL import Image
+    i=bpy.data.images.load(PH+name+'/'+name+'.hdr',check_existing=True);W,H=i.size;a=np.empty(W*H*4,np.float32);i.pixels.foreach_get(a);a=a.reshape(H,W,4)[::-1,:,:3]
+    t=math.tan(math.radians(fov)/2);x,y=np.meshgrid((np.arange(w)+.5)/w*2-1,1-(np.arange(h)+.5)/h*2);x=x*t;y=y*t*h/w;z=np.ones_like(x);p=math.radians(pitch);y2=y*math.cos(p)+z*math.sin(p);z2=z*math.cos(p)-y*math.sin(p);lon=np.arctan2(x,z2)+math.radians(yaw);lat=np.arctan2(y2,np.hypot(x,z2))
+    u=((lon/(2*math.pi)+.5)%1*W).astype(int)%W;v=np.clip(((.5-lat/math.pi)*H).astype(int),0,H-1);c=np.clip(a[v,u]*2**ev,0,None);c=c/(1+c*.35);c=np.clip(c,0,1)**(1/2.2);Image.fromarray((c*255).astype('uint8')).save(out,quality=92);return out
+def picmat(name,f,emit=1,rough=.6):
+    """a material that shows one picture over the whole face"""
+    m=bpy.data.materials.new(name);m.use_nodes=True;t=m.node_tree;p=t.nodes['Principled BSDF'];a=t.nodes.new('ShaderNodeTexImage');a.image=img(f);p.inputs['Roughness'].default_value=rough
+    if emit:t.links.new(a.outputs[0],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=emit;p.inputs['Base Color'].default_value=(0,0,0,1)
+    else:t.links.new(a.outputs[0],p.inputs['Base Color'])
+    return m
+def quad(V,m,name='quad'):
+    o=mesh(name,V,[(0,1,2,3)],m);u=o.data.uv_layers.new(name='UVMap')
+    for l,c in zip(o.data.loops,((0,0),(1,0),(1,1),(0,1))):u.data[l.index].uv=c
+    return o

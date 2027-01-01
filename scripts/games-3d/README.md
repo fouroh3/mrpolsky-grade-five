@@ -8,3 +8,11 @@ The games load finished models from `site/assets/games/3d/`. These scripts make 
 - `pack.sh`: shrinks a model for the web with gltf-transform.
 
 In the browser, `site/assets/games/3d/real3d.js` loads the models and handles faces, poses, hair, cloth and baked light.
+
+## Rooms, people and things for the other games
+
+- `forge.py`, `press.py`, `party.py` build and light one room each. `deploy.sh <name>` packs the result into `site/assets/games/3d/<name>/`.
+- `pitems.py` (food, games and crafts), `hammer.py`, `kids.py` (ten children) and `folk1.py` (adults). Run people with `mkf.py -- <module> all`.
+- `poster.cjs` takes the picture shown while a game loads.
+- `news.py` and `photo.py` make the Stop the Press news photos. The pumpkin, balloon, robot and slide are rendered. The animals are public domain (CC0) photos from iNaturalist: goat (observation 139639059), moose (111702493), owl (38276932) and dog (191739611). The library behind the owl and the bone beside the dog are rendered and added.
+- Textures, models and skies are CC0 from Poly Haven. People are made with MakeHuman/MPFB (CC0 assets). Nobody is meant to be a real person.
