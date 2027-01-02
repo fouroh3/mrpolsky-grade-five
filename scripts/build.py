@@ -20,6 +20,8 @@ import research
 from posixpath import relpath, dirname
 
 ROOT = Path(__file__).resolve().parent.parent
+# Hand-written search titles/descriptions for pages whose generated ones were too long or too short (content/seo-overrides.json).
+SEO_OVERRIDES = json.loads((ROOT / 'content' / 'seo-overrides.json').read_text(encoding='utf-8'))
 DIST = ROOT / 'dist'
 PROD = '--production' in sys.argv
 TODAY = datetime.date.today().isoformat()
@@ -188,6 +190,9 @@ def social_meta(path, title):
 def page(path, title, description, body, active='', crumbs=(), publish=True, kind='WebPage', teaches=None, scripts=(), styles=()):
     """Write one complete HTML page."""
     frm = path
+    ov = SEO_OVERRIDES
+    title = ov['titles'].get(path, title)
+    description = ov['descriptions'].get(path, description)
     root = link(frm, 'x')[:-1]  # relative prefix to the site root ('' or '../')
     full_title = f'{title} | Mr. Polsky'
     publish = publish or LAUNCH

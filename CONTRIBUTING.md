@@ -105,3 +105,11 @@ Do not add a new top-level section: add a block with an existing key, or give `b
 
 ## Site search
 The header search (all pages) reads `search-index.json` and `search-text.json`, which `scripts/search_index.py` builds from the finished HTML at the end of `build.py`. It indexes pages, section headings, word-pill vocabulary, "Meet the people" characters and embedded interactives automatically. Nothing to maintain per unit. UI lives in `site/assets/search.js` and `search.css`; the dialog markup is in `footer()` in `build.py`.
+
+## Search titles and descriptions
+
+A page's search title and description normally come from its unit JSON. When a generated one is too long (Google cuts titles near 60 characters and descriptions near 160) or too short, add a hand-written one to `content/seo-overrides.json` (`titles` has no " | Mr. Polsky" suffix; keys are page paths). Titles must say plainly what the page is: no keyword stuffing. Do not touch Regions of Canada titles without checking Search Console first, because those pages carry the most traffic.
+
+## Optional design reference
+
+`fouroh3/ui-ux-pro-max-skill` is a free, MIT-licensed searchable library of UI styles, palettes, font pairings, accessibility and UX rules. Use it as a reference when designing a new hub or interactive (`python3 src/ui-ux-pro-max/scripts/search.py "<query>" --domain ux`). It is advice, not a template: Mr. Polsky's approved look and the checks above still win.
