@@ -7,6 +7,7 @@ import backbone
 import viz
 import research
 import adaptive
+import assessment
 import os, hashlib
 _SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
@@ -164,6 +165,8 @@ def build_lesson(b, subj, unit, i, l):
     if l.get('practice'):
         blocks.append(('practice', 'practice', b.quiz_section(l['practice'], 'practice', 'Your turn', 'Practice', 'Choose an answer. If you miss one, the feedback explains the thinking.')))
     blocks.append(('adaptive', 'adaptive', adaptive.section(b.e, unit['id'], l['path'])))
+    if subj['id'] != 'math':   # Math has adaptive practice; every other subject gets the spaced "Keep it fresh" review
+        blocks.append(('fresh', 'fresh', assessment.retrieval_section(b.e, b, frm, unit, l)))
     if l.get('connections'):
         c = l['connections']
         blocks.append(('connections', 'connections', f'<section id="connections" class="topic-section"><div class="section-kicker">Connections</div><h2>In the real world</h2>'
@@ -202,7 +205,7 @@ def build_lesson(b, subj, unit, i, l):
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     b.page(frm, l.get('seo_title', l['title']), l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
-           publish=unit.get('publish', True), scripts=adaptive.SCRIPTS if adaptive.has(l['path']) else (), styles=adaptive.STYLES if adaptive.has(l['path']) else ())
+           publish=unit.get('publish', True), scripts=(adaptive.SCRIPTS if adaptive.has(l['path']) else ()) + assessment.SCRIPTS, styles=(adaptive.STYLES if adaptive.has(l['path']) else ()) + assessment.STYLES)
 
 def build_hub(b, subj, unit):
     e, link = b.e, b.link
@@ -214,7 +217,7 @@ def build_hub(b, subj, unit):
     if unit.get('hub_explore'): secs.append(('explore', 'Try it'))
     if extras.word_wall(unit, L): secs.append(('words', 'Word wall'))
     if unit.get('hub_video'): secs.append(('video', 'Video'))
-    secs += [('review', 'Mixed review')]
+    secs += [('review', 'Mixed review'), ('checkpoint', 'Checkpoint')]
     if unit.get('challenge'): secs.append(('challenge', 'Challenge'))
     if extras.mission_board(unit, L): secs.append(('missions', 'Missions'))
     if unit.get('activities'): secs.append(('activities', 'Activities & extra help'))
@@ -254,6 +257,7 @@ def build_hub(b, subj, unit):
     parts.append(b.ad(frm, 'early'))
     parts.append(extras.lexicon(unit))
     parts.append(b.quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Put the ideas together', 'These questions mix ideas from every lesson in the unit.'))
+    parts.append(assessment.hub_card(b, frm, unit))
     if unit.get('challenge'):
         ch = unit['challenge']
         parts.append(f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
@@ -270,4 +274,5 @@ def build_hub(b, subj, unit):
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{backbone.sync_kickers("".join(parts), secs)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
+    b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True),
+           scripts=assessment.SCRIPTS, styles=assessment.STYLES)
