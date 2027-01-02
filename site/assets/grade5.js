@@ -766,3 +766,25 @@ $$('[data-mission-filter]').forEach(row => {
 /* Open the "Research it" bar when a link points at #research */
 (function(){function o(){if(location.hash==='#research'){var d=document.getElementById('research');if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}}o();addEventListener('hashchange',o)})();
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href="#research"]');if(!a)return;var d=document.getElementById('research');if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start',behavior:'smooth'})},0)}});
+
+/* Subtle motion for unit cards: fade-up on scroll-in and a pointer-following light. Skipped entirely for reduced-motion users. */
+(function(){
+  var grid=document.querySelector('[data-motion]');
+  if(!grid||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cards=[].slice.call(grid.querySelectorAll('.unit-card'));
+  if('IntersectionObserver' in window){
+    grid.classList.add('mo-ready');
+    var seen=0;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);en.target.style.setProperty('--mo-i',seen++%4);en.target.classList.add('mo-in');});
+      setTimeout(function(){seen=0},400);
+    },{rootMargin:'0px 0px -8% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+  }
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    cards.forEach(function(c){
+      c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');c.classList.add('mo-lit')});
+      c.addEventListener('pointerleave',function(){c.classList.remove('mo-lit')});
+    });
+  }
+})();

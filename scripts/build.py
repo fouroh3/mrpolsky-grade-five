@@ -710,7 +710,7 @@ def build_subject(subj):
                 groups += f'<section class="topic-section"><div class="section-kicker">{e(c["text"])}</div><h2>{e(c["title"])}</h2><div class="unit-card-grid" data-n="{cards.count('class=\"unit-card\"')}">{cards}</div></section>'
         groups += f'<section class="topic-section">{resource_row(frm, subj)}</section>'
     elif ready:
-        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid subject-units" data-n="{len(ready)}" data-cols="{4 if len(ready) <= 8 else 5}" data-tcols="{next(c for c in (3, 4, 2, 5) if len(ready) % c != 1)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div>{resource_row(frm, subj)}</section>'
+        groups = f'<section class="topic-section"><h2>Pick a unit</h2><div class="unit-card-grid subject-units"{" data-motion" if subj["id"] == "science" else ""} data-n="{len(ready)}" data-cols="{4 if len(ready) <= 8 else 5}" data-tcols="{next(c for c in (3, 4, 2, 5) if len(ready) % c != 1)}">{"".join(unit_card(frm, u, subj) for u in ready)}</div>{resource_row(frm, subj)}</section>'
     else:
         groups = '<section class="topic-section"><h2>Coming soon</h2><p>This subject is being rebuilt. The current pages are still on the live website.</p></section>'
     stats = f'<p class="hero-stats"><b>{len(ready)}</b> {"unit" if len(ready) == 1 else "units"} · <b>{total}</b> lessons</p>' if ready else ''
