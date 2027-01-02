@@ -24,3 +24,9 @@
 @media(max-width:560px){.games-home{grid-template-columns:minmax(0,1fr)}.games-home .game-play{display:grid;grid-template-columns:128px 1fr;align-items:center}}
 .dark .games-review{background:#14302a}
 .games-own .game-play{display:flex;flex-direction:column}.games-own .game-body{flex:1}.games-own .game-body .primary{margin-top:auto}
+
+/* Call-outs on lessons and unit pages */
+.game-call{margin:1.6rem 0}.game-call .game-play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}.game-call img{height:100%;aspect-ratio:auto;min-height:190px}
+.game-call .game-body{justify-content:center;gap:.3rem;padding:1rem 1.3rem}.game-call .game-name{font-size:1.45rem}.game-go{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.3rem}.game-go .primary{margin:0}
+.game-unit{margin:1.6rem 0}.game-unit h3{margin:0 0 .7rem;font-size:1.2rem}.game-unit-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.game-unit .game-body{padding:.7rem 1rem .9rem;gap:.15rem}.game-unit .game-name{font-size:1.15rem}
+@media(max-width:560px){.game-call .game-play{grid-template-columns:minmax(0,1fr)}.game-call img{height:auto;min-height:0;aspect-ratio:16/8}.game-unit-row{grid-template-columns:minmax(0,1fr);gap:.7rem}.game-unit .game-play{display:grid;grid-template-columns:128px 1fr;align-items:center}}

@@ -80,6 +80,10 @@ Every Math lesson has a themed, adaptive practice card right after its Practice 
 - `site/assets/adaptive-practice.js` builds the card; `adaptive-practice.css` holds the seven themes (chalk, workshop, receipt, bakery, notebook, blueprint, gameshow), each with a dark version.
 - Tests: `node scripts/check-adaptive.cjs` (every skill, level and seed; keys, wrong answers, variety, built pages) and `python3 scripts/verify_adaptive.py` (recomputes every answer a second way in Python with exact Fraction/Decimal arithmetic). Both run in the PR check. A new skill needs a branch in the Python verifier.
 
+## Game call-outs
+
+`content/lesson-games.json` lists the lessons that link to a subject game (by lesson `path`): `game`, one sentence on what the student will do, and an optional `u` (question set). Add a lesson only if the game really uses its skill. The link shows at the end of Practice. Every unit page links to the three review games after its Mixed review.
+
 ## House rules
 
 - Student-friendly Grade 5 language everywhere.

@@ -3,6 +3,7 @@
 Banks are written to dist/assets/games/<unit>.json and index.json. Nothing here invents content:
 every question is a lesson's own quiz question, plus the few in content/games-extra.json for short units. Games live in site/interactives/game-*."""
 import json, re
+from pathlib import Path
 from html import escape as e
 
 # Questions that only make sense beside their lesson (a clip, a picture, a named class activity).
@@ -109,6 +110,31 @@ def collect(b):
             banks[u['id']] = {'id': u['id'], 'title': u['title'], 'subject': subj['id'], 'accent': data.get('accent', '#1464ed'), 'q': rows}
             index.append({'id': u['id'], 'title': u['title'], 'subject': subj['id'], 'subjectTitle': subj['title'], 'n': len(rows)})
     return banks, index
+
+
+LESSON_GAMES = json.loads((Path(__file__).resolve().parents[1] / 'content/lesson-games.json').read_text())
+
+
+def lesson_callout(b, path):
+    """One picture link at the end of Practice, only on lessons whose skill the game really uses (content/lesson-games.json)."""
+    c = LESSON_GAMES.get(path)
+    if not c:
+        return ''
+    g = next(x for x in SUBJECT_GAMES if x['id'] == c['game'])
+    L = lambda p: b.link(path, p)
+    return (f'<aside class="game-call" aria-label="Game for this lesson"><a class="game-play" href="{L("interactives/" + g["id"] + "/index.html")}{"?u=" + c["u"] if c.get("u") else ""}">'
+            f'<img src="{L("assets/games/img/" + g["id"] + ".jpg")}?v={b.asset_version("games/img/" + g["id"] + ".jpg")}" width="1200" height="675" alt="" loading="lazy">'
+            f'<span class="game-body"><span class="game-facts">Practise this in a game</span><strong class="game-name">{e(g["name"])}</strong><span class="game-blurb">{e(c["text"])}</span>'
+            '<span class="game-go"><span class="primary">Play</span><span class="game-facts">On your own or in teams</span></span></span></a></aside>')
+
+
+def unit_callout(b, unit):
+    """After a hub's Mixed review: the three games that take questions from this unit."""
+    L = lambda p: b.link(unit['path'], p)
+    say = {'game-coast-to-coast': 'On your own', 'game-badlands-dig': 'On your own or in teams', 'game-river-race': 'In teams'}
+    cards = ''.join(f'<a class="game-play" href="{L("interactives/" + g["id"] + "/index.html")}?u={unit["id"]}"><img src="{L("assets/games/img/" + g["id"] + ".jpg")}?v={b.asset_version("games/img/" + g["id"] + ".jpg")}" width="1200" height="675" alt="" loading="lazy">'
+                    f'<span class="game-body"><strong class="game-name">{e(g["name"])}</strong><span class="game-facts">{say[g["id"]]}</span></span></a>' for g in GAMES)
+    return f'<aside class="game-unit" aria-labelledby="unit-games"><h3 id="unit-games">Review this unit in a game</h3><div class="game-unit-row">{cards}</div></aside>'
 
 
 def home_strip(L, ver):

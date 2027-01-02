@@ -11,7 +11,7 @@ challenges...) live inside the step they belong to instead of becoming a section
   Explore      true stories, people, labs, maps, interactives (the phone chat has its own rail entry, "Talk to someone")
   Examples     worked examples (Look closer in Social and Language Arts)
   Guided       guided practice
-  Practice     practice questions, writing
+  Practice     practice questions, writing, a game that uses the same skill
   Connections  real world, go further, missions
   Activities   activities and extra help, grown-ups note
 """
@@ -26,7 +26,7 @@ ORDER = [
     ('stories', 'explore'), ('meet', 'explore'), ('geo', 'explore'), ('explore', 'explore'), ('visit', 'explore'), ('lab', 'explore'), ('map', 'explore'),
     ('examples', 'examples'), ('misconception', 'examples'),
     ('guided', 'guided'), ('ad_break', 'guided'),
-    ('practice', 'practice'), ('adaptive', 'practice'), ('write', 'practice'),
+    ('practice', 'practice'), ('adaptive', 'practice'), ('write', 'practice'), ('game', 'practice'),
     ('connections', 'connections'), ('challenge', 'connections'), ('missions', 'connections'),
     ('research', 'activities'), ('activities', 'activities'), ('grownups', 'activities'),
 ]
