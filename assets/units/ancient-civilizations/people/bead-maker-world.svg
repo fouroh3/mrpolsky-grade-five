@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0df"/><stop offset=".7" stop-color="#f9e7c4"/><stop offset="1" stop-color="#fbe9c8"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a42"/><stop offset="1" stop-color="#6e4628"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb0c6"/><stop offset="1" stop-color="#2f7f9a"/></linearGradient>
+<pattern id="brk" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 .5H24M0 5.5H24M6 .5V5.5M18 5.5V10" stroke="#5a2412" stroke-opacity=".38" stroke-width="1" fill="none"/></pattern>
+</defs>
+<rect width="800" height="300" fill="url(#sky)"/>
+<circle cx="740" cy="52" r="26" fill="#fff6d0"/>
+<g fill="#fff" opacity=".6"><ellipse cx="330" cy="40" rx="70" ry="9"/><ellipse cx="480" cy="70" rx="50" ry="6"/></g>
+<!-- underground -->
+<rect y="300" width="800" height="150" fill="url(#soil)"/>
+<g fill="#5e3a20" opacity=".35"><ellipse cx="60" cy="410" rx="22" ry="7"/><ellipse cx="330" cy="425" rx="26" ry="8"/><ellipse cx="560" cy="415" rx="20" ry="6"/></g>
+<path d="M0 360 Q200 352 400 362 T800 356" fill="none" stroke="#5e3a20" stroke-width="2" opacity=".3"/>
+
+<!-- CITADEL MOUND with Great Bath -->
+<path d="M0 300 V176 H262 L282 300Z" fill="#b8633c"/>
+<path d="M0 300 V176 H262 L282 300Z" fill="url(#brk)"/>
+<rect x="0" y="170" width="262" height="10" fill="#d58a58"/>
+<!-- pool cut -->
+<path d="M52 180 H214 V214 L196 228 H70 L52 214Z" fill="#4c2a18"/>
+<path d="M58 182 H208 V212 L192 224 H74 L58 212Z" fill="url(#water)"/>
+<path d="M58 182 H208" stroke="#bfe6ee" stroke-width="3" opacity=".7"/>
+<path d="M62 196 H204 M70 208 H196" stroke="#a9dbe8" stroke-width="1.5" opacity=".6"/>
+<!-- steps into pool -->
+<path d="M58 182 L58 212 L74 224 M66 182 L66 208 M76 182 L76 204" stroke="#e4b27a" stroke-width="2.5" fill="none" opacity=".9"/>
+<path d="M208 182 L208 212 L192 224 M200 182 L200 208 M190 182 L190 204" stroke="#e4b27a" stroke-width="2.5" fill="none" opacity=".9"/>
+<!-- bitumen lining line -->
+<path d="M52 180 V214 L70 228 H196 L214 214 V180" fill="none" stroke="#1d1008" stroke-width="4"/>
+<!-- outlet drain from pool -->
+<rect x="212" y="258" width="60" height="14" fill="#3a1f10"/>
+<path d="M214 228 V265 H212" fill="none" stroke="#1d1008" stroke-width="4"/>
+<!-- colonnade around the bath -->
+<g fill="#c9764a">
+<rect x="16" y="120" width="14" height="52"/><rect x="40" y="120" width="14" height="52"/><rect x="212" y="120" width="14" height="52"/><rect x="236" y="120" width="14" height="52"/>
+<rect x="10" y="112" width="246" height="10"/><rect x="0" y="100" width="266" height="12" fill="#b8633c"/>
+</g>
+<rect x="10" y="112" width="246" height="10" fill="url(#brk)"/>
+<g fill="#4c2a18" opacity=".6"><rect x="62" y="124" width="22" height="44"/><rect x="180" y="124" width="22" height="44"/></g>
+<!-- little water drops -->
+<g fill="#fff" opacity=".6"><circle cx="110" cy="192" r="2"/><circle cx="150" cy="200" r="2"/></g>
+
+<!-- STREET -->
+<rect x="282" y="296" width="330" height="8" fill="#e6bf8a"/>
+<!-- covered main drain underground -->
+<g>
+<path d="M270 352 V334 Q270 318 286 318 H800 V352 Z" fill="#c9764a"/>
+<path d="M270 352 V334 Q270 318 286 318 H800 V352 Z" fill="url(#brk)"/>
+<path d="M280 352 V336 Q280 326 292 326 H800 V352Z" fill="#2c1609"/>
+<path d="M280 348 H800" stroke="#6fb0c0" stroke-width="4" opacity=".85"/>
+<path d="M300 346q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#bfe6ee" stroke-width="1.5" opacity=".7"/>
+</g>
+<!-- street-level small drain from houses -->
+<path d="M404 302 V320" stroke="#3a1f10" stroke-width="8"/>
+<path d="M528 302 V320" stroke="#3a1f10" stroke-width="8"/>
+
+<!-- HOUSE with courtyard and well -->
+<g>
+<rect x="292" y="196" width="150" height="102" fill="#e6bf8a"/>
+<path d="M292 298 V196 H442 V298" fill="none" stroke="#b8633c" stroke-width="10"/>
+<rect x="288" y="188" width="158" height="12" fill="#b8633c"/><rect x="288" y="188" width="158" height="12" fill="url(#brk)"/>
+<!-- courtyard open to sky -->
+<rect x="334" y="200" width="62" height="96" fill="#f3d9a6"/>
+<!-- rooms -->
+<rect x="302" y="212" width="30" height="84" fill="#cfa166"/>
+<rect x="398" y="212" width="36" height="84" fill="#cfa166"/>
+<rect x="308" y="250" width="18" height="46" fill="#3a1f10" opacity=".8"/>
+<rect x="402" y="250" width="14" height="46" fill="#3a1f10" opacity=".8"/>
+<!-- stairs -->
+<path d="M418 296 V282 H424 V270 H430 V258 H436 V296Z" fill="#b8633c"/>
+<!-- bathroom corner -->
+<rect x="402" y="216" width="30" height="30" fill="#f6e4bd"/>
+<path d="M406 242 H428" stroke="#6fb0c0" stroke-width="3"/>
+<path d="M404 246 V300" stroke="#3a1f10" stroke-width="4"/>
+<!-- well -->
+<rect x="352" y="272" width="26" height="24" fill="#c9764a"/><rect x="352" y="272" width="26" height="24" fill="url(#brk)"/>
+<rect x="348" y="268" width="34" height="6" fill="#a8532e"/>
+<rect x="356" y="298" width="18" height="18" fill="#3a1f10"/>
+<rect x="358" y="306" width="14" height="10" fill="url(#water)"/>
+<path d="M352 298 V316 M378 298 V316" stroke="#c9764a" stroke-width="4"/>
+<!-- jar -->
+<path d="M340 296 q-5 -12 3 -16 q8 4 3 16z" fill="#b8472a"/>
+</g>
+
+<!-- BEAD WORKSHOP house -->
+<g>
+<rect x="452" y="214" width="140" height="84" fill="#e6bf8a"/>
+<path d="M452 298 V214 H592 V298" fill="none" stroke="#b8633c" stroke-width="10"/>
+<rect x="448" y="206" width="148" height="12" fill="#b8633c"/><rect x="448" y="206" width="148" height="12" fill="url(#brk)"/>
+<rect x="462" y="224" width="120" height="74" fill="#f3d9a6"/>
+<!-- shelves with beads -->
+<rect x="466" y="236" width="48" height="4" fill="#7a4a2b"/><rect x="466" y="256" width="48" height="4" fill="#7a4a2b"/>
+<g fill="#c2410c"><circle cx="474" cy="233" r="3.5"/><circle cx="482" cy="233" r="3.5"/><circle cx="490" cy="233" r="3.5"/></g>
+<g fill="#2e8b8b"><circle cx="500" cy="233" r="3.5"/><circle cx="508" cy="233" r="3.5"/></g>
+<g fill="#f1e6cf"><circle cx="474" cy="253" r="3.5"/><circle cx="482" cy="253" r="3.5"/><circle cx="490" cy="253" r="3.5"/></g>
+<g fill="#d4531a"><circle cx="500" cy="253" r="3.5"/><circle cx="508" cy="253" r="3.5"/></g>
+<!-- bench and artisan -->
+<rect x="478" y="274" width="62" height="24" fill="#a8532e"/><rect x="478" y="274" width="62" height="24" fill="url(#brk)"/>
+<rect x="474" y="270" width="70" height="6" fill="#8a5a38"/>
+<path d="M490 272 L492 246 Q505 240 518 247 L520 272Z" fill="#a46a44"/><path d="M492 250 Q505 262 518 250 L520 272 L510 272 Z" fill="#b3411f"/>
+<circle cx="505" cy="236" r="9" fill="#a46a44"/><circle cx="498" cy="230" r="6" fill="#1f1510"/>
+<path d="M494 246 Q508 244 520 266" fill="none" stroke="#a46a44" stroke-width="7" stroke-linecap="round"/>
+<path d="M494 246 L498 270 H522 L520 246Z" fill="#b3411f" opacity="0"/>
+<path d="M516 262 H548" stroke="#5a3a20" stroke-width="2.5"/><path d="M520 258 Q534 252 548 258" fill="none" stroke="#5a3a20" stroke-width="1.5"/>
+<!-- kiln -->
+<path d="M552 298 V268 Q552 248 574 248 Q596 248 596 268 V298Z" fill="#b8633c"/>
+<path d="M552 298 V268 Q552 248 574 248 Q596 248 596 268 V298Z" fill="url(#brk)"/>
+<path d="M564 298 v-12 a10 10 0 0 1 20 0 v12z" fill="#2c1609"/><path d="M568 298 v-6 a6 6 0 0 1 12 0 v6z" fill="#f08a2c"/>
+<path d="M574 244 q-10 -14 4 -26" fill="none" stroke="#e8e8e8" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+</g>
+
+<!-- baked brick stack at street -->
+<g transform="translate(284 270)">
+<g fill="#c9764a" stroke="#6f321c" stroke-opacity=".5"><rect x="0" y="16" width="30" height="10"/><rect x="0" y="6" width="30" height="10"/><rect x="0" y="-4" width="30" height="10"/></g>
+</g>
+
+<!-- RIVER and boat -->
+<path d="M606 300 Q630 300 644 330 Q652 360 700 372 H800 V300Z" fill="url(#water)" opacity="0"/>
+<rect x="612" y="296" width="188" height="154" fill="url(#water)"/>
+<path d="M612 296 Q630 296 640 316 Q648 340 612 350 V296Z" fill="#e6bf8a"/>
+<path d="M612 296 Q640 300 648 322 Q652 345 636 360 L612 360Z" fill="#d6a870"/>
+<path d="M650 330q14 -4 28 0t28 0t28 0t30 0" fill="none" stroke="#bfe6ee" stroke-width="2" opacity=".7"/>
+<path d="M660 360q14 -4 28 0t28 0t28 0t30 0" fill="none" stroke="#bfe6ee" stroke-width="2" opacity=".5"/>
+<path d="M650 400q14 -4 28 0t28 0t28 0t30 0" fill="none" stroke="#bfe6ee" stroke-width="2" opacity=".35"/>
+<!-- boat -->
+<g>
+<path d="M660 300 H776 Q790 300 780 312 Q772 322 750 322 H690 Q668 322 660 300Z" fill="#8a5a38"/>
+<path d="M660 300 H776" stroke="#b98253" stroke-width="4"/>
+<rect x="690" y="270" width="48" height="30" fill="#c9a24c"/><path d="M684 272 H744 L738 264 H690Z" fill="#8a6a2c"/>
+<path d="M690 280 H738 M690 288 H738" stroke="#8a6a2c" stroke-width="1.5"/>
+<g><path d="M752 300 q0 -14 8 -16 q8 2 8 16z" fill="#b8472a"/><path d="M768 300 q0 -10 6 -12 q6 2 6 12z" fill="#c9553a"/><rect x="662" y="286" width="22" height="14" fill="#d9bf7a"/><rect x="664" y="282" width="18" height="6" fill="#efe0b8"/></g>
+<path d="M660 300 Q650 284 646 270" stroke="#5a3a20" stroke-width="3" fill="none"/>
+</g>
+<!-- reeds -->
+<g stroke="#6f8a3a" stroke-width="2.5" stroke-linecap="round"><path d="M620 300v-16M626 300v-22M632 302v-14"/></g>
+<!-- surface tuft -->
+<g stroke="#6f8a3a" stroke-width="2.5" stroke-linecap="round"><path d="M272 298q4-14 8-18"/></g>
+</svg>

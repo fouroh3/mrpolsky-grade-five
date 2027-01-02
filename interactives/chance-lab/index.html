@@ -1,0 +1,83 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chance Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.bars{display:grid;gap:5px;margin:8px 0}.br{display:grid;grid-template-columns:62px 1fr 74px;gap:6px;align-items:center;font-size:13px}
+.tr{position:relative;height:20px;border-radius:6px;background:var(--line)}.tr i{position:absolute;left:0;top:0;height:10px;border-radius:6px 6px 0 0}.tr b{position:absolute;left:0;bottom:0;height:10px;border-radius:0 0 6px 6px}
+.lg{font-size:12px;color:var(--muted)}.lg span{display:inline-block;width:12px;height:8px;border-radius:3px;margin:0 3px 0 8px}
+.mb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.mb .c{display:flex;align-items:center;gap:4px;font-weight:700}.mb .c button{min-width:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800}
+.dot{width:20px;height:20px;border-radius:50%;display:inline-block}
+</style><style>.bag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:260px;margin:10px auto;padding:16px 18px;border-radius:12px 12px 50px 50px;background:linear-gradient(#d6b98a,#b8935a);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}.bag i{width:26px;height:26px;border-radius:50%;box-shadow:inset -4px -4px 7px rgba(0,0,0,.25),inset 3px 3px 5px rgba(255,255,255,.45)}.dice{font-size:44px;text-align:center;margin:8px}.draws{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.draws i{width:22px;height:22px;border-radius:50%;animation:mlpop .3s}.draws b{background:#ede9fe;color:#5b21b6;border-radius:8px;padding:2px 8px}html.dark .draws b{background:#3a2a66;color:#ddd6fe}</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Chance lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Marble bag</button><button class="btn" id="m2" aria-pressed="false">Two dice (sum)</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$,mode=1,cnt={Red:3,Blue:2,Green:1},obs,N,cols={Red:'#dc2626',Blue:'#1464ed',Green:'#16a34a'};
+var last=[];
+function reset(){obs={};N=0;last=[]}
+function outcomes(){if(mode===1){var o=[],t=0;for(var k in cnt)t+=cnt[k];for(var k in cnt)o.push({k:k,p:t?cnt[k]/t:0,c:cols[k],th:cnt[k]+'/'+t});return o}
+ var o=[];for(var s=2;s<=12;s++){var w=6-Math.abs(7-s);o.push({k:String(s),p:w/36,c:'#7c3aed',th:w+'/36'})}return o}
+function draw1(){var t=cnt.Red+cnt.Blue+cnt.Green;if(t===0){cnt.Red=1;t=1}var o=outcomes();return mode===1?(function(){var r=Math.random()*t,a=0;for(var i=0;i<o.length;i++){a+=cnt[o[i].k];if(r<a)return o[i].k}return o[0].k})():String(1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6))}
+function run(n){for(var i=0;i<n;i++){var k=draw1();obs[k]=(obs[k]||0)+1;N++;last.push(k)}last=last.slice(-14);render()}
+function render(){var o=outcomes(),h='';
+ if(mode===1){var bag='';Object.keys(cnt).forEach(function(k){for(var j=0;j<cnt[k];j++)bag+='<i style="background:'+cols[k]+'"></i>'});h+='<p style="margin:0">Set the bag. A marble is drawn, then put back.</p><div class="bag" aria-label="The bag holds '+(cnt.Red+cnt.Blue+cnt.Green)+' marbles">'+bag+'</div><div class="mb">'+Object.keys(cnt).map(function(k){return '<div class="c"><span class="dot" style="background:'+cols[k]+'"></span>'+k+' <button data-k="'+k+'" data-d="-1" aria-label="Fewer '+k+'">−</button><span>'+cnt[k]+'</span><button data-k="'+k+'" data-d="1" aria-label="More '+k+'">+</button></div>'}).join('')+'</div>'}
+ else h+='<p style="margin:0">Roll two dice and add them. Which sums are most likely? Why?</p><div class="dice" aria-hidden="true">🎲 🎲</div>';
+ h+='<div class="row"><button class="btn pri" data-n="1">Draw 1</button><button class="btn" data-n="10">× 10</button><button class="btn" data-n="100">× 100</button><button class="btn" data-n="1000">× 1000</button><button class="btn" id="rs">Reset</button></div>';
+ if(last.length)h+='<div class="draws" aria-label="Recent draws">'+last.map(function(k){return mode===1?'<i style="background:'+cols[k]+'" title="'+k+'"></i>':'<b>'+k+'</b>'}).join('')+'</div>';
+ h+='<div class="lg">Trials: <b>'+N+'</b><span style="background:#94a3b8"></span>expected<span style="background:#0f172a"></span>actual</div><div class="bars">';
+ var mx=Math.max.apply(null,o.map(function(x){return x.p}));
+ o.forEach(function(x){var f=N?(obs[x.k]||0)/N:0;h+='<div class="br"><span>'+x.k+'</span><div class="tr"><i style="width:'+(x.p/mx*100)+'%;background:#94a3b8"></i><b style="width:'+(f/mx*100)+'%;background:'+x.c+'"></b></div><span>'+x.th+' · '+(N?Math.round(f*100)+'%':'–')+'</span></div>'});
+ h+='</div><p class="note" id="nt">'+(N<30?'Draw more times. With few trials, results bounce around.':N<300?'Getting closer. More trials means the actual bars get closer to the expected bars.':'Many trials: the actual results are close to the expected chances. That is the idea of probability.')+'</p>';
+ $('pane').innerHTML=h;
+ $('pane').querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){run(+b.dataset.n)}});
+ $('rs').onclick=function(){reset();render()};
+ $('pane').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var t=cnt.Red+cnt.Blue+cnt.Green,v=cnt[b.dataset.k]+ +b.dataset.d;if(v<0||(+b.dataset.d>0&&t>=10))return;cnt[b.dataset.k]=v;if(cnt.Red+cnt.Blue+cnt.Green===0)cnt.Red=1;reset();render()}})}
+$('m1').onclick=function(){mode=1;$('m1').setAttribute('aria-pressed',true);$('m2').setAttribute('aria-pressed',false);reset();render()};
+$('m2').onclick=function(){mode=2;$('m2').setAttribute('aria-pressed',true);$('m1').setAttribute('aria-pressed',false);reset();render()};
+reset();render();
+})();
+</script></body></html>

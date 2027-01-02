@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Decimal Duel | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#102345;--muted:#536481;--paper:#fff;--bg:#f4f7fc;--line:#dbe4f0;--blue:#1464ed;--a:#1464ed;--b:#c2410c;--same:#0f8a6a;--diff:#f4a72d;--good:#0b7a50;--bad:#a23d2f;
+  color-scheme:light;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.dark{--ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--blue:#6aa5ff;--a:#7cb0ff;--b:#ffad7a;--same:#5fdcb6;--good:#68e0ac;--bad:#ffada2;color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f4a72d;outline-offset:2px}
+h1{font:800 17px/1.2 Manrope,Arial,sans-serif;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.tabs{display:flex;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.streak{font-size:12px;font-weight:800;color:var(--muted);padding:0 4px}
+.board{background:var(--bg);border-radius:14px;padding:12px;overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;margin:0 auto}
+th{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:none;padding:0 2px 2px;text-align:center;white-space:nowrap}
+td{width:clamp(28px,7vw,48px);height:clamp(40px,9vw,56px);text-align:center;font:800 clamp(22px,5.4vw,34px)/1 Manrope,Arial,sans-serif;border-radius:8px;background:var(--paper);transition:background .25s,box-shadow .25s}
+td.pt{width:12px;background:transparent;font-size:clamp(22px,5vw,32px)}
+td.ghost{color:var(--muted);opacity:.45}
+td.blank{background:transparent}
+tr.ra td:not(.pt):not(.blank){color:var(--a)}tr.rb td:not(.pt):not(.blank){color:var(--b)}
+tr.ra td.ghost,tr.rb td.ghost{color:var(--muted)}
+td.same{background:color-mix(in srgb,var(--same) 18%,var(--paper))}
+td.diff{background:color-mix(in srgb,var(--diff) 35%,var(--paper));box-shadow:0 0 0 2px var(--diff) inset}
+td.lbl{width:auto;background:transparent;font:700 13px 'DM Sans',Arial;color:var(--muted);padding-right:6px;text-align:right;white-space:nowrap}
+.ctx{font-size:14px;text-align:center;margin:0;min-height:20px}
+.choices{display:flex;gap:10px;justify-content:center}
+.sym{width:72px;height:56px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font:800 28px Manrope,Arial,sans-serif}
+.sym:hover{border-color:var(--blue)}
+.sym.right{background:var(--good);border-color:var(--good);color:#fff}.sym.wrong{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13.5px;min-height:40px}
+.btn.primary{background:#1464ed;border-color:#1464ed;color:#fff}
+.msg{font-size:14px;min-height:21px;margin:0;text-align:center;color:var(--muted);line-height:1.45}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+ol.cards{list-style:none;padding:0;margin:0 auto;display:grid;gap:6px;max-width:440px;width:100%}
+ol.cards li{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 8px 6px 12px;border:2px solid transparent}
+ol.cards li.ok{border-color:var(--good)}ol.cards li.no{border-color:var(--bad)}
+ol.cards .n{font:800 22px Manrope,Arial,sans-serif;min-width:96px}
+ol.cards .who{flex:1;font-size:13px;color:var(--muted)}
+ol.cards button{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:40px;height:38px;font-size:16px}
+.ends{display:flex;justify-content:space-between;max-width:440px;margin:0 auto;width:100%;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:520px){body{padding:10px 8px}.top p{display:none}.sym{width:62px;height:50px}th{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>Decimal Duel</h1><p>Line the numbers up by place value, then compare from the left.</p></div>
+  <div class="tabs"><span class="streak" id="streak"></span><button class="chip" type="button" data-m="compare" aria-pressed="true">Compare</button><button class="chip" type="button" data-m="order" aria-pressed="false">Order</button></div>
+</div>
+<section id="compare">
+  <p class="ctx" id="ctx"></p>
+  <div class="board"><table id="tbl" aria-describedby="ctx"></table></div>
+  <div class="choices" role="group" aria-label="Choose the symbol" style="margin-top:10px">
+    <button class="sym" type="button" data-s="<" aria-label="less than">&lt;</button>
+    <button class="sym" type="button" data-s="=" aria-label="equal to">=</button>
+    <button class="sym" type="button" data-s=">" aria-label="greater than">&gt;</button>
+  </div>
+  <p class="msg" id="msg" role="status" aria-live="polite" style="margin-top:8px"></p>
+  <div class="row"><button class="btn" type="button" id="zeros" aria-pressed="false">Fill empty places with zeros</button><button class="btn primary" type="button" id="next">Next duel</button></div>
+</section>
+<section id="order" hidden>
+  <p class="ctx" id="octx"></p>
+  <div class="ends"><span>Least</span></div>
+  <ol class="cards" id="cards"></ol>
+  <div class="ends"><span>Greatest</span></div>
+  <p class="msg" id="omsg" role="status" aria-live="polite"></p>
+  <div class="row"><button class="btn primary" type="button" id="ocheck">Check my order</button><button class="btn" type="button" id="onext">New set</button></div>
+</section>
+<script>
+'use strict';
+/* Every number is kept as text and compared digit by digit by place value (no floating point). */
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+try { const pd = parent.document.documentElement; const sync = () => document.documentElement.classList.toggle('dark', pd.classList.contains('dark'));
+  sync(); new MutationObserver(sync).observe(pd, {attributes: true, attributeFilter: ['class']}); } catch (e) {}
+const NAMES = {6: 'M', 5: 'HTh', 4: 'TTh', 3: 'Th', 2: 'H', 1: 'T', 0: 'O', '-1': 't', '-2': 'h', '-3': 'th'};
+const FULL = {6: 'millions', 5: 'hundred thousands', 4: 'ten thousands', 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths'};
+const split = s => { const [w, f = ''] = s.replace(/\s/g, '').split('.'); return {w, f}; };
+const show = s => { const {w, f} = split(s); return w.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? '.' + f : ''); };
+const digitAt = (s, e) => { const {w, f} = split(s); if (e >= 0) { const i = w.length - 1 - e; return i >= 0 ? w[i] : null; } const i = -e - 1; return i < f.length ? f[i] : null; };
+function cmp(a, b) { // returns [sign, exponent where they first differ]
+  for (let e = 6; e >= -3; e--) { const x = +(digitAt(a, e) ?? 0), y = +(digitAt(b, e) ?? 0); if (x !== y) return [x > y ? 1 : -1, e]; }
+  return [0, null];
+}
+const PAIRS = [
+  ['0.5', '0.45', ''], ['3.09', '3.1', ''], ['2.400', '2.4', ''], ['12.3', '1.23', ''], ['0.125', '0.13', ''], ['7.08', '7.8', ''],
+  ['45678', '45768', 'Two concert crowds'], ['1000001', '999999', ''], ['6.010', '6.01', ''], ['0.9', '0.899', ''], ['4.56', '4.7', ''],
+  ['9.58', '9.69', 'Two 100 m race times, in seconds. The smaller time is faster.'], ['3.25', '3.250', 'Two prices in dollars'], ['205.07', '250.7', ''],
+  ['0.06', '0.6', ''], ['1306784', '1316784', 'Two city populations'], ['18.5', '18.05', ''], ['0.333', '0.34', ''], ['5', '4.999', '']];
+let cur = null, answered = false, zeros = false, streak = 0, deck = [];
+
+function render(revealUpTo) {
+  const [a, b] = cur; const A = split(a), B = split(b);
+  const hiE = Math.max(A.w.length, B.w.length) - 1, loE = -Math.max(A.f.length, B.f.length, 0);
+  const cols = []; for (let e = hiE; e >= loE; e--) cols.push(e);
+  const res = cmp(a, b);
+  let head = '<tr><th></th>' + cols.map(e => (e === -1 ? '<th></th>' : '') + `<th title="${FULL[e]}">${NAMES[e]}</th>`).join('') + '</tr>';
+  const row = (s, cls, lbl) => '<tr class="' + cls + '"><td class="lbl">' + lbl + '</td>' + cols.map(e => {
+    let dg = digitAt(s, e), ghost = false; if (dg === null) { if (zeros && e < 0) { dg = '0'; ghost = true; } }
+    let c = dg === null ? 'blank' : ghost ? 'ghost' : '';
+    if (revealUpTo !== undefined && e >= revealUpTo) c += (res[1] === e ? ' diff' : ' same');
+    return (e === -1 ? `<td class="pt">${split(s).f || (zeros && loE < 0) ? '.' : ''}</td>` : '') + `<td class="${c}">${dg ?? ''}</td>`;
+  }).join('') + '</tr>';
+  $('#tbl').innerHTML = head + row(a, 'ra', 'A') + row(b, 'rb', 'B');
+}
+function next() {
+  if (!deck.length) deck = PAIRS.map((p, i) => i).sort(() => Math.random() - .5);
+  const p = PAIRS[deck.pop()]; cur = Math.random() < .5 ? [p[0], p[1]] : [p[1], p[0]];
+  answered = false; $$('.sym').forEach(b => { b.className = 'sym'; b.disabled = false; });
+  $('#ctx').innerHTML = (p[2] ? p[2] + '. ' : '') + `Is <b style="color:var(--a)">${show(cur[0])}</b> &lt;, = or &gt; <b style="color:var(--b)">${show(cur[1])}</b>?`;
+  msg('#msg', ''); render();
+}
+function answer(sym) {
+  if (answered) return; answered = true;
+  const [sign, e] = cmp(cur[0], cur[1]), right = sign > 0 ? '>' : sign < 0 ? '<' : '=';
+  $$('.sym').forEach(b => { b.disabled = true; if (b.dataset.s === right) b.classList.add('right'); else if (b.dataset.s === sym) b.classList.add('wrong'); });
+  // reveal: scan from the left, one place at a time
+  const A = split(cur[0]), B = split(cur[1]); const hiE = Math.max(A.w.length, B.w.length) - 1; const stopE = e ?? -Math.max(A.f.length, B.f.length, 1);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k = hiE; const tick = () => { render(k); if (k > stopE) { k--; setTimeout(tick, reduce ? 0 : 260); } else explain(sym === right, right, sign, e); };
+  tick();
+}
+function explain(ok, right, sign, e) {
+  streak = ok ? streak + 1 : 0; $('#streak').textContent = streak > 1 ? `Streak: ${streak}` : '';
+  const [a, b] = cur.map(show);
+  let why;
+  if (sign === 0) why = `Every place matches. Zeros at the end of a decimal do not change its value, so ${a} = ${b}.`;
+  else { const big = sign > 0 ? a : b, small = sign > 0 ? b : a, dBig = digitAt(sign > 0 ? cur[0] : cur[1], e) ?? '0', dSmall = digitAt(sign > 0 ? cur[1] : cur[0], e) ?? '0';
+    why = `The first place that is different is the ${FULL[e]}: ${dBig} ${FULL[e]} is more than ${dSmall} ${FULL[e]}. So ${a} ${right} ${b}.`;
+    if (split(cur[0]).w.length !== split(cur[1]).w.length) why = `${big} has more whole-number places, so it is greater. ${a} ${right} ${b}.`; }
+  msg('#msg', (ok ? 'Yes! ' : 'Not this time. ') + why, ok ? 'good' : 'bad');
+}
+function msg(sel, t, cls) { const m = $(sel); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+$$('.sym').forEach(b => b.addEventListener('click', () => answer(b.dataset.s)));
+document.addEventListener('keydown', ev => { if ($('#compare').hidden) return; if (ev.key === '<' || ev.key === '>' || ev.key === '=') answer(ev.key); });
+$('#next').addEventListener('click', next);
+$('#zeros').addEventListener('click', () => { zeros = !zeros; $('#zeros').setAttribute('aria-pressed', String(zeros)); $('#zeros').textContent = zeros ? 'Hide the extra zeros' : 'Fill empty places with zeros'; render(answered ? -9 : undefined); });
+
+/* ---------- ordering ---------- */
+const SETS = [
+  {ctx: 'Long jump results at a track meet, in metres. Put them in order from shortest to longest.', who: ['Amira', 'Ben', 'Chloé', 'Dev'], nums: ['3.45', '3.5', '3.405', '3.054']},
+  {ctx: 'Prices of four snacks, in dollars. Order them from cheapest to most expensive.', who: ['Granola bar', 'Juice box', 'Apple', 'Muffin'], nums: ['1.25', '1.09', '1.3', '1.2']},
+  {ctx: 'Order these Alberta city populations (2021 census) from smallest to largest.', who: ['Red Deer', 'Lethbridge', 'St. Albert', 'Airdrie'], nums: ['100844', '98406', '68232', '74100']},
+  {ctx: 'Order these numbers from least to greatest.', who: ['', '', '', ''], nums: ['0.7', '0.07', '0.707', '0.077']},
+  {ctx: 'Snail race! Distances crawled in one minute, in metres. Order from shortest to longest.', who: ['Speedy', 'Shelly', 'Turbo', 'Slimy'], nums: ['0.25', '0.205', '0.3', '0.29']}];
+let set = null, order = [], si = -1;
+function newSet() {
+  si = (si + 1) % SETS.length; set = SETS[si];
+  order = set.nums.map((n, i) => i).sort(() => Math.random() - .5);
+  $('#octx').textContent = set.ctx; msg('#omsg', ''); drawCards();
+}
+function drawCards(marks) {
+  $('#cards').innerHTML = order.map((i, pos) => `<li class="${marks ? (marks[pos] ? 'ok' : 'no') : ''}"><span class="n">${show(set.nums[i])}</span><span class="who">${set.who[i]}</span>
+    <button type="button" data-up="${pos}" aria-label="Move ${show(set.nums[i])} up" ${pos === 0 ? 'disabled' : ''}>↑</button>
+    <button type="button" data-dn="${pos}" aria-label="Move ${show(set.nums[i])} down" ${pos === order.length - 1 ? 'disabled' : ''}>↓</button></li>`).join('');
+}
+$('#cards').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const p = +(b.dataset.up ?? b.dataset.dn), q = b.dataset.up !== undefined ? p - 1 : p + 1;
+  [order[p], order[q]] = [order[q], order[p]]; drawCards(); msg('#omsg', '');
+  const again = $(`#cards [data-${b.dataset.up !== undefined ? 'up' : 'dn'}="${q}"]`); (again && !again.disabled ? again : $$('#cards button')[q * 2]).focus();
+});
+$('#ocheck').addEventListener('click', () => {
+  const sorted = [...order].sort((x, y) => cmp(set.nums[x], set.nums[y])[0]);
+  const marks = order.map((i, pos) => i === sorted[pos]); drawCards(marks);
+  if (marks.every(Boolean)) msg('#omsg', 'Perfect order! You compared each pair place by place.', 'good');
+  else { const bad = marks.indexOf(false); msg('#omsg', `Not yet. Look at position ${bad + 1}. Line the numbers up by their decimal points and compare from the left.`, 'bad'); }
+});
+$('#onext').addEventListener('click', newSet);
+
+$$('.tabs .chip').forEach(b => b.addEventListener('click', () => {
+  $$('.tabs .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#compare').hidden = b.dataset.m !== 'compare'; $('#order').hidden = b.dataset.m !== 'order';
+}));
+const q = new URLSearchParams(location.search);
+next(); newSet();
+if (q.get('mode') === 'order') $$('.tabs .chip')[1].click();
+})();
+</script>
+<script>
+/* Grow or shrink the frame on the lesson page to fit this model exactly (same site only). */
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) { /* opened on its own */ } })();
+</script>
+</body>
+</html>

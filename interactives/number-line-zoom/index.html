@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Number Line Zoom | Mr. Polsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#102345;--muted:#536481;--paper:#fff;--bg:#f4f7fc;--line:#dbe4f0;--axis:#2b3f61;--minor:#9fb0c8;--blue:#1464ed;--mark:#e0661d;--flag:#7c3aed;--good:#0b7a50;--bad:#a23d2f;
+  color-scheme:light;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.dark{--ink:#edf4ff;--muted:#b3c0d4;--paper:#13243e;--bg:#0d192b;--line:#30415e;--axis:#c9d6ea;--minor:#5d7194;--blue:#6aa5ff;--mark:#ff9a5c;--flag:#b794ff;--good:#68e0ac;--bad:#ffada2;color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,svg:focus-visible{outline:3px solid #f4a72d;outline-offset:2px}
+h1{font:800 17px/1.2 Manrope,Arial,sans-serif;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.task{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}
+.task strong{font:800 19px Manrope,Arial,sans-serif;color:var(--blue)}
+.task .ctx{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.linebox{position:relative;background:var(--bg);border-radius:14px;padding:6px 0 2px;user-select:none;-webkit-user-select:none}
+#line{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}
+.zoominfo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.zoominfo b{color:var(--ink)}
+.controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13.5px;min-height:40px}
+.btn.primary{background:#1464ed;border-color:#1464ed;color:#fff}
+.btn.round{min-width:130px}
+.msg{font-size:14px;min-height:21px;margin:0;text-align:center;color:var(--muted);line-height:1.45}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.readout{font:800 22px Manrope,Arial,sans-serif;color:var(--mark);text-align:center;min-height:28px}
+@media(max-width:520px){body{padding:10px 8px;gap:8px}.top p{display:none}#line{height:140px}.btn{padding:7px 10px;font-size:12.5px}.task{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1 id="title">Number Line Zoom</h1><p id="sub">Drag to slide the line. Zoom in to see smaller and smaller parts.</p></div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="task" id="task" aria-live="polite"></div>
+<div class="linebox">
+  <svg id="line" role="application" tabindex="0" aria-label="Number line. Left and right arrows move the marker. Plus and minus zoom in and out."></svg>
+  <div class="zoominfo"><span id="zoomtext"></span><span id="hinttext">Tap the line to drop a marker.</span></div>
+</div>
+<div class="readout" id="readout" aria-live="polite"></div>
+<div class="controls" id="controls"></div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<script>
+'use strict';
+/* All values are stored as whole numbers of thousandths (so 2.35 is 2350). No floating-point rounding errors. */
+(() => {
+const $ = s => document.querySelector(s);
+try { const pd = parent.document.documentElement; const sync = () => { document.documentElement.classList.toggle('dark', pd.classList.contains('dark')); draw(); };
+  new MutationObserver(sync).observe(pd, {attributes: true, attributeFilter: ['class']}); document.documentElement.classList.toggle('dark', pd.classList.contains('dark')); } catch (e) {}
+const NS = 'http://www.w3.org/2000/svg', svg = $('#line');
+const el = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); p.append(n); return n; };
+const group3 = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function fmt(v, dp) { // v in thousandths, dp = decimal places to show (or auto)
+  const neg = v < 0; v = Math.abs(Math.round(v));
+  const w = Math.floor(v / 1000), f = String(v % 1000).padStart(3, '0');
+  if (dp === undefined) dp = f === '000' ? 0 : f.replace(/0+$/, '').length;
+  return (neg ? '−' : '') + group3(String(w)) + (dp ? '.' + f.slice(0, dp) : '');
+}
+const PLACE = {1e9: 'millions', 1e8: 'hundred thousands', 1e7: 'ten thousands', 1e6: 'thousands', 1e5: 'hundreds', 1e4: 'tens', 1000: 'ones', 100: 'tenths', 10: 'hundredths', 1: 'thousandths'};
+const PLACE1 = {1e9: 'million', 1e8: 'hundred thousand', 1e7: 'ten thousand', 1e6: 'thousand', 1e5: 'hundred', 1e4: 'ten', 1000: 'whole number', 100: 'tenth', 10: 'hundredth', 1: 'thousandth'};
+const dpFor = step => step >= 1000 ? 0 : step >= 100 ? 1 : step >= 10 ? 2 : 3;
+
+/* ---------- view ---------- */
+let lo = 0, hi = 10000, marker = null, flags = [], highlight = null, anim = null;
+const MIN_SPAN = 10, MAX_SPAN = 2e10;
+function W() { return svg.clientWidth || 600; }
+function H() { return svg.clientHeight || 150; }
+const PAD = 22;
+const xOf = v => PAD + (v - lo) / (hi - lo) * (W() - 2 * PAD);
+const vOf = x => lo + (x - PAD) / (W() - 2 * PAD) * (hi - lo);
+function stepFor(span) { // minor tick step: power of ten giving 10 to 100 minor ticks
+  let s = 1; while (span / s > 100) s *= 10; return s;
+}
+function draw() {
+  const w = W(), h = H(), y = h * 0.52; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = '';
+  const span = hi - lo, minor = stepFor(span), major = minor * 10;
+  const narrow = w < 480;
+  if (highlight) { const a = Math.max(xOf(highlight[0]), 0), b = Math.min(xOf(highlight[1]), w); if (b > a) el('rect', {x: a, y: y - 26, width: b - a, height: 52, fill: 'var(--blue)', opacity: .1, rx: 6}, svg); }
+  el('line', {x1: 0, y1: y, x2: w, y2: y, stroke: 'var(--axis)', 'stroke-width': 2.2}, svg);
+  const first = Math.ceil(lo / minor) * minor, labelDp = dpFor(major);
+  // label every major; on narrow screens with long labels, every other major
+  const sample = fmt(Math.round(hi / major) * major, labelDp);
+  const pxPerMajor = (w - 2 * PAD) * major / span, labW = sample.length * 8.5 + 8;
+  const every = pxPerMajor >= labW ? 1 : pxPerMajor * 2 >= labW ? 2 : 5;
+  for (let v = first; v <= hi; v += minor) {
+    const x = xOf(v); if (x < -2 || x > w + 2) continue;
+    const isMaj = v % major === 0, isHalf = !isMaj && v % (major / 2) === 0 && minor * 10 === major;
+    el('line', {x1: x, y1: y - (isMaj ? 14 : isHalf ? 9 : 6), x2: x, y2: y + (isMaj ? 14 : isHalf ? 9 : 6), stroke: isMaj ? 'var(--axis)' : 'var(--minor)', 'stroke-width': isMaj ? 2 : 1.2}, svg);
+    if (isMaj && (Math.round(v / major) % every === 0)) {
+      const t = el('text', {x, y: y + 34, 'text-anchor': 'middle', 'font-size': narrow ? 12.5 : 14, 'font-weight': 700, fill: 'var(--ink)', 'font-family': 'DM Sans, Arial'}, svg); t.textContent = fmt(v, labelDp);
+    }
+  }
+  for (const f of flags) drawPin(f.v, f.label || fmt(f.v), 'var(--flag)', y, true);
+  if (marker !== null) drawPin(marker, fmt(marker), 'var(--mark)', y, false);
+  $('#zoomtext').innerHTML = `Smallest jumps: <b>${PLACE[minor] || ''}</b>`;
+}
+function drawPin(v, label, col, y, up) {
+  const x = xOf(v); if (x < -40 || x > W() + 40) return;
+  const g = el('g', {}, svg);
+  el('line', {x1: x, y1: y, x2: x, y2: up ? y - 34 : y + 46, stroke: col, 'stroke-width': 2.5}, g);
+  el('circle', {cx: x, cy: y, r: 6.5, fill: col, stroke: 'var(--paper)', 'stroke-width': 2}, g);
+  const t = el('text', {x: Math.min(Math.max(x, 30), W() - 30), y: up ? y - 40 : y + 62, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: col, 'font-family': 'Manrope, Arial'}, g);
+  t.textContent = label;
+}
+function animateTo(nlo, nhi, ms = 420) {
+  cancelAnimationFrame(anim); const slo = lo, shi = hi, t0 = performance.now();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // interpolate in log-span space so zooming feels smooth
+  const sc = (slo + shi) / 2, ec = (nlo + nhi) / 2, ss = Math.log(shi - slo), es = Math.log(nhi - nlo);
+  const step = now => {
+    const k = reduce ? 1 : Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const c = sc + (ec - sc) * e, s = Math.exp(ss + (es - ss) * e); lo = c - s / 2; hi = c + s / 2; draw();
+    if (k < 1) anim = requestAnimationFrame(step); else { lo = nlo; hi = nhi; draw(); }
+  };
+  anim = requestAnimationFrame(step);
+}
+function zoom(f, about) {
+  const c = about ?? (marker ?? (lo + hi) / 2), span = Math.min(MAX_SPAN, Math.max(MIN_SPAN, (hi - lo) / f));
+  if (span === hi - lo) return msg(f > 1 ? 'This line only zooms in to thousandths.' : 'That is as far out as this line goes.');
+  const left = (c - lo) / (hi - lo); animateTo(c - left * span, c - left * span + span);
+}
+
+/* ---------- pointer: drag to pan, tap to place ---------- */
+let drag = null;
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); drag = {x: e.clientX, lo, hi, moved: false}; });
+svg.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) drag.moved = true;
+  if (drag.moved) { const dv = dx / (W() - 2 * PAD) * (drag.hi - drag.lo); lo = drag.lo - dv; hi = drag.hi - dv; draw(); }
+});
+svg.addEventListener('pointerup', e => {
+  if (drag && !drag.moved) { const r = svg.getBoundingClientRect(); place(vOf(e.clientX - r.left)); }
+  drag = null;
+});
+svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); const c = vOf(e.clientX - r.left), f = Math.exp(-e.deltaY * 0.002);
+  const span = Math.min(MAX_SPAN, Math.max(MIN_SPAN, (hi - lo) / f)), left = (c - lo) / (hi - lo); lo = c - left * span; hi = lo + span; draw(); }, {passive: false});
+svg.addEventListener('keydown', e => {
+  const minor = stepFor(hi - lo);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const base = marker ?? Math.round((lo + hi) / 2 / minor) * minor; place(base + (e.key === 'ArrowRight' ? minor : -minor), true); e.preventDefault(); }
+  else if (e.key === '+' || e.key === '=') { zoom(10); e.preventDefault(); }
+  else if (e.key === '-' || e.key === '_') { zoom(0.1); e.preventDefault(); }
+  else if (e.key === 'Enter' && mode.check) { mode.check(); e.preventDefault(); }
+});
+function place(v, keyboard) {
+  if (mode.locked) return;
+  const minor = stepFor(hi - lo); marker = Math.round(v / minor) * minor;
+  if (keyboard && (marker < lo || marker > hi)) { const s = hi - lo; lo = marker - s / 2; hi = marker + s / 2; }
+  draw(); $('#readout').textContent = fmt(marker);
+  mode.onPlace && mode.onPlace();
+}
+new ResizeObserver(() => draw()).observe(svg);
+
+/* ---------- UI helpers ---------- */
+function msg(t, cls) { const m = $('#msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+function controls(list) { const c = $('#controls'); c.innerHTML = ''; list.forEach(([label, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.innerHTML = label; b.addEventListener('click', fn); c.append(b); }); }
+const zoomBtns = [['＋ Zoom in', () => zoom(10)], ['－ Zoom out', () => zoom(0.1)]];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- modes ---------- */
+let mode = {};
+const MODES = {
+  place: {
+    label: 'Place it', title: 'Place the Number',
+    targets: [650, 2300, 4750, 1050, 3080, 6125, 8040, 450, 9990, 5505, 7300, 2080],
+    start() { this.next(); },
+    next() {
+      this.t = pick(this.targets.filter(x => x !== this.t)); marker = null; flags = []; highlight = null; $('#readout').textContent = '';
+      $('#task').innerHTML = `Put <strong>${fmt(this.t)}</strong> on the number line. <span class="ctx">Zoom in until the smallest jumps are small enough, then tap the spot.</span>`;
+      animateTo(0, 10000); msg('');
+      controls([...zoomBtns, ['Check', () => this.check(), 'primary'], ['New number', () => this.next()]]);
+    },
+    check() {
+      if (marker === null) return msg('Tap the line to drop your marker first.', 'bad');
+      if (marker === this.t) return msg(`Yes! ${fmt(this.t)} is exactly there.`, 'good');
+      const need = this.t % 10 ? 1 : this.t % 100 ? 10 : this.t % 1000 ? 100 : 1000, have = stepFor(hi - lo);
+      if (have > need) return msg(`Close! ${fmt(this.t)} has ${PLACE[need]}, so zoom in until the smallest jumps are ${PLACE[need]}.`, 'bad');
+      msg(`Your marker is at ${fmt(marker)}. ${fmt(this.t)} is ${marker < this.t ? 'to the right (greater)' : 'to the left (less)'}.`, 'bad');
+    }
+  },
+  between: {
+    label: 'Find one between', title: 'Always Another Number',
+    start() { this.a = 2300; this.b = 2400; this.found = 0; this.setTask(); if (W() < 420) animateTo(2220, 2480); else animateTo(1900, 2800); },
+    setTask() {
+      marker = null; $('#readout').textContent = '';
+      flags = [{v: this.a}, {v: this.b}]; highlight = [this.a, this.b];
+      $('#task').innerHTML = `Find a number <b>between</b> <strong>${fmt(this.a)}</strong> and <strong>${fmt(this.b)}</strong>. <span class="ctx">Zoom in on the shaded gap, tap a spot inside it, then press Check.</span>`;
+      controls([...zoomBtns, ['Check', () => this.check(), 'primary'], ['Start over', () => this.start()]]); msg('');
+    },
+    check() {
+      if (marker === null) return msg('Tap inside the shaded gap first.', 'bad');
+      if (marker <= this.a || marker >= this.b) return msg(`${fmt(marker)} is not between them. Look for the shaded gap, then zoom in.`, 'bad');
+      this.found++;
+      const gap = this.b - this.a;
+      if (gap <= 10) { flags = [{v: this.a}, {v: marker}, {v: this.b}]; draw();
+        return msg(`Yes! ${fmt(marker)} is between them. We could keep zooming forever: ten-thousandths, hundred-thousandths and smaller. There are infinitely many numbers between any two decimals.`, 'good'); }
+      const step = gap / 10; // new pair one place smaller
+      const na = marker, nb = marker + step;
+      msg(`Yes! ${fmt(marker)} is between ${fmt(this.a)} and ${fmt(this.b)}. Now go deeper…`, 'good');
+      setTimeout(() => { this.a = na; this.b = nb; this.setTask(); const pad = step * 4; animateTo(na - pad, nb + pad); msg(`Found ${this.found}. Is there a number between these two as well?`); }, 1400);
+    }
+  },
+  round: {
+    label: 'Round it', title: 'Rounding on the Line', locked: true,
+    items: [
+      {v: 347890, step: 1000, ctx: 'A bike costs $347.89. About how many whole dollars is that?'},
+      {v: 9580, step: 100, ctx: 'Usain Bolt ran 100 m in 9.58 seconds (2009 world record). Round to the nearest tenth of a second.'},
+      {v: 1306784000, step: 1e8, ctx: "Calgary's population in the 2021 census was 1 306 784. Round it to the nearest hundred thousand."},
+      {v: 1306784000, step: 1e6, ctx: "Calgary's population in the 2021 census was 1 306 784. Round it to the nearest thousand."},
+      {v: 553330, step: 10000, ctx: 'The CN Tower in Toronto is 553.33 m tall. Round to the nearest ten metres.'},
+      {v: 2450, step: 1000, ctx: 'A snail crawled 2.45 m. Round to the nearest whole metre.'},
+      {v: 2450, step: 100, ctx: 'The same snail crawled 2.45 m. Now round to the nearest tenth of a metre. Look closely!'},
+      {v: 384400000, step: 1e7, ctx: 'The Moon is about 384 400 km from Earth, on average. Round to the nearest ten thousand kilometres.'},
+      {v: 4999, step: 1000, ctx: 'A runner finished in 4.999 seconds… not quite 5! Round to the nearest whole second.'},
+      {v: 72615, step: 10, ctx: 'A ribbon is 72.615 cm long. Round to the nearest hundredth.'},
+      {v: 15075, step: 100, ctx: 'A pumpkin has a mass of 15.075 kg. Round to the nearest tenth of a kilogram.'}
+    ],
+    start() { this.i = -1; this.next(); },
+    next() {
+      this.i = (this.i + 1) % this.items.length; const it = this.items[this.i];
+      const down = Math.floor(it.v / it.step) * it.step, up = down + it.step; this.down = down; this.up = up; this.it = it;
+      marker = it.v; flags = [{v: down}, {v: up}]; highlight = null; $('#readout').textContent = fmt(it.v);
+      const pad = it.step * 0.25; animateTo(down - pad, up + pad);
+      $('#task').innerHTML = `${it.ctx} <span class="ctx">Round to the nearest <b>${PLACE1[it.step]}</b>. Is ${fmt(it.v)} closer to ${fmt(down)} or to ${fmt(up)}?</span>`;
+      controls([[`Round to ${fmt(down)}`, () => this.answer(down), 'round'], [`Round to ${fmt(up)}`, () => this.answer(up), 'round'], ['Next number', () => this.next()]]);
+      msg('');
+    },
+    answer(c) {
+      const {v, step} = this.it, half = this.down + step / 2, right = v >= half ? this.up : this.down;
+      highlight = [Math.min(v, right), Math.max(v, right)]; flags.push({v: half, label: 'halfway'}); draw(); flags.pop();
+      const where = v === half ? `${fmt(v)} is exactly halfway, and the rule is to round halfway numbers up` : `${fmt(v)} is ${v > half ? 'past' : 'before'} the halfway point (${fmt(half)})`;
+      msg(c === right ? `Yes! ${where}, so it rounds to ${fmt(right)}.` : `Not quite. ${where}, so it rounds to ${fmt(right)}.`, c === right ? 'good' : 'bad');
+    }
+  },
+  explore: {
+    label: 'Explore', title: 'Number Line Zoom',
+    start() { flags = []; highlight = null; marker = null; $('#readout').textContent = '';
+      $('#task').innerHTML = 'Zoom in between any two numbers. <span class="ctx">Each zoom splits every jump into 10 equal parts: ones become tenths, tenths become hundredths, then thousandths.</span>';
+      animateTo(0, 10000); controls(zoomBtns); msg(''); }
+  }
+};
+const q = new URLSearchParams(location.search);
+const order = (q.get('modes') || 'explore,place,between,round').split(',').filter(m => MODES[m]);
+function setMode(name) {
+  mode = MODES[name]; $('#title').textContent = mode.title; $('#hinttext').hidden = !!mode.locked;
+  document.querySelectorAll('#tabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === name)));
+  mode.start();
+}
+if (order.length > 1) order.forEach(m => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.m = m; b.textContent = MODES[m].label; b.addEventListener('click', () => setMode(m)); $('#tabs').append(b); });
+setMode(q.get('mode') && MODES[q.get('mode')] ? q.get('mode') : order[0]);
+})();
+</script>
+<script>
+/* Grow or shrink the frame on the lesson page to fit this model exactly (same site only). */
+(() => { try { const f = window.frameElement; if (!f) return;
+  const fit = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h > 0) f.style.height = h + 'px'; };
+  new ResizeObserver(fit).observe(document.body); addEventListener('load', fit); } catch (e) { /* opened on its own */ } })();
+</script>
+</body>
+</html>

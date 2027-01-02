@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Poem Studio: write five kinds of poems</title>
+<style>
+:root{--ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#fff;--accent:#be185d;--accent-soft:#fce7f3;--blue:#2563c5;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b45309;--bad-soft:#fef3c7;--paper:#fffdf5}
+.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f1d31;--card:#13233a;--page:#0b1a2e;--accent:#f472b6;--accent-soft:#3b1430;--blue:#60a5fa;--ok:#4ade80;--ok-soft:#12301f;--bad:#fbbf24;--bad-soft:#3a2a0a;--paper:#17263d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font:15px/1.4 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:none;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 14px;font-weight:700;font-size:13.5px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .tab[aria-selected="true"]{color:#2b0a1d}
+.panel{min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.panel[hidden]{display:none}
+.how{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;background:var(--soft);padding:7px 11px;font-size:13.5px}
+.how b{color:var(--accent)}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.box h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input[type=text],textarea,select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px;font-size:15px}
+textarea{resize:none;line-height:1.4}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px;font-weight:700;font-size:13.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.primary{color:#2b0a1d}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.55;min-height:120px;overflow:auto}
+.paper .big{color:var(--accent);font-weight:800}
+.ac{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center}
+.ac i{font-style:normal;font-weight:800;font-size:20px;color:var(--accent);text-align:center}
+.hl{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.count{min-width:62px;text-align:center;border-radius:999px;padding:4px 8px;font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--soft)}
+.count.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.count.near{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{border-radius:12px;padding:8px 11px;font-size:13.5px;background:var(--soft);border:1px solid var(--line);min-height:40px}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.shape{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.35;text-align:center;white-space:pre;overflow:auto}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px;background:var(--soft);font-size:13px}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px;box-shadow:0 0 0 1px var(--accent) inset}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.panel{grid-template-columns:1fr}.paper{min-height:90px;font-size:16px}}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f7efdc;--card:#fffaee;--ink:#33210f;--muted:#7a6446;--line:#e0cfa8;--soft:#f8f0dc;--accent:#9a3412;--paper:#fffaee;--band:linear-gradient(100deg,#431407,#7c2d12);--band2:#e0b24c;--thfont:"Iowan Old Style","Palatino Linotype",Georgia,serif;--thhead:"Iowan Old Style",Georgia,serif}
+html.dark,.dark{--page:#1a120a;--card:#2a1d11;--ink:#f6ebd6;--muted:#cbb897;--line:#5a4328;--soft:#21170d;--accent:#fdba74;--paper:#2a1d11}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22240%22 viewBox=%220 0 420 240%22%3E%3Cpath d=%22M300 220 q40 -10 70 -80 q10 -20 20 -30 q-40 10 -60 50 q-20 40 -30 60z%22 fill=%22rgba(124,45,18,.2)%22/%3E%3Cpath d=%22M330 235 q20 -60 80 -120%22 stroke=%22rgba(124,45,18,.35)%22 stroke-width=%223%22 fill=%22none%22/%3E%3Ccircle cx=%2240%22 cy=%22210%22 r=%2214%22 fill=%22rgba(124,45,18,.18)%22/%3E%3Ccircle cx=%2262%22 cy=%22228%22 r=%226%22 fill=%22rgba(124,45,18,.18)%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:bottom right;background-size:420px 240px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 56 q40 -50 90 -44 q-30 8 -50 40 q-10 4 -20 6z M24 56 l-6 8%22/%3E%3Cpath d=%22M140 40 h70 M140 52 h50 M140 28 h60%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.top h1{font-style:italic}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="tabs" role="tablist" aria-label="Kinds of poem" id="tabs"></div>
+ <div id="panels"></div>
+ <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function(){function apply(d){document.documentElement.classList.toggle('dark',!!d)}
+ try{const pd=parent.document.documentElement;apply(pd.classList.contains('dark'));new MutationObserver(()=>apply(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']})}
+ catch(e){const m=matchMedia('(prefers-color-scheme: dark)');apply(m.matches)}})();
+const $=(s,r=document)=>r.querySelector(s);
+const MODES=[['sound','Sound play'],['acrostic','Acrostic'],['shape','Shape poem'],['couplet','Couplet'],['haiku','Haiku']];
+const want=new URLSearchParams(location.search).get('mode');
+let cur=MODES.some(m=>m[0]===want)?want:'sound';
+const fb=$('#fb');
+function say(t,ok){fb.textContent=t;fb.className='fb'+(ok?' ok':'')}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* syllables: a simple vowel-group guess. Good enough to be close, never perfect. */
+function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;
+ w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1)}
+function lineSyl(t){return (t.match(/[A-Za-z']+/g)||[]).reduce((a,w)=>a+syl(w),0)}
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('poem-'+k)||'';localStorage.setItem('poem-'+k,v)}catch(e){return ''}};
+
+const P={};
+/* ---------- sound play ---------- */
+P.sound={how:'<b>Sound play.</b> Alliteration repeats the starting sound of nearby words. Write a sentence and watch the matching sounds light up. Try a tongue twister.',
+ html:`<div class="box"><h2>Your sentence</h2><textarea id="s-in" rows="3" aria-label="Write a sentence" placeholder="Sam's silly snake slid south..."></textarea>
+ <div class="row"><button class="btn" data-ex="Peter Piper picked a peck of pickled peppers">Tongue twister</button><button class="btn" data-ex="The wild wind whistled while white waves washed the weary whale">Wild wind</button><button class="btn" data-ex="Brave Brian built a big bright bonfire by the bay">Brave Brian</button></div></div>
+ <div class="box"><h2>Sounds that repeat</h2><div class="paper" id="s-out"></div><div id="s-chips"></div></div>`,
+ init(){const inp=$('#s-in');const run=()=>{const words=inp.value.match(/[A-Za-z']+/g)||[];
+  const key=w=>{const l=w.toLowerCase();if(/^(ph)/.test(l))return'f';if(/^(sh)/.test(l))return'sh';if(/^(ch)/.test(l))return'ch';if(/^(th)/.test(l))return'th';if(/^wh/.test(l))return'w';if(/^kn/.test(l))return'n';if(/^wr/.test(l))return'r';if(/^c[eiy]/.test(l))return's';if(/^[ck]/.test(l))return'k';if(/^g[eiy]/.test(l)&&l.length>3)return'j';if(/^[aeiou]/.test(l))return'vowel';return l[0]};
+  const keys=words.map(key);const hit=new Set();
+  for(let i=0;i<words.length;i++){for(let j=i+1;j<Math.min(words.length,i+4);j++){if(keys[i]===keys[j]&&keys[i]!=='vowel'&&!/^(the|a|an|of|and|to|in|on|at|by)$/i.test(words[i])){hit.add(i);hit.add(j)}}}
+  const counts={};hit.forEach(i=>counts[keys[i]]=(counts[keys[i]]||0)+1);
+  let idx=0;const out=inp.value.replace(/[A-Za-z']+/g,w=>{const h=hit.has(idx++);return h?'<mark>'+esc(w)+'</mark>':esc(w)});
+  $('#s-out').innerHTML=out||'<span style="color:var(--muted)">Your sentence will appear here.</span>';
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  $('#s-chips').innerHTML=top.map(([k,n],i)=>`<span class="chip${i===0?' on':''}">“${k==='vowel'?'vowel':k}” × ${n}</span>`).join('');
+  if(!words.length)say('Type a sentence, or tap a tongue twister to start.');
+  else if(hit.size<2)say('No repeating start sounds yet. Swap a word for one that starts like its neighbour.');
+  else say(hit.size+' words share starting sounds'+(top[0]?', most of them the “'+top[0][0]+'” sound':'')+'. That is alliteration!',true);store('sound',inp.value)};
+  inp.value=store('sound');inp.addEventListener('input',run);
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.ex;run()});run()}};
+/* ---------- acrostic ---------- */
+P.acrostic={how:'<b>Acrostic.</b> Pick a word. Each letter starts a line. The lines should all be about the word. Tip: the best acrostics tell the reader something true.',
+ html:`<div class="box"><h2>Your word</h2><div class="row"><input type="text" id="a-word" maxlength="12" aria-label="Acrostic word" value="WINTER" style="flex:1;min-width:120px"><button class="btn" data-w="AUTUMN">AUTUMN</button><button class="btn" data-w="FRIEND">FRIEND</button><button class="btn" data-w="CANADA">CANADA</button></div><div id="a-lines" style="display:grid;gap:6px"></div></div>
+ <div class="box"><h2>Your poem</h2><div class="paper" id="a-out"></div></div>`,
+ init(){const w=$('#a-word');const lines=[];
+  const build=()=>{const word=(w.value.toUpperCase().replace(/[^A-Z]/g,'')||'POEM').slice(0,12);const old=lines.slice();$('#a-lines').innerHTML='';lines.length=0;
+   [...word].forEach((ch,i)=>{const r=document.createElement('div');r.className='ac';r.innerHTML=`<i>${ch}</i><input type="text" aria-label="Line starting with ${ch}" placeholder="${ch}...">`;const inp=r.querySelector('input');inp.value=old[i]||'';inp.addEventListener('input',()=>{lines[i]=inp.value;render(word)});lines[i]=inp.value;$('#a-lines').append(r)});render(word)};
+  const render=word=>{let bad=0,done=0;$('#a-out').innerHTML=[...word].map((ch,i)=>{const t=(lines[i]||'').trim();if(t){done++;if(t[0].toUpperCase()!==ch)bad++}const rest=t&&t[0].toUpperCase()===ch?t.slice(1):t;return `<div><span class="big">${ch}</span>${esc(rest)}</div>`}).join('');
+   if(!done)say('Write a line for each letter. Start every line with that letter.');else if(bad)say(bad+' line'+(bad>1?'s do':' does')+' not start with the right letter. Check the pink letters.');
+   else if(done<word.length)say(done+' of '+word.length+' lines written. Keep going!');else say('Complete! Read it out loud. Does every line say something about “'+word.toLowerCase()+'”?',true)};
+  w.addEventListener('input',build);document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w.value=b.dataset.w;build()});build()}};
+/* ---------- shape poem ---------- */
+const SHAPES={Heart:t=>t<.3?.7+.3*(t/.3):Math.max(.06,1-(t-.3)/.7*.95),Tree:t=>.12+.88*t,Diamond:t=>1-Math.abs(2*t-1)+.06,Circle:t=>Math.sqrt(Math.max(.01,1-Math.pow(2*t-1,2))),Hourglass:t=>.2+.8*Math.abs(2*t-1)};
+P.shape={how:'<b>Shape poem.</b> The words make a picture of the topic. Write a poem about it, then pick a shape and watch your words flow into it. Make the shape fit the subject!',
+ html:`<div class="box"><h2>Your poem</h2><textarea id="h-in" rows="5" aria-label="Poem text" placeholder="Write about a tree, a heart, the sun or a clock..."></textarea><div class="row"><label for="h-sh" class="sr">Shape</label><select id="h-sh" style="max-width:160px"></select><button class="btn" id="h-ex">Show an example</button></div></div>
+ <div class="box"><h2>Your shape</h2><div class="paper shape" id="h-out" aria-live="polite"></div></div>`,
+ init(){const inp=$('#h-in'),sel=$('#h-sh');Object.keys(SHAPES).forEach(k=>{const o=document.createElement('option');o.textContent=k;sel.append(o)});
+  const run=()=>{const words=(inp.value.match(/\S+/g)||[]);if(!words.length){$('#h-out').textContent='';say('Write a few lines. Then choose a shape.');return}
+   const total=words.join(' ').length;const rows=Math.max(5,Math.min(14,Math.round(Math.sqrt(total)*.9)));const f=SHAPES[sel.value];
+   const prof=[...Array(rows)].map((_,i)=>f((i+.5)/rows));const area=prof.reduce((a,b)=>a+b,0);const W=Math.max(8,Math.ceil(total/area*1.1));
+   let out=[],wi=0;for(let r=0;r<rows;r++){const cap=Math.max(5,Math.round(prof[r]*W));let line='';while(wi<words.length&&(line+' '+words[wi]).trim().length<=cap){line=(line+' '+words[wi]).trim();wi++}
+    if(!line&&wi<words.length){line=words[wi++]}out.push(line)}
+   while(wi<words.length){out[out.length-1]+=' '+words[wi++]}
+   const mx=Math.max(...out.map(l=>l.length));$('#h-out').textContent=out.map(l=>' '.repeat(Math.floor((mx-l.length)/2))+l).join('\n');
+   say('Your '+words.length+' words now make a '+sel.value.toLowerCase()+'. Does the shape match what your poem is about?',true);store('shape',inp.value)};
+  inp.value=store('shape');inp.addEventListener('input',run);sel.addEventListener('change',run);
+  $('#h-ex').onclick=()=>{inp.value='A tree grows slowly from a seed. It reaches up toward the light and spreads its arms to catch the rain. Its roots hold tight to the ground while birds build nests in its branches and the wind sings through its leaves all year long.';sel.value='Tree';run()};run()}};
+/* ---------- couplet ---------- */
+function tail(w){w=w.toLowerCase().replace(/[^a-z]/g,'');const m=w.match(/[aeiouy]+[^aeiouy]*e?$/);return m?m[0]:w}
+function rhymes(a,b){a=a.toLowerCase().replace(/[^a-z]/g,'');b=b.toLowerCase().replace(/[^a-z]/g,'');if(!a||!b||a===b)return false;if(tail(a)===tail(b))return true;
+ const k=s=>s.replace(/ight|ite|yte/,'ite').replace(/ough|ow$/,'ow');return k(a).slice(-3)===k(b).slice(-3)&&k(a).length>2}
+const FAM={'-ay':'day play stay way gray say'.split(' '),'-ight':'night light bright flight sight right'.split(' '),'-ee':'tree sea free me see key'.split(' '),'-ow':'snow glow slow know grow flow'.split(' '),'-ain':'rain train plain main brain chain'.split(' '),'-ound':'sound ground round found around'.split(' ')};
+P.couplet={how:'<b>Rhyming couplet.</b> Two lines in a row that rhyme, and have about the same rhythm. Write two lines, then check the end words.',
+ html:`<div class="box"><h2>Your two lines</h2><div class="hl"><input type="text" id="c-1" aria-label="First line" placeholder="The rain came down on the old tin roof"><span class="count" id="c-n1">0</span></div><div class="hl"><input type="text" id="c-2" aria-label="Second line" placeholder="...and..."><span class="count" id="c-n2">0</span></div><div class="row"><button class="btn" id="c-ex">Show an example</button></div></div>
+ <div class="box"><h2>Rhyme families to borrow from</h2><div id="c-fam"></div><p style="margin:0;font-size:12.5px;color:var(--muted)">The number on the right is a syllable count. Couplets sound best when both lines are close.</p></div>`,
+ init(){const a=$('#c-1'),b=$('#c-2');
+  $('#c-fam').innerHTML=Object.entries(FAM).map(([k,v])=>`<div style="margin-bottom:4px"><span class="chip on">${k}</span>${v.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`).join('');
+  const last=t=>(t.match(/[A-Za-z']+/g)||[]).slice(-1)[0]||'';
+  const run=()=>{const s1=lineSyl(a.value),s2=lineSyl(b.value);const n1=$('#c-n1'),n2=$('#c-n2');n1.textContent=s1;n2.textContent=s2;const close=Math.abs(s1-s2)<=1&&s1>0;n1.className=n2.className='count'+(s1&&s2?(close?' ok':' near'):'');
+   const w1=last(a.value),w2=last(b.value);
+   if(!w1||!w2)say('Write both lines. The last words should rhyme.');
+   else if(rhymes(w1,w2)){say('“'+w1+'” and “'+w2+'” rhyme.'+(close?' The lines are close in length too. Read it aloud!':' Now make the two lines closer in length (the numbers on the right).'),close)}
+   else if(w1.toLowerCase()===w2.toLowerCase())say('Both lines end with the same word. A rhyme needs two different words that sound alike.');
+   else say('“'+w1+'” and “'+w2+'” do not seem to rhyme. Try a word from a rhyme family. (This checker is a guess: trust your ears!)');store('c1',a.value);store('c2',b.value)};
+  a.value=store('c1');b.value=store('c2');a.addEventListener('input',run);b.addEventListener('input',run);
+  $('#c-ex').onclick=()=>{a.value='The moon came up above the hill';b.value='and all the world was calm and still';run()};run()}};
+/* ---------- haiku ---------- */
+P.haiku={how:'<b>Haiku.</b> Three short lines about nature or a moment, often with 5, 7 and 5 syllables. Write each line and watch the counter. Syllables are guessed by the computer, so clap them too.',
+ html:`<div class="box"><h2>Your haiku</h2><div class="hl"><input type="text" id="k-1" aria-label="Line one, five syllables" placeholder="Line 1 (5)"><span class="count" id="k-n1">0/5</span></div><div class="hl"><input type="text" id="k-2" aria-label="Line two, seven syllables" placeholder="Line 2 (7)"><span class="count" id="k-n2">0/7</span></div><div class="hl"><input type="text" id="k-3" aria-label="Line three, five syllables" placeholder="Line 3 (5)"><span class="count" id="k-n3">0/5</span></div><div class="row"><button class="btn" id="k-ex">Show an example</button></div></div>
+ <div class="box"><h2>Your poem</h2><div class="paper" id="k-out" style="text-align:center;font-size:19px"></div><p style="margin:0;font-size:12.5px;color:var(--muted)">A haiku usually points to a season and a single moment. Show it. Do not explain it.</p></div>`,
+ init(){const ins=[1,2,3].map(n=>$('#k-'+n)),target=[5,7,5];
+  const run=()=>{let ok=0,any=0;ins.forEach((el,i)=>{const n=lineSyl(el.value);const c=$('#k-n'+(i+1));c.textContent=n+'/'+target[i];const diff=Math.abs(n-target[i]);c.className='count'+(n?(diff===0?' ok':diff===1?' near':''):'');if(n)any++;if(n===target[i])ok++;store('k'+i,el.value)});
+   $('#k-out').innerHTML=ins.map(el=>esc(el.value)||'&nbsp;').join('<br>');
+   if(!any)say('Write about something you can see, hear or feel right now.');else if(ok===3)say('5-7-5! Read it slowly. Which line paints the clearest picture?',true);
+   else say(ok+' of 3 lines hit the target. Orange means one syllable off. Swap a word for a shorter or longer one.')};
+  ins.forEach((el,i)=>{el.value=store('k'+i);el.addEventListener('input',run)});
+  $('#k-ex').onclick=()=>{ins[0].value='Snow falls on the pond';ins[1].value='a small duck tucks in her head';ins[2].value='winter holds its breath';run()};run()}};
+
+const tabs=$('#tabs'),panels=$('#panels');panels.style.cssText='min-height:0;overflow:auto';
+MODES.forEach(([id,label])=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.id='t-'+id;b.textContent=label;b.onclick=()=>show(id);tabs.append(b);
+ const p=document.createElement('div');p.className='panel';p.id='p-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+id);p.innerHTML='<div class="how">'+P[id].how+'</div>'+P[id].html;p.hidden=true;panels.append(p)});
+const inited={};
+function show(id){cur=id;MODES.forEach(([m])=>{$('#p-'+m).hidden=m!==id;$('#t-'+m).setAttribute('aria-selected',m===id)});
+ if(!inited[id]){inited[id]=1;P[id].init()}else{const el=$('#p-'+id+' input,#p-'+id+' textarea');el&&el.dispatchEvent(new Event('input'))}}
+show(cur);
+</script>
+</body>
+</html>

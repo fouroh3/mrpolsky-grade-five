@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cloud Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d;--bad:#b91c1c}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit}
+[hidden]{display:none!important}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34vw,310px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#5da3e0}
+canvas{display:block;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+canvas:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
+.hud{position:absolute;left:52px;top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;max-width:calc(100% - 60px)}
+.hud span{background:rgba(8,20,42,.72);color:#eef5ff;border:1px solid rgba(160,200,255,.28);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sl{display:flex;flex-direction:column}
+label.row{display:flex;min-width:0;justify-content:space-between;font-weight:700;font-size:14px;gap:6px;white-space:nowrap}
+label.row small{font-weight:600;color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.btns,.seg{display:grid;gap:6px}
+.btns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btns button,.seg button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer;padding:0 2px;font-size:12.5px;white-space:nowrap;letter-spacing:-.15px}
+.btns button:disabled{opacity:.5;cursor:default}
+.seg{grid-template-columns:repeat(3,1fr)}
+.seg.two{grid-template-columns:1fr 1fr}
+.tabs button{font-size:14px;font-weight:700}
+button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.dark button[aria-pressed=true]{color:#061428!important}
+button.good{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
+button.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+html.dark button.good,html.dark button.bad{color:#061428!important}
+.status{font-weight:800;font-size:15px;margin:0}
+.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.f{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.35}
+.f b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips span{background:var(--accent-soft);border-radius:8px;padding:2px 9px;font-weight:700;font-size:13px}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.qrow button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);font-weight:700;cursor:pointer}
+.qrow button:disabled{opacity:.45;cursor:default}
+.choices{display:grid;gap:6px}
+.choices button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700;cursor:pointer;font-size:14.5px}
+.choices button:disabled{cursor:default}
+.sls{display:flex;flex-direction:column}
+.presets{margin-top:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.note{font-size:13px}
+.sm-only{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}
+ .side{overflow:visible;gap:6px}.card{padding:7px 10px}.hide-sm{display:none}.sm-only{display:inline}
+ .hud{left:44px;top:6px}.hud span{font-size:12px;padding:1px 7px}
+ .btns{gap:5px}.btns button,.seg button{font-size:12px;padding:0 1px;letter-spacing:-.2px}
+ .tabs button{font-size:13px}
+ .sls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px}.sls .wide{grid-column:1/3}
+ input[type=range]{margin:0 0 2px}
+ .status{font-size:14px}p{font-size:12.5px;margin-top:2px;line-height:1.3}
+ .f{font-size:12.5px;margin-top:3px;line-height:1.28}
+ .choices{grid-template-columns:repeat(3,1fr)}.choices button{font-size:12.5px;padding:0 2px;min-height:38px}
+ .chips{margin-top:5px}.qrow{margin-top:5px}
+}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+@media (min-width:621px) and (max-height:700px){.card{padding:9px 12px}.side{gap:8px}}
+</style>
+<style id="g5-theme">
+/* topic theme: weather */
+:root{--bg:#dfe9f2;--panel:#f6f9fc;--ink:#12283d;--muted:#486178;--line:#9db4c9;--accent:#1d6fb8;--accent-soft:#d7e8f7;--chip:#e8f0f8}
+html.dark{--bg:#0c1520;--panel:#14212f;--ink:#e6eef7;--muted:#a3b6ca;--line:#27415a;--accent:#6fb4f2;--accent-soft:#183552;--chip:#1a2a3b}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(29,111,184,.05) 0 2px,transparent 2px 26px)}
+.card,.side>.card,.panel{border-radius:8px;box-shadow:inset 0 4px 0 #1d6fb8,inset 0 5px 0 #f2b632}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"CLOUD SPOTTER";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#12283d;color:#f2b632;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" tabindex="0" role="img" aria-label="Side view of the sky from 0 to 12 kilometres up, with a mountain, a jet, a tree and one cloud. Hover or tap a height to read the air temperature. With the keyboard, press the up and down arrow keys."></canvas>
+    <div class="hud" aria-hidden="true"><span id="hA">Cloud explorer</span><span id="hB" class="hide-sm">Tap the sky to read the temperature</span></div>
+  </div>
+  <div class="side">
+    <div class="seg tabs" role="group" aria-label="Mode">
+      <button type="button" data-m="explore" aria-pressed="true">Explorer</button>
+      <button type="button" data-m="make" aria-pressed="false">Make a cloud</button>
+      <button type="button" data-m="spot" aria-pressed="false">Spotter</button>
+    </div>
+    <div class="card" aria-live="polite"><p class="status" id="st"></p><p id="sub"></p></div>
+    <div class="card" id="mE">
+      <div class="btns" id="cbtn" role="group" aria-label="Pick a cloud"></div>
+      <p class="f" id="fM"></p><p class="f" id="fS"></p><p class="f" id="fW"></p>
+    </div>
+    <div class="card" id="mM" hidden>
+      <div class="sls">
+        <div class="sl"><label class="row" for="mo"><span>Moisture<span class="hide-sm"> in the air</span></span> <small id="moT"></small></label><input id="mo" type="range" min="0" max="100" step="1" value="75"></div>
+        <div class="sl"><label class="row" for="ri"><span><span class="hide-sm">How fast air rises</span><span class="sm-only">Air rises</span></span> <small id="riT"></small></label><input id="ri" type="range" min="0" max="100" step="1" value="55"></div>
+        <div class="sl wide"><label class="row" for="co"><span>Air cooling with height</span> <small id="coT"></small></label><input id="co" type="range" min="4" max="8" step="0.1" value="6.5"></div>
+      </div>
+      <div class="btns presets" role="group" aria-label="Try a recipe">
+        <button type="button" data-p="72,55,6.5">Puffs</button><button type="button" data-p="90,15,6">Rainy</button><button type="button" data-p="95,92,8">Storm</button><button type="button" data-p="15,65,7">Wisps</button>
+      </div>
+      <p class="note" id="mkNote"></p>
+    </div>
+    <div class="card" id="mQ" hidden>
+      <div class="choices" id="choices" role="group" aria-label="Pick the cloud name"></div>
+      <div class="qrow"><button type="button" id="hintB">Hint</button><button type="button" id="nextB" disabled>Next cloud</button></div>
+      <div class="chips" aria-live="polite"><span id="qS">Streak 0</span><span id="qB">Best 0</span><span id="qT">0 of 0</span></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+/* MODEL (simplified, Grade 5 level, metric)
+ - Temperature: standard atmosphere. T(h) = 15 C - 6.5 C per km * h, and it stops getting colder above 11 km (the tropopause, about -56 C).
+   In "Make a cloud" the cooling rate L is a slider (4 to 8 C per km); the same formula T(h) = 15 - L * min(h,11) is used for the readout.
+ - Cloud layers (WMO): low below 2 km, middle 2 to 6 km, high above 6 km (in cold regions). Cumulonimbus and nimbostratus are thick and cross layers.
+ - Water or ice: rule of thumb used here. Where the air is warmer than about -20 C a cloud is mostly water droplets. Colder than about -20 C it is mostly ice crystals.
+   (Real clouds can keep supercooled drops until about -38 C, but -20 C is the simple classroom rule.)
+ - Make a cloud rule (educational simplification). Let m = moisture 0..1, r = rise speed 0..1, u = (L-4)/4 (how fast air cools with height, 0..1).
+   Instability S = 0.65 r + 0.35 u (fast lift and fast cooling with height let a rising bubble stay warmer than its surroundings, so it keeps going up).
+   m < 0.12: too dry, no cloud. m < 0.35: only cold high air makes ice clouds, cirrus if S >= 0.4 else cirrostratus.
+   0.35 <= m < 0.6: middle clouds, altocumulus if S >= 0.45 (bumpy lift) else altostratus (steady lift).
+   m >= 0.6: cumulonimbus if r >= 0.6 and S >= 0.65; cumulus if r >= 0.45; stratocumulus if r >= 0.3;
+   otherwise slow wide lift gives layers: nimbostratus if m >= 0.8 else stratus.
+ - Sound travels about 1 km in 3 s, so thunder ("BOOM") arrives after the flash of lightning. */
+const CL=[
+{id:'ci',name:'Cirrus',layer:'High',rng:'6 to 12 km',lo:6,hi:12,d0:8.4,d1:9.6,w:.78,cxf:.5,minA:.1,rain:0,
+ made:'Ice crystals. It is far below freezing up there.',shape:'Thin white streaks, like feathers or a horse tail.',wx:'Fair now. The weather may change in a day or so.',
+ why:'High up the air is so cold that the little water vapour freezes into ice streaks.',cue:'Thin wispy ice streaks very high up.'},
+{id:'cs',name:'Cirrostratus',layer:'High',rng:'6 to 12 km',lo:6,hi:12,d0:9.9,d1:11.7,w:.96,cxf:.5,minA:.06,rain:0,
+ made:'Ice crystals. They bend light into a halo.',shape:'A thin milky veil over the whole sky, with a ring (halo) around the Sun.',wx:'Rain or snow may come within a day.',
+ why:'Slowly rising air spreads a thin sheet of ice crystals across a wide area.',cue:'A thin high veil with a halo around the Sun.'},
+{id:'ac',name:'Altocumulus',layer:'Middle',rng:'2 to 6 km',lo:2,hi:6,d0:3.6,d1:4.4,w:.72,cxf:.5,minA:.17,rain:0,
+ made:'Tiny water droplets.',shape:'Small puffy patches in rows, like a flock of sheep.',wx:'Often seen on warm mornings. Storms can build later.',
+ why:'Bumpy rising air in the middle layer makes lots of small puffs.',cue:'Small puffy patches in rows at middle height.'},
+{id:'as',name:'Altostratus',layer:'Middle',rng:'2 to 6 km',lo:2,hi:6,d0:3.2,d1:4.6,w:.92,cxf:.5,minA:.09,rain:0,
+ made:'Water droplets and some ice crystals.',shape:'A grey-blue veil. The Sun looks like a dim blurry disc.',wx:'Rain or snow often comes in a few hours.',
+ why:'Air lifted slowly over a wide area makes a grey sheet at middle height.',cue:'A grey-blue veil that dims the Sun.'},
+{id:'sc',name:'Stratocumulus',layer:'Low',rng:'0.5 to 2 km',lo:.5,hi:2,d0:1,d1:1.9,w:.72,cxf:.5,minA:.13,rain:0,
+ made:'Water droplets.',shape:'Grey and white lumps joined in rows, with blue gaps.',wx:'Mostly dry. Maybe a little light rain.',
+ why:'Gentle lifting under a lid of calm air spreads the puffs out flat.',cue:'Low lumpy rows, grey and white, with gaps.'},
+{id:'st',name:'Stratus',layer:'Low',rng:'0 to 2 km',lo:0,hi:2,d0:.3,d1:1,w:.88,cxf:.5,minA:.07,rain:.22,rainW:.6,
+ made:'Water droplets.',shape:'A flat grey sheet, like fog that floats above the ground.',wx:'Grey, gloomy sky. Maybe drizzle or mist.',
+ why:'Calm, damp air cools slowly over a wide area and makes a low sheet.',cue:'A flat grey sheet very low down.'},
+{id:'cu',name:'Cumulus',layer:'Low',rng:'0.6 to 2 km',lo:.6,hi:2,d0:.6,d1:2,w:.36,cxf:.42,minA:.4,rain:0,
+ made:'Water droplets.',shape:'Puffy like cotton balls, with a flat bottom.',wx:'Fair weather. A nice day.',
+ why:'Warm air rises from the sunny ground, cools, and its vapour makes puffs.',cue:'White puffs with a flat bottom.'},
+{id:'ns',name:'Nimbostratus',layer:'Low',rng:'0.5 to 4 km',lo:.5,hi:4,d0:.9,d1:3.8,w:.96,cxf:.5,minA:.2,rain:1,rainW:.92,
+ made:'Water droplets, and raindrops big enough to fall.',shape:'A thick dark grey layer that hides the Sun.',wx:'Steady rain or snow for hours.',
+ why:'A thick layer of moist air is lifted slowly, so rain falls from it for a long time.',cue:'A thick dark grey layer with steady rain.'},
+{id:'cb',name:'Cumulonimbus',layer:'Tall',rng:'1 to 11 km',lo:1,hi:11,d0:1,d1:11,w:.64,cxf:.38,minA:.4,rain:.9,rainW:.3,
+ made:'Water droplets low down, ice crystals near the top (colder than about -20 °C).',shape:'A giant tower with a flat anvil top and a dark bottom.',wx:'Thunderstorms, heavy rain, hail and strong wind.',
+ why:'Very moist air rushes upward so fast that it builds a tower almost to the top of the sky.',cue:'A giant tower with an anvil top and thunder.'}
+];
+const CB={};CL.forEach(s=>CB[s.id]=s);
+const CONF={cu:['sc','cb'],st:['as','ns'],sc:['cu','ac'],ac:['sc','ci'],as:['ns','cs'],ci:['cs','ac'],cs:['as','ci'],ns:['st','as'],cb:['cu','ns']};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dk=()=>document.documentElement.classList.contains('dark');
+let mode='explore',exId='cu',L=6.5,cur=null,prev=null,probe=null,auto=null;
+function Tat(h,l){return 15-(l||L)*Math.min(h,11)}
+function tf(T){const r=Math.round(T);return(r<0?'−':'')+Math.abs(r)+' °C'}
+function phase(T){return T>-20?'water droplets':'ice crystals'}
+/* ---------- canvas ---------- */
+const cv=$('c'),ctx=cv.getContext('2d');
+let W=0,H=0,gy=0,ppk=1,K=1,dpr=1,RW=46;const TOP=16;
+const Y=km=>gy-km*ppk;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));gy=H-Math.max(22,Math.min(42,H*.075));ppk=Math.max(4,(gy-TOP)/12);K=Math.max(.7,Math.min(1.25,Math.min(W,H*1.6)/520));RW=W<420?38:46}
+addEventListener('resize',size);try{new ResizeObserver(size).observe($('stage'))}catch(e){}
+function mk(seed){let a=seed;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const HARD=[[0,'#ffffff'],[.72,'#f6f8fb'],[1,'#dbe3ec']],GREY=[[0,'#f2f4f7'],[.7,'#dde2e9'],[1,'#b4bdc9']];
+function puff(c,x,y,rx,ry,st){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(-rx*.2,-rx*.3,rx*.05,0,0,rx);st.forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,7);c.fill();c.restore()}
+function soft(c,x,y,rx,ry,rgb,a){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(.6,'rgba('+rgb+','+(a*.65).toFixed(3)+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,7);c.fill();c.restore()}
+function shade(c,B,st){c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(0,B.by-B.th,0,B.by);st.forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fillRect(0,0,B.cw,B.ch);c.globalCompositeOperation='source-over'}
+function flat(c,B){c.save();c.beginPath();c.rect(0,0,B.cw,B.by);c.clip()}
+const BUILD={
+cu(B){const{c,w,th,ox,by,rnd}=B;flat(c,B);const it=[],n=13;
+ for(let i=0;i<n;i++){const u=i/(n-1),env=Math.sin(Math.PI*(.07+.86*u)),ht=th*(.3+.7*Math.pow(env,.9))*(.85+.25*rnd()),x=ox+(u-.5)*.84*w+(rnd()-.5)*w*.03;
+  const rt=Math.min(w*(.06+.035*rnd()),ht*.4);it.push([x,by-ht+rt*.95,rt]);
+  const rm=Math.min(w*.07,ht*.33);it.push([x+(rnd()-.5)*w*.04,by-ht*.5,rm*(.9+.3*rnd())]);}
+ const bg=c.createLinearGradient(0,by-th*.5,0,by);bg.addColorStop(0,'#f4f7fb');bg.addColorStop(1,'#e4eaf2');c.fillStyle=bg;c.beginPath();c.moveTo(ox-.42*w,by);c.lineTo(ox-.43*w,by-th*.22);c.quadraticCurveTo(ox-.4*w,by-th*.5,ox-.3*w,by-th*.5);c.lineTo(ox+.3*w,by-th*.5);c.quadraticCurveTo(ox+.4*w,by-th*.5,ox+.43*w,by-th*.22);c.lineTo(ox+.42*w,by);c.fill();
+ it.sort((a,b)=>b[1]-a[1]);it.forEach(p=>puff(c,p[0],p[1],p[2],p[2],HARD));
+ shade(c,B,[[0,'rgba(255,255,255,0)'],[.5,'rgba(130,145,170,0)'],[1,'rgba(105,120,148,.6)']]);c.restore()},
+cb(B){const{c,w,th,ox,by,rnd}=B;flat(c,B);const it=[],tw=w*.32;
+ for(let row=0;row<18;row++){const f=row/17*.8,wd=tw*(.75+.3*Math.sin(Math.PI*Math.min(1,f*1.05+.1)));
+  for(let i=0;i<5;i++){const r=w*(.05+.035*rnd())+f*w*.025;it.push([ox+(rnd()-.5)*wd,by-th*f+(rnd()-.5)*th*.02,r])}}
+ for(let i=0;i<9;i++){const f=.76+.06*rnd();it.push([ox+(rnd()-.5)*tw*.9,by-th*f,w*(.05+.025*rnd())])}
+ it.sort((a,b)=>b[1]-a[1]);it.forEach(p=>puff(c,p[0],p[1],p[2],p[2],HARD));
+ for(let i=0;i<13;i++){const x=ox+(i/12-.5)*w*.98;puff(c,x,by-th*(.86+.02*rnd()),w*.085,th*.04,GREY)}
+ for(let i=0;i<5;i++)puff(c,ox+(rnd()-.5)*tw*.8,by-th*(.88+.03*rnd()),w*.075,w*.04,HARD);
+ soft(c,ox,by-th*.86,w*.52,th*.05,'236,240,246',.9);
+ shade(c,B,[[0,'rgba(255,255,255,0)'],[.35,'rgba(120,132,152,.28)'],[.8,'rgba(48,55,70,.8)'],[1,'rgba(30,36,48,.95)']]);c.restore()},
+st(B){const{c,w,th,ox,by,rnd}=B;for(let i=0;i<16;i++)soft(c,ox+(rnd()-.5)*w*.86,by-th*(.25+.5*rnd()),w*(.12+.1*rnd()),th*(.5+.3*rnd()),'140,150,162',.62);
+ for(let i=0;i<9;i++)soft(c,ox+(rnd()-.5)*w*.8,by-th*(.55+.3*rnd()),w*.12,th*.4,'176,184,194',.5)},
+sc(B){const{c,w,th,ox,by,rnd}=B;const it=[];for(let r=0;r<2;r++)for(let i=0;i<7;i++){if(rnd()<.12)continue;it.push([ox+(i/6-.5)*w*.92+(rnd()-.5)*w*.04+(r?w*.04:0),by-th*(.28+.4*r)+(rnd()-.5)*th*.1,w*(.08+.03*rnd()),th*(.26+.1*rnd())])}
+ it.sort((a,b)=>b[1]-a[1]);it.forEach(p=>puff(c,p[0],p[1],p[2],p[3],GREY))},
+ac(B){const{c,w,th,ox,by,rnd}=B;const it=[];for(let r=0;r<3;r++)for(let i=0;i<9;i++){if(rnd()<.16)continue;const s=.8+.2*r;it.push([ox+(i/8-.5)*w*.94+(rnd()-.5)*w*.025+(r%2)*w*.025,by-th*(.18+.32*r)+(rnd()-.5)*th*.06,w*.034*s*(.85+.3*rnd())])}
+ it.sort((a,b)=>b[1]-a[1]);it.forEach(p=>puff(c,p[0],p[1],p[2],p[2]*.68,GREY))},
+as(B){const{c,w,th,ox,by,rnd}=B;for(let i=0;i<14;i++)soft(c,ox+(rnd()-.5)*w*.88,by-th*(.25+.5*rnd()),w*(.14+.1*rnd()),th*(.5+.3*rnd()),'138,152,176',.55);
+ for(let i=0;i<8;i++)soft(c,ox+(rnd()-.5)*w*.8,by-th*(.5+.3*rnd()),w*.13,th*.4,'185,196,214',.4)},
+ci(B){const{c,w,th,ox,by,rnd}=B;c.lineCap='round';
+ for(let i=0;i<13;i++){const x0=ox-w*.45+rnd()*w*.8,y0=by-th*rnd(),len=w*(.12+.2*rnd()),x2=x0+len,y2=y0+len*(.12+.16*rnd()),cx=x0+len*.5,cy=y0-len*.06;
+  const g=c.createLinearGradient(x0,y0,x2,y2);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.2,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=g;
+  c.lineWidth=3.2;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(cx,cy,x2,y2);c.stroke();
+  c.lineWidth=1;for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(x0+len*.15,y0+k*1.7);c.quadraticCurveTo(cx,cy+k*2.4,x2+len*.1,y2+k*3.4);c.stroke()}}},
+cs(B){const{c,w,th,ox,by,rnd}=B;for(let i=0;i<14;i++)soft(c,ox+(rnd()-.5)*w*.9,by-th*(.2+.6*rnd()),w*(.16+.1*rnd()),th*(.6+.3*rnd()),'255,255,255',.4);
+ c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;for(let i=0;i<14;i++){const y=by-th*rnd(),x=ox+(rnd()-.5)*w*.8;c.beginPath();c.moveTo(x,y);c.lineTo(x+w*(.08+.1*rnd()),y+th*.1);c.stroke()}},
+ns(B){const{c,w,th,ox,by,rnd}=B;for(let i=0;i<18;i++)soft(c,ox+(rnd()-.5)*w*.88,by-th*(.25+.5*rnd()),w*(.16+.1*rnd()),th*(.5+.3*rnd()),'74,82,97',.88);
+ for(let i=0;i<10;i++)soft(c,ox+(rnd()-.5)*w*.8,by-th*(.7+.25*rnd()),w*.14,th*.3,'110,119,134',.55);
+ for(let i=0;i<9;i++)soft(c,ox+(rnd()-.5)*w*.85,by+th*.02,w*(.07+.05*rnd()),th*.07,'104,112,126',.6)}
+};
+function geom(s){const uw=W-RW,w=s.w*uw,th=Math.max((s.d1-s.d0)*ppk,s.minA*w);return{w,th,by:Y(s.d0),cx:RW+s.cxf*uw,uw}}
+function buildCache(s,g){const pad=Math.round(.12*g.w)+8,cw=Math.ceil(g.w+2*pad),ch=Math.ceil(g.th+.1*g.w+24),cvs=document.createElement('canvas');cvs.width=Math.round(cw*dpr);cvs.height=Math.round(ch*dpr);
+ const c=cvs.getContext('2d');c.scale(dpr,dpr);BUILD[s.id]({c,w:g.w,th:g.th,ox:cw/2,by:ch-12,cw,ch,rnd:mk(s.id.charCodeAt(0)*131+s.id.charCodeAt(1)*7+11)});return{cvs,cw,ch,ox:cw/2,by:ch-12}}
+function setCloud(id){const now=performance.now()/1000;if(cur&&cur.spec.id===id)return;if(cur){prev=cur;prev.out=now}
+ cur=id?{spec:CB[id],t0:now,cache:null,key:'',dx:0,e:0}:null;ltn=null;if(mode!=='spot'||qs.answered)auto=cur?(cur.spec.lo+Math.min(cur.spec.hi,12))/2:null;else auto=null;probe=null}
+function drawCloud(o,now,fading){const s=o.spec,g=geom(s),key=W+'|'+H+'|'+dpr;if(!o.cache||o.key!==key){o.cache=buildCache(s,g);o.key=key}
+ const p=reduce?1:Math.min(1,(now-o.t0)/1.6),e=1-Math.pow(1-p,3);o.e=e;
+ let a=Math.min(1,p*2.2),sy=1,dx=0;if(!reduce){dx=(1-e)*g.uw*.55;if(s.id==='cu'||s.id==='cb')sy=.3+.7*e}
+ if(fading){a=Math.max(0,1-(now-o.out)/.6);dx=-(1-a)*g.uw*.15;sy=1}
+ const drift=reduce?0:Math.sin(now*.25+s.id.charCodeAt(0))*5*K;o.dx=dx+drift;o.g=g;
+ ctx.save();ctx.globalAlpha=a;ctx.translate(g.cx+dx+drift,g.by);ctx.scale(1,sy);ctx.drawImage(o.cache.cvs,-o.cache.ox,-o.cache.by,o.cache.cw,o.cache.ch);ctx.restore();return a}
+/* ---------- scene ---------- */
+function lbl(txt,x,y,col,align,fs){ctx.font='700 '+fs+'px system-ui,sans-serif';ctx.textAlign=align||'left';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='rgba(6,16,34,.8)';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y)}
+const MT=[[.56,0],[.63,1.1],[.69,1.7],[.73,2.6],[.775,3.3],[.8,2.9],[.835,3.05],[.88,2],[.93,1.5],[1,.9],[1.06,0]];
+const MB=[[.4,0],[.5,1.1],[.58,1.9],[.66,1.35],[.74,1.9],[.86,1.2],[1,.7],[1.06,0]];
+function poly(pts,k){ctx.beginPath();pts.forEach((p,i)=>{const x=p[0]*W,y=Y(p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.lineTo(pts[pts.length-1][0]*W,gy+2);ctx.lineTo(pts[0][0]*W,gy+2);ctx.closePath()}
+let planeX=0,sunX=0,sunY=0;
+function plane(x,y){const s=K*1.1;ctx.save();ctx.translate(x,y);
+ const g=ctx.createLinearGradient(-170*s,0,-14*s,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.85)');ctx.fillStyle=g;ctx.fillRect(-170*s,-1.2*s,156*s,2.4*s);
+ ctx.fillStyle='#f4f7fb';ctx.strokeStyle='#5b6b80';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(-16*s,-2*s);ctx.lineTo(-22*s,-11*s);ctx.lineTo(-17*s,-11*s);ctx.lineTo(-8*s,-3*s);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.ellipse(0,0,17*s,3.6*s,0,0,7);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(-3*s,1*s);ctx.lineTo(-10*s,8*s);ctx.lineTo(-4*s,8*s);ctx.lineTo(5*s,1*s);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#5b6b80';for(let i=0;i<5;i++){ctx.fillRect((4+i*2.4)*s,-1.6*s,1.4*s,1.4*s)}ctx.restore()}
+let ltn=null,nextL=2.5,rainAmt=0;
+const drops=Array.from({length:220},()=>({x:Math.random(),f:Math.random(),v:.8+Math.random()*.5}));
+function scene(t,dt,now){
+ const d=dk(),uw=W-RW;
+ const sg=ctx.createLinearGradient(0,0,0,gy);
+ if(d){sg.addColorStop(0,'#0b1d3d');sg.addColorStop(.5,'#1d4a7e');sg.addColorStop(1,'#5d8fbf')}else{sg.addColorStop(0,'#2f74c0');sg.addColorStop(.5,'#6fb1e8');sg.addColorStop(1,'#d7ecfb')}
+ ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+ // layer bands
+ ctx.fillStyle='rgba(0,20,60,.10)';ctx.fillRect(0,0,W,Y(6));ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(0,Y(2),W,gy-Y(2));
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.setLineDash([6,5]);[2,6].forEach(k=>{ctx.beginPath();ctx.moveTo(RW,Y(k));ctx.lineTo(W,Y(k));ctx.stroke()});ctx.setLineDash([]);
+ const fs=W<420?10:11,wide=W>=420;
+  // sun
+ sunX=RW+.8*uw;sunY=Y(10.9);const sg2=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,38*K);sg2.addColorStop(0,'rgba(255,214,110,.9)');sg2.addColorStop(.3,'rgba(245,158,11,.35)');sg2.addColorStop(1,'rgba(245,158,11,0)');ctx.fillStyle=sg2;ctx.fillRect(sunX-40*K,sunY-40*K,80*K,80*K);
+ ctx.fillStyle='#fde68a';ctx.beginPath();ctx.arc(sunX,sunY,10*K,0,7);ctx.fill();ctx.fillStyle='#f59e0b';ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(sunX,sunY,10*K,0,7);ctx.fill();ctx.globalAlpha=1;
+ // plane (cruising at 10 km)
+ if(!reduce)planeX=((t*26)%(W+260))-130;else planeX=W*.3;plane(planeX,Y(10));
+ lbl('jet, 10 km',planeX+4,Y(10)+22*K,'#ffffff','center',fs-1);
+ // mountains
+ poly(MB);ctx.fillStyle=d?'#33445b':'#8fa3ba';ctx.fill();
+ poly(MT);const mg=ctx.createLinearGradient(0,Y(3.3),0,gy);mg.addColorStop(0,d?'#4a586c':'#7a8a9e');mg.addColorStop(1,d?'#2e3a4b':'#566578');ctx.fillStyle=mg;ctx.fill();
+ ctx.save();poly(MT);ctx.clip();ctx.beginPath();ctx.moveTo(.5*W,Y(4));ctx.lineTo(1.1*W,Y(4));for(let x=1.1*W;x>=.5*W;x-=12)ctx.lineTo(x,Y(2.35+.2*Math.sin(x*.09)+.12*Math.sin(x*.23)));ctx.closePath();ctx.fillStyle='#f5f9fd';ctx.fill();ctx.restore();
+ lbl('mountain',.775*W,Y(3.3)-5,'#ffffff','center',fs-1);
+ // ground and trees
+ const gg=ctx.createLinearGradient(0,gy,0,H);if(d){gg.addColorStop(0,'#3b7a3a');gg.addColorStop(1,'#1f4a22')}else{gg.addColorStop(0,'#58a64a');gg.addColorStop(1,'#356f33')}ctx.fillStyle=gg;ctx.fillRect(0,gy,W,H-gy);
+ ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(0,gy,W,1.5);
+ [[.2,1],[.29,.7]].forEach(q=>{const x=RW+q[0]*uw,s=K*q[1];ctx.fillStyle='#6b4a2b';ctx.fillRect(x-2.5*s,gy-13*s,5*s,14*s);ctx.fillStyle='#2f8f46';[[0,-22,11],[-7,-15,8],[7,-15,8]].forEach(q=>{ctx.beginPath();ctx.arc(x+q[0]*s,gy+q[1]*s,q[2]*s,0,7);ctx.fill()});ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.arc(x-3*s,gy-25*s,6*s,0,7);ctx.fill()});
+ lbl(wide?'HIGH CLOUDS, above 6 km':'HIGH',W-6,Y(6)-5,'#ffffff','right',fs);lbl(wide?'MIDDLE CLOUDS, 2 to 6 km':'MIDDLE',W-6,Y(2)-5,'#ffffff','right',fs);lbl(wide?'LOW CLOUDS, below 2 km':'LOW',W-6,Y(2)+fs+4,'#ffffff','right',fs);
+ lbl('ground 15 °C',RW+8,gy+(H-gy)/2+4,'#ffffff','left',fs);
+ // clouds
+ if(prev){const a=drawCloud(prev,now,true);if(a<=0)prev=null}
+ let g=null;if(cur){drawCloud(cur,now,false);g=cur.g}
+ // halo for cirrostratus
+ if(cur&&cur.spec.id==='cs'&&cur.e>.6){const al=Math.min(1,(cur.e-.6)*2.5),r=36*K;ctx.save();ctx.globalAlpha=al;
+  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=3*K;ctx.beginPath();ctx.arc(sunX,sunY,r,0,7);ctx.stroke();ctx.strokeStyle='rgba(255,170,120,.55)';ctx.lineWidth=1.5*K;ctx.beginPath();ctx.arc(sunX,sunY,r-3*K,0,7);ctx.stroke();ctx.strokeStyle='rgba(150,190,255,.5)';ctx.beginPath();ctx.arc(sunX,sunY,r+3*K,0,7);ctx.stroke();ctx.restore();
+  if(mode!=='spot'||qs.answered)lbl('halo',sunX,sunY+r+14*K,'#ffffff','center',fs)}
+ // rain
+ const tr=cur&&cur.e>.5?cur.spec.rain*Math.min(1,(cur.e-.5)*2):0;rainAmt+=(tr-rainAmt)*Math.min(1,dt*3);
+ if(g&&rainAmt>.02){const s=cur.spec,dist=Math.max(10,gy-g.by),n=Math.floor(drops.length*rainAmt),rw=(s.rainW||.5)*g.w;ctx.beginPath();
+  for(let i=0;i<n;i++){const o=drops[i];o.f+=dt*o.v*(240*K)/dist;if(o.f>1)o.f-=1;const x=g.cx+cur.dx+(o.x-.5)*rw,y=g.by+o.f*dist;ctx.moveTo(x,y);ctx.lineTo(x-2,y+8*K)}
+  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2.6;ctx.stroke();ctx.strokeStyle='#0284c7';ctx.lineWidth=1.4;ctx.stroke()}
+ // lightning
+ if(cur&&cur.spec.id==='cb'&&cur.e>.9&&g){nextL-=dt;if(nextL<=0){nextL=3+Math.random()*3;const pts=[],x0=g.cx+cur.dx+(Math.random()-.5)*g.w*.2;let x=x0;for(let i=0;i<=7;i++){pts.push([x,g.by+(gy-g.by)*i/7]);x+=(Math.random()-.5)*22*K}ltn={t:0,pts}}}
+ if(ltn){ltn.t+=dt;const lt=ltn.t;
+  if(lt<.3){ctx.save();ctx.globalAlpha=Math.max(0,1-lt/.3);ctx.strokeStyle='#fffbe0';ctx.lineWidth=3*K;ctx.lineJoin='round';ctx.shadowColor='#fde047';ctx.shadowBlur=14;ctx.beginPath();ltn.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore();ctx.fillStyle='rgba(255,255,255,'+(.3*Math.max(0,1-lt/.25)).toFixed(3)+')';ctx.fillRect(0,0,W,gy)}
+  if(lt>1&&lt<2.4){ctx.save();ctx.globalAlpha=Math.min(1,(2.4-lt)/.8);const p=ltn.pts[ltn.pts.length-1];lbl('BOOM!',Math.max(RW+30,Math.min(W-30,p[0])),gy-8*K,'#fde047','center',Math.round(13*K+2));ctx.restore()}
+  if(lt>2.4)ltn=null}
+ // ruler
+ ctx.fillStyle='rgba(8,22,46,.62)';ctx.fillRect(0,0,RW,H);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.fillStyle='#fff';ctx.lineWidth=1.4;
+ ctx.beginPath();ctx.moveTo(RW-8,Y(0));ctx.lineTo(RW-8,Y(12));ctx.stroke();ctx.font='700 '+fs+'px system-ui,sans-serif';ctx.textAlign='left';
+ for(let k=0;k<=12;k++){const y=Y(k),big=k%2===0;ctx.beginPath();ctx.moveTo(RW-8,y);ctx.lineTo(RW-8-(big?8:4),y);ctx.stroke();if(big)ctx.fillText(String(k),3,y+3.5)}
+ ctx.fillText('km',3,TOP-5);
+ if(cur&&(mode!=='spot'||qs.answered)){const s=cur.spec;ctx.fillStyle='#f59e0b';ctx.fillRect(RW-6,Y(s.hi),5,(s.hi-s.lo)*ppk||2)}
+ // probe
+ const pk=probe!==null?probe:auto;
+ if(pk!==null){const y=Y(pk),T=Tat(pk),txt=pk.toFixed(1)+' km: '+tf(T);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(RW-8,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
+  ctx.font='700 '+(fs+1.5)+'px system-ui,sans-serif';const tw=ctx.measureText(txt).width+14,py=Math.max(2,Math.min(H-24,y-11));
+  ctx.fillStyle=T<=-20?'rgba(30,64,175,.92)':'rgba(8,20,42,.9)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(RW+4,py,tw,22,7);else ctx.rect(RW+4,py,tw,22);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(txt,RW+11,py+15);
+  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.moveTo(RW-8,y);ctx.lineTo(RW-1,y-4);ctx.lineTo(RW-1,y+4);ctx.fill()}
+}
+function pointer(e){const r=cv.getBoundingClientRect();probe=Math.max(0,Math.min(12,(gy-(e.clientY-r.top))/ppk))}
+cv.addEventListener('pointermove',pointer);cv.addEventListener('pointerdown',pointer);
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')probe=null});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const b=probe!==null?probe:(auto!==null?auto:2);probe=Math.max(0,Math.min(12,b+(e.key==='ArrowUp'?.5:-.5)))}});
+let raf=0,lastTs=0,tAcc=0;
+function frame(ts){if(document.hidden){raf=0;return}const dt=Math.min(.05,lastTs?(ts-lastTs)/1000:.016);lastTs=ts;tAcc+=dt;
+ if(W>0)try{ctx.setTransform(dpr,0,0,dpr,0,0);scene(tAcc,dt,performance.now()/1000)}catch(err){console.error(err)}
+ raf=requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf){lastTs=0;raf=requestAnimationFrame(frame)}});
+/* ---------- UI ---------- */
+const st=$('st'),sub=$('sub');
+function say(a,b,cls){st.textContent=a;st.className='status'+(cls?' '+cls:'');sub.textContent=b}
+const cbtn=$('cbtn');CL.forEach(s=>{const b=document.createElement('button');b.type='button';b.dataset.id=s.id;b.textContent=s.name;b.setAttribute('aria-pressed','false');cbtn.appendChild(b)});
+function showExplore(id){exId=id;const s=CB[id];cbtn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ setCloud(id);say(s.name+', '+s.rng,s.why);
+ $('fM').innerHTML='<b>Made of:</b> '+s.made;$('fS').innerHTML='<b>Shape clue:</b> '+s.shape;$('fW').innerHTML='<b>Weather:</b> '+s.wx;
+ $('hA').textContent=s.layer==='Tall'?'Tall cloud: low to high':s.layer+' layer cloud'}
+cbtn.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showExplore(b.dataset.id)});
+// make a cloud
+function decide(m,r,u){const S=.65*r+.35*u;
+ if(m<.12)return'';if(m<.35)return S>=.4?'ci':'cs';if(m<.6)return S>=.45?'ac':'as';
+ if(r>=.6&&S>=.65)return'cb';if(r>=.45)return'cu';if(r>=.3)return'sc';return m>=.8?'ns':'st'}
+const SENT={'':'The air is too dry. There is not enough water vapour to make a cloud.',
+ cb:'Lots of moisture, fast rising air and air that cools quickly with height build a giant tower. Thunder is likely.',
+ cu:'Moist air that rises fast enough makes puffs. This is the cloud of a fair day.',
+ sc:'Moist air that is lifted gently makes lumpy rows that spread out flat.',
+ st:'Moist air lifted slowly over a wide area makes a low grey layer.',
+ ns:'Very moist air lifted slowly over a wide area makes a thick layer that gives steady rain.',
+ as:'Medium moisture and steady lifting over a wide area makes a grey veil at middle height.',
+ ac:'Medium moisture and bumpy lifting makes small puffs at middle height.',
+ ci:'There is little moisture, but high up the air is so cold that the vapour freezes into thin ice streaks.',
+ cs:'A little vapour, lifted steadily, spreads into a thin veil of ice crystals high up.'};
+const mo=$('mo'),ri=$('ri'),co=$('co');
+const lvl=(v,a)=>v<34?a[0]:v<67?a[1]:a[2];
+function updMake(){const m=mo.value/100,r=ri.value/100;L=+co.value;const u=(L-4)/4;
+ $('moT').textContent=lvl(mo.value,['Low','Medium','High']);$('riT').textContent=lvl(ri.value,['Slow','Medium','Fast']);$('coT').textContent=L.toFixed(1)+' °C per km';
+ const id=decide(m,r,u);setCloud(id||null);
+ if(!id){say('You made: no cloud',SENT['']);$('mkNote').textContent='Add more moisture to see a cloud form.';$('hA').textContent='Clear sky'}
+ else{const s=CB[id];say('You made: '+s.name,SENT[id]);const Tb=Tat(s.d0),Tt=Tat(s.d1);
+  let ph=Tb>-20&&Tt>-20?'water droplets':Tb<=-20?'ice crystals':'water droplets low down and ice crystals near the top';
+  $('mkNote').textContent='The cloud top is at '+s.d1+' km, where it is '+tf(Tt)+'. So it is made of '+ph+'.';$('hA').textContent='Your cloud: '+s.name}}
+[mo,ri,co].forEach(e=>e.addEventListener('input',updMake));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p.split(',');mo.value=p[0];ri.value=p[1];co.value=p[2];updMake()}));
+// spotter
+const qs={id:null,answered:false,streak:0,best:0,right:0,total:0,hinted:false,order:[]};
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextQ(){let id;for(let k=0;k<20;k++){id=CL[Math.floor(Math.random()*CL.length)].id;if(id!==qs.id)break}
+ const c1=CONF[id][Math.floor(Math.random()*2)],rest=CL.map(s=>s.id).filter(x=>x!==id&&x!==c1);const c2=rest[Math.floor(Math.random()*rest.length)];
+ qs.id=id;qs.answered=false;qs.hinted=false;qs.order=shuf([id,c1,c2]);
+ const box=$('choices');box.innerHTML='';qs.order.forEach(x=>{const b=document.createElement('button');b.type='button';b.dataset.id=x;b.textContent=CB[x].name;box.appendChild(b)});
+ $('nextB').disabled=true;$('hintB').disabled=false;setCloud(id);auto=null;
+ say('What cloud is this?','Look at its shape, its colour and how high it floats. Then pick a name.');$('hA').textContent='Cloud spotter'}
+$('choices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||qs.answered)return;qs.answered=true;qs.total++;const ok=b.dataset.id===qs.id,s=CB[qs.id];
+ if(ok){qs.right++;qs.streak++;if(qs.streak>qs.best)qs.best=qs.streak;b.classList.add('good');b.textContent=s.name+' ✓';say('Yes! It is '+s.name+'.',s.cue+' '+s.why,'good')}
+ else{qs.streak=0;b.classList.add('bad');b.textContent=CB[b.dataset.id].name+' ✗';$('choices').querySelectorAll('button').forEach(x=>{if(x.dataset.id===qs.id){x.classList.add('good');x.textContent=s.name+' ✓'}});say('Not quite. It is '+s.name+'.',s.cue+' '+s.why,'bad')}
+ $('choices').querySelectorAll('button').forEach(x=>x.disabled=true);$('nextB').disabled=false;$('hintB').disabled=true;auto=(s.lo+s.hi)/2;probe=null;
+ $('hA').textContent=s.layer==='Tall'?'Tall cloud: low to high':s.layer+' layer cloud';qstats()});
+function qstats(){$('qS').textContent='Streak '+qs.streak;$('qB').textContent='Best '+qs.best;$('qT').textContent=qs.right+' of '+qs.total}
+$('nextB').addEventListener('click',nextQ);
+$('hintB').addEventListener('click',()=>{if(qs.answered)return;qs.hinted=true;const s=CB[qs.id];const lay=s.layer==='Tall'?'It is a very tall cloud. It starts low and reaches high.':'It is in the '+s.layer.toLowerCase()+' layer.';say('Hint',lay+' Is it puffy, flat, or wispy?');$('hintB').disabled=true});
+// modes
+function setMode(m){mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+ $('mE').hidden=m!=='explore';$('mM').hidden=m!=='make';$('mQ').hidden=m!=='spot';L=6.5;probe=null;
+ if(m==='explore')showExplore(exId);else if(m==='make')updMake();else{if(qs.id&&!qs.answered){setCloud(qs.id);auto=null;say('What cloud is this?','Look at its shape, its colour and how high it floats. Then pick a name.');$('hA').textContent='Cloud spotter'}else if(qs.id&&qs.answered){setCloud(qs.id)}else nextQ()}
+ $('hB').textContent=m==='make'?'Tap the sky. Temperature uses your cooling slider':'Tap the sky to read the temperature'}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+size();qstats();
+try{const q=new URLSearchParams(location.search);if(q.get('mode')==='make'||q.get('mode')==='spot')mode=q.get('mode')}catch(e){}
+setMode(mode);
+window.__cl={decide,Tat,get cur(){return cur&&cur.spec.id},setMode,showExplore,qs};
+raf=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

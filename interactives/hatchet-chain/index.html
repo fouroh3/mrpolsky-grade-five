@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hatchet: Cause and Effect Chain</title>
+<style>
+:root{
+  --ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#f7f9fc;
+  --accent:#2563c5;--warm:#c2410c;--warm-ink:#fff;--warm-soft:#fff3ea;--green:#15803d;--green-soft:#eaf7ef;
+  --bad:#b91c1c;--bad-soft:#fdecec;
+  --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+  --accent:#7fb0ff;--warm:#fb923c;--warm-ink:#1c0d02;--warm-soft:#2a2120;--green:#4ade80;--green-soft:#11301f;
+  --bad:#f87171;--bad-soft:#3a1717;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+.app{height:100%;max-height:720px;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:12px;gap:10px}
+.top{display:flex;align-items:flex-start;gap:12px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h1 .kick{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);margin-right:6px;vertical-align:2px}
+.sub{margin:3px 0 0;color:var(--muted);font-size:13px}
+.sub b{color:var(--ink)}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"chain panel" "chain actions";gap:10px 12px}
+
+/* ---------- chain ---------- */
+.chain{grid-area:chain;display:flex;flex-direction:column;min-height:0}
+.slot{flex:1 0 auto;min-height:44px;display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 26px 7px 8px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);position:relative;box-shadow:0 1px 0 rgba(16,38,64,.03);transition:border-color .2s,background .2s}
+button.slot:hover{border-color:var(--muted)}
+.slot.empty{border-style:dashed;background:transparent;color:var(--muted)}
+.slot.target{border-color:var(--warm);background:var(--warm-soft)}
+.slot.sel{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm) inset;background:var(--warm-soft)}
+.slot.ok{border-color:var(--green);background:var(--green-soft)}
+.slot.bad{border-color:var(--bad);background:var(--bad-soft)}
+.slot.lit{border-color:color-mix(in srgb,var(--warm) 70%,var(--line))}
+.slot.pair{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm) inset}
+.num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--soft);color:var(--ink);border:1px solid var(--line);position:relative;z-index:1}
+.slot.filled .num,.slot.lit .num{background:var(--warm);color:var(--warm-ink);border-color:var(--warm)}
+.slot.empty .num{background:transparent;border-style:dashed}
+.txt{flex:1;min-width:0;font-size:12.5px;line-height:1.22;font-weight:650}
+.slot.empty .txt{font-weight:600;font-style:italic}
+.mark{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff}
+.slot.ok .mark{background:var(--green)}
+.slot.bad .mark{background:var(--bad)}
+html.dark .slot.ok .mark,html.dark .slot.bad .mark{color:#0b1a2e}
+
+.conn{flex:none;height:14px;position:relative}
+.conn svg{position:absolute;left:10.5px;top:-3px;width:20px;height:20px;overflow:visible}
+.conn path{stroke:var(--line);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.conn.lit path{stroke:var(--warm);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--warm) 70%,transparent))}
+.conn.just path{animation:pop .6s ease}
+@keyframes pop{0%{stroke-width:2.6}40%{stroke-width:5}100%{stroke-width:2.6}}
+.pill{position:absolute;left:42px;top:50%;transform:translateY(-50%);z-index:3;min-height:26px;padding:2px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;box-shadow:var(--shadow)}
+.pill:hover{border-color:var(--muted);color:var(--ink)}
+.pill.cur{border-color:var(--warm);color:var(--warm);animation:pulse 1.6s ease-in-out infinite}
+.pill.done{background:var(--warm);border-color:var(--warm);color:var(--warm-ink)}
+.pill.done.cur{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 35%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--warm) 30%,transparent)}}
+
+/* ---------- panel ---------- */
+.panel{grid-area:panel;display:flex;flex-direction:column;min-height:0}
+.pane{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}
+.lab{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.tray{display:flex;flex-direction:column;gap:4px}
+.tcard{display:flex;align-items:center;gap:8px;min-height:33px;padding:5px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px;font-weight:750;text-align:left;box-shadow:0 1px 0 rgba(16,38,64,.04)}
+.tcard:hover{border-color:var(--muted)}
+.tcard::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.tcard[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft);box-shadow:0 0 0 2px var(--warm) inset}
+.tcard.aside{color:var(--muted);text-decoration:line-through;border-style:dashed;background:transparent;font-weight:650}
+.tcard.aside::before{background:var(--muted)}
+.tcard.aside small{text-decoration:none;display:inline-block;margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.trayempty{margin:0;font-size:13px;color:var(--muted);padding:6px 2px}
+
+.fb{flex:1;min-height:0;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;box-shadow:var(--shadow)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin-bottom:0}
+.fb ul{margin:4px 0 6px;padding-left:17px}.fb li{margin:2px 0}
+.fb .k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warm);margin-bottom:2px}
+.fb .big{font-size:14px;font-weight:700}
+.fb .muted{color:var(--muted)}
+.fb.good{border-color:var(--green);background:var(--green-soft)}
+.fb.warn{border-color:var(--warm);background:var(--warm-soft)}
+.fb.empty{background:transparent;box-shadow:none;border-style:dashed;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:4px 0;min-height:30px;font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+
+.actions{grid-area:actions;display:flex;gap:8px}
+.primary{min-height:44px;border-radius:12px;border:0;background:var(--warm);color:var(--warm-ink);font-weight:800;font-size:14px;padding:8px 14px;box-shadow:0 2px 0 color-mix(in srgb,var(--warm) 60%,#000)}
+.primary:hover{filter:brightness(1.06)}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:750;font-size:13.5px;padding:8px 12px}
+.btn:hover{border-color:var(--muted)}
+.actions .primary{flex:1.3}.actions .btn{flex:1}
+.fb .primary{width:100%;margin-top:6px}
+
+/* link pane */
+.lkhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dots{display:flex;gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--warm)}
+.dots i.c{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--warm)}
+.pairbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.pe{display:flex;align-items:center;gap:8px}
+.pe .num{width:22px;height:22px;font-size:11px;background:var(--warm);color:var(--warm-ink);border-color:var(--warm)}
+.so{margin-left:4px;padding-left:16px;border-left:2.5px dashed var(--warm);font-size:12px;font-weight:800;color:var(--warm);line-height:1.5}
+.q{margin:0;font-size:13.5px;font-weight:800}
+.choices{display:flex;flex-direction:column;gap:6px}
+.choice{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:7px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;line-height:1.28;font-weight:600;min-height:44px}
+.choice:hover{border-color:var(--muted)}
+.choice .cl{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--soft);border:1px solid var(--line);margin-top:-1px}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--muted);cursor:default}
+.choice.wrong .cl{background:var(--bad);border-color:var(--bad);color:#fff}
+.choice.right{border-color:var(--green);background:var(--green-soft);cursor:default}
+.choice.right .cl{background:var(--green);border-color:var(--green);color:#fff}
+html.dark .choice.wrong .cl,html.dark .choice.right .cl{color:#0b1a2e}
+.choice.off{opacity:.55;cursor:default}
+#lkFb{flex:1 1 auto}
+
+/* reflect pane */
+.done h2{margin:0;font-size:17px}
+.done p{margin:0;font-size:13px;color:var(--muted)}
+label.rq{font-weight:800;font-size:14px}
+textarea{flex:1;min-height:110px;width:100%;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:9px 11px;font-size:14px;line-height:1.4}
+textarea:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:transparent}
+.saved{margin:0;font-size:12px;color:var(--green);font-weight:700;min-height:16px}
+.tip{margin:0;font-size:12px;color:var(--muted)}
+
+/* ---------- narrow: phones ---------- */
+@media (max-width:539px){
+  html,body{height:auto}
+  .app{height:auto;max-height:none;padding:10px 12px 14px;gap:8px}
+  h1{font-size:17px}
+  .sub{font-size:12.5px}
+  .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"panel" "chain" "actions";gap:10px}
+  .slot{flex:none;min-height:46px}
+  .txt{font-size:13px}
+  .tray{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .tcard{min-height:40px;font-size:13px;padding:5px 8px}
+  .fb{flex:none;overflow:visible}
+  .pane{flex:none}
+  textarea{flex:none;min-height:140px}
+  .choice{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#f1e6cc;--card:#fffaf0;--ink:#2a2418;--muted:#6b5d43;--line:#d9c79c;--soft:#f6ecd2;--accent:#b4531f;--paper:#fffaf0;--band:linear-gradient(100deg,#1f4d2e,#2f6b3a);--band2:#d97706;--thfont:"Iowan Old Style","Palatino Linotype",Georgia,serif;--thhead:ui-monospace,Menlo,Consolas,monospace}
+html.dark,.dark{--page:#101a14;--card:#1b2a21;--ink:#f3ead6;--muted:#c2b79a;--line:#3d5645;--soft:#16241c;--accent:#f59e42;--paper:#1b2a21}
+html{background-color:var(--page)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22240%22 viewBox=%220 0 420 240%22%3E%3Cpath d=%22M40 240 l-34 0 l18.700000000000003 -67.5 l-13.600000000000001 0 l17.0 -60.0 l-10.2 0 l22.1 -75.0 l22.1 75.0 l-10.2 0 l17.0 60.0 l-13.600000000000001 0 l18.700000000000003 67.5 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M95 240 l-44 0 l24.200000000000003 -90.0 l-17.6 0 l22.0 -80.0 l-13.2 0 l28.6 -100.0 l28.6 100.0 l-13.2 0 l22.0 80.0 l-17.6 0 l24.200000000000003 90.0 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M160 240 l-30 0 l16.5 -54.0 l-12.0 0 l15.0 -48.0 l-9.0 0 l19.5 -60.0 l19.5 60.0 l-9.0 0 l15.0 48.0 l-12.0 0 l16.5 54.0 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M230 240 l-50 0 l27.500000000000004 -99.0 l-20.0 0 l25.0 -88.0 l-15.0 0 l32.5 -110.0 l32.5 110.0 l-15.0 0 l25.0 88.0 l-20.0 0 l27.500000000000004 99.0 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M300 240 l-36 0 l19.8 -72.0 l-14.4 0 l18.0 -64.0 l-10.799999999999999 0 l23.400000000000002 -80.0 l23.400000000000002 80.0 l-10.799999999999999 0 l18.0 64.0 l-14.4 0 l19.8 72.0 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M365 240 l-46 0 l25.3 -85.5 l-18.400000000000002 0 l23.0 -76.0 l-13.799999999999999 0 l29.900000000000002 -95.0 l29.900000000000002 95.0 l-13.799999999999999 0 l23.0 76.0 l-18.400000000000002 0 l25.3 85.5 z%22 fill=%22rgba(21,64,38,.2)%22/%3E%3Cpath d=%22M0 240 H420%22 stroke=%22rgba(21,64,38,.28)%22 stroke-width=%226%22/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:420px 240px;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 70%22 width=%22240%22 height=%2270%22 fill=%22none%22 stroke=%22rgba(255,255,255,.24)%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 50 l30 -10 l40 -4 l-8 -14 l14 0 l20 14 l30 -2 l12 6 l-12 4 l-30 2 l-20 14 l-12 0 l8 -14 l-40 4 z%22/%3E%3Cpath d=%22M170 60 l12 -30 l12 30 M182 60 v8 M200 60 l10 -22 l10 22%22/%3E%3C/svg%3E") right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+.card,.opt,.panel,.slot{border-radius:6px!important;box-shadow:4px 4px 0 rgba(42,36,24,.13)!important}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="t">
+      <h1><span class="kick">Ch 16–19</span>Cause and Effect Chain</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button class="ghost" id="reset" type="button">Start over</button>
+  </header>
+
+  <div class="body">
+    <section class="panel" aria-label="Cards and questions">
+      <!-- step 1: order -->
+      <div class="pane" id="pOrder">
+        <h2 class="lab"><span>Event cards</span><span id="left"></span></h2>
+        <div class="tray" id="tray" role="group" aria-label="Event cards. Pick one, then pick a spot in the chain."></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <!-- step 2: links -->
+      <div class="pane" id="pLink" hidden>
+        <div class="lkhead"><h2 class="lab" id="lkTitle">Link 1 of 7</h2><div class="dots" id="dots" aria-hidden="true"></div></div>
+        <div class="pairbox" id="pairbox"></div>
+        <p class="q" id="lkQ">Which reason links them best?</p>
+        <div class="choices" id="choices" role="group" aria-labelledby="lkQ"></div>
+        <div class="fb empty" id="lkFb"></div>
+      </div>
+      <!-- step 3: reflect -->
+      <div class="pane" id="pReflect" hidden>
+        <div class="done"><h2 id="doneTitle" tabindex="-1">Your chain is complete!</h2><p>All 7 links are lit up. You found how each event caused the next one.</p></div>
+        <label class="rq" for="refl">Which link in the chain mattered most? Why?</label>
+        <textarea id="refl" placeholder="I think the link between ___ and ___ mattered most, because…"></textarea>
+        <p class="saved" id="saved" aria-live="polite"></p>
+        <p class="tip">Tap any orange <b>So ✓</b> in the chain to look at that link again.</p>
+      </div>
+    </section>
+
+    <section class="chain" id="chain" aria-label="The chain, steps 1 to 8"></section>
+
+    <div class="actions" id="actions">
+      <button class="primary" id="checkBtn" type="button">Check my order</button>
+      <button class="btn" id="showBtn" type="button">Show me one</button>
+    </div>
+  </div>
+  <p id="slotHelp" class="vh">Pick a card first, then press Enter on a step to put it there. You can also press a number key from 1 to 8. On a placed card, the Up and Down arrows move it, and Delete sends it back to the cards.</p>
+  <div id="live" class="vh" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- theme: follow the parent page (class "dark" on html or body), or ?dark=1 ---------- */
+var root=document.documentElement;
+function apply(d){root.classList.toggle('dark',!!d);}
+var forced=false;
+try{forced=new URLSearchParams(location.search).get('dark')==='1';}catch(e){}
+try{
+  var pdoc=parent.document;
+  if(pdoc===document) throw new Error('top');
+  var readParent=function(){return pdoc.documentElement.classList.contains('dark')||!!(pdoc.body&&pdoc.body.classList.contains('dark'));};
+  apply(forced||readParent());
+  var mo=new MutationObserver(function(){apply(forced||readParent());});
+  mo.observe(pdoc.documentElement,{attributes:true,attributeFilter:['class']});
+  if(pdoc.body) mo.observe(pdoc.body,{attributes:true,attributeFilter:['class']});
+}catch(e){
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  apply(forced||(mq&&mq.matches));
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(ev){apply(forced||ev.matches);});
+}
+
+/* ---------- data ---------- */
+var EV=[
+  {s:'Moose attack',t:'A moose attacks Brian in the lake.',h:'This is where the trouble starts. It happens before the storm, on the same day.'},
+  {s:'Tornado hits camp',t:'A tornado tears through his camp that night.',h:'The storm comes the night after a big animal attacks Brian.'},
+  {s:'Tail pops up',t:'The storm swings the plane’s tail up out of the water, where Brian can see it.',h:'Brian can only see the tail after something stirs up the lake.'},
+  {s:'Raft to the plane',t:'Brian remembers the survival pack in the plane and builds a raft to reach it.',h:'Brian has to see the plane before he can plan a trip out to it.'},
+  {s:'Hatchet dive',t:'He cuts into the tail with the hatchet, drops the hatchet in the lake, and dives until he finds it.',h:'He has to reach the plane before he can chop into it.'},
+  {s:'Pack comes out',t:'He gets the survival pack out: sleeping bag, pots, lighter, food, rifle and a transmitter.',h:'He can only pull the pack out after he cuts a hole in the tail.'},
+  {s:'Mystery switch',t:'He switches on the transmitter without knowing what it is.',h:'He can’t switch on something he doesn’t have yet.'},
+  {s:'Rescued!',t:'A pilot hears the signal and lands. Brian is rescued.',h:'This is how the story ends. What had to happen to bring the pilot?'},
+  {s:'Turtle eggs',t:'Brian finds turtle eggs buried in the sand.',h:''}
+];
+var EGG=8;
+var EGG_MSG='Hold on! Brian does find turtle eggs, but that happens back in chapter 10. Finding eggs didn’t cause the moose, the storm, the dive or the rescue, so it doesn’t belong in this chain. We set it aside.';
+var TRAY=[3,7,0,5,8,2,6,1,4];
+var LINKS=[
+  {c:[
+    {t:'The moose knocks over trees, and that starts the strong wind.',w:'Animals can’t make weather. A tornado comes from storm clouds, not from a moose.'},
+    {t:'Neither one causes the other. The storm just hits on the same day, while Brian is hurt and sore.',ok:1,w:'Right! Careful: “next” doesn’t always mean “because.” A moose can’t make a storm. But being hurt makes the storm even harder for Brian.'},
+    {t:'Brian is so upset about the moose that he tears his own camp apart.',w:'Brian doesn’t wreck his own camp. The tornado’s wind does that.'}]},
+  {c:[
+    {t:'The tornado’s wind churns up the lake so hard that it shifts the sunken plane and lifts its tail.',ok:1,w:'Yes! The storm moved the plane. Now part of it sticks up above the water, where Brian can spot it.'},
+    {t:'After the storm, Brian ties a rope to the plane and pulls its tail up.',w:'The plane is much too heavy for Brian to pull. The storm moved it, not Brian.'},
+    {t:'The storm dries up the lake, so the whole plane is now sitting on dry land.',w:'The lake doesn’t dry up. Only the tail sticks out. The rest is still under water, which is why Brian has to dive later.'}]},
+  {c:[
+    {t:'Brian thinks the pilot might still be alive and needs his help.',w:'Brian knows the pilot died in the crash. He wants the survival pack, not to save anyone.'},
+    {t:'Brian wants to fix the plane and fly it home.',w:'The plane is wrecked and mostly under water. It can never fly again. He wants what is inside it.'},
+    {t:'Seeing the tail reminds Brian that the plane may still hold a survival pack, so he plans a way to get to it.',ok:1,w:'Exactly! The tail gives Brian a new goal. He knows where the pack might be, so he builds a raft to get there.'}]},
+  {c:[
+    {t:'The raft is tall enough that he can climb right in through the cockpit door.',w:'The cockpit is deep under water. The only part he can reach is the tail, so he has to cut into it.'},
+    {t:'The raft gets Brian out to the plane, but the tail is covered in metal, so he has to chop his way in.',ok:1,w:'Right! The raft solves one problem: getting there. Then he needs the hatchet to get inside.'},
+    {t:'The raft sinks halfway there, so he drops the hatchet while swimming.',w:'The raft works and carries him to the plane. He drops the hatchet while cutting, not while swimming.'}]},
+  {c:[
+    {t:'Because he dives and gets the hatchet back, he can finish cutting a hole and reach in for the pack.',ok:1,w:'Yes! Without the hatchet he couldn’t open the tail. Finding it again is what lets him get the pack.'},
+    {t:'When the hatchet falls in, the pack floats up out of the plane by itself.',w:'The pack doesn’t float out. Brian has to cut a hole and pull it out himself.'},
+    {t:'Brian gives up on the hatchet and rips the tail open with his bare hands.',w:'He doesn’t give up! He dives again and again until he finds it, because hands can’t cut through metal.'}]},
+  {c:[
+    {t:'The pack has a note that tells Brian exactly how to call for help.',w:'Brian doesn’t know what the transmitter is. That is what makes the rescue such a surprise.'},
+    {t:'The rifle goes off by accident and bumps the transmitter on.',w:'Brian switches it on himself, just by trying it out. The rifle has nothing to do with it.'},
+    {t:'Back at camp he looks through the new gear, finds a strange box, and flips its switch.',ok:1,w:'Right! He has new gear to explore. He turns on the transmitter without knowing it sends out a call for help.'}]},
+  {c:[
+    {t:'The transmitter sends out an emergency signal. A pilot flying nearby hears it and follows it to the lake.',ok:1,w:'Yes! One small switch brings help. After 54 days alone, Brian is going home.'},
+    {t:'The pilot sees the smoke from Brian’s signal fire.',w:'Brian did build a signal fire earlier, but that isn’t what brought help. The pilot heard the transmitter’s signal.'},
+    {t:'Brian’s parents hear the signal at home and drive up to the lake.',w:'A pilot in the air picks up the signal. There are no roads to the lake, so the pilot lands a plane on the water.'}]}
+];
+var LETTER=['A','B','C'];
+
+/* ---------- state ---------- */
+var KEY='hatchet-chain-v1',RKEY='hatchet-chain-reflection';
+function fresh(){return {slots:[null,null,null,null,null,null,null,null],marks:[null,null,null,null,null,null,null,null],aside:false,phase:'order',links:[false,false,false,false,false,false,false],tried:[[],[],[],[],[],[],[]],cur:0,review:false};}
+var state=fresh();
+try{
+  var sv=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(sv&&Array.isArray(sv.slots)&&sv.slots.length===8&&Array.isArray(sv.links)&&sv.links.length===7&&/^(order|link|reflect)$/.test(sv.phase)){
+    var f=fresh();for(var k in f){if(sv[k]!==undefined)f[k]=sv[k];}state=f;state.review=false;
+  }
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+var selected=null,lastFb=null,justLit=-1;
+var $=function(id){return document.getElementById(id);};
+var chainEl=$('chain'),trayEl=$('tray'),fbEl=$('fb'),live=$('live');
+function say(t){live.textContent='';setTimeout(function(){live.textContent=t;},40);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function inChain(id){return state.slots.indexOf(id);}
+function allRight(){return state.slots.every(function(id,i){return id===i;});}
+function linksDone(){return state.links.filter(Boolean).length;}
+var ARROW='<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 0V17M5 12.5L10 17.5L15 12.5"/></svg>';
+
+/* ---------- render ---------- */
+function render(focus){
+  var p=state.phase;
+  $('sub').innerHTML=p==='order'?'<b>Step 1 of 3:</b> Put the events in order. Tap a card, then tap a spot in the chain.':
+    p==='link'?'<b>Step 2 of 3:</b> Pick the reason that links each event to the next one.':
+    '<b>Step 3 of 3:</b> Think about the chain you built.';
+  var showLink=p==='link'||state.review;
+  $('pOrder').hidden=p!=='order';
+  $('pLink').hidden=!showLink;
+  $('pReflect').hidden=!(p==='reflect'&&!state.review);
+  $('actions').hidden=p!=='order';
+  renderChain();
+  if(p==='order')renderTray();
+  if(showLink)renderLink();
+  if(focus){var el=document.querySelector(focus);if(el)el.focus({preventScroll:!narrow()});}
+}
+function narrow(){return window.matchMedia('(max-width:539px)').matches;}
+
+function renderChain(){
+  var p=state.phase,order=p==='order',h='';
+  var curPair=(p==='link'||state.review)?state.cur:-1;
+  for(var i=0;i<8;i++){
+    var id=state.slots[i],m=state.marks[i];
+    var lit=!order&&((i>0&&state.links[i-1])||(i<7&&state.links[i]));
+    var cls='slot'+(id==null?' empty':' filled')+(order&&id!=null&&id===selected?' sel':'')+(order&&selected!=null&&id==null?' target':'')+
+      (order&&m==='ok'?' ok':'')+(order&&m==='bad'?' bad':'')+(lit?' lit':'')+(curPair>-1&&(i===curPair||i===curPair+1)?' pair':'');
+    var txt=id==null?(order?'Step '+(i+1)+': empty':''):EV[id].t;
+    var mk=order&&m==='ok'?'<span class="mark" aria-hidden="true">✓</span>':order&&m==='bad'?'<span class="mark" aria-hidden="true">✗</span>':'';
+    if(order){
+      var lbl='Step '+(i+1)+': '+(id==null?'empty':EV[id].t)+(m==='ok'?' Right spot!':m==='bad'?' Not the right spot yet.':'')+(id!=null&&id===selected?' Selected.':'');
+      h+='<button type="button" class="'+cls+'" data-slot="'+i+'" aria-label="'+esc(lbl)+'" aria-describedby="slotHelp"><span class="num" aria-hidden="true">'+(i+1)+'</span><span class="txt" aria-hidden="true">'+esc(txt)+'</span>'+mk+'</button>';
+    }else{
+      h+='<div class="'+cls+'" role="group" aria-label="Step '+(i+1)+'"><span class="num" aria-hidden="true">'+(i+1)+'</span><span class="txt">'+esc(txt)+'</span></div>';
+    }
+    if(i<7){
+      var done=state.links[i];
+      h+='<div class="conn'+(!order&&done?' lit':'')+(justLit===i?' just':'')+'">'+ARROW+
+        (order?'':'<button type="button" class="pill'+(done?' done':'')+(i===curPair?' cur':'')+'" data-link="'+i+'" aria-label="Link from step '+(i+1)+' to step '+(i+2)+(done?', done':', not linked yet')+'"'+(i===curPair?' aria-current="true"':'')+'>'+(done?'So ✓':'Link ?')+'</button>')+
+        '</div>';
+    }
+  }
+  chainEl.innerHTML=h;
+  justLit=-1;
+}
+
+function renderTray(){
+  var h='',n=0;
+  TRAY.forEach(function(id){
+    if(inChain(id)>-1)return;
+    if(id===EGG&&state.aside){
+      h+='<button type="button" class="tcard aside" data-card="8" aria-label="Turtle eggs: set aside, not part of this chain. Press to hear why.">Turtle eggs <small aria-hidden="true">Not in chain</small></button>';return;
+    }
+    n++;
+    h+='<button type="button" class="tcard" data-card="'+id+'" aria-pressed="'+(selected===id)+'" aria-label="'+esc(EV[id].s+'. '+EV[id].t)+'">'+esc(EV[id].s)+'</button>';
+  });
+  if(!n&&!h)h='<p class="trayempty">All cards are in the chain.</p>';
+  else if(!n)h='<p class="trayempty">All the event cards are in the chain.</p>'+h;
+  trayEl.innerHTML=h;
+  $('left').textContent=n?n+' left':'';
+  renderFb();
+}
+
+function setFb(html,kind){lastFb={html:html,kind:kind||''};renderFb();}
+function renderFb(){
+  if(selected!=null){
+    var where=inChain(selected);
+    fbEl.className='fb warn';
+    fbEl.innerHTML='<p class="k">'+(where>-1?'Picked up from step '+(where+1):'Selected card')+'</p><p class="big">'+esc(EV[selected].t)+'</p>'+
+      '<p class="muted">'+(narrow()?'Now tap a spot in the chain below.':'Now tap a spot in the chain, or press a number key 1–8.')+'</p>'+
+      (where>-1?'<button type="button" class="linkbtn" id="backBtn">Send it back to the cards</button>':'');
+    return;
+  }
+  var ready=allRight()&&state.marks.every(function(m){return m==='ok';});
+  if(lastFb){fbEl.className='fb '+lastFb.kind;fbEl.innerHTML=lastFb.html;}
+  else if(ready){fbEl.className='fb good';fbEl.innerHTML='<p class="big">Your chain is in the right order.</p>';}
+  else{fbEl.className='fb empty';
+    fbEl.innerHTML='<p><b>Tap a card</b> to read it, then tap its spot in the chain.</p><p>Watch out: one card is a trick that doesn’t belong!</p>';}
+  if(ready&&!fbEl.querySelector('#goLink'))fbEl.insertAdjacentHTML('beforeend','<button type="button" class="primary" id="goLink">Link the chain →</button>');
+}
+
+/* ---------- ordering ---------- */
+function pickCard(id){
+  if(id===EGG&&state.aside){selected=null;setFb('<p>'+esc(EGG_MSG)+'</p>','warn');render('[data-card="8"]');say(EGG_MSG);return;}
+  selected=(selected===id)?null:id;lastFb=null;
+  render('[data-card="'+id+'"]');
+  if(selected!=null)say(EV[id].s+' selected. '+EV[id].t+' Now choose a step in the chain.');
+}
+function place(id,i){
+  if(id===EGG){
+    state.aside=true;selected=null;save();
+    setFb('<p class="k">Not part of this chain</p><p>'+esc(EGG_MSG)+'</p>','warn');
+    render('#tray .tcard');say(EGG_MSG);return;
+  }
+  var from=inChain(id),cur=state.slots[i];
+  if(from===i){selected=null;render('[data-slot="'+i+'"]');return;}
+  state.slots[i]=id;state.marks[i]=null;
+  var msg=EV[id].s+' placed in step '+(i+1)+'.';
+  if(from>-1){state.slots[from]=cur;state.marks[from]=null;if(cur!=null)msg+=' '+EV[cur].s+' moved to step '+(from+1)+'.';}
+  else if(cur!=null){msg+=' '+EV[cur].s+' went back to the cards.';}
+  selected=null;lastFb={html:'<p>'+esc(msg)+'</p><p class="muted">When you are ready, press <b>Check my order</b>.</p>',kind:''};
+  save();render('[data-slot="'+i+'"]');say(msg);
+}
+function toTray(i){
+  var id=state.slots[i];if(id==null)return;
+  state.slots[i]=null;state.marks[i]=null;selected=null;save();
+  lastFb={html:'<p>'+esc(EV[id].s)+' went back to the cards.</p>',kind:''};
+  render('[data-slot="'+i+'"]');say(EV[id].s+' went back to the cards.');
+}
+function moveBy(i,d){
+  var j=i+d;if(j<0||j>7){say('This is already step '+(i+1)+'.');return;}
+  var a=state.slots[i];state.slots[i]=state.slots[j];state.slots[j]=a;state.marks[i]=state.marks[j]=null;
+  selected=null;save();render('[data-slot="'+j+'"]');say(EV[a].s+' moved to step '+(j+1)+'.');
+}
+function onSlot(i){
+  if(selected!=null){place(selected,i);return;}
+  var id=state.slots[i];
+  if(id==null){setFb('<p>Pick a card first. Then tap this spot to put it here.</p>');render('[data-slot="'+i+'"]');say('Step '+(i+1)+' is empty. Pick a card first.');return;}
+  selected=id;render('[data-slot="'+i+'"]');
+  say(EV[id].s+' picked up from step '+(i+1)+'. Choose another step to swap, or press Delete to send it back.');
+}
+
+function check(){
+  selected=null;
+  var filled=state.slots.filter(function(x){return x!=null;}).length;
+  if(!filled){setFb('<p>Put some cards in the chain first. Then press <b>Check my order</b>.</p>');render();say('Put some cards in the chain first.');return;}
+  var ok=0,bad=[];
+  state.slots.forEach(function(id,i){
+    if(id==null){state.marks[i]=null;return;}
+    if(id===i){state.marks[i]='ok';ok++;}else{state.marks[i]='bad';bad.push(i);}
+  });
+  save();
+  if(ok===8){
+    var eggNote='';
+    if(!state.aside){state.aside=true;save();eggNote='<p class="muted">You left out the turtle eggs card. Good thinking! It happened back in chapter 10 and didn’t cause anything in this chain.</p>';}
+    setFb('<p class="k" style="color:var(--green)">All 8 in order!</p><p class="big">You put the whole chain in the right order.</p>'+eggNote+
+      '<p>Now for the big question: <b>why</b> did each event lead to the next one?</p><button type="button" class="primary" id="goLink">Link the chain →</button>','good');
+    render('#goLink');say('All 8 cards are in the right order! Now link the chain.');return;
+  }
+  var empty=8-filled,h='<p class="big">'+ok+' of 8 are in the right spot.</p>';
+  if(empty)h+='<p class="muted">'+empty+(empty===1?' spot is':' spots are')+' still empty.</p>';
+  if(bad.length){
+    h+='<p>Green ✓ = right spot. Red ✗ = try another spot.</p><ul>';
+    bad.slice(0,3).forEach(function(i){h+='<li><b>Step '+(i+1)+' ('+esc(EV[state.slots[i]].s)+'):</b> '+esc(EV[state.slots[i]].h)+'</li>';});
+    h+='</ul>';
+    if(bad.length>3)h+='<p class="muted">'+(bad.length-3)+' more '+(bad.length-3===1?'card is':'cards are')+' marked ✗. Tap one to move it.</p>';
+  }
+  setFb(h,bad.length?'':'good');render();
+  say(ok+' of 8 cards are in the right spot.'+(bad.length?' '+bad.length+' marked as not right yet: '+bad.map(function(i){return 'step '+(i+1)+', '+EV[state.slots[i]].s;}).join('; ')+'.':'')+(empty?' '+empty+' empty.':''));
+}
+function showOne(){
+  selected=null;
+  var i=-1;for(var k=0;k<8;k++){if(state.slots[k]!==k){i=k;break;}}
+  if(i<0){check();return;}
+  var from=inChain(i),cur=state.slots[i];
+  state.slots[i]=i;state.marks[i]='ok';
+  if(from>-1){state.slots[from]=cur;state.marks[from]=null;}
+  save();
+  if(allRight()){check();return;}
+  setFb('<p class="k">Here’s one</p><p><b>Step '+(i+1)+'</b> is “'+esc(EV[i].t)+'”</p><p class="muted">'+esc(EV[i].h)+'</p>','warn');
+  render('#showBtn');say('Step '+(i+1)+' is: '+EV[i].t);
+}
+
+/* ---------- links ---------- */
+function nextOpen(from){for(var k=1;k<=7;k++){var j=(from+k)%7;if(!state.links[j])return j;}return -1;}
+function renderLink(){
+  var k=state.cur,L=LINKS[k],done=state.links[k],tr=state.tried[k];
+  $('lkTitle').textContent='Link '+(k+1)+' of 7';
+  var d='';for(var j=0;j<7;j++)d+='<i class="'+(state.links[j]?'d':'')+(j===k?' c':'')+'"></i>';$('dots').innerHTML=d;
+  $('pairbox').innerHTML='<div class="pe"><span class="num" aria-hidden="true">'+(k+1)+'</span><span>'+esc(EV[k].s)+'</span></div>'+
+    '<div class="so" aria-hidden="true">'+(done?'so…':'so… why?')+'</div>'+
+    '<div class="pe"><span class="num" aria-hidden="true">'+(k+2)+'</span><span>'+esc(EV[k+1].s)+'</span></div>';
+  $('pairbox').setAttribute('aria-label','From step '+(k+1)+', '+EV[k].s+', to step '+(k+2)+', '+EV[k+1].s);
+  $('lkQ').textContent=done?'The link:':'How did step '+(k+1)+' lead to step '+(k+2)+'?';
+  var h='';
+  L.c.forEach(function(c,ci){
+    var wrong=tr.indexOf(ci)>-1,right=done&&c.ok,off=done&&!c.ok&&!wrong;
+    var st=right?' right':wrong?' wrong':off?' off':'';
+    var lbl=LETTER[ci]+': '+c.t+(right?' Correct.':wrong?' Not this one.':'');
+    h+='<button type="button" class="choice'+st+'" data-choice="'+ci+'" aria-label="'+esc(lbl)+'"'+((right||wrong||off)?' aria-disabled="true"':'')+'><span class="cl" aria-hidden="true">'+(right?'✓':wrong?'✗':LETTER[ci])+'</span><span aria-hidden="true">'+esc(c.t)+'</span></button>';
+  });
+  $('choices').innerHTML=h;
+  var fb=$('lkFb');
+  if(done){
+    var okc=L.c.filter(function(c){return c.ok;})[0];
+    var nxt=nextOpen(k),label=state.review?'Back to my reflection':nxt<0?'Last step: reflect →':'Next link →';
+    fb.className='fb good';fb.innerHTML='<p>'+esc(okc.w)+'</p><button type="button" class="primary" id="nextBtn">'+label+'</button>';
+  }else if(tr.length){
+    fb.className='fb warn';fb.innerHTML='<p><b>Not quite.</b> '+esc(L.c[tr[tr.length-1]].w)+'</p><p class="muted">Try another reason.</p>';
+  }else{
+    fb.className='fb empty';fb.innerHTML='<p>Read all three reasons. Pick the one that best explains how the first event led to the next.</p>';
+  }
+}
+function choose(ci){
+  var k=state.cur,L=LINKS[k],c=L.c[ci];
+  if(state.links[k]||state.tried[k].indexOf(ci)>-1)return;
+  if(c.ok){
+    state.links[k]=true;justLit=k;save();render('#nextBtn');
+    say('Linked! '+c.w+' The arrow from step '+(k+1)+' to step '+(k+2)+' is lit. '+linksDone()+' of 7 links done.');
+  }else{
+    state.tried[k].push(ci);save();render('[data-choice="'+ci+'"]');
+    say('Not quite. '+c.w+' Try another reason.');
+  }
+}
+function goNext(){
+  if(state.review){state.review=false;render('#refl');say('Back to your reflection.');return;}
+  var n=nextOpen(state.cur);
+  if(n<0){state.phase='reflect';save();render('#doneTitle');say('All 7 links are done! Last step: which link mattered most, and why?');return;}
+  state.cur=n;save();render('[data-choice="0"]');say('Link '+(n+1)+' of 7: how did '+EV[n].s+' lead to '+EV[n+1].s+'?');
+}
+function openLink(k){
+  state.cur=k;
+  if(state.phase==='reflect')state.review=true;
+  save();render('[data-link="'+k+'"]');
+  say('Link '+(k+1)+': from '+EV[k].s+' to '+EV[k+1].s+'.'+(state.links[k]?' '+LINKS[k].c.filter(function(c){return c.ok;})[0].w:' Pick the best reason.'));
+}
+
+/* ---------- events ---------- */
+trayEl.addEventListener('click',function(e){var b=e.target.closest('[data-card]');if(b)pickCard(+b.dataset.card);});
+chainEl.addEventListener('click',function(e){
+  var s=e.target.closest('[data-slot]');if(s){onSlot(+s.dataset.slot);return;}
+  var p=e.target.closest('[data-link]');if(p)openLink(+p.dataset.link);
+});
+chainEl.addEventListener('keydown',function(e){
+  var s=e.target.closest('[data-slot]');if(!s)return;var i=+s.dataset.slot;
+  if(state.slots[i]==null)return;
+  if(e.key==='ArrowUp'){e.preventDefault();moveBy(i,-1);}
+  else if(e.key==='ArrowDown'){e.preventDefault();moveBy(i,1);}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();toTray(i);}
+});
+fbEl.addEventListener('click',function(e){
+  if(e.target.closest('#backBtn')){var i=inChain(selected);if(i>-1)toTray(i);return;}
+  if(e.target.closest('#goLink')){state.phase='link';state.cur=nextOpen(-1);if(state.cur<0)state.cur=0;save();render('[data-choice="0"]');say('Step 2: link the chain. Link 1 of 7: how did the moose attack lead to the tornado?');}
+});
+$('choices').addEventListener('click',function(e){var b=e.target.closest('[data-choice]');if(b)choose(+b.dataset.choice);});
+$('lkFb').addEventListener('click',function(e){if(e.target.closest('#nextBtn'))goNext();});
+$('checkBtn').addEventListener('click',check);
+$('showBtn').addEventListener('click',showOne);
+document.addEventListener('keydown',function(e){
+  if(e.target&&e.target.tagName==='TEXTAREA')return;
+  if(state.phase==='order'&&selected!=null&&/^[1-8]$/.test(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();place(selected,+e.key-1);return;}
+  if(e.key==='Escape'&&selected!=null){var id=selected,w=inChain(id);selected=null;render(w>-1?'[data-slot="'+w+'"]':'[data-card="'+id+'"]');say('Nothing selected.');}
+});
+$('reset').addEventListener('click',function(){
+  var rb=$('reset');
+  if(!rb.dataset.armed){rb.dataset.armed='1';rb.textContent='Tap again to clear';say('Press Start over again to clear the chain. Your reflection will be kept.');
+    clearTimeout(rb._t);rb._t=setTimeout(function(){delete rb.dataset.armed;rb.textContent='Start over';},3500);return;}
+  delete rb.dataset.armed;clearTimeout(rb._t);rb.textContent='Start over';
+  state=fresh();selected=null;lastFb=null;save();render();say('Started over. The chain is empty.');
+});
+
+/* reflection */
+var refl=$('refl'),savedEl=$('saved'),svT;
+try{refl.value=localStorage.getItem(RKEY)||'';}catch(e){}
+refl.addEventListener('input',function(){
+  var ok=true;try{localStorage.setItem(RKEY,refl.value);}catch(e){ok=false;}
+  clearTimeout(svT);svT=setTimeout(function(){savedEl.textContent=ok?'Saved on this device ✓':'Could not save on this device. Copy your answer somewhere safe.';},400);
+});
+window.matchMedia('(max-width:539px)').addEventListener('change',function(){if(state.phase==='order')renderFb();});
+
+render();
+})();
+</script>
+</body>
+</html>

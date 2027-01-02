@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four Forces Flight Lab | Mr. Polsky</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#0f1f33;--muted:#4b5d73;--line:#d6dfeb;--accent:#2563c5;--accent-soft:#e3edfb;--chip:#eef3fa;--good:#15803d}
+html.dark{--bg:#0b1220;--panel:#111b2e;--ink:#e8eef8;--muted:#a6b4c8;--line:#23324a;--accent:#7cb1ff;--accent-soft:#16294a;--chip:#18243a;--good:#4ade80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,290px);gap:12px;padding:12px}
+.stage{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(11,26,46,.72);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.legend{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#0b1a2e;background:rgba(255,255,255,.8);padding:3px 8px;border-radius:8px;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label.row{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+label.row small{font-weight:600;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:2px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.seg button,.row2 button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed=true]{color:#061428}
+.row2{display:flex;gap:6px;margin-top:8px}.row2 button{flex:1}
+.status{font-weight:700;font-size:15px;margin:0}
+.status.good{color:var(--good)}
+p{margin:4px 0 0;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:minmax(170px,1fr) auto;gap:8px;padding:8px}.side{overflow:visible;gap:8px}.card{padding:8px 11px}.hide-sm{display:none}input[type=range]{margin:0 0 2px}}
+@media (min-width:621px) and (max-height:560px){.hide-sm{display:none}}
+</style>
+<style id="g5-theme">
+/* topic theme: flight */
+:root{--bg:#d6e9f6;--panel:#fbfdff;--ink:#14293d;--muted:#4a6379;--line:#a7c4da;--accent:#e4572e;--accent-soft:#fde3d9;--chip:#e9f2f9}
+html.dark{--bg:#0b1623;--panel:#13243a;--ink:#e8f0f9;--muted:#a5b9ce;--line:#27425f;--accent:#ff8a63;--accent-soft:#3b2318;--chip:#1a2d45}
+html,body{background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(228,87,46,.07) 0 10px,transparent 10px 20px)}
+.card,.side>.card,.panel{border-radius:8px;border-top:6px solid var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.card.stage,.stage{box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+h1,h2,h3,.lbl,.status{font-family:"Trebuchet MS",system-ui,sans-serif}
+.stage{position:relative}
+.stage::after{content:"FLIGHT LOG";position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;font:700 11px/1 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.09em;padding:4px 7px;border-radius:3px;background:#e4572e;color:#fff;opacity:.92;transform:rotate(1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.stage::after{top:auto;bottom:6px;right:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="A small plane with four force arrows: thrust, drag, lift and weight"></canvas>
+    <div class="hud" aria-hidden="true"><span id="hSpd">0 km/h</span><span id="hAlt">0 m</span></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#f97316"></i>Thrust</span><span><i style="background:#a855f7"></i>Drag</span><span><i style="background:#22c55e"></i>Lift</span><span><i style="background:#ef4444"></i>Weight</span></div>
+  </div>
+  <div class="side">
+    <div class="card" aria-live="polite"><p class="status" id="st">On the runway</p><p id="sub">Give it some thrust to start moving.</p></div>
+    <div class="card">
+      <label class="row" for="thr">Thrust (engine power) <small id="thrT">0%</small></label>
+      <input id="thr" type="range" min="0" max="100" value="0">
+      <label class="row" for="ang">Wing tilt <small id="angT">4°</small></label>
+      <input id="ang" type="range" min="0" max="18" value="4">
+      <div style="font-weight:700;font-size:14px">Cargo (adds weight)</div>
+      <div class="seg" role="group" aria-label="Cargo"><button type="button" data-m="0" aria-pressed="true">Light</button><button type="button" data-m="1" aria-pressed="false">Medium</button><button type="button" data-m="2" aria-pressed="false">Heavy</button></div>
+      <div class="row2"><button type="button" id="reset">Back to runway</button></div>
+    </div>
+    <div class="card hide-sm"><p id="tip" style="margin:0">Tip: Lift needs fast-moving air over the wings. Speed up first, then tilt the wings a little more.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}let d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):matchMedia('(prefers-color-scheme: dark)').matches}catch(e){d=matchMedia('(prefers-color-scheme: dark)').matches}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+const $=id=>document.getElementById(id);
+// A simple but real flight model (point mass). Forces in "weights" (1 = the empty plane's weight).
+// Drag and lift both grow with speed squared. Lift also grows with wing tilt, until the wing stalls past about 15 degrees.
+const MASS=[1,1.3,1.7],TMAX=1.0;
+let thr=0,ang=4,cargo=0,v=0,h=0,gam=0,x=0,stall=false;
+function cl(a){return a<=15?0.12+0.22*a:Math.max(.5,3.42-0.6*(a-15))} // lift factor
+function forces(){const m=MASS[cargo],W=m,T=thr*TMAX,q=0.04*v*v;stall=ang>15;
+ const L=q*cl(ang),D=q*(0.6+0.02*ang*ang)*0.55+(stall?q*.6:0);return{m,W,T,L,D}}
+function step(dt){const f=forces();
+ if(h<=0&&f.L<f.W*Math.cos(gam)+1e-6){ // rolling on the runway
+  h=0;gam=Math.max(0,gam);const roll=f.W*.03;v+=(f.T-f.D-(v>0?roll:0))/f.m*dt;if(v<0)v=0;if(gam<0)gam=0;gam*=.9}
+ else{v+=(f.T-f.D-f.W*Math.sin(gam))/f.m*dt;if(v<.3)v=.3;gam+=(f.L-f.W*Math.cos(gam))/(f.m*v)*dt;gam=Math.max(-0.9,Math.min(0.9,gam));h+=v*Math.sin(gam)*dt;if(h<0){h=0;gam=0}}
+ x+=v*Math.cos(gam)*dt}
+const cv=$('c'),ctx=cv.getContext('2d');let Wd=0,Ht=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;Wd=r.width;Ht=r.height;cv.width=Wd*d;cv.height=Ht*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);
+const clouds=[...Array(7)].map((_,i)=>({x:Math.random()*2000,y:i*110+Math.random()*60,s:.6+Math.random()*.8}));
+function arrow(x,y,dx,dy,col,lbl){const len=Math.hypot(dx,dy);if(len<3)return;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=5;ctx.lineCap='round';const ux=dx/len,uy=dy/len;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*10,y+dy-uy*10);ctx.stroke();ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-ux*14-uy*8,y+dy-uy*14+ux*8);ctx.lineTo(x+dx-ux*14+uy*8,y+dy-uy*14-ux*8);ctx.fill()}
+function draw(){const dark=document.documentElement.classList.contains('dark');const PX=30; // px per altitude unit
+ const camY=Math.max(0,h*PX-Ht*.35);const groundY=Ht-40+camY;
+ const sky=ctx.createLinearGradient(0,0,0,Ht);sky.addColorStop(0,dark?'#0b2545':'#7cc0f5');sky.addColorStop(1,dark?'#1e3a5f':'#dff1ff');ctx.fillStyle=sky;ctx.fillRect(0,0,Wd,Ht);
+ clouds.forEach(c=>{const cx=((c.x-x*6*c.s)%(Wd+300)+Wd+300)%(Wd+300)-150,cy=((c.y+camY*.9)%(Ht+160)+Ht+160)%(Ht+160)-80;if(groundY<Ht&&cy>groundY-30)return;ctx.fillStyle=dark?'rgba(200,215,235,.18)':'rgba(255,255,255,.85)';[[0,0,26],[24,-8,22],[46,2,20],[20,8,22]].forEach(([a,b,r])=>{ctx.beginPath();ctx.arc(cx+a*c.s,cy+b*c.s,r*c.s,0,7);ctx.fill()})});
+ if(groundY<Ht+10){ctx.fillStyle=dark?'#1f3b2a':'#7cc27a';ctx.fillRect(0,groundY,Wd,Ht);ctx.fillStyle=dark?'#3a4556':'#4b5563';ctx.fillRect(0,groundY,Wd,14);ctx.fillStyle='#f8fafc';for(let k=-2;k<Wd/60+2;k++){const sx=k*60-((x*30)%60);ctx.fillRect(sx,groundY+6,30,3)}}
+ // plane
+ const px=Wd*.42,py=groundY-h*PX-14,f=forces(),s=Math.min(1.25,Math.max(.75,Wd/700));
+ ctx.save();ctx.translate(px,py);ctx.rotate(-gam-(ang-4)*Math.PI/180*.6);ctx.scale(s,s);
+ ctx.fillStyle=dark?'#e2e8f0':'#f8fafc';ctx.strokeStyle='#1e3a5f';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(-58,-4);ctx.quadraticCurveTo(-60,-14,-48,-14);ctx.lineTo(30,-12);ctx.quadraticCurveTo(52,-10,56,0);ctx.quadraticCurveTo(52,8,30,8);ctx.lineTo(-48,6);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#2563c5';ctx.beginPath();ctx.moveTo(-50,-12);ctx.lineTo(-64,-36);ctx.lineTo(-52,-36);ctx.lineTo(-36,-12);ctx.fill();
+ ctx.fillStyle='#93c5fd';ctx.beginPath();ctx.moveTo(22,-11);ctx.lineTo(36,-10);ctx.quadraticCurveTo(44,-6,44,-3);ctx.lineTo(22,-3);ctx.fill();
+ ctx.fillStyle='#1e40af';ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(18,-2);ctx.lineTo(16,4);ctx.lineTo(-10,5);ctx.fill();
+ ctx.fillStyle='#64748b';ctx.fillRect(56,-14,3,28);
+ if(cargo>0){ctx.fillStyle='#b45309';for(let k=0;k<cargo*2;k++)ctx.fillRect(-30+k*10,-8,8,8)}
+ ctx.restore();
+ // force arrows, 70 px per plane-weight
+ const K=70*s,ca=Math.cos(gam),sa=Math.sin(gam);
+ arrow(px+40*s*ca,py-40*s*sa,f.T*K*ca,-f.T*K*sa,'#f97316');
+ arrow(px-50*s*ca,py+50*s*sa,-f.D*K*ca,f.D*K*sa,'#a855f7');
+ arrow(px,py-6,-f.L*K*sa,-f.L*K*ca,'#22c55e');
+ arrow(px,py+10,0,f.W*K,'#ef4444');
+ if(stall){ctx.fillStyle='#ef4444';ctx.font='800 16px system-ui';ctx.textAlign='center';ctx.fillText('STALL!',px,py-70*s)}}
+function ui(){const f=forces(),st=$('st'),sb=$('sub');$('hSpd').textContent=Math.round(v*36)+' km/h';$('hAlt').textContent=Math.round(h*25)+' m';
+ const climb=v*Math.sin(gam),acc=f.T-f.D-f.W*Math.sin(gam);let a,b;st.className='status';
+ if(h<=0&&v<.05){a='On the runway';b=thr>0?'Thrust is pushing the plane forward…':'Give it some thrust to start moving.'}
+ else if(h<=0){a='Rolling down the runway';b=f.L<f.W?`Not enough lift yet: lift is smaller than weight. Go faster or tilt the wings more.`:'Lift is bigger than weight… lift off!'}
+ else{const up=climb>.06?'Climbing':climb<-.06?'Going down':'Flying level';const sp=acc>.02?'speeding up':acc<-.02?'slowing down':'at a steady speed';a=`${up}, ${sp}`;
+  if(stall)b='The wings are tilted too far. Air can no longer flow smoothly over them, so lift drops. Lower the wing tilt!';
+  else if(Math.abs(climb)<=.06&&Math.abs(acc)<=.02){st.className='status good';a='Straight and level, steady speed';b='All four forces are balanced: thrust = drag and lift = weight.'}
+  else if(climb>.06)b='Thrust is more than drag, and the extra push carries the plane upward. Lower the thrust to level off.';
+  else if(climb<-.06)b=acc>.02?'Weight is pulling the plane down faster than lift holds it up. Speed is building: tilt the wings a bit more.':'There isn\u2019t enough thrust to hold this height. Add thrust, or tilt the wings a little more.';
+  else b=acc>.02?'Lift and weight are balanced. Thrust is more than drag, so it\u2019s speeding up.':'Lift and weight are balanced. Drag is more than thrust, so it\u2019s slowing down.'}
+ st.textContent=a;sb.textContent=b;$('thrT').textContent=thr*100|0;$('thrT').textContent=Math.round(thr*100)+'%';$('angT').textContent=ang+'°'+(ang>15?' (too much!)':'')}
+$('thr').oninput=e=>{thr=e.target.value/100};$('ang').oninput=e=>{ang=+e.target.value};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{cargo=+b.dataset.m;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))});
+$('reset').onclick=()=>{v=0;h=0;gam=0;thr=0;$('thr').value=0};
+let last=performance.now(),fr=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;for(let k=0;k<4;k++)step(dt);draw();if(++fr%6===0)ui();requestAnimationFrame(loop)}
+size();ui();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

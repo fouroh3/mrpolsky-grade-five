@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8cde0"/><stop offset="1" stop-color="#f7e3c0"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5854f"/><stop offset="1" stop-color="#8a6034"/></linearGradient>
+<linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a28"/><stop offset="1" stop-color="#8f6a3c"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1008" stop-opacity="0"/><stop offset="1" stop-color="#1c1008" stop-opacity=".4"/></linearGradient>
+<g id="sol">
+<rect x="-10" y="-34" width="8" height="34" fill="#9a5640"/><rect x="2" y="-34" width="8" height="34" fill="#a8604a"/>
+<rect x="-12" y="-6" width="11" height="6" fill="#7a432f"/><rect x="1" y="-6" width="11" height="6" fill="#7a432f"/>
+<path d="M-17 -30 L-15 -80 Q0 -87 15 -80 L17 -30 Z" fill="#b8694e"/>
+<path d="M-16 -30 L16 -30 M-16.5 -40 L16.5 -40 M-16 -50 L16 -50 M-15.5 -60 L15.5 -60 M-15 -70 L15 -70" stroke="#8a4a36" stroke-width="2"/>
+<path d="M-15 -78 Q-26 -62 -22 -38" fill="none" stroke="#a8604a" stroke-width="9" stroke-linecap="round"/>
+<path d="M15 -78 Q30 -66 24 -52" fill="none" stroke="#b8694e" stroke-width="9" stroke-linecap="round"/>
+<circle cx="23" cy="-50" r="5" fill="#c98166"/>
+<rect x="-5" y="-92" width="10" height="9" fill="#a8604a"/>
+<ellipse cx="0" cy="-100" rx="9" ry="11" fill="#c98166"/>
+<path d="M-9 -102 Q-8 -113 0 -113 Q8 -113 9 -102 Q5 -107 0 -107 Q-5 -107 -9 -102Z" fill="#6e3d2c"/>
+<circle cx="3" cy="-116" r="5" fill="#6e3d2c"/>
+</g>
+<g id="horse">
+<rect x="-30" y="-44" width="8" height="44" fill="#9a5640"/><rect x="-16" y="-44" width="8" height="44" fill="#a8604a"/>
+<rect x="16" y="-44" width="8" height="44" fill="#9a5640"/><rect x="30" y="-44" width="8" height="44" fill="#a8604a"/>
+<ellipse cx="2" cy="-62" rx="42" ry="22" fill="#b8694e"/>
+<path d="M30 -70 Q44 -90 46 -112 L66 -108 Q60 -96 54 -66Z" fill="#b8694e"/>
+<ellipse cx="64" cy="-108" rx="15" ry="8" transform="rotate(20 64 -108)" fill="#c27456"/>
+<path d="M44 -112 L40 -124 L50 -114Z" fill="#9a5640"/>
+<path d="M36 -76 Q42 -96 44 -114" fill="none" stroke="#7a432f" stroke-width="5"/>
+<path d="M-38 -70 Q-48 -62 -46 -42" fill="none" stroke="#7a432f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="68" cy="-110" r="1.8" fill="#4a281c"/>
+<path d="M-4 -80 Q10 -70 6 -50" fill="none" stroke="#8a4a36" stroke-width="2"/>
+</g>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="90" cy="52" r="26" fill="#fff4d2"/>
+<g fill="#fff" opacity=".6"><ellipse cx="260" cy="40" rx="80" ry="8"/><ellipse cx="400" cy="70" rx="50" ry="6"/></g>
+<!-- far hills -->
+<path d="M0 100 Q100 70 220 96 T440 92 T620 98 V108 H0Z" fill="#9fa98a" opacity=".6"/>
+<!-- tomb mound -->
+<path d="M540 108 Q600 28 668 24 Q740 28 800 108Z" fill="#5c7048"/>
+<path d="M560 108 Q620 48 680 44 Q740 52 790 108Z" fill="#6d8355" opacity=".8"/>
+<g fill="#4a5e3a"><circle cx="610" cy="70" r="8"/><circle cx="650" cy="52" r="9"/><circle cx="700" cy="62" r="8"/><circle cx="745" cy="84" r="8"/><circle cx="580" cy="92" r="7"/></g>
+<!-- ground cut -->
+<rect y="106" width="800" height="344" fill="url(#soil)"/>
+<rect y="104" width="800" height="6" fill="#7a9a4a"/>
+<g stroke="#8a6034" stroke-width="2" opacity=".5"><path d="M0 120H800M0 136H800"/></g>
+<!-- unopened tomb chamber -->
+<g>
+<rect x="590" y="190" width="190" height="130" rx="6" fill="#4a301a" opacity=".55" stroke="#e7d7b0" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M610 250 q20 -14 40 0 t40 0 t40 0 t30 0" fill="none" stroke="#d9dde0" stroke-width="3" opacity=".8"/>
+<path d="M610 270 q20 -14 40 0 t40 0 t40 0 t30 0" fill="none" stroke="#d9dde0" stroke-width="3" opacity=".6"/>
+<path d="M630 212 h90 v22 h-90Z" fill="#d9a53b" opacity=".7"/>
+<path d="M650 212 v-14 h50 v14" fill="#d9a53b" opacity=".6"/>
+</g>
+<!-- PIT -->
+<rect x="14" y="170" width="540" height="262" fill="url(#pit)"/>
+<!-- roof timbers (ends) and earth over them -->
+<rect x="14" y="140" width="540" height="30" fill="#7a5530"/>
+<g fill="#b98652" stroke="#6a4624" stroke-width="2">
+<circle cx="30" cy="156" r="9"/><circle cx="50" cy="156" r="9"/><circle cx="70" cy="156" r="9"/><circle cx="90" cy="156" r="9"/><circle cx="110" cy="156" r="9"/><circle cx="130" cy="156" r="9"/><circle cx="150" cy="156" r="9"/><circle cx="170" cy="156" r="9"/><circle cx="190" cy="156" r="9"/><circle cx="210" cy="156" r="9"/><circle cx="230" cy="156" r="9"/><circle cx="250" cy="156" r="9"/><circle cx="270" cy="156" r="9"/><circle cx="290" cy="156" r="9"/><circle cx="310" cy="156" r="9"/><circle cx="330" cy="156" r="9"/><circle cx="350" cy="156" r="9"/><circle cx="370" cy="156" r="9"/><circle cx="390" cy="156" r="9"/><circle cx="410" cy="156" r="9"/><circle cx="430" cy="156" r="9"/><circle cx="450" cy="156" r="9"/><circle cx="470" cy="156" r="9"/><circle cx="490" cy="156" r="9"/><circle cx="510" cy="156" r="9"/><circle cx="530" cy="156" r="9"/>
+</g>
+<g fill="none" stroke="#8a5a2c" stroke-width="1.5"><circle cx="30" cy="156" r="4"/><circle cx="110" cy="156" r="4"/><circle cx="190" cy="156" r="4"/><circle cx="270" cy="156" r="4"/><circle cx="350" cy="156" r="4"/><circle cx="430" cy="156" r="4"/><circle cx="510" cy="156" r="4"/></g>
+<!-- partition walls of rammed earth -->
+<g fill="#9a7442">
+<rect x="14" y="170" width="16" height="262"/><rect x="538" y="170" width="16" height="262"/>
+</g>
+<g stroke="#7a5830" stroke-width="2" opacity=".7"><path d="M14 190H30M14 210H30M14 230H30M14 250H30M14 270H30M14 290H30M14 310H30M14 330H30M14 350H30M14 370H30M14 390H30M14 410H30M538 190H554M538 210H554M538 230H554M538 250H554M538 270H554M538 290H554M538 310H554M538 330H554M538 350H554M538 370H554M538 390H554M538 410H554"/></g>
+<!-- back wall columns (earth corridors) -->
+<g fill="#7d5a30" opacity=".7"><rect x="120" y="172" width="12" height="190"/><rect x="226" y="172" width="12" height="190"/><rect x="332" y="172" width="12" height="190"/></g>
+<!-- brick floor -->
+<rect x="30" y="404" width="508" height="28" fill="#8a8680"/>
+<g stroke="#5e5a54" stroke-width="1.5" opacity=".7"><path d="M30 412H538M30 420H538M60 404V412M110 412V420M160 404V412M210 412V420M260 404V412M310 412V420M360 404V412M410 412V420M460 404V412M510 412V420"/></g>
+<!-- back rank -->
+<g>
+<use href="#sol" transform="translate(70 352) scale(.78)"/><use href="#sol" transform="translate(170 352) scale(.78)"/><use href="#sol" transform="translate(280 352) scale(.78)"/><use href="#sol" transform="translate(380 352) scale(.78)"/>
+</g>
+<!-- chariot horses and chariot -->
+<g>
+<use href="#horse" transform="translate(436 392) scale(.82)"/>
+<use href="#horse" transform="translate(480 400) scale(.88)"/>
+<!-- chariot -->
+<g>
+<path d="M498 340 H522 V370 H498Z" fill="#8a5a38"/>
+<rect x="492" y="366" width="62" height="10" fill="#a8734a"/>
+<circle cx="530" cy="392" r="24" fill="none" stroke="#6a4624" stroke-width="5"/>
+<circle cx="530" cy="392" r="4" fill="#6a4624"/>
+<path d="M530 368V416M506 392H554M513 375L547 409M547 375L513 409" stroke="#6a4624" stroke-width="2.5"/>
+<path d="M530 340 L530 332 L548 332 L548 340" fill="none" stroke="#8a5a38" stroke-width="4"/>
+<path d="M480 372 H500" stroke="#6a4624" stroke-width="4"/>
+</g>
+<use href="#sol" transform="translate(522 372) scale(.62)"/>
+</g>
+<!-- middle rank -->
+<g>
+<use href="#sol" transform="translate(100 380) scale(.98)"/><use href="#sol" transform="translate(200 380) scale(.98)"/><use href="#sol" transform="translate(310 380) scale(.98)"/>
+</g>
+<!-- front rank: infantry and officer -->
+<g>
+<use href="#sol" transform="translate(58 404) scale(1.15)"/>
+<use href="#sol" transform="translate(150 404) scale(1.15)"/>
+<g transform="translate(250 404) scale(1.3)"><use href="#sol"/><path d="M-12 -108 L12 -108 L14 -116 L-14 -116Z" fill="#7a432f"/><path d="M-17 -40 H17 V-34 H-17Z" fill="#7a432f"/></g>
+<use href="#sol" transform="translate(350 404) scale(1.15)"/>
+</g>
+<!-- bronze weapons -->
+<g transform="translate(-28 0)">
+<g stroke="#8a5a38" stroke-width="3" stroke-linecap="round"><path d="M392 402 L398 300M404 402 L414 304M416 402 L430 308"/></g>
+<g fill="#d9a53b"><path d="M395 300 L398 280 L402 301Z" transform="translate(-1 0)"/><path d="M411 304 L415 284 L419 305Z"/><path d="M427 308 L432 288 L436 309Z"/></g>
+</g>
+<!-- shade over the pit -->
+<rect x="30" y="172" width="508" height="40" fill="#1c1008" opacity=".25"/>
+<rect x="14" y="380" width="540" height="52" fill="url(#shade)"/>
+<!-- farmer's well shaft -->
+<g>
+<rect x="560" y="106" width="0" height="0"/>
+</g>
+</svg>

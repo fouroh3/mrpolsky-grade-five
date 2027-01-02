@@ -1,0 +1,86 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Net Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 16px/1.35 Manrope,sans-serif;margin:4px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+svg.fig{width:100%;max-height:46vh;display:block;margin:4px auto}
+
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Will it fold?</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Cube nets</button><button class="btn" id="m2" aria-pressed="false">Name the solid</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var mode=1,Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function row4(a,b){return [[0,1],[1,1],[2,1],[3,1],[a,0],[b,2]]}
+var VALID=[row4(0,0),row4(1,2),row4(3,1),row4(2,2),[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],[[0,0],[1,0],[1,1],[2,1],[3,1],[1,2]],[[0,0],[1,0],[1,1],[2,1],[3,1],[3,2]],[[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]]];
+var BAD=[{c:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],w:'A block of 2 by 3 has no way to fold: squares would land on top of each other.'},{c:[[0,0],[1,0],[2,0],[3,0],[4,0],[0,1]],w:'Five squares in a row wrap around and the 5th lands on the 1st.'},{c:[[0,0],[1,0],[2,0],[3,0],[0,1],[3,1]],w:'Both extra squares are on the same side. They fold up onto the same face.'},{c:[[0,0],[1,0],[2,0],[3,0],[1,1],[2,1]],w:'A 2 by 2 block of squares cannot fold: two squares would overlap.'},{c:[[0,0],[1,0],[2,0],[0,1],[0,2],[0,3]],w:'A long arm of 4 with two squares on the same side: they overlap when folded.'}];
+function norm(c){var mx=Math.min.apply(null,c.map(function(p){return p[0]})),my=Math.min.apply(null,c.map(function(p){return p[1]}));return c.map(function(p){return [p[0]-mx,p[1]-my]})}
+function netSvg(c){c=norm(c);var W=Math.max.apply(null,c.map(function(p){return p[0]}))+1,H=Math.max.apply(null,c.map(function(p){return p[1]}))+1,s=Math.min(36,260/W,150/H);
+ return '<svg class="fig" viewBox="0 0 '+(W*s+8)+' '+(H*s+8)+'" style="max-height:30vh" role="img" aria-label="A net made of 6 squares">'+c.map(function(p){return '<rect x="'+(4+p[0]*s)+'" y="'+(4+p[1]*s)+'" width="'+s+'" height="'+s+'" fill="#1464ed" fill-opacity=".35" stroke="#0f172a" stroke-width="2"/>'}).join('')+'</svg>'}
+function poly(pts,s,ox,oy,f){return '<polygon points="'+pts.map(function(p){return (ox+p[0]*s)+','+(oy+p[1]*s)}).join(' ')+'" fill="'+f+'" fill-opacity=".4" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>'}
+var SOL=[
+ {n:'Cube',f:6,e:12,v:8,d:'6 square faces',svg:function(){var h='',s=30;[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].forEach(function(p){h+=poly([[0,0],[1,0],[1,1],[0,1]],s,10+p[0]*s,10+p[1]*s,'#1464ed')});return {w:130,h:100,b:h}}},
+ {n:'Rectangular prism',f:6,e:12,v:8,d:'6 rectangle faces',svg:function(){var h='';var a=44,b=22,c=30;h+=poly([[0,0],[1,0],[1,1],[0,1]],1,0,0,'#fff')&&'';
+   h+='<rect x="10" y="10" width="'+b+'" height="'+c+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/><rect x="'+(10+b)+'" y="10" width="'+a+'" height="'+c+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/><rect x="'+(10+b+a)+'" y="10" width="'+b+'" height="'+c+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/><rect x="'+(10+b+a+b)+'" y="10" width="'+a+'" height="'+c+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/><rect x="'+(10+b)+'" y="'+(10-b)+'" width="'+a+'" height="'+b+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/><rect x="'+(10+b)+'" y="'+(10+c)+'" width="'+a+'" height="'+b+'" fill="#0f766e" fill-opacity=".4" stroke="#0f172a" stroke-width="2"/>';return {w:170,h:90,b:'<g transform="translate(0,'+b+')">'+h+'</g>'}}},
+ {n:'Triangular prism',f:5,e:9,v:6,d:'2 triangles and 3 rectangles',svg:function(){var r='fill="#7c3aed" fill-opacity=".4" stroke="#0f172a" stroke-width="2"';var h='<rect x="10" y="40" width="40" height="34" '+r+'/><rect x="50" y="40" width="40" height="34" '+r+'/><rect x="90" y="40" width="40" height="34" '+r+'/><polygon points="50,40 90,40 70,6" '+r+'/><polygon points="50,74 90,74 70,108" '+r+'/>';return {w:140,h:116,b:h}}},
+ {n:'Square pyramid',f:5,e:8,v:5,d:'1 square and 4 triangles',svg:function(){var r='fill="#c2410c" fill-opacity=".4" stroke="#0f172a" stroke-width="2"';var h='<rect x="45" y="45" width="40" height="40" '+r+'/><polygon points="45,45 85,45 65,10" '+r+'/><polygon points="85,45 85,85 120,65" '+r+'/><polygon points="45,85 85,85 65,120" '+r+'/><polygon points="45,45 45,85 10,65" '+r+'/>';return {w:130,h:130,b:h}}},
+ {n:'Triangular pyramid',f:4,e:6,v:4,d:'4 triangles',svg:function(){var r='fill="#0e7490" fill-opacity=".4" stroke="#0f172a" stroke-width="2"';var h='<polygon points="10,80 50,80 30,45" '+r+'/><polygon points="50,80 90,80 70,45" '+r+'/><polygon points="30,45 70,45 50,80" '+r+'/><polygon points="30,45 70,45 50,10" '+r+'/>';return {w:110,h:95,b:h}}}];
+function cube(){var ok=Math.random()<.5,c,why;if(ok){c=VALID[rnd(0,VALID.length-1)];why='Yes. It has 6 squares and no two will land on the same face. It folds into a cube.'}else{var b=BAD[rnd(0,BAD.length-1)];c=b.c;why='No. '+b.w}
+ $('pane').innerHTML=netSvg(c)+'<div class="q">Will this net fold into a cube?</div><div class="ch" id="ch"><button>Yes</button><button>No</button></div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var a=b.textContent==='Yes',good=a===ok;b.classList.add(good?'good':'bad');$('f').innerHTML=(good?'<b>Right!</b> ':'Not quite. ')+why+(good?'':' Picture folding each square up around the middle one.');if(good)$('nx').hidden=false}});$('nx').onclick=cube}
+function solid(){var i=rnd(0,SOL.length-1),s=SOL[i],g=s.svg(),o=SOL.map(function(x){return x.n}).sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<svg class="fig" viewBox="0 0 '+g.w+' '+g.h+'" style="max-height:30vh" role="img" aria-label="A net">'+g.b+'</svg><div class="q">Which solid does this net make?</div><div class="ch" id="ch">'+o.map(function(n){return '<button>'+n+'</button>'}).join('')+'</div><p id="f" role="status"></p><button class="btn pri" id="nx" hidden>Next</button>';
+ $('ch').querySelectorAll('button').forEach(function(b){b.onclick=function(){var good=b.textContent===s.n;b.classList.add(good?'good':'bad');$('f').innerHTML=good?'<b>Yes!</b> A '+s.n.toLowerCase()+' has '+s.d+': '+s.f+' faces, '+s.e+' edges and '+s.v+' vertices.':'Count the shapes in the net: faces tell you the solid. Look at the triangles and rectangles.';if(good)$('nx').hidden=false}});$('nx').onclick=solid}
+function go(m){mode=m;$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?cube():solid()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};cube();
+
+})();
+</script></body></html>

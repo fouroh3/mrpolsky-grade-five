@@ -1,0 +1,97 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Almost Not Canada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto auto minmax(0,1fr)}
+.tabs{display:flex;gap:5px}.tabs .btn{flex:1;padding:4px 2px;font-size:13px;min-height:44px}
+.pane{min-height:0;overflow-y:auto}
+.big{font:800 19px/1.2 Manrope,sans-serif;margin:0 0 4px}
+.tag{display:inline-block;font:800 12px Manrope,sans-serif;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue);margin-bottom:4px}
+.ch{display:grid;gap:6px;margin:8px 0}.ch button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.reveal{border-left:5px solid var(--gold);padding:4px 10px;margin-top:6px;background:var(--soft);border-radius:0 10px 10px 0}
+.bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:6px 0;font:800 12px/26px Manrope,sans-serif;color:#fff}
+.bar span{text-align:center;overflow:hidden;white-space:nowrap}
+/*theme:start*/
+:root{--paper:#fbf6e8;--bg:#e9dfc4;--ink:#2a2118;--muted:#6b5a41;--line:#cdb98c;--soft:#f1e7c8;--blue:#7a1f1f;--gold:#8a5a12;--edge:#8a6d3b}
+html.dark{--paper:#2a2418;--bg:#1b1710;--ink:#f1e6c8;--muted:#cdbb96;--line:#5a4b2e;--soft:#3a301c;--blue:#f0a8a0;--edge:#a58a58}
+body{background:var(--bg) repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 5px)}
+.panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line)}
+.tabs button,.steps button,.btn{border-radius:4px}
+
+:root{--blue:#1b1b1b}html.dark{--blue:#f1e6c8}
+.top{display:block;text-align:center;border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:6px 4px 8px;margin:0 0 2px}
+.top::before{content:"★ EXTRA ★  A TRUE STORY  ★ EXTRA ★";display:block;font:700 11px "Special Elite",monospace;letter-spacing:.3em;color:var(--muted)}
+h1{font:900 clamp(24px,5vw,38px)/1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+.hint{display:block;font:italic 13px Georgia,serif;margin-top:3px}
+.tabs button{font-family:"Special Elite",monospace;font-weight:400}.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.big{font:900 clamp(20px,3.4vw,28px)/1.1 "Playfair Display",Georgia,serif}
+.pane p{font-family:Georgia,serif;font-size:16px}.tag{background:var(--ink);color:var(--paper);border-radius:2px;font-family:"Special Elite",monospace;letter-spacing:.08em}
+.ch button{font-family:Georgia,serif;border-radius:4px}/*theme:end*/</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Caveat:wght@600&display=swap"></head><body><div class="app">
+<div class="top"><h1>Almost not Canada</h1><p class="hint">Pick a close call. Guess, then see what happened.</p></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;
+var C=[
+{k:'BC, 1871',t:'Would British Columbia join, or join the US?',s:'In 1867 the United States bought Alaska. Now it sat north of British Columbia, and the US sat to the south. Some people in BC thought joining the US made more sense than a country 4,000 km away.',q:'What did BC ask for to join Canada?',o:['A railway to the coast, started in two years and finished in ten','A new capital city','A free trip to Ottawa for every family'],a:0,r:'In 1871 Canada promised a railway within ten years. BC joined on July 20, 1871. The railway took fourteen years (1885), and BC grumbled the whole time.',n:'It was close: BC leaders had real talks about the US. The railway promise tipped it.'},
+{k:'Nova Scotia, 1867',t:'A province that did not want to be in',s:'Nova Scotia was pulled into Confederation by its government without a vote. Joseph Howe, a famous newspaper man, led the “Anti-Confederates”. In the first election, they won almost every seat.',q:'What did Joseph Howe do?',o:['Travelled to London to ask Britain to let Nova Scotia out','Left Canada for the US','Started a war'],a:0,r:'Howe went to London in 1868. Britain said no. In 1869 Canada gave Nova Scotia “better terms” (more money), and Howe himself joined the government.',n:'In the 1867 election, Anti-Confederates won 18 of Nova Scotia’s 19 seats in Ottawa.'},
+{k:'PEI, 1873',t:'The “Birthplace of Confederation” stayed out',s:'The 1864 meeting that started it all happened in Charlottetown, Prince Edward Island. But PEI said no to joining in 1867. It went on to build its own railway.',q:'Why did PEI join in 1873?',o:['It was out of money after building a railway','It lost a war','Canada built a bridge'],a:0,r:'The railway left PEI deeply in debt. Canada offered to take over the debt and buy out the land owners (who rented land to farmers). PEI joined on July 1, 1873.',n:'PEI’s farmers often paid rent to far-away landlords. Joining helped to end that.'},
+{k:'Red River, 1870',t:'Manitoba: the people said, “Ask us first”',s:'Canada bought lands from the Hudson’s Bay Company without asking the Métis people of the Red River. Louis Riel led a Métis government and wrote a List of Rights.',q:'What did the Manitoba Act (1870) do?',o:['Made Manitoba a province with some rights for French and English speakers and Métis land','Gave all land to the Hudson’s Bay Company','Took Manitoba away from Canada'],a:0,r:'The Manitoba Act made a small province, 1/18 of today’s size. The promised Métis land was handed out slowly, and many Métis families were pushed off their land.',n:'Riel’s government forced Canada to talk. It was a close call that saved a peaceful deal. It also left bitter feelings.'},
+{k:'Newfoundland, 1948',t:'The closest vote of all',s:'Newfoundland was a separate country (a Dominion) for years, but in the 1930s it went broke. In 1948, voters had to choose: stay on their own, or join Canada.',q:'How did the final vote go?',o:['52% for Canada, 48% against','90% for Canada','Exactly 50-50'],a:0,r:'On July 22, 1948 about 52.3% voted for Confederation. Newfoundland and Labrador joined on March 31, 1949. Joey Smallwood led the “yes” side.',n:'Almost half of all voters said no. Many families were split down the middle.'}];
+var cur=0;
+$('tabs').innerHTML=C.map(function(c,i){return '<button class="btn" role="tab" data-i="'+i+'">'+c.k+'</button>'}).join('');
+function draw(){var c=C[cur],h='<span class="tag">Close call '+(cur+1)+' of '+C.length+'</span><div class="big">'+c.t+'</div><p>'+c.s+'</p><p><b>'+c.q+'</b></p><div class="ch">'+c.o.map(function(o,i){return '<button data-i="'+i+'">'+o+'</button>'}).join('')+'</div><div id="out" role="status"></div>';
+ $('pane').innerHTML=h;
+ document.querySelectorAll('#tabs .btn').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur)});
+ $('pane').querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.i===c.a;b.classList.add(ok?'good':'bad');if(!ok){$('pane').querySelectorAll('.ch button')[c.a].classList.add('good')}
+  $('out').innerHTML='<p><b>'+(ok?'Yes!':'Not quite.')+'</b></p><div class="reveal"><p>'+c.r+'</p><p class="note">'+c.n+'</p></div>'+(cur<C.length-1?'<p><button class="btn pri" id="nx">Next close call →</button></p>':'<p><b>Big idea:</b> Canada was not “bound to happen”. People argued, voted and bargained for every piece.</p>');
+  var nx=$('nx');if(nx)nx.onclick=function(){cur++;draw()}}})}
+document.getElementById('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;draw()};
+var st=location.search.match(/step=(\d+)/);if(st)cur=Math.min(C.length-1,+st[1]);draw();
+})();
+</script></body></html>

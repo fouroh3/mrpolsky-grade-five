@@ -1,0 +1,106 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Plot lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.stage{width:100%;max-width:420px;display:block;margin:4px auto}.stage text{font:700 12px "DM Sans",sans-serif;fill:var(--muted)}
+table.ft{border-collapse:collapse;margin:6px auto;font-weight:700}table.ft td,table.ft th{border:2px solid var(--line);padding:4px 12px;text-align:center}table.ft th{background:var(--soft)}table.ft td.tl{text-align:left}
+.sl{margin:6px auto;border-collapse:collapse;font:700 clamp(15px,4.2vw,20px) "Share Tech Mono","Courier New",monospace}.sl td{padding:2px 6px}.sl td.st{text-align:right;border-right:3px solid var(--ink)}.sl td.lf{letter-spacing:3px;white-space:nowrap}
+.key{text-align:center;font-size:13px;color:var(--muted);margin:2px 0}.qrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Plot lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Tally table</button><button class="btn" id="m2" aria-pressed="false">Dot plot</button><button class="btn" id="m3" aria-pressed="false">Stem and leaf</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,Q;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuf(a){return a.sort(function(){return Math.random()-.5})}
+function counts(arr){var m={};arr.forEach(function(x){m[x]=(m[x]||0)+1});return m}
+function modes(m){var mx=0,k;for(k in m)mx=Math.max(mx,m[k]);var r=[];for(k in m)if(m[k]===mx)r.push(k);return {mx:mx,list:r}}
+function ask(html,ans,okMsg,hint,opts){$('pane').insertAdjacentHTML('beforeend','<p class="q" style="margin:6px 0 2px">'+html+'</p>'+(opts?'<div class="opt" id="o">'+shuf(opts.slice()).map(function(x){return '<button>'+x+'</button>'}).join('')+'</div>':'<div class="qrow"><input class="in" id="a" inputmode="numeric" aria-label="Your answer"><button class="btn pri" id="ck">Check</button></div>')+'<p class="fb2" id="f" role="status"></p><div class="row"><button class="btn'+(opts?' pri':'')+'" id="nx">New data</button></div>');
+ $('nx').onclick=function(){set(mode)};
+ if(opts)document.querySelectorAll('#o button').forEach(function(b){b.onclick=function(){if(b.textContent===String(ans)){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> '+okMsg}else{b.classList.add('miss');$('f').innerHTML='Not quite. '+hint}}});
+ else{var go=function(){var v=$('a').value.trim();if(v==='')return;$('f').innerHTML=(+v===ans)?'<b>Yes!</b> '+okMsg:'Not quite. '+hint};$('ck').onclick=go;$('a').onkeydown=function(e){if(e.key==='Enter')go()}}}
+function tally(n){var o='<svg width="'+(Math.ceil(n/5)*34+6)+'" height="30" viewBox="0 0 '+(Math.ceil(n/5)*34+6)+' 30" role="img" aria-label="'+n+' tally marks">';for(var g=0;g<Math.ceil(n/5);g++){var k=Math.min(5,n-g*5),x=g*34+4;for(var i=0;i<Math.min(k,4);i++)o+='<path d="M'+(x+i*6)+' 4V26" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>';if(k===5)o+='<path d="M'+(x-3)+' 22L'+(x+25)+' 8" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>'}return o+'</svg>'}
+var FR=['apple','banana','grape','orange','pear','berry','melon','plum'];
+function table(){var cats=shuf(FR.slice()).slice(0,4),cn=cats.map(function(){return rnd(2,9)}),tot=cn.reduce(function(a,b){return a+b},0),mm=Math.max.apply(null,cn);
+ if(cn.filter(function(x){return x===mm}).length>1&&Math.random()<.6){return table()}
+ var mo=cats.filter(function(c,i){return cn[i]===mm}),k=rnd(1,3);
+ var t='<p style="margin:0">Students voted for a favourite fruit. A <b>frequency table</b> shows how many times each choice happened.</p><table class="ft"><tr><th>Fruit</th><th>Tally</th><th>Frequency</th></tr>'+cats.map(function(c,i){return '<tr><td class="tl">'+c+'</td><td>'+tally(cn[i])+'</td><td>'+(k===1&&i===0?'?':cn[i])+'</td></tr>'}).join('')+'</table>';
+ $('pane').innerHTML=t;
+ if(k===1)ask('How many students chose '+cats[0]+'?',cn[0],'Count the tally marks: groups of 5 and then the leftovers. '+cn[0]+' students.','Count each stroke. A group of five has four lines and a slash.');
+ else if(k===2)ask('How many students voted in all?',tot,cn.join(' + ')+' = '+tot+'.','Add all the frequencies: '+cn.join(' + ')+'.');
+ else{var o=mo.length>1?['two modes: '+mo.join(' and ')]:mo;var all=cats.slice();var opts=mo.length>1?['two modes: '+mo.join(' and '),cats[0],'no mode',cats[1]].filter(function(x,i,a){return a.indexOf(x)===i}):[mo[0]].concat(cats.filter(function(c){return c!==mo[0]}).slice(0,2),['no mode']);
+  ask('What is the <b>mode</b>, the choice picked most often?',mo.length>1?'two modes: '+mo.join(' and '):mo[0],mo.length>1?'Two choices are tied for the highest frequency, '+mm+', so there are two modes.':mo[0]+' has the highest frequency, '+mm+'.','The mode is the choice with the biggest frequency. Look for the longest row of tally marks.',opts)}}
+function dataset(lo,hi,n){var a=[],c=rnd(lo+Math.round((hi-lo)*.4),hi-Math.round((hi-lo)*.4));for(var i=0;i<n;i++){var v=Math.round(c+(Math.random()+Math.random()+Math.random()-1.5)*(hi-lo)*.42);a.push(Math.max(lo,Math.min(hi,v)))}return a}
+function dots(){var a,m,md;do{a=dataset(0,8,rnd(14,18));m=counts(a);md=modes(m)}while(md.list.length>1||md.mx>7);
+ var W=380,H=210,L=26,B=50,step=(W-L-14)/9,o='<svg class="stage" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dot plot of the number of pets each student has">';
+ for(var v=0;v<=8;v++){var x=L+step*(v+.5);o+='<text x="'+x+'" y="'+(H-B+20)+'" text-anchor="middle">'+v+'</text>';for(var j=0;j<(m[v]||0);j++)o+='<circle cx="'+x+'" cy="'+(H-B-8-j*17)+'" r="7.5" fill="#0ea5e9" stroke="#075985" stroke-width="2"/>'}
+ o+='<line x1="'+L+'" y1="'+(H-B+2)+'" x2="'+(W-6)+'" y2="'+(H-B+2)+'" stroke="var(--ink)" stroke-width="2.5"/><text x="'+(W/2)+'" y="'+(H-4)+'" text-anchor="middle">Number of pets</text></svg>';
+ $('pane').innerHTML='<p style="margin:0">Each dot is one student. A <b>dot plot</b> shows how many have each number of pets.</p>'+o;
+ var k=rnd(1,4),v=rnd(0,8);while(!m[v])v=rnd(0,8);
+ if(k===1)ask('How many students have '+v+' pet'+(v===1?'':'s')+'?',m[v],'Count the dots above '+v+': '+m[v]+'.','Count the dots in the column above '+v+'.');
+ else if(k===2)ask('What is the mode (the number with the most dots)?',md.list[0],md.list[0]+' has the tallest column, '+md.mx+' dots.','Look for the tallest stack of dots.',[md.list[0]].concat([0,1,2,3,4,5,6,7,8].filter(function(x){return String(x)!==md.list[0]}).sort(function(){return Math.random()-.5}).slice(0,3)));
+ else if(k===3)ask('How many students are in the data altogether?',a.length,'Add the dots in every column: '+a.length+' students.','Count every dot, column by column.');
+ else{var t=rnd(2,5),c=a.filter(function(x){return x>=t}).length;ask('How many students have '+t+' or more pets?',c,'Add the dots from '+t+' on: '+c+'.','Count the dots in the columns '+t+', '+(t+1)+', and every column to the right.')}}
+function stem(){var a,m,md;do{a=dataset(20,59,rnd(15,19));m=counts(a);md=modes(m)}while(md.list.length>1||md.mx<2);a.sort(function(x,y){return x-y});
+ var st={};a.forEach(function(x){var s=Math.floor(x/10);(st[s]=st[s]||[]).push(x%10)});
+ var t='<table class="sl" role="img" aria-label="Stem and leaf plot of test scores">';for(var s=2;s<=5;s++)t+='<tr><td class="st">'+s+'</td><td class="lf">'+(st[s]||[]).join(' ')+'</td></tr>';t+='</table><p class="key">Key: 3 | 4 means 34 points</p>';
+ $('pane').innerHTML='<p style="margin:0">A <b>stem-and-leaf plot</b> splits each number: the tens are the stem, the ones are the leaves.</p>'+t;
+ var k=rnd(1,4),s=rnd(2,5);
+ if(k===1){while(!(st[s]||[]).length)s=rnd(2,5);ask('How many scores are in the '+s+'0s?',st[s].length,'Count the leaves next to stem '+s+': '+st[s].length+'.','Count the leaves in the row for stem '+s+'.')}
+ else if(k===2){var dv=a.filter(function(x,ix,r){return r.indexOf(x)===ix&&x!==+md.list[0]});ask('What is the mode (the score that appears most often)?',+md.list[0],md.list[0]+' appears '+md.mx+' times.','Look for a leaf that repeats in a row.',[+md.list[0]].concat(shuf(dv).slice(0,3)))}
+ else if(k===3)ask('What is the highest score?',a[a.length-1],'The last leaf in the highest stem: '+a[a.length-1]+'.','Look at the largest stem, then its largest leaf. Put them together.');
+ else ask('How many scores are there in all?',a.length,'Count every leaf: '+a.length+'.','Count the leaves in all the rows.')}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)table();else if(m===2)dots();else stem()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});table();
+})();
+</script></body></html>

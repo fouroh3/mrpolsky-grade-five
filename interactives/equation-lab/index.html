@@ -1,0 +1,96 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Equation lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 17px "DM Sans";padding:2px 10px}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:4px 0;font-weight:700}
+
+
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.pane{overflow-y:auto}.app{grid-template-rows:auto minmax(0,1fr)}
+.in{width:110px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.opt button{min-height:46px;min-width:70px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:800 17px "DM Sans";padding:4px 14px;color:var(--ink)}
+.opt button.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt button.miss{background:#ffe4e6;border-color:#be123c;color:#881337}
+.fb2{min-height:44px;margin:8px 0}.eq{font:800 clamp(24px,6vw,36px)/1.2 Manrope,sans-serif;text-align:center;margin:4px 0}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}.steps li{background:var(--soft);border-radius:10px;padding:5px 12px;font-weight:700}
+.scale{width:100%;max-width:420px;display:block;margin:0 auto}.beam{transform-origin:210px 62px;transition:transform .5s}.scale.tilt .beam{transform:rotate(-5deg)}
+.scale text{font:800 22px Manrope,sans-serif;fill:#3b2a00;text-anchor:middle}</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Equation lab</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Balance it</button><button class="btn" id="m2" aria-pressed="false">Evaluate</button><button class="btn" id="m3" aria-pressed="false">Words to math</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>
+(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(i){return document.getElementById(i)},mode=1,S,P,orig;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function side(s){var b=s.mul?s.mul+' × n':s.div?'n ÷ '+s.div:'n';return b+(s.k>0?' + '+s.k:s.k<0?' − '+(-s.k):'')}
+function value(s,n){var v=s.mul?s.mul*n:s.div?n/s.div:n;return v+s.k}
+function gen(){var t=rnd(1,6),n=rnd(2,12),a=rnd(2,9),b=rnd(2,15),e;
+ if(t===1)e={mul:0,div:0,k:b};else if(t===2)e={mul:a,div:0,k:0};else if(t===3){n=a*rnd(2,6);e={mul:0,div:a,k:0}}else if(t===4)e={mul:0,div:0,k:-b};
+ else if(t===5)e={mul:a,div:0,k:b};else e={mul:a,div:0,k:-b};
+ if(t===6&&a*n<=b)n=b+rnd(1,5);if(t===4&&n<=b)n=b+rnd(1,5);
+ return {s:e,c:value(e,n),n:n}}
+function scaleSvg(l,r,tilt){return '<svg class="scale'+(tilt?' tilt':'')+'" viewBox="0 0 420 190" role="img" aria-label="A balance scale. Left side: '+l+'. Right side: '+r+'. The two sides are equal."><rect x="150" y="170" width="120" height="12" rx="6" fill="#7c4a1d"/><rect x="202" y="62" width="16" height="110" fill="#b8860b"/><circle cx="210" cy="62" r="12" fill="#f4c542" stroke="#8a6508" stroke-width="3"/>'+
+ '<g class="beam"><rect x="52" y="54" width="316" height="12" rx="6" fill="#d4a017" stroke="#8a6508" stroke-width="2"/><path d="M80 66L52 126M80 66L108 126" stroke="#8a6508" stroke-width="3"/><path d="M340 66L312 126M340 66L368 126" stroke="#8a6508" stroke-width="3"/>'+
+ '<path d="M28 126h104a52 18 0 0 1-104 0z" fill="#f4c542" stroke="#8a6508" stroke-width="3"/><path d="M288 126h104a52 18 0 0 1-104 0z" fill="#f4c542" stroke="#8a6508" stroke-width="3"/>'+
+ '<text x="80" y="112" style="font-size:'+(l.length>9?17:22)+'px">'+l+'</text><text x="340" y="112">'+r+'</text></g></svg>'}
+function ops(s){var K=s.k?Math.abs(s.k):(s.mul||s.div||2),A=s.mul||s.div||K;return ['+ '+K,'− '+K,'× '+A,'÷ '+A]}
+function right(s){if(s.k)return s.k>0?'− '+s.k:'+ '+(-s.k);return s.mul?'÷ '+s.mul:'× '+s.div}
+function bal(){P=gen();S={s:Object.assign({},P.s),c:P.c,log:[]};orig=Object.assign({},P.s);drawB()}
+function drawB(){var s=S.s,done=!s.mul&&!s.div&&!s.k,l=side(s);
+ $('pane').innerHTML='<p style="margin:0">Keep the scale balanced: do the <b>same</b> to both sides until <b>n</b> is alone.</p>'+scaleSvg(done?'n':l,S.c,false)+
+ (done?'':'<p class="q">Which move gets n closer to being alone?</p><div class="opt" id="o">'+ops(s).map(function(o,i){return '<button data-o="'+o+'">'+o+' on both sides</button>'}).join('')+'</div>')+
+ '<ol class="steps">'+S.log.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="fb2" id="f" role="status">'+(done?'<b>Yes!</b> n = '+S.c+'. Check: '+side(orig).replace(/n/g,S.c)+' = '+value(orig,S.c)+'. It balances.':'')+'</p><div class="row"><button class="btn pri" id="nx">'+(done?'Next equation':'New equation')+'</button></div>';
+ $('nx').onclick=bal;if(done)return;
+ $('pane').querySelectorAll('#o button').forEach(function(b){b.onclick=function(){var o=b.dataset.o,r=right(s);
+  if(o===r){var n=Object.assign({},s),c=S.c,p=o.split(' '),v=+p[1];
+   if(s.k){n.k=0;c=p[0]==='−'?c-v:c+v}else if(s.mul){n.mul=0;c=c/v}else{n.div=0;c=c*v}
+   S.log.push(side(s)+' = '+S.c+' &nbsp;→ '+o+' on both sides →&nbsp; '+side(n).replace(/^n$/,'n')+' = '+c);S.s=n;S.c=c;drawB()}
+  else{b.classList.add('miss');var sv=document.querySelector('.scale');sv.classList.add('tilt');setTimeout(function(){sv.classList.remove('tilt')},900);
+   $('f').innerHTML='Not quite. '+(s.k&&/[×÷]/.test(o)?'First undo the + or − part, the way you finish last in the order of operations.':'Use the <b>opposite</b> operation to undo it.')}}})}
+function ev(){var n=rnd(2,9),a=rnd(2,6),b=rnd(1,9),f=pick([function(){return {t:'n + '+b,v:n+b,s:n+' + '+b}},function(){return {t:a+' × n',v:a*n,s:a+' × '+n}},function(){return {t:a+' × n + '+b,v:a*n+b,s:a+' × '+n+' + '+b}},function(){return {t:a+' × n − '+Math.min(b,a*n-1),v:a*n-Math.min(b,a*n-1),s:a+' × '+n+' − '+Math.min(b,a*n-1)}},function(){var m=rnd(2,5);return {t:'n ÷ '+m,v:n,s:'',m:m}}])();
+ if(f.m){n=f.m*rnd(2,7);f.v=n/f.m;f.s=n+' ÷ '+f.m}
+ P=f;P.n=n;
+ $('pane').innerHTML='<p style="margin:0">A <b>variable</b> is a letter that stands for a number. Replace <b>n</b> with the number, then evaluate.</p><div class="eq">'+f.t+'</div><p class="q" style="text-align:center">when n = '+n+'</p><div class="row" style="justify-content:center"><input class="in" id="a" inputmode="numeric" aria-label="Your answer"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">New one</button></div><p class="fb2" id="f" role="status"></p>';
+ $('nx').onclick=ev;function go(){var v=$('a').value.trim();if(v==='')return;$('f').innerHTML=(+v===P.v)?'<b>Yes!</b> '+P.s+' = '+P.v+'.':'Not quite. Put '+P.n+' in place of n: <b>'+P.s+'</b>. Then follow the order of operations.'}
+ $('ck').onclick=go;$('a').onkeydown=function(e){if(e.key==='Enter')go()}}
+var W=[['Maya has n stickers and gets 4 more.','n + 4',['n − 4','4 × n','n ÷ 4']],['Each box holds 6 pencils. There are n boxes.','6 × n',['6 + n','n − 6','n ÷ 6']],['n cookies are shared equally among 4 friends.','n ÷ 4',['4 × n','n − 4','n + 4']],['Sam had n dollars and spent 5.','n − 5',['5 − n','n + 5','5 × n']],['Tickets cost 8 dollars each, plus 3 dollars for parking. n tickets.','8 × n + 3',['8 + n × 3','8 × n − 3','n + 8 + 3']],['Twice a number n, then 1 less.','2 × n − 1',['2 + n − 1','n − 2 × 1','2 × (n − 1)']],['A pizza has 8 slices. n pizzas, and 2 slices are eaten.','8 × n − 2',['8 + n − 2','n × 2 − 8','8 × n + 2']],['Ava is n years old. Her brother is 3 years older.','n + 3',['n − 3','3 × n','n ÷ 3']]];
+function wd(){P=pick(W);var c=[P[1]].concat(P[2]).sort(function(){return Math.random()-.5});
+ $('pane').innerHTML='<p style="margin:0">Write the story as an <b>expression</b>. n is the unknown number.</p><p class="q">'+P[0]+'</p><div class="opt" id="o">'+c.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div><p class="fb2" id="f" role="status"></p><div class="row"><button class="btn pri" id="nx">New story</button></div>';
+ $('nx').onclick=wd;$('pane').querySelectorAll('#o button').forEach(function(b){b.onclick=function(){if(b.textContent===P[1]){b.classList.add('hit');$('f').innerHTML='<b>Yes!</b> '+P[1]+' matches the story.'}else{b.classList.add('miss');$('f').innerHTML='Not quite. Say what happens to n, in order, and see which expression says the same.'}}})}
+function set(m){mode=m;[1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',k===m)});if(m===1)bal();else if(m===2)ev();else wd()}
+[1,2,3].forEach(function(k){$('m'+k).onclick=function(){set(k)}});bal();
+})();
+</script></body></html>

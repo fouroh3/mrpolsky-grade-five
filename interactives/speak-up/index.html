@@ -1,0 +1,120 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Letter studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;--news:#f3ead2;--newsink:#2a2216;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;--news:#2b2618;--newsink:#efe6cc;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+h2{font:800 clamp(16px,2.4vw,19px)/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.main{flex:1;min-height:0;overflow-y:auto;border-radius:14px}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;text-align:left}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;text-align:center}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true],.btn.on{background:var(--soft);border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:5px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}.fb.mid{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:12.5px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.col{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+.step{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.step h2{display:flex;gap:8px;align-items:center;font:800 15px/1.2 Manrope,sans-serif;margin:0 0 8px}.step h2 i{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}html.dark .step h2 i{color:#0d192b}
+.opts{display:flex;flex-wrap:wrap;gap:6px}.opts .btn{min-height:44px;font-weight:600;text-align:left;font-size:14px;line-height:1.25}
+.opts.grid2{display:grid;grid-template-columns:1fr 1fr}.opts .btn small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.best{font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;font:inherit}
+.paperwrap{display:flex;flex-direction:column;gap:10px;min-height:0}
+.letter{flex:1;background:#fffdf6;color:#2a2216;border-radius:6px;padding:18px 22px;font:16px/1.6 Georgia,"Times New Roman",serif;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px #e9e0c8;overflow-y:auto;min-height:260px;white-space:pre-wrap;position:relative}
+html.dark .letter{background:#f4efe0}
+.letter .ph{color:#9a8f73;font-style:italic}
+.checks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.checks div{padding:6px 4px;border-radius:12px;background:var(--line);text-align:center;font-size:12px;font-weight:700;line-height:1.15;color:var(--muted)}.checks div.on{background:var(--teal);color:#fff}html.dark .checks div.on{color:#0d192b}
+.seal{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.env{display:none;align-items:center;gap:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 14%,var(--paper));border:1.5px solid var(--teal);animation:pop .4s ease}.env.on{display:flex}.env span{font-size:34px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:760px){.wrap{display:block;overflow-y:auto}.col{overflow:visible}.paperwrap{margin-top:10px}.hint{display:none}.opts.grid2{grid-template-columns:1fr}}
+@media print{body{overflow:visible;background:#fff}.top,.col:first-child,.meter,.seal,.env{display:none!important}.wrap{display:block}.letter{box-shadow:none;overflow:visible}}
+
+/*THEME*/
+
+body{background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.5),transparent 60%),#e6dcc6}
+html.dark body{background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.06),transparent 60%),#25211a}
+.app{padding:10px;gap:10px}
+.bn{position:relative;border-radius:8px;padding:10px;background:repeating-linear-gradient(135deg,#c8102e 0 14px,#fffdf6 14px 28px,#1d4ed8 28px 42px,#fffdf6 42px 56px);box-shadow:0 6px 16px rgba(0,0,0,.25);justify-content:flex-start}
+.bn>div,.bn>p{background:#fffdf6;color:#2a2216;border-radius:6px;padding:5px 14px}
+.bn h1{font:700 clamp(19px,3vw,26px)/1.1 Georgia,"Times New Roman",serif;color:#2a2216}
+.bn .kick{display:block;font:800 10.5px "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:#c8102e;margin-bottom:2px}
+.bn .hint{color:#5a4d33}
+.bn .pm{margin-left:auto;width:58px;height:58px;border-radius:50%;border:3px solid rgba(30,30,60,.7);color:rgba(30,30,60,.8);display:grid;place-items:center;text-align:center;font:800 8.5px/1.15 "DM Sans";letter-spacing:.08em;text-transform:uppercase;background:#fffdf6;transform:rotate(-12deg)}
+.step,.checks div.off,.env{--ink:#2a2216;--muted:#6b5f45;--paper:#fffdf4;--line:#d9cba5;--soft:#f3ead0;--blue:#1d4ed8;--teal:#0f766e;--red:#be123c;--gold:#9a5b0a;color:#2a2216}
+
+.step{position:relative;border:1px solid #d9cba5;border-top:5px solid #c8102e;border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.14)}
+.step h2{font-family:Georgia,serif}
+.step h2 i{background:#1d4ed8;color:#fff!important;border-radius:50%}
+.step .btn{background:#fffdf4}
+.step .btn[aria-pressed=true],.step .btn.on{background:#e8efff;border-color:#1d4ed8}
+input[type=text]{background:#fffdf4;color:#2a2216;border-color:#d9cba5}
+.letter{position:relative;background:#fffdf6;border:12px solid transparent;border-image:repeating-linear-gradient(135deg,#c8102e 0 12px,#fffdf6 12px 24px,#1d4ed8 24px 36px,#fffdf6 36px 48px) 12;border-radius:0;padding:14px 20px 18px;box-shadow:0 12px 30px rgba(0,0,0,.28);background-image:repeating-linear-gradient(transparent 0 25px,rgba(29,78,216,.08) 25px 26px);background-clip:padding-box}
+html.dark .letter{background-color:#f6f0df}
+.letter::before{content:"🍁";float:right;width:54px;height:66px;display:grid;place-items:center;font-size:26px;background:#fff;border:4px double #c8102e;outline:2px dotted #c8102e;outline-offset:-9px;margin:0 0 8px 12px;transform:rotate(3deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.checks div{border-radius:4px;border:1.5px dashed rgba(90,77,51,.5);background:rgba(255,253,244,.6);color:#5a4d33}
+html.dark .checks div{background:rgba(255,255,255,.08);color:#d9cba5;border-color:rgba(217,203,165,.4)}
+.checks div.on{background:#15803d;border:1.5px solid #14532d;color:#fff;transform:rotate(-1.5deg);font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+html.dark .checks div.on{color:#fff}
+.env{border:2px solid #c8102e;border-radius:6px;background:#fffdf4;color:#2a2216;position:relative}
+.env span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 35% 30%,#ef4444,#991b1b 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.btn.pri{background:#c8102e;border-color:#9f1239;color:#fff;font-family:Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+html.dark .btn.pri{color:#fff}
+.btn.pri:disabled{background:#b9a98a;border-color:#a59574;color:#fff}
+@media(max-width:760px){.bn .pm{display:none}}
+
+/*ENDTHEME*/
+</style></head><body><div class="app">
+<div class="top bn"><div><span class="kick">Dear decision-maker…</span><h1>Letter studio</h1></div><p class="hint">Build a clear, polite letter. Nothing is sent anywhere.</p><span class="pm" aria-hidden="true">Your<br>voice<br>counts</span></div><div class="wrap" id="wrap"></div>
+</div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var I=[
+{t:'A safer crosswalk near our school',ic:'🚸',r:0,facts:['Cars drive fast past our school, and about 200 students cross the street every morning.','At rush hour the cars do not slow down for students.','There is no flashing light or crossing guard at our corner.'],asks:['Please add a crosswalk with a flashing light and a crossing guard.','Please lower the speed limit near our school.','Please do something about the street.']},
+{t:'More trees in our park',ic:'🌳',r:0,facts:['Our park has only a few trees, and trees give shade and clean the air.','On hot days there is almost no shade on the playground.','Trees give birds a home.'],asks:['Please plant more trees along the park path.','Please add trees next to the playground.','Please make the park better.']},
+{t:'Longer library hours',ic:'📚',r:0,facts:['The library closes at 5 pm, so many students cannot use it after school.','Many families work until 5 pm and cannot get to the library.','Students need quiet places to study.'],asks:['Please keep the library open until 7 pm on weekdays.','Please open the library on Saturday afternoons.','Please fix the library.']},
+{t:'Recycling bins in every classroom',ic:'♻️',r:2,facts:['Our school throws out lots of paper, and recycling keeps paper out of the landfill.','Right now there is only one recycling bin, at the front office.','Students want to help but have nowhere to put paper.'],asks:['Please place a recycling bin in every classroom.','Please add recycling bins to the hallways.','Please make our school greener.']}];
+var W=[['Mayor and Council','The people who run your city or town'],['My MLA','Speaks for you in Alberta’s Legislature'],['My school principal','Leads your school']];
+var S={i:0,w:null,f:0,a:0,name:'',sealed:false};
+function sel(c){return c?' on':''}
+function draw(first){var d=I[S.i];
+ $('wrap').innerHTML='<div class="col"><div class="step"><h2><i>1</i>Pick your issue</h2><div class="opts grid2">'+I.map(function(x,k){return '<button class="btn" data-i="'+k+'" aria-pressed="'+(k===S.i)+'">'+x.ic+' '+esc(x.t)+'</button>'}).join('')+'</div></div>'
+ +'<div class="step"><h2><i>2</i>Who should read it?</h2><div class="opts grid2">'+W.map(function(x,k){return '<button class="btn" data-w="'+k+'" aria-pressed="'+(S.w===k)+'">'+esc(x[0])+'<small>'+esc(x[1])+'</small></button>'}).join('')+'</div><p id="whyhint" class="hint" style="margin:6px 0 0"></p></div>'
+ +'<div class="step"><h2><i>3</i>Add a fact</h2><div class="opts" style="display:grid">'+d.facts.map(function(x,k){return '<button class="btn" data-f="'+k+'" aria-pressed="'+(S.f===k)+'">'+esc(x)+'</button>'}).join('')+'</div><p class="hint" style="margin:6px 0 0">These are pretend facts. In a real letter, use facts you have checked from your own community.</p></div>'
+ +'<div class="step"><h2><i>4</i>Make one clear ask</h2><div class="opts" style="display:grid">'+d.asks.map(function(x,k){return '<button class="btn" data-a="'+k+'" aria-pressed="'+(S.a===k)+'">'+esc(x)+'</button>'}).join('')+'</div></div>'
+ +'<div class="step"><h2><i>5</i>Sign it</h2><input type="text" id="nm" maxlength="30" placeholder="Your first name" value="'+esc(S.name)+'" aria-label="Your first name"></div></div>'
+ +'<div class="col paperwrap"><div class="letter" id="out" aria-live="polite"></div><div class="checks" id="meter"></div><div class="env" id="env"><span aria-hidden="true">✉️</span><div><b>Ready to go!</b><br><small>Print it and show a grown-up first. This page never sends anything.</small></div></div><div class="seal"><button class="btn pri" id="seal">Seal my letter</button><button class="btn" id="print">Print</button></div></div>';
+ document.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){S.i=+b.dataset.i;S.f=0;S.a=0;S.sealed=false;draw()}});
+ document.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){S.w=+b.dataset.w;S.sealed=false;draw()}});
+ document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){S.f=+b.dataset.f;S.sealed=false;draw()}});
+ document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){S.a=+b.dataset.a;S.sealed=false;draw()}});
+ $('nm').oninput=function(){S.name=$('nm').value;S.sealed=false;paper()};
+ $('seal').onclick=function(){S.sealed=true;paper()};$('print').onclick=function(){window.print()};
+ if(S.w!==null){$('whyhint').innerHTML=S.w===d.r?'<b style="color:var(--teal)">Good match.</b> This leader can act on your issue.':'Hmm. Is that the person who can fix it? Think about who is in charge of this.'}
+ paper()}
+function paper(){var d=I[S.i],w=S.w===null?null:W[S.w][0],n=S.name.trim();
+ var ph=function(s){return '<span class="ph">['+s+']</span>'};
+ $('out').innerHTML='Dear '+(w?esc(w):ph('who will read it?'))+',\n\nMy name is '+(n?esc(n):ph('your name'))+' and I am a Grade 5 student. I am writing about '+esc(d.t.toLowerCase())+'.\n\n'+esc(d.facts[S.f])+'\n\n'+esc(d.asks[S.a])+'\n\nThank you for reading my letter and for your time.\n\nSincerely,\n'+(n?esc(n):ph('your name'));
+ var checks=[['Right reader',S.w===d.r],['A fact',true],['Clear ask',S.a<2],['Polite',true],['Signed',!!n]];
+ $('meter').innerHTML=checks.map(function(c){return '<div class="'+(c[1]?'on':'')+'">'+(c[1]?'✓ ':'')+c[0]+'</div>'}).join('');
+ var ok=checks.every(function(c){return c[1]});$('seal').disabled=!ok;$('seal').textContent=ok?'Seal my letter':'Finish the checklist to seal';
+ $('env').classList.toggle('on',ok&&S.sealed)}
+draw();
+})();</script></body></html>

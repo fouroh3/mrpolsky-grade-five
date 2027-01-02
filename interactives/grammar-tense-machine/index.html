@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tense Machine: verb tenses and agreement</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.machine{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:10px 12px}
+.dial{width:150px;height:96px;position:relative}
+.dial svg{width:100%;height:100%;display:block}
+.needle{transform-origin:75px 80px;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.zone{font-size:11px;font-weight:900;letter-spacing:.05em}
+.sent{font-size:20px;font-weight:800;line-height:1.5;text-align:center}
+.blank{display:inline-block;min-width:96px;border-bottom:4px dashed var(--accent);color:var(--accent);padding:0 6px;text-align:center}
+.blank.ok{border-bottom-style:solid;color:var(--good)}
+.task{font-weight:800;text-align:center;font-size:15px}
+.task .t{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:17px;cursor:pointer;box-shadow:var(--shadow)}
+.tile:hover:not(:disabled){border-color:var(--accent)}
+.tile:disabled{opacity:.6;cursor:default}
+.tile.ok{border-color:var(--good);background:var(--good-soft)}
+.tile.no{border-color:var(--bad);background:var(--bad-soft)}
+.step{font-size:12px;font-weight:800;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.06em}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:520px){.machine{grid-template-columns:1fr;justify-items:center}.sent{font-size:18px}}
+
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
+html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Tense Machine</span><h1 id="h1">Send the verb through time</h1>
+<p class="sub" id="sub">Set the dial, then pick the verb that fits.</p></div><div class="hud" id="hud"></div></div>
+<div class="tabs" role="tablist" aria-label="Game">
+ <button role="tab" id="t-a" aria-controls="p-a">Time machine</button>
+ <button role="tab" id="t-b" aria-controls="p-b">Match the verb</button>
+</div>
+<div class="stage">
+ <section class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+  <p class="task" id="taskA"></p>
+  <div class="card machine">
+   <div class="dial" aria-hidden="true"><svg viewBox="0 0 150 96"><path d="M12 80 A63 63 0 0 1 138 80" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M12 80 A63 63 0 0 1 52 22" fill="none" stroke="var(--verb)" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+    <path d="M62 18 A63 63 0 0 1 88 18" fill="none" stroke="var(--adj)" stroke-width="16" opacity=".85"/>
+    <path d="M98 22 A63 63 0 0 1 138 80" fill="none" stroke="var(--adv)" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+    <text x="6" y="94" class="zone" fill="var(--verb)">PAST</text><text x="60" y="66" class="zone" fill="var(--adj)">NOW</text><text x="144" y="94" text-anchor="end" class="zone" fill="var(--adv)">FUTURE</text>
+    <g class="needle" id="needle"><line x1="75" y1="80" x2="75" y2="26" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g><circle cx="75" cy="80" r="8" fill="var(--ink)"/></svg></div>
+   <div class="sent" id="sentA"></div>
+  </div>
+  <div class="tiles" id="tilesA"></div>
+  <div class="fb" id="fbA"></div>
+  <div class="row"><button class="btn" data-hear>🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextA" disabled>Next trip</button></div>
+ </section>
+ <section class="panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+  <div class="step" id="stepB"></div>
+  <div class="card sent" id="sentB" style="padding:18px 12px"></div>
+  <div class="tiles" id="tilesB"></div>
+  <div class="fb" id="fbB"></div>
+  <div class="row"><button class="btn" data-hear>🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="nextB" disabled>Next</button></div>
+ </section>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+const sc=Score($('#hud'));
+const HEAD={a:['Send the verb through time','Set the dial, then pick the verb that fits.'],b:['Make the verb agree','First count the doers. Then match the verb.']};
+let lastSay='';$$('[data-hear]').forEach(b=>b.addEventListener('click',()=>say(lastSay)));
+/* A: time machine. f = [past,present,future]; bad = wrong forms with a note */
+const V=[
+ {s:'Mia',r:'across the frozen lake.',f:['skated','skates','will skate'],bad:[['skateed','To add -ed to a word ending in e, just add the d: skate + d = skated.']]},
+ {s:'The twins',r:'to school every day.',f:['went','go','will go'],bad:[['goed','Go is an irregular verb. It does not take -ed. Its past tense is went.']]},
+ {s:'Grandpa',r:'a huge pot of soup.',f:['made','makes','will make'],bad:[['maked','Make is irregular. Its past tense is made.']]},
+ {s:'The goalie',r:'the puck with her glove.',f:['caught','catches','will catch'],bad:[['catched','Catch is irregular. Its past tense is caught.']]},
+ {s:'My dog',r:'in the lake.',f:['swam','swims','will swim'],bad:[['swimmed','Swim is irregular. Its past tense is swam.']]},
+ {s:'Dad',r:'the canoe to the dock.',f:['carried','carries','will carry'],bad:[['carryed','When a verb ends in a consonant + y, change y to i, then add -ed: carried.']]},
+ {s:'Leo',r:'a rabbit near the cabin.',f:['saw','sees','will see'],bad:[['seed','See is irregular. Its past tense is saw.']]},
+ {s:'The rabbit',r:'over the log.',f:['hopped','hops','will hop'],bad:[['hoped','Hoped is a different word (from hope). Hop is short, with one vowel before one consonant, so double the p: hopped.']]},
+ {s:'The class',r:'a long story together.',f:['wrote','writes','will write'],bad:[['writed','Write is irregular. Its past tense is wrote.']]},
+ {s:'Mom',r:'us to the arena.',f:['drove','drives','will drive'],bad:[['drived','Drive is irregular. Its past tense is drove.']]},
+ {s:'The birds',r:'south in the fall.',f:['flew','fly','will fly'],bad:[['flyed','Fly is irregular. Its past tense is flew.']]},
+ {s:'Zoe',r:'her best friend a letter.',f:['sent','sends','will send'],bad:[['sended','Send is irregular. Its past tense is sent.']]}];
+const TIME=['past','present','future'],ANG=[-62,0,62],TNAME=['the PAST (it already happened)','NOW (it happens now or all the time)','the FUTURE (it has not happened yet)'];
+let va=shuffle(V),ai=0,at=0,adone=false,atried=false;
+function showA(){adone=false;atried=false;const it=va[ai%va.length];at=[0,2,1,0,2,0,1,2][ai%8];if(ai%3===2)at=1;
+ $('#taskA').innerHTML=`Send this sentence to <span class="t">${['PAST','NOW','FUTURE'][at]}</span>`;
+ $('#needle').style.transform=`rotate(${ANG[1]}deg)`;setTimeout(()=>{$('#needle').style.transform=`rotate(${ANG[at]}deg)`},60);
+ $('#sentA').innerHTML=`${esc(it.s)} <span class="blank" id="blA">?</span> ${esc(it.r)}`;
+ const tiles=[...it.f.map((w,k)=>({w,t:k})),...it.bad.map(b=>({w:b[0],t:-1,n:b[1]}))];
+ $('#tilesA').innerHTML=shuffle(tiles).map(x=>`<button class="tile" data-w="${esc(x.w)}">${esc(x.w)}</button>`).join('');
+ $$('#tilesA .tile').forEach(b=>b.addEventListener('click',()=>pickA(b,it,tiles.find(x=>x.w===b.dataset.w))));
+ $('#nextA').disabled=true;lastSay=`${it.s} ${it.f[at]} ${it.r}`;
+ fb($('#fbA'),'',`Which verb puts the sentence in ${TNAME[at]}?`)}
+function pickA(b,it,x){if(adone)return;
+ if(x.t===at){adone=true;sc.right(atried?3:10);b.classList.add('ok');$$('#tilesA .tile').forEach(t=>t.disabled=true);$('#blA').textContent=x.w;$('#blA').classList.add('ok');
+  const tip=at===0&&it.bad[0]?` Watch out: ${it.bad[0][1]}`:at===2?' The future uses the helper word “will” plus the plain verb.':'';
+  fb($('#fbA'),'good',`<b>${esc(x.w)}</b> shows ${TNAME[at]}.${esc(tip)}`);say(lastSay);$('#nextA').disabled=false;$('#nextA').focus()}
+ else{atried=true;sc.wrong();b.classList.add('no');anim(b,'shake');
+  const m=x.t===-1?`“${esc(x.w)}” is not a real verb form. ${esc(x.n)}`:`“${esc(x.w)}” is for ${TNAME[x.t]}. We need ${TNAME[at]}.`;fb($('#fbA'),'bad',m)}}
+$('#nextA').addEventListener('click',()=>{ai++;showA()});
+/* B: agreement. n=1 singular, 2 plural. v=[singular verb, plural verb] */
+const AG=[
+ {s:'The goalie',n:1,r:'every shot.',v:['saves','save'],w:'“Goalie” is one person.'},
+ {s:'The goalies',n:2,r:'every shot.',v:['saves','save'],w:'“Goalies” is more than one.'},
+ {s:'Mom and Dad',n:2,r:'to the game.',v:['goes','go'],w:'Two people joined by “and” make a plural subject.'},
+ {s:'My dog',n:1,r:'loudly at the mail carrier.',v:['barks','bark'],w:'One dog, so the verb gets an -s.'},
+ {s:'The box of crayons',n:1,r:'on the desk.',v:['is','are'],w:'The box is the subject. “Of crayons” is a describing phrase and is skipped when you count.'},
+ {s:'The students in my class',n:2,r:'always helpful.',v:['is','are'],w:'The students are the subject. “In my class” just describes them.'},
+ {s:'Everyone',n:1,r:'ready for the trip.',v:['is','are'],w:'“Everyone” sounds like many, but it is singular. Everyone is …'},
+ {s:'Each of the skaters',n:1,r:'a helmet.',v:['has','have'],w:'“Each” means one at a time, so it is singular.'},
+ {s:'A pack of wolves',n:1,r:'at the moon.',v:['howls','howl'],w:'One pack, so the verb is singular. “Of wolves” describes the pack.'},
+ {s:'My brother and I',n:2,r:'building a snow fort.',v:['am','are'],w:'Two people (my brother and I) makes the subject plural, so we use are.',vv:['was','were'],alt:[]},
+ {s:'The children',n:2,r:'in the snow.',v:['plays','play'],w:'“Children” is a plural, even though it does not end in -s.'},
+ {s:'The kitten',n:1,r:'by the window every morning.',v:['purrs','purr'],w:'One kitten, so the verb gets an -s.'}];
+AG[9].v=['was','were'];AG[9].r='building a snow fort.';AG[9].w='“My brother and I” is more than one person, so we use were.';
+let ab=shuffle(AG),bi=0,bstep=1,bdone=false,btried=false;
+function showB(){const it=ab[bi%ab.length];bstep=1;bdone=false;btried=false;
+ $('#sentB').innerHTML=`<span style="border-bottom:4px solid var(--noun);color:var(--noun)">${esc(it.s)}</span> <span class="blank" id="blB">?</span> ${esc(it.r)}`;
+ $('#stepB').textContent='Step 1: how many are doing it?';
+ $('#tilesB').innerHTML=`<button class="tile" data-n="1">Just one</button><button class="tile" data-n="2">More than one</button>`;
+ $$('#tilesB .tile').forEach(b=>b.addEventListener('click',()=>stepB(b,it)));
+ $('#nextB').disabled=true;lastSay=`${it.s} ${it.v[it.n-1]} ${it.r}`;fb($('#fbB'),'','Find the subject (underlined). Count the doers.')}
+function stepB(b,it){if(bdone)return;
+ if(bstep===1){if(+b.dataset.n===it.n){sc.right(5);bstep=2;$('#stepB').textContent='Step 2: pick the matching verb';$('#tilesB').innerHTML=shuffle(it.v).map(v=>`<button class="tile" data-v="${v}">${v}</button>`).join('');
+   $$('#tilesB .tile').forEach(x=>x.addEventListener('click',()=>stepB(x,it)));fb($('#fbB'),'good',`${it.n===1?'One':'More than one'}. ${esc(it.w)} Now pick the verb.`)}
+  else{btried=true;sc.wrong();anim(b,'shake');fb($('#fbB'),'bad',`Count again. ${esc(it.w)}`)}return}
+ const v=b.dataset.v,right=it.v[it.n-1];
+ if(v===right){bdone=true;sc.right(btried?3:10);b.classList.add('ok');$$('#tilesB .tile').forEach(t=>t.disabled=true);$('#blB').textContent=v;$('#blB').classList.add('ok');
+  fb($('#fbB'),'good',`${esc(it.s)} <b>${v}</b> ${esc(it.r)} The verb matches the subject.`);say(lastSay);$('#nextB').disabled=false;$('#nextB').focus()}
+ else{btried=true;sc.wrong();b.classList.add('no');anim(b,'shake');fb($('#fbB'),'bad',`“${v}” goes with ${it.n===1?'more than one':'just one'}. Here the subject is ${it.n===1?'just one':'more than one'}.`)}}
+$('#nextB').addEventListener('click',()=>{bi++;showB()});
+showA();showB();setupTabs();
+function sh(k){$('#h1').textContent=HEAD[k][0];$('#sub').textContent=HEAD[k][1]}
+$$('.tabs [role=tab]').forEach((t,k)=>t.addEventListener('click',()=>sh('ab'[k])));sh('ab'[Math.min(1,+(new URLSearchParams(location.search).get('tab')||0))]);
+
+</script>
+</body>
+</html>

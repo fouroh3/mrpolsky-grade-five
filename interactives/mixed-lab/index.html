@@ -1,0 +1,76 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mixed Numbers Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>:root{--ink:#102345;--muted:#536481;--blue:#1464ed;--line:#e3eaf4;--paper:#fff;--bg:#f4f7fc;--soft:#edf4ff;--gold:#b45309;--teal:#0f766e;--red:#be123c;
+--sea:#cfe2ec;--land:#f1e4c6;--edge:#a3865a;--off:#dfe6ef;--out:#eef2f8;--lake:#a9cfe6;color-scheme:light}
+html.dark{--ink:#edf4ff;--muted:#b3c0d4;--line:#30415e;--paper:#13243e;--bg:#0d192b;--soft:#223957;--blue:#7fb0ff;--gold:#fbbf24;--teal:#5eead4;--red:#fb7185;
+--sea:#0f2a44;--land:#4a4230;--edge:#8d7550;--off:#1d2d45;--out:#0c1626;--lake:#1c4568;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(110px,1fr) minmax(0,max-content);gap:8px;padding:8px}
+h1{font:800 clamp(17px,2.6vw,22px)/1.1 Manrope,"DM Sans",system-ui,sans-serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.mapwrap{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:var(--out)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prov{fill:var(--land);stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round;transition:fill .5s,opacity .5s}
+.prov.off{fill:var(--off);stroke-dasharray:4 3}
+.lake{fill:var(--lake);stroke:var(--edge);stroke-width:.8}
+.panel{overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:0}
+.panel h2{font:800 17px/1.2 Manrope,"DM Sans",sans-serif;margin:0 0 3px}
+.panel p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}html.dark .btn.pri{color:#0d192b}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.note{font-size:12.5px;color:var(--muted)}
+.city text{font:700 15px "DM Sans",sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:3px;fill:var(--ink)}
+@media(max-width:430px){.hint{display:none}.panel{padding:8px 10px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+
+.app{grid-template-rows:auto minmax(0,1fr)}.pane{overflow-y:auto}
+.fb{display:flex;height:34px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0;background:var(--paper)}.fb i{flex:1;border-right:1.5px solid var(--ink);cursor:pointer}.fb i:last-child{border-right:0}.fb i.on{background:var(--c,#1464ed)}
+.fr{display:inline-grid;text-align:center;font:800 22px/1.05 Manrope,sans-serif;vertical-align:middle}.fr b{border-bottom:3px solid currentColor;padding:0 4px}.fr span{padding:0 4px}
+.q{font:700 17px/1.35 Manrope,sans-serif;margin:6px 0}.nl{position:relative;height:36px;margin:12px 8px 20px}.nl:before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;background:var(--ink);border-radius:2px}.nl u{position:absolute;top:8px;width:2px;height:20px;background:var(--ink);text-decoration:none}.nl em{position:absolute;top:26px;font:700 11px "DM Sans";transform:translateX(-50%);font-style:normal}.nl s{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--c,#dc2626);transform:translateX(-8px);text-decoration:none;border:2px solid #fff}
+.sel{font:inherit;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:4px}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:800 18px "DM Sans"}.ch button.good{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper))}.ch button.bad{border-color:var(--red)}
+.in{width:64px;min-height:44px;font:800 20px "DM Sans";text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+
+.wh{display:flex;gap:6px;flex-wrap:wrap}.wh .fb{width:calc(33% - 6px);min-width:90px;margin:2px 0}
+</style><link rel="stylesheet" href="../../assets/math-lab-skin.css"><script src="../../assets/math-lab-skin.js"></script></head><body><div class="app">
+<div class="top"><h1>Mixed and improper</h1><div class="row"><button class="btn" id="m1" aria-pressed="true">Explore</button><button class="btn" id="m2" aria-pressed="false">Convert</button></div></div>
+<div class="pane panel" id="pane"></div></div>
+<script>(function(){
+function syncTheme(){if(/[?&]dark=1/.test(location.search)){document.documentElement.classList.add('dark');return}var d=false;try{d=parent!==window?parent.document.documentElement.classList.contains('dark'):(localStorage.getItem('polsky-theme')==='dark'||(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}document.documentElement.classList.toggle('dark',d)}
+syncTheme();try{if(parent!==window)new MutationObserver(syncTheme).observe(parent.document.documentElement,{attributes:true})}catch(e){}
+var R=Math.PI/180,p1=49,p2=77,n=Math.log(Math.cos(p1*R)/Math.cos(p2*R))/Math.log(Math.tan(Math.PI/4+p2*R/2)/Math.tan(Math.PI/4+p1*R/2));
+var F=Math.cos(p1*R)*Math.pow(Math.tan(Math.PI/4+p1*R/2),n)/n;
+function rho(lat){return F/Math.pow(Math.tan(Math.PI/4+lat*R/2),n)}
+window.G5={
+ px:function(lon,lat){var r=rho(lat),r0=rho(62),X=r*Math.sin(n*R*(lon+96)),Y=r0-r*Math.cos(n*R*(lon+96));return [1194.5*X+426.35,451.38-1194.5*Y]},
+ $:function(i){return document.getElementById(i)},
+ NS:'http://www.w3.org/2000/svg',
+ drawMap:function(svg,only){var g=document.createElementNS(G5.NS,'g');g.id='land';var h='';
+  for(var k in MAP.provinces){if(only&&only.indexOf(k)<0)continue;h+='<path class="prov" id="p-'+k+'" d="'+MAP.provinces[k]+'" fill-rule="evenodd"/>'}
+  h+='<path class="lake" d="'+MAP.lakes+'" fill-rule="evenodd"/>';g.innerHTML=h;svg.appendChild(g);return g},
+ el:function(tag,attrs,parent){var e=document.createElementNS(G5.NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(parent)parent.appendChild(e);return e}
+};
+})();
+</script>
+<script>
+(function(){var $=G5.$;function fr(n,d){return "<span class=\"fr\"><b>"+n+"</b><span>"+d+"</span></span>"}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bar(n,d,c,click){var h="<div class=\"fb\" style=\"--c:"+c+"\">";for(var i=0;i<d;i++)h+="<i data-i=\""+i+"\" class=\""+(i<n?"on":"")+"\"></i>";return h+"</div>"}
+var d=4,w=2,r=3,Q;
+function bars(w,r,d){var h='<div class="wh">';for(var i=0;i<w;i++)h+=bar(d,d,'#1464ed');if(r)h+=bar(r,d,'#0f766e');return h+'</div>'}
+function explore(){$('pane').innerHTML='<p style="margin:0">A mixed number has whole ones plus a fraction. An improper fraction has a top number as big as or bigger than the bottom.</p><div class="row"><label>Parts in 1 whole <select class="sel" id="sd">'+[2,3,4,5,6,8].map(function(x){return '<option'+(x===d?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Wholes <select class="sel" id="sw">'+[1,2,3,4].map(function(x){return '<option'+(x===w?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Extra parts <select class="sel" id="sr">'+Array.apply(null,Array(d)).map(function(_,i){return '<option'+(i===r?' selected':'')+'>'+i+'</option>'}).join('')+'</select></label></div>'+bars(w,r,d)+'<div style="margin:8px 0;line-height:2">'+w+(r?' '+fr(r,d):'')+' = '+fr(w*d+r,d)+'</div><p class="note">'+w+' wholes is '+w+' × '+d+' = '+w*d+' parts of size 1/'+d+'. Add the '+r+' extra: '+(w*d+r)+' parts in all.</p>';
+ $('sd').onchange=function(){d=+$('sd').value;if(r>=d)r=d-1;explore()};$('sw').onchange=function(){w=+$('sw').value;explore()};$('sr').onchange=function(){r=+$('sr').value;explore()}}
+function conv(){var dd=rnd(2,8),ww=rnd(1,4),rr=rnd(1,dd-1),up=Math.random()<.5;Q={d:dd,w:ww,r:rr,up:up};
+ $('pane').innerHTML='<div class="q">'+(up?'Write '+ww+' '+fr(rr,dd)+' as an improper fraction.':'Write '+fr(ww*dd+rr,dd)+' as a mixed number.')+'</div>'+bars(ww,rr,dd)+'<div class="row" style="margin-top:8px">'+(up?fr('<input class="in" id="a" inputmode="numeric">',dd):'<input class="in" id="a" inputmode="numeric" aria-label="whole"> '+fr('<input class="in" id="b" inputmode="numeric">',dd))+'</div><div class="row"><button class="btn pri" id="ck">Check</button><button class="btn" id="nx">Next</button></div><p id="f" role="status"></p>';
+ $('ck').onclick=function(){var ok=up?+$('a').value===ww*dd+rr:(+$('a').value===ww&&+$('b').value===rr);$('f').innerHTML=ok?'<b>Yes!</b> '+(up?ww+' × '+dd+' = '+ww*dd+', plus '+rr+' = '+(ww*dd+rr)+'.':(ww*dd+rr)+' ÷ '+dd+' = '+ww+' with '+rr+' left over.'):(up?'Multiply the whole number by the bottom number ('+dd+'), then add the top number ('+rr+').':'Divide '+(ww*dd+rr)+' by '+dd+'. The answer is the whole number and the remainder is the new top number.')};$('nx').onclick=conv}
+function go(m){$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);m===1?explore():conv()}
+$('m1').onclick=function(){go(1)};$('m2').onclick=function(){go(2)};explore();
+})();
+</script></body></html>

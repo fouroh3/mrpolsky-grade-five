@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sentence Workshop: build and label sentences by part of speech</title>
+<style>
+:root{
+  --ink:#102640;--muted:#5b6b80;--line:#dbe4f0;--soft:#f2f6fb;--card:#fff;--page:#f7f9fc;
+  --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;
+  --good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+  --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+  --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);
+  color-scheme:light;
+}
+html.dark{
+  --ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+  --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;
+  --good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+  --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:12px 16px;gap:10px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:3px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{min-height:36px;padding:5px 11px;font-size:13px;border-radius:10px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 11px;min-height:34px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fb{min-height:44px;padding:9px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}
+.fb.good b.mk{color:var(--good)}
+.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}
+.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important}}
+@media (max-width:420px){.app{padding:10px 10px;gap:8px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}}
+
+.frame{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-end;padding:12px;min-height:96px}
+.fixed{font-weight:800;font-size:17px;padding:0 2px 10px;color:var(--muted)}
+.slot{min-width:78px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border:2px dashed color-mix(in srgb,var(--c,var(--muted)) 70%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c,var(--muted)) 8%,var(--card));padding:4px 8px;cursor:pointer;font-weight:800}
+.slot .lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--muted))}
+.slot .w{font-size:17px;min-height:22px}
+.slot.filled{border-style:solid;background:color-mix(in srgb,var(--c,var(--muted)) 16%,var(--card))}
+.slot.over,.slot.want{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--muted)) 45%,transparent)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;flex:1;min-height:0;padding:4px 0}
+.tile{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-weight:800;font-size:16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+.tile.lifted{opacity:.35}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+.result{font-size:19px;font-weight:800;line-height:1.35;text-align:center;padding:10px 12px}
+.result span{color:var(--c,var(--muted));border-bottom:3px solid var(--c,var(--muted))}
+.result[hidden]{display:none}
+.sentence{display:flex;flex-wrap:wrap;gap:6px 4px;padding:12px;justify-content:center}
+.word{min-height:48px;padding:4px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:17px;cursor:pointer}
+.word small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--c,var(--muted));min-height:12px}
+.word.done{border-color:var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 14%,var(--card));cursor:default}
+.word.done .t{color:var(--ink);border-bottom:3px solid var(--c,var(--muted))}
+.word.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.palette button{min-height:44px;border-radius:10px;border:2px solid color-mix(in srgb,var(--c,var(--muted)) 60%,transparent);background:color-mix(in srgb,var(--c,var(--muted)) 10%,var(--card));font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);padding:4px}
+.palette button:disabled{opacity:.4;cursor:default}
+.legend{font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+@media (max-width:420px){.slot{min-width:64px;min-height:48px;padding:3px 6px}.slot .w{font-size:15px}.tile{font-size:14px;padding:6px 10px;min-height:40px}.tray{gap:6px}.top .sub{display:none}.palette{grid-template-columns:repeat(3,minmax(0,1fr))}.palette button{font-size:12px}.palette button{min-height:40px}.word{font-size:15px;min-height:40px;padding:2px 7px}.sentence{padding:8px;gap:5px 4px}.result{font-size:16px}.frame{padding:8px;gap:6px 4px}.fixed{font-size:15px}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%}}
+
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
+html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Sentence Workshop</span><h1>Every word has a job</h1>
+<p class="sub">Build a sentence from word tiles, or label each word’s part of speech.</p></div></div>
+<div class="tabs" role="tablist" aria-label="Workshop mode">
+ <button role="tab" id="t-build" aria-controls="p-build">Build it</button>
+ <button role="tab" id="t-label" aria-controls="p-label">Label it</button>
+</div>
+<div class="stage">
+ <section class="panel" id="p-build" role="tabpanel" aria-labelledby="t-build">
+  <div class="card frame" id="frame" aria-label="Sentence frame"></div>
+  <p class="result card" id="result" hidden></p>
+  <div class="tray" id="tray" aria-label="Word tiles"></div>
+  <div class="fb" id="fbB">Drag a word tile into a box that needs that kind of word, or tap a tile and then tap a box.</div>
+  <div class="row"><button class="btn" id="read" disabled>🔊 Read it</button><span class="spacer"></span><button class="btn primary" id="newB">New words</button></div>
+ </section>
+ <section class="panel" id="p-label" role="tabpanel" aria-labelledby="t-label">
+  <div class="row"><span class="count" id="cntL"></span><span class="spacer"></span><button class="ghost" id="hearL">🔊 Hear it</button></div>
+  <div class="card sentence" id="sent" aria-label="Sentence to label"></div>
+  <div class="palette" id="pal" aria-label="Parts of speech"></div>
+  <div class="fb" id="fbL">Tap a word, then tap its part of speech.</div>
+  <div class="row"><span class="legend" id="legL"></span><span class="spacer"></span><button class="btn primary" id="nextL">Next sentence</button></div>
+ </section>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;applyDark(pd.classList.contains('dark'));
+  new MutationObserver(()=>applyDark(pd.classList.contains('dark'))).observe(pd,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;u.pitch=o.pitch||1;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* Drag helper: pointer drag with a floating ghost. A tap (no movement) calls onTap instead. */
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){const els=document.elementsFromPoint(e.clientX,e.clientY);for(const x of els){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+
+const POS={
+ noun:{n:'noun',what:'a person, place, thing or idea'},
+ verb:{n:'verb',what:'an action word: what someone or something does'},
+ adj:{n:'adjective',what:'a word that describes a noun: what kind, how many or which one'},
+ adv:{n:'adverb',what:'a word that tells how, when or where something happens (many end in -ly)'},
+ pron:{n:'pronoun',what:'a word that takes the place of a noun, like she, they or it'},
+ prep:{n:'preposition',what:'a word that shows where or when, like under, across or after'},
+ conj:{n:'conjunction',what:'a joining word, like and, but, or, so'},
+ art:{n:'article',what:'a, an or the: a little word that points to a noun'}
+};
+const BANK={
+ adj:['sleepy','gigantic','frozen','curious','fuzzy','noisy','tiny','brave','shiny','grumpy','sneaky','muddy'],
+ noun:['moose','hockey player','beaver','canoe','snowplow','grandma','robot','puppy','toaster','goalie','dragon','pancake'],
+ verb:['skated','zoomed','tiptoed','danced','tumbled','wandered','swam','slid','bounced','marched'],
+ vt:['chased','carried','painted','tickled','found','pushed','hugged','juggled'],
+ adv:['slowly','quickly','loudly','quietly','happily','bravely','sadly','carefully','proudly','wildly'],
+ prep:['under','across','beside','over','behind','through','around','into','past','near'],
+ place:['lake','bridge','rink','tent','school','river','mountain','fridge','fence','library'],
+ pron:['She','He','They','We']
+};
+const PATTERNS=[
+ ['The',{p:'adj'},{p:'noun'},{p:'verb'},{p:'adv'},{p:'prep'},'the',{p:'noun',b:'place'},'.'],
+ [{p:'pron'},{p:'verb',b:'vt'},'the',{p:'adj'},{p:'noun'},{p:'prep'},'the',{p:'noun',b:'place'},'.'],
+ ['A',{p:'adj'},{p:'noun'},{p:'adv'},{p:'verb'},{p:'prep'},'the',{p:'adj'},{p:'noun',b:'place'},'.']
+];
+let pat=0,slots=[],tiles=[],selTile=null;
+const frame=$('#frame'),tray=$('#tray'),fbB=$('#fbB'),result=$('#result');
+function pickFrom(list,used){const l=shuffle(list.filter(w=>!used.has(w)));const w=l[0];used.add(w);return w}
+function newBuild(){
+ pat=(pat+1)%PATTERNS.length;const P=PATTERNS[pat];const used=new Set();slots=[];tiles=[];selTile=null;
+ frame.innerHTML='';
+ P.forEach(part=>{ if(typeof part==='string'){ if(part==='.')return; const s=document.createElement('span');s.className='fixed';s.textContent=part;frame.appendChild(s);return }
+  const i=slots.length;const b=document.createElement('button');b.className='slot pos-'+part.p;b.innerHTML=`<span class="w"></span><span class="lab">${POS[part.p].n}</span>`;
+  b.setAttribute('aria-label',`Empty box: needs a ${POS[part.p].n}`);b.addEventListener('click',()=>slotClick(i));frame.appendChild(b);
+  slots.push({p:part.p,b:part.b||part.p,el:b,tile:null});
+  tiles.push({w:pickFrom(BANK[part.b||part.p],used),p:part.p});});
+ // distractors: two more words of kinds already in the frame, plus one other kind
+ const kinds=[...new Set(slots.map(s=>s.b))];
+ for(let k=0;k<3;k++){const b=kinds[Math.floor(Math.random()*kinds.length)];const p=b==='vt'?'verb':b==='place'?'noun':b;tiles.push({w:pickFrom(BANK[b],used),p})}
+ tiles=shuffle(tiles);tray.innerHTML='';
+ tiles.forEach((t,i)=>{const el=document.createElement('button');el.className='tile';el.textContent=t.w;el.dataset.i=i;t.el=el;t.slot=null;
+  draggable(el,{targets:'.slot',onDrop:s=>{place(t,slots.find(x=>x.el===s))},onTap:()=>selectTile(t)});tray.appendChild(el)});
+ result.hidden=true;$('#read').disabled=true;fb(fbB,'','Drag a word tile into a box that needs that kind of word, or tap a tile and then tap a box.');
+}
+function selectTile(t){if(t.slot){return}selTile=selTile===t?null:t;tiles.forEach(x=>x.el.classList.toggle('sel',x===selTile));
+ slots.forEach(s=>s.el.classList.remove('want'));if(selTile){fb(fbB,'',`You picked <b>${esc(t.w)}</b>. Now tap the box where it fits.`)}}
+function slotClick(i){const s=slots[i];if(selTile){place(selTile,s);return}
+ if(s.tile){const t=s.tile;s.tile=null;t.slot=null;t.el.hidden=false;s.el.classList.remove('filled');s.el.querySelector('.w').textContent='';s.el.setAttribute('aria-label',`Empty box: needs a ${POS[s.p].n}`);result.hidden=true;$('#read').disabled=true;fb(fbB,'',`<b>${esc(t.w)}</b> went back to the tiles.`);t.el.focus()}
+ else fb(fbB,'',`This box needs a <b>${POS[s.p].n}</b>: ${POS[s.p].what}. Pick a tile first.`)}
+function place(t,s){if(!s||t.slot)return;selTile=null;tiles.forEach(x=>x.el.classList.remove('sel'));
+ if(s.tile){fb(fbB,'bad',`That box is full. Tap it to send its word back first.`);anim(s.el,'shake');return}
+ if(t.p!==s.p){fb(fbB,'bad',`<b>${esc(t.w)}</b> is ${aOrAn(POS[t.p].n)} <b>${POS[t.p].n}</b>: ${POS[t.p].what}. This box needs ${aOrAn(POS[s.p].n)} <b>${POS[s.p].n}</b>: ${POS[s.p].what}.`);anim(s.el,'shake');anim(t.el,'shake');return}
+ s.tile=t;t.slot=s;t.el.hidden=true;s.el.classList.add('filled');s.el.querySelector('.w').textContent=t.w;s.el.setAttribute('aria-label',`${t.w}, ${POS[s.p].n}. Tap to take it out.`);anim(s.el,'pop');
+ const left=slots.filter(x=>!x.tile).length;
+ if(left){fb(fbB,'good',`<b>${esc(t.w)}</b> is ${aOrAn(POS[t.p].n)} ${POS[t.p].n}. ${left} box${left>1?'es':''} to go.`)}else finish()}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+function sentenceParts(){const P=PATTERNS[pat];let i=0;return P.map(part=>{if(typeof part==='string')return {t:part};const s=slots[i++];return {t:s.tile.w,p:s.p}})}
+function finish(){const parts=sentenceParts();let html='',first=true;
+ parts.forEach((x,k)=>{let t=x.t;if(first){t=t[0].toUpperCase()+t.slice(1);first=false}
+  if(t==='.'){html+='.';return}html+=(k?' ':'')+(x.p?`<span class="pos-${x.p}">${esc(t)}</span>`:esc(t))});
+ result.innerHTML=html;result.hidden=false;$('#read').disabled=false;
+ fb(fbB,'good','Your sentence is complete: a capital letter at the start, a period at the end, and every word doing its job. Read it out loud. Is it silly or serious?');}
+$('#read').addEventListener('click',()=>say(result.textContent));
+$('#newB').addEventListener('click',newBuild);
+
+// ---------- Label mode ----------
+const SENTS=[
+ [['The','art'],['hungry','adj'],['bear','noun'],['quickly','adv'],['climbed','verb'],['up','prep'],['the','art'],['tall','adj'],['tree','noun']],
+ [['She','pron'],['skated','verb'],['across','prep'],['the','art'],['frozen','adj'],['lake','noun'],['and','conj'],['waved','verb'],['happily','adv']],
+ [['A','art'],['curious','adj'],['moose','noun'],['wandered','verb'],['slowly','adv'],['through','prep'],['the','art'],['quiet','adj'],['town','noun']],
+ [['Leah','noun'],['and','conj'],['I','pron'],['built','verb'],['a','art'],['giant','adj'],['fort','noun'],['beside','prep'],['the','art'],['river','noun']],
+ [['We','pron'],['packed','verb'],['warm','adj'],['mittens','noun'],['but','conj'],['the','art'],['wind','noun'],['howled','verb'],['loudly','adv']],
+ [['They','pron'],['cheered','verb'],['proudly','adv'],['after','prep'],['the','art'],['exciting','adj'],['game','noun']]
+];
+const HINT={
+ noun:'Ask: is it a person, place, thing or idea? Could you put “the” or “a” in front of it?',
+ verb:'Ask: is this the action? What does someone or something do?',
+ adj:'Ask: does this word describe a noun? Does it tell what kind?',
+ adv:'Ask: does this word tell how, when or where something was done? Many of these end in -ly.',
+ pron:'Ask: does this word stand in for a person’s name?',
+ prep:'Ask: does this word show where something is or where it went?',
+ conj:'Ask: does this word join two words or two ideas together?',
+ art:'Ask: is it one of the three little words a, an or the?'
+};
+let si=-1,words=[],selW=null;
+const sent=$('#sent'),pal=$('#pal'),fbL=$('#fbL');
+Object.keys(POS).forEach(k=>{const b=document.createElement('button');b.className='pos-'+k;b.textContent=POS[k].n;b.addEventListener('click',()=>label(k));pal.appendChild(b)});
+function newLabel(){si=(si+1)%SENTS.length;selW=null;sent.innerHTML='';
+ words=SENTS[si].map(([t,p],i)=>{const b=document.createElement('button');b.className='word';const shown=(i===SENTS[si].length-1)?t+'.':t;
+  b.innerHTML=`<span class="t">${esc(shown)}</span><small></small>`;b.setAttribute('aria-label',`${shown}: not labelled yet`);
+  const w={t,p,el:b,done:false,tries:0};b.addEventListener('click',()=>selectWord(w));sent.appendChild(b);return w});
+ count();fb(fbL,'','Tap a word, then tap its part of speech.');$('#legL').textContent='';}
+function selectWord(w){if(w.done)return;selW=w;words.forEach(x=>x.el.classList.toggle('sel',x===w));fb(fbL,'',`What job does <b>${esc(w.t)}</b> do in this sentence?`)}
+function label(k){if(!selW){fb(fbL,'','Tap a word in the sentence first.');return}const w=selW;
+ if(k===w.p){w.done=true;w.el.classList.remove('sel');w.el.classList.add('done','pos-'+k);w.el.querySelector('small').textContent=POS[k].n;w.el.setAttribute('aria-label',`${w.t}: ${POS[k].n}`);anim(w.el,'pop');selW=null;
+  const next=words.find(x=>!x.done);count();
+  if(next){selW=next;words.forEach(x=>x.el.classList.toggle('sel',x===next));fb(fbL,'good',`<b>${esc(w.t)}</b> is ${aOrAn(POS[k].n)} ${POS[k].n}. Next word: <b>${esc(next.t)}</b>.`)}
+  else fb(fbL,'good','Every word is labelled. Notice the pattern: articles and adjectives come before nouns, and adverbs hang around verbs.')}
+ else{w.tries++;anim(w.el,'shake');fb(fbL,'bad',`<b>${esc(w.t)}</b> is not ${aOrAn(POS[k].n)} ${POS[k].n} here. ${HINT[w.p]}`)}}
+function count(){const d=words.filter(w=>w.done).length;$('#cntL').textContent=`Sentence ${si+1} of ${SENTS.length} · ${d}/${words.length} done`}
+$('#nextL').addEventListener('click',newLabel);
+$('#hearL').addEventListener('click',()=>say(SENTS[si].map(x=>x[0]).join(' ')+'.'));
+setupTabs();pat=-1;newBuild();newLabel();
+</script>
+</body>
+</html>

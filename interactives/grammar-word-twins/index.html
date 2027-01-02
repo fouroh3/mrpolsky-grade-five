@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Word Twins: homophones and commonly confused words</title>
+<style>
+:root{--ink:#102640;--muted:#566579;--line:#d6e0ee;--soft:#f0f5fb;--card:#fff;--page:#f6f8fc;
+ --accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f6f4;--good:#15803d;--good-soft:#eaf7ef;--bad:#b42318;--bad-soft:#fdecea;
+ --noun:#2563c5;--verb:#c2410c;--adj:#15803d;--adv:#7c3aed;--pron:#0e7490;--prep:#a16207;--conj:#be185d;--art:#64748b;
+ --shadow:0 1px 2px rgba(16,38,64,.06),0 4px 14px rgba(16,38,64,.07);color-scheme:light}
+html.dark{--ink:#e8eef7;--muted:#a9b6c8;--line:#263a55;--soft:#0f2036;--card:#13233a;--page:#0b1a2e;
+ --accent:#5eead4;--accent-ink:#04201c;--accent-soft:#0d2f2c;--good:#4ade80;--good-soft:#11301f;--bad:#fca5a5;--bad-soft:#3a1717;
+ --noun:#7fb0ff;--verb:#fb923c;--adj:#4ade80;--adv:#c4b5fd;--pron:#67e8f9;--prep:#facc15;--conj:#f9a8d4;--art:#a9b6c8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 16px 12px;gap:8px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top .t{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kick{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.panel[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.fb{min-height:48px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.fb.good{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.fb.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.fb b.mk{font-weight:900}.fb.good b.mk{color:var(--good)}.fb.bad b.mk{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pos-noun{--c:var(--noun)}.pos-verb{--c:var(--verb)}.pos-adj{--c:var(--adj)}.pos-adv{--c:var(--adv)}.pos-pron{--c:var(--pron)}.pos-prep{--c:var(--prep)}.pos-conj{--c:var(--conj)}.pos-art{--c:var(--art)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.ghosty{box-shadow:0 12px 30px rgba(0,0,0,.35)!important}
+@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important;animation:none!important}}
+@media (max-width:520px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px 10px 14px}h1{font-size:17px}.sub{font-size:12px}.tabs button{padding:5px 9px;font-size:12px}.btn{font-size:13px;padding:8px 10px}.fb{font-size:13px;padding:8px 10px}.hud{justify-content:flex-start}.top{flex-wrap:wrap}.top .t{flex-basis:100%}}
+
+.pick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800}
+.pick select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:4px 8px;max-width:240px}
+.scene{display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center;padding:14px}
+.emo{font-size:48px;text-align:center;line-height:1}
+.sent{font-size:21px;font-weight:800;line-height:1.5}
+.blank{display:inline-block;min-width:92px;border-bottom:4px dashed var(--accent);text-align:center;color:var(--accent);padding:0 6px}
+.blank.ok{border-bottom-style:solid;color:var(--good)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wc{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+.wc:hover:not(:disabled){border-color:var(--accent)}
+.wc.ok{border-color:var(--good);background:var(--good-soft)}
+.wc.no{border-color:var(--bad);background:var(--bad-soft)}
+.wc:disabled{cursor:default;opacity:.75}
+.twin{font-size:13px;color:var(--muted);line-height:1.5}
+.twin b{color:var(--ink)}
+@media (max-width:520px){.scene{grid-template-columns:1fr;text-align:center}.sent{font-size:18px}.emo{font-size:38px}.wc{font-size:17px}}
+
+
+
+
+
+
+
+/*LA-THEME*/
+:root{--page:#fffef6;--card:#ffffff;--ink:#14233f;--muted:#51607a;--line:#cfd9ee;--soft:#f3f6fc;--accent:#2563eb;--paper:#ffffff;--band:linear-gradient(100deg,#24433a,#2f5d50);--band2:#f5d547;--thfont:"Comic Neue","Trebuchet MS",Manrope,system-ui,sans-serif;--thhead:"Trebuchet MS",Manrope,sans-serif}
+html.dark,.dark{--page:#102019;--card:#173028;--ink:#eef6ee;--muted:#b9cdbf;--line:#2f5a4b;--soft:#12261f;--accent:#fde047;--paper:#173028}
+html{background-color:var(--page)!important;background-attachment:fixed}
+body{background:transparent!important;font-family:var(--thfont)!important}
+h1,h2,h3,.kick{font-family:var(--thhead)}
+.top{background:linear-gradient(#0000,#0000) right 34% center/auto 70% no-repeat,var(--band)!important;color:#fff!important;border-radius:12px;padding:10px 14px!important;border-bottom:4px solid var(--band2)!important;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1,.top .sub,.top .kick,.top span.t,.top .t{color:#fff!important}.top .kick{color:var(--band2)!important;letter-spacing:.1em;text-transform:uppercase}
+.top .ghost,.top .btn:not(.primary){background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.top .pill{background:rgba(255,255,255,.92)!important;color:#1b1b1b!important;border-color:transparent!important}
+.card,.box,.panel,.stage,.paper,.q{border-color:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top h1 span{color:var(--band2)!important}
+.btn.primary,button.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important}
+html{background-image:none!important;background-color:var(--page)!important}.app{position:relative;isolation:isolate;padding:12px 16px 14px 56px!important;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(37,99,235,.13) 27px 28px) var(--page)}.app::before{content:"";position:absolute;z-index:-1;left:40px;top:0;bottom:0;width:2px;background:rgba(220,38,38,.38)}.dark .app{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(253,224,71,.09) 27px 28px) var(--page)}.dark .app::before{background:rgba(248,113,113,.4)}.top{border-radius:10px!important}.card,.box,.panel,.q,.stage{background:var(--card)!important}@media(max-width:560px){.app{padding:10px 10px 12px 40px!important}.app::before{left:28px}}
+/*END-LA-THEME*/
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top"><div class="t"><span class="kick">Word Twins</span><h1>Which twin fits?</h1>
+<p class="sub">These words sound alike but mean different things. Pick the one that fits the scene.</p></div><div class="hud" id="hud"></div></div>
+<div class="row"><label class="pick" for="setSel">Practise: <select id="setSel"></select></label><span class="spacer"></span><span class="count" id="cnt"></span></div>
+<div class="stage">
+ <div class="card scene"><div class="emo" id="emo" aria-hidden="true"></div><div class="sent" id="sent"></div></div>
+ <div class="cards" id="cards" role="group" aria-label="Word choices"></div>
+ <div class="fb" id="fb"></div>
+ <div class="row"><button class="btn" id="hear">🔊 Hear it</button><span class="spacer"></span><button class="btn primary" id="next" disabled>Next</button></div>
+</div>
+
+</div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyDark(d){document.documentElement.classList.toggle('dark',!!d)}
+(function(){const q=new URLSearchParams(location.search);if(q.get('dark')==='1'){applyDark(true);return}
+ try{const pd=parent.document.documentElement;if(pd===document.documentElement)throw 0;
+  const read=()=>pd.classList.contains('dark')||(parent.document.body&&parent.document.body.classList.contains('dark'));
+  applyDark(read());const mo=new MutationObserver(()=>applyDark(read()));mo.observe(pd,{attributes:true,attributeFilter:['class']});
+  if(parent.document.body)mo.observe(parent.document.body,{attributes:true,attributeFilter:['class']});}
+ catch(e){const mq=matchMedia('(prefers-color-scheme: dark)');applyDark(mq.matches);mq.addEventListener&&mq.addEventListener('change',ev=>applyDark(ev.matches));}})();
+function announce(t){const el=$('#live');if(!el)return;el.textContent='';setTimeout(()=>{el.textContent=t},40)}
+function say(t,o={}){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=o.rate||.95;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function anim(el,c){if(REDUCE||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}
+function fb(el,kind,html,plain){el.className='fb'+(kind?' '+kind:'');el.innerHTML=(kind==='good'?'<b class="mk">✓ Yes! </b>':kind==='bad'?'<b class="mk">✗ Not quite. </b>':'')+html;announce(el.textContent)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function aOrAn(w){return /^[aeiou]/i.test(w)?'an':'a'}
+const KEY='g5-'+(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'grammar');
+function load(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}
+/* score keeper: streak + best + points */
+function Score(el){const s={streak:0,best:load('best',0),pts:0,render(){el.innerHTML=`<span class="pill">Streak <b>${s.streak}</b></span><span class="pill">Best <b>${s.best}</b></span><span class="pill">Points <b>${s.pts}</b></span>`},
+ right(p){s.streak++;s.pts+=p==null?10:p;if(s.streak>s.best){s.best=s.streak;save('best',s.best)}s.render()},wrong(){s.streak=0;s.render()},reset(){s.streak=0;s.pts=0;s.render()}};s.render();return s}
+function setupTabs(){const tabs=$$('.tabs [role=tab]');tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus()}})});
+ function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j});}
+ const q=new URLSearchParams(location.search).get('tab');pick(q?Math.max(0,Math.min(tabs.length-1,+q)):0)}
+function draggable(el,{targets,onDrop,onTap}){
+ let sx,sy,ghost=null,id=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>7){moved=true;const r=el.getBoundingClientRect();ghost=el.cloneNode(true);ghost.classList.add('ghosty');ghost.removeAttribute('id');
+   Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none',opacity:.92});document.body.appendChild(ghost);el.classList.add('lifted')}
+  if(moved&&ghost){ghost.style.transform=`translate(${dx}px,${dy}px) rotate(-2deg)`;const h=hit(e);$$(targets).forEach(t=>t.classList.toggle('over',t===h))}});
+ function hit(e){for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const t=x.closest&&x.closest(targets);if(t)return t}return null}
+ function end(e){if(e.pointerId!==id)return;id=null;$$(targets).forEach(t=>t.classList.remove('over'));el.classList.remove('lifted');
+  if(moved){const t=hit(e);if(ghost)ghost.parentNode.removeChild(ghost);ghost=null;if(t)onDrop(t)}else if(e.type==='pointerup'){onTap&&onTap()}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap&&onTap()}});
+}
+
+
+const sc=Score($('#hud'));
+const M={their:'belongs to them',there:'a place, or “there is”',"they’re":'they are',to:'toward, or part of a verb (to run)',too:'also, or more than enough',two:'the number 2',your:'belongs to you',"you’re":'you are',its:'belongs to it (no apostrophe!)',"it’s":'it is or it has',than:'used to compare',then:'next, or at that time',whose:'asks who owns something',"who’s":'who is or who has',hear:'listen with your ears',here:'in this place',write:'put words on paper',right:'correct, or the opposite of left',weather:'rain, snow, sun and wind',whether:'if (one choice or another)',accept:'to take or agree to',except:'but not; leaving out',affect:'to change something (a verb)',effect:'a result (a noun)',principal:'the head of a school',principle:'a rule or belief',lose:'to misplace, or not win',loose:'not tight',break:'to snap into pieces',brake:'the part that stops a bike or car'};
+const SETS=[
+ {n:'their / there / they’re',w:['their','there','they’re'],t:'There has “here” inside it: both are places. They’re has an apostrophe for the missing a (they are).',i:[['🐻','The bears ate ___ lunch by the river.','their'],['🏕️','Put the tent over ___.','there'],['🚀','___ blasting off at noon!','they’re']]},
+ {n:'to / too / two',w:['to','too','two'],t:'Two has a w, like twins. Too has an extra o: too much!',i:[['🦆','The ___ ducks waddled to the pond.','two'],['🍕','I ate ___ much pizza.','too'],['🏒','We walked ___ the rink.','to']]},
+ {n:'your / you’re',w:['your','you’re'],t:'If you can say “you are”, use you’re.',i:[['🧤','Don’t forget ___ mittens!','your'],['🌟','___ going to be a great goalie.','you’re']]},
+ {n:'its / it’s',w:['its','it’s'],t:'If you can say “it is”, use it’s. Owning words (his, hers, its) never get an apostrophe.',i:[['🐶','The puppy chewed ___ toy.','its'],['🌧️','___ raining on our picnic.','it’s']]},
+ {n:'than / then',w:['than','then'],t:'Than compares. Then is about time. (Then and when rhyme!)',i:[['🐢','A cheetah is faster ___ a turtle.','than'],['🥣','First crack the eggs, ___ stir.','then']]},
+ {n:'whose / who’s',w:['whose','who’s'],t:'If you can say “who is”, use who’s.',i:[['❓','___ muddy boots are these?','whose'],['🔔','___ at the door?','who’s']]},
+ {n:'hear / here',w:['hear','here'],t:'You hear with your ear. Here is a place, like there.',i:[['👂','Can you ___ the owl hooting?','hear'],['📍','Come over ___ and look!','here']]},
+ {n:'write / right',w:['write','right'],t:'Write is what your hand does. Right is correct, or the opposite of left.',i:[['✏️','Please ___ your name at the top.','write'],['↪️','Turn ___ at the big pine tree.','right']]},
+ {n:'weather / whether',w:['weather','whether'],t:'Weather has “eat” and is outside. Whether means “if” and goes with other question words.',i:[['☃️','The ___ is freezing today.','weather'],['🤔','I can’t decide ___ to bring skates or boots.','whether']]},
+ {n:'accept / except',w:['accept','except'],t:'Accept means to take. Except means “but not”. Ex- sounds like “exit”: leave it out.',i:[['🎁','I will ___ your gift with a smile.','accept'],['🐾','Every animal ___ the cat was asleep.','except']]},
+ {n:'affect / effect',w:['affect','effect'],t:'Affect is an action (a verb). Effect is the result (a noun). A for Action, E for End result.',i:[['🌡️','The cold can ___ how thick the ice grows.','affect'],['🌧️','Rain has a big ___ on the river.','effect']]},
+ {n:'principal / principle',w:['principal','principle'],t:'The principal is your pal. A principle is a rule.',i:[['🏫','The ___ read the morning announcements.','principal'],['📜','Honesty is a ___ I always follow.','principle']]},
+ {n:'lose / loose',w:['lose','loose'],t:'Loose has two o’s, like a loose rope with extra room. Lose has one o: you lost one!',i:[['🦷','My front tooth is ___!','loose'],['🧦','Try not to ___ your mittens again.','lose']]},
+ {n:'break / brake',w:['break','brake'],t:'A break is a snap or a rest. A brake stops a bike.',i:[['🚲','Squeeze the ___ to stop your bike.','brake'],['🍫','Please ___ the chocolate bar in half.','break']]}];
+const sel=$('#setSel');sel.innerHTML='<option value="-1">Mix of all pairs</option>'+SETS.map((s,k)=>`<option value="${k}">${s.n}</option>`).join('');
+let pool=[],pi=0,cur,done=false,tried=false,firsts=0,ROUND=8;
+function build(){const k=+sel.value;const all=[];SETS.forEach((s,j)=>{if(k<0||k===j)s.i.forEach(x=>all.push({s,e:x[0],t:x[1],a:x[2]}))});
+ pool=shuffle(all).slice(0,k<0?ROUND:all.length);pi=0;firsts=0;sc.reset();show()}
+function show(){
+ if(pi>=pool.length){$('#emo').textContent='🏆';$('#sent').textContent=`${firsts} of ${pool.length} right the first time!`;$('#cards').innerHTML='';fb($('#fb'),'good','Nice work. Twin words get easier the more you meet them. Press Play again for a new round.');$('#next').textContent='Play again';$('#next').disabled=false;$('#cnt').textContent='Round done';pi=pool.length;return}
+ cur=pool[pi];done=false;tried=false;$('#emo').textContent=cur.e;
+ const parts=cur.t.split('___');$('#sent').innerHTML=`${esc(parts[0])}<span class="blank" id="bl">?</span>${esc(parts[1])}`;
+ $('#cards').className='cards'+(cur.s.w.length===2?' two':'');
+ $('#cards').innerHTML=shuffle(cur.s.w).map(w=>`<button class="wc" data-w="${esc(w)}">${esc(w)}</button>`).join('');
+ $$('#cards .wc').forEach(b=>b.addEventListener('click',()=>pickW(b)));
+ $('#next').textContent='Next';$('#next').disabled=true;$('#cnt').textContent=`${pi+1} of ${pool.length}`;
+ fb($('#fb'),'','Read the sentence. Which word fits the meaning?')}
+function full(w){return cur.t.replace('___',w)}
+function twins(){return cur.s.w.map(w=>`<b>${esc(w)}</b> = ${esc(M[w])}`).join('<br>')}
+function pickW(b){if(done)return;const w=b.dataset.w;
+ if(w===cur.a){done=true;if(!tried)firsts++;sc.right(tried?3:10);b.classList.add('ok');$$('#cards .wc').forEach(x=>x.disabled=true);$('#bl').textContent=w;$('#bl').classList.add('ok');
+  fb($('#fb'),'good',`<b>${esc(w)}</b> means ${esc(M[w])}.<div class="twin">${twins()}<br><i>Trick: ${esc(cur.s.t)}</i></div>`);say(full(w));$('#next').disabled=false;$('#next').focus()}
+ else{tried=true;sc.wrong();b.classList.add('no');anim(b,'shake');
+  fb($('#fb'),'bad',`“${esc(full(w))}” would mean something different. <b>${esc(w)}</b> means ${esc(M[w])}. Does that fit the scene? Try another twin.`)}}
+$('#next').addEventListener('click',()=>{if(pi>=pool.length){build()}else{pi++;show()}});
+$('#hear').addEventListener('click',()=>say(done?full(cur.a):cur.t.replace('___','blank')));
+sel.addEventListener('change',build);build();
+
+</script>
+</body>
+</html>
