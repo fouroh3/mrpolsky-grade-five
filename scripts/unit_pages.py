@@ -7,6 +7,7 @@ import backbone
 import viz
 import research
 import adaptive
+import games
 import os, hashlib
 _SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
@@ -176,6 +177,7 @@ def build_lesson(b, subj, unit, i, l):
                      f'<div class="write-q"><textarea id="{wid}" class="write-box" data-save="answer:{wid}" rows="4" placeholder="Type your answer in full sentences…" aria-label="{e(wp["q"])}"></textarea>'
                      '<span class="write-saved" aria-live="polite"></span>'
                      f'<details class="strong-answer"><summary>Compare with a strong answer</summary><p><b>A strong answer mentions:</b> {e(wp["strong"])}</p></details></div></section>'))
+    blocks.append(('game', '', games.lesson_callout(b, frm)))
     blocks.append(('challenge', 'challenge', extras.challenge(l)))
     blocks.append(('missions', 'missions', extras.missions(l)))
     blocks.append(('research', '', research.bar(b, frm, unit['id'], research.lkey(l))))
@@ -202,7 +204,7 @@ def build_lesson(b, subj, unit, i, l):
             f'{b.companion(frm, secs, [("Unit overview", unit["path"]), ("Learning goals", unit["path"] + "#goals"), ("Unit review", unit["path"] + "#review")])}'
             '</div></div></div></div>')
     b.page(frm, l.get('seo_title', l['title']), l['description'], body, active=subj['id'], crumbs=crumbs, kind='LearningResource', teaches=l['teaches'],
-           publish=unit.get('publish', True), scripts=adaptive.SCRIPTS if adaptive.has(l['path']) else (), styles=adaptive.STYLES if adaptive.has(l['path']) else ())
+           publish=unit.get('publish', True), scripts=adaptive.SCRIPTS if adaptive.has(l['path']) else (), styles=(tuple(adaptive.STYLES) if adaptive.has(l['path']) else ()) + (('games.css',) if frm in games.LESSON_GAMES else ()))
 
 def build_hub(b, subj, unit):
     e, link = b.e, b.link
@@ -254,6 +256,7 @@ def build_hub(b, subj, unit):
     parts.append(b.ad(frm, 'early'))
     parts.append(extras.lexicon(unit))
     parts.append(b.quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Put the ideas together', 'These questions mix ideas from every lesson in the unit.'))
+    parts.append(games.unit_callout(b, unit))
     if unit.get('challenge'):
         ch = unit['challenge']
         parts.append(f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
@@ -270,4 +273,4 @@ def build_hub(b, subj, unit):
             f'<div class="reference-columns"><div class="reference-content">{b.section_nav(secs)}{backbone.sync_kickers("".join(parts), secs)}</div>'
             f'{b.companion(frm, secs, [(f'{subj["title"]} home', subj["path"]), ("Lessons", "#lessons"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True))
+    b.page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=subj['id'], crumbs=crumbs, kind='CollectionPage', publish=unit.get('publish', True), styles=('games.css',))

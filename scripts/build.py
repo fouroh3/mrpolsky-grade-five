@@ -590,6 +590,7 @@ def region_compare(unit, L):
             '<p class="muted">Average daily temperatures and yearly precipitation (rain and snow melted into water), 1991 to 2020. Source: Environment and Climate Change Canada climate normals.</p></section>')
 
 def build_regions_hub(unit):
+    import games
     subj = subject_of(unit['subject'])
     frm = unit['path']
     L = lambda p: link(frm, p)
@@ -603,6 +604,7 @@ def build_regions_hub(unit):
             f'{extras.goals_box(unit["goals"], unit.get("curriculum_note", ""))}'
             f'{extras.word_wall(unit, L)}{video_section(unit["hub_video"], kicker="Video")}{ad(frm, "early")}'
             + quiz_section(unit['hub_review'], 'review', 'Mixed review', 'Can you tell the regions apart?', 'These questions mix all six regions. Use the map if you need it.')
+            + games.unit_callout(sys.modules[__name__], unit)
             + f'<section id="challenge" class="topic-section challenge-section"><div class="section-kicker">Unit challenge</div><h2>{e(ch["title"])}</h2><p>{e(ch["text"])}</p>'
             f'<ol class="challenge-steps">{"".join(f"<li>{e(s)}</li>" for s in ch["steps"])}</ol></section>'
             f'{ad(frm, "reading-break")}{research.bar(sys.modules[__name__], frm, unit["id"])}{activities_section(frm, unit["activities"])}'
@@ -610,7 +612,7 @@ def build_regions_hub(unit):
             f'<div><h3><span aria-hidden="true">\U0001F3E0</span> At home</h3><p>{e(unit["helping"]["parents"])}</p></div><div><h3><span aria-hidden="true">\U0001F3EB</span> In class</h3><p>{e(unit["helping"]["teachers"])}</p></div></div></section>'
             f'{extras.lexicon(unit)}</div>{companion(frm, secs, [(subj["title"] + " home", subj["path"]), ("Regions map", "#regions"), ("Mixed review", "#review")])}'
             '</div></div></div></div>')
-    page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage')
+    page(frm, unit.get('seo_title', unit['title']), unit['description'], body, active=unit['subject'], crumbs=crumbs, kind='CollectionPage', styles=('games.css',))
 
 UNIT_HOOKS = {
  'place-value': 'Big numbers and tiny decimals', 'whole-number-operations': 'Add, multiply and divide with confidence',
